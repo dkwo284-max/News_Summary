@@ -54,7 +54,7 @@ def test_no_key_or_failure_writes_nothing(tmp_path, monkeypatch):
     assert pa.main() == 0 and not (tmp_path / "audio").exists()
     monkeypatch.setenv("GEMINI_API_KEY", "k")
     monkeypatch.setattr(pa, "pick_models", lambda c, k: ["m"])
-    monkeypatch.setattr(pa, "synth", lambda *a: (_ for _ in ()).throw(RuntimeError("m: HTTP 429")))
+    monkeypatch.setattr(pa, "synth", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("m: HTTP 429")))
     assert pa.main() == 0 and not (tmp_path / "audio").exists()
 
 
@@ -67,7 +67,7 @@ def test_writes_mp3_and_manifest_then_skips_same_script(tmp_path, monkeypatch):
     monkeypatch.setattr(pa, "pick_models", lambda c, k: ["m"])
     calls = []
 
-    def fake(client, key, models, text):
+    def fake(client, key, models, text, style=None):
         calls.append(text); out = array("h")
         for i, _ in enumerate(text.split("\n\n")):
             out += tone(1.5) + array("h", bytes(24000))
@@ -80,3 +80,30 @@ def test_writes_mp3_and_manifest_then_skips_same_script(tmp_path, monkeypatch):
     starts = [c["start"] for c in man["chapters"]]
     assert starts == sorted(starts) and starts[0] == 0 and len(starts) == 4
     assert pa.main() == 0 and len(calls) == 1               # 같은 대본이면 다시 안 만듦
+    assert (tmp_path / "audio" / ".complete").exists()
+    assert not (tmp_path / "audio" / "podcast-en.json").exists()   # 영어 대본이 없으면 영어 음성은 안 만듦
+
+
+def test_english_audio_when_script_has_english(tmp_path, monkeypatch):
+    pytest.importorskip("lameenc")
+    b = json.loads(json.dumps(BRIEF))
+    b["podcast"]["intro_en"] = "Here's today's news."
+    b["podcast"]["outro_en"] = "That's all."
+    for sg, t in zip(b["podcast"]["segments"], ["Bus routes change on the North Shore.", "The Reserve Bank held the OCR at 2.5%."]):
+        sg["text_en"] = t; sg["title_en"] = t[:20]
+    chs = pa.chapters(b, "en")
+    assert chs[0]["title"] == "Start of today's briefing" and chs[2]["text"].startswith("Next story.") and chs[1]["title"].startswith("Auckland · ")
+    data = tmp_path / "data"; data.mkdir()
+    (data / "latest.json").write_text(json.dumps(b, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(pa, "DATA", data); monkeypatch.setattr(pa, "OUT", tmp_path / "audio")
+    monkeypatch.setattr("sys.argv", ["x"]); monkeypatch.setenv("GEMINI_API_KEY", "k")
+    monkeypatch.setattr(pa, "pick_models", lambda c, k: ["m"])
+    styles = []
+    def fake(client, key, models, text, style=pa.STYLE):
+        styles.append(style); return (tone(1.0) + array("h", bytes(24000))).tobytes() * 2, 24000, "m"
+    monkeypatch.setattr(pa, "synth", fake)
+    assert pa.main() == 0
+    ko = json.loads((tmp_path / "audio" / "podcast.json").read_text(encoding="utf-8"))
+    en = json.loads((tmp_path / "audio" / "podcast-en.json").read_text(encoding="utf-8"))
+    assert en["lang"] == "en" and en["src"].startswith("audio/podcast-en-") and (tmp_path / en["src"]).exists() and (tmp_path / ko["src"]).exists()
+    assert pa.STYLE_EN in styles and pa.STYLE in styles

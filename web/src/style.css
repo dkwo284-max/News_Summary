@@ -1207,3 +1207,7 @@ body.has-player { padding-bottom: 76px; }
 .pw-ek { font-size: .7rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: var(--accent-soft); white-space: nowrap; }
 @media (max-width: 480px) { .pw-e { grid-template-columns: auto 1fr; } .pw-e > span:last-child { grid-column: 1 / -1; } }
 .pw-more { margin-top: 6px; font-size: .8rem; border: 1px solid var(--line); background: transparent; color: var(--text); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+
+/* KO/ENG 전환 버튼 */
+.lang-slot { margin-left: auto; align-self: center; display: inline-flex; }
+.lang-slot .i18n-btn { color: var(--muted); }

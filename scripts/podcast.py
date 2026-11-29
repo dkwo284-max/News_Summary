@@ -17,18 +17,21 @@ SCHEMA = {
     "type": "object",
     "properties": {
         "intro": {"type": "string"},
+        "intro_en": {"type": "string"},
         "segments": {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"}},
-                "required": ["id", "title", "text"],
+                "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "text": {"type": "string"},
+                               "title_en": {"type": "string"}, "text_en": {"type": "string"}},
+                "required": ["id", "title", "text", "title_en", "text_en"],
                 "additionalProperties": False,
             },
         },
         "outro": {"type": "string"},
+        "outro_en": {"type": "string"},
     },
-    "required": ["intro", "segments", "outro"],
+    "required": ["intro", "segments", "outro", "intro_en", "outro_en"],
     "additionalProperties": False,
 }
 
@@ -42,7 +45,9 @@ SYSTEM = """당신은 오클랜드에 사는 한국인 가족을 위한 아침 �
   text 는 150~230자: 무슨 일인지 → 왜 중요한지/우리 생활에 무슨 영향인지(주어진 '생활 영향'이 있으면 반영) 한 문장.
   지역이 바뀌는 첫 소식에는 "이어서 뉴질랜드 전국 소식입니다" 같은 짧은 연결 말을 앞에 붙이세요.
 - outro: 한두 문장으로 마무리(예: "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.").
-- 전체 1,400~1,800자."""
+- 전체 1,400~1,800자.
+- 영어판(앱의 English 화면·영어 음성용): intro_en, 각 segment 의 title_en(40자 이내)·text_en, outro_en 을 같은 내용의 자연스러운 영어 라디오 대본으로.
+  영어판은 원래 영어 이름 그대로(Auckland Transport, Te Whatu Ora), 숫자는 영어로 읽기 쉽게, 괄호·이모지·URL 금지. text_en 은 400~700자(영문)."""
 
 WEEKDAY = "월화수목금토일"
 
@@ -78,6 +83,14 @@ def _speakable(s: str) -> str:
     return " ".join(str(s or "").replace("·", ", ").split())
 
 
+def _speak_en(s: str) -> str:
+    return " ".join(str(s or "").replace("·", ", ").replace("→", ", ").split())
+
+
+MON_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+WD_EN = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+
+
 def template(picked: list[dict], day: str) -> dict:
     d = date.fromisoformat(day)
     head = f"{d.month}월 {d.day}일 {WEEKDAY[d.weekday()]}요일"
@@ -88,10 +101,19 @@ def template(picked: list[dict], day: str) -> dict:
         prev = p["region"]
         body = " ".join((it.get("summary_ko") or [])[:2])
         reason = (it.get("impact") or {}).get("reason", "")
-        segs.append({"id": p["id"], "region": p["region"], "title": it.get("title_ko", "")[:40],
-                     "text": _speakable(f"{lead}{it.get('title_ko', '')}. {body}{' ' + reason if reason and (it.get('impact') or {}).get('level') in ('high', 'medium') else ''}")})
-    return {"intro": f"{head}, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.", "segments": segs,
-            "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.", "source": "template"}
+        seg = {"id": p["id"], "region": p["region"], "title": it.get("title_ko", "")[:40],
+               "text": _speakable(f"{lead}{it.get('title_ko', '')}. {body}{' ' + reason if reason and (it.get('impact') or {}).get('level') in ('high', 'medium') else ''}")}
+        t_en = it.get("title_en") or it.get("original_title") or ""
+        if t_en:   # 영어판: 요약 영어판(없으면 원문 제목)
+            lead_en = "" if lead == "" else ("First, news from Auckland. " if p["region"] == "akl" else "Now to news from around New Zealand. ")
+            seg.update(title_en=t_en[:60], text_en=_speak_en(f"{lead_en}{t_en}. {' '.join((it.get('summary_en') or [])[:2])}"))
+        segs.append(seg)
+    out = {"intro": f"{head}, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.", "segments": segs,
+           "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.", "source": "template"}
+    if segs and all(x.get("text_en") for x in segs):
+        out.update(intro_en=f"It's {WD_EN[d.weekday()]}, {MON_EN[d.month - 1]} {d.day}. Here's today's top news from Auckland and New Zealand.",
+                   outro_en="That's all for today's briefing. Have a great day.")
+    return out
 
 
 def build_podcast(sections: dict, cfg: dict, llm, day: str) -> dict | None:
@@ -99,7 +121,8 @@ def build_podcast(sections: dict, cfg: dict, llm, day: str) -> dict | None:
     if not picked:
         return None
     base = template(picked, day)
-    out = {"date": day, "title": f"{date.fromisoformat(day).month}월 {date.fromisoformat(day).day}일 오클랜드·뉴질랜드 브리핑", **base}
+    out = {"date": day, "title": f"{date.fromisoformat(day).month}월 {date.fromisoformat(day).day}일 오클랜드·뉴질랜드 브리핑",
+           "title_en": f"Auckland & NZ briefing, {MON_EN[date.fromisoformat(day).month - 1]} {date.fromisoformat(day).day}", **base}
     if llm is None:
         return out
     d = date.fromisoformat(day)
@@ -111,9 +134,10 @@ def build_podcast(sections: dict, cfg: dict, llm, day: str) -> dict | None:
                      f"  이민자 관점: {it.get('why_it_matters', '')}\n"
                      f"  생활 영향({imp.get('level', 'none')}): {imp.get('reason', '')}")
     try:
-        r = llm.json_call(task="summary", system=SYSTEM, user="\n".join(lines), schema=SCHEMA, max_tokens=6000)
+        r = llm.json_call(task="summary", system=SYSTEM, user="\n".join(lines), schema=SCHEMA, max_tokens=12000)
         by = {p["id"]: p for p in picked}
-        segs = [{"id": s["id"], "region": by[s["id"]]["region"], "title": s["title"].strip()[:40], "text": _speakable(s["text"])}
+        segs = [{"id": s["id"], "region": by[s["id"]]["region"], "title": s["title"].strip()[:40], "text": _speakable(s["text"]),
+                 **({"title_en": s["title_en"].strip()[:60], "text_en": _speak_en(s["text_en"])} if str(s.get("text_en") or "").strip() else {})}
                 for s in r.get("segments", []) if s.get("id") in by and s.get("text", "").strip()]
         if len(segs) < max(3, len(picked) // 2) or not r.get("intro", "").strip():
             raise ValueError(f"script too short ({len(segs)} segments)")
@@ -125,6 +149,9 @@ def build_podcast(sections: dict, cfg: dict, llm, day: str) -> dict | None:
         order = {p["id"]: i for i, p in enumerate(picked)}
         segs.sort(key=lambda s: order[s["id"]])
         out.update({"intro": _speakable(r["intro"]), "segments": segs, "outro": _speakable(r.get("outro") or base["outro"]), "source": "ai"})
+        out.pop("intro_en", None); out.pop("outro_en", None)
+        if str(r.get("intro_en") or "").strip() and all(x.get("text_en") for x in segs):
+            out.update(intro_en=_speak_en(r["intro_en"]), outro_en=_speak_en(r.get("outro_en") or "That's all for today's briefing. Have a great day."))
     except Exception as e:  # noqa: BLE001 — 대본 실패가 브리핑을 막지 않게
         log.warning("podcast script failed (template used): %s", e)
     return out

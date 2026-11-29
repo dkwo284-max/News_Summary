@@ -48,10 +48,13 @@ function keepAlive(on: boolean): void {
 export interface PodAudio { date: string; hash: string; src: string; duration: number; chapters: { title: string; start: number }[] }
 let audio: HTMLAudioElement | null = null, pod: PodAudio | null = null, posSaved = 0;
 const POS_KEY = "daily-brief:pod-pos";
+/** 영어 화면(i18n.js)이면 영어 대본·영어 음성 파일·영어 목소리 */
+const EN = typeof window !== "undefined" && !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
+const T = (s: string): string => { try { const f = (window as unknown as { I18N?: { t?: (x: string) => string } }).I18N?.t; return f ? f(s) : s; } catch { return s; } };
 /** 오늘 브리핑의 음성 파일 정보(없거나 다른 날 것이면 null → 폰 음성으로 읽음) */
 export async function loadPodAudio(date: string): Promise<PodAudio | null> {
   try {
-    const r = await fetch("./audio/podcast.json", { cache: "no-cache" });
+    const r = await fetch(EN ? "./audio/podcast-en.json" : "./audio/podcast.json", { cache: "no-cache" });
     if (!r.ok) return null;
     const m = (await r.json()) as PodAudio;
     return m && m.date === date && typeof m.src === "string" && /^audio\/[\w.-]+\.mp3$/.test(m.src) && Array.isArray(m.chapters) && m.chapters.length ? m : null;
@@ -144,6 +147,7 @@ export function splitChunks(text: string, max = 160): string[] {
 
 function koVoice(): SpeechSynthesisVoice | null {
   const vs = synth()?.getVoices() ?? [];
+  if (EN) { const en = vs.filter((v) => /^en/i.test(v.lang)); return en.find((v) => /en[-_](NZ|AU|GB)/i.test(v.lang) && /google|natural|neural/i.test(v.name)) ?? en.find((v) => /en[-_](NZ|AU|GB)/i.test(v.lang)) ?? en[0] ?? null; }
   const ko = vs.filter((v) => /^ko/i.test(v.lang));
   return ko.find((v) => /google|yuna|sora|natural|neural/i.test(v.name)) ?? ko[0] ?? null;
 }
@@ -161,7 +165,7 @@ function speakChunk(): void {
   }
   const my = ++gen;
   const u = new SpeechSynthesisUtterance(chunks[ci]);
-  u.lang = "ko-KR"; u.rate = rate();
+  u.lang = EN ? "en-NZ" : "ko-KR"; u.rate = rate();
   const v = koVoice(); if (v) u.voice = v;
   u.onstart = () => { lastAct = Date.now(); };
   u.onend = () => { lastAct = Date.now(); if (my !== gen || !playing) return; ci++; speakChunk(); };
@@ -206,8 +210,9 @@ if (typeof document !== "undefined") document.addEventListener("visibilitychange
 function trackChunks(i: number, moving: boolean): { list: string[]; cue: boolean } {
   const t = tracks[i], isSeg = moving && t.seg !== false && i > 0;
   // 앵커 대본: 소식이 바뀔 때 '다음 소식입니다'(이미 '먼저 …/이어서 …'로 시작하면 생략)
-  const lead = isSeg && t.seg && t.readTitle === false && !/^(먼저|이어서)/.test(t.text.trim()) ? "다음 소식입니다." : "";
-  return { list: [lead, t.readTitle === false ? "" : speakable(t.title), ...splitChunks(t.text)].filter(Boolean), cue: isSeg && !!t.seg };
+  const lead = isSeg && t.seg && t.readTitle === false && !/^(먼저|이어서|First|Now|Next)/.test(t.text.trim()) ? (EN ? "Next story." : "다음 소식입니다.") : "";
+  const list = [lead, t.readTitle === false ? "" : speakable(t.title), ...splitChunks(t.text)].filter(Boolean);
+  return { list: EN ? list.map(T) : list, cue: isSeg && !!t.seg };   // 영어 화면: 화면 문구 사전으로 바꿔 영어 목소리로
 }
 function loadTrack(i: number, moving = false): void {
   ti = Math.max(0, Math.min(tracks.length - 1, i));
@@ -228,7 +233,7 @@ function enqueueRest(): void {
   for (let t = ti + 1; t < tracks.length; t++) trackChunks(t, true).list.forEach((text, c) => items.push({ t, c, text }));
   items.forEach((it, n) => {
     const u = new SpeechSynthesisUtterance(it.text);
-    u.lang = "ko-KR"; u.rate = r; if (v) u.voice = v;
+    u.lang = EN ? "en-NZ" : "ko-KR"; u.rate = r; if (v) u.voice = v;
     u.onstart = () => { if (my !== gen) return; lastAct = Date.now(); if (it.t !== ti) { ti = it.t; chunks = trackChunks(ti, true).list; } ci = it.c; render(); };
     u.onend = () => { lastAct = Date.now(); if (my !== gen || n !== items.length - 1) return; queued = false; playing = false; ti = tracks.length - 1; keepAlive(false); watchdog(false); render("끝까지 들었어요 👏"); };
     s.speak(u);
@@ -266,7 +271,7 @@ function mediaSession(): void {
   const ms = (navigator as Navigator & { mediaSession?: MediaSession }).mediaSession;
   if (!ms || typeof MediaMetadata === "undefined") return;
   try {
-    ms.metadata = new MediaMetadata({ title: tracks[ti]?.title || "데일리 브리프", artist: album, album: "데일리 브리프" });
+    ms.metadata = new MediaMetadata({ title: T(tracks[ti]?.title || "데일리 브리프"), artist: T(album), album: "Daily Brief" });
     ms.playbackState = playing ? "playing" : "paused";
     ms.setActionHandler("play", play);
     ms.setActionHandler("pause", pause);

@@ -19,6 +19,9 @@
         if (s.fontScale) document.documentElement.style.setProperty("--font-scale", s.fontScale);
       } catch (e) {}
     </script>
+    <script>window.I18N_CFG = { key: "daily-brief:lang", title: "Weekend outings · Daily Brief" };</script>
+    <script src="./i18n-dict.js?v=2"></script>
+    <script src="./i18n.js?v=2"></script>
   </head>
   <body>
     <header class="top">
@@ -27,6 +30,7 @@
           <h1 class="brand">주말 나들이</h1>
           <p class="when" id="when">불러오는 중…</p>
         </div>
+        <span class="lang-slot" data-i18n-slot></span>
         <a class="icon-btn" href="./" aria-label="데일리 브리프로" title="데일리 브리프" style="text-decoration:none;font-size:1.2rem;display:grid;place-items:center">📰</a>
       </div>
     </header>

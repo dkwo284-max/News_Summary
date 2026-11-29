@@ -37,6 +37,8 @@ MODELS = ["gemini-2.5-flash-preview-tts", "gemini-2.5-pro-preview-tts"]
 VOICE = "Kore"
 STYLE = ("다음은 뉴질랜드 오클랜드에 사는 한국인을 위한 아침 뉴스 브리핑 대본입니다. "
          "라디오 뉴스 앵커처럼 차분하고 또렷하게, 너무 빠르지 않게 읽어 주세요. 소식이 바뀌는 곳에서는 잠깐 쉬어 주세요.")
+STYLE_EN = ("This is a morning news briefing script for Koreans living in Auckland, New Zealand. "
+            "Read it like a calm, clear radio news anchor, not too fast. Pause briefly where the story changes.")
 MAX_CHARS = 3500  # 한 번에 보낼 대본 길이(넘으면 소식 단위로 나눠 여러 번)
 KBPS = 48
 
@@ -65,12 +67,24 @@ def speakable(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
-def chapters(brief: dict) -> list[dict]:
-    """화면의 podcastTracks 와 같은 순서·제목: 시작 · 소식들 · 마무리"""
+def chapters(brief: dict, lang: str = "ko") -> list[dict]:
+    """화면의 podcastTracks 와 같은 순서·제목: 시작 · 소식들 · 마무리 (lang="en": 영어판 대본, 하나라도 없으면 [])"""
     pc = brief.get("podcast") or {}
     segs = pc.get("segments") or []
     if not segs:
         return []
+    if lang == "en":
+        if not pc.get("intro_en") or not all(s.get("text_en") for s in segs):
+            return []
+        sp = lambda t: re.sub(r"\s+", " ", re.sub(r"https?://\S+", "", str(t or ""))).strip()
+        out = [{"title": "Start of today's briefing", "text": sp(pc["intro_en"])}]
+        for i, s in enumerate(segs):
+            text = sp(s["text_en"])
+            if i > 0 and not re.match(r"^(First|Now|Next|Moving)", text):
+                text = "Next story. " + text
+            out.append({"title": f"{'Auckland' if s.get('region') == 'akl' else 'New Zealand'} · {s.get('title_en') or s.get('title', '')}", "text": text})
+        out.append({"title": "Wrap-up", "text": sp(pc.get("outro_en") or "That's all for today's briefing.")})
+        return [c for c in out if c["text"]]
     out = [{"title": "오늘의 브리핑 시작", "text": speakable(pc.get("intro", ""))}]
     for i, s in enumerate(segs):
         text = speakable(s.get("text", ""))
@@ -81,8 +95,8 @@ def chapters(brief: dict) -> list[dict]:
     return [c for c in out if c["text"]]
 
 
-def script_hash(brief: dict, chs: list[dict]) -> str:
-    raw = json.dumps({"v": VERSION, "voice": VOICE, "style": STYLE, "date": brief.get("date"), "ch": chs}, ensure_ascii=False, sort_keys=True)
+def script_hash(brief: dict, chs: list[dict], lang: str = "ko") -> str:
+    raw = json.dumps({"v": VERSION, "voice": VOICE, "style": STYLE if lang == "ko" else STYLE_EN, "date": brief.get("date"), "ch": chs}, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:16]
 
 
@@ -102,10 +116,10 @@ def pick_models(client: httpx.Client, key: str) -> list[str]:
     return (pref + rest) or MODELS
 
 
-def synth(client: httpx.Client, key: str, models: list[str], text: str) -> tuple[bytes, int, str]:
+def synth(client: httpx.Client, key: str, models: list[str], text: str, style: str = STYLE) -> tuple[bytes, int, str]:
     """대본 한 덩어리 → (16비트 모노 PCM, 샘플레이트, 쓴 모델)"""
     body = {
-        "contents": [{"parts": [{"text": f"{STYLE}\n\n{text}"}]}],
+        "contents": [{"parts": [{"text": f"{style}\n\n{text}"}]}],
         "generationConfig": {"responseModalities": ["AUDIO"],
                              "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": VOICE}}}},
     }
@@ -202,73 +216,106 @@ def encode_mp3(pcm: bytes, rate: int) -> bytes:
     return enc.encode(pcm) + enc.flush()
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--key", action="store_true", help="캐시 키(대본 해시)만 출력")
-    a = ap.parse_args()
-    brief = latest_brief()
-    chs = chapters(brief) if brief else []
-    if a.key:
-        print(script_hash(brief, chs) if chs else "none")
-        return 0
+LANGS = [("ko", "podcast.json", "podcast-", "podcast-[0-9]*.mp3"), ("en", "podcast-en.json", "podcast-en-", "podcast-en-*.mp3")]
+
+
+def make(brief: dict, lang: str, man_name: str, prefix: str, pattern: str, client, key: str, models: list[str]) -> str:
+    """한 언어의 음성 파일·목록을 만든다. 돌려주는 값: 'made' | 'same' | 'skip'"""
+    chs = chapters(brief, lang)
     if not chs:
-        log("no podcast script — skip")
-        return 0
-    h = script_hash(brief, chs)
-    man_p = OUT / "podcast.json"
+        log(f"[{lang}] no script — skip")
+        return "skip"
+    h = script_hash(brief, chs, lang)
+    man_p = OUT / man_name
     try:
         old = json.loads(man_p.read_text(encoding="utf-8"))
         if old.get("hash") == h and (OUT / old["src"].split("/")[-1]).exists():
-            log(f"up to date ({h})")
-            return 0
+            log(f"[{lang}] up to date ({h})")
+            return "same"
     except Exception:  # noqa: BLE001
         pass
-    key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not key:
-        log("GEMINI_API_KEY missing — skip (browser voice is used)")
-        return 0
-
-    with httpx.Client(timeout=httpx.Timeout(300, connect=20), headers={"User-Agent": "daily-brief-podcast/1"}) as client:
-        models = pick_models(client, key)
-        log(f"models: {', '.join(models[:4])}")
-        pcm_all = bytearray()
-        rate = 0
-        used = ""
-        for n, idx in enumerate(groups(chs)):
-            text = "\n\n".join(chs[i]["text"] for i in idx)
-            try:
-                pcm, r, used = synth(client, key, models, text)
-            except Exception as e:  # noqa: BLE001
-                log(f"tts failed: {e} — skip (browser voice is used)")
-                return 0
-            if rate and r != rate:
-                log("sample rate changed between parts — skip")
-                return 0
-            rate = r
-            samples = array("h")
-            samples.frombytes(pcm[: len(pcm) - len(pcm) % 2])
-            if sys.byteorder != "little":
-                samples.byteswap()
-            offset = len(pcm_all) / 2 / rate
-            place_chapters(chs, idx, offset, len(samples) / rate, silences(samples, rate))
-            pcm_all += pcm[: len(pcm) - len(pcm) % 2]
-            pcm_all += bytes(int(rate * 0.6) * 2)  # 묶음 사이 0.6초 쉼
-            if n:
-                time.sleep(1)
-
+    pcm_all = bytearray()
+    rate = 0
+    used = ""
+    for n, idx in enumerate(groups(chs)):
+        text = "\n\n".join(chs[i]["text"] for i in idx)
+        try:
+            pcm, r, used = synth(client, key, models, text, STYLE if lang == "ko" else STYLE_EN)
+        except Exception as e:  # noqa: BLE001
+            log(f"[{lang}] tts failed: {e} — skip (browser voice is used)")
+            return "skip"
+        if rate and r != rate:
+            log(f"[{lang}] sample rate changed between parts — skip")
+            return "skip"
+        rate = r
+        samples = array("h")
+        samples.frombytes(pcm[: len(pcm) - len(pcm) % 2])
+        if sys.byteorder != "little":
+            samples.byteswap()
+        offset = len(pcm_all) / 2 / rate
+        place_chapters(chs, idx, offset, len(samples) / rate, silences(samples, rate))
+        pcm_all += pcm[: len(pcm) - len(pcm) % 2]
+        pcm_all += bytes(int(rate * 0.6) * 2)  # 묶음 사이 0.6초 쉼
+        if n:
+            time.sleep(1)
     mp3 = encode_mp3(bytes(pcm_all), rate)
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in OUT.glob("podcast-*.mp3"):
+    for f in OUT.glob(pattern):
         f.unlink()
-    name = f"podcast-{brief['date']}-{h[:8]}.mp3"
+    name = f"{prefix}{brief['date']}-{h[:8]}.mp3"
     (OUT / name).write_bytes(mp3)
     man = {
-        "date": brief["date"], "hash": h, "src": f"audio/{name}", "duration": round(len(pcm_all) / 2 / rate, 1),
+        "date": brief["date"], "lang": lang, "hash": h, "src": f"audio/{name}", "duration": round(len(pcm_all) / 2 / rate, 1),
         "bytes": len(mp3), "model": used, "voice": VOICE, "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "chapters": [{"title": c["title"], "start": c.get("start", 0)} for c in chs],
     }
     man_p.write_text(json.dumps(man, ensure_ascii=False, indent=1), encoding="utf-8")
-    log(f"wrote {name} ({len(mp3) // 1024} KB, {man['duration']}s, {used})")
+    log(f"[{lang}] wrote {name} ({len(mp3) // 1024} KB, {man['duration']}s, {used})")
+    return "made"
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--key", action="store_true", help="캐시 키(한국어·영어 대본 해시)만 출력")
+    a = ap.parse_args()
+    brief = latest_brief()
+    if a.key:
+        hs = [script_hash(brief, c, lg) for lg, *_ in LANGS if brief for c in [chapters(brief, lg)] if c]
+        print(hashlib.sha256("|".join(hs).encode()).hexdigest()[:16] if hs else "none")
+        return 0
+    if not brief or not chapters(brief, "ko"):
+        log("no podcast script — skip")
+        return 0
+    need = []
+    for lg, man_name, *_ in LANGS:
+        chs = chapters(brief, lg)
+        if not chs:
+            continue
+        try:
+            old = json.loads((OUT / man_name).read_text(encoding="utf-8"))
+            if old.get("hash") == script_hash(brief, chs, lg) and (OUT / old["src"].split("/")[-1]).exists():
+                continue
+        except Exception:  # noqa: BLE001
+            pass
+        need.append(lg)
+    if not need:
+        log("up to date")
+        OUT.mkdir(parents=True, exist_ok=True); (OUT / ".complete").write_text("ok")
+        return 0
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    if not key:
+        log("GEMINI_API_KEY missing — skip (browser voice is used)")
+        return 0
+    with httpx.Client(timeout=httpx.Timeout(300, connect=20), headers={"User-Agent": "daily-brief-podcast/1"}) as client:
+        models = pick_models(client, key)
+        log(f"models: {', '.join(models[:4])}")
+        res = [make(brief, lg, man_name, prefix, pattern, client, key, models) for lg, man_name, prefix, pattern in LANGS if lg in need]
+    # 배포 캐시는 모든 언어가 만들어졌을 때만 저장(일부 실패면 다음 배포에서 다시 시도)
+    mark = OUT / ".complete"
+    if all(r in ("made", "same") for r in res):
+        OUT.mkdir(parents=True, exist_ok=True); mark.write_text("ok")
+    elif mark.exists():
+        mark.unlink()
     return 0
 
 

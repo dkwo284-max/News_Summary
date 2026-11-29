@@ -58,7 +58,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python scripts/podcast_audio.py
-          if [ -f web/public/audio/podcast.json ]; then echo "made=true" >> "$GITHUB_OUTPUT"; fi
+          if [ -f web/public/audio/.complete ]; then echo "made=true" >> "$GITHUB_OUTPUT"; fi
       - name: Save podcast audio
         if: steps.pa_make.outputs.made == 'true'
         uses: actions/cache/save@v4

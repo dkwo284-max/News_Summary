@@ -23,8 +23,8 @@ SUMMARY_SCHEMA = {
             "type": "array",
             "items": {
                 "type": "object",
-                "properties": {"section": {"type": "string"}, "briefing": {"type": "string"}},
-                "required": ["section", "briefing"],
+                "properties": {"section": {"type": "string"}, "briefing": {"type": "string"}, "briefing_en": {"type": "string"}},
+                "required": ["section", "briefing", "briefing_en"],
                 "additionalProperties": False,
             },
         },
@@ -40,8 +40,12 @@ SUMMARY_SCHEMA = {
                     "tags": {"type": "array", "items": {"type": "string"}},
                     "number": {"type": "string"},
                     "number_label": {"type": "string"},
+                    "title_en": {"type": "string"},
+                    "summary_en": {"type": "array", "items": {"type": "string"}},
+                    "why_en": {"type": "string"},
+                    "number_label_en": {"type": "string"},
                 },
-                "required": ["id", "title_ko", "summary_ko", "why_it_matters", "tags", "number", "number_label"],
+                "required": ["id", "title_ko", "summary_ko", "why_it_matters", "tags", "number", "number_label", "title_en", "summary_en", "why_en", "number_label_en"],
                 "additionalProperties": False,
             },
         },
@@ -81,6 +85,10 @@ def _system_prompt(region: str, sections: dict[str, str], profile: str = "") -> 
   그 수치가 무엇인지(14자 이내. 예: "기준금리", "오클랜드 중위 렌트"). 기사에 뚜렷한 수치가 없으면 둘 다 빈 문자열("")로 두세요.
 그리고 각 섹션마다 그 섹션 기사들을 아우르는 '오늘의 한 줄 브리핑'을 60자 이내 한 문장으로 쓰세요
 (briefings 배열에 section 키와 함께, 기사가 있는 섹션만).
+영어판(앱의 English 화면용, 같은 사실만): title_en(자연스러운 영어 제목 90자 이내. 원문이 영어면 원제목을 다듬어 쓰고, 한국 기사는 번역),
+summary_en(summary_ko 3줄과 같은 내용의 영어 3줄, 각 150자 이내), why_en(why_it_matters 의 영어, 비어 있으면 ""),
+number_label_en(number_label 의 영어, 비어 있으면 ""), briefings 의 briefing_en(그 섹션 한 줄 브리핑의 영어 한 문장, 120자 이내).
+한국 고유명사는 영어로 통용되는 표기(예: 이재명 → Lee Jae-myung, 국민의힘 → People Power Party)를 쓰세요.
 규칙: 주어진 제목·설명·본문 발췌에 있는 사실만 사용하고, 없는 수치나 인용을 만들지 마세요.
 입력의 모든 id 를 한 번씩 반환하세요."""
 
@@ -126,7 +134,8 @@ def _split_sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if p and p.strip()]
 
 
-def _item_dict(a: Article, *, title_ko: str, summary: list[str], why: str, tags: list[str], region: str, figure: tuple[str, str] = ("", "")) -> dict:
+def _item_dict(a: Article, *, title_ko: str, summary: list[str], why: str, tags: list[str], region: str, figure: tuple[str, str] = ("", ""),
+               en: dict | None = None) -> dict:
     lines = [clamp_line(s) for s in summary if s and s.strip()][:3] or [clamp_line(a.title)]
     item = {
         "id": a.id,
@@ -145,6 +154,18 @@ def _item_dict(a: Article, *, title_ko: str, summary: list[str], why: str, tags:
         item["figure"] = {"v": num, "l": clamp_line(label, 20)}
     if a.radar_score:
         item["radar"] = int(a.radar_score)  # 이민 레이더 관련도 (중요 알림 판단용)
+    # 영어판(English 화면): 화면이 xxx_en 을 xxx 대신 쓴다
+    en = en or {}
+    t_en = str(en.get("title") or "").strip()
+    s_en = [clamp_line(x, 170) for x in (en.get("summary") or []) if str(x).strip()][:3]
+    if t_en:
+        item["title_en"] = clamp_line(t_en, 110)
+    if s_en:
+        item["summary_en"] = s_en
+    if region == "nz" and str(en.get("why") or "").strip():
+        item["why_it_matters_en"] = clamp_line(en["why"], 180)
+    if "figure" in item and str(en.get("label") or "").strip():
+        item["figure"]["l_en"] = clamp_line(en["label"], 30)
     return item
 
 
@@ -164,6 +185,7 @@ def offline_item(a: Article, region: str, cfg: dict) -> dict:
         why=NO_LLM_NOTE if region == "nz" else "",
         tags=tags,
         region=region,
+        en={"title": a.title, "summary": sentences[:3]} if region != "kr" else None,   # 뉴질랜드 기사는 원문이 영어
     )
 
 
@@ -229,6 +251,7 @@ def summarize_region(region: str, keys: list[str], chosen: dict[str, list[Articl
             chunks.append(list(seen.values()))
     rows: dict = {}
     briefings: dict[str, str] = {}
+    briefings_en: dict[str, str] = {}
     failed_ids: set[str] = set()
     last_err = ""
     for chunk in chunks:
@@ -247,6 +270,8 @@ def summarize_region(region: str, keys: list[str], chosen: dict[str, list[Articl
             sec, text = bq.get("section"), bq.get("briefing", "")
             if text and not briefings.get(sec):
                 briefings[sec] = text
+                if str(bq.get("briefing_en") or "").strip():
+                    briefings_en[sec] = bq["briefing_en"]
     failed_ids -= set(rows)   # 다른 탭에서 이미 요약된 기사는 실패로 보지 않는다
     if len(failed_ids) == len(pairs):
         return _offline_sections(keys, chosen, cfg, "요약 생성에 실패해 원문 정보를 표시합니다.", last_err)
@@ -263,9 +288,12 @@ def summarize_region(region: str, keys: list[str], chosen: dict[str, list[Articl
                 continue
             items.append(_item_dict(a, title_ko=row.get("title_ko", ""), summary=row.get("summary_ko", []),
                                     why=row.get("why_it_matters", ""), tags=row.get("tags", []), region=sec_region,
-                                    figure=(row.get("number", ""), row.get("number_label", ""))))
+                                    figure=(row.get("number", ""), row.get("number_label", "")),
+                                    en={"title": row.get("title_en", ""), "summary": row.get("summary_en", []), "why": row.get("why_en", ""), "label": row.get("number_label_en", "")}))
         briefing = clamp_line(briefings.get(k, ""), 100) if items else "오늘은 이 섹션에 새 소식이 없습니다."
         result[k] = {"label": labels[k], "briefing": briefing, "items": items}
+        if items and briefings_en.get(k):
+            result[k]["briefing_en"] = clamp_line(briefings_en[k], 150)
         if any(a.id in failed_ids for a in chosen.get(k, [])):  # 일부 기사만 실패: 요약된 기사는 그대로 두고 섹션을 복구 대상으로 표시
             result[k]["error"] = last_err
             if not result[k]["briefing"]:
