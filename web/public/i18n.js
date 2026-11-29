@@ -34,7 +34,7 @@
     [/(\d{4})년\s*(\d{1,2})월/g, function (m, y, mo) { return MON[+mo - 1] + " " + y; }],
     [/(\d{1,2})월\s*(\d{1,2})일/g, function (m, mo, d) { return MON[+mo - 1] + " " + (+d); }],
     [/\(([일월화수목금토])\)/g, function (m, w) { return "(" + WD[w] + ")"; }],
-    [/(^|[\s·,(])([일월화수목금토])(?=$|[\s·,)])/g, function (m, a, w) { return a + WD[w]; }],
+    [/(\d,?\s+)([일월화수목금토])(?=$|[\s·,)])/g, function (m, a, w) { return a + WD[w]; }],   // '2026 월 ·' 처럼 날짜 바로 뒤의 요일 한 글자만
     [/([일월화수목금토])요일/g, function (m, w) { return { 일: "Sunday", 월: "Monday", 화: "Tuesday", 수: "Wednesday", 목: "Thursday", 금: "Friday", 토: "Saturday" }[w]; }],
     [/(\d{4})년/g, "$1"],
     [/(\d{1,2})월(?![가-힣])/g, function (m, mo) { return +mo >= 1 && +mo <= 12 ? MON[+mo - 1] : m; }],
@@ -126,6 +126,10 @@
     for (var j = 0; j < ks.length; j++) {
       var k = ks[j], v = o[k];
       if (k === "original_title" && typeof v === "string" && v && !H.test(v) && !("title_en" in o) && "title_ko" in o) o.title_ko = v;   // 영어 원문 제목
+      if (/_ko$/.test(k) && !((k.slice(0, -3) + "_en") in o)) {   // name/name_ko, title/title_ko: 원문이 영어면 원문을 씀(중국어 등은 그대로)
+        var orig = o[k.slice(0, -3)];
+        if (typeof orig === "string" && orig && !H.test(orig) && !/[\u3040-\u30ff\u4e00-\u9fff]/.test(orig) && /[A-Za-z]/.test(orig)) o[k] = orig;
+      }
       if (/_en$/.test(k) && v != null && v !== "" && !(Array.isArray(v) && !v.length)) {
         var base = k.slice(0, -3);
         if (base in o) o[base] = v;
@@ -173,7 +177,7 @@
     if (slots.length) slots.forEach(function (s) { if (!s.querySelector(".i18n-btn")) s.appendChild(button()); });
     else if (!document.querySelector(".i18n-btn.float")) { var b = button(); b.classList.add("float"); document.body.appendChild(b); }
   }
-  var css = ".i18n-btn{font:inherit;font-size:.75rem;font-weight:700;letter-spacing:.02em;border:1px solid currentColor;border-radius:999px;padding:3px 10px;background:transparent;color:inherit;opacity:.85;cursor:pointer;line-height:1.4;min-height:28px}.i18n-btn:hover{opacity:1}.i18n-btn.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:9999;background:var(--surface,#fff);color:var(--text,#111)}";
+  var css = ".i18n-btn{font:inherit;font-size:.75rem;font-weight:700;letter-spacing:.02em;border:1px solid currentColor;border-radius:999px;padding:3px 10px;background:transparent;color:inherit;opacity:.85;cursor:pointer;line-height:1.4;min-height:28px}.i18n-btn:hover{opacity:1}html[lang=en] th,html[lang=en] td{overflow-wrap:anywhere}.i18n-btn.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px));z-index:9999;background:var(--surface,#fff);color:var(--text,#111)}";
 
   function start() {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
