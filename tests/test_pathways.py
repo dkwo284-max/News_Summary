@@ -15,7 +15,13 @@ LINES = {"smc": ["After you submit your EOI, we will tell you immediately whethe
                  "Check if you have enough points. You need 6 points in total.",
                  "You must submit your visa application within 4 months of receiving your ITA.",
                  "You must apply under the SMC pathway that you have been invited for.",
-                 "You must come to New Zealand within 12 months of the date your visa is issued, if you applied outside."],
+                 "You must come to New Zealand within 12 months of the date your visa is issued, if you applied outside.",
+                 "When you submit your expression of interest (EOI) you do not need to provide any documents, but you will need to provide details.",
+                 "Ensure police certificates are less than 6 months old (from the issue date) when you submit your application.",
+                 "Medical evidence must be less than 3 months old when you submit your application.",
+                 "English language test results cannot be more than 2 years old (from the issue date) when you submit your application.",
+                 "Provide certified English translations for any documents not in English.",
+                 "Provide a completed declaration form if someone is submitting the application on your behalf, or if there are dependents (including your partner) that are aged 18 years or older included in your application."],
          "greenlist": ["Search the Green List to see if your role is Tier 1 for a Straight to Residence Visa or Tier 2 for a Work to Residence Visa, and what qualifications, registration or experience you need to apply."]}
 
 
