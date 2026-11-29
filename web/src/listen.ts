@@ -212,7 +212,8 @@ function trackChunks(i: number, moving: boolean): { list: string[]; cue: boolean
   // 앵커 대본: 소식이 바뀔 때 '다음 소식입니다'(이미 '먼저 …/이어서 …'로 시작하면 생략)
   const lead = isSeg && t.seg && t.readTitle === false && !/^(먼저|이어서|First|Now|Next)/.test(t.text.trim()) ? (EN ? "Next story." : "다음 소식입니다.") : "";
   const list = [lead, t.readTitle === false ? "" : speakable(t.title), ...splitChunks(t.text)].filter(Boolean);
-  return { list: EN ? list.map(T) : list, cue: isSeg && !!t.seg };   // 영어 화면: 화면 문구 사전으로 바꿔 영어 목소리로
+  // 영어 화면: 사전으로 바꾼 뒤에도 한글이 남은 문장은 읽지 않음(영어 목소리로 한국어가 섞여 나오지 않게)
+  return { list: EN ? list.map(T).filter((c) => !/[가-힣]/.test(c)) : list, cue: isSeg && !!t.seg };
 }
 function loadTrack(i: number, moving = false): void {
   ti = Math.max(0, Math.min(tracks.length - 1, i));
@@ -349,6 +350,11 @@ export function startListening(list: Track[], name = "데일리 브리프 듣기
   if (!canListen() || !list.length) return;
   tracks = list.filter((t) => t.text || t.title);
   album = name;
+  if (EN) {   // 읽을 영어 문장이 하나도 없는 항목은 목록에서 뺌
+    const keep = tracks.filter((_, i) => trackChunks(i, false).list.length > 0);
+    tracks = keep;
+    if (!tracks.length) return;
+  }
   if (audio) closePlayer();   // 음성 파일 재생 중이었으면 정리
   ensureBar();
   bar!.classList.remove("lp-file");

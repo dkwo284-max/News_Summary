@@ -71,8 +71,30 @@ type Row = { it: Item; key: SectionKey; tab: string };
 const ORD = ["첫 번째", "두 번째", "세 번째"];
 /** 듣는 브리핑 재생 목록: 인사·날씨·환율 → 이민 알림 → 오늘 핵심 3 → 내게 영향 큰 소식 → 탭 순서대로 탭별 브리핑 */
 /** 팟캐스트 재생 목록: 대본(brief.podcast)이 있으면 그대로, 없으면(옛 브리핑) 오클랜드·뉴질랜드 기사 요약으로 */
+const HANGUL = /[가-힣]/;
+const isEN = (): boolean => !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
+/** 영어 화면용 5분 듣기: 영어 대본이 아직 없으면 기사 영어판(없으면 영어 원제목)으로만 만든다 — 한국어 문장은 넣지 않음 */
+function podcastTracksEn(brief: Brief): Track[] {
+  const lv: Record<string, number> = { high: 3, medium: 2, low: 1, none: 0 };
+  const en = (it: Item) => { const t = !HANGUL.test(it.title_ko || "") ? it.title_ko : (it.original_title && !HANGUL.test(it.original_title) ? it.original_title : "");
+    const sum = ((it as Item & { summary_en?: string[] }).summary_en || (it.summary_ko || []).filter((x) => !HANGUL.test(x))).slice(0, 2);
+    return t ? { t, sum } : null; };
+  const pick = (pre: string) => Object.entries(brief.sections).filter(([k]) => k.startsWith(pre) && k !== "nz_immigration" && k !== "nz_national" && k !== "nz_auckland")
+    .flatMap(([, s]) => s.items.filter((it) => !it.carried_from && en(it))).sort((a, b) => (b.importance + (lv[b.impact?.level ?? "none"] ?? 0) * 1.5) - (a.importance + (lv[a.impact?.level ?? "none"] ?? 0) * 1.5)).slice(0, 4);
+  const akl = pick("akl_"), nz = pick("nz_").filter((x) => !akl.includes(x));
+  if (!akl.length && !nz.length) return [];
+  const d = new Date(brief.date + "T12:00:00Z");
+  const MON = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const seg = (it: Item, region: string, first: boolean) => { const e = en(it)!;
+    return { title: `${region} · ${e.t}`, text: `${first ? (region === "Auckland" ? "First, news from Auckland. " : "Now to news from around New Zealand. ") : ""}${e.t}. ${e.sum.join(" ")}`, readTitle: false, seg: true }; };
+  return [{ title: "Start of today's briefing", text: `${MON[d.getUTCMonth()]} ${d.getUTCDate()}. Here's today's top news from Auckland and New Zealand.`, readTitle: false },
+    ...akl.map((it, i) => seg(it, "Auckland", i === 0)), ...nz.map((it, i) => seg(it, "New Zealand", i === 0)),
+    { title: "Wrap-up", text: "That's all for today's briefing. Have a great day.", readTitle: false, seg: false }];
+}
+
 export function podcastTracks(brief: Brief): Track[] {
   const pc = brief.podcast;
+  if (isEN() && !(pc && (pc as unknown as { intro_en?: string }).intro_en)) return podcastTracksEn(brief);   // 영어 대본 없음 → 영어판 기사로
   if (pc && pc.segments?.length) return [{ title: "오늘의 브리핑 시작", text: pc.intro, readTitle: false },
     ...pc.segments.map((s) => ({ title: `${s.region === "akl" ? "오클랜드" : "뉴질랜드"} · ${s.title}`, text: s.text, readTitle: false, seg: true })),
     { title: "마무리", text: pc.outro, readTitle: false, seg: false }];
