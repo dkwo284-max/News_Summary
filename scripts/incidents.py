@@ -195,6 +195,10 @@ def _entry(it: dict, day: str, inc: dict) -> dict:
             "url": (it.get("sources") or [{}])[0].get("url", ""),
             "summary": (it.get("summary_ko") or [""])[0][:120],
             "severity": inc["severity"], "crime": inc.get("crime", ""),
+            # 영어 화면용 (있을 때만)
+            **({"title_en": it["title_en"]} if it.get("title_en") else {}),
+            **({"summary_en": [(it.get("summary_en") or [""])[0][:160]]} if it.get("summary_en") else {}),
+            **({"crime_en": inc["crime_en"]} if inc.get("crime_en") else {}),
             "location": inc.get("location", ""), "suburb": inc.get("suburb", ""),
             **({"precision": inc["precision"], "region": inc.get("region", "")} if inc.get("precision") in PRECISION else {})}
 

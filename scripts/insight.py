@@ -32,6 +32,11 @@ SCHEMA = {
                     "reason": {"type": "string"},
                     "actions": {"type": "array", "items": {"type": "string"}},
                     "watch": {"type": "string"},
+                    "reason_en": {"type": "string"},
+                    "actions_en": {"type": "array", "items": {"type": "string"}},
+                    "watch_en": {"type": "string"},
+                    "changed_en": {"type": "string"},
+                    "crime_en": {"type": "string"},
                     "same_issue": {"type": "array", "items": {"type": "string"}},
                     "changed": {"type": "string"},
                     "severity": {"type": "string"},
@@ -40,7 +45,8 @@ SCHEMA = {
                     "suburb": {"type": "string"},
                 },
                 "required": ["id", "impact", "reason", "actions", "watch", "same_issue", "changed",
-                             "severity", "crime", "location", "suburb"],
+                             "severity", "crime", "location", "suburb",
+                             "reason_en", "actions_en", "watch_en", "changed_en", "crime_en"],
                 "additionalProperties": False,
             },
         }
@@ -79,6 +85,9 @@ def _system(cfg: dict) -> str:
 - suburb: 기사에 근거해 그 장소의 오클랜드 동네 이름 하나를 영어로(예: "Auckland Central", "Devonport", "Manurewa"). 기사에 없으면 추측하지 말고 "".
 그 외 기사는 severity·crime·location·suburb 모두 "".
 
+영어판(앱의 English 화면용): reason_en·actions_en·watch_en·changed_en·crime_en 은 각각 reason·actions·watch·changed·crime 과 같은 내용의
+자연스러운 영어(각 120자 이내, actions_en 은 actions 와 같은 개수·순서). 원래 항목이 비어 있으면 영어판도 비웁니다.
+
 사실은 주어진 기사 정보 안에서만. 날짜·수치를 지어내지 말고, 법률·투자 조언을 단정하지 마세요. 모든 id 에 대해 한 번씩 반환하세요."""
 
 
@@ -98,7 +107,7 @@ def load_history(data_dir: Path, today: str, days: int = 30) -> list[dict]:
             for it in sec.get("items", []):
                 if it.get("carried_from") or it["id"] in seen:
                     continue
-                seen[it["id"]] = {"id": it["id"], "date": d, "section": key, "title_ko": it["title_ko"],
+                seen[it["id"]] = {"id": it["id"], "date": d, "section": key, "title_ko": it["title_ko"], "title_en": it.get("title_en", ""),
                                   "original_title": it.get("original_title", ""),
                                   "url": (it.get("sources") or [{}])[0].get("url", ""),
                                   "timeline": it.get("timeline", [])}
@@ -128,12 +137,13 @@ def build_timeline(confirmed: list[dict]) -> list[dict]:
     """확인된 지난 기사 + 그 기사들의 흐름을 합쳐 날짜순 (같은 기사·같은 제목 한 번만)."""
     rows: dict[str, dict] = {}
     for h in confirmed:
-        for t in [*h.get("timeline", []), {"date": h["date"], "title_ko": h["title_ko"], "url": h["url"], "id": h["id"]}]:
+        for t in [*h.get("timeline", []), {"date": h["date"], "title_ko": h["title_ko"], "title_en": h.get("title_en", ""), "url": h["url"], "id": h["id"]}]:
             k = t.get("id") or t["title_ko"]
             if k not in rows or t["date"] < rows[k]["date"]:
                 rows[k] = t
     out = sorted(rows.values(), key=lambda t: t["date"])
-    return [{"date": t["date"], "title_ko": t["title_ko"], "url": t.get("url", ""), "id": t.get("id", "")} for t in out][-8:]
+    return [{"date": t["date"], "title_ko": t["title_ko"], **({"title_en": t["title_en"]} if t.get("title_en") else {}),
+             "url": t.get("url", ""), "id": t.get("id", "")} for t in out][-8:]
 
 
 # ── 요청 ──────────────────────────────────────────────────
@@ -213,6 +223,10 @@ def attach_insights(sections: dict, chosen: dict[str, list[Article]], cfg: dict,
                     "actions": [a.strip()[:80] for a in row.get("actions", []) if a.strip()][:2] if level != "none" else [],
                     "watch": row.get("watch", "").strip()[:80] if level != "none" else "",
                 }
+                en = {"reason_en": (row.get("reason_en") or "").strip()[:160],
+                      "actions_en": [a.strip()[:120] for a in row.get("actions_en") or [] if a.strip()][:2] if level != "none" else [],
+                      "watch_en": (row.get("watch_en") or "").strip()[:120] if level != "none" else ""}
+                it["impact"].update({k: v for k, v in en.items() if v})
                 n_imp += 1
             sev = (row.get("severity") or "").strip().lower()
             if it["id"] in akl_ids:
@@ -223,6 +237,7 @@ def attach_insights(sections: dict, chosen: dict[str, list[Article]], cfg: dict,
                     log.info("region wording not in source, reverted: %s", it["id"])
                 if sev in SEVERITIES:
                     it["incident"] = verify_place({"severity": sev, "crime": row.get("crime", "").strip()[:30],
+                                                   **({"crime_en": row["crime_en"].strip()[:40]} if (row.get("crime_en") or "").strip() else {}),
                                                    "location": (row.get("location") or "").strip()[:100], "suburb": (row.get("suburb") or "").strip()[:40]}, src)
             ok = {c["id"] for c in cands}
             confirmed = [c for c in cands if c["id"] in set(row.get("same_issue", [])) & ok]
@@ -230,6 +245,8 @@ def attach_insights(sections: dict, chosen: dict[str, list[Article]], cfg: dict,
                 it["timeline"] = build_timeline(confirmed)
                 if row.get("changed", "").strip():
                     it["changed"] = row["changed"].strip()[:120]
+                    if (row.get("changed_en") or "").strip():
+                        it["changed_en"] = row["changed_en"].strip()[:160]
                 n_tl += 1
     log.info("insights: impact %d, timeline %d (of %d targets)", n_imp, n_tl, len(targets))
     return n_imp + n_tl
