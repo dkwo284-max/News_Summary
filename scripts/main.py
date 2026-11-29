@@ -56,7 +56,10 @@ def build_alerts(sections: dict, extras: dict, cfg: dict) -> list[dict]:
     from processing import processing_alerts
     from smc import smc_alerts
 
-    alerts = processing_alerts(extras.get("processing_times") or {}) + inz_alerts(extras.get("inz_watch")) + smc_alerts(extras.get("smc_watch"))
+    from pathways import pathways_alerts
+
+    alerts = (processing_alerts(extras.get("processing_times") or {}) + inz_alerts(extras.get("inz_watch")) + smc_alerts(extras.get("smc_watch"))
+              + pathways_alerts(extras.get("pathways_watch")))
     min_radar = int(cfg.get("profile", {}).get("alert_radar_score", 9))
     for it in sections.get("nz_immigration", {}).get("items", []):
         if it.get("radar", 0) >= min_radar:
@@ -131,6 +134,14 @@ def update_processing_only(cfg: dict, data_dir: Path) -> int:
             brief["extras"]["inz_watch"] = iw
     except Exception as e:  # noqa: BLE001
         log.warning("inz watch failed: %s", e)
+    try:
+        from pathways import update_pathways
+
+        pw = update_pathways(cfg, data_dir, brief["date"], brief["extras"].get("processing_times"))
+        if pw:
+            brief["extras"]["pathways_watch"] = pw
+    except Exception as e:  # noqa: BLE001
+        log.warning("pathways failed: %s", e)
     body = json.dumps(finite(brief), ensure_ascii=False, indent=1, allow_nan=False)
     latest.write_text(body, encoding="utf-8")
     (data_dir / f"{brief['date']}.json").write_text(body, encoding="utf-8")
@@ -424,6 +435,13 @@ def main(argv: list[str] | None = None) -> int:
                 extras["inz_watch"] = update_inz_watch(cfg, out_dir, local_now.date().isoformat(), extras.get("processing_times"), llm)
             except Exception as e:  # noqa: BLE001
                 log.warning("inz watch failed: %s", e)
+            # 영주권 경로 비교(SMC·그린리스트 1·2단계): 처리 기간 차이·핵심 규정 문장·그린리스트 직종 목록 변화 누적 (AI 없음)
+            try:
+                from pathways import update_pathways
+
+                extras["pathways_watch"] = update_pathways(cfg, out_dir, local_now.date().isoformat(), extras.get("processing_times"))
+            except Exception as e:  # noqa: BLE001
+                log.warning("pathways failed: %s", e)
         # 동네 비교: 시세 렌트·평균 집값 (주 1회 갱신, 별도 파일 areas.json)
         if not args.dry_run:
             try:

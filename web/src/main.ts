@@ -733,6 +733,13 @@ function renderMain(): void {
       }).catch(() => undefined);
       const board = processingBoard();
       if (board) main.append(board);
+      // 🧭 영주권 경로 비교(SMC 6점·그린리스트 1·2단계): 처리 기간 막대·추이·흐름·규정 체크·변경 이력 (AI 없음)
+      const pwslot = h("div", {});
+      main.append(pwslot);
+      const cur4 = brief;
+      void Promise.all([getJSON<import("./pathways").Pathways>("./data/pathways.json"),
+        getJSON<Record<string, { date: string; p50: string; p90: string }[]>>("./data/processing-history.json").catch(() => null), import("./pathways")])
+        .then(([d, hist, m]) => { if (pwslot.isConnected && brief === cur4) pwslot.replaceChildren(m.pathwaysCard(h, d, hist)); }).catch(() => undefined);
       // 숙련 이민(SMC) 한눈에: INZ 공식 원문 요건·임금 기준·점수표·변경 기록 (매일 아침 확인, AI 없음)
       const sslot = h("div", {});
       main.append(sslot);
