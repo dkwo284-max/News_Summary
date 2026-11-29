@@ -5,7 +5,7 @@ from array import array
 
 import pytest
 
-import scripts.podcast_audio as pa
+import podcast_audio as pa
 
 BRIEF = {"date": "2026-11-29", "podcast": {
     "intro": "11월 29일 아침 브리핑입니다.",
