@@ -89,6 +89,54 @@
    "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
   },
   {
+   "id": "docs_eoi",
+   "src": "smc",
+   "ko": "EOI 때는 서류를 올리지 않고 정보만 적어요. 증빙은 초청 뒤 본 신청 때.",
+   "ok": true,
+   "quote": "When you submit your expression of interest (EOI) you do not need to provide any documents, but you will need to provide details about how you, and anyone you are including, meet the requirements.",
+   "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+  },
+  {
+   "id": "docs_police",
+   "src": "smc",
+   "ko": "범죄경력증명(17세 이상)은 제출 때 발급 6개월 이내.",
+   "ok": true,
+   "quote": "Ensure police certificates are less than 6 months old (from the issue date) when you submit your application.",
+   "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+  },
+  {
+   "id": "docs_medical",
+   "src": "smc",
+   "ko": "건강검진·X-ray는 신청 전에 받고, 제출 때 3개월 이내.",
+   "ok": true,
+   "quote": "Medical evidence must be less than 3 months old when you submit your application.",
+   "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+  },
+  {
+   "id": "docs_english",
+   "src": "smc",
+   "ko": "영어 시험 결과는 제출 때 2년 이내(예약 증빙 불가). NZ 레벨 7+ 학위는 학위증으로 증빙.",
+   "ok": true,
+   "quote": "English language test results cannot be more than 2 years old (from the issue date) when you submit your application. You cannot provide evidence of a future booking.",
+   "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+  },
+  {
+   "id": "docs_translate",
+   "src": "smc",
+   "ko": "영어가 아닌 서류는 공인 번역본 + 원본 사본.",
+   "ok": true,
+   "quote": "Provide certified English translations for any documents not in English.",
+   "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+  },
+  {
+   "id": "docs_decl",
+   "src": "smc",
+   "ko": "18세 이상 가족(배우자 등)을 포함하면 신고서 INZ 1242 제출.",
+   "ok": true,
+   "quote": "Provide a completed declaration form if someone is submitting the application on your behalf, or if there are dependents (including your partner) that are aged 18 years or older included in your application.",
+   "url": "https://www.immigration.govt.nz/visas/skilled-migrant-category-resident-visa/"
+  },
+  {
    "id": "gl_tiers",
    "src": "greenlist",
    "ko": "그린리스트 1단계는 바로 거주비자(Straight to Residence), 2단계는 취업 후 거주비자(Work to Residence).",
