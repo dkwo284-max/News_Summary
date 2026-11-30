@@ -1,739 +1,619 @@
 {
- "date": "2026-11-30",
- "generated_at": "2026-11-30T03:08:11+13:00",
+ "date": "2026-12-01",
+ "generated_at": "2026-12-01T03:17:16+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
    "label": "사회",
-   "briefing": "법무부 장관 취임과 철도노조 준법투쟁, 노후 아파트 화재 등 사회 현안이 이어졌습니다.",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
    "items": [
     {
-     "id": "344fcea160a2",
-     "title_ko": "이용철 법무부 장관 취임 … 새 형사사법체계 안착 최우선",
+     "id": "f2165b1f730c",
+     "title_ko": "법관대표들 \"재판독립 뿌리째 흔드는 부당한 탄핵 반대\"(종합2보)",
      "summary_ko": [
-      "이재명 대통령이 27일 이용철 법무부 장관 임명안을 재가하며 3개월여의 수장 공백이 해소되었다.",
-      "신임 장관은 1989년 사법시험 합격 후 민변과 청와대 비서관 등을 지낸 법조인 출신이다.",
-      "취임 후 공소청 출범 여파 속에서 18만 건이 넘는 미제 사건 처리 등 산적한 과제를 해결할 전망이다."
+      "전국법관대표회의가 조희대 대법원장 탄핵 추진에 반대하는 입장을 표명하자 여야가 정면으로 맞붙었다.",
+      "더불어민주당은 이를 ‘조희대 방탄’으로 규정하며 사법부를 강하게 비판한 반면 국민.."
      ],
-     "tags": [
-      "정치",
-      "사회"
-     ],
-     "importance": 8,
+     "tags": [],
+     "importance": 9,
      "sources": [
       {
-       "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/society/12221139"
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261130170052004"
       },
       {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129037251004"
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/politics/12222014"
       },
       {
        "name": "조선일보",
-       "url": "https://www.chosun.com/national/court_law/2026/11/29/CHT67DLATVBSJKXSRW4TSHVQLA/"
-      }
-     ],
-     "original_title": "이용철 법무부 장관 30일 취임 … \"새 형사사법체계 안착 최우선\"",
-     "published_at": "2026-11-29T08:25+00:00",
-     "figure": {
-      "v": "18만 건",
-      "l": "미제 사건"
-     }
-    },
-    {
-     "id": "b3d3a8356ecc",
-     "title_ko": "여당, 정년 2037년까지 65살로 늘리고 1년 재고용 병행 추진",
-     "summary_ko": [
-      "여당이 정년을 2037년까지 65살로 단계적 연장하고 1년 재고용을 병행하는 방안을 추진한다.",
-      "초고령화 사회 진입에 따른 고령층 고용 안정과 계속고용 제도의 필요성에 기반한다.",
-      "향후 노사 간 의견 조율과 입법 과정을 거쳐 노동시장 전반에 큰 영향을 미칠 전망이다."
-     ],
-     "tags": [
-      "고용",
-      "정치",
-      "사회"
-     ],
-     "importance": 8,
-     "sources": [
+       "url": "https://www.chosun.com/national/court_law/2026/11/30/243XL4OOCZBOHB54727VOLYWXE/"
+      },
       {
        "name": "한겨레",
-       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFA5MGcyaHNpTkpWanNTb2pLWnNFVnNrdmRldlRUSU55YWZSalJEVHlSeXR0aG42VGFKamJ3ZUcwS3RqTnNmUzlvMkI0VmJRVGROQmNMT1VMV3R1OUJIS29tVUFUYmQ?oc=5"
+       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFAtS09yV2N3T2JxX3UtRmVqQjJxazZISzNRbXZxVWJYc1pQZVlUbmJ2R1dTRzlEbXdFeUE5WElUd0NRWGxJRU9MREVLa2R2bnZQYXN2T2x4ODVrN0x6SjhQZ2RGU3lsMllkeVN6LXJveG92QQ?oc=5"
       }
      ],
-     "original_title": "여당, 정년 2037년까지 65살로 늘리고 ‘1년 재고용’ 병행 추진",
-     "published_at": "2026-11-29T12:44+00:00",
-     "figure": {
-      "v": "2037년",
-      "l": "정년 연장 목표"
-     }
+     "original_title": "법관대표들 \"재판독립 뿌리째 흔드는 부당한 탄핵 반대\"(종합2보)",
+     "published_at": "2026-11-30T13:15+00:00"
     },
     {
-     "id": "6a54548bdf67",
-     "title_ko": "이 대통령 핵심지 부동산 하락 언급 및 공공기관 이전 추진",
+     "id": "760d039fb461",
+     "title_ko": "'조작기소 특검' 이임성",
      "summary_ko": [
-      "이재명 대통령이 핵심 지역 부동산 가격이 놀라울 정도로 하락하고 있다고 밝혔다.",
-      "주택 시장의 하락세와 함께 매물 증가 및 거래량 감소 현상이 나타나고 있다.",
-      "향후 공공기관 지역 이전과 전월세 대책 등 주거 안정을 위한 후속 조치가 이어질 전망이다."
+      "이재명 대통령이 30일 이른바 '조작기소 특검'에 더불어민주당이 추천한 이임성 변호사(64·사법연수원 21기·사진)를 임명했다.",
+      "이 대통령 관련 사건의 수사·기소 과정이 주요 수사.."
      ],
-     "tags": [
-      "부동산",
-      "정치"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "경향신문",
-       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9SOG5yREJVUGhpNUJYSk44S0l1UFhmSzU2Vk1XYXdQUUhPM1pCSGNLbExFcFBQdWlLTk5GdzBDcnRNbTNKVUxBNkYyV0stSEo5ZlhFSjlKNndaZ9IBX0FVX3lxTE5NbTA2VllPcExzOGZzblIxcXJZSHhhMnBKVmZIVnAtem02aHFGem4zS3g5QW93NkRmamNqelpTcUFHR1FmaDgxWU5tYlNGTG9URjNmV2x4cXZYdVFRN2s4?oc=5"
-      }
-     ],
-     "original_title": "이 대통령 “핵심지 부동산 놀라울 정도로 떨어져···욕먹더라도 공공기관 지역 몰아 보낼 것”",
-     "published_at": "2026-11-29T10:53+00:00"
-    },
-    {
-     "id": "9bff63ec494d",
-     "title_ko": "철도노조 준법투쟁 나흘째…광역전철 지연 발생",
-     "summary_ko": [
-      "철도노조의 준법투쟁이 나흘째 이어지면서 수도권 광역전철 운행에 차질이 빚어졌다.",
-      "코레일 집계에 따르면 다수의 광역전철과 일부 일반열차가 지연 운행되었다.",
-      "투쟁이 평일 출근길까지 이어질 경우 시민들의 대중교통 이용 불편이 가중될 우려가 있다."
-     ],
-     "tags": [
-      "교통",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129050400063"
-      },
-      {
-       "name": "연합뉴스TV",
-       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9QR2pRajJBb1EtRVY4c1hSQVBIdTFlQVI3VjB0VzVHaGh4SFhxOS1lQjNTUEhCM3JMM3d5d2gwUnROLTlLdWRUSlp1cVpxUXpmNEFIZGtBSFRzTXYtcHUtNmx2d1VpcTA?oc=5"
-      }
-     ],
-     "original_title": "철도노조 준법투쟁 나흘째…광역전철 157대 20분 이상 지연",
-     "published_at": "2026-11-29T10:34+00:00",
-     "figure": {
-      "v": "157대",
-      "l": "지연 광역전철"
-     }
-    },
-    {
-     "id": "e90b38fb17d4",
-     "title_ko": "대치동 노후 아파트 화재로 사상자 발생…스프링클러 부재",
-     "summary_ko": [
-      "서울 강남구 대치동의 노후 아파트에서 화재가 발생해 70대 노부부가 숨지는 사고가 발생했다.",
-      "해당 아파트는 1983년 준공되어 스프링클러 설치 의무 대상에서 제외된 곳이었다.",
-      "반복되는 노후 아파트 화재로 인해 소방 안전 사각지대 해소 대책 마련이 시급하다."
-     ],
-     "tags": [
-      "사건사고",
-      "사회",
-      "부동산"
-     ],
-     "importance": 7,
+     "tags": [],
+     "importance": 9,
      "sources": [
       {
        "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/society/12221232"
-      }
-     ],
-     "original_title": "수십억 대치동 아파트에 스프링클러 없었다…비극 부른 노후아파트",
-     "published_at": "2026-11-29T13:55+00:00",
-     "figure": {
-      "v": "1983년",
-      "l": "아파트 준공 연도"
-     }
-    }
-   ]
-  },
-  "kr_economy": {
-   "label": "경제",
-   "briefing": "정부와 금융권이 자본시장 개혁, 증안펀드 투입, 간병보험 개편 등 전방위적 대응에 나섰습니다.",
-   "items": [
-    {
-     "id": "02a7ed6126f0",
-     "title_ko": "이재명 대통령, 자본시장개혁위 단독 위원장에 김용범 지명",
-     "summary_ko": [
-      "이재명 대통령은 29일 자본시장 개혁위원회 위원장에 김용범 메리츠금융지주 부회장을 임명하겠다고 밝혔습니다.",
-      "이번 인선은 단독 위원장 체제로 전권과 인사권까지 부여하는 막강한 권한을 갖는 것이 특징입니다.",
-      "정부는 이를 통해 자본시장 체질 개선과 강도 높은 개혁 조치를 본격적으로 추진할 전망입니다."
-     ],
-     "tags": [
-      "경제",
-      "정치",
-      "증시"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/economy/economy_general/2026/11/29/GVQTMOJYMY2GCMRTMQYTMNZTMQ/"
-      },
-      {
-       "name": "Chosunbiz",
-       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSmwxSEZXemptZ0RBM0RIbjRBTDN0T0ZiUzR1WlRoeXJ1Y0txamtScThOZXRkOVJOcUZaX2VYX0V5Y2NPZGtrYXVKM0F4S1FQRldHVG1iY2FHanRKVmZkVmUxWGRpWGQ4OHNmdmx4Z0t3S1dDUVhwSlJjdDZNSkVYZ3diTHc3eVlsUUJ1THlCczNlbWhmeUxXUEdB0gGuAUFVX3lxTE4yd2Z3RFJaSkJZUTlLRUtKZS1xZnUwbkJnWWRWTVBySl9kVVk3VVh4LWNid2RQQ2llTkg4RWVsdlk5VDhxd2JmZ2NQdUpwdl84WF9qczlpV1BSWi1aMFZjajhBZ053VnlNemU2ZVotcnhETUd0NGVVUjM4d0djeHUyR3g1SmEtM0VNUkZpeTcteDlPZFRPczZ0NDdDeEpHX3dtbW9fNTFtelg0Q0Npdw?oc=5"
-      },
-      {
-       "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/economy/12221115"
-      }
-     ],
-     "original_title": "李 “자본시장개혁위 ‘단독 위원장’에 김용범... 인사 권한까지 주겠다”",
-     "published_at": "2026-11-29T09:00+00:00"
-    },
-    {
-     "id": "526dcaa1ca8a",
-     "title_ko": "금융권, 10조원대 증안펀드 자금 납입 결정 및 규모 확대 검토",
-     "summary_ko": [
-      "금융권이 기존에 출자를 약정한 10조7600억원 규모의 증권시장안정펀드 자금을 실제 납입하기로 뜻을 모았습니다.",
-      "코로나19 당시 마련된 펀드의 가동 요건을 재검토하고 주요 금융지주를 중심으로 20조원대 확대 방안도 논의 중입니다.",
-      "이번 조치를 통해 증시 급락에 선제적으로 대응하고 시장 안정성을 높일 수 있을 것으로 기대됩니다."
-     ],
-     "tags": [
-      "경제",
-      "증시"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/economy/stock-finance/2026/11/29/GQ4WEMZVGEYDKZBXGZSDQZDCGU/"
-      },
-      {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129053400002"
-      },
-      {
-       "name": "연합인포맥스",
-       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1OSHpnZzY0VVl1OWRaS3RwdlU5Si1HNi1pR1JXMmxVQzgyM3FYeGtzYWtLajBSSlMtdHprMWtCbWZRRHdTN081aUFSWnZWTy10RlF6V2NLS0NzN21tYWY0eU9TSFRNMUowQm1uc01rRHA?oc=5"
-      }
-     ],
-     "original_title": "금융권, 10조원대 증안펀드 자금 납입 결정…20조원 확대도 검토",
-     "published_at": "2026-11-29T11:08+00:00",
-     "figure": {
-      "v": "10조7600억원",
-      "l": "증안펀드 출자 약정금"
-     }
-    },
-    {
-     "id": "62811437fe1e",
-     "title_ko": "이 대통령 \"부동산 폭탄 돌리기\"…급락 대비 공공매입 검토",
-     "summary_ko": [
-      "이재명 대통령이 부동산 시장의 과열과 위험성을 지적하며 폭탄 돌리기에 비유했습니다.",
-      "시장의 급격한 하락세에 대비해 공공매입 등 정책적 대안을 검토하고 있습니다.",
-      "향후 부동산 시장의 충격을 완화하고 주거 안정을 도모하는 방향으로 정책이 전개될 전망입니다."
-     ],
-     "tags": [
-      "부동산",
-      "경제"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "JTBC",
-       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1zZk02UlBTZTh5Tl9JTHFwMExZNmd2UXVIM2pvRXRIaVVxc0JyR3ZGdVVtU1hiTDVLVy0teUtCbXE2X2RwdG1MY3Q0Wk9BN3NqbEdReQ?oc=5"
-      }
-     ],
-     "original_title": "이 대통령 \"부동산 폭탄 돌리기\"…급락 대비 공공매입 검토",
-     "published_at": "2026-11-29T09:37+00:00"
-    },
-    {
-     "id": "e60705f70c2c",
-     "title_ko": "과잉보상 논란 간병인보험, 쓴 만큼 받는 실손형 전환 추진",
-     "summary_ko": [
-      "금융당국과 보험업계가 간병보험의 '간병인사용일당' 특약을 실제 지출한 간병비 기준의 실손보상으로 바꿉니다.",
-      "현행 정액형 구조가 과잉보상과 불필요한 입원을 유발한다는 지적에 따라 TF를 구성해 개선안을 마련 중입니다.",
-      "내년 요양병원 간병비 건강보험 시범사업과 맞물려 소비자 부담 완화와 보험료 거품 제거에 기여할 것으로 보입니다."
-     ],
-     "tags": [
-      "의료",
-      "경제"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/economy/12221184"
-      }
-     ],
-     "original_title": "과잉보상 논란 간병인보험 … 쓴 만큼 받는 '실손형' 전환",
-     "published_at": "2026-11-29T08:47+00:00",
-     "figure": {
-      "v": "30%",
-      "l": "요양병원 간병비 본인부담률"
-     }
-    },
-    {
-     "id": "5a117f9f6938",
-     "title_ko": "금감원, 금융상품 설계 단계부터 소비자 보호 강화",
-     "summary_ko": [
-      "금융감독원이 금융상품 설계 단계부터 소비자 보호체계가 작동하도록 표준설명자료를 배포했습니다.",
-      "홍콩 ELS 사태 등 대규모 피해 반복을 막기 위해 상품 제조 프로세스의 자율 점검과 사전 심의를 지원합니다.",
-      "이를 통해 금융회사의 불리한 상품 제조 위험을 사전에 차단하고 소비자 권익이 향상될 것으로 기대됩니다."
-     ],
-     "tags": [
-      "경제",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129001600002"
+       "url": "https://www.mk.co.kr/news/society/12222016"
       },
       {
        "name": "MBC 뉴스",
-       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBiSGs3SHNkbGY5OHVWODd3bUlicmlZa2FNWnBUNWlQZ1d4ZUJKREFSWFRWZTVjQnFQWGp4RjVkQ1NMV3ZPTGFGWHNpbm9EeXFTTDdNRkJBQWpvbU5halVLajZpMnZORlV5bjBFd2pKcl93NU9m0gF0QVVfeXFMUFpmdEUxbHhTTUNUcGxoWmhTODhNUXlfajJ2eGVVWlRHVkNUejZzR2dHVXFaM3Qwa05zel9kWFFUMXJLRGNFOUh3Ny00c0hLTnlIdzY5QTN2Z3ZlamlTUG9uOTZPVEc0azFQaUlRck9mYjVINmY?oc=5"
+       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE9vLXZYWmNhQ3JjeVVBazRJR1ZNWDFrZTcwaXQzOEhBRFplN3dJYzR5c2JzUXhlSko5SnZqa1NoWTRJX0tlb0kzN3lzcDZMM1hUamhiZkhvYUowQU93dk5VLXFzeFAwQXR5ZDB6M2VldGNzSTcxd1BSa9IBeEFVX3lxTE4zVTdpRl9iRDcyRmFqV2lGMXNKT1hNYVBhd1FqNGZDUHMwemtLQ3JScm5tc1M3Y0hTVXZDa0hnbEF6TjN0czVQQVZJQjkwQjQwN09iQlVhc09oUlRjcURCLUVseGZENjg1OXlmQlpLaXRuNDZJQlVweg?oc=5"
       }
      ],
-     "original_title": "금감원, 금융상품 설계 단계부터 소비자 보호 강화",
-     "published_at": "2026-11-29T08:43+00:00"
-    }
-   ]
-  },
-  "kr_entertainment": {
-   "label": "연예",
-   "briefing": "방송인 클라라가 갑작스러운 허리 부상으로 휠체어를 타게 된 소식을 전했습니다.",
-   "items": [
+     "original_title": "'조작기소 특검' 이임성",
+     "published_at": "2026-11-30T10:54+00:00"
+    },
     {
-     "id": "cd6f5db2c2dc",
-     "title_ko": "클라라, 갑작스러운 허리 부상으로 휠체어 탑승 소식 전해",
+     "id": "87489c8409d8",
+     "title_ko": "[속보] 공소청, ‘AI 커닝’ 세무사 수석 구속영장 청구",
      "summary_ko": [
-      "배우 겸 방송인 클라라가 갑작스러운 허리 부상을 입어 휠체어를 탄 근황을 공개했습니다.",
-      "걸을 수가 없다는 심경을 직접 전하며 팬들과 대중에게 안타까움을 자아냈습니다.",
-      "향후 건강 회복과 치료 일정에 따라 활동 재개 여부가 결정될 것으로 보입니다."
+      "인공지능(AI)을 활용해 세무사시험에서 부정행위를 저질렀다고 자수한 수석 합격자가 결국 구속 기로에 놓였다.",
+      "서울중앙지방공소청은 30일 공무집행방해 등의 혐의를 받는 세무사시험 수.."
      ],
-     "tags": [
-      "연예",
-      "방송"
-     ],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "뉴스1",
-       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE02ZmJRakdiVE0xNExHS194YkFlaWo0YTk0dzVjQjJFd2tnZk1jeUNtWW02SGN0NFFLTG1adGtiLWI3UU00WmhIZ01wdS1ldGQtTVBXNHdwRW54S1cwWGN2YzdiLVo?oc=5"
-      }
-     ],
-     "original_title": "클라라, 갑작스러운 허리 부상…휠체어 타고 \"걸을 수가 없어\"",
-     "published_at": "2026-11-29T09:47+00:00"
-    }
-   ]
-  },
-  "kr_politics": {
-   "label": "정치",
-   "briefing": "이재명 대통령의 법무장관 임명과 부동산·공공기관 이전 관련 현장 소통이 주목받았습니다.",
-   "items": [
-    {
-     "id": "4e02f828d350",
-     "title_ko": "이 대통령, 이용철 임명안 재가…법무장관 공백 3개월여만 해소",
-     "summary_ko": [
-      "이재명 대통령이 이용철 법무부 장관 임명안을 재가하며 전임 장관 이임 이후 공백이 해소되었다.",
-      "국회 법사위에서 범여권 주도로 인사청문경과보고서가 채택되었으나 야당은 강하게 반발했다.",
-      "새로운 법무부 수장이 취임함에 따라 향후 주요 현안 처리 방향에 이목이 집중된다."
-     ],
-     "tags": [
-      "정치",
-      "사회"
-     ],
+     "tags": [],
      "importance": 8,
      "sources": [
       {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129033400001"
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/society/12221995"
       },
       {
        "name": "조선일보",
-       "url": "https://www.chosun.com/politics/politics_general/2026/11/29/NZIDNK3LCBHJJFAU2I7DGD55EU/"
+       "url": "https://www.chosun.com/national/court_law/2026/11/30/VXP3ZEPKDJFGFD267BZXXQNFFM/"
+      },
+      {
+       "name": "한겨레",
+       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5DYk9WNXFkaXNUd2tTXzVXOENVWGp4aFR4bjRWUzZ0cFNzR2hMd2xZYnpkYXFLRWFhMDMwUmxtelBZSDViUkd3c0tIbVBWSkdTNUlORnY5eDk4RkJ4Y1lzMjVQYktfRzZkQVVRTHRZR2Ridw?oc=5"
       }
      ],
-     "original_title": "李대통령, 이용철 임명안 재가…법무장관 공백 3개월여만 해소",
-     "published_at": "2026-11-29T05:55+00:00",
-     "figure": {
-      "v": "3개월여",
-      "l": "장관 공백 기간"
-     }
+     "original_title": "[속보] 공소청, ‘AI 커닝’ 세무사 수석 구속영장 청구",
+     "published_at": "2026-11-30T12:02+00:00"
     },
     {
-     "id": "c30b0dcf6b8c",
-     "title_ko": "이 대통령, 기자단과 끝장 간담회 개최",
+     "id": "d475e7b10afb",
+     "title_ko": "동해안 건조특보에 강풍특보까지…‘산불 위험 급증’",
      "summary_ko": [
-      "이재명 대통령이 출입기자단과 북악산 등산 후 춘추관에서 즉석 간담회를 열었다.",
-      "부동산 시장 동향부터 정치 및 외교 현안에 이르는 다양한 주제에 대해 의견을 밝혔다.",
-      "주요 국정 현안에 대한 대통령의 직접 소통을 통해 향후 정책 방향성이 주목된다."
+      "동해안 건조특보에 강풍특보까지…‘산불 위험 급증’"
      ],
-     "tags": [
-      "정치"
-     ],
+     "tags": [],
      "importance": 8,
      "sources": [
       {
-       "name": "뉴스토마토",
-       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYdzNrQmFBb2hfTW5wSHR0ZmNfTWNVb3BBWFJFU0V5c2NHMnNpdjdGRHA5dVNYOUF5bFJ0MEV4dGxJZmxfbVV2SVRUR1AtalJFSGZhVEFFUkxpSWhCVENKVg?oc=5"
+       "name": "KBS 뉴스",
+       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBXblpKNVVBZXZPLUo5bFR4QkZNTU9JR0Q2VGlBNnlhS21Xa2lEaXF1VnBBdTBRYmRTUkdpWDVldmxZcGNfT2d1Nkt5bHpkV1hSbUdZeEsxcU5GWE5wQVA2TUlDcWt6dw?oc=5"
       }
      ],
-     "original_title": "이 대통령, 기자단과 '끝장 간담회'…부동산부터 정치·외교까지(종합)",
-     "published_at": "2026-11-29T12:00+00:00"
+     "original_title": "동해안 건조특보에 강풍특보까지…‘산불 위험 급증’",
+     "published_at": "2026-11-30T12:33+00:00"
     },
     {
-     "id": "ed721f099141",
-     "title_ko": "이 대통령 핵심지 집값 하락 언급 및 전월세 대책 준비",
+     "id": "ae8ecf1e3c6c",
+     "title_ko": "중수청, 430명 경력채용…변호사·회계사 자격 소지자 등 대상(종합)",
      "summary_ko": [
-      "이재명 대통령은 핵심 지역 집값이 놀랄 정도로 하락하고 있으며 매물도 늘고 있다고 밝혔다.",
-      "현재 일부 부동산 통계가 호가 위주로 발표되어 시장 불안감을 조성한다고 지적했다.",
-      "정부는 주택 시장 안정을 위해 공공 주택 매입 확대와 전월세 대책을 검토 중이다."
+      "중대범죄수사청(중수청)은 4∼7급 수사관 413명과 일반직 17명 등 모두 430명을 경력 채용한다고 ..."
      ],
-     "tags": [
-      "부동산",
-      "정치"
-     ],
+     "tags": [],
      "importance": 8,
      "sources": [
       {
        "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129041351001"
+       "url": "https://www.yna.co.kr/view/AKR20261130162351004"
       }
      ],
-     "original_title": "李대통령 \"핵심지 부동산 놀랄정도 떨어져…전월세 대책 준비중\"(종합)",
-     "published_at": "2026-11-29T08:53+00:00"
-    },
-    {
-     "id": "641e484a14de",
-     "title_ko": "이 대통령 “공공기관 지방 이전, 거점 중심 집중 배치”",
-     "summary_ko": [
-      "이재명 대통령이 공공기관 지방 이전을 나눠주기식이 아닌 거점 중심의 집중 배치로 추진하겠다고 밝혔다.",
-      "균형발전의 실효성을 높이기 위해 원칙에 따른 이전 원칙을 강조했다.",
-      "일각의 반발에도 불구하고 국가 경쟁력 강화를 위한 공공기관 재배치가 본격화될 전망이다."
-     ],
-     "tags": [
-      "정치",
-      "부동산"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "전북일보 인터넷신문",
-       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9hWU5hbFdSZlBVYnRTcTUyNHN4YmVvMjQ2MFdfZVB4OTJkaVhGODg1N2JXaWZpaEhrU1VGNlBOZ0gwUTc3ZmY3SHFSbFczUV9iYnlsS9IBWEFVX3lxTE1MdC1hQkZ1NmNwV204eV9UMHVUXzRIVTFYakstWl91VkZ6a1NLUmpNQVUyMFJQVEN1bC12TWFzc3ZHSm1jSHNhUGNfRDB4STFrUDBvLTRTSHU?oc=5"
-      },
-      {
-       "name": "제민일보",
-       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1XZ3NqTktBM0Y3UUlvUTJnNnhIUnFoUXBDSFFXZzZkS0lwcmtfNTNhTzRWeW12eXRiV0FDOEtySjgzREw0VU9CLW0yRFpEVWF1UHdodGsyQUZKZ3NRMTlZNWNEdUlxZHM?oc=5"
-      },
-      {
-       "name": "경남일보",
-       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kT3Rxa3VJTGtuMXpNVjRRbWFTNTZRQWpUeFZuY1NkNTAzSUUzZ0lWT1QxTkJid3Q2Z2tOeTB0WF9NczY4ai1FdjRmbUNPeURzZzFyY0JFOGxCN0NxZHVzSjN1dzlOazVqTmJJ?oc=5"
-      }
-     ],
-     "original_title": "李대통령 “공공기관 지방 이전, 나눠주기식 안 돼…거점 중심 집중 배치”",
-     "published_at": "2026-11-29T10:35+00:00"
-    },
-    {
-     "id": "5e912cb9daf5",
-     "title_ko": "한동훈, 국민의힘 제명 처분에 10개월 만에 법적 대응",
-     "summary_ko": [
-      "무소속 한동훈 의원이 국민의힘 윤리위원회의 제명 처분에 반발해 법적 대응에 나섰다.",
-      "자신에 대한 제명 처분이 조작되었다는 의혹이 제기된 것을 계기로 무효 소송을 제기했다.",
-      "당내 갈등이 법적 공방으로 이어지면서 향후 정치적 파장이 커질 것으로 보인다."
-     ],
-     "tags": [
-      "정치"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "경향신문",
-       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBMVnNtRkdDWlNxdXFONnp1aU9qeFRCa0FmQTlhNlduYU8yVmhHeWlOMHBiR0kwQUM4RWozSjM3MmFCSUY4MlVvOENSd2t3OHJxLWNZRDZycU94a0hMa29R0gFfQVVfeXFMUExWc21GR0NaU3F1cU42enVpT2p4VEJrQWZBOWE2V25hTzJWaEd5aU4wcGJHSTBBQzhFajNKMzcyYUJJRjgyVW84Q1J3a3c4cnEtY1lENnJxT3hrSExrb1E?oc=5"
-      },
-      {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261129034652001"
-      }
-     ],
-     "original_title": "“지금껏 충분히 인내…이제는 행동하겠다”…한동훈, 국힘 제명 10개월 만에 법적 대응",
-     "published_at": "2026-11-29T12:02+00:00",
-     "figure": {
-      "v": "10개월",
-      "l": "제명 경과 기간"
-     }
+     "original_title": "중수청, 430명 경력채용…변호사·회계사 자격 소지자 등 대상(종합)",
+     "published_at": "2026-11-30T12:25+00:00"
     }
-   ]
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_economy": {
+   "label": "경제",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "d06244129274",
+     "title_ko": "李, 조작기소 특검에 ‘민주당 추천’ 이임성 임명",
+     "summary_ko": [
+      "이재명 대통령은 30일 윤석열 정권 국가기관의 조작수사·조작기소 등 의혹의 진상규명을 위한 특별검사(조작기소 특검)로 더불어민주당이 추천한 이…",
+      "김성완 청와대 대변인은 이날 언론 공지를 통해 이 대통령이 이날 이 후보자에 대한 특검 임명안을 재가했다고 밝혔다.",
+      "이 특검은 향후 20일의 준비 기간 동안 최대 309명의 수사팀을 꾸린 뒤"
+     ],
+     "tags": [],
+     "importance": 9,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/economy_general/2026/11/30/GYZGEY3FGMZWCMLBGVSGMMDDMY/"
+      }
+     ],
+     "original_title": "李, 조작기소 특검에 ‘민주당 추천’ 이임성 임명",
+     "published_at": "2026-11-30T09:59+00:00"
+    },
+    {
+     "id": "939741cc4599",
+     "title_ko": "차기 KB국민은행장에 서기원 부행장…\"세대교체 방점\"(종합)",
+     "summary_ko": [
+      "차기 KB국민은행장에 서기원 경영기획그룹 부행장이 내정됐다.",
+      "30일 연합뉴스에 따르면 KB금융지주 계열사대표이사후보추천위원회(이하 대추위)는 이날 회의를 열어 서 부행장을 차기 행.."
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261130153551002"
+      },
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/economy_general/2026/11/30/SI5KBNECNJDGZKIYC3VHHIDK4Q/"
+      },
+      {
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/economy/12221867"
+      }
+     ],
+     "original_title": "차기 KB국민은행장에 서기원 부행장…\"세대교체 방점\"(종합)",
+     "published_at": "2026-11-30T10:56+00:00"
+    },
+    {
+     "id": "027bcf5e5e57",
+     "title_ko": "경제성장보다 더 불어나는 정부 지출…2030년 나랏돈 1000조 넘게 쓴다",
+     "summary_ko": [
+      "나랏돈 씀씀이 ‘눈덩이’ 우려 반도체 호황에 성장률 뛰자 기준 중위소득 인상폭 최대 생계급여 등 수급대상 늘어 고령화로 연금 지출도 커져 경기…"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/economy/12222125"
+      },
+      {
+       "name": "매일경제 마켓",
+       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5za1VlTmtEMldfM0psNWthcVo0dzFKWXBMY2Z6RGpVb3FPalJHYkNneHNGUzFFUk9GQnQ5QndlcTVYSmVKRTV0ckFhbldINEU2dEE?oc=5"
+      }
+     ],
+     "original_title": "경제성장보다 더 불어나는 정부 지출…2030년 나랏돈 1000조 넘게 쓴다",
+     "published_at": "2026-11-30T13:19+00:00"
+    },
+    {
+     "id": "b2aa4d165d54",
+     "title_ko": "수능 부정행위시 ’10년 응시 제한’ 법안… 국회 소위 통과",
+     "summary_ko": [
+      "대학수학능력시험(수능)에서 인공지능(AI)을 이용하는 등 부정행위를 하다 적발되면 응시 자격을 10년간 정지하는 법안이 국회 교육위원회 법안심…",
+      "현행 1년인 정지 기간을 10년으로 늘리는 내용이다.",
+      "국회 교육위 법안소위는 30일 이 같은 내용의 고등교육법 개정안을 의결했다."
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/economy_general/2026/11/30/MRQTSMZSGUYWCNJXMVSTEMDBGA/"
+      }
+     ],
+     "original_title": "수능 부정행위시 ’10년 응시 제한’ 법안… 국회 소위 통과",
+     "published_at": "2026-11-30T12:30+00:00"
+    },
+    {
+     "id": "1434634b622c",
+     "title_ko": "부득이한 비거주 인정 3→4년 확대…병원도 가업상속공제 대상",
+     "summary_ko": [
+      "국회 재정경제기획위원회는 30일 세제개편안을 의결하면서 여러 관심 법안을 정부안과 다르게 수정하거나 현행 제도..."
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261130170600002"
+      }
+     ],
+     "original_title": "부득이한 비거주 인정 3→4년 확대…병원도 가업상속공제 대상",
+     "published_at": "2026-11-30T11:24+00:00"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_entertainment": {
+   "label": "연예",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "1f8ff5b239c3",
+     "title_ko": "[속보] 공소청, ‘제자 성폭행 혐의’ 남경주에 징역 5년 구형",
+     "summary_ko": [
+      "제자를 성폭행한 혐의로 재판에 넘겨진 뮤지컬 배우 남경주에게 검찰이 징역 5년을 구형했다.",
+      "30일 서울중앙지법 형사합의29부(엄기표 부장판사) 심리로 열린 남경주의 피감독자간음 혐의 국민참여재판 2차 공판에서 공소청은 남경주에게 징역…"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/entertainments/music/2026/11/30/HAZTEOJQMEYTEMJUGVRDGOLDMY/"
+      },
+      {
+       "name": "연합뉴스",
+       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1yX2k2NUZxbHNWWmRxWXBJSU9EdW1kcmxhNDhsZGtZSWE1Zy1vM1Jjam9QUlFRWmc4blJzZDhvNXBoZUtMaXlENk8tVnlxOElnRGNrNElWdHJtM1XSAWBBVV95cUxOMXp2OUdTTUFnZWt4WHZWRk11OG5BRTlyUWpQZmhjdTBWanpEdk1EUDVsWWZVb3Vrbi14LWRyc2p0Qk1QeEswTk9Mb013cEJxX1Zoam9YbVpMdktHWVRJSEg?oc=5"
+      }
+     ],
+     "original_title": "[속보] 공소청, ‘제자 성폭행 혐의’ 남경주에 징역 5년 구형",
+     "published_at": "2026-11-30T11:13+00:00"
+    },
+    {
+     "id": "717fdbfb2e84",
+     "title_ko": "양홍원 측, 약물 의혹 부인…\"계속 금전 요구\" 폭로자 고소",
+     "summary_ko": [
+      "양홍원 측, 약물 의혹 부인…\"계속 금전 요구\" 폭로자 고소"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "머니투데이",
+       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFB3R3E3YlpTdm1aV2licmVGU1ljV3dfTEt4ZUFWNnhNcXFZX1JKNHp0bzFCUkpuRHhCS182RkRPZURkV2gydHlyYjVmY3E2YkhYX083c2s2YVAxWlo0U3FqSzlPbzlwVVFHdERrc09wUlNzUjjSAXhBVV95cUxOb2hJNldmdE95eWdaVGlLSXh3T1RSVWUwQ1lEX3pEcnRiempXWnBZNkdGWFJwb0pxdC1TYW9yYVYwZU04V1hqOGJFNEFNM2FlNXB1OTV6LUhZZ0hna0V1cUlRV2szNnlVczBmQkc2MldWZUVTMFFVb1I?oc=5"
+      }
+     ],
+     "original_title": "양홍원 측, 약물 의혹 부인…\"계속 금전 요구\" 폭로자 고소",
+     "published_at": "2026-11-30T10:13+00:00"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_politics": {
+   "label": "정치",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "d8eb5ea5d441",
+     "title_ko": "이임성 조작기소특검 임명…정치 논란·인력난·증거수집 '암초'",
+     "summary_ko": [
+      "30일 이임성(64·사법연수원 21기) 조작기소 특별검사가 임명됐다."
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261130167500004"
+      },
+      {
+       "name": "연합뉴스 한민족센터",
+       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE45WWlzUks4OTRlMFlCRGUxX215TGdieGNyOGpHOGNKeU0xaXN0M2JCZUoweW9MOC0zZmllSHhfZVhiRXliU2I2N1hyMjJ2aE9Wd25pVXRLX0s4TjczeE5hODZCWWJzMWJNVThIUk1ZOXdsTWNa?oc=5"
+      }
+     ],
+     "original_title": "이임성 조작기소특검 임명…정치 논란·인력난·증거수집 '암초'",
+     "published_at": "2026-11-30T10:32+00:00"
+    },
+    {
+     "id": "d126de0495b0",
+     "title_ko": "李대통령 \"모든 기관이 역량 결집해 '마약 전면전' 준비\"(종합)",
+     "summary_ko": [
+      "이재명 대통령은 30일 \"언제나 말씀드리는 것처럼 국민의 생명과 안전을 지키는 것은 국가의 제1과제\"라..."
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261130108951001"
+      },
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/politics/blue_house/2026/11/30/D5JM2RPZ6NGWBCE53N3YONCCKQ/"
+      }
+     ],
+     "original_title": "李대통령 \"모든 기관이 역량 결집해 '마약 전면전' 준비\"(종합)",
+     "published_at": "2026-11-30T10:30+00:00"
+    },
+    {
+     "id": "f30662fc9233",
+     "title_ko": "李, 본인 사건 수사할 특검에 경기 고문변호사였던 이임성 임명",
+     "summary_ko": [
+      "李, 본인 사건 수사할 특검에 경기 고문변호사였던 이임성 임명"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/politics/politics_general/2026/11/30/EQ3TC6KGWNHPFNUJAMG27VFA3M/"
+      }
+     ],
+     "original_title": "李, 본인 사건 수사할 특검에 경기 고문변호사였던 이임성 임명",
+     "published_at": "2026-11-30T09:52+00:00"
+    },
+    {
+     "id": "b96fbf5e8c04",
+     "title_ko": "재경위, 장특공제 폐지·종부세 ‘실거주 차등’ 민주당 주도로 처리",
+     "summary_ko": [
+      "재경위, 장특공제 폐지·종부세 ‘실거주 차등’ 민주당 주도로 처리"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/politics/politics_general/2026/11/30/F2DQ5AF5QJDMRBPIHCDW4SZZKQ/"
+      }
+     ],
+     "original_title": "재경위, 장특공제 폐지·종부세 ‘실거주 차등’ 민주당 주도로 처리",
+     "published_at": "2026-11-30T09:07+00:00"
+    },
+    {
+     "id": "351e34885778",
+     "title_ko": "\"양극화된 정치, 사법 신뢰 위기\"…사법부 '재판독립' 국제 토론회",
+     "summary_ko": [
+      "\"양극화된 정치, 사법 신뢰 위기\"…사법부 '재판독립' 국제 토론회"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "뉴시스",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5uWWtCcmpLMTBnSXV3cUcwbFRRSFBnWjRqTlAzYWhnWktKeGlOaHFxcmREd3d0dUU5RUhqZl8zRVh0UUhYN2F2U0lzMVA4UUt1N3Q2akw2VmhQbDdsOWVladIBeEFVX3lxTE9LVzdJVU5ZNHYyTWo0dEpuTkJ4STdPd1NkWXcxNy11ajFqVDNpVTlyeTB3U2tCZGxsenVjbFhET0dyRzJYdk5aTW9yWDV4MzlVMXlDQnpmYXNJNFhZcVJ1Wm1LeUw2QXpBQXJydVdBbFFpNUNwSHdtOQ?oc=5"
+      }
+     ],
+     "original_title": "\"양극화된 정치, 사법 신뢰 위기\"…사법부 '재판독립' 국제 토론회",
+     "published_at": "2026-11-30T12:44+00:00"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
   },
   "nz_society": {
    "label": "사회",
-   "briefing": "강풍과 사법 처벌, 온라인 사기 피해 등 사회 각 분야의 현안이 이어지고 있습니다.",
+   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
    "items": [
     {
-     "id": "11b0c2c3a4ee",
-     "title_ko": "강풍 타고 사우스랜드 지역 확산 대형 산불 진화 총력",
+     "id": "b567187c872e",
+     "title_ko": "Magnitude 5.1 earthquake strikes Milford Sound, light shaking reported",
      "summary_ko": [
-      "사우스랜드 지역에서 발생한 대형 초목 산불이 강풍을 타고 해안가와 삼림 지대로 확산하고 있습니다.",
-      "헬기 10대와 소방차 9대가 동원되어 진화 작업을 벌이고 있으나 심한 바람으로 어려움을 겪고 있습니다.",
-      "기상 악화가 지속될 경우 피해 규모가 더욱 커질 것으로 우려되어 당국이 총력을 기울이고 있습니다."
+      "GeoNet reported the quake struck at 8.48pm, 35km northeast of Milford Sound."
      ],
      "tags": [
-      "사회",
-      "재난",
-      "날씨"
+      "기상재해"
      ],
      "importance": 7,
      "sources": [
       {
        "name": "Stuff",
-       "url": "https://www.stuff.co.nz/nz-news/361065135/firefighters-race-contain-southland-blaze-ahead-severe-winds"
-      },
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/firefighters-battle-southland-blaze-ahead-of-forecasted-strong-winds/"
+       "url": "https://www.stuff.co.nz/nz-news/361065605/earthquake-strikes-milford-sound-light-shaking-reported"
       },
       {
        "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/awarua-wetlands-up-in-flames-close-to-forestry-block-nine-trucks-and-five-helicopters-sent-to-help/3FISY4LMYRBVZOXJPYDQLMTPBE/"
-      },
+       "url": "https://www.nzherald.co.nz/nz/fiordland-earthquake-magnitude-51-quake-felt-by-more-than-2000-people/E6KUN4A4LREVZJSYJOGD24PH7E/"
+      }
+     ],
+     "original_title": "Magnitude 5.1 earthquake strikes Milford Sound, light shaking reported",
+     "published_at": "2026-11-30T08:22+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Magnitude 5.1 earthquake strikes Milford Sound, light shaking reported",
+     "summary_en": [
+      "GeoNet reported the quake struck at 8.48pm, 35km northeast of Milford Sound."
+     ]
+    },
+    {
+     "id": "c1a4f9d18aee",
+     "title_ko": "Strong wind warnings in place for South Island after fires",
+     "summary_ko": [
+      "FENZ said ground crews would stay at the site of a large vegetation fire at Lew…"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
       {
        "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/emergencies_local/2871311/firefighters-battle-large-blaze-on-southland-wetland"
-      }
-     ],
-     "original_title": "High winds drive major Southland blaze towards coast as fire reaches forestry block",
-     "published_at": "2026-11-29T09:42+00:00",
-     "why_it_matters": "지역 자연재해 상황으로 오클랜드 거주 및 안전에 직접적인 영향은 적습니다.",
-     "figure": {
-      "v": "10대",
-      "l": "동원된 헬기"
-     },
-     "impact": {
-      "level": "none",
-      "reason": "남섬 사우스랜드 지역의 산불 발생 소식으로 오클랜드 거주 가족의 생활에 직접적인 영향이 없습니다.",
-      "actions": [],
-      "watch": ""
-     }
-    },
-    {
-     "id": "787e2dfb3498",
-     "title_ko": "무장 강도 및 차량 절도 범죄 일당에 대한 법원 선고",
-     "summary_ko": [
-      "지역 미공개. 북섬 전역에서 무장 강도와 차량 절도 범죄를 저지른 10대 범죄 일당이 실형을 선고받았습니다.",
-      "법원 심리 과정에서 변호인은 감형 상한선 확대를 요구했으나 판사는 이를 받아들이지 않았습니다.",
-      "과거 발생한 연쇄 강도 사건에 가담한 피고인들이 무거은 징역형을 선고받으면서 사법 처리가 마무리되었습니다."
-     ],
-     "tags": [
-      "치안",
-      "사건사고",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
+       "url": "https://www.rnz.co.nz/news/emergencies_local/2904391/strong-wind-warnings-in-place-for-south-island-after-fires"
+      },
       {
        "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/ledger-robertson-jailed-after-armed-robbery-car-theft-spree-across-upper-north-island/A6Y2NHWVTNAAFEGUKLE5NHT4TM/"
-      },
+       "url": "https://www.nzherald.co.nz/nz/strong-wind-warnings-in-place-for-south-island-after-fires/FVNIULZ4XNAMZBOPGVDGUVMAHY/"
+      }
+     ],
+     "original_title": "Strong wind warnings in place for South Island after fires",
+     "published_at": "2026-11-30T10:28+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Strong wind warnings in place for South Island after fires",
+     "summary_en": [
+      "FENZ said ground crews would stay at the site of a large vegetation fire at Lewis Pass in the Hurunui District through the night."
+     ]
+    },
+    {
+     "id": "a928c2bd4527",
+     "title_ko": "Southland fire rips through nearly 700 hectares of wetlands, grasslands and forestry",
+     "summary_ko": [
+      "Ten helicopters and five ground crews were working to contain the blaze, which…"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
       {
        "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/weather/2868078/western-parts-of-the-south-island-face-wet-start-to-the-week-as-warnings-issued"
+       "url": "https://www.rnz.co.nz/news/emergencies_local/2891679/southland-fire-rips-through-nearly-700-hectares-of-wetlands-grasslands-and-forestry"
       },
       {
        "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/weather-warnings-issued-across-lower-north-south-islands/"
+       "url": "https://www.1news.co.nz/2026/11/30/awarua-wetlands-blaze-held-at-690ha-as-firefighters-halt-spread/"
       }
      ],
-     "original_title": "Ledger Robertson jailed after armed robbery, car theft spree across upper North Island",
-     "published_at": "2026-11-29T04:00+00:00",
-     "why_it_matters": "치안 관련 사건으로 오클랜드 거주 시 주거지 안전과 범죄 동향에 유의해야 합니다.",
-     "figure": {
-      "v": "2만 600달러",
-      "l": "탈취된 현금과 담배"
-     },
-     "impact": {
-      "level": "low",
-      "reason": "북섬 전역에서 발생한 무장 강도 일당의 사법 처리는 일반적인 치안 동향을 파악하는 데 참고됩니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "original_title": "Southland fire rips through nearly 700 hectares of wetlands, grasslands and forestry",
+     "published_at": "2026-11-30T04:11+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Southland fire rips through nearly 700 hectares of wetlands, grasslands and forestry",
+     "summary_en": [
+      "Ten helicopters and five ground crews were working to contain the blaze, which was not an immediate threat to people, homes or the nearby Tiwai Point aluminium smelter."
+     ]
     },
     {
-     "id": "be766e9fcf41",
-     "title_ko": "작년 한 해 뉴질랜드 스캠 피해액 900만 달러 기록",
+     "id": "53e85029c0f2",
+     "title_ko": "Mayor turns whistleblower on own council",
      "summary_ko": [
-      "넷세프는 지난 회계연도 동안 온라인 사기 등으로 키위들이 900만 달러의 금전적 피해를 입었다고 밝혔습니다.",
-      "해당 기간 동안 2만 7,482건의 온라인 피해 신고가 접수되며 기록적인 수요를 보였습니다.",
-      "인공지능을 활용한 딥페이크와 사기 수법이 일상화되면서 관련 법안 정비와 지원 대책이 시급하다는 지적입니다."
+      "“I am blowing the whistle as the public have a right to know what Council is do…"
      ],
-     "tags": [
-      "사회",
-      "치안",
-      "기술"
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361065600/without-full-due-diligence-nelson-mayor-nick-smith-turns-whistleblower-own-council"
+      }
      ],
+     "original_title": "Mayor turns whistleblower on own council",
+     "published_at": "2026-11-30T06:29+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Mayor turns whistleblower on own council",
+     "summary_en": [
+      "“I am blowing the whistle as the public have a right to know what Council is doing,” Nick Smith says."
+     ]
+    },
+    {
+     "id": "20fda95f6f70",
+     "title_ko": "Woman needed emergency surgery after undetected ectopic pregnancy ruptured midflight",
+     "summary_ko": [
+      "Woman needed emergency surgery after undetected ectopic pregnancy ruptured midf…"
+     ],
+     "tags": [],
      "importance": 7,
      "sources": [
       {
        "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/business/kiwis-lose-9-million-to-scams-in-last-financial-year-deep-fakes-an-everyday-reality-netsafe/HQ4AW7ULHZFONAPUIBN6W66WCY/"
+       "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOdWJteVZTZlgyaTB5MFExcW9Dc09RUEh2aHNaV3c5cHc4RDN6NHJ5Z1EwY0hMLXZmdFc1R21mcjRJRjZreVcwSDF6d3RkdzlFeHN1ek50N3dYQW5pTE1RdDE5bTJVOFpnRGtXNnVpQUdrcDlqUGk4Q3QtdGRYeURJb1ZjaGN1bWhZU1JaZDhPQ3NzU043M2cxclRkZWRHM3lydi15b25hVGdBelBzN0hyNFU2bDhKZlBNVUpaemxMOTZlMjkxVEdWcWJWcVc3V19ubUwxS2kzZ0x0TlBNZWVSWGdsUFg1dk9EYXFZVXR3R1dqQQ?oc=5"
       }
      ],
-     "original_title": "Kiwis lose $9 million to scams in last financial year, deep fakes an ‘everyday reality’ – Netsafe",
-     "published_at": "2026-11-29T04:24+00:00",
-     "why_it_matters": "유학생들도 일상적으로 노출될 수 있는 온라인 사기 및 피싱 피해에 각별한 주의가 필요합니다.",
-     "figure": {
-      "v": "2만 7,482건",
-      "l": "온라인 피해 신고"
-     },
-     "impact": {
-      "level": "medium",
-      "reason": "온라인 스캠과 딥페이크 사기 피해 급증은 유학생 가정이 일상 생활에서 주의해야 할 금융 안전 이슈입니다.",
-      "actions": [
-       "온라인 금융 거래 시 의심스러운 링크나 연락처를 철저히 차단하고 넷세프(Netsafe) 권고를 숙지하세요."
-      ],
-      "watch": "뉴질랜드 정부의 유해 디지털 통신법(HDCA) 개정안 입법 진행 상황"
-     }
-    },
-    {
-     "id": "74950df62f58",
-     "title_ko": "뉴질랜드 조력 사망 제도 접근성 한계 지적 연구 결과",
-     "summary_ko": [
-      "새로운 연구에 따르면 뉴질랜드 내 조력 사망 제도에 대한 환자들의 실제 접근성이 기대에 미치지 못하고 있습니다.",
-      "제도 시행 이후 관련 서비스 이용 과정에서 여러 행정적, 의료적 제약이 존재하는 것으로 나타났습니다.",
-      "향후 의료 현장의 지원 체계와 제도 운영 방식에 대한 개선 요구가 커질 것으로 전망됩니다."
-     ],
-     "tags": [
-      "의료",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQVEFZZEJ2Mmp3OHhXRFpRUlBGSWhOVXNqQzM1WExTd2VpbFUzVzJidmxpaF9QZ05XQnZSUW5CcTNJc0l0SUIyT1BIczZOVGNYdEdDbGVJb2tSQkpnYlNfU3BCdGtod211bTJVSXhLZ3JwSlBBdjBkalJ1YUZaelFQekN4OXZVQXJzOXZ4bTFfSEdEWlp2ajNwcFV0OXFPeG8?oc=5"
-      }
-     ],
-     "original_title": "New study reveals access to assisted dying falling short in NZ",
-     "published_at": "2026-11-29T05:58+00:00",
-     "why_it_matters": "보건 의료 제도의 변화를 보여주는 사회 이슈로 오클랜드 생활 전반의 복지 환경을 이해하는 데 참고됩니다.",
-     "impact": {
-      "level": "none",
-      "reason": "뉴질랜드 조력 사망 제도 접근성에 관한 연구 결과로 유학생 가족의 비자·취업·영주권 목표와 무관합니다.",
-      "actions": [],
-      "watch": ""
-     }
-    },
-    {
-     "id": "34d506fe4b90",
-     "title_ko": "뉴질랜드 영양 실태 파악 부족과 식단 변화 우려",
-     "summary_ko": [
-      "뉴질랜드가 국민 식단과 영양 상태를 제대로 파악하지 못해 보건 정책 추진에 차질이 우려됩니다.",
-      "과일과 채소를 대체한 식품군이 무엇인지 정확한 데이터가 없는 상태로 지적이 제기되었습니다.",
-      "향후 정확한 식생활 실태 조사가 이루어지지 않을 경우 국민 건강 증진 대책에 공백이 생길 수 있습니다."
-     ],
-     "tags": [
-      "사회",
-      "의료",
-      "물가"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "The Post NZ",
-       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOWTNPSkpkblZpbTN5OGpqSjNSWlZVMWdVcl9sU0xOeHhCa01mOFlPUktVbEROdmhZeXBnQk5ETUJHQk9XQmVmTFVOclBobFFzVjdzX3dmT2RIc0FscWktbnR3SlI4ZldIMjFlYUhEcVFLbkhJZ1daaHpNZVVzNEh3YjlEU0dpc0s1MFllWkhGZ0lGWDlIcVk1YTJLdzNZMWhXaFpoaGNkWTlDTEhnRmZyWmhBY2hfMzc5aXdUSmpQdHlhZ25DaEdCdWRoR3FDbi15bmo3ZFpZUEJ0dw?oc=5"
-      }
-     ],
-     "original_title": "New Zealand is flying blind on nutrition; ‘We do not know which foods have displaced fruit and vegetables’",
-     "published_at": "2026-11-28T15:00+00:00",
-     "why_it_matters": "현지 물가와 식생활 환경을 파악하여 오클랜드 유학생 생활비 예산을 관리하는 데 도움을 줍니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "국민 영양 및 식단 관련 데이터 부족 지적은 오클랜드 물가 속에서 장바구니 예산을 관리하는 데 간접적 참고가 됩니다.",
-      "actions": [
-       "오클랜드 로컬 마트의 신선 식품 물가를 비교하여 식비 예산을 효율적으로 관리하세요."
-      ],
-      "watch": "식품 보건 관련 당국의 후속 실태 조사 및 식생활 개선 권고 발표"
-     }
+     "original_title": "Woman needed emergency surgery after undetected ectopic pregnancy ruptured midflight",
+     "published_at": "2026-11-30T04:18+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Woman needed emergency surgery after undetected ectopic pregnancy ruptured midflight"
     }
-   ]
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
   },
   "nz_education": {
    "label": "교육",
-   "briefing": "교육계는 교원 단체 이탈과 교육과정 개편, 학령인구 감소 속에서 변화를 겪고 있습니다.",
+   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
    "items": [
     {
-     "id": "3bb67cc4dffd",
-     "title_ko": "교사평의회 잇따른 고위 간부 사퇴와 기관 쇄신 요구",
+     "id": "13aa3ad54a8b",
+     "title_ko": "Education Minister Erica Stanford's removal of specialist teacher funding was unlawful, Court of Appeal finds",
      "summary_ko": [
-      "잇따른 혹평 보고서의 여파로 뉴질랜드 교사평의회에서 세 번째 고위 임원이 자리에서 물러났습니다.",
-      "기관 운영에 대한 엄정한 외부 평가 이후 내부 책임론이 불거지며 지도부 공백이 이어지고 있습니다.",
-      "조직 쇄신을 위한 개혁 작업이 추진되면서 향후 교원 관리 체계에 변화가 있을 것으로 보입니다."
+      "The education minister did not properly consider aspects of education law, incl…"
      ],
      "tags": [
-      "교육",
-      "사회"
+      "교육"
      ],
      "importance": 8,
      "sources": [
       {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/education/2902220/education-minister-erica-stanford-s-removal-of-specialist-teacher-funding-was-unlawful-court-of-appeal-finds"
+      },
+      {
        "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQalM0cldlbzFuNWJ2WjE1S2ZaMUVySVNGQ0h5NXdFcThITVZfYjdjUmNTUGdiWG9QZTRHVVNlRlZhbEU2X09KRVdWNDY3VFNEbnpLY3htQ0phd3R0d1l2enYtWVJvQVlZd0M0S25hOW1WUThSQzhvNXVTUGhhV2VJaWxhTEZxNWJIOVU5cFNWLTU3QzBkb3Q4cFluLVZKZTNQbC1mMXZzQ3dydFdHU2tVUWtZZ21XbkdJUnA5OUwyNFV6U0lIaWtfRGYwZ2YxS2pfT1hudEswRDRYejN6MHRFR0IxUDJXNl9H?oc=5"
+       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPYmU1VHpuT0VLUURMODBhWGRDbnh6X0tYNVFhYmdEUFFweC0wc2MzMVpDZlBDNXdDTFkxUkttUFVjQlBycjVnNGo4em1FcEtPSFZyMDFBc1hxMXNCUDc4dWhJZzBDMTlWdU1qR2JJSy15Q0pKcDVYMnk0YXFJTGk5Mnl1SWhSZnZmeUxVbVpFV2lseVN4aFhTOC1SY0NyUkI0cXdUak51RWFhVE52VVpNTGRMVVltN0IwS1I2RFJCdVM3UXJpSW9OQ19Sc2pqODdNcklwam1hc1Y0d3czVWpMUnN4RTFLdw?oc=5"
       }
      ],
-     "original_title": "Third Teaching Council executive departs agency after damning reviews",
-     "published_at": "2026-11-25T16:07+00:00",
-     "why_it_matters": "교육계 고위직 변동으로 졸업 후 현지 교원 취업이나 교육 분야 진출을 준비할 때 동향을 주시해야 합니다.",
-     "figure": {
-      "v": "3명",
-      "l": "사퇴한 고위 간부"
-     },
-     "impact": {
-      "level": "low",
-      "reason": "교사평의회 고위 간부 사퇴 소식은 향후 현지 교육계 행정 변화를 보여주는 정보입니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "original_title": "Education Minister Erica Stanford's removal of specialist teacher funding was unlawful, Court of Appeal finds",
+     "published_at": "2026-11-30T05:08+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Education Minister Erica Stanford's removal of specialist teacher funding was unlawful, Court of Appeal finds",
+     "summary_en": [
+      "The education minister did not properly consider aspects of education law, including Treaty of Waitangi considerations, says the Court of Appeal."
+     ]
     },
     {
-     "id": "dd87ef3c5d65",
-     "title_ko": "소규모 학교 교장들, 엄격한 새 교육과정 적용의 어려움 호소",
+     "id": "0350ec1e9b57",
+     "title_ko": "Small school principals say ‘strict’ new curriculum a tough ask for multi-level classes",
      "summary_ko": [
-      "다양한 학년이 함께 수업하는 소규모 학교의 교장들이 엄격해진 새 교육과정을 소화하기 어렵다고 토로했습니다.",
-      "현장 여건을 고려하지 않은 획일적인 기준이 복식 학급 운영에 부담을 주고 있다는 지적입니다.",
-      "향후 교육부의 추가 지침이나 지원이 없을 경우 현장의 혼란이 당분간 지속될 전망입니다."
+      "Small school principals say ‘strict’ new curriculum a tough ask for multi-level…"
      ],
      "tags": [
-      "교육",
-      "사회"
+      "교육"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "The Press",
+       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeHNnUVNjMURKNFo3eFlLMk9yLVd0TnNOMXJuNWxhWDIwR1g2czFoMUVtdkJMM0IxZXRiUTF6M25kTkE2LWxQUjA3dkFrWEtrNUd0YkY5d1NGSXJaaXQ3RmhHMGlRYTh1LVNpZm5qQWVCbFppbXlNN2MzV0xCeXVqaDdCcTBOZnVocExSZDNjTXpUS01lWHBNdkVzMnBGQWVnc2VSRGxUVl9wRkhYdG9CT3VSNFg?oc=5"
+      },
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQalI3bG9XR0ZoNGhyeERjdk15cTRtMHBSdXJYN281cXF5UHczaDRILUxyVXF0M2hYZUN2WF93Q0VPYjB4YmlqU2RVb1ZTNjNUdURYai11aVBhOGFib0p3NGh6M1RpSFNJcndiNllxbHV5NG1KR09MTUphYXJ6U2prTjFLemVwNDdKeVFIby1OYk1fOWlfbFRETmNQaGRtOUN3bXV2aHdvX1JEVkhQOTBhNmVDaw?oc=5"
+      }
+     ],
+     "original_title": "Small school principals say ‘strict’ new curriculum a tough ask for multi-level classes",
+     "published_at": "2026-11-27T15:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Small school principals say ‘strict’ new curriculum a tough ask for multi-level classes"
+    },
+    {
+     "id": "5ae4423a6e31",
+     "title_ko": "Timaru school granted roll increase by Ministry of Education, wait list remains",
+     "summary_ko": [
+      "Timaru school granted roll increase by Ministry of Education, wait list remains"
+     ],
+     "tags": [
+      "교육"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "The Press",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNTFl1VUd1YXFjQXRlRVZqLXJlRnJuLUVCSXFxcUVrdFBwcWpkVmtvNlhmMkRRS2Vrcklwc0FwYzdlWE1qNV91b2M2WFV5cmo0RC00YjBoQlZXSlB3ZkJpeTd6RXhaaEZkNFJueWhBQjdhYXBUeU5lTVlEM2tsTFU2ai1wd3NEeUswSXpxS210anNtQlk5ME44S0p5ZG9GTzV4R0ZzRGRpNFJSX3IxMkQ5WmY4WlBTWmtC?oc=5"
+      }
+     ],
+     "original_title": "Timaru school granted roll increase by Ministry of Education, wait list remains",
+     "published_at": "2026-11-29T15:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Timaru school granted roll increase by Ministry of Education, wait list remains"
+    },
+    {
+     "id": "05b77b159355",
+     "title_ko": "Bucking the trend: 19 year old finds calling in early childhood education",
+     "summary_ko": [
+      "Bucking the trend: 19 year old finds calling in early childhood education"
+     ],
+     "tags": [
+      "교육"
      ],
      "importance": 7,
      "sources": [
       {
        "name": "The Post NZ",
-       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQalI3bG9XR0ZoNGhyeERjdk15cTRtMHBSdXJYN281cXF5UHczaDRILUxyVXF0M2hYZUN2WF93Q0VPYjB4YmlqU2RVb1ZTNjNUdURYai11aVBhOGFib0p3NGh6M1RpSFNJcndiNllxbHV5NG1KR09MTUphYXJ6U2prTjFLemVwNDdKeVFIby1OYk1fOWlfbFRETmNQaGRtOUN3bXV2aHdvX1JEVkhQOTBhNmVDaw?oc=5"
-      },
-      {
-       "name": "The Press",
-       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeHNnUVNjMURKNFo3eFlLMk9yLVd0TnNOMXJuNWxhWDIwR1g2czFoMUVtdkJMM0IxZXRiUTF6M25kTkE2LWxQUjA3dkFrWEtrNUd0YkY5d1NGSXJaaXQ3RmhHMGlRYTh1LVNpZm5qQWVCbFppbXlNN2MzV0xCeXVqaDdCcTBOZnVocExSZDNjTXpUS01lWHBNdkVzMnBGQWVnc2VSRGxUVl9wRkhYdG9CT3VSNFg?oc=5"
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPdzVoeEFPNW9wQXBCVkhmRG9OOS1Cek1SeTZ2ZGlZZ0RCX1AxU1dMN0J0RmV6WkdrMERxeC1UYWUyVjA3MklwUDlGdmtGN2VLVGUwaENkNzlvUVRhaEE5VHFIY3RpOGltR29OUS1yaFpGT3R3bTdwWGRnZE9LYl9aU3dvSUFlYmF1ajlzOHRjbjJfXzlOc2RSTHNBeXlQRUVib3hGWnpNV3NVVGx0amc?oc=5"
       }
      ],
-     "original_title": "Small school principals say ‘strict’ new curriculum a tough ask for multi-level classes",
-     "published_at": "2026-11-27T15:00+00:00",
-     "why_it_matters": "현지 교육 현장의 정책 변화를 보여주어 교육 분야 취업을 목표로 하는 이들에게 실무 동향을 제공합니다.",
-     "impact": {
-      "level": "low",
-      "reason": "소규모 학교의 새 교육과정 적용 부담은 초등 입학 예정 자녀를 둔 가정이나 교육계 동향 파악에 참고됩니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "original_title": "Bucking the trend: 19 year old finds calling in early childhood education",
+     "published_at": "2026-11-29T15:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Bucking the trend: 19 year old finds calling in early childhood education"
     },
     {
      "id": "d8cfbfcbcfe4",
-     "title_ko": "전통적인 학교 종소리 대신 음악으로 교체하는 학교들",
+     "title_ko": "New Zealand schools are ditching bells for bangers",
      "summary_ko": [
-      "뉴질랜드의 일부 학교들이 전통적인 등하교 경종 대신 음악이나 멜로디를 도입하고 있습니다.",
-      "학생들에게 보다 친근하고 긍정적인 학교 분위기를 조성하기 위한 시도의 일환으로 확산 중입니다.",
-      "학교 운영 방식의 자율성이 커지면서 학생 만족도를 높이는 다양한 대안들이 자리 잡을 것으로 보입니다."
+      "New Zealand schools are ditching bells for bangers"
      ],
      "tags": [
-      "교육",
-      "사회"
+      "교육"
      ],
-     "importance": 7,
+     "importance": 6,
      "sources": [
       {
        "name": "The Spinoff",
@@ -742,1011 +622,1050 @@
      ],
      "original_title": "New Zealand schools are ditching bells for bangers",
      "published_at": "2026-11-28T03:33+00:00",
-     "why_it_matters": "학교 현장의 문화적 변화를 보여주어 교육 관련 기관 취업 시 참고할 수 있는 유연한 현장 분위기를 전합니다.",
-     "impact": {
-      "level": "none",
-      "reason": "학교 종소리를 음악으로 교체하는 문화적 변화로 유학생 가족의 이민 일정에 영향을 주지 않습니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "New Zealand schools are ditching bells for bangers"
     },
     {
-     "id": "8d2280aad719",
-     "title_ko": "학생 수 감소로 목공·연극·바느질 교사 감원 위기",
+     "id": "62ee451bffe2",
+     "title_ko": "A new legal framework for planet Earth",
      "summary_ko": [
-      "학교 등록 학생 수가 감소함에 따라 목공, 연극, 바느질 등 실기 과목 교사들이 감원 대상이 되고 있습니다.",
-      "예산 압박과 학령인구 변동으로 인해 학교마다 교직원 구조조정이 불가피한 상황입니다.",
-      "전문 과목 교육의 질 저하 우려와 함께 교원 고용 시장의 위축이 당분간 이어질 것으로 예상됩니다."
+      "A new legal framework for planet Earth"
      ],
-     "tags": [
-      "교육",
-      "고용",
-      "경제"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "ODT",
-       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1QQVhzR0pWRjMtWlBnTy1maGlaV1hhNkV0VlB6Y3EzWXV3YTlET2drRGpUUlpqUUFpaDdLY1pQaDlaRXV0SU9JVU96ZnBRMnNOSDJTV1RTOTZoaUllSVBTRTRsMkFROUU3REs0OWs5TXRHcUpWU2g3ZXR3?oc=5"
-      }
-     ],
-     "original_title": "Woodworking, drama and sewing teachers to go as school roll drops",
-     "published_at": "2026-11-27T16:01+00:00",
-     "why_it_matters": "학교 등록 학생 수 감소에 따른 교원 감축은 졸업 후 교육 분야 취업 시장에 직접적인 부담이 됩니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "학생 수 감소에 따른 교사 감원 위기는 졸업 후 현지 교육 분야 취업을 고려할 때 고용 시장 위축 요인이 됩니다.",
-      "actions": [
-       "교육 분야 취업을 준비할 때 정규 교과 외 수요나 대안적 교육 직무 공고를 다각도로 탐색하세요."
-      ],
-      "watch": "교육부의 학령인구 변동에 따른 학교 재정 및 교원 수급 대책 발표"
-     }
-    },
-    {
-     "id": "1819ca5c1b11",
-     "title_ko": "어토로항가 초등학교 새 교장 임명으로 정상화 시도",
-     "summary_ko": [
-      "학내 갈등과 운영 차질로 어려움을 겪어온 어토로항가 초등학교의 새 교장이 공식 임명되었습니다.",
-      "학교 정상화를 위해 교육 당국이 개입한 가운데 새로운 리더십이 구성되었습니다.",
-      "신임 교장을 중심으로 학교 분위기를 쇄신하고 학부모 신뢰를 회복할 수 있을지 주목됩니다."
-     ],
-     "tags": [
-      "교육",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Waikato Times",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPdTdVZVBNMGJuaHk3enNEYWlqR0ZQLU5LOWM1TDBsbmNDOTRCQ1U4WV9GVHM0bzN6dlQxUDZSSUdha2dqSEhNS2dGVllaenVIVmNRRmg1ZU1uV09qZk1rQTFncHFxNlFPRmU1ZHRZRU9zc19Qamt0STdEdzkzcHU1bWpnSjQySmJVSzF4VGZGSThhUzRmd0V1QWRhV1Nub0RPamUyWVln?oc=5"
-      }
-     ],
-     "original_title": "New principal named for troubled Ōtorohanga Primary School",
-     "published_at": "2026-11-27T15:00+00:00",
-     "why_it_matters": "학교 정상화 과정은 교육 행정 및 학교 운영 분야의 일자리 수요와 거버넌스 변화를 이해하는 데 도움을 줍니다.",
-     "impact": {
-      "level": "none",
-      "reason": "지방 초등학교의 교장 임명 소식으로 오클랜드 유학생 가정의 취업이나 비자 준비와 무관합니다.",
-      "actions": [],
-      "watch": ""
-     }
-    },
-    {
-     "id": "0301beb81278",
-     "title_ko": "학부모에게 권한 넘긴 스탠퍼드 교육 정책의 향방",
-     "summary_ko": [
-      "에리카 스탠퍼드 장관이 추진한 정책으로 학교 운영의 권한이 학부모 측으로 크게 이전되었습니다.",
-      "정부의 교육 개혁 방향에 따라 학부모 참여가 확대되면서 학교 자치에 변화가 생겼습니다.",
-      "향후 정권 교체나 정치적 상황 변화에 따라 이 같은 정책 기조가 유지될 수 있을지 관심이 쏠립니다."
-     ],
-     "tags": [
-      "교육",
-      "정치"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPYXlzWk5VM0l2Qnpfc0dhdnZSVEw5cjd3RnAtWFVMWWlxQ05RcXlsQWhzRXcyLXN6SUViczVFdVNCOERQME9mR2R5RGRwZ3p2b0Z4NnR3S2JtT3lSTFVHZVhMaURCd210RGpNNXJ6X19sZVFJNjhtck9aYU9oR0FJYVJHVEh5RHktZ3RjU09WQVhHX0hHOUNqSGdIWEUwdHFMeGxCenlxQkJQc00zaUNkQjFMT3JnRHBZNHlNTnJnSlo1bHNGUTdEQkdQRFpaNWdkWFYtaXliSklDWWs2dW5sSg?oc=5"
-      }
-     ],
-     "original_title": "Stanford has put power back in the hands of parents. Will it stay there?",
-     "published_at": "2026-11-27T22:02+00:00",
-     "why_it_matters": "교육 정책의 변화는 학령기 자녀를 둔 가정뿐만 아니라 교사 및 교육 행정직 취업 준비생에게도 큰 영향을 미칩니다.",
-     "impact": {
-      "level": "low",
-      "reason": "학부모 중심의 교육 정책 향방은 자녀 교육 환경과 교육 행정 동향을 이해하는 데 참고됩니다.",
-      "actions": [],
-      "watch": ""
-     }
-    }
-   ]
-  },
-  "nz_economy": {
-   "label": "경제",
-   "briefing": "가계의 식료품 지원 수요 증가와 임금 상승세 둔화 등 경제적 부담이 가중되고 있습니다.",
-   "items": [
-    {
-     "id": "dfdbcd062168",
-     "title_ko": "크리스마스 앞두고 식료품 지원 찾는 일하는 가정 증가",
-     "summary_ko": [
-      "연말 크리스마스 시즌을 앞두고 생계를 위해 푸드뱅크 등 식료품 지원을 찾는 일하는 가정들이 늘고 있습니다.",
-      "장기화된 경제난과 물가 상승으로 인해 정기 소득이 있음에도 생활고를 겪는 가구가 증가했습니다.",
-      "연말까지 서민 경제의 어려움이 지속되면서 사회적 지원 수요가 더욱 가중될 것으로 예상됩니다."
-     ],
-     "tags": [
-      "경제",
-      "물가",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOak9EMkV2OU1fdXJBeG01RzBvMWZlYWpVYUZ5Q3BIaTlWR3FMNnl3VkVWNEFneThISlU0bHhMYUNaZVNtSEJJV01HeEk4SkF6dHQtWTdmQ1AySi1qVnhRb3VTQVUtT0toMzVXNFhHY2NaU1ZuUGpiSkFoUVppOHNmR2Y4OGdiT2dyMEcwX1RSUkdnMklMcmR3SF9SQUpvX0VTQ0lyU2FWaGFidlR5TlV3UHU5WHRoNklxc2g2M0I4a0tlaUlwVlBYVHl2bXplS0RoT0VoNXQ3STVJY05hLUFKQmJvcTV6aXBQQUhqb2piZGc2dHczN2Zidm5udjhLVlluczlnbW5n?oc=5"
-      }
-     ],
-     "original_title": "Working families increasingly seeking food support as Christmas nears",
-     "published_at": "2026-11-28T23:30+00:00",
-     "why_it_matters": "물가 상승과 가계 경제의 압박을 보여주며, 오클랜드 생활비 및 취업 후 실수령액 체감 가치를 가늠하는 지표가 됩니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "크리스마스 시즌 일하는 가정의 식료품 지원 수요 표명은 오클랜드의 체감 물가와 생활고를 반영합니다.",
-      "actions": [
-       "연말 오클랜드 거주 가구의 생활비 예산과 고정 지출을 재점검하세요."
-      ],
-      "watch": "연말연시 서민 경제 지원 대책 및 지역 푸드뱅크 운영 현황"
-     }
-    },
-    {
-     "id": "04b8a60542f9",
-     "title_ko": "뉴질랜드 노동시장 임금 인상 폭 축소세 뚜렷",
-     "summary_ko": [
-      "경제 성장 둔화와 고용시장 안정화에 따라 근로자들에게 제공되는 임금 인상 폭이 점차 줄어들고 있습니다.",
-      "과거에 비해 사내 급여 인상률이 낮아지면서 고용주들의 비용 절감 기조가 뚜렷해졌습니다.",
-      "구직자들은 향후 취업 및 이직 시 예전보다 보수적인 임금 조건에 직면하게 될 가능성이 큽니다."
-     ],
-     "tags": [
-      "경제",
-      "고용",
-      "임금"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Interest.co.nz",
-       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQTFZWZGFicEZQcU5FbXAzY0pZakFkcnhkN055RkxaV0R0cnZtWVQtMmpjcWdOV1R2cElsQXhFMXFMblJxQXd0OEJLTmxTeWNnazFTQ29DOGt3NTM3Z2J5eUEyejhFc29uNHlFWF9DcjZoSjZxNEZRdjRxQWN1TTM5TXFBU3kwbGJabk9VY0duemVWOHNSUzE3Nks2SmIzZ3ZtOU5QNFRoMWw4Z1VhQ3VTckhrTW1CMXU0VTQ2TGFFMHhUeXl1?oc=5"
-      }
-     ],
-     "original_title": "Smaller pay rises on offer",
-     "published_at": "2026-11-28T17:00+00:00",
-     "why_it_matters": "졸업 후 취업 비자를 취득하고 현지 기업에 입사할 때 기대할 수 있는 초봉과 임금 협상력에 직접적인 영향을 줍니다.",
-     "impact": {
-      "level": "high",
-      "reason": "뉴질랜드 노동시장의 임금 인상 폭 축소는 졸업 후 현지 기업 취업 시 예상 초봉과 연봉 협상력에 직접적인 영향을 줍니다.",
-      "actions": [
-       "목표 직군의 최근 시장 임금 수준을 조사하고 현실적인 연봉 기대치를 설정하세요."
-      ],
-      "watch": "통계청의 분기별 노동시장 및 평균 임금 상승률 지표 발표"
-     }
-    },
-    {
-     "id": "aa621c0e6e74",
-     "title_ko": "월스트리트 기술주 폭락, 뉴질랜드 경제에 미칠 영향은",
-     "summary_ko": [
-      "미국 월스트리트의 기술주 중심 폭락세로 글로벌 금융시장이 큰 혼란에 빠졌습니다.",
-      "나스닥 지수 상승률이 인플레이션율을 밑돌고 엔비디아 등 주요 AI 관련 주식이 조정을 받았습니다.",
-      "전문가들은 대외적 충격이 뉴질랜드의 자체적인 경제 회복세를 완전히 꺾지는 못할 것이라고 분석했습니다."
-     ],
-     "tags": [
-      "경제",
-      "증시"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/business/another-shock-wall-st-is-in-meltdown-but-the-nz-economy-can-ride-this-one-out-liam-dann/premium/5JYCTEMITZCCBMHIU6YNZHU7XI/"
-      }
-     ],
-     "original_title": "Another shock: Wall Street is in meltdown but New Zealand economy can ride this one out – Liam Dann",
-     "published_at": "2026-11-28T16:00+00:00",
-     "why_it_matters": "글로벌 금융 시장의 변동성이 국내 거시경제와 고용 시장에 미칠 파장을 점검하여 취업 전략을 세우는 데 도움을 줍니다.",
-     "figure": {
-      "v": "1.5%",
-      "l": "나스닥 연초 대비 상승률"
-     },
-     "impact": {
-      "level": "medium",
-      "reason": "월스트리트 기술주 폭락 등 글로벌 금융 변동성은 뉴질랜드 국내 경기 회복과 고용시장에 간접적인 파장을 미칩니다.",
-      "actions": [
-       "글로벌 경제 지표 변화가 국내 고용 시장에 미치는 동향을 주시하며 취업 준비 전략을 유연하게 가져가세요."
-      ],
-      "watch": "글로벌 증시 변동이 뉴질랜드 환율 및 국내 경제 성장률 전망에 미치는 영향"
-     }
-    },
-    {
-     "id": "83353546c4d8",
-     "title_ko": "오클랜드 교통 혼잡통행료 도입 논의와 대상자 쟁점",
-     "summary_ko": [
-      "도심 교통 체증 완화를 위한 혼잡통행료 징수 제도를 둘러싼 사회적 논의가 본격화하고 있습니다.",
-      "교통량 분산을 위해 출퇴근 시간대 통행료 부과 방안이 검토되면서 대상 구역과 요금 수준이 쟁점이 되었습니다.",
-      "향후 정책 시행 여부에 따라 오클랜드 출퇴근 직장인들의 교통비 부담에 큰 변화가 생길 전망입니다."
-     ],
-     "tags": [
-      "경제",
-      "교통",
-      "물가"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "The Post NZ",
-       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNYmtteHFLZXc4cUZKS3ZpRWFaWjFESmRWVGo5NlU5UkFoVVBMSmR1RkkzUFphOHBRWkZlcmZldUJzQ3ZGVmlrMUQ4UGNUSEtSZ1F5dFplbVdRMWxTbS01bWdfUlhsdFN0U3d6ZXFZUlRZTi1IajVRYWZpQ2tvMGlVSmt3?oc=5"
-      }
-     ],
-     "original_title": "For whom will the congestion charge toll?",
-     "published_at": "2026-11-28T15:00+00:00",
-     "why_it_matters": "오클랜드 시내로 출퇴근하게 될 예비 직장인들의 교통비 지출과 생활 비용에 직접적인 변화를 줍니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 교통 혼잡통행료 도입 논의는 향후 도심으로 출퇴근할 직장인들의 고정 교통비 지출에 직접적인 변화를 줍니다.",
-      "actions": [
-       "향후 혼잡통행료 부과 대상 지역과 예상 요금안 공청회 내용을 확인하세요."
-      ],
-      "watch": "오클랜드시의회의 혼잡통행료 관련 공식 의견 수렴 결과 및 최종 도입안 발표"
-     }
-    },
-    {
-     "id": "a23711c18e86",
-     "title_ko": "자녀 학자금 대출 상환 지원, 거주 지역에 따라 득실 갈려",
-     "summary_ko": [
-      "부모가 자녀의 학자금 대출 상환을 도와주는 것이 유리한지는 자녀가 거주하는 국가에 따라 달라집니다.",
-      "해외 거주 시 부과되는 이자 조건과 국내 거주 시의 무이자 혜택 차이로 인해 경제적 유불리가 갈립니다.",
-      "가족 재정 계획을 세울 때 자녀의 향후 거주지와 비자 상태를 신중히 고려해야 한다는 조언입니다."
-     ],
-     "tags": [
-      "경제",
-      "교육",
-      "비자"
-     ],
-     "importance": 6,
-     "sources": [
-      {
-       "name": "Stuff",
-       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQS2JRVFVRZ1hndUZxYmtoZzV4SVRZSnBpTXZXYmUxUFFGNW1Sc2FOVVNzenYtLS1aUnVUeGdZYWRFM1IxenAxYVotU2lNLWlScDc2VEs2YzJ1ODRPWGEyczBvNXF1Y1o1YmZIYVJfRTJBQS0zb19NZjE1ZmJrdC1Ic1ZqTmVLa1kzTWlDYzhHMjJuSWRES19jc3NLWkNvYnJCMm8wR3FOd3U?oc=5"
-      }
-     ],
-     "original_title": "Should you pay off your kids’ student loans? It depends where they live",
-     "published_at": "2026-11-28T15:00+00:00",
-     "why_it_matters": "뉴질랜드 체류 및 학자금 대출 제도의 특성을 이해하여 유학생 졸업 후 재정 관리를 계획하는 데 참고됩니다.",
-     "impact": {
-      "level": "low",
-      "reason": "학자금 대출 상환 제도는 뉴질랜드 체류 조건에 따라 영향이 달라지므로 장기 거주 시 참고할 수 있습니다.",
-      "actions": [],
-      "watch": ""
-     }
-    }
-   ]
-  },
-  "nz_politics": {
-   "label": "정치",
-   "briefing": "총선 결과에 따른 연정 협상과 정당별 리더십 논의가 본격적으로 전개되고 있습니다.",
-   "items": [
-    {
-     "id": "8a3712632441",
-     "title_ko": "국민당 럭슨 대표, 오퍼튜니티당과 첫 연정 회동 가져",
-     "summary_ko": [
-      "국민당 크리스토퍼 럭슨 대표와 오퍼튜니티당 퀴래 웡 대표가 오클랜드에서 첫 대면 회동을 가졌습니다.",
-      "최종 총선 결과 과반 확보를 위해 국민당, 액트당, 뉴질랜드 제일당에 이어 오퍼튜니티당과의 협력이 필수적인 상황입니다.",
-      "양측은 건설적인 대화를 나누었으며 향후 새 정부 구성을 위한 본격적인 연정 협상에 돌입할 예정입니다."
-     ],
-     "tags": [
-      "정치",
-      "이민",
-      "영주권"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/politics_election-2026/2871781/national-opportunity-leaders-meet-with-government-hanging-in-balance"
-      },
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/national-opportunity-leaders-meet-with-government-hanging-in-balance/"
-      },
-      {
-       "name": "Stuff",
-       "url": "https://www.stuff.co.nz/politics/361065163/constructive-meeting-coalition-talks-underway-so-whos-met-who"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOVTJKWkZDWUFnQTRzUHBlaDRRZVpuVjdTdGZxenJRbzU5Ni1hTEp5eTMyM2VqMXJXYy1PcWkzYWJhYjRGWkNiWHdoa1RrN05MMDA4U0xRSnhRazZ4a1hjbVVSWEd0TlJhNmhLMDJRTF81VmxyY1FHRVdXdW8zemhmeGRLdEtwdl9iTXVfRW1tTDc4VzJqelRXZmkxeWRaLUpuRFlRVks4TXJWQ0RSMjg3R21LX3ByY3dkN0FINmVhTVBUTHozSFZzRi1yaXBVbVBtREF4NEYxeThZTWs5bnFPZk5PZUpiVE8tN1h4bUdKWHVIZU13VkloR0dB?oc=5"
-      }
-     ],
-     "original_title": "National, Opportunity leaders meet with government hanging in balance",
-     "published_at": "2026-11-29T06:32+00:00",
-     "why_it_matters": "새 정부 구성 결과에 따라 향후 이민 정책, 취업비자 및 영주권 제도에 큰 변화가 예상되므로 주의 깊게 살펴봐야 합니다.",
-     "radar": 7,
-     "impact": {
-      "level": "high",
-      "reason": "새 정부 구성을 위한 연정 협상 결과는 향후 이민 정책, 취업비자 및 영주권 제도 개편 방향을 좌우합니다.",
-      "actions": [
-       "국민당과 군소정당 간의 연정 협상 진행 상황과 이민 공약 조율 내용을 모니터링하세요."
-      ],
-      "watch": "새 연립 정부 공식 출범 및 연정 합의문의 이민·노동 정책 내용 발표"
-     }
-    },
-    {
-     "id": "784271f4526a",
-     "title_ko": "노동당 크리스 힙킨스 대표, 의원들 만류로 사퇴 보류",
-     "summary_ko": [
-      "최종 총선 결과 패배가 확정된 후 크리스 힙킨스 노동당 대표가 사퇴하려 했으나 고위 의원들의 만류로 보류했습니다.",
-      "당내 의원들은 당의 안정과 결속을 위해 지도부가 자리를 지켜야 한다고 설득했습니다.",
-      "힙킨스 대표는 새 정부가 최종 구성된 이후 당내 논의를 거쳐 거취를 최종 결정할 방침입니다."
-     ],
-     "tags": [
-      "정치",
-      "사회"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/chris-hipkins-talked-out-of-resigning-by-senior-labour-mps/"
-      },
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/political/2867836/hipkins-shelved-resignation-after-last-minute-intervention-by-mps"
-      },
-      {
-       "name": "Stuff",
-       "url": "https://www.stuff.co.nz/politics/361065031/chris-hipkins-planned-resign-friday-four-mps-talked-him-out-it-last-minute"
-      }
-     ],
-     "original_title": "Chris Hipkins talked out of resigning by senior Labour MPs",
-     "published_at": "2026-11-28T22:04+00:00",
-     "why_it_matters": "야당의 리더십 안정을 통해 향후 의회 내 정당 간 정책 견제와 이민·노동 정책 논의 구도에 영향을 미칩니다.",
-     "impact": {
-      "level": "low",
-      "reason": "야당 리더십 안위는 의회 내 정당 구도에 영향을 주나 직접적인 이민 정책 변화를 주도하지는 않습니다.",
-      "actions": [],
-      "watch": ""
-     }
-    },
-    {
-     "id": "610027d88a44",
-     "title_ko": "전 총리 빌 잉글리시, 장기화되는 연정 협상에 경고 메시지",
-     "summary_ko": [
-      "빌 잉글리시 전 총리가 뉴질랜드 차기 정부 구성을 위한 장기 협상에 대해 유권자들이 용납하지 않을 것이라고 경고했습니다.",
-      "크리스토퍼 럭슨 권한대행이 협상이 걸리는 시간만큼 소요될 것이라고 밝힌 가운데 나온 발언입니다.",
-      "정치권이 당리당략보다 국가적 과제를 우선시하지 않을 경우 대중의 거센 정치적 역풍을 맞을 수 있습니다."
-     ],
-     "tags": [
-      "정치",
-      "이민"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/wont-cut-it-sir-bill-englishs-warning-for-long-coalition-talks/"
-      }
-     ],
-     "original_title": "'Won't cut it': Sir Bill English's warning for long coalition talks",
-     "published_at": "2026-11-28T21:37+00:00",
-     "why_it_matters": "연정 협상 지연은 새 정부의 이민 규정 개편 및 비자 처리 일정에도 차질을 줄 수 있어 진행 속도를 주시해야 합니다.",
-     "radar": 7,
-     "impact": {
-      "level": "medium",
-      "reason": "장기화되는 연정 협상은 새 정부 출범 지연으로 이어져 이민 규정 개편 및 비자 처리 일정에 간접적인 차질을 줄 수 있습니다.",
-      "actions": [
-       "현재 소유한 학생비자 만료일과 졸업 후 취업비자(PSWV) 신청 가능 시기를 미리 계산해 두세요."
-      ],
-      "watch": "차기 연립 정부 구성 완료 시점 및 장관 인선 발표"
-     }
-    },
-    {
-     "id": "31cff5507d09",
-     "title_ko": "프레블 경고: '위임도 신뢰도 없다' 럭슨 대표 사퇴 촉구",
-     "summary_ko": [
-      "리처드 프레블이 총선 결과와 관련해 크리스토퍼 럭슨 대표가 충분한 위임과 신뢰를 확보하지 못했다고 주장했습니다.",
-      "국민당이 단독 집권 기반을 다지지 못하고 다당 연정에 의존하게 된 상황에 대한 비판이 제기되었습니다.",
-      "정치권 일각의 이러한 퇴진 압박은 향후 연정 협상 과정과 리더십 안정성에 변수로 작용할 수 있습니다."
-     ],
-     "tags": [
-      "정치",
-      "이민"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNZ21Lejh5RFVFQ2Z3Mm5nSlJuOEpYUWxqZFBYal9qSGZfQ2x1X0VJa1YtTFpuamVncWVDLUhuWGhMa0pqZTRLX25wRmxQSEdXbUVaZ2VUSjBrdXZNUF83cDRST2x1RjhYTm9mUWRaQTZtZVBMLTVONEpxZGZuU1hSaVM3ZmE2T0JyNzBUUmJRS1JUTG41bTUtZi1LX1kxendjZGpCRE1wODFYUm1makRvRmctZDg4cGVQdzlVSE1rZTBWVUw2RVdyUlkxb2ZtaVJ6?oc=5"
-      },
-      {
-       "name": "Stuff",
-       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQOHRFSXFxamVjbE1uXzltTmE5Qk1nM0RoQ3FlN05BSlVzZ2R0ZW1fTUp3eUxVckZ6ZDBTbk1HcE1PQTBDWjc5Nm56UFVmd0RCbzkxeUg5cEo4NnVneHhSeUdOQ0FBWW1QNU5qUEZJbGxwdkN6cmladWNCUHFNdFVKbmQ5Nkl2VkVCeWtUdVhYTzN3NzFlNXRpeldn?oc=5"
-      }
-     ],
-     "original_title": "'Neither the mandate nor the credibility': Luxon should resign - Prebble",
-     "published_at": "2026-11-28T15:00+00:00",
-     "why_it_matters": "정치 지도부의 정당성 논란은 정권 교체기 이민 정책 및 노동 시장 개혁 법안의 추진력에 직접적인 영향을 미칩니다.",
-     "impact": {
-      "level": "low",
-      "reason": "정치 지도부 관련 논란은 정권 초기 정책 추진력에 간접적인 변수가 될 수 있습니다.",
-      "actions": [],
-      "watch": ""
-     }
-    }
-   ]
-  },
-  "akl_safety": {
-   "label": "치안",
-   "briefing": "오클랜드 서부 뉴린에서 발생한 차량 사고로 1명이 사망하고 다른 1명이 중상을 입었습니다.",
-   "items": [
-    {
-     "id": "7e4be4b832c5",
-     "title_ko": "오클랜드 뉴린 차량 사고로 1명 사망·1명 중상",
-     "summary_ko": [
-      "뉴린 지역에서 일요일 오후 단독 차량 사고가 발생해 1명이 숨지고 다른 1명이 중상을 입었습니다.",
-      "구급대와 소방차가 현장에 출동해 부상자를 오클랜드 시립 병원으로 긴급 이송했습니다.",
-      "경찰과 중대사고조사단이 정확한 사고 경위를 조사하기 위해 현장을 통제하고 있습니다."
-     ],
-     "tags": [
-      "치안",
-      "사건사고",
-      "교통"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/auckland/west-auckland-crash-person-seriously-injured-on-astley-ave-new-lynn/RLJJ5MZEZ5GNTOWULTPJVXMM4A/"
-      },
-      {
-       "name": "Stuff",
-       "url": "https://www.stuff.co.nz/nz-news/361065161/one-person-reportedly-serious-condition-after-auckland-crash"
-      },
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/regions_auckland/2871576/one-dead-after-crash-on-suburban-auckland-street"
-      }
-     ],
-     "original_title": "New Lynn crash: One person dead, another seriously injured",
-     "published_at": "2026-11-29T09:21+00:00",
-     "why_it_matters": "지역 내 안전 사고이므로 대중교통이나 출퇴근 시 해당 구역의 우회 도로 정보를 확인하세요.",
-     "impact": {
-      "level": "medium",
-      "reason": "뉴린 지역의 대형 교통사고와 도로 통제는 오클랜드 내 출퇴근 및 이동 경로에 간접적인 영향을 줍니다.",
-      "actions": [
-       "외출 시 뉴린 지역 우회 도로 및 대중교통 운행 정보를 미리 확인하세요."
-      ],
-      "watch": "경찰의 중대사고조사단 현장 조사 완료 및 도로 통제 해제 시점"
-     },
-     "incident": {
-      "severity": "accident",
-      "crime": "",
-      "location": "New Lynn, Auckland",
-      "suburb": "New Lynn",
-      "region": "west",
-      "precision": "suburb"
-     }
-    },
-    {
-     "id": "f18ca4e9093e",
-     "title_ko": "오클랜드 도심에서 마체테 칼을 동원한 폭행 사건 발생",
-     "summary_ko": [
-      "오클랜드 도심에서 한 남성의 머리를 발로 짓밟는 등 폭행 사건이 발생했습니다.",
-      "가해 일당은 이 잔인한 범행 장면을 직접 촬영하여 공분을 사고 있습니다.",
-      "경찰이 관련 수사를 진행하며 엄정 대응 방침을 시사했습니다."
-     ],
-     "tags": [
-      "치안",
-      "사건사고"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOR1I3cUk1TS1QUUtKcUxCbzBreTI1amFyZkRKWXAtWER1bDVDUl9hblJDQlJmVlBpT3RURlpnei05TnFJX2JhbzZCQjN3aG5acUt1T1lsWmpoemdhVnRzRGRuLWh1NzZHRFYyVlI4TFlVU2N1Yzk3em03d19MczBUY3hWd2swR1VhWDFHSjg0ZXBNcmpET1N3RzNvdTVLVjZTdFdoQV9oOXAzTU5yZFhVcmkycndSNk1UZkRZaENNQWRteGU2aDNhZ0FkRDVXTEFTTnpydE1ueVV2ZDF2V0VlRUx1aXlUTnF0?oc=5"
-      }
-     ],
-     "original_title": "Group film 'cowardly' machete robbery as man's head stomped in Auckland CBD attack",
-     "published_at": "2026-11-26T02:23+00:00",
-     "why_it_matters": "도심 한복판에서 야만적인 치안 사고가 발생해 야간 외출 시 안전에 각별한 주의가 필요합니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 도심(CBD)에서 흉기를 동원한 강력 폭행 사건이 발생해 야간 외출과 도심 체류 시 안전에 주의가 필요합니다.",
-      "actions": [
-       "야간에 오클랜드 도심 이동 시 인적이 드문 장소를 피하고 주변 경계에 유의하세요."
-      ],
-      "watch": "오클랜드 도심 치안 강화를 위한 경찰의 후속 순찰 및 용의자 검거 발표"
-     },
-     "incident": {
-      "severity": "2",
-      "crime": "마체테 흉기 폭행·강도",
-      "location": "Auckland CBD, Auckland",
-      "suburb": "Auckland Central",
-      "region": "central",
-      "precision": "suburb"
-     }
-    },
-    {
-     "id": "09513d3e0c0f",
-     "title_ko": "오클랜드 교외에서 차량에 치인 보행자 위중한 상태",
-     "summary_ko": [
-      "오클랜드의 한 교외 지역에서 보행자가 차에 치이는 사고가 발생했습니다.",
-      "사고 직후 보행자는 위중한 상태로 병원에 이송되어 치료를 받고 있습니다.",
-      "경찰은 정확한 사고 원인을 조사하고 있으며 인근 주민들의 주의를 당부했습니다."
-     ],
-     "tags": [
-      "치안",
-      "사건사고",
-      "교통"
-     ],
-     "importance": 6,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOYkdjLUp0R3ZJS19qcURISVZuQlpwRE0yNklFUFZ4alJKZWdkLXJjREd2YTI3WTZkQ3dXcW54LWEtZHhjaTJGOE5DR1paZlNNa3JlbUVQUVE5Y25QVHRUck9aQnlIeTl4V1A1QW5OdG5RdjMtaFlyaEpOQ1k1blE0Y01LMGY3anp0c0RoVHVCSnVfSGowbml6UTdtZWVpMjlia3c?oc=5"
-      }
-     ],
-     "original_title": "Pedestrian critical after being struck by car in Auckland suburb",
-     "published_at": "2026-11-28T21:16+00:00",
-     "why_it_matters": "보행자 안전사고가 빈발하므로 오클랜드 도로 횡단 시 각별한 주의가 요구됩니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 교외 지역에서 보행자 교통사고가 발생해 인근 거주 및 통행 시 보행 안전에 주의가 요구됩니다.",
-      "actions": [
-       "오클랜드 도로 횡단 시 신호 준수 및 주변 차량 움직임을 철저히 살피세요."
-      ],
-      "watch": "경찰의 교외 지역 보행자 안전사고 원인 조사 결과 및 주의보"
-     },
-     "incident": {
-      "severity": "accident",
-      "crime": "",
-      "location": "",
-      "suburb": "",
-      "region": "",
-      "precision": "none"
-     }
-    }
-   ]
-  },
-  "akl_local": {
-   "label": "동네",
-   "briefing": "산타 퍼레이드 당일 교통카드 시스템 오류로 오클랜드 대중교통이 한때 무료로 운영되었습니다.",
-   "items": [
-    {
-     "id": "e139b6dda917",
-     "title_ko": "기술 오류로 오클랜드 대중교통 한때 전면 무료 운행",
-     "summary_ko": [
-      "교통카드 시스템의 기술적 오류로 산타 퍼레이드 할인 대신 정 요금이 청구되는 문제가 발생했습니다.",
-      "오클랜드 교통국은 이용객 불편을 해소하기 위해 당일 남은 시간 동안 대중교통을 전면 무료화했습니다.",
-      "오류로 부당하게 청구된 요금은 환불될 예정이며 월요일부터는 정상 요금이 부과됩니다."
-     ],
-     "tags": [
-      "교통",
-      "사회"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/free-public-transport-across-auckland-today-after-technical-glitch/"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/auckland/technical-glitch-at-auckland-transport-sees-free-public-transport-fares-wiped-for-all-supercity-commuters/F25Z4R6PYNGINNMAFQVFJ2Q2IU/"
-      },
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/community/2868065/aucklanders-charged-full-price-bus-fare-instead-of-santa-parade-discount-after-tech-issue"
-      }
-     ],
-     "original_title": "Free public transport across Auckland today after technical glitch",
-     "published_at": "2026-11-29T07:51+00:00",
-     "why_it_matters": "대중교통 시스템 오류와 요금 환불 조치가 일시적이므로 출퇴근 비용 정산을 확인하세요.",
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 대중교통 시스템 오류와 임시 무료 운행 조치가 시행되어 출퇴근 교통비 정산에 영향을 줍니다.",
-      "actions": [
-       "AT HOP 카드 요금 청구 내역을 확인하고 부당 과다 청구분 환불 절차를 점검하세요."
-      ],
-      "watch": "오클랜드 교통국(AT)의 교통카드 시스템 오류 완전 복구 및 정상 요금 부과 시점"
-     }
-    },
-    {
-     "id": "fa966e1e4fd2",
-     "title_ko": "오클랜드 거리에서 열린 연례 산타 퍼레이드에 수많은 인파 몰려",
-     "summary_ko": [
-      "오클랜드 거리에 수많은 인파가 모여 연례 산타 퍼레이드를 즐겼습니다.",
-      "행사를 맞아 다양한 크리스마스 행렬과 볼거리가 도심 일대를 가득 채웠습니다.",
-      "축제 분위기 속에서 성공적으로 진행된 행사는 지역 경제와 상권에도 활기를 불어넣었습니다."
-     ],
-     "tags": [
-      "사회",
-      "교통"
-     ],
-     "importance": 6,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQZU5Kek5PRW1ZTDhVOHFsV1RrdmV2SUhIOFE3enl0ck5QZDVOUHRSTVlPSGRKM1RSelI4UFI1NWJ5ZFJNQkpDajhCemlxMUFTRXd1VVVDbnUxYl8zVHdNcGRKVWx1UnFndnFES0lmQ2NmTF85STlNOGRwVzdlSUNGZjhGbUhDcEtYVlNyZWhqbEF5RzBPRFV2U3lSLXBfVkcza3c?oc=5"
-      },
-      {
-       "name": "Stuff",
-       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOTHNyTWM0V3dXTmtXWGhCRjVMVkFJNGhuSzFXcEc1R3JRTXBqcVVvNkphYjBmTFl0Y1haeTVaeGhzZ1I4TkVKUHprcFkxdWZHWWE5T3JDcUo3aUhEV19fTnNIMnZsNjZTMklWR0dsYjdNTkhkNllVVE1iSk85aU10LWoxbEJOcGoyOUQ4U2laalRFT0dxay1N?oc=5"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPXy1ZUGJpelppWWNjbGVueUEzQ1B4U3dhSjhpblJVOGp0REtpWkt4Z0V0MzZPTzZJQmlKa2EyRGtSQ3JnNzFybGFBVzhQcU5saTdkNkR0UGJ4bW9wak5mbDAtVjVpYkN4R2dOYy12UHN3aUtkYkJONXRrWGlPOFB4cFEzM0IxZk8xazdoMjJDRE0tckhfMVNiNGZ4VEE0eTE1aXFZb1pGY1FhRDF6STE3c1psVW9uM3JHX2dUZm9vTFFvR1RPN3RVU20zWXI5aEN5SXBHZzZhZw?oc=5"
-      }
-     ],
-     "original_title": "'A magical day': Thousands line Auckland streets for annual Santa Parade",
-     "published_at": "2026-11-29T03:42+00:00",
-     "why_it_matters": "주말 도심 대규모 행사로 교통 통제와 인파 혼잡이 있었으니 이동 시 참고하세요.",
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 도심 산타 퍼레이드로 대규모 인파가 몰려 교통 통제와 이동 혼잡이 발생했습니다.",
-      "actions": [
-       "주말 도심 행사가 있는 날에는 대중교통 이용 시 우회 경로와 지연 가능성을 확인하세요."
-      ],
-      "watch": "연말 시즌 오클랜드 도심에서 개최될 예정인 추가 대규모 축제 일정"
-     }
-    },
-    {
-     "id": "9ea05bc9000f",
-     "title_ko": "하윅 지역위원회 계획의 실행 방안 논의",
-     "summary_ko": [
-      "하윅 지역사회의 발전을 위한 지역위원회 계획을 실제 행동으로 옮기는 방안이 다뤄졌습니다.",
-      "주민들의 삶의 질 향상과 지역 인프라 개선을 위한 구체적인 사업들이 추진될 예정입니다.",
-      "이번 실행 계획을 통해 해당 지역의 주거 및 생활 환경이 한층 더 개선될 것으로 기대됩니다."
-     ],
-     "tags": [
-      "부동산",
-      "정치",
-      "사회"
-     ],
-     "importance": 6,
-     "sources": [
-      {
-       "name": "Times.co.nz",
-       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcUh0aWVyRFAtLUs5RUJkU2JSX0NXOHgzZ2JsUE04R1NZOWxxa1Y0V1NmWlZNUVJzdlZpQ0lnYmQ3aGNRdjVRSjJtS2IweFZqdTNQaU1wRmlDeGhsZzhDM0V0SDNvUWN1WDFKdzFfREY1MkU5eE4wRE1wbXNmMFpXcjFocw?oc=5"
-      }
-     ],
-     "original_title": "Turning the Howick Local Board Plan into action",
-     "published_at": "2026-11-29T11:13+00:00",
-     "why_it_matters": "오클랜드 동부 지역 거주 시 지역사회의 개발 및 인프라 개선 방향을 파악할 수 있습니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 동부 하윅 지역의 인프라와 주거 환경 개선 계획이 추진되어 지역 생활 환경에 간접적인 변화를 줍니다.",
-      "actions": [
-       "하윅 지역위원회 공식 웹사이트에서 거주지 주변 인프라 개발 계획을 확인하세요."
-      ],
-      "watch": "하윅 지역위원회 계획에 따른 세부 사업 실행 일정 및 예산안 발표"
-     }
-    },
-    {
-     "id": "b591ba6992b4",
-     "title_ko": "오클랜드의 고대 화석 숲 산책로 조명",
-     "summary_ko": [
-      "오클랜드 지역에 위치한 고대 화석 숲의 역사적 가치와 산책로가 소개되었습니다.",
-      "시민들과 방문객들이 자연 속에서 뉴질랜드의 독특한 지질 역사를 탐방할 수 있는 코스입니다.",
-      "도심 속 자연 유산으로서 환경 보존과 여가 활용의 중요성이 강조되고 있습니다."
-     ],
-     "tags": [
-      "사회",
-      "교육"
-     ],
+     "tags": [],
      "importance": 5,
      "sources": [
       {
-       "name": "Times.co.nz",
-       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE95MUdISTRjWHJzUFpVb0x6WDJPQjRCT05VSkJzd25JZG43S2RWaVV4eFBvYS10YWZwc1RWdlh5NkhOc2U5a29NTVg0N1NGc2haNDRKc0ZtRGJnY1JSczhMUjZpOGlOX3d3UHd4VkVrUkg?oc=5"
+       "name": "University of Auckland",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNQ2J0LXZDdXBvcTk3djRLMlVBMFk3RF9XM0prbjNPZF9WTlhON3VVQWZaak5CY0dYSnhoaG5NSWk3cFdMV0tVTzZtYmU3WWhiYWtoQ2VWYjJtUV84cXlwcnZfeVl3d0tsdHY4V0RwaWwxV1ZDNGxWc1NxWkt5aUFRYTNJVWNibzJZWjBrTkdUV1B2MHlpMElySDY3anhDamhtXzhN?oc=5"
       }
      ],
-     "original_title": "Walks: Auckland’s fossil forests",
-     "published_at": "2026-11-28T22:03+00:00",
-     "why_it_matters": "주말 여가 시간에 오클랜드의 자연 명소를 방문하여 휴식을 취하는 데 도움이 됩니다.",
-     "impact": {
-      "level": "low",
-      "reason": "오클랜드 지역의 자연 산책로 정보로 주말 여가 활동 계획 시 참고할 수 있습니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "original_title": "A new legal framework for planet Earth",
+     "published_at": "2026-11-29T22:46+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "A new legal framework for planet Earth"
     }
-   ]
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
   },
-  "akl_life": {
-   "label": "생활",
-   "briefing": "오클랜드 FC가 극적인 결승골로 A리그 승리를 거두며 무승부 부진에서 벗어났습니다.",
+  "nz_economy": {
+   "label": "경제",
+   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
    "items": [
     {
-     "id": "13574693a886",
-     "title_ko": "오클랜드 FC, 극적인 골로 A리그 승리 거두며 무승 마감",
+     "id": "9727e6a39f0e",
+     "title_ko": "Shoppers go on Black Friday spending surge: ‘People can only be glum for so long’",
      "summary_ko": [
-      "오클랜드 FC가 경기 막판 터진 극적인 골에 힘입어 A리그 경기에서 승리를 거머볐습니다.",
-      "이번 승리로 팀은 그동안 이어졌던 무승의 부진한 흐름을 시원하게 끊어냈습니다.",
-      "팬들의 뜨거운 환호 속에 팀 분위기가 반전되며 남은 시즌 선전에 대한 기대감을 높였습니다."
+      "Spending was 9% above normal in the two weeks up to and including Black Friday."
      ],
      "tags": [
-      "스포츠",
-      "사회"
+      "쇼핑 시즌"
      ],
-     "importance": 3,
+     "importance": 8,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/business/shoppers-go-on-black-friday-spending-surge-people-can-only-be-glum-for-so-long/4XWKHCDBJZCCTE3XV3NUHATOQQ/"
+      },
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/business/2901524/people-can-only-be-glum-for-so-long-spending-surge-for-black-friday"
+      },
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/11/30/did-you-splurge-on-black-friday-sales-lots-of-people-did/"
+      }
+     ],
+     "original_title": "Shoppers go on Black Friday spending surge: ‘People can only be glum for so long’",
+     "published_at": "2026-11-30T03:38+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Shoppers go on Black Friday spending surge: ‘People can only be glum for so long’",
+     "summary_en": [
+      "Spending was 9% above normal in the two weeks up to and including Black Friday."
+     ]
+    },
+    {
+     "id": "f89d9c4c346f",
+     "title_ko": "New Zealand's house price fall second-biggest internationally",
+     "summary_ko": [
+      "Latest data collated shows only Canada had a sharper decline in prices - or imp…"
+     ],
+     "tags": [
+      "생활비"
+     ],
+     "importance": 8,
      "sources": [
       {
        "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQbnlqaERkVEsyTF9RUml6a01OQnczSXRMTWltemF4VXY2UFBFVnNJYk5xV1M0YUtHOTEwUjN0VnhURkgzRDdBMkdmbkJma00wSmxpWVk2dE1vZTRpRXdCRWVNNFFSLXYyR0lxOUZWTEhsU3lCOENvQnFkZll1XzRBUGpURVNiSDRDNUNNaTI3bjRncDYzOFBWOTZ4YmxXOE5Z?oc=5"
+       "url": "https://www.rnz.co.nz/news/personal-finance/2891274/new-zealand-s-house-price-fall-second-biggest-internationally"
       },
       {
        "name": "Stuff",
-       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPcGhKanRYX055UTBtbmVHN0tucXQ1S3RqanpuOWYzUTBZODNKamNBRGlYRU1lZm5EWkQtazNiRHpKU0NZQnQ5N2VrQUZxT21CdkdabTFKM0NpcjVoQndFVXpFSDlFN2J3TEpuSDZjSkI5Z0RpS1B6akU1ckhNeUtXOXB6dnBlVXFMaHZLT0ExbEhzaXNISXdDTEE4ZlVpeG9EOGwxaGU2cw?oc=5"
+       "url": "https://www.stuff.co.nz/home-property/361065457/new-zealands-house-price-fall-secondbiggest-internationally"
+      },
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/11/30/new-zealands-house-price-fall-second-biggest-internationally/"
       }
      ],
-     "original_title": "Auckland FC secures A-League victory with last-gasp strike",
-     "published_at": "2026-11-28T21:03+00:00",
-     "why_it_matters": "지역 연고 스포츠팀의 승리로 오클랜드 도시 전반의 활력과 결속 다지기에 기여합니다.",
-     "impact": {
-      "level": "none",
-      "reason": "지역 연고 스포츠팀의 경기 결과로 유학생의 비자나 취업, 영주권 일정과는 무관합니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "original_title": "New Zealand's house price fall second-biggest internationally",
+     "published_at": "2026-11-29T23:49+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "New Zealand's house price fall second-biggest internationally",
+     "summary_en": [
+      "Latest data collated shows only Canada had a sharper decline in prices - or improvement in affordability - from the most recent peak."
+     ]
     },
     {
-     "id": "b4f851aa66f2",
-     "title_ko": "로비 윌리엄스 에덴 파크 콘서트, 엇갈린 평가 속 개최",
+     "id": "4f58a8551ca6",
+     "title_ko": "RNZ faces legal action over plan to cut 58 full-time roles",
      "summary_ko": [
-      "팝스타 로비 윌리엄스가 오클랜드 에덴 파크에서 대규모 콘서트를 성황리에 개최했습니다.",
-      "공연은 팬들의 열렬한 호응을 이끌어냈으나 일부 운영 방식에서는 논란과 엇갈린 평가가 나왔습니다.",
-      "대형 공연 유치로 지역 경제 활성화 효과가 있었지만 향후 행사의 개선 과제도 남겼습니다."
+      "Unions highlight inaccurate finances 'due to incompetence'; RNZ responds to leg…"
      ],
-     "tags": [
-      "사회",
-      "연예"
-     ],
-     "importance": 3,
+     "tags": [],
+     "importance": 7,
      "sources": [
       {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQVjJ1b2NZX1VDZ3Q1SkM4Z25NTV92Z0lqZkxxczZYVmJySzZBc0c1Ry04UndwZXEzTDVNZEU3cEN5cm44UXVCazh0YTlQNGN5QWd3NWpGVTk5LWxGYUpQYk9LZnhzei1XclJKOHJNMXVTQjViR0k3aWlOOW9EdGcyUWpodjgxN0ZrWGh4ZHE1QVBkaEdCRWwtV0Uxdk8xdXNydjN5Z2xuV0pQcC1NbzdSVlNkUndyUFowV24wZEFGUEpJaGtlS3V1eG9MdWRENWxJTjNKMDZWcEc?oc=5"
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/media-technology/2901885/rnz-faces-legal-action-over-plan-to-cut-58-full-time-roles"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/business/media-insider/media-insider-rnz-crisis-escalates-unions-launch-legal-bid-to-halt-mass-job-cuts/Q2XM3KPDEBGEZMZZF263R2QATQ/"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOTUhvYjNXR2p4NzdSUVlpVDNlX0J3WFVPSmFNOGdoMnh1U3pRTnNUUk5ETGNoOUs5OEhhMmtOTnJRVV9jQWNBUDRTcDdBdjRUcGR6MURfZ0pqX0pFWHhTaUF1bVo0dGNRSFQ4TkNoWDNKdG1jZTB4YUdVVjNnNlBOZWE4RFhZaVBkako4Y2ljakk2YWtWU1VCQU1nSlBUQ0RWTXhKSFpjc0xSUFR1RWNzRnNxdnd3Y1V1SG0tV09lektLMWFkanFxZ2xn?oc=5"
       }
      ],
-     "original_title": "Mixed reviews and a touch of controversy: How was Robbie Williams' Eden Park concert?",
-     "published_at": "2026-11-28T00:54+00:00",
-     "why_it_matters": "에덴 파크 대형 행사 개최에 따른 소음과 교통 혼잡 등 지역 거주 환경에 영향을 줍니다.",
-     "impact": {
-      "level": "medium",
-      "reason": "에덴 파크 대형 콘서트 개최로 인한 소음과 교통 혼잡은 인근 오클랜드 거주 가구의 생활 환경에 영향을 줍니다.",
-      "actions": [
-       "에덴 파크 인근 행사일에는 교통 통제 구간과 대체 주차 공간을 미리 확인하세요."
-      ],
-      "watch": "에덴 파크 대형 공연 개최 관련 소음 및 교통 대책 개선안 논의"
-     }
-    }
-   ]
-  },
-  "akl_property": {
-   "label": "부동산",
-   "briefing": "오클랜드시의회 보고서에 따르면 고밀도 개발과 에너지 효율화로 막대한 비용 절감이 가능합니다.",
-   "items": [
+     "original_title": "RNZ faces legal action over plan to cut 58 full-time roles",
+     "published_at": "2026-11-30T05:24+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "RNZ faces legal action over plan to cut 58 full-time roles",
+     "summary_en": [
+      "Unions highlight inaccurate finances 'due to incompetence'; RNZ responds to legal move."
+     ]
+    },
     {
-     "id": "b9617586128a",
-     "title_ko": "오클랜드시, 고밀도 개발과 에너지 효율화로 미래 비용 절감 전망",
+     "id": "ffb8723fac0f",
+     "title_ko": "Business confidence brightens ahead of RBNZ’s next OCR review",
      "summary_ko": [
-      "오클랜드시의회 신규 보고서에 따르면 2035년까지 고밀도 개발과 에너지 효율화를 통해 막대한 비용을 아낄 수 있습니다.",
-      "도시가 무분별하게 확산될 경우와 비교해 인프라 지출에서 최대 17억 달러의 차이가 발생할 수 있습니다.",
-      "다만 가스 사용 축소 과정에서 세입자나 저소득 가구가 겪을 에너지 비용 부담은 해결해야 할 과제로 지적되었습니다."
+      "Business confidence brightens ahead of RBNZ’s next OCR review"
      ],
      "tags": [
-      "부동산",
-      "경제",
       "주거"
      ],
      "importance": 7,
      "sources": [
       {
+       "name": "Interest.co.nz",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQR2FvVWZZaW13LV9DVGFpWHhuQ3pjbEljTEV1SUJjYlpsQjRGd0NpbzlVaXBIekUtZ3UtNmU2LUNiaklEMExiWmN2OFZMX0R4Qlp3dDg1RTdCOFgxTURKTHNySmo1YzRSUW5aVmNKcHk2eWJfQl9KOE5YLXFSbzVoZlpxdWdpd1QxRW5RQTdRSTVkTTFSTHBFalBXY180MzFvbmFNemJDUTZ5NHZMbm5hRFJfd1NncnFuaklXVlYtTFRpSklnN1ZodXVSNWxRUQ?oc=5"
+      }
+     ],
+     "original_title": "Business confidence brightens ahead of RBNZ’s next OCR review",
+     "published_at": "2026-11-30T01:27+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Business confidence brightens ahead of RBNZ’s next OCR review"
+    },
+    {
+     "id": "e5d00d911656",
+     "title_ko": "Wellington City Council drops $181m social housing bombshell; suggests selling Opera House, Te Whaea",
+     "summary_ko": [
+      "Wellington City Council drops $181m social housing bombshell; suggests selling…"
+     ],
+     "tags": [
+      "주거"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOQ040VlNQMEFYRVVfSHVOVnhvY25wNjAzV01CN2gtNUVDdEFVUWlyeU1OZ1BPUlVfWkpqMGM1REptOTAxU0hDRUNOY0RXSEJ5U0J6UnFIdWZhbkV0QmhoUmFRZjBvcUVESkJDOUkwRkdoRzBVV25POWpjVXkwQklBMS1qR2lEMmNkV1dFdnVyWXlPR3pnamlkaTROWUN4a2FrZmswT3JOemR1T2FlZV9HR3hBX3IwR1NVSGpraGI0aW9iZ3RxY3pFd2ZsSGVuTm53ZXRNUVg3a3k?oc=5"
+      }
+     ],
+     "original_title": "Wellington City Council drops $181m social housing bombshell; suggests selling Opera House, Te Whaea",
+     "published_at": "2026-11-29T23:48+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Wellington City Council drops $181m social housing bombshell; suggests selling Opera House, Te Whaea"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "nz_politics": {
+   "label": "정치",
+   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "2af52f5e1bd8",
+     "title_ko": "Iwi leaders call on Labour and NZ First to enter coalition negotiations with each other",
+     "summary_ko": [
+      "The final votes are in, but who will govern New Zealand remains uncertain.",
+      "Follow the latest as coalition talks ramp up and the prospect of a snap electio…"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/politics/361065198/live-coalition-talks-ramp-prospect-snap-election-looms"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/nz/politics/iwi-chairs-call-on-nz-first-to-talk-to-labour-greens-open-to-working-with-who-is-necessary/premium/6H2SXURJ4RBPTCAWD7AZLPH7QU/"
+      },
+      {
        "name": "1News",
-       "url": "https://www.1news.co.nz/2026/11/29/council-report-examines-aucklands-future-energy-needs-as-it-grows/"
+       "url": "https://www.1news.co.nz/2026/11/30/election-live-opportunity-holds-balance-of-power-as-coalition-talks-begin/"
+      }
+     ],
+     "original_title": "Iwi leaders call on Labour and NZ First to enter coalition negotiations with each other",
+     "published_at": "2026-11-30T07:26+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "Iwi leaders call on Labour and NZ First to enter coalition negotiations with each other",
+     "summary_en": [
+      "The final votes are in, but who will govern New Zealand remains uncertain.",
+      "Follow the latest as coalition talks ramp up and the prospect of a snap election looms."
+     ]
+    },
+    {
+     "id": "f5145fdb73a1",
+     "title_ko": "'We are in new territory': Election boss says second vote could happen faster than 14 weeks",
+     "summary_ko": [
+      "‘We are in new territory’: New Zealand’s chief electoral officer confirms the E…"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/politics/361065512/actually-we-might-not-need-14-weeks-electoral-commission-keeps-gear-standby-re-run"
+      }
+     ],
+     "original_title": "'We are in new territory': Election boss says second vote could happen faster than 14 weeks",
+     "published_at": "2026-11-30T01:24+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "'We are in new territory': Election boss says second vote could happen faster than 14 weeks",
+     "summary_en": [
+      "‘We are in new territory’: New Zealand’s chief electoral officer confirms the Electoral Commission is not taking its usual steps to decommission after an election."
+     ]
+    },
+    {
+     "id": "26afd2229578",
+     "title_ko": "'We can't not prepare for it' - Electoral Commission gets ready for possible new election",
+     "summary_ko": [
+      "'We can't not prepare for it' - Electoral Commission gets ready for possible ne…"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPSFNwRzY3UlVTd0hnVlZrWlYzMm12eTJKNHgya3d0WW5lSzhYRktpVWx0ZWhBUTZSWU51T3ZnTVQ3VnBaTmppS0J1MHdDYmFpOFdCSnd1TUtMLVUtSExxa2lJODFrcldmd3Q0Y3Q0T2pYQnUzZ2xocFBpY19mcnV5dHJ3dU9YRGMxckZYVklvOUlna1UzeERxeU5jeHFrN2lvZzBKTFJwTzJJc2UzckNLUEZVdmtVZmxuZ2hPZ3p3cVFkRVBYaG1tYQ?oc=5"
+      }
+     ],
+     "original_title": "'We can't not prepare for it' - Electoral Commission gets ready for possible new election",
+     "published_at": "2026-11-30T04:05+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "'We can't not prepare for it' - Electoral Commission gets ready for possible new election"
+    },
+    {
+     "id": "b516458e823a",
+     "title_ko": "'We can’t leave it for chance': Electoral Commission prepping for round two",
+     "summary_ko": [
+      "Chief Electoral Officer Karl Le Quesne says there's logistics still in place fr…"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/11/30/we-cant-leave-it-for-chance-electoral-commission-prepping-for-round-two/"
+      }
+     ],
+     "original_title": "'We can’t leave it for chance': Electoral Commission prepping for round two",
+     "published_at": "2026-11-30T13:34+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "title_en": "'We can’t leave it for chance': Electoral Commission prepping for round two",
+     "summary_en": [
+      "Chief Electoral Officer Karl Le Quesne says there's logistics still in place from the November 7 election that would speed the process up."
+     ]
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_safety": {
+   "label": "치안",
+   "briefing": "오클랜드 고속도로 역주행 사고와 영아 사망 조사 등 주요 사건이 이어졌습니다.",
+   "items": [
+    {
+     "id": "7bf68daa08f7",
+     "title_ko": "오클랜드서 전동 킥보드 사고로 청소년 중태",
+     "summary_ko": [
+      "오클랜드에서 전동 킥보드 관련 사고가 발생해 청소년 한 명이 중태에 빠졌습니다.",
+      "사고 직후 응급 구조대가 출동해 환자를 위중한 상태로 병원으로 급히 이송했습니다.",
+      "경찰은 당시 상황을 토대로 정확한 사고 경위와 원인을 조사하고 있습니다."
+     ],
+     "tags": [
+      "사건사고",
+      "교통"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOZXhRRVhQRzdMWV9QU2JiMW5DVkgyWGRhakc2UEdjaXhoQ0QwaVBsMHBVa2FoSmNxeFZvWGlOT2xzdzlIREhRbzVFZ2hWZzY5aXNTdkEtLWJia2V2d3hULVBERkIwUWZmUGNJSmFEQUYxbXpwODUyU1NZLUxVTzdFWVNEQzU2M21PRm9sdTdqZ3Q4WXNNUWxrN0JIdFNZWURhNE5nbXJLMnVZZkowemtNc3RR?oc=5"
+      },
+      {
+       "name": "Times.co.nz",
+       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSzFkTkZiUDQ3M0gxUXFjUk5EX3JqWnNpZ0JhOEJRa245UjZEV2tXTHY5bW4xdzFQVXVaOVRtYTk4b1JiNmRzamMyWDlwNmlTUkxnMGk2cFVSc2cyUzU4b0w3UDZBTlNLc2c0ekhTWVpoZU5HT1hlVTNqaUQ1X1dhOQ?oc=5"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOZEhmMEhpeV9nSEUwSGtBblZtUVI5c2VjV18ybERsUEZXWFB2X2RiWHB6SXNLbUFfbFJIWDJIZVNqMGYyNTNoWW9UR0M5cTdIRi1Ecjd5WktuUFpWXzVRbEx4VXlydHF1eDI1dWh0STF2RVY5eFhfQ2RoY1RNX3N3aVBPQkpxZXQ5STBrcFBfaUROWEc2aVBHc09aN0pONl93ZGZKRWlPa19xU3hEQUtBRWFKOWp6MFBSRW5pMGVORk5OTGx1LUhNWmJPbzBxVDA?oc=5"
+      }
+     ],
+     "original_title": "Young person critically injured in Auckland e-scooter crash",
+     "published_at": "2026-11-30T05:35+00:00",
+     "why_it_matters": "통학과 출퇴근 시 전동 킥보드를 이용하는 유학생들의 교통 안전 주의가 요구됩니다.",
+     "title_en": "Young Person Critically Injured in Auckland E-Scooter Crash",
+     "summary_en": [
+      "A young person has been critically injured in an e-scooter crash in Auckland.",
+      "Emergency services responded swiftly and transported the victim to the hospital in critical condition.",
+      "Police are investigating the exact circumstances surrounding the incident."
+     ],
+     "why_it_matters_en": "Students commuting by e-scooters around Auckland need to exercise extra caution on the roads."
+    },
+    {
+     "id": "f2154c240645",
+     "title_ko": "서부 오클랜드 뉴린 주택서 영아 의문사 경찰 수사",
+     "summary_ko": [
+      "서부 오클랜드 뉴린의 한 주택에서 영아가 숨져 경찰이 조사에 착수했습니다.",
+      "경찰은 지난주 발생한 해당 사망 사건의 경위가 명확하지 않아 정밀 수사 중이라고 밝혔습니다.",
+      "현장 감식과 함께 유족 및 관련자 조사를 통해 정확한 사인을 규명할 방침입니다."
+     ],
+     "tags": [
+      "치안",
+      "사건사고"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOc2xJRjZvcVFndW03WEoxcWhIMlhWTUhnVXU3dHVveG1oaExFcmFqOEF2ekhGVjR5VU4tU3VFMkdHM241Uk9LbFRaZkZZMXJXaU1vQnNrMnV6bmR6V3ZWMk9jOXRMV2lwMHpWOXpsbGl4bFk2cm8zdVNRUVMzTU9qanBoWlJQUlhwRlJWVFM1NVdWQ2F5N2VMUjE1ZkFVa0g2V3VRd3lDVjBDc3FLWTQ0VUtYSWdDS2FSQWVZekM1UGQyU0xwT1FvRVFJT3lnQQ?oc=5"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQX0JkWTFtalVaM05DQTBtN1ZaUU5SblFqY0Y0dFNrVlpoTXhLdzRGT2tibEtRSUJheGdHUVg0ekZYWjJrMTNrd29pS1pFUEVON0ZIZVZQWjVlNnBpXzBzUS0yaDl5amNTTXZWZlhFOHpUQ1kzcENFMWJ5TjdoVjhFQTB3Q0l1SVl4NWFTYTFJVGhYQWpSQVRhMUZZemk2TFZfVDVobXhUVFVMOXFhck5zb05xdWpBU2JLWVhRczZRZ0dsU0ZYdER3?oc=5"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX1pWOE9WLUFYYWF3ME9ldEdKX3BpakJqNzlYWk0zUW14Y2RVWHQ4VU13c0lZUlZCU2NGYlVEMUhZbDRpc0QwMmFDcDdNNGxkZi04NUtsdGhmeTNRUjVVVGNjV183OElhbTY4MnB0VWctVE1WVHVHa2pGN2NXUG9oM3F3bGN3M0pQSE0zM1BKdy1KeTVZSFlPVmNQcWJTcWxiR2NDTENn?oc=5"
+      }
+     ],
+     "original_title": "Unexplained death of baby in West Auckland's New Lynn under police investigation",
+     "published_at": "2026-11-30T03:43+00:00",
+     "why_it_matters": "거주지 주변 강력 사건 및 치안 현황을 파악하고 주거지 안전에 유의할 필요가 있습니다.",
+     "title_en": "Police Investigate Unexplained Death of Baby in New Lynn",
+     "summary_en": [
+      "Police have launched an investigation into the unexplained death of an infant in New Lynn.",
+      "Authorities confirmed the death occurred last week and are conducting detailed inquiries.",
+      "Forensic examinations and witness interviews are underway to determine the cause of death."
+     ],
+     "why_it_matters_en": "Highlights the importance of community safety awareness for residents living in West Auckland."
+    },
+    {
+     "id": "9f744235b579",
+     "title_ko": "오클랜드 고속도로 역주행 20대 여성 스파이크로 검거",
+     "summary_ko": [
+      "오클랜드 고속도로에서 역주행하며 난폭 운전을 벌인 20대 운전자가 경찰에 체포됐습니다.",
+      "운전자는 정지 신호를 무시하고 남부 고속도로를 역주행하다 경찰의 스파이크에 제지됐습니다.",
+      "위험 운전 혐의로 기소된 27세 여성은 법원에 출석하며 차량은 6개월간 압류됐습니다."
+     ],
+     "tags": [
+      "치안",
+      "사건사고",
+      "교통"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/11/30/car-spiked-after-atrocious-wrong-way-drive-on-auckland-motorway/"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaUZRdXh6NEtsZWpvV1BTQnpMSmtVX2N0UTNqb0ZGQmwwVEZPYlNnaWVkVmVReWc5Uk5yeHNaMldRYzJJMXlrVkxWazlBdHE4YlNpMjBPUHZJaG11b3RfMkhwbEF2cnhRVndXeXc0RnVtUTVOWGsySTgxU0VPN0VyUEdXUDNTRHFId1BBVGVMeTkwalJZZW1ILVhOV1g2ZVVOSEJrZloyWUhYenJSSDB0ZFE3Y3VJanFXT0lwZzQ1NG13WmlFUHZONFJaNmlraTJCVzJaMA?oc=5"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMThMS3B3R3Zub0FvRWVGb3FGRC1ldXBYbXBCNDBSb204V3NBNnViS3pzQUFQcnMzTm5SSTcxdV9xYklLZWJXX1dvYllnNE9OVlpqYlVtbVl0TktkRld2T0ktNkEtM0R2Z1FBYlFMbUdDM2NOcTN4bWtZWXc5TzhzRG5lMWswNDRySENNc19PaEFqM013QzU3Vg?oc=5"
+      }
+     ],
+     "original_title": "Car spiked after 'atrocious' wrong-way drive on Auckland motorway",
+     "published_at": "2026-11-29T23:31+00:00",
+     "why_it_matters": "오클랜드 주요 도로 운전 시 돌발 상황과 안전 운전에 각별히 유의해야 합니다.",
+     "figure": {
+      "v": "6개월",
+      "l": "차량 압류 기간",
+      "l_en": "Vehicle impound duration"
+     },
+     "title_en": "Driver Arrested After 'Atrocious' Wrong-Way Run on Auckland Motorway",
+     "summary_en": [
+      "A 27-year-old woman was arrested after driving dangerously the wrong way on an Auckland motorway.",
+      "Police used a helicopter to track the car before deploying road spikes to stop it in Papakura.",
+      "The driver faces charges in court, and the vehicle has been impounded for six months."
+     ],
+     "why_it_matters_en": "Reminds local student drivers to remain alert to severe road hazards across Auckland motorways."
+    }
+   ],
+   "briefing_en": "Major safety incidents including a wrong-way motorway drive and an infant death investigation hit Auckland."
+  },
+  "akl_local": {
+   "label": "동네",
+   "briefing": "시의회 구조조정안과 하우라키만 화재 금지 등 시정 및 지역 소식이 전해졌습니다.",
+   "items": [
+    {
+     "id": "cb42b0670aab",
+     "title_ko": "오클랜드 시의회 360개 일자리 감축안 제시",
+     "summary_ko": [
+      "오클랜드 시장의 장기 계획안에 따라 시의회 직원 360명의 일자리가 위태로워졌습니다.",
+      "공공노조는 시장의 예산 절감 및 향후 연간 4% 시세 인상안에 강하게 반발하고 있습니다.",
+      "시의회 구조조정이 통과될 경우 지역 공공 서비스 및 행정 처리 속도에 변화가 예상됩니다."
+     ],
+     "tags": [
+      "고용",
+      "정치"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361065602/staff-cuts-auckland-council-proposed-wayne-brown-looks-savings"
+      },
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/political/2905972/hundreds-of-auckland-council-jobs-could-go-under-mayor-s-plan-psa-warns"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOeER4TFJCR3hYbEk0X3M1cm13cjQ2N01NMUdkb1FaSEc2ZlFQZl9fX0JOMVBaLTl5aFdYQTVtYnF1ZDVXMnZURm9WTWEya0dOZUVMRXdKVUItSGhDaUY5ZHREZUp2X3I3b0g2NmRhRkxGMll5VlJCR1E4V3JHWFR2c3JHcmRlTmI0MnkzbkxVRW5PaEFfV01BUU1TYmMxVllIcnIwWmVBZUI0RVBvR3AtZmRTbm5zd0hPeVItczRhQU1MOTBFQXlKTjZkVWJaQQ?oc=5"
+      },
+      {
+       "name": "Auckland Council",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOQUVMd0RlSnhuZ3NlM1A2N2c4WVc2Zi13dWRKSHFJV0syUV93bWxuYUNTOTg1ajY1S21vdk1PS0tyOFlPNU00LVpaZjJPV0RPT2QzZWkwVWpXQkh3YWdiaWY2LTdJVGFaOVJnbUhFREVTVGt5dlp1d3FtbERWQTA5em1RTlZOZWZiVHRuTE15OFUwR3dFSVVUb2RnMnlRb2hwZjRqSg?oc=5"
+      },
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPZTZmSjFkYVRuam9Wbm9QZ3FEY0xpc2V0LW1obVBCWVN4Mm1tNGVUM2dVbldmMHB6SjcwVGFCWVluMVlzbVRaT0hmWWZncDN5aTZERlVOc2ZiX3NnWkJmTkFrZ3NyWjkyd3A1NHFEaC1IQm1MNVgzYVpqVjVjb0hPZEx1LU9XUEhkNHY2d05PZUxfTFpVTU1scEd0NEFqYUpaM2c?oc=5"
+      }
+     ],
+     "original_title": "Staff cuts at Auckland Council proposed as Wayne Brown looks for savings",
+     "published_at": "2026-11-30T06:47+00:00",
+     "why_it_matters": "시의회 등 공공 부문 채용 시장 위축은 현지 취업을 준비하는 유학생에게 불리하게 작용할 수 있습니다.",
+     "figure": {
+      "v": "360명",
+      "l": "감축 위기 인원",
+      "l_en": "Jobs at risk"
+     },
+     "title_en": "Auckland Council Proposes 360 Job Cuts Under Mayor's Budget",
+     "summary_en": [
+      "Around 360 Auckland Council jobs are at risk under Mayor Wayne Brown's draft long-term plan.",
+      "The public service union raised concerns over cost-cutting alongside proposed 4% annual rates hikes.",
+      "The proposed restructuring could impact Council administrative operations and local services."
+     ],
+     "why_it_matters_en": "Shrinking public sector vacancies may tighten the overall graduate job market in Auckland."
+    },
+    {
+     "id": "0b26f207a680",
+     "title_ko": "하우라키만 섬 전역 야외 불 피우기 전면 금지",
+     "summary_ko": [
+      "화재비상청이 와이헤케 등 하우라키만의 주요 섬 전역에 야외 소각 전면 금지령을 내렸습니다.",
+      "여름철 고온 건조한 날씨로 인해 산불 발생 위험이 급증함에 따라 기존 허가도 취소됐습니다.",
+      "섬 지역 특성상 진화 작업이 어려운 만큼 주민과 방문객의 각별한 화재 예방이 당부됩니다."
+     ],
+     "tags": [
+      "재난",
+      "사회"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/regional/2900493/total-outdoor-fire-ban-for-hauraki-gulf-islands"
+      },
+      {
+       "name": "OurAuckland",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQYjVrQ2hPTmJVTXBua2pRZlBteUY4cENmc1dxVWphUTk1cmdCRGtSSDFlYV9IWmI4RTN3b195ZUctSHpITHA1WC1nenZULUNkdncxS3d3bmpPWGRyanhmR080UjFmeWJxRUVxMXdaOXhia0RCNnlKZzd0Y1d1UnpwUkRnMmNycU93MUFPT2I1UGwwTWJjbDNTQjFFNk10ZzlxRlc4?oc=5"
+      }
+     ],
+     "original_title": "Total outdoor fire ban for Hauraki Gulf islands",
+     "published_at": "2026-11-30T00:12+00:00",
+     "why_it_matters": "여름 휴가철 와이헤케 등 인근 섬 방문 시 야외 캠핑 및 바비큐 규정을 준수해야 합니다.",
+     "title_en": "Total Outdoor Fire Ban Imposed Across Hauraki Gulf Islands",
+     "summary_en": [
+      "A total outdoor fire ban takes effect across Hauraki Gulf islands including Waiheke and Great Barrier.",
+      "Fire and Emergency NZ suspended existing fire permits due to dry vegetation and rising summer fire risks.",
+      "Authorities urged visitors and residents to remain vigilant to prevent hard-to-control wildfires."
+     ],
+     "why_it_matters_en": "Students traveling to nearby islands for summer holidays must follow strict outdoor fire restrictions."
+    },
+    {
+     "id": "a9e19c667d99",
+     "title_ko": "오클랜드 지역 우선순위 결정에 1만 1천여 건 주민 의견 접수",
+     "summary_ko": [
+      "오클랜드 카운실의 지역 계획 수립을 위해 역대 최대인 11,052건의 주민 의견이 제출됐습니다.",
+      "시민들은 대중교통 인프라 확충과 공공시설 개선, 지역 안전 강화를 주요 과제로 꼽았습니다.",
+      "카운실은 수렴된 주민 의견을 바탕으로 향후 10년간의 지역별 예산 배분을 확정할 계획입니다."
+     ],
+     "tags": [
+      "사회",
+      "정치"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Indianweekender",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPbFpyQ2F4MnVselF2TGdzUVBicXdONHRBNVBVZ05ObWduVDRlSmVIaXJuekg5ZlotRk1qQ2R0d0tFWXdhMnl5aGZWNVRfUm81QzJJUllISnMtOGJ0YThyOF9lSnhScUw5WlVLeHRON1J3Wk1oRUdwb2dvTlVaRFM5SXlXUUxHWXBHM1RJWHpNaVZhVk8yZXl1T1RyekFUeWNUUkF0WG1QZ1BNMUhRTk9BZDdR0gGyAUFVX3lxTE9sWnJDYXgydWx6UXZMZ3NRUGJxd040dEE1UFVnTk5tZ25UNGVKZUhpcm56SDlmWi1GTWpDZHR3S0VZd2EyeXloZlY1VF9SbzVDMklSWUhKcy04YnRhOHI4X2VKeFJxTDlaVUt4dE43UndaTWhFR3BvZ29OVVpEUzlJeVdRTEdZcEczVElYek1pVmFWTzJleXVPVHJ6QVR5Y1RSQXRYbVBnUE0xSFFOT0FkN1E?oc=5"
+      }
+     ],
+     "original_title": "Record 11,052 submissions shape Auckland’s local priorities",
+     "published_at": "2026-11-30T11:15+00:00",
+     "why_it_matters": "향후 거주할 오클랜드 각 지역의 공공시설 투자 및 생활 인프라 변화 방향을 가늠할 수 있습니다.",
+     "figure": {
+      "v": "11,052건",
+      "l": "제출된 의견 수",
+      "l_en": "Total submissions"
+     },
+     "title_en": "Record 11,052 Submissions Shape Auckland's Local Priorities",
+     "summary_en": [
+      "A record 11,052 submissions were received by Auckland Council on local board priority plans.",
+      "Residents emphasized public transport improvements, local infrastructure, and community safety.",
+      "The feedback will guide regional funding and priority project allocations over the coming decade."
+     ],
+     "why_it_matters_en": "Offers insight into future regional infrastructure investments affecting Auckland residents."
+    },
+    {
+     "id": "5e188587e4c7",
+     "title_ko": "전산 오류로 오클랜드 전역 대중교통 오늘 무료 운행",
+     "summary_ko": [
+      "오클랜드 교통국 시스템 오류로 인해 오늘 시내 대중교통이 전면 무료로 제공되었습니다.",
+      "교통카드 단말기 먹통으로 버스와 기차 등 주요 노선 이용객들의 운임 결제가 중단됐습니다.",
+      "당국은 긴급 복구 작업을 진행하며 정상화 시점까지 이용 지침을 공지하고 있습니다."
+     ],
+     "tags": [
+      "교통",
+      "사회"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNRDIzTmxWZWRDSDdhdFBIRDFKVGZyblAxakhURjV4OG9EOVgtMzBId0dDTGNLLV9PdVVhU24wLTVHeVZGcXV3ZTE3a0dEUkFBQVpZOWtCdnEyT2FIV3NxUGVzS3g3U2U0QmxDNDJjUTV3cUhfRWR3ZGR5MHdpN1hpZ1NlTlkwQTE0TV80TXRmbVN0b3RGX1ZNdzVVV2pVVEdwZ1dvNA?oc=5"
+      }
+     ],
+     "original_title": "Free public transport across Auckland today after technical glitch",
+     "published_at": "2026-11-30T04:14+00:00",
+     "why_it_matters": "캠퍼스 통학에 대중교통을 주로 이용하는 유학생들의 당일 이동 및 교통비 지출과 직결됩니다.",
+     "title_en": "Free Public Transport Across Auckland Following Technical Glitch",
+     "summary_en": [
+      "Public transport across Auckland operated free of charge due to a major ticketing system outage.",
+      "Card readers failed on buses and trains, prompting transport officials to suspend fare collection.",
+      "Technicians worked to resolve the issue while keeping commuters informed of transit operations."
+     ],
+     "why_it_matters_en": "Directly impacts daily commute costs and travel routines for Auckland students using public transit."
+    }
+   ],
+   "briefing_en": "Local updates include proposed Auckland Council job cuts and an outdoor fire ban on Hauraki Gulf islands."
+  },
+  "akl_life": {
+   "label": "생활",
+   "briefing": "미래 에너지 수요 점검과 야간 철새 관찰 등 오클랜드 도심 생태 및 생활 소식입니다.",
+   "items": [
+    {
+     "id": "f8ae4519716c",
+     "title_ko": "오클랜드 시의회 도시 성장에 따른 미래 에너지 수요 분석",
+     "summary_ko": [
+      "오클랜드 시의회가 도시 성장과 인구 증가에 맞춘 장기 에너지 수요 분석 보고서를 냈습니다.",
+      "보고서는 전력망 용량 증설과 재생에너지 도입 확대를 핵심 과제로 지목했습니다.",
+      "향후 인프라 구축 비용이 전기 요금 및 시세에 어떤 영향을 미칠지 관심이 쏠립니다."
+     ],
+     "tags": [
+      "경제",
+      "사회"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORUtiUXh2eXdVckkzYzdyTU5CZlJVLTdaMk83aXFNNjBEYmRsQ25CcnV6ZUxWY3M3NWFyeGc2RElqWTVROXNrY1RJOFp0M1R6a1I2UEJYYkVOdXpYZTF0QmZMdmFyOEFtbVRHNmZ3MWs3b1h1SE4weDdkd2l4MC1XQnBBVTBXQzJ3NmhLb1R6aXNzMUc0LTZfUGdFNHZMQmlhMWtB?oc=5"
       }
      ],
      "original_title": "Council report examines Auckland's future energy needs as it grows",
-     "published_at": "2026-11-29T06:03+00:00",
-     "why_it_matters": "렌트 가구와 주택 소유주의 장기적인 주거비용 및 에너지 효율 정책 방향에 직접적인 영향을 줍니다.",
-     "figure": {
-      "v": "170억 달러",
-      "l": "예상 절감 비용"
-     },
-     "impact": {
-      "level": "medium",
-      "reason": "고밀도 개발과 에너지 효율화 정책은 향후 오클랜드 렌트 가구의 주거비 및 에너지 비용 구조에 영향을 줍니다.",
-      "actions": [
-       "렌트 중인 아파트의 단열 및 가스·전기 에너지 효율 등급을 점검해 보세요."
-      ],
-      "watch": "오클랜드시의회 미래 에너지 및 주거 정책 관련 후속 조치 발표"
-     }
-    }
-   ]
-  },
-  "akl_health": {
-   "label": "의료",
-   "briefing": "오클랜드에 3천만 달러 규모의 새로운 의료센터가 건립되어 진단 및 암 치료 접근성이 확대됩니다.",
-   "items": [
-    {
-     "id": "13dcde48427d",
-     "title_ko": "캐노피 헬스케어, 오클랜드에 3천만 달러 규모 의료센터 건립",
-     "summary_ko": [
-      "캐노피 헬스케어가 오클랜드 지역에 3천만 달러를 투입해 대규모 의료센터를 오픈합니다.",
-      "이번 신규 시설 투자를 통해 지역 주민들의 의료 서비스 접근성이 크게 향상될 전망입니다.",
-      "특히 진단 영상 의학, 암 치료 및 심장 질환 관련 의료 인프라가 대폭 확충됩니다."
+     "published_at": "2026-11-29T20:25+00:00",
+     "why_it_matters": "장기 정착 시 주거비 중 주요 비중을 차지하는 전기요금 및 에너지 공공요금 추이를 예측할 수 있습니다.",
+     "title_en": "Council Report Examines Auckland's Future Energy Needs",
+     "summary_en": [
+      "An Auckland Council report examined future energy demands driven by ongoing urban population growth.",
+      "The assessment highlighted grid capacity expansion and renewable adoption as urgent priorities.",
+      "Long-term infrastructure costs could influence household electricity rates and local rates."
      ],
-     "tags": [
-      "의료",
-      "경제"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Impact PR - Public Relations",
-       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uTXZkb0ZLWnpkejFFQjJnZC15TnAzSGNmZWpMTGJ1eURESE1zelNlcmhUSnZ0dmh2OENqUFVQazRWYnptRmpKT1diajlNTlV0bXVJYmQ2TWFYY0JnQk1CSQ?oc=5"
-      }
-     ],
-     "original_title": "Canopy Healthcare to Open $30m Auckland Medical Centre",
-     "published_at": "2026-11-29T03:40+00:00",
-     "why_it_matters": "지역 내 의료 인프라가 확충됨에 따라 향후 오클랜드 거주 시 양질의 의료 서비스 혜택을 기대할 수 있습니다.",
-     "figure": {
-      "v": "3천만 달러",
-      "l": "시설 투자 비용"
-     },
-     "impact": {
-      "level": "low",
-      "reason": "오클랜드 내 대규모 의료센터 건립은 장기 거주 시 의료 서비스 접근성 향상에 도움을 주는 정보입니다.",
-      "actions": [],
-      "watch": ""
-     }
+     "why_it_matters_en": "Provides foresight into utility costs that directly affect long-term living expenses in Auckland."
     },
     {
-     "id": "7150495c5371",
-     "title_ko": "3천만 달러 규모 신규 시설로 진단 및 암·심장 치료 접근성 확대",
+     "id": "e65c899d15a4",
+     "title_ko": "오클랜드 야간 상공 건너는 바닷새 '티티' 관찰 시민 협조 요청",
      "summary_ko": [
-      "오클랜드에 들어서는 3천만 달러 규모의 최첨단 의료 시설이 전문 치료 서비스를 대거 확충합니다.",
-      "진단 영상 촬영부터 암 및 심장 질환 전문 케어까지 통합적인 의료 서비스를 제공하게 됩니다.",
-      "지역 주민들의 대기 시간을 줄이고 필수 전문 의료 서비스의 질을 높이는 계기가 될 것입니다."
+      "뉴질랜드 바닷새 트러스트가 밤하늘을 날아가는 쿡슴새(티티) 관찰을 주민들에게 당부했습니다.",
+      "취약종인 티티는 번식지와 바다 사이를 오가며 염소 울음소리와 비슷한 소리를 냅니다.",
+      "연구진은 목격 제보를 모아 이동 경로와 규모를 파악하고 보호 대책에 반영할 방침입니다."
      ],
      "tags": [
-      "의료",
-      "경제"
+      "사회"
      ],
-     "importance": 7,
+     "importance": 5,
      "sources": [
       {
-       "name": "Scoop - New Zealand News",
-       "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPMTZkOE1RcmliVkdKY3F1VHJ2NHpYdDJLQlh4d3EzemVJbTkwNW5uVjVqVUUyVDd1RkZKZzNhbGZzcXRBT2ZLOGQ5NFdKSXJsMDNaWnFvQ1dwUGxvZjloekRCaUZZWkZYOTV4bFItUHdEU0N6UzExdWx3Wm1WMlFLcFpReUdoc21qUFN4U3RHakZnSEFlRl9aSmxvdjVVZEpLWUhyNm5Cdkt5Qldjdl9HSTRCcXFJVjlPc3VNSmxaek1mNlpBOXVZZDVYSFpDTGxWMW5vdjlR?oc=5"
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/11/30/aucklanders-asked-to-look-out-for-flying-goats-to-track-titi/"
       }
      ],
-     "original_title": "New $30 Million Facility To Expand Access To Diagnostic Imaging, Cancer And Cardiology Care",
-     "published_at": "2026-11-28T01:46+00:00",
-     "why_it_matters": "오클랜드의 필수 의료 서비스와 보건 환경이 개선되어 장기 거주 시 의료 안정성이 높아집니다.",
-     "figure": {
-      "v": "3천만 달러",
-      "l": "신규 시설 투자"
-     },
-     "impact": {
-      "level": "low",
-      "reason": "전문 의료 시설 확충 소식으로 오클랜드 보건 환경 개선에 대한 장기적 전망을 제공합니다.",
-      "actions": [],
-      "watch": ""
-     }
-    }
-   ]
-  },
-  "akl_education": {
-   "label": "교육",
-   "briefing": "오늘은 이 섹션에 새 소식이 없습니다.",
-   "items": [
-    {
-     "id": "b12ec6c0126c",
-     "title_ko": "오클랜드 대학교, 레이저로 꿀벌 건강 문제 연구",
-     "summary_ko": [
-      "오클랜드 대학교 연구진이 레이저 기술을 활용해 전 세계적인 꿀벌 건강 문제 해결에 나섰습니다.",
-      "첨단 광학 기술을 적용하여 해충을 구제하고 벌집 환경을 개선하는 연구가 진행 중입니다.",
-      "이번 연구는 농업 생태계 보호와 글로벌 생물다양성 유지에 중요한 기여를 할 전망입니다."
+     "original_title": "Aucklanders asked to look out for 'flying goats' to track tītī",
+     "published_at": "2026-11-30T04:00+00:00",
+     "why_it_matters": "오클랜드 도심 및 교외 주거 환경의 생태계 특성과 지역 자연보호 활동에 대한 이해를 돕습니다.",
+     "title_en": "Aucklanders Asked to Report 'Flying Goats' to Track Tītī Seabirds",
+     "summary_en": [
+      "The NZ Seabird Trust has urged Aucklanders to listen for nocturnal calls of Cook's petrel (tītī).",
+      "The vulnerable seabirds make goat-like calls as they fly across the mainland between colonies.",
+      "Citizen sightings will help researchers chart exact flyway paths to improve regional conservation."
      ],
-     "tags": [
-      "교육",
-      "기술",
-      "경제"
-     ],
-     "importance": 4,
-     "sources": [
-      {
-       "name": "University of Auckland",
-       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQendSSWdnbVBPYkZqUXVxOG11bTJhcWZvaEczT0NXRzRfMXRIRk55LWxIekN5RVVMX2lvdktISlNDUU1TS2wxczl1bjhCd2xyM0dnekl2bTJDRDR3STJBejhKaGd6VHRkeWRLRXZGTkNacWpMMlBfckJRX3pRLXo1MFJLMWVkYnBLNkE?oc=5"
-      }
-     ],
-     "original_title": "Aiming lasers at a global bee health problem",
-     "published_at": "2026-11-27T02:22+00:00",
-     "why_it_matters": "오클랜드 대학교의 최신 연구 성과와 학문적 동향을 파악할 수 있습니다.",
-     "impact": {
-      "level": "low",
-      "reason": "UoA 석사 졸업을 앞둔 유학생에게 모교의 최신 연구 성과는 간접적인 자부심이 됩니다.",
-      "actions": [],
-      "watch": "오클랜드대학교의 추가 연구 발표 일정"
-     },
-     "carried_from": "2026-11-29"
+     "why_it_matters_en": "Offers unique insight into local wildlife and night-sky environmental features across Auckland."
     },
     {
-     "id": "dffa83f93c37",
-     "title_ko": "오클랜드 대학교 e스포츠 경기장 레크리에이션상 수상",
+     "id": "798fe7bd5a7c",
+     "title_ko": "오클랜드 크리스마스 런치·디너 추천 명소 선정",
      "summary_ko": [
-      "오클랜드 대학교의 e스포츠 아레나가 우수 레크리에이션 시설 상을 수상했습니다.",
-      "학생들의 여가 활동 증진과 현대적인 캠퍼스 시설 구축의 모범 사례로 평가받았습니다.",
-      "향후 대학 내 학생 복지 시설 확충과 관련 커뮤니티 활성화에 긍정적입니다."
+      "연말을 맞아 오클랜드 전역의 주요 크리스마스 다이닝 추천 식당 리스트가 공개되었습니다.",
+      "예약 대란과 요리 스트레스 없이 명절 분위기를 즐기려는 외식 수요가 집중되고 있습니다.",
+      "식당들은 다양한 가격대의 코스 요리와 특별 메뉴로 연말 고객 맞이에 나서고 있습니다."
      ],
      "tags": [
-      "교육",
-      "기술",
       "사회"
      ],
      "importance": 4,
      "sources": [
       {
-       "name": "futurefive.co.nz",
-       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOR3VodXpxQ3BCakxTaFZpdWtsZnY4X2U0eEk1X3ZtUjVOTUZNajc2U1Vlbk41R2xUbWRkWXQ1bDl5b18wXzEySy1vVFpOcWJiTUhRZ3hZSmNkX1lody1sc1Y5ZmhuTTJDOGYwVkpVVzVUbjVoN0lfOUFhZVZBd0VpMHBaN2NBZ0ZNNDlZZ0Q1NU9tUTg?oc=5"
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWmctdFRtdV9GQV9MRnAwbkVtaE9RVl91Z21wcHRmUVlCbUFpSEdBc2dLQlJaUVhUUkhqc25tVHlxbXNnei0tSWd2c18yMmFQa3NZRFBiNHN0YWFocU1oNWsyQjZHOWQ1UjB1bTctZ0ZqN3dIeUM1di1XcVoxLTk1M2pScWVsZk56ZHdmOVR3RTZwc2VOdnpUaUowdlJwdDRXR0RDMlJGcjF2RlNqSXpWNzd5c0RXVC1GdHM5b3R5cUpYNU1KVlNhRDZxRTEwdlFZSF9GMTVCYw?oc=5"
       }
      ],
-     "original_title": "University of Auckland esports arena wins recreation award",
-     "published_at": "2026-11-27T02:05+00:00",
-     "why_it_matters": "UoA 재학생들이 누릴 수 있는 캠퍼스 편의시설과 수상 소식을 전합니다.",
-     "impact": {
-      "level": "low",
-      "reason": "UoA 재학생 및 졸업 예정자가 캠퍼스 편의시설 수상 소식을 참고할 수 있습니다.",
-      "actions": [],
-      "watch": "캠퍼스 내 추가 학생 복지 시설 오픈 일정"
-     },
-     "carried_from": "2026-11-29"
+     "original_title": "Skip the stress: Top spots serving Christmas lunch and dinner across Auckland",
+     "published_at": "2026-11-30T05:59+00:00",
+     "why_it_matters": "연말 연휴 기간 현지에 머무는 유학생들의 외식 계획 및 생활비 예산 관리에 유용합니다.",
+     "title_en": "Top Dining Spots Serving Christmas Lunch and Dinner Across Auckland",
+     "summary_en": [
+      "A curated list of Auckland venues serving Christmas lunches and dinners has been published.",
+      "Demand is rising among residents seeking stress-free holiday meals without cooking at home.",
+      "Restaurants are offering various festive set menus and packages ahead of the holiday season."
+     ],
+     "why_it_matters_en": "Helpful for international students staying in Auckland over the holidays to plan dining and budgets."
+    },
+    {
+     "id": "24c52ff43997",
+     "title_ko": "오클랜드 FC-팁탑 여름 축구 시즌 파트너십 발표",
+     "summary_ko": [
+      "신생 프로축구 구단 오클랜드 FC가 팁탑과 손잡고 여름 축구 팬 맞이에 나섭니다.",
+      "양측은 경기장 안팎에서 팬 참여형 이벤트와 아이스크림 프로모션을 대대적으로 펼칠 계획입니다.",
+      "지역 스포츠 열기를 북돋우며 여름철 오클랜드 시민들에게 다채로운 즐길 거리를 제공합니다."
+     ],
+     "tags": [
+      "스포츠",
+      "사회"
+     ],
+     "importance": 4,
+     "sources": [
+      {
+       "name": "Auckland FC",
+       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTURxV1dLTlhyZkFtRnBlTWxWZHlBMUVLZDhMYXBzLXhxd0p3VGR1enJXdHNrcndOSy04QU1kRTFQay1wT2d3SXEwRDA0SktvcmlVTG81RzlRSmk2Yl84Mjhlc1NVLU9ac1Z0Smd0LUluWENTS1RibHdoU0RZV29jMzRFdmhrdW03N0hqZzV4MA?oc=5"
+      }
+     ],
+     "original_title": "Auckland FC & Tip Top ready for a Summer full of Football",
+     "published_at": "2026-11-29T23:00+00:00",
+     "why_it_matters": "오클랜드 현지 스포츠 문화 체험과 여름철 여가 활동을 계획하는 데 참고할 수 있습니다.",
+     "title_en": "Auckland FC Partners with Tip Top for Football Summer Events",
+     "summary_en": [
+      "Auckland FC has teamed up with Tip Top to celebrate a packed summer football season.",
+      "The partnership plans stadium giveaways, family entertainment, and ice cream promotions.",
+      "Organizers aim to boost local community support for the new professional football franchise."
+     ],
+     "why_it_matters_en": "Highlights local sporting and leisure opportunities available during the summer break in Auckland."
+    },
+    {
+     "id": "3590f4916943",
+     "title_ko": "뉴질랜드 럭비계 남부 오클랜드 지원 소홀 비판 제기",
+     "summary_ko": [
+      "뉴질랜드 럭비 협회가 남부 오클랜드 풀뿌리 럭비에 충분한 지원을 하지 않는다는 지적이 나왔습니다.",
+      "우수 유망주들의 이탈과 시설 부족 문제로 지역 스포츠 기반이 약화되고 있다는 평가입니다.",
+      "지역사회는 스포츠 육성을 위한 장기적이고 체계적인 재정 재투자를 촉구하고 있습니다."
+     ],
+     "tags": [
+      "스포츠",
+      "사회"
+     ],
+     "importance": 4,
+     "sources": [
+      {
+       "name": "Waikato Times",
+       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQmp3WWRrS2E2aWt0ZzFLOXBkVkxQSXVGd3Ryak5fd29udmZab1FmUnEzOGtWMllCeHB3a0VCWm9WV0RmNnlzN20zS2JUVFl4WlV3aElseHFyWlBqUDJqa2tuT0NZT2NNSUtscXhlT0I2X3RTeXFpNGZIVXJFUHQydGk5cXVwVzBWbks4TjFEdGx4LW9ZMG15ZW9VUQ?oc=5"
+      }
+     ],
+     "original_title": "Has New Zealand Rugby surrendered South Auckland?",
+     "published_at": "2026-11-28T15:00+00:00",
+     "why_it_matters": "오클랜드 지역사회 내 문화·스포츠 불균형 이슈와 지역 현안을 이해하는 데 도움이 됩니다.",
+     "title_en": "Questions Raised Over NZ Rugby Investment in South Auckland",
+     "summary_en": [
+      "Criticism has emerged regarding New Zealand Rugby's grassroots support in South Auckland.",
+      "Concerns mount over player retention, funding shortages, and the weakening of local rugby foundations.",
+      "Community advocates are calling for dedicated funding and reinvestment into local sports development."
+     ],
+     "why_it_matters_en": "Provides broader context on regional development and sports funding dynamics in South Auckland."
     }
-   ]
+   ],
+   "briefing_en": "Lifestyle updates range from Auckland's future energy planning to a public survey on nocturnal seabirds."
+  },
+  "akl_property": {
+   "label": "부동산",
+   "briefing": "엔트러스트 청산 및 배당금 일시금 제안과 항만 터널 타당성 보고가 공개되었습니다.",
+   "items": [
+    {
+     "id": "f2bb48ee30ab",
+     "title_ko": "오클랜드 시장 전력 배당 폐지 대신 7천 달러 지급 제안",
+     "summary_ko": [
+      "오클랜드 시장이 엔트러스트 전력 배당금을 일시금 최대 7,280달러로 전환하는 방안을 제안했습니다.",
+      "시의회 장기 계획안은 연간 배당 대신 목돈을 지급하고 재산세를 3.5~4% 인상하는 내용을 담았습니다.",
+      "확보된 재정은 대중교통 노선 확충과 수영장 등 공공 인프라 투자에 투입될 전망입니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/11/30/mayors-plan-to-end-auckland-power-dividend-moots-7000-lump-sum/"
+      }
+     ],
+     "original_title": "Mayor's plan to end Auckland power dividend moots $7000 lump sum",
+     "published_at": "2026-11-30T11:25+00:00",
+     "why_it_matters": "향후 오클랜드 내 자가 보유나 장기 렌트 거주 시 공공요금 및 생활비 지원 구조에 변화가 생길 수 있습니다.",
+     "figure": {
+      "v": "최대 7,280달러",
+      "l": "일시금 제안액",
+      "l_en": "Proposed payout"
+     },
+     "title_en": "Mayor Proposes Ending Power Dividend for $7280 Lump Sum",
+     "summary_en": [
+      "Auckland Mayor Wayne Brown proposed winding up Entrust in exchange for a lump sum of up to $7280.",
+      "The draft long-term plan pairs this payout with annual rates rises of 3.5% to 4% from 2027.",
+      "Freed-up council resources would fund infrastructure projects like faster buses and flood protection."
+     ],
+     "why_it_matters_en": "Could alter future household utility rebates and living expenses for residents settling in Auckland."
+    },
+    {
+     "id": "e5b7b9cfd9b6",
+     "title_ko": "오클랜드 가구에 엔트러스트 청산 시 7280달러 지급 논의",
+     "summary_ko": [
+      "오클랜드 카운실이 엔트러스트 조기 해산 시 가구당 7,280달러를 지급하는 방안을 공론화합니다.",
+      "기존 연례 전력 배당금 수령 가구는 일시 보상금을 받고 배당 수령권을 넘기게 됩니다.",
+      "다음 달 시의회 논의를 거쳐 주민 의견 수렴 절차를 진행해 최종 채택 여부를 결정합니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcS1mWFVnY0c5UzZIcm16QTVoR0thek9MYkh4R1AtSDlpVzhER0ZfMDRqR0NpeTE4QUMwYklJNzZjM0s5NGlldEY5X3QzUXdWOW9ZZ042TnJlRzRGeF8xYmE0SGRsMS1iREdaSllaZFR4T3NzNUc4WHNIMDIzYmhjSWhIcmxfSlVVbUE1YV9GMk5Yby1SblFORUlMRndGQS16Rmpvd210U1QtUnJIaUtKbkVFNDVWVXJETUVRcThmVFYwVnc?oc=5"
+      }
+     ],
+     "original_title": "Some Auckland households could get $7280 windfall as council consults on winding up Entrust",
+     "published_at": "2026-11-29T23:00+00:00",
+     "why_it_matters": "오클랜드 현지 주거 가구 대상 혜택 구조 변경으로 장기 렌트 및 주거 계획에 참고가 됩니다.",
+     "figure": {
+      "v": "7,280달러",
+      "l": "가구당 지급액",
+      "l_en": "Windfall payout"
+     },
+     "title_en": "Auckland Households Could Get $7280 Under Entrust Wind-Up Plan",
+     "summary_en": [
+      "Auckland Council will consult on winding up Entrust early, offering households a $7280 lump sum.",
+      "Eligible power account holders would exchange their annual dividend entitlement for the payout.",
+      "Councillors will debate the proposal next month before taking the options to public consultation."
+     ],
+     "why_it_matters_en": "Relevant to financial planning and household utility setups for those living long-term in Auckland."
+    },
+    {
+     "id": "e2f29be8ae6c",
+     "title_ko": "교통국 오클랜드 하버 해저터널 추진 배경 공개",
+     "summary_ko": [
+      "뉴질랜드 교통국이 제2 하버 브리지 대신 고비용 해저터널을 선호하는 타당성 분석을 공개했습니다.",
+      "해저터널은 교량 건설 대비 기후 악천후의 영향이 적고 도심 접속성이 우수하다는 결론입니다.",
+      "막대한 예산 투입이 필요한 만큼 정부 및 시의회의 자금 조달 방안이 핵심 쟁점이 될 전망입니다."
+     ],
+     "tags": [
+      "교통",
+      "부동산"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "BusinessDesk",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQWTRrUU9URlprWDN4NU80c1dlQVZvamhxdlVpc21STXV3ZzUwZlRxdXNSaU9LWXJvXzhkdjJPYVJDUFI1aWhGMUlnd2dpUUhkSG55T0ZPYUZOYndaQTRvMFZhcEZwVEhUb0pCV1VFT0hGWjhSUEdtSXpDdS1YTDczNHE0UEdUVmRKRGdxWTVEckZ1Y0ZpN3h5QUdRaHp1dS1idmhXVHZqVTVPUkFvbXQyWVFYM2FrWnFHYVZ4Rl9xSmxfd0k0QUd6WHVYT184UQ?oc=5"
+      },
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPSjF2RWNVbnBMams5SW1UbzF5a3pyOHVWdDIwcmxHMV9SSHIzdGhOa3F5WXhCdU9IaXRfWWE3Z01waTlOZTNGWlZwN0U5bllLWURybjlRMDZETzlNOThWMndZeHI4NGJEcmtMampCamZoTXNDaURDS19iVUdsQ3d3aGNhbkotOTdzUDY4Yl8tRlcweE1jYjBCNXpfZ2hiZUIxX09BdDQ1MHpIb05iS3Ewakk5QS1mRWhHZ0NoQkFKUQ?oc=5"
+      }
+     ],
+     "original_title": "Why NZTA wanted costlier tunnel underneath Auckland Harbour",
+     "published_at": "2026-11-30T05:56+00:00",
+     "why_it_matters": "오클랜드 도심과 북부 지역 간 출퇴근 교통망 변화 및 장기 인프라 투자 방향을 보여줍니다.",
+     "title_en": "Why NZTA Recommended Pricier Harbour Tunnel Over Bridge",
+     "summary_en": [
+      "NZTA released a business case explaining why an Auckland Harbour tunnel is preferred over a bridge.",
+      "The tunnel option provides superior weather resilience and better urban integration despite higher costs.",
+      "Securing massive funding from central and local government remains the central hurdle for the project."
+     ],
+     "why_it_matters_en": "Signals long-term connectivity and transport improvements between central Auckland and the North Shore."
+    },
+    {
+     "id": "cfb4b0718e98",
+     "title_ko": "레드베일 매립지 확장 청문회 패널 소집",
+     "summary_ko": [
+      "오클랜드 북부 레드베일 쓰레기 매립지 확장 인허가를 위한 심의위원회가 소집되었습니다.",
+      "심의 패널은 환경 영향 평가와 악취 민원 등 지역 주민들의 반대 의견을 집중 청취합니다.",
+      "오클랜드 도시 폐기물 처리 용량 확보와 인근 주거 지역 환경 보호 사이의 절충이 주목됩니다."
+     ],
+     "tags": [
+      "부동산",
+      "사회"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "Local Matters",
+       "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdC1XMjJDLVJ6UDRlS2E2a2h2aEN5NHUtLW1ROXBsRElrWEZhZDFBQ08yNzNVTDctTDZtWlh5a2ZHbnNTSkVkSTRhZ3IzMnd3QTB6YUNUSGFadUg3S0ZPQ195VndBMnNsOVkxRTJNY1dyeDltY0JCX2ZWWEszRURYc2Y2VloyV2VZdXdHVVozMTBIV00?oc=5"
+      }
+     ],
+     "original_title": "Panel convenes for Redvale expansion hearings",
+     "published_at": "2026-11-30T03:08+00:00",
+     "why_it_matters": "오클랜드 북부 주거지 매립 시설 확장에 따른 주거 환경 영향 및 지역 개발 동향 파악에 유용합니다.",
+     "title_en": "Hearing Panel Convenes for Redvale Landfill Expansion",
+     "summary_en": [
+      "An independent hearing panel has convened to consider the expansion of the Redvale Landfill.",
+      "Commissioners will assess environmental effects and evaluate submissions raised by local residents.",
+      "The decision balances Auckland's waste management capacity with community environmental quality."
+     ],
+     "why_it_matters_en": "Monitors residential environment and amenity impacts in northern Auckland suburbs."
+    }
+   ],
+   "briefing_en": "Key property and infrastructure updates include a proposed Entrust payout and harbour tunnel cost analyses."
+  },
+  "akl_health": {
+   "label": "의료",
+   "briefing": "신규 영상의학 센터 개원과 심야 약국 축소 등 오클랜드 보건의료 현안이 발표되었습니다.",
+   "items": [
+    {
+     "id": "8369383581aa",
+     "title_ko": "캐노피 오클랜드에 3천만 달러 규모 영상의학 센터 개원",
+     "summary_ko": [
+      "캐노피 헬스케어가 오클랜드에 3,000만 뉴질랜드 달러를 투자한 첨단 영상의학 센터를 열었습니다.",
+      "센터는 최신 MRI 및 CT 장비를 갖추고 암 진단과 전문 영상 판독 서비스를 제공합니다.",
+      "민간 의료 인프라 확충으로 지역 내 정밀 검사 대기 시간이 단축될 것으로 기대됩니다."
+     ],
+     "tags": [
+      "의료",
+      "고용"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "IT Brief New Zealand",
+       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOUzJHNlBMMURmMlVxcnJGQ0lteDlVRXJHVWhfb3JyYy1fT3R1VnVTTlVZemZDSERwVDIxRk56X1ZTQWsyZmttSWhvdXc4VTZ6T2xudm5ueEpwUEpIc1F4Q1plaDNieWtIdng5NEFoWFBvREg5V3l1YnZFbFQzMHRhZUpIazZaQQ?oc=5"
+      },
+      {
+       "name": "Impact PR - Public Relations",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1uTXZkb0ZLWnpkejFFQjJnZC15TnAzSGNmZWpMTGJ1eURESE1zelNlcmhUSnZ0dmh2OENqUFVQazRWYnptRmpKT1diajlNTlV0bXVJYmQ2TWFYY0JnQk1CSQ?oc=5"
+      }
+     ],
+     "original_title": "Canopy opens NZD $30 million Auckland imaging centre",
+     "published_at": "2026-11-29T20:30+00:00",
+     "why_it_matters": "오클랜드 현지 첨단 의료 인프라 개선 및 보건의료 분야 전문직 구직자에게 취업 기회를 제공합니다.",
+     "figure": {
+      "v": "3,000만 달러",
+      "l": "센터 투자액",
+      "l_en": "Investment value"
+     },
+     "title_en": "Canopy Opens $30m Advanced Imaging Centre in Auckland",
+     "summary_en": [
+      "Canopy Healthcare opened a new $30 million advanced diagnostic imaging facility in Auckland.",
+      "The clinic features state-of-the-art MRI and CT scanners to enhance oncology and diagnostic care.",
+      "The investment is expected to expand local diagnostic capacity and shorten patient waiting times."
+     ],
+     "why_it_matters_en": "Expands access to advanced diagnostics and signals healthcare sector opportunities in Auckland."
+    },
+    {
+     "id": "98a6f49559e8",
+     "title_ko": "오클랜드 심야 약국 폐쇄로 야간 진료 공백 우려",
+     "summary_ko": [
+      "오클랜드 내 심야 운영 약국들이 잇따라 문을 닫으면서 야간 의약품 접근성이 크게 악화되었습니다.",
+      "재정 지원 축소와 인력난이 겹쳐 늦은 밤 응급 처방전을 조제하기 어려운 상황이 발생했습니다.",
+      "의료계는 야간 응급실 과밀화와 환자 불편을 해소하기 위한 정책적 보조금 지원을 요구하고 있습니다."
+     ],
+     "tags": [
+      "의료",
+      "사회"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Newsroom",
+       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQbkhzaW5aLW1seUVWWVhXWVo4QjVLc2RfeWtUblZWaGlsQWxrZGstLTVFSndKZmFSTXpaY3U0a0hIS25SWnNIM3ZLREdxTWlfYURMRjFTSzl5Skg0ZFBOU0FybFB1dUVwUmZscGhMWC1VaVZHcDFQQ1poMklVM2FFdmlHZmZMaTZzdjlab2JqUkZSR0V0d0VvMUlB?oc=5"
+      }
+     ],
+     "original_title": "Auckland’s late-night pharmacy closures cut after-hours care",
+     "published_at": "2026-11-29T16:00+00:00",
+     "why_it_matters": "야간 응급 상황 발생 시 처방약 구매가 어려워질 수 있으므로 비상약 구비 등 대비가 필요합니다.",
+     "title_en": "Late-Night Pharmacy Closures Squeeze Auckland After-Hours Care",
+     "summary_en": [
+      "Closures of late-night pharmacies across Auckland are restricting access to after-hours medicine.",
+      "Staffing shortages and inadequate funding have forced pharmacies to cut overnight dispensing hours.",
+      "Health professionals warn this increases pressure on hospital emergency departments."
+     ],
+     "why_it_matters_en": "Highlights the need for residents and students to prepare essential medicines before after-hours emergencies."
+    },
+    {
+     "id": "b6b46fa9244d",
+     "title_ko": "인도 귀국 직전 뇌졸중 앓은 방문객 치료비 12만 달러 청구",
+     "summary_ko": [
+      "인도 귀국을 이틀 앞두고 뇌졸중으로 쓰러진 방문객 가족에게 12만 6천 달러의 병원비가 청구됐습니다.",
+      "환자는 공공 의료 혜택 자격이 없는 방문비자 상태로 중환자실 집중 치료를 받았습니다.",
+      "보험 미적용으로 큰 빚을 지게 된 유족 측은 지역사회에 모금 지원을 호소하고 있습니다."
+     ],
+     "tags": [
+      "의료",
+      "사회"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "https://awaaz.co.nz/",
+       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOOF9nWTlveG9HNDFNREdxUE1EWktSMi1wUTZNOVlFRW16ZXdJTzI1X3RfN3djMjBCZDYwWlB0VDdHb0RmOEotNzJLUGl4RXZIZm1yb001Y1VKclNzQzJQQnBEUDhENXItdzRidjllWGd0MHRVQUJPc1Y4ak9mVE43cko3VVowNTFZREJTSTdIeHp2MVRFemVYZDNJUjE1cWxwandJdnNzUklaaG1aYkpibC0zWnl1OTFPeGNNcDBoTzhOZw?oc=5"
+      }
+     ],
+     "original_title": "$126K bill for Auckland family after visiting father suffers stroke two days before India return",
+     "published_at": "2026-11-30T06:55+00:00",
+     "why_it_matters": "뉴질랜드 비영주권자 신분에서는 고액 의료비 위험을 방지하기 위해 상시 의료보험 유지가 필수적입니다.",
+     "figure": {
+      "v": "12만 6천 달러",
+      "l": "치료비 청구액",
+      "l_en": "Hospital bill"
+     },
+     "title_en": "$126K Medical Bill for Family After Visiting Father Suffers Stroke",
+     "summary_en": [
+      "An Auckland family faces a $126,000 hospital bill after their visiting father suffered a stroke.",
+      "The patient required emergency intensive care just two days before his scheduled return flight.",
+      "Without public healthcare coverage, the family is seeking community donations to clear the debt."
+     ],
+     "why_it_matters_en": "Underscores the critical necessity of comprehensive medical insurance for non-residents in New Zealand."
+    }
+   ],
+   "briefing_en": "Health news covers a new $30m imaging centre in Auckland and concerns over closing late-night pharmacies."
+  },
+  "akl_education": {
+   "label": "교육",
+   "briefing": "장질환 발생으로 인한 학교 캠프 취소와 대학 연구 소식이 전해졌습니다.",
+   "items": [
+    {
+     "id": "84a8391f88de",
+     "title_ko": "오클랜드 와이우쿠 칼리지 집단 위장염으로 캠프 취소",
+     "summary_ko": [
+      "오클랜드 와이우쿠 칼리지가 캠프장 내 집단 위장염 발생으로 예정된 학교 캠프를 취소했습니다.",
+      "캠프장인 토타라 스프링스에서 다수의 위장염 감염자가 보고되자 학교 측이 예방 조치를 취했습니다.",
+      "보건 당국은 감염 확산을 막기 위해 정확한 발병 원인과 경로를 파악하고 있습니다."
+     ],
+     "tags": [
+      "교육",
+      "의료"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOOGNaSjlmemNvWm9ldWV0akM4NmhHYy1meXp0aXRla3RkM1BEVE5MMEtvNnc3YVpqU1ZOaWxYRGs3OFdZVHAxUWV3TDdTMUFLNFNzdHAxY2pNR29wTXZ5bWJDVVpGNHpPSGVjT3VZUGUwVFRRTzJ0ZHM4bE12d2dVZXNZQU84MkZUYVZNblhISDljdk56ZmxkeVpYeFFsRnE3eHBhN1ZwS05sOW1wOU80TXpyUkt2VnBGbV9adjJTN0stQllJdjhRQU95TVlMdw?oc=5"
+      },
+      {
+       "name": "RNZ",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUFN6YVdqWTI2Ukw4NXFGdjItQ3R5Sk5rQWdTYjl1MW1PT09fSVZscFF4cE1hRVBfcFhVV2E4Zmt2TnNwUm5TZm4zamRPZEJuckg3ZXo4ZzVLaEJIMVMyUFUwUFhobHRYdFkxTjBCYTJFOXdCQmg4UEFsclQxOG9uTktmOGNsNHNtcGlaYTk3bGZFOXgwMFQxMTVucU91d05QdEV1RzlTYlYxaGpuWDdzNGpkQXVHdw?oc=5"
+      }
+     ],
+     "original_title": "Auckland college cancels school camp after gastro outbreak",
+     "published_at": "2026-11-30T02:14+00:00",
+     "why_it_matters": "오클랜드 지역 내 전염성 위장염 확산 우려가 있으므로 개인 위생 관리에 주의가 필요합니다.",
+     "title_en": "Waiuku College Cancels Camp Following Gastro Outbreak",
+     "summary_en": [
+      "Auckland's Waiuku College has cancelled an upcoming school camp due to a gastro outbreak.",
+      "The decision was taken as a precaution after cases emerged at the Totara Springs venue.",
+      "Health authorities are investigating the source of the contamination to curb further spread."
+     ],
+     "why_it_matters_en": "Serves as a health reminder to practice strict food and hand hygiene amidst local gastro outbreaks."
+    },
+    {
+     "id": "b7a3c0c77a77",
+     "title_ko": "오클랜드대 실제 삶의 경험 바탕으로 지속적 변화 모색",
+     "summary_ko": [
+      "오클랜드대학교 연구진이 개인의 삶의 경험을 사회 정책 혁신으로 잇는 연구 성과를 소개했습니다.",
+      "연구는 소외 계층의 실제 현장 목소리를 반영해 실질적이고 지속 가능한 제도 개선을 지향합니다.",
+      "대학 측은 지역사회와 협력해 연구 결과가 실제 공공 정책으로 이어지도록 지원할 계획입니다."
+     ],
+     "tags": [
+      "교육",
+      "사회"
+     ],
+     "importance": 4,
+     "sources": [
+      {
+       "name": "University of Auckland",
+       "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNSVFoU1dPcWVkZXZyWURjd1hNSm5wUXdRY01JNmFMMkRER09oNjllcUE3NUVOcTFoYlJRYktjMkJpZks0ZzdXRnZCRVdCRjFLb3ZTdEJncWMxLWhMVmFqd01GNzZGVGR2S0lwTU1MV3cxR3NQc2E0SkFzaHBDTDJUTFlob2Y3REVpUnBidVJfUUI?oc=5"
+      }
+     ],
+     "original_title": "From lived experience to lasting change",
+     "published_at": "2026-11-30T04:28+00:00",
+     "why_it_matters": "오클랜드대학교 석사 과정 재학생으로서 학문 연구의 사회적 영향력과 정책 연계성을 체감할 수 있습니다.",
+     "title_en": "University of Auckland: Turning Lived Experience Into Change",
+     "summary_en": [
+      "The University of Auckland showcased research leveraging lived experiences to drive policy changes.",
+      "The study emphasizes incorporating community voices to develop practical social welfare improvements.",
+      "The institution aims to collaborate with communities to translate findings into lasting outcomes."
+     ],
+     "why_it_matters_en": "Relevant to postgraduates interested in policy development and community-engaged academic research."
+    }
+   ],
+   "briefing_en": "Education updates highlight a school camp cancellation due to a gastro outbreak and university achievements."
   },
   "nz_immigration": {
    "label": "이민 레이더",
-   "briefing": "기술이민 우선순위 변경과 영주비자 조건 개편 등 주요 이민 정책이 조정됩니다.",
+   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
    "items": [
     {
-     "id": "bf80ecedea99",
-     "title_ko": "영주비자 헌신 증명 방식 두 가지, 2027년 5월 30일부터 중단",
-     "summary_ko": [
-      "뉴질랜드 이민국은 영주비자 신청 시 요구되는 헌신 증명 두 가지 방식을 2027년 5월 30부터 중단한다고 발표했습니다.",
-      "이번 조치는 영주비자 심사 기준을 개편하고 절차를 간소화하기 위한 이민성 규정 변경의 일환으로 시행됩니다.",
-      "향후 영주비자를 준비하는 이들은 변경된 규정에 맞춰 새로운 자격 요건과 증빙 절차를 철저히 확인해야 합니다."
-     ],
-     "tags": [
-      "이민",
-      "영주권",
-      "비자"
-     ],
-     "importance": 10,
-     "sources": [
-      {
-       "name": "Immigration New Zealand",
-       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPbFlLMkFRS052YnB6dy1PZ244ZEIxeDdmcmh2NE1OQmlwVkQ5Zkx2TS1McS16VmNLR1FfaFAySFBhYU9ZUFpWaXV0T1o1S1hIZ1prRzhLVjFuREUtQXNVRTZnakJfNWZURWI0ZTRiS3FZVHNwOXFDbGFFd0dWZWtwSHNENk9hSWFYb01LbTZEalA3WnhFMUNtOEgxdXFUSjNCNVEtcmVwUDFFWlllQ2E1QjJkZkNQXzRORWZfMXg5R3JZRzdRSTNBTGRiUzJmMVJ1MkpaZUxwbFc5S05YMFlXdTBwYWU?oc=5"
-      }
-     ],
-     "original_title": "Two ways of showing your commitment for Permanent Resident Visa to be suspended from 30 May 2027",
-     "published_at": "2026-11-26T22:00+00:00",
-     "why_it_matters": "추후 영주비자 신청 시 필요한 증빙 요건 변화에 미리 대비해야 합니다.",
-     "figure": {
-      "v": "2027년 5월",
-      "l": "제도 중단 시점"
-     },
-     "radar": 10,
-     "impact": {
-      "level": "high",
-      "reason": "영주비자 신청 시 요구되는 특정 헌신 증명 방식의 중단은 향후 영주권 준비 절차와 요건에 직접적인 영향을 줍니다.",
-      "actions": [
-       "2027년 5월 30일 규정 변경 전 영주비자 신청 요건 및 대체 증빙 방식을 이민국 공식 안내를 통해 확인하세요."
-      ],
-      "watch": "2027년 5월 30일 영주비자 헌신 증명 규정 폐지 및 대체 지침 시행"
-     }
-    },
-    {
      "id": "d247b9dbe159",
-     "title_ko": "뉴질랜드 기술이민 심사 우선순위 개편: 11월 30일부터 적용",
+     "title_ko": "新西兰技术移民优先级大洗牌：11月30日起这几类申请不再优先",
      "summary_ko": [
-      "뉴질랜드 기술이민(SMC)의 심사 우선순위 제도가 대대적으로 개편되어 11월 30일부터 특정 신청 유형의 우선 처리가 중단됩니다.",
-      "이번 조치로 인해 이민성 심사 파이프라인의 처리 속도와 대상 분류 기준에 큰 변화가 생길 것으로 예상됩니다.",
-      "기술이민을 통한 영주권 취득을 목표로 하는 지원자들은 변경된 우선순위 기준에 맞춰 전략을 재정비해야 합니다."
+      "新西兰技术移民优先级大洗牌：11月30日起这几类申请不再优先"
      ],
-     "tags": [
-      "이민",
-      "영주권",
-      "비자"
-     ],
-     "importance": 10,
+     "tags": [],
+     "importance": 9,
      "sources": [
       {
        "name": "新西兰中文先驱网",
@@ -1755,156 +1674,35 @@
      ],
      "original_title": "新西兰技术移民优先级大洗牌：11月30日起这几类申请不再优先",
      "published_at": "2026-11-27T21:01+00:00",
-     "why_it_matters": "기술이민 심사 순서가 바뀌므로 향후 영주권 승인 소요 기간을 다시 가늠해야 합니다.",
-     "figure": {
-      "v": "11월 30일",
-      "l": "시행 일자"
-     },
-     "radar": 10,
-     "impact": {
-      "level": "high",
-      "reason": "기술이민(SMC) 심사 우선순위 제도의 개편은 졸업 후 기술이민을 통해 영주권을 취득하려는 유학생의 심사 소요 기간에 직접적인 영향을 미칩니다.",
-      "actions": [
-       "11월 30일 이후 변경된 기술이민 우선심사 기준에 맞춰 본인의 점수와 신청 전략을 재검토하세요."
-      ],
-      "watch": "2026년 11월 30일 시행된 기술이민 심사 우선순위 개편 지침 적용 결과"
-     }
-    },
-    {
-     "id": "a086a5e58757",
-     "title_ko": "일부 이민 사건에 전자 감시장치 도입",
-     "summary_ko": [
-      "뉴질랜드 이민국은 특정 이민 관련 사건 및 구금 대상자 관리를 위해 전자 감시장치를 도입한다고 밝혔습니다.",
-      "이번 조치는 이민 통제와 법 집행의 실효성을 높이기 위한 관리 체계 강화 방안의 일환으로 추진됩니다.",
-      "일반적인 취업비자나 영주권 신청자보다는 특정 구금 및 조사 대상 사건에 한정되어 적용될 전망입니다."
-     ],
-     "tags": [
-      "이민",
-      "비자",
-      "사회"
-     ],
-     "importance": 9,
-     "sources": [
-      {
-       "name": "Immigration New Zealand",
-       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZENFS0ZseUR0M3IyNzkwMVZVRGZlcEFsaVRDVTBSeFFDS0s3dlA4UE9hQld3R1FqNXFad1FkdFpaWkxHRGk4dmNqQUpzd2ZibHhDNjN0R3ZaVmFaOTlSbEl1MUUxalNkMXl3NHdid1V6NXVFUnFWTTRrMXdhZ3ZvMV9HZTJLb3F6VmxjYzVNRlA4NUlCajhQMURqcVNjdlMwbUhaUDBVSGhzRWhLX0IyX0wwRmtXc3M?oc=5"
-      }
-     ],
-     "original_title": "Electronic monitoring available for some immigration cases",
-     "published_at": "2026-11-26T23:22+00:00",
-     "why_it_matters": "일반적인 유학생과 구직 비자 소지자에게는 직접적인 영향이 적은 규정입니다.",
-     "radar": 8,
-     "impact": {
-      "level": "low",
-      "reason": "이민 구금 대상자 등을 위한 전자 감시장치 도입은 일반적인 유학생 비자 소지자에게 직접적인 관련이 적습니다.",
-      "actions": [],
-      "watch": ""
-     }
-    },
-    {
-     "id": "85158d43ecc0",
-     "title_ko": "최종 선거 결과 발표에 따른 각 정당별 반응",
-     "summary_ko": [
-      "최종 총선 결과가 확정된 가운데 뉴질랜드 주요 정당들이 이에 대한 공식적인 입장을 표명했습니다.",
-      "이번 선거 결과는 향후 새 정부의 구성과 함께 국가 정책 방향을 결정짓는 중요한 분수령이 되었습니다.",
-      "각 당의 향후 정책 조율 과정에 따라 이민 및 경제 정책 전반에 변화가 생길 수 있어 주목됩니다."
-     ],
-     "tags": [
-      "정치",
-      "이민",
-      "사회"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNeF9IWGxVVGRMX1BHVDBfRkxWNTdiQ2diZHJzb2JFZW5Xa2E0UmNnSTgwQ0RkTUdMSWdoYjBVU09jUjJFaE9uQmo4eW5YQ3hEcFowUVM0M3lHek5KVkQwMTBBaENIc0xaWVRVcjN5WEhyclRpMTQza2V1LW96R0h4Q2JvRUwxVTdBajk1OEM1VzltTjh2d1lGOXN3?oc=5"
-      }
-     ],
-     "original_title": "Full video: The parties react to the final election results",
-     "published_at": "2026-11-27T21:20+00:00",
-     "why_it_matters": "새 정부의 이민 정책 방향과 비자 규정 변화 가능성을 가늠할 수 있습니다.",
-     "radar": 7,
-     "impact": {
-      "level": "high",
-      "reason": "총선 최종 결과 확정에 따른 정당별 반응은 향후 이민 정책과 비자 규정 개편의 향방을 가늠하는 핵심 지표입니다.",
-      "actions": [
-       "각 당의 연정 협상 과정에서 발표되는 이민 및 취업비자 관련 공약 변화를 주의깊게 추적하세요."
-      ],
-      "watch": "새 정부 출범에 따른 이민성 비자 정책 개편안 공식 발표"
-     }
-    },
-    {
-     "id": "a78445148134",
-     "title_ko": "직원 착취 및 탈세 네일숍 부부, 1년간 고용 금지 처분",
-     "summary_ko": [
-      "오클랜드의 프로페셔네일(ProfessioNail) 전 운영자 부부가 직원 착취와 100만 달러의 세금 체납으로 적발되었습니다.",
-      "조사 결과 이들은 직원을 부당하게 대우하고 세금을 체납하는 등 중대한 고용 및 재정법 위반을 저지른 것으로 드러났습니다.",
-      "당국은 이들에게 향후 12개월 동안 신규 직원 고용을 금지하는 행정 처분을 내리고 엄중히 대응하고 있습니다."
-     ],
-     "tags": [
-      "고용",
-      "임금",
-      "이민"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxNV0x1UzFGZ3lPSTFUbWo3cDh4d082eF80UzctMFVHUHVXeW5CaE9RNEx4MXNhbWVBa3hBaDZQS2dlcG85N0N3emJmdzZXYS1vTVMyVFNQT09kajA3M0dVNlMwa0RNNHhYUGk3YjVyZUNzVXM4LWZKMWdod0JCVTRGOGtmclg3eThtdGM2UXJKb2FPRS1YQ2JRRFVTSTJmZ1NOaWQ3V1lFbnBMQXd1d29iOWRXNHlaUjF4Sy1kMVNGTDRWMTV5YUtKUzR1OHlnRDMyZlJwTllHNG1OaWw5UVE4M09fdHRVSElLdEp6aVNSUzVXYUcyUlBqQm9n?oc=5"
-      }
-     ],
-     "original_title": "'Calculated deceit': Nail salon couple banned from employing staff for a year",
-     "published_at": "2026-11-29T02:01+00:00",
-     "why_it_matters": "졸업 후 취업 시 부당한 고용주를 판별하고 합법적인 일자리를 찾는 것의 중요성을 보여줍니다.",
-     "figure": {
-      "v": "100만 달러",
-      "l": "체납 세금"
-     },
-     "radar": 6,
-     "impact": {
-      "level": "medium",
-      "reason": "오클랜드 네일숍 고용주의 직원 착취 및 고용 금지 처분은 졸업 후 취업 시 합법적이고 안전한 일자리를 선별하는 중요성을 일깨워 줍니다.",
-      "actions": [
-       "취업 비자 지원이 가능한 고용주와 근로계약 체결 시 노동법 준수 여부를 철저히 검증하세요."
-      ],
-      "watch": "고용기준청(ERA)의 불법 고용주 단속 및 제재 강화 현황"
-     }
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "radar": 9,
+     "title_en": "新西兰技术移民优先级大洗牌：11月30日起这几类申请不再优先"
     }
-   ]
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
   }
  },
  "extras": {
-  "nzd_krw": 729.22,
-  "usd_krw": 1333.67,
-  "jpy100_krw": 835.83,
-  "btc_usd": 59590,
+  "nzd_krw": 720.49,
+  "usd_krw": 1329.07,
+  "jpy100_krw": 832.77,
+  "btc_usd": 58873,
   "auckland_weather": {
-   "max": 23,
-   "min": 14,
-   "desc": "이슬비",
-   "code": 53,
-   "rain_chance": 72,
+   "max": 20,
+   "min": 15,
+   "desc": "강한 소나기",
+   "code": 82,
+   "rain_chance": 100,
    "days": [
-    {
-     "date": "2026-11-30",
-     "max": 23,
-     "min": 14,
-     "code": 53,
-     "desc": "이슬비",
-     "rain_chance": 72,
-     "uv": 9.05,
-     "wind": 21.5
-    },
     {
      "date": "2026-12-01",
      "max": 20,
      "min": 15,
-     "code": 95,
-     "desc": "뇌우",
-     "rain_chance": 99,
-     "uv": 6.65,
-     "wind": 29.9
+     "code": 82,
+     "desc": "강한 소나기",
+     "rain_chance": 100,
+     "uv": 7.9,
+     "wind": 25.8
     },
     {
      "date": "2026-12-02",
@@ -1912,63 +1710,79 @@
      "min": 14,
      "code": 3,
      "desc": "흐림",
-     "rain_chance": 2,
+     "rain_chance": 0,
      "uv": 9.0,
-     "wind": 26.9
+     "wind": 26.8
     },
     {
      "date": "2026-12-03",
      "max": 20,
      "min": 14,
-     "code": 3,
-     "desc": "흐림",
+     "code": 51,
+     "desc": "약한 이슬비",
      "rain_chance": 0,
      "uv": 8.85,
-     "wind": 21.4
+     "wind": 20.2
     },
     {
      "date": "2026-12-04",
-     "max": 21,
-     "min": 16,
+     "max": 22,
+     "min": 15,
      "code": 3,
      "desc": "흐림",
-     "rain_chance": 2,
-     "uv": 9.1,
-     "wind": 18.1
+     "rain_chance": 0,
+     "uv": 9.05,
+     "wind": 19.0
     },
     {
      "date": "2026-12-05",
      "max": 22,
      "min": 16,
-     "code": 3,
-     "desc": "흐림",
-     "rain_chance": 1,
-     "uv": 9.25,
-     "wind": 20.5
+     "code": 51,
+     "desc": "약한 이슬비",
+     "rain_chance": 2,
+     "uv": 9.1,
+     "wind": 21.2
     },
     {
      "date": "2026-12-06",
      "max": 24,
      "min": 17,
-     "code": 3,
-     "desc": "흐림",
-     "rain_chance": 9,
-     "uv": 9.3,
-     "wind": 22.8
+     "code": 51,
+     "desc": "약한 이슬비",
+     "rain_chance": 12,
+     "uv": 9.25,
+     "wind": 24.4
+    },
+    {
+     "date": "2026-12-07",
+     "max": 22,
+     "min": 18,
+     "code": 51,
+     "desc": "약한 이슬비",
+     "rain_chance": 33,
+     "uv": 5.55,
+     "wind": 25.4
     }
    ],
-   "uv": 9.05,
-   "wind": 21.5,
+   "uv": 7.9,
+   "wind": 25.8,
    "rain_hours": [
-    16,
-    17,
-    18,
-    19,
-    20
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16
    ]
   },
   "policy_rates": {
-   "updated_at": "2026-11-29",
+   "updated_at": "2026-11-30",
    "rates": {
     "NZ": {
      "name": "뉴질랜드",
@@ -1994,7 +1808,7 @@
      "name": "미국",
      "label": "연방기금 목표",
      "value": 3.875,
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "changed_on": "2026-09-17",
      "previous": 3.625,
      "year_ago": 3.875,
@@ -2007,7 +1821,7 @@
    }
   },
   "processing_times": {
-   "updated_at": "2026-11-29T14:07+00:00",
+   "updated_at": "2026-11-30T14:16+00:00",
    "items": [
     {
      "key": "pswv",
@@ -2019,10 +1833,10 @@
      "sub": "",
      "note": "80% within 3 weeks",
      "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "4주",
       "delta_days": -7
      }
@@ -2037,10 +1851,10 @@
      "sub": "",
      "note": "Accredited Employer Work Visa (AEWV) | 2 weeks | 5 weeks",
      "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/work-visa-wait-times/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "5주",
       "delta_days": 0
      }
@@ -2055,10 +1869,10 @@
      "sub": "",
      "note": "Skilled Migrant Category Resident Visa | 3.5 months | 5 months",
      "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "5개월",
       "delta_days": 0
      }
@@ -2073,10 +1887,10 @@
      "sub": "",
      "note": "Straight to Residence Visa | 10 weeks | 4 months",
      "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "4개월",
       "delta_days": 0
      }
@@ -2091,10 +1905,10 @@
      "sub": "",
      "note": "Work to Residence Visa | 10 weeks | 3 months",
      "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "3개월",
       "delta_days": 0
      }
@@ -2109,10 +1923,10 @@
      "sub": "",
      "note": "Permanent Resident Visa | 1.5 weeks | 2 weeks",
      "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "2주",
       "delta_days": 0
      }
@@ -2127,10 +1941,10 @@
      "sub": "94%가 5개월 안에 결과 통보",
      "note": "within 6 months of submitting their application, 85% of applicants are granted",
      "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/how-to-apply-for-nz-citizenship/application-timeframes/",
-     "as_of": "2026-11-29",
+     "as_of": "2026-11-30",
      "status": "ok",
      "trend": {
-      "since": "2026-11-24",
+      "since": "2026-11-25",
       "prev_p90": "6개월",
       "delta_days": 0
      }
@@ -2138,14 +1952,14 @@
    ]
   },
   "smc_watch": {
-   "checked_date": "2026-11-30",
+   "checked_date": "2026-12-01",
    "ok": true,
    "changed": [],
    "missing": [],
    "threshold": 35.0
   },
   "inz_watch": {
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "changes": []
   },
   "pathways_watch": {
@@ -2153,7 +1967,7 @@
    "missing": []
   },
   "living_costs": {
-   "updated_at": "2026-11-29",
+   "updated_at": "2026-11-30",
    "rent": {
     "month": "2026-09",
     "median": 640.0,
@@ -2185,75 +1999,106 @@
   }
  },
  "podcast": {
-  "date": "2026-11-30",
-  "title": "11월 30일 오클랜드·뉴질랜드 브리핑",
-  "intro": "2026년 11월 30일 월요일, 오클랜드와 뉴질랜드 소식입니다. 오늘은 오클랜드 교통과 치안 소식부터 전국의 정치 및 경제 동향까지 살펴봅니다.",
+  "date": "2026-12-01",
+  "title": "12월 1일 오클랜드·뉴질랜드 브리핑",
+  "title_en": "Auckland & NZ briefing, December 1",
+  "intro": "12월 1일 화요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
   "segments": [
    {
-    "id": "7e4be4b832c5",
+    "id": "7bf68daa08f7",
     "region": "akl",
-    "title": "뉴린 차량 사고",
-    "text": "오클랜드 뉴린 지역에서 단독 차량 사고가 발생해 1명이 숨지고 1명이 중상을 입었습니다. 구급대가 부상자를 오클랜드 시립 병원으로 이송했습니다. 뉴린 지역의 대형 교통사고와 도로 통제는 오클랜드 내 출퇴근 및 이동 경로에 간접적인 영향을 줍니다."
+    "title": "오클랜드서 전동 킥보드 사고로 청소년 중태",
+    "text": "먼저 오클랜드 소식입니다. 오클랜드서 전동 킥보드 사고로 청소년 중태. 오클랜드에서 전동 킥보드 관련 사고가 발생해 청소년 한 명이 중태에 빠졌습니다. 사고 직후 응급 구조대가 출동해 환자를 위중한 상태로 병원으로 급히 이송했습니다.",
+    "title_en": "Young Person Critically Injured in Auckland E-Scooter Crash",
+    "text_en": "First, news from Auckland. Young Person Critically Injured in Auckland E-Scooter Crash. A young person has been critically injured in an e-scooter crash in Auckland. Emergency services responded swiftly and transported the victim to the hospital in critical condition."
    },
    {
-    "id": "f18ca4e9093e",
+    "id": "f2154c240645",
     "region": "akl",
-    "title": "도심 폭행 사건",
-    "text": "오클랜드 도심에서 한 남성의 머리를 발로 짓밟는 등 마체테 칼을 동원한 폭행 사건이 발생했습니다. 가해 일당이 범행 장면을 촬영해 공분을 사고 있습니다. 오클랜드 도심에서 흉기를 동원한 강력 폭행 사건이 발생해 야간 외출과 도심 체류 시 안전에 주의가 필요합니다."
+    "title": "서부 오클랜드 뉴린 주택서 영아 의문사 경찰 수사",
+    "text": "서부 오클랜드 뉴린 주택서 영아 의문사 경찰 수사. 서부 오클랜드 뉴린의 한 주택에서 영아가 숨져 경찰이 조사에 착수했습니다. 경찰은 지난주 발생한 해당 사망 사건의 경위가 명확하지 않아 정밀 수사 중이라고 밝혔습니다.",
+    "title_en": "Police Investigate Unexplained Death of Baby in New Lynn",
+    "text_en": "Police Investigate Unexplained Death of Baby in New Lynn. Police have launched an investigation into the unexplained death of an infant in New Lynn. Authorities confirmed the death occurred last week and are conducting detailed inquiries."
    },
    {
-    "id": "e139b6dda917",
+    "id": "cb42b0670aab",
     "region": "akl",
-    "title": "대중교통 무료 운행",
-    "text": "교통카드 시스템의 기술적 오류로 산타 퍼레이드 할인 대신 정 요금이 청구되는 문제가 발생했습니다. 오클랜드 교통국은 이용객 불편을 해소하기 위해 당일 남은 시간 동안 대중교통을 전면 무료화했습니다. 오클랜드 대중교통 시스템 오류와 임시 무료 운행 조치가 시행되어 출퇴근 교통비 정산에 영향을 줍니다."
+    "title": "오클랜드 시의회 360개 일자리 감축안 제시",
+    "text": "오클랜드 시의회 360개 일자리 감축안 제시. 오클랜드 시장의 장기 계획안에 따라 시의회 직원 360명의 일자리가 위태로워졌습니다. 공공노조는 시장의 예산 절감 및 향후 연간 4% 시세 인상안에 강하게 반발하고 있습니다.",
+    "title_en": "Auckland Council Proposes 360 Job Cuts Under Mayor's Budget",
+    "text_en": "Auckland Council Proposes 360 Job Cuts Under Mayor's Budget. Around 360 Auckland Council jobs are at risk under Mayor Wayne Brown's draft long-term plan. The public service union raised concerns over cost-cutting alongside proposed 4% annual rates hikes."
    },
    {
-    "id": "b9617586128a",
+    "id": "f2bb48ee30ab",
     "region": "akl",
-    "title": "고밀도 개발 비용 절감",
-    "text": "오클랜드시의회 신규 보고서에 따르면 2035년까지 고밀도 개발과 에너지 효율화를 통해 막대한 비용을 아낄 수 있습니다. 도시가 무분별하게 확산될 경우와 비교해 인프라 지출에서 최대 17억 달러의 차이가 발생할 수 있습니다. 고밀도 개발과 에너지 효율화 정책은 향후 오클랜드 렌트 가구의 주거비 및 에너지 비용 구조에 영향을 줍니다."
+    "title": "오클랜드 시장 전력 배당 폐지 대신 7천 달러 지급 제안",
+    "text": "오클랜드 시장 전력 배당 폐지 대신 7천 달러 지급 제안. 오클랜드 시장이 엔트러스트 전력 배당금을 일시금 최대 7,280달러로 전환하는 방안을 제안했습니다. 시의회 장기 계획안은 연간 배당 대신 목돈을 지급하고 재산세를 3.5~4% 인상하는 내용을 담았습니다.",
+    "title_en": "Mayor Proposes Ending Power Dividend for $7280 Lump Sum",
+    "text_en": "Mayor Proposes Ending Power Dividend for $7280 Lump Sum. Auckland Mayor Wayne Brown proposed winding up Entrust in exchange for a lump sum of up to $7280. The draft long-term plan pairs this payout with annual rates rises of 3.5% to 4% from 2027."
    },
    {
-    "id": "8a3712632441",
+    "id": "13aa3ad54a8b",
     "region": "nz",
-    "title": "국민당 연정 회동",
-    "text": "이어서 뉴질랜드 전국 소식입니다. 국민당 크리스토퍼 럭슨 대표와 오퍼튜니티당 퀴래 웡 대표가 오클랜드에서 첫 대면 회동을 가졌습니다. 최종 총선 결과 과반 확보를 위해 연정 협상에 돌입할 예정입니다. 새 정부 구성을 위한 연정 협상 결과는 향후 이민 정책, 취업비자 및 영주권 제도 개편 방향을 좌우합니다."
+    "title": "Education Minister Erica Stanford's remo",
+    "text": "이어서 뉴질랜드 전국 소식입니다. Education Minister Erica Stanford's removal of specialist teacher funding was unlawful, Court of Appeal finds. The education minister did not properly consider aspects of education law, incl…",
+    "title_en": "Education Minister Erica Stanford's removal of specialist te",
+    "text_en": "Now to news from around New Zealand. Education Minister Erica Stanford's removal of specialist teacher funding was unlawful, Court of Appeal finds. The education minister did not properly consider aspects of education law, including Treaty of Waitangi considerations, says the Court of Appeal."
    },
    {
-    "id": "04b8a60542f9",
+    "id": "0350ec1e9b57",
     "region": "nz",
-    "title": "임금 인상 폭 축소",
-    "text": "경제 성장 둔화와 고용시장 안정화에 따라 근로자들에게 제공되는 임금 인상 폭이 점차 줄어들고 있습니다. 구직자들은 향후 취업 및 이직 시 예전보다 보수적인 임금 조건에 직면하게 될 가능성이 큽니다. 뉴질랜드 노동시장의 임금 인상 폭 축소는 졸업 후 현지 기업 취업 시 예상 초봉과 연봉 협상력에 직접적인 영향을 줍니다."
+    "title": "Small school principals say ‘strict’ new",
+    "text": "Small school principals say ‘strict’ new curriculum a tough ask for multi-level classes. Small school principals say ‘strict’ new curriculum a tough ask for multi-level…",
+    "title_en": "Small school principals say ‘strict’ new curriculum a tough ",
+    "text_en": "Small school principals say ‘strict’ new curriculum a tough ask for multi-level classes."
    },
    {
-    "id": "610027d88a44",
+    "id": "9727e6a39f0e",
     "region": "nz",
-    "title": "연정 협상 장기화 경고",
-    "text": "빌 잉글리시 전 총리가 뉴질랜드 차기 정부 구성을 위한 장기 협상에 대해 유권자들이 용납하지 않을 것이라고 경고했습니다. 정치권이 당리당략보다 국가적 과제를 우선시하지 않을 경우 대중의 거센 정치적 역풍을 맞을 수 있습니다. 장기화되는 연정 협상은 새 정부 출범 지연으로 이어져 이민 규정 개편 및 비자 처리 일정에 간접적인 차질을 줄 수 있습니다."
+    "title": "Shoppers go on Black Friday spending sur",
+    "text": "Shoppers go on Black Friday spending surge: ‘People can only be glum for so long’. Spending was 9% above normal in the two weeks up to and including Black Friday.",
+    "title_en": "Shoppers go on Black Friday spending surge: ‘People can only",
+    "text_en": "Shoppers go on Black Friday spending surge: ‘People can only be glum for so long’. Spending was 9% above normal in the two weeks up to and including Black Friday."
    },
    {
-    "id": "be766e9fcf41",
+    "id": "f89d9c4c346f",
     "region": "nz",
-    "title": "스캠 피해액 900만 달러",
-    "text": "넷세프는 지난 회계연도 동안 온라인 사기 등으로 키위들이 900만 달러의 금전적 피해를 입었다고 밝혔습니다. 인공지능을 활용한 딥페이크와 사기 수법이 일상화되면서 관련 법안 정비와 지원 대책이 시급하다는 지적입니다. 온라인 스캠과 딥페이크 사기 피해 급증은 유학생 가정이 일상 생활에서 주의해야 할 금융 안전 이슈입니다."
+    "title": "New Zealand's house price fall second-bi",
+    "text": "New Zealand's house price fall second-biggest internationally. Latest data collated shows only Canada had a sharper decline in prices - or imp…",
+    "title_en": "New Zealand's house price fall second-biggest internationall",
+    "text_en": "New Zealand's house price fall second-biggest internationally. Latest data collated shows only Canada had a sharper decline in prices - or improvement in affordability - from the most recent peak."
    }
   ],
-  "outro": "오늘 아침 브리핑은 여기까지입니다. 활기차고 안전한 하루 보내세요.",
-  "source": "ai"
+  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
+  "source": "template",
+  "intro_en": "It's Tuesday, December 1. Here's today's top news from Auckland and New Zealand.",
+  "outro_en": "That's all for today's briefing. Have a great day."
  },
  "meta": {
   "mode": "gemini",
-  "failed_feeds": [],
+  "failed_feeds": [
+   {
+    "id": "gn_nz_edu_higher",
+    "name": "Google News",
+    "error": "https://news.google.com/rss/search?q=(%22University+of+Auckland%22+OR+AUT+OR+%22international+students%22+OR+%22student+loan%22+OR+%22student+allowance%22+OR+polytechnic+OR+%22university+funding%22)+NZ+when:3d&hl=en-NZ&gl=NZ&ceid=NZ:en: HTTPStatusError: Client error '429 Too Many Requests' for url '"
+   }
+  ],
   "feeds_total": 56,
-  "stories_after_dedupe": 787,
+  "stories_after_dedupe": 904,
   "usage": {
    "provider": "gemini",
-   "requests": 8,
+   "requests": 2,
    "models": {
     "gemini-flash-lite-latest": {
-     "calls": 8,
-     "input_tokens": 69831,
-     "output_tokens": 57018,
+     "calls": 1,
+     "input_tokens": 25080,
+     "output_tokens": 38100,
+     "cost_usd": 0.0
+    },
+    "gemini-flash-latest": {
+     "calls": 1,
+     "input_tokens": 4555,
+     "output_tokens": 7871,
      "cost_usd": 0.0
     }
    },
@@ -2268,24 +2113,50 @@
    },
    {
     "kind": "radar",
-    "text": "영주비자 헌신 증명 방식 두 가지, 2027년 5월 30일부터 중단",
-    "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPbFlLMkFRS052YnB6dy1PZ244ZEIxeDdmcmh2NE1OQmlwVkQ5Zkx2TS1McS16VmNLR1FfaFAySFBhYU9ZUFpWaXV0T1o1S1hIZ1prRzhLVjFuREUtQXNVRTZnakJfNWZURWI0ZTRiS3FZVHNwOXFDbGFFd0dWZWtwSHNENk9hSWFYb01LbTZEalA3WnhFMUNtOEgxdXFUSjNCNVEtcmVwUDFFWlllQ2E1QjJkZkNQXzRORWZfMXg5R3JZRzdRSTNBTGRiUzJmMVJ1MkpaZUxwbFc5S05YMFlXdTBwYWU?oc=5"
-   },
-   {
-    "kind": "radar",
-    "text": "뉴질랜드 기술이민 심사 우선순위 개편: 11월 30일부터 적용",
+    "text": "新西兰技术移民优先级大洗牌：11月30日起这几类申请不再优先",
     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQaW0xalQwRk1tTjd0em5LY05obl9TbWtfOVQyLW9Lc2p0M1V5U2VPT2VYU2wtd2xjeUV1RXIxanZydnczdlpjazEyODE3S1YyQ0ZWcldwY2tFUFhvZnBzbnc0YjVfRElTaDNSQm9sSjYyczVlaUpHcHJRWVdIZzZhMVVFSTBLc2Z2Tm9YZmJyQ2VIVHBPVWt5aWpxdmhuWnBrMFY3czVtNU9JNkg3ZjY3R1hNbW9tZTg?oc=5"
    }
   ],
-  "degraded": false,
-  "degraded_reason": "",
+  "degraded": true,
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
   "rank_fallback": false,
   "retries": 0,
   "quality": {
-   "items": 53,
-   "bad": 0,
+   "items": 59,
+   "bad": 31,
    "redone": [],
-   "bad_ids": []
+   "bad_ids": [
+    "d475e7b10afb",
+    "ae8ecf1e3c6c",
+    "027bcf5e5e57",
+    "1434634b622c",
+    "717fdbfb2e84",
+    "d8eb5ea5d441",
+    "d126de0495b0",
+    "f30662fc9233",
+    "b96fbf5e8c04",
+    "351e34885778",
+    "b567187c872e",
+    "c1a4f9d18aee",
+    "a928c2bd4527",
+    "53e85029c0f2",
+    "20fda95f6f70",
+    "13aa3ad54a8b",
+    "0350ec1e9b57",
+    "5ae4423a6e31",
+    "05b77b159355",
+    "d8cfbfcbcfe4",
+    "62ee451bffe2",
+    "9727e6a39f0e",
+    "f89d9c4c346f",
+    "4f58a8551ca6",
+    "ffb8723fac0f",
+    "e5d00d911656",
+    "2af52f5e1bd8",
+    "f5145fdb73a1",
+    "26afd2229578",
+    "b516458e823a"
+   ]
   }
  }
 }
