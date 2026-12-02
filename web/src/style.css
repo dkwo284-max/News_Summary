@@ -1101,7 +1101,13 @@ body.has-player { padding-bottom: 76px; }
 
 /* ── 📅 일정 달력 · 🧭 시즌 안내 (홈) ── */
 .cal-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
-.cal-list li { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; font-size: .875rem; }
+.cal-list li { font-size: .875rem; }
+.cal-list summary, .cal-row { display: grid; grid-template-columns: 78px minmax(0, 1fr) auto; gap: 8px; align-items: baseline; }
+.cal-list summary { cursor: pointer; list-style: none; }
+.cal-list summary::-webkit-details-marker { display: none; }
+.cal-list details[open] summary .cal-t { font-weight: 700; }
+.cal-list details .cal-info { flex-direction: column; margin: 4px 0 4px 86px; padding: 6px 10px; border-left: 2px solid var(--accent-soft); }
+.cal-more { margin-top: 6px; border: 0; background: none; color: var(--accent); font-size: .8rem; font-weight: 600; padding: 2px 0; cursor: pointer; }
 .cal-d { white-space: nowrap; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
 .cal-t a { color: inherit; }
 .cal-dd { font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent-soft); white-space: nowrap; }
@@ -1121,7 +1127,7 @@ body.has-player { padding-bottom: 76px; }
 .guide-card ul { margin: 0; padding: 0 14px 4px 30px; display: grid; gap: 4px; font-size: .86rem; }
 .guide-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 6px 12px 10px; font-size: .8rem; }
 .guide-links a { color: var(--accent); }
-@media (max-width: 420px) { .cal-list li { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; } }
+@media (max-width: 420px) { .cal-list summary, .cal-row { grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; } .cal-list details .cal-info { margin-left: 0; } }
 
 /* 🎧 오늘의 오클랜드·뉴질랜드 5분 듣기 */
 .pod-btn { display: flex; align-items: center; gap: 12px; width: 100%; margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--accent); background: var(--accent-soft); color: inherit; text-align: left; cursor: pointer; }

@@ -91,25 +91,36 @@ export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
   const fam = up.filter((e) => e.family), rest = up.filter((e) => !e.family);
   const next = ev.find((e) => e.date > t && e.kind !== "school");
   if (!up.length && !next) return null;
+  // 한 줄: 날짜 · 제목(무료) · D-day. 누르면 시간·장소·거리·길찾기·설명·공식 페이지가 펼쳐짐
   const row = (e: CalEvent) => { const dd = days(t, e.date);
-    return h("li", { class: `cal-${e.kind}${e.family ? " cal-fam" : ""}` }, h("span", { class: "cal-d" }, md(e.date), e.end ? h("small", { class: "muted" }, `~${md(e.end)}`) : null),
-      h("span", { class: "cal-t" }, `${e.family ? "👨‍👩‍👧" : KIND[e.kind].ic} `, e.url ? h("a", { href: safe(e.url), target: "_blank", rel: "noopener noreferrer" }, e.title) : e.title,
-        e.free ? h("span", { class: "cal-free" }, " 무료") : null,
-        e.tentative ? h("small", { class: "muted" }, " (미확정)") : null, e.note ? h("small", { class: "muted" }, ` · ${e.note}`) : null,
-        e.place || e.time || e.lat != null ? h("span", { class: "cal-info" },
-          e.time ? h("span", {}, `⏰ ${e.time}`) : null,
-          e.place ? h("span", {}, `📍 ${e.place}`) : null,
-          e.lat != null && e.lon != null ? h("span", {}, `🚆 와이테마타역에서 ${fromWaitemata(e.lat, e.lon)} `,
-            h("a", { href: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Waitematā Station, Auckland")}&destination=${e.lat},${e.lon}&travelmode=transit`, target: "_blank", rel: "noopener noreferrer" }, "길찾기")) : null) : null),
-      h("span", { class: "cal-dd" }, dd <= 0 ? (e.end && e.end >= t ? "진행 중" : "오늘") : `D-${dd}`)); };
+    const dist = e.lat != null && e.lon != null ? fromWaitemata(e.lat, e.lon) : "";
+    const detail = [
+      e.time ? h("span", {}, `⏰ ${e.time}`) : null,
+      e.place ? h("span", {}, `📍 ${e.place}`) : null,
+      dist ? h("span", {}, `🚆 와이테마타역에서 ${dist} `, h("a", { href: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Waitematā Station, Auckland")}&destination=${e.lat},${e.lon}&travelmode=transit`, target: "_blank", rel: "noopener noreferrer" }, "길찾기")) : null,
+      e.note ? h("span", {}, `ℹ️ ${e.note}`) : null,
+      e.tentative ? h("span", {}, "⚠️ 날짜 미확정") : null,
+      e.url ? h("span", {}, h("a", { href: safe(e.url), target: "_blank", rel: "noopener noreferrer" }, "공식·안내 페이지 ↗")) : null,
+    ].filter(Boolean) as HTMLElement[];
+    const head = [h("span", { class: "cal-d" }, md(e.date), e.end ? h("small", { class: "muted" }, `~${md(e.end)}`) : null),
+      h("span", { class: "cal-t" }, `${e.family ? "👨‍👩‍👧" : KIND[e.kind].ic} `, e.title, e.free ? h("span", { class: "cal-free" }, " 무료") : null,
+        dist ? h("small", { class: "muted" }, ` · ${dist}`) : null),
+      h("span", { class: "cal-dd" }, dd <= 0 ? (e.end && e.end >= t ? "진행 중" : "오늘") : `D-${dd}`)];
+    return h("li", { class: `cal-${e.kind}${e.family ? " cal-fam" : ""}` }, detail.length
+      ? h("details", { class: "cal-item" }, h("summary", {}, ...head), h("div", { class: "cal-info" }, ...detail))
+      : h("div", { class: "cal-row" }, ...head)); };
+  const list = (xs: CalEvent[], n: number) => { const ul = h("ul", { class: "cal-list" }, ...xs.slice(0, n).map(row));
+    if (xs.length > n) { const more = h("button", { type: "button", class: "cal-more" }, `${xs.length - n}개 더 보기`);
+      more.addEventListener("click", () => { xs.slice(n).forEach((e) => ul.append(row(e))); more.remove(); }); return [ul, more]; }
+    return [ul]; };
   return h("section", { class: "home-card cal-card", "aria-labelledby": "hm-cal" },
     h("h2", { id: "hm-cal" }, "📅 앞으로 4주 일정", next && !up.includes(next) ? h("small", { class: "muted" }, ` · 다음: ${next.title} D-${days(t, next.date)}`) : null),
     fam.length ? h("h3", { class: "cal-sub" }, `👨‍👩‍👧 가족이 함께 갈 만한 행사 ${fam.length}`) : null,
-    fam.length ? h("ul", { class: "cal-list" }, ...fam.slice(0, 10).map(row)) : null,
+    ...(fam.length ? list(fam, 5) : []),
     rest.length ? h("h3", { class: "cal-sub" }, "공휴일·학교·쇼핑") : null,
-    rest.length ? h("ul", { class: "cal-list" }, ...rest.slice(0, 6).map(row)) : null,
+    ...(rest.length ? list(rest, 3) : []),
     up.length ? null : h("p", { class: "muted" }, "4주 안에 공휴일·쇼핑 시즌·주요 행사가 없어요."),
-    h("p", { class: "muted small" }, "공휴일은 법정 규칙으로 계산(주말이면 대체 휴일), 행사 날짜·시간·장소는 공식·안내 페이지 기준이에요. 거리는 와이테마타역에서의 직선거리(실제 길은 보통 1.2~1.5배)이고, 길찾기는 대중교통 경로로 열려요."));
+    h("p", { class: "muted small" }, "행사를 누르면 시간·장소·길찾기가 보여요. 거리는 와이테마타역에서 직선거리(실제 길은 1.2~1.5배)."));
 }
 
 // ── 시즌 생활 안내: 일정 7일 전부터 다음 날까지 ──

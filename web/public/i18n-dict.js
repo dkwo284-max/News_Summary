@@ -1827,6 +1827,11 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "⏰ 정원 개방 시간 안 (여름 오전 7시~오후 8시) · 스테이션 시간은 미공개": "⏰ within garden hours (summer 7am–8pm) · station hours not announced",
 "📍 바이어덕트 하버 (시내)": "📍 Viaduct Harbour (CBD)",
 "⏰ 하루 종일 — 작년 기준 오전 9시부터": "⏰ all day — from 9am last year",
-"📍 웨스턴 스프링스 공원": "📍 Western Springs Park"
+"📍 웨스턴 스프링스 공원": "📍 Western Springs Park",
+"{n}개 더 보기": "Show {n} more",
+"ℹ️ {n}": "ℹ️ {n}",
+"⚠️ 날짜 미확정": "⚠️ date not confirmed",
+"공식·안내 페이지 ↗": "Official page ↗",
+"행사를 누르면 시간·장소·길찾기가 보여요. 거리는 와이테마타역에서 직선거리(실제 길은 1.2~1.5배).": "Tap an event for time, place and directions. Distance is straight-line from Waitematā Station (actual routes 1.2–1.5×)."
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});
