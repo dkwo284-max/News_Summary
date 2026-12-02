@@ -1110,6 +1110,8 @@ body.has-player { padding-bottom: 76px; }
 .cal-card .small { font-size: .74rem; margin: 8px 0 0; }
 .cal-sub { font-size: .8rem; font-weight: 700; margin: 10px 0 6px; color: var(--muted); }
 .cal-list .cal-d small { display: block; font-size: .7rem; }
+.cal-info { display: flex; flex-wrap: wrap; gap: 2px 10px; margin-top: 3px; font-size: .78rem; color: var(--muted); }
+.cal-info a { font-weight: 600; }
 .cal-free { font-size: .7rem; font-weight: 700; color: var(--good, #059669); }
 .guides { display: grid; gap: 8px; margin: 12px 0; }
 .guide-card { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--surface); }

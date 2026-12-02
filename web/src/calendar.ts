@@ -6,7 +6,7 @@
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
 export type Kind = "holiday" | "shopping" | "event" | "school";
-export interface CalEvent { date: string; end?: string; title: string; kind: Kind; note?: string; url?: string; tentative?: boolean; key?: string; actual?: string; family?: boolean; free?: boolean }
+export interface CalEvent { date: string; end?: string; title: string; kind: Kind; note?: string; url?: string; tentative?: boolean; key?: string; actual?: string; family?: boolean; free?: boolean; place?: string; time?: string; lat?: number; lon?: number }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
@@ -77,6 +77,14 @@ const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
 
 /** 홈: 앞으로 4주 일정 + 가장 가까운 D-day. 아이와 함께 갈 만한 행사(family)는 따로 묶어 먼저 보여 준다 */
 const WINDOW = 28;
+// 와이테마타역(옛 브리토마트) 기준 직선거리 — 실제 이동 거리는 보통 1.2~1.5배
+const WAITEMATA = [-36.8443, 174.7676];
+function fromWaitemata(lat: number, lon: number): string {
+  const R = 6371, rad = Math.PI / 180, dLa = (lat - WAITEMATA[0]) * rad, dLo = (lon - WAITEMATA[1]) * rad;
+  const a = Math.sin(dLa / 2) ** 2 + Math.cos(WAITEMATA[0] * rad) * Math.cos(lat * rad) * Math.sin(dLo / 2) ** 2;
+  const km = 2 * R * Math.asin(Math.sqrt(a));
+  return km < 0.95 ? `${Math.round(km * 1000 / 50) * 50}m` : `${km < 9.95 ? km.toFixed(1) : Math.round(km)}km`;
+}
 export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
   const t = today(), end = new Date(Date.parse(t) + WINDOW * 864e5).toISOString().slice(0, 10);
   const up = ev.filter((e) => (e.end || e.date) >= t && e.date <= end);
@@ -87,7 +95,12 @@ export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
     return h("li", { class: `cal-${e.kind}${e.family ? " cal-fam" : ""}` }, h("span", { class: "cal-d" }, md(e.date), e.end ? h("small", { class: "muted" }, `~${md(e.end)}`) : null),
       h("span", { class: "cal-t" }, `${e.family ? "👨‍👩‍👧" : KIND[e.kind].ic} `, e.url ? h("a", { href: safe(e.url), target: "_blank", rel: "noopener noreferrer" }, e.title) : e.title,
         e.free ? h("span", { class: "cal-free" }, " 무료") : null,
-        e.tentative ? h("small", { class: "muted" }, " (미확정)") : null, e.note ? h("small", { class: "muted" }, ` · ${e.note}`) : null),
+        e.tentative ? h("small", { class: "muted" }, " (미확정)") : null, e.note ? h("small", { class: "muted" }, ` · ${e.note}`) : null,
+        e.place || e.time || e.lat != null ? h("span", { class: "cal-info" },
+          e.time ? h("span", {}, `⏰ ${e.time}`) : null,
+          e.place ? h("span", {}, `📍 ${e.place}`) : null,
+          e.lat != null && e.lon != null ? h("span", {}, `🚆 와이테마타역에서 ${fromWaitemata(e.lat, e.lon)} `,
+            h("a", { href: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Waitematā Station, Auckland")}&destination=${e.lat},${e.lon}&travelmode=transit`, target: "_blank", rel: "noopener noreferrer" }, "길찾기")) : null) : null),
       h("span", { class: "cal-dd" }, dd <= 0 ? (e.end && e.end >= t ? "진행 중" : "오늘") : `D-${dd}`)); };
   return h("section", { class: "home-card cal-card", "aria-labelledby": "hm-cal" },
     h("h2", { id: "hm-cal" }, "📅 앞으로 4주 일정", next && !up.includes(next) ? h("small", { class: "muted" }, ` · 다음: ${next.title} D-${days(t, next.date)}`) : null),
@@ -96,7 +109,7 @@ export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
     rest.length ? h("h3", { class: "cal-sub" }, "공휴일·학교·쇼핑") : null,
     rest.length ? h("ul", { class: "cal-list" }, ...rest.slice(0, 6).map(row)) : null,
     up.length ? null : h("p", { class: "muted" }, "4주 안에 공휴일·쇼핑 시즌·주요 행사가 없어요."),
-    h("p", { class: "muted small" }, "공휴일은 법정 규칙으로 계산(주말이면 대체 휴일), 행사 날짜는 공식·안내 페이지 기준이에요. 동네 행사는 시간·우천 여부를 링크에서 확인하세요."));
+    h("p", { class: "muted small" }, "공휴일은 법정 규칙으로 계산(주말이면 대체 휴일), 행사 날짜·시간·장소는 공식·안내 페이지 기준이에요. 거리는 와이테마타역에서의 직선거리(실제 길은 보통 1.2~1.5배)이고, 길찾기는 대중교통 경로로 열려요."));
 }
 
 // ── 시즌 생활 안내: 일정 7일 전부터 다음 날까지 ──
