@@ -1,14 +1,179 @@
 {
-  "_doc": "학교 방학·오클랜드 행사처럼 규칙으로 계산할 수 없는 일정. 공식 페이지로 확인한 날짜만 넣고 url 에 출처를 적는다. 날짜가 공식 발표 전이면 tentative: true. 공휴일·쇼핑 시즌은 화면 코드(web/src/calendar.ts)가 규칙으로 계산한다.",
-  "checked": "2026-11-25",
-  "events": [
-    { "date": "2026-11-29", "title": "산타 퍼레이드 (Queen St, 오후 1시)", "kind": "event", "note": "비 오면 12/6", "url": "https://www.aucklandnz.com/events/all-events/farmers-santa-parade-auckland" },
-    { "date": "2026-12-12", "title": "크리스마스 인 더 파크 (오클랜드 도메인)", "kind": "event", "note": "무료 · 비 오는 날 대체일 없음", "url": "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park" },
-    { "date": "2026-12-19", "end": "2027-01-27", "title": "여름방학 (4학기는 늦어도 12/18 종료)", "kind": "school", "note": "1학기 시작은 학교마다 1/28~2/3", "url": "https://www.education.govt.nz/term-dates-and-holidays" },
-    { "date": "2027-02-18", "end": "2027-02-21", "title": "랜턴 페스티벌 (마누카우)", "kind": "event", "tentative": true, "note": "공식 발표 전", "url": "https://www.aucklandnz.com/lantern" },
-    { "date": "2027-03-13", "end": "2027-03-14", "title": "파시피카 페스티벌 (웨스턴 스프링스)", "kind": "event", "url": "https://www.aucklandnz.com/pasifika" },
-    { "date": "2027-04-10", "end": "2027-04-26", "title": "1학기 방학", "kind": "school", "url": "https://www.education.govt.nz/term-dates-and-holidays" },
-    { "date": "2027-07-03", "end": "2027-07-18", "title": "2학기 방학", "kind": "school", "url": "https://www.education.govt.nz/term-dates-and-holidays" },
-    { "date": "2027-09-25", "end": "2027-10-10", "title": "3학기 방학", "kind": "school", "url": "https://www.education.govt.nz/term-dates-and-holidays" }
-  ]
+ "_doc": "학교 방학·오클랜드 행사처럼 규칙으로 계산할 수 없는 일정. 공식 페이지로 확인한 날짜만 넣고 url 에 출처를 적는다. 날짜가 공식 발표 전이면 tentative: true. 공휴일·쇼핑 시즌은 화면 코드(web/src/calendar.ts)가 규칙으로 계산한다. family: true = 아이와 함께 갈 만한 행사(화면에서 👨‍👩‍👧 표시·우선 정렬), free: true = 무료.",
+ "checked": "2026-12-02",
+ "events": [
+  {
+   "date": "2026-12-02",
+   "end": "2026-12-28",
+   "title": "크리스마스 인 아오테아 스퀘어 (시내)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "체험 설치물·가족 만들기·스윙잉 벨 공연",
+   "url": "https://www.aucklandnz.com/events/all-events/auckland-live-christmas-in-aotea-square"
+  },
+  {
+   "date": "2026-12-03",
+   "title": "망게레 브리지 산타 퍼레이드",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "동네 행사 · 시간은 출처에서 확인",
+   "url": "https://www.rallytakesthetrain.com/christmas-events/auckland-nz"
+  },
+  {
+   "date": "2026-12-04",
+   "title": "하윅 빌리지 크리스마스 페어 · 티티랑기 트와일라잇",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "동네 행사 · 시간은 출처에서 확인",
+   "url": "https://www.rallytakesthetrain.com/christmas-events/auckland-nz"
+  },
+  {
+   "date": "2026-12-05",
+   "title": "테 아타투 반도 크리스마스 퍼레이드·펀데이",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "동네 행사 · 시간은 출처에서 확인",
+   "url": "https://www.rallytakesthetrain.com/christmas-events/auckland-nz"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "크리스마스 인 더 파크 (오클랜드 도메인)",
+   "kind": "event",
+   "note": "비 오는 날 대체일 없음",
+   "url": "https://www.aucklandnz.com/events/all-events/coca-cola-christmas-in-the-park",
+   "family": true,
+   "free": true
+  },
+  {
+   "date": "2026-12-12",
+   "title": "야외 영화 〈크리스마스 악몽〉 (아오테아 스퀘어)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "url": "https://www.aucklandlive.co.nz/family-events"
+  },
+  {
+   "date": "2026-12-12",
+   "title": "팬뮤어 크리스마스 페스티벌",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "크리스마스 인 더 파크와 같은 날",
+   "url": "https://www.rallytakesthetrain.com/christmas-events/auckland-nz"
+  },
+  {
+   "date": "2026-12-19",
+   "end": "2027-01-27",
+   "title": "여름방학 (4학기는 늦어도 12/18 종료)",
+   "kind": "school",
+   "note": "1학기 시작은 학교마다 1/28~2/3",
+   "url": "https://www.education.govt.nz/term-dates-and-holidays"
+  },
+  {
+   "date": "2026-12-20",
+   "title": "크리스마스 만들기 (Lissy & Rudi, 아오테아 스퀘어)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "url": "https://www.aucklandlive.co.nz/family-events"
+  },
+  {
+   "date": "2027-01-07",
+   "end": "2027-02-28",
+   "title": "뮤직 인 파크 (오클랜드 곳곳 공원 무료 공연)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "돗자리·도시락 · 공원별 날짜는 링크",
+   "url": "https://ourauckland.aucklandcouncil.govt.nz/music-in-parks/music-events/"
+  },
+  {
+   "date": "2027-01-08",
+   "title": "어린이 공연 〈The Snow Fairy〉 (브루스 메이슨 센터, 타카푸나)",
+   "kind": "event",
+   "family": true,
+   "note": "유료",
+   "url": "https://www.aucklandlive.co.nz/family-events"
+  },
+  {
+   "date": "2027-01-09",
+   "title": "방학 영화 상영 (파쿠랑가 도서관, 오후 2시)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "14세 미만은 보호자 동반 · 예약",
+   "url": "https://www.eventbrite.co.nz/e/summer-holiday-fun-pakuranga-library-movie-time-tickets-2005318057291"
+  },
+  {
+   "date": "2027-01-11",
+   "end": "2027-01-15",
+   "title": "여름 어린이 탐험 스테이션 (오클랜드 식물원)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "포터 어린이 정원",
+   "url": "https://ourauckland.aucklandcouncil.govt.nz/events/?page=1&searchArg=Botanic"
+  },
+  {
+   "date": "2027-01-14",
+   "end": "2027-01-17",
+   "title": "펀페스트 (마누카우, 입장·놀이기구 무료)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "note": "주차 무료 · 아이 자전거 배우기",
+   "url": "https://auckland.scoop.co.nz/2026/10/funfest-marks-a-decade-in-south-auckland-with-its-biggest-free-family-event-ever/"
+  },
+  {
+   "date": "2027-02-01",
+   "title": "오클랜드 기념일 요트 레가타 (시내 항구)",
+   "kind": "event",
+   "family": true,
+   "free": true,
+   "url": "https://www.recommend.co.nz/post/whats-on-in-auckland-this-january-summer-events-worth-booking"
+  },
+  {
+   "date": "2027-02-18",
+   "end": "2027-02-21",
+   "title": "랜턴 페스티벌 (마누카우)",
+   "kind": "event",
+   "tentative": true,
+   "note": "공식 발표 전",
+   "url": "https://www.aucklandnz.com/lantern",
+   "family": true
+  },
+  {
+   "date": "2027-03-13",
+   "end": "2027-03-14",
+   "title": "파시피카 페스티벌 (웨스턴 스프링스)",
+   "kind": "event",
+   "url": "https://www.aucklandnz.com/pasifika",
+   "family": true
+  },
+  {
+   "date": "2027-04-10",
+   "end": "2027-04-26",
+   "title": "1학기 방학",
+   "kind": "school",
+   "url": "https://www.education.govt.nz/term-dates-and-holidays"
+  },
+  {
+   "date": "2027-07-03",
+   "end": "2027-07-18",
+   "title": "2학기 방학",
+   "kind": "school",
+   "url": "https://www.education.govt.nz/term-dates-and-holidays"
+  },
+  {
+   "date": "2027-09-25",
+   "end": "2027-10-10",
+   "title": "3학기 방학",
+   "kind": "school",
+   "url": "https://www.education.govt.nz/term-dates-and-holidays"
+  }
+ ]
 }

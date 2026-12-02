@@ -76,9 +76,9 @@ export function immNumbersCard(h: H, recent: Brief[], proc: Proc[]): HTMLElement
     h("p", { class: "muted small" }, "최근 7일 이민 기사 속 핵심 수치와 비자 처리 기간 변화예요."));
 }
 
-// ── 이번 주 일정: 기사 제목·요약에 나온 앞으로 14일 안의 날짜 ──
+// ── 다가오는 일정: 기사 제목·요약에 나온 앞으로 28일 안의 날짜 ──
 export function scheduleCard(h: H, brief: Brief, keys: SectionKey[]): HTMLElement | null {
-  const today = nzDate(), y = +today.slice(0, 4), end = new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10);
+  const today = nzDate(), y = +today.slice(0, 4), end = new Date(Date.now() + 28 * 864e5).toISOString().slice(0, 10);
   const rows: { d: string; t: string; url: string; sec: string }[] = [], seen = new Set<string>();
   for (const k of keys) for (const it of brief.sections[k]?.items ?? []) {
     const text = [it.title_ko, ...it.summary_ko].join(" ");
@@ -95,7 +95,7 @@ export function scheduleCard(h: H, brief: Brief, keys: SectionKey[]): HTMLElemen
   if (!rows.length) return null;
   rows.sort((a, b) => a.d.localeCompare(b.d));
   const dow = (d: string) => "일월화수목금토"[new Date(d + "T12:00:00").getDay()];
-  return h("section", { class: "sched-card", "aria-label": "다가오는 일정" }, h("h2", { class: "sec-title" }, "🗓 다가오는 일정 ", h("small", { class: "muted" }, "기사에 나온 날짜 · 2주 안")),
+  return h("section", { class: "sched-card", "aria-label": "다가오는 일정" }, h("h2", { class: "sec-title" }, "🗓 다가오는 일정 ", h("small", { class: "muted" }, "기사에 나온 날짜 · 4주 안")),
     h("ul", {}, ...rows.slice(0, 6).map((r) => h("li", {}, h("span", { class: "sd" }, `${+r.d.slice(5, 7)}/${+r.d.slice(8)}(${dow(r.d)})`),
       h("a", { href: safe(r.url), target: "_blank", rel: "noopener noreferrer" }, r.t), h("small", { class: "muted" }, ` ${r.sec}`)))));
 }

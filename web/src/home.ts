@@ -207,7 +207,7 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
       }))));
   }
 
-  // 1-1) 🧭 시즌 생활 안내(일정 7일 전~다음 날) · 📅 앞으로 2주 일정 + D-day — 따로 받는 파일이라 늦게 채움
+  // 1-1) 🧭 시즌 생활 안내(일정 7일 전~다음 날) · 📅 앞으로 4주 일정 + D-day — 따로 받는 파일이라 늦게 채움
   const calSlot = h("div", { class: "home-slot" });
   root.append(calSlot);
   void loadCalendar().then((ev) => {

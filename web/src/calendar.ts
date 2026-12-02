@@ -6,7 +6,7 @@
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
 export type Kind = "holiday" | "shopping" | "event" | "school";
-export interface CalEvent { date: string; end?: string; title: string; kind: Kind; note?: string; url?: string; tentative?: boolean; key?: string; actual?: string }
+export interface CalEvent { date: string; end?: string; title: string; kind: Kind; note?: string; url?: string; tentative?: boolean; key?: string; actual?: string; family?: boolean; free?: boolean }
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const ymd = (d: Date) => `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())}`;
@@ -75,21 +75,28 @@ const days = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)
 const md = (s: string) => { const d = new Date(s + "T12:00:00Z"); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}(${"일월화수목금토"[d.getUTCDay()]})`; };
 const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
 
-/** 홈: 앞으로 2주 일정 + 가장 가까운 D-day */
+/** 홈: 앞으로 4주 일정 + 가장 가까운 D-day. 아이와 함께 갈 만한 행사(family)는 따로 묶어 먼저 보여 준다 */
+const WINDOW = 28;
 export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
-  const t = today(), end = new Date(Date.parse(t) + 14 * 864e5).toISOString().slice(0, 10);
+  const t = today(), end = new Date(Date.parse(t) + WINDOW * 864e5).toISOString().slice(0, 10);
   const up = ev.filter((e) => (e.end || e.date) >= t && e.date <= end);
+  const fam = up.filter((e) => e.family), rest = up.filter((e) => !e.family);
   const next = ev.find((e) => e.date > t && e.kind !== "school");
   if (!up.length && !next) return null;
   const row = (e: CalEvent) => { const dd = days(t, e.date);
-    return h("li", { class: `cal-${e.kind}` }, h("span", { class: "cal-d" }, md(e.date)),
-      h("span", { class: "cal-t" }, `${KIND[e.kind].ic} `, e.url ? h("a", { href: safe(e.url), target: "_blank", rel: "noopener noreferrer" }, e.title) : e.title,
+    return h("li", { class: `cal-${e.kind}${e.family ? " cal-fam" : ""}` }, h("span", { class: "cal-d" }, md(e.date), e.end ? h("small", { class: "muted" }, `~${md(e.end)}`) : null),
+      h("span", { class: "cal-t" }, `${e.family ? "👨‍👩‍👧" : KIND[e.kind].ic} `, e.url ? h("a", { href: safe(e.url), target: "_blank", rel: "noopener noreferrer" }, e.title) : e.title,
+        e.free ? h("span", { class: "cal-free" }, " 무료") : null,
         e.tentative ? h("small", { class: "muted" }, " (미확정)") : null, e.note ? h("small", { class: "muted" }, ` · ${e.note}`) : null),
       h("span", { class: "cal-dd" }, dd <= 0 ? (e.end && e.end >= t ? "진행 중" : "오늘") : `D-${dd}`)); };
   return h("section", { class: "home-card cal-card", "aria-labelledby": "hm-cal" },
-    h("h2", { id: "hm-cal" }, "📅 앞으로 2주 일정", next && !up.includes(next) ? h("small", { class: "muted" }, ` · 다음: ${next.title} D-${days(t, next.date)}`) : null),
-    up.length ? h("ul", { class: "cal-list" }, ...up.slice(0, 7).map(row)) : h("p", { class: "muted" }, "2주 안에 공휴일·쇼핑 시즌·주요 행사가 없어요."),
-    h("p", { class: "muted small" }, "공휴일은 법정 규칙으로 계산(주말이면 대체 휴일), 학교·행사 날짜는 교육부·오클랜드 공식 안내 기준이에요. 학교별 개학일은 학교에 확인하세요."));
+    h("h2", { id: "hm-cal" }, "📅 앞으로 4주 일정", next && !up.includes(next) ? h("small", { class: "muted" }, ` · 다음: ${next.title} D-${days(t, next.date)}`) : null),
+    fam.length ? h("h3", { class: "cal-sub" }, `👨‍👩‍👧 가족이 함께 갈 만한 행사 ${fam.length}`) : null,
+    fam.length ? h("ul", { class: "cal-list" }, ...fam.slice(0, 10).map(row)) : null,
+    rest.length ? h("h3", { class: "cal-sub" }, "공휴일·학교·쇼핑") : null,
+    rest.length ? h("ul", { class: "cal-list" }, ...rest.slice(0, 6).map(row)) : null,
+    up.length ? null : h("p", { class: "muted" }, "4주 안에 공휴일·쇼핑 시즌·주요 행사가 없어요."),
+    h("p", { class: "muted small" }, "공휴일은 법정 규칙으로 계산(주말이면 대체 휴일), 행사 날짜는 공식·안내 페이지 기준이에요. 동네 행사는 시간·우천 여부를 링크에서 확인하세요."));
 }
 
 // ── 시즌 생활 안내: 일정 7일 전부터 다음 날까지 ──

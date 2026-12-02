@@ -1108,6 +1108,9 @@ body.has-player { padding-bottom: 76px; }
 .cal-holiday .cal-dd { background: color-mix(in srgb, #2e9d5b 16%, var(--surface)); }
 .cal-shopping .cal-dd { background: color-mix(in srgb, #d9822b 18%, var(--surface)); }
 .cal-card .small { font-size: .74rem; margin: 8px 0 0; }
+.cal-sub { font-size: .8rem; font-weight: 700; margin: 10px 0 6px; color: var(--muted); }
+.cal-list .cal-d small { display: block; font-size: .7rem; }
+.cal-free { font-size: .7rem; font-weight: 700; color: var(--good, #059669); }
 .guides { display: grid; gap: 8px; margin: 12px 0; }
 .guide-card { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; background: var(--surface); }
 .guide-card.guide-shopping { border-left-color: #d9822b; }
