@@ -853,11 +853,19 @@ function processingBoard(): HTMLElement | null {
 // 이민 알림: 처리 기간 급변·레이더 9점 이상 기사
 function alertBanner(alerts: Alert[]): HTMLElement | null {
   if (!alerts.length) return null;
+  // 2건만 먼저 보이고 나머지는 '더 보기'
+  const item = (a: Alert) => h("li", {},
+    h("span", { class: "alert-kind" }, a.kind === "processing" ? "처리 기간" : a.kind === "smc" ? "SMC 규정" : a.kind === "inz" ? "INZ 규정" : "중요 뉴스"),
+    a.url ? h("a", { href: safeUrl(a.url), target: "_blank", rel: "noopener noreferrer" }, a.text) : a.text);
+  const ul = h("ul", {}, ...alerts.slice(0, 2).map(item));
+  let more: HTMLElement | null = null;
+  if (alerts.length > 2) {
+    more = h("button", { type: "button", class: "alert-more" }, `${alerts.length - 2}건 더 보기`);
+    more.addEventListener("click", () => { alerts.slice(2).forEach((a) => ul.append(item(a))); more!.remove(); });
+  }
   return h("section", { class: "alerts", role: "status", "aria-label": "이민 알림" },
     h("h2", {}, `🚨 오늘의 이민 알림 ${alerts.length}건`),
-    h("ul", {}, ...alerts.map((a) => h("li", {},
-      h("span", { class: "alert-kind" }, a.kind === "processing" ? "처리 기간" : a.kind === "smc" ? "SMC 규정" : a.kind === "inz" ? "INZ 규정" : "중요 뉴스"),
-      a.url ? h("a", { href: safeUrl(a.url), target: "_blank", rel: "noopener noreferrer" }, a.text) : a.text))));
+    ul, ...(more ? [more] : []));
 }
 
 // 뉴질랜드 경제 칩: 뉴질랜드·한국·미국 기준금리 비교표

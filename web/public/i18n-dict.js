@@ -1832,6 +1832,12 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "ℹ️ {n}": "ℹ️ {n}",
 "⚠️ 날짜 미확정": "⚠️ date not confirmed",
 "공식·안내 페이지 ↗": "Official page ↗",
-"행사를 누르면 시간·장소·길찾기가 보여요. 거리는 와이테마타역에서 직선거리(실제 길은 1.2~1.5배).": "Tap an event for time, place and directions. Distance is straight-line from Waitematā Station (actual routes 1.2–1.5×)."
+"행사를 누르면 시간·장소·길찾기가 보여요. 거리는 와이테마타역에서 직선거리(실제 길은 1.2~1.5배).": "Tap an event for time, place and directions. Distance is straight-line from Waitematā Station (actual routes 1.2–1.5×).",
+"{n}건 더 보기": "Show {n} more",
+"기준: 와이테마타역(시내)": "Base: Waitematā Station (CBD)",
+"와이테마타역": "Waitematā Station",
+"행사를 누르면 시간·장소·길찾기가 보여요. 거리는 와이테마타역에서 직선거리(실제 길은 1.2~1.5배) · 기준은 레저 탭에서 바꿀 수 있어요.": "Tap an event for time, place and directions. Distance is straight-line from Waitematā Station (actual routes 1.2–1.5×) · change the base in the Leisure tab.",
+"시설 {n}곳 · 요금 확인 {n}곳 · 운영 시간 확인 {n}곳 · 자료 기준": "{n} venues · fees checked {n} · hours checked {n} · about the data",
+"요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요.": "Fees are read from official pages with the date checked; opening hours come from OpenStreetMap (or the official page if missing). Check the official site before you go."
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

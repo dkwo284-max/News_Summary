@@ -280,7 +280,36 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
         return h("li", {}, h("small", { class: "muted" }, `${s.date.slice(5).replace("-", "/")} ${s.section} · `), h("a", { href: safe(s.url), target: "_blank", rel: "noopener noreferrer" }, s.title), " ", x);
       }))));
   }
+  foldCards(root);
   return root;
+}
+
+// 홈 길이 줄이기: 보조 카드는 제목 한 줄로 접어 두고, 누르면 펼침(펼친 상태는 이 기기에 기억).
+// 카드 내용이 나중에 채워져도(replaceChildren) 섹션의 class 는 그대로라 접힘이 유지된다.
+const FOLD = ["🌐 세계 군사 긴장도", "🧵 이어지는 이슈", "💸 생활비 한눈에", "🇰🇷↔🇳🇿 같은 주제", "🗓 한 달 변화", "📈 추이", "📅 최근 7일 정리"];
+const FOLD_KEY = "daily-brief:open-cards";
+function foldCards(root: HTMLElement): void {
+  let open: string[] = [];
+  try { open = JSON.parse(localStorage.getItem(FOLD_KEY) || "[]") as string[]; } catch { /* 무시 */ }
+  const tag = (): void => {
+    root.querySelectorAll<HTMLElement>("section.home-card").forEach((sec) => {
+      const h2 = sec.querySelector(":scope > h2");
+      const name = FOLD.find((f) => (h2?.textContent || "").trim().startsWith(f));
+      if (!h2 || !name) return;
+      if (!sec.dataset.fold) { sec.dataset.fold = name; sec.classList.add("fold"); sec.classList.toggle("open", open.includes(name)); }
+      h2.setAttribute("role", "button"); h2.setAttribute("tabindex", "0"); h2.setAttribute("aria-expanded", String(sec.classList.contains("open")));
+    });
+  };
+  tag();
+  new MutationObserver(tag).observe(root, { childList: true, subtree: true });
+  const toggle = (sec: HTMLElement): void => {
+    const on = sec.classList.toggle("open"), name = sec.dataset.fold || "";
+    open = on ? [...new Set([...open, name])] : open.filter((x) => x !== name);
+    try { localStorage.setItem(FOLD_KEY, JSON.stringify(open)); } catch { /* 무시 */ }
+    sec.querySelector(":scope > h2")?.setAttribute("aria-expanded", String(on));
+  };
+  root.addEventListener("click", (e) => { const h2 = (e.target as HTMLElement).closest("section.fold > h2"); if (h2 && !(e.target as HTMLElement).closest("a,button")) toggle(h2.parentElement as HTMLElement); });
+  root.addEventListener("keydown", (e) => { const h2 = (e.target as HTMLElement).closest("section.fold > h2"); if (h2 && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(h2.parentElement as HTMLElement); } });
 }
 
 async function fillTrend(h: H, box: HTMLElement, ctx: HomeCtx): Promise<void> {

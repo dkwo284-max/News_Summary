@@ -1,3 +1,4 @@
+import { getOrigin, kmBetween, WAITEMATA } from "./origin";
 // 📅 일정 달력 + 🧭 시즌 생활 안내 (홈). AI 없음.
 // - 공휴일: 뉴질랜드 법정 규칙으로 계산(주말이면 월요일로 대체, 부활절 계산, 오클랜드 기념일 = 1월 29일에 가장 가까운 월요일), 마타리키는 법으로 정한 날짜표
 // - 쇼핑 시즌: 블랙프라이데이(미국 추수감사절 다음 날)·사이버먼데이·박싱데이 세일
@@ -77,12 +78,9 @@ const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
 
 /** 홈: 앞으로 4주 일정 + 가장 가까운 D-day. 아이와 함께 갈 만한 행사(family)는 따로 묶어 먼저 보여 준다 */
 const WINDOW = 28;
-// 와이테마타역(옛 브리토마트) 기준 직선거리 — 실제 이동 거리는 보통 1.2~1.5배
-const WAITEMATA = [-36.8443, 174.7676];
-function fromWaitemata(lat: number, lon: number): string {
-  const R = 6371, rad = Math.PI / 180, dLa = (lat - WAITEMATA[0]) * rad, dLo = (lon - WAITEMATA[1]) * rad;
-  const a = Math.sin(dLa / 2) ** 2 + Math.cos(WAITEMATA[0] * rad) * Math.cos(lat * rad) * Math.sin(dLo / 2) ** 2;
-  const km = 2 * R * Math.asin(Math.sqrt(a));
+// 거리: 공통 기준 위치(기본 와이테마타역, 주말 나들이에서 관심 동네로 바꿀 수 있음)에서 직선거리 — 실제 길은 보통 1.2~1.5배
+function fromOrigin(lat: number, lon: number): string {
+  const km = kmBetween(getOrigin().ll, [lat, lon]);
   return km < 0.95 ? `${Math.round(km * 1000 / 50) * 50}m` : `${km < 9.95 ? km.toFixed(1) : Math.round(km)}km`;
 }
 export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
@@ -93,11 +91,11 @@ export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
   if (!up.length && !next) return null;
   // 한 줄: 날짜 · 제목(무료) · D-day. 누르면 시간·장소·거리·길찾기·설명·공식 페이지가 펼쳐짐
   const row = (e: CalEvent) => { const dd = days(t, e.date);
-    const dist = e.lat != null && e.lon != null ? fromWaitemata(e.lat, e.lon) : "";
+    const dist = e.lat != null && e.lon != null ? fromOrigin(e.lat, e.lon) : "";
     const detail = [
       e.time ? h("span", {}, `⏰ ${e.time}`) : null,
       e.place ? h("span", {}, `📍 ${e.place}`) : null,
-      dist ? h("span", {}, `🚆 와이테마타역에서 ${dist} `, h("a", { href: `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent("Waitematā Station, Auckland")}&destination=${e.lat},${e.lon}&travelmode=transit`, target: "_blank", rel: "noopener noreferrer" }, "길찾기")) : null,
+      dist ? h("span", {}, `🚆 ${getOrigin().name}에서 ${dist} `, h("a", { href: `https://www.google.com/maps/dir/?api=1&origin=${getOrigin().name === WAITEMATA.name ? encodeURIComponent("Waitematā Station, Auckland") : getOrigin().ll.join(",")}&destination=${e.lat},${e.lon}&travelmode=transit`, target: "_blank", rel: "noopener noreferrer" }, "길찾기")) : null,
       e.note ? h("span", {}, `ℹ️ ${e.note}`) : null,
       e.tentative ? h("span", {}, "⚠️ 날짜 미확정") : null,
       e.url ? h("span", {}, h("a", { href: safe(e.url), target: "_blank", rel: "noopener noreferrer" }, "공식·안내 페이지 ↗")) : null,
@@ -120,7 +118,7 @@ export function calendarCard(h: H, ev: CalEvent[]): HTMLElement | null {
     rest.length ? h("h3", { class: "cal-sub" }, "공휴일·학교·쇼핑") : null,
     ...(rest.length ? list(rest, 3) : []),
     up.length ? null : h("p", { class: "muted" }, "4주 안에 공휴일·쇼핑 시즌·주요 행사가 없어요."),
-    h("p", { class: "muted small" }, "행사를 누르면 시간·장소·길찾기가 보여요. 거리는 와이테마타역에서 직선거리(실제 길은 1.2~1.5배)."));
+    h("p", { class: "muted small" }, `행사를 누르면 시간·장소·길찾기가 보여요. 거리는 ${getOrigin().name}에서 직선거리(실제 길은 1.2~1.5배) · 기준은 레저 탭에서 바꿀 수 있어요.`));
 }
 
 // ── 시즌 생활 안내: 일정 7일 전부터 다음 날까지 ──

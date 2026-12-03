@@ -1222,3 +1222,39 @@ body.has-player { padding-bottom: 76px; }
 /* KO/ENG 전환 버튼 */
 .lang-slot { margin-left: auto; align-self: center; display: inline-flex; }
 .lang-slot .i18n-btn { color: var(--muted); }
+
+/* ── 홈 길이 줄이기: 보조 카드 접기 · 이민 알림 더 보기 · 3분 읽기 줄 ── */
+.home-card.fold > h2 { cursor: pointer; display: flex; align-items: center; gap: 6px; margin-bottom: 0; min-height: 36px; }
+.home-card.fold > h2::after { content: "펼치기 ›"; margin-left: auto; font-size: .75rem; font-weight: 600; color: var(--muted); }
+.home-card.fold.open > h2 { margin-bottom: 10px; }
+.home-card.fold.open > h2::after { content: "접기 ˅"; }
+.home-card.fold:not(.open) > :not(h2) { display: none !important; }
+.home-card.fold:not(.open) { padding-top: 10px; padding-bottom: 10px; }
+.alert-more { margin-top: 8px; border: 0; background: none; color: inherit; font-weight: 700; font-size: .85rem; padding: 6px 0; min-height: 36px; cursor: pointer; text-decoration: underline; }
+.quick-bar { flex-wrap: nowrap; }
+.quick-bar > button { white-space: nowrap; flex: none; }
+.quick-bar small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.extras { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+html[lang=en] .home-card.fold > h2::after { content: "Show ›"; }
+html[lang=en] .home-card.fold.open > h2::after { content: "Hide ˅"; }
+
+/* 주말 나들이 상단: 탭 + 한 줄 */
+.lhead-slim { padding-top: 10px; padding-bottom: 8px; }
+.lhead-src { margin-top: 6px; font-size: .78rem; color: var(--muted); }
+.lhead-src > summary { cursor: pointer; padding: 4px 0; min-height: 28px; }
+.lhead-src .board-note { margin: 4px 0 0; }
+.lview-bar { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 20px; }
+
+/* ── 최소 크기: 글자 12px, 누르는 곳 높이 36px (휴대폰에서 읽기·누르기 쉽게) ── */
+.cal-dd, .cal-free, .hm-tile small, .sec-label, .impact-badge, .cal-d small, .num-tile small, .alert-kind, .press,
+.home-card p.muted.small, .cal-card .small, .sev, .safe-d, .pill, .tag, .badge, .chip small { font-size: max(12px, .75rem) !important; }
+small { font-size: max(12px, 80%); }
+.link-btn, .cal-more, .alert-more, .refresh, .guide-links a, details.data-status > summary, .lhead-src > summary, .chip, .seg button, .tabs button {
+  min-height: 36px; }
+.link-btn, .cal-more, .guide-links a, details.data-status > summary, .lhead-src > summary { display: inline-flex; align-items: center; }
+.refresh { min-width: 36px; }
+.lc-star { min-width: 36px; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; }
+.age-b, .pb, .lc-cmp, .eth-rowlabel, .lc-extra span { font-size: max(12px, .75rem) !important; }
+.lc-cmp { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
+.lc-cmp input { width: 20px; height: 20px; }
+.lc-name { min-height: 32px; padding-top: 4px; padding-bottom: 4px; }

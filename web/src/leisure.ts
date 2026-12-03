@@ -1,6 +1,7 @@
 // 오클랜드 → 레저 칩: 골프장·요트·카약·낚시를 지도 한 장에. 골프는 지도 + 회원권 비교표, 나머지는 지도에서 눌러 보는 방식.
 // 데이터: data/leisure.json (시설·요금, 공식 페이지에서 바뀐 것만 갱신 — scripts/leisure.py), data/spots.json (보트 램프·부두·해변, OSM — scripts/spots.py).
 // 요금은 "확인일"과 공식 링크를 함께 보여주고, 평점은 직접 적은 값(data) 또는 이 기기에서 입력한 값(localStorage)만 씁니다.
+import { getOrigin, setOrigin, WAITEMATA } from "./origin";
 import { km, type GPData } from "./gpmap";
 import { dayStats, verdict, type Activity, type Hourly, type Level } from "./leisure-score";
 import { familyCost, openStatus, todayHours, visitBits, weekendDays, type Details, type OsmInfo, type WeekDay } from "./leisure-plus";
@@ -94,7 +95,7 @@ const WATER_SUBS = [
 const waterSub = (f: Facility): string => (f.id.startsWith("w-sch-") ? "school" : /수영 교실 전문/.test(f.note ?? "") ? "lesson" : f.free ? "splash" : "pool");
 const FAV_KEY = "daily-brief:leisure-fav";
 const AGE_KEY = "daily-brief:leisure-age";
-const CBD: [number, number] = [-36.8485, 174.7633];
+const CBD: [number, number] = WAITEMATA.ll;   // 기준을 고르지 않았을 때: 와이테마타역(시내)
 const PERIOD: Record<string, string> = { year: "/년", season: "/시즌", month: "/월", week: "/주", day: "/일", hour: "/시간", round: "/라운드", once: " (1회)", person: "/인" };
 const STATUS: Record<string, string> = { open: "가입 가능", waitlist: "대기 명단", closed: "신규 마감", unknown: "미확인" };
 const FIELD: Record<string, string> = { adult: "성인 연회비", couple: "커플 연회비", family: "가족 연회비", joining: "입회비", greenfee18: "방문자 18홀", status: "가입 상태" };
@@ -237,7 +238,8 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   let sort = "dist";
   let krw = false;
   let radius = 0;
-  let base = o.suburbs.find((x) => o.gp?.suburbs[x]) ?? ""; // 거리 기준: 관심 동네 첫 번째(좌표를 아는 곳), 없으면 시내(CBD)
+  // 거리 기준: 데일리 브리프와 같은 공통 설정(origin.ts). 관심 동네 중 하나이거나, 아니면 와이테마타역
+  let base = ((): string => { const g = getOrigin(); return g.name !== WAITEMATA.name && o.gp?.suburbs[g.name] ? g.name : ""; })();
   let selected: { fac?: string; spot?: number } = {};
   let household: "adult" | "couple" | "family" = "adult";
   let years = 5;
@@ -320,9 +322,11 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   if (o.compact) root.append(h("section", { class: "hood-card lhead" }, h("h2", {}, "🏖️ 이번 주말 뭐 하지?"),
     h("p", { class: "board-note" }, "주말 코스와 오늘 날씨만 보여 드려요. 지도·요금·회원권 비교·낚시 규칙은 '주말 나들이' 앱에 있어요."),
     h("a", { class: "chip", href: "./leisure.html", style: "display:inline-block;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), pickerBox, weekendBox, today);
-  else root.append(h("section", { class: "hood-card lhead" }, h("h2", {}, "🏖️ 레저·운동 — 오늘 뭐 하지?"),
-    h("p", { class: "board-note" }, `시설 ${facilities.length}곳 · 요금 확인 ${facilities.filter((f) => f.fees.length || f.free).length}곳 · 운영 시간 확인 ${facilities.filter((f) => hoursOf(f) || f.details?.hours).length}곳. 요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요.`),
-    viewBar), views.today, views.map, views.member, views.rules);
+  // 상단은 화면 전환 탭 + 한 줄 요약만. 자료 설명은 눌러서 펼침(앱 제목이 이미 '주말 나들이'라 큰 제목은 생략)
+  else root.append(h("section", { class: "hood-card lhead lhead-slim" }, viewBar,
+    h("details", { class: "lhead-src" }, h("summary", {}, `시설 ${facilities.length}곳 · 요금 확인 ${facilities.filter((f) => f.fees.length || f.free).length}곳 · 운영 시간 확인 ${facilities.filter((f) => hoursOf(f) || f.details?.hours).length}곳 · 자료 기준`),
+      h("p", { class: "board-note" }, "요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요."))),
+    views.today, views.map, views.member, views.rules);
 
   // ── 지도 ──
   type Leaflet = typeof import("leaflet");
@@ -448,7 +452,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const d = h("div", { class: "gp-info leisure-detail" });
     const ki = kindInfo(f.kind), dd = distF(f), r = ratingOf(f);
     d.append(h("strong", {}, `${ki.icon} ${f.name}`),
-      h("div", { class: "muted" }, `${f.area ?? ""}${dd != null ? ` · ${base || "시내"}에서 ${dd.toFixed(1)}km` : " · 지도 위치 미확인"}${r ? ` · ★${r.v.toFixed(1)}${r.n ? ` (${r.n.toLocaleString("ko-KR")}건)` : ""}${r.asof ? ` ${r.asof}` : ""}` : ""}`));
+      h("div", { class: "muted" }, `${f.area ?? ""}${dd != null ? ` · ${base || "와이테마타역"}에서 ${dd.toFixed(1)}km` : " · 지도 위치 미확인"}${r ? ` · ★${r.v.toFixed(1)}${r.n ? ` (${r.n.toLocaleString("ko-KR")}건)` : ""}${r.asof ? ` ${r.asof}` : ""}` : ""}`));
     const row = (x: Fee) => h("li", {}, h("strong", {}, money(x.amount, x.period)), ` ${x.label}`,
       x.source === "manual" ? h("small", { class: "muted" }, " (직접 입력)") : null,
       x.quote && x.source !== "manual" ? h("small", { class: "muted fee-quote" }, `원문: “${x.quote}”`) : null);
@@ -475,7 +479,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const info = SPOTS.find((x) => x.key === s.t)!;
     const dd = dist(s.ll);
     const d = h("div", { class: "gp-info leisure-detail" }, h("strong", {}, `${info.icon} ${s.n}`),
-      h("div", { class: "muted" }, `${info.label}${s.x ? ` · ${s.x}` : ""}${dd != null ? ` · ${base || "시내"}에서 ${dd.toFixed(1)}km` : ""}`), h("p", {}, info.hint));
+      h("div", { class: "muted" }, `${info.label}${s.x ? ` · ${s.x}` : ""}${dd != null ? ` · ${base || "와이테마타역"}에서 ${dd.toFixed(1)}km` : ""}`), h("p", {}, info.hint));
     const links = h("div", { class: "hood-links" }, o.link(`https://www.google.com/maps/search/?api=1&query=${s.ll[0]},${s.ll[1]}`, "🗺️ 구글 지도"));
     if (s.t === "beach") links.append(o.link("https://www.safeswim.org.nz", "🏊 Safeswim 수질·안전"));
     if (s.t === "pier") links.append(o.link("https://www.mpi.govt.nz/fishing-aquaculture/recreational-fishing/fishing-rules/auckland-kermadec-fishing-rules", "📋 낚시 규칙"));
@@ -505,10 +509,10 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       b.addEventListener("click", () => { spotOn.has(s.key) ? spotOn.delete(s.key) : spotOn.add(s.key); renderAll(); });
       return b;
     });
-    const baseSel = h("select", { "aria-label": "거리 기준 동네" }, h("option", { value: "" }, "기준: 시내(CBD)"),
+    const baseSel = h("select", { "aria-label": "거리 기준 동네" }, h("option", { value: "" }, "기준: 와이테마타역(시내)"),
       ...o.suburbs.filter((s) => o.gp?.suburbs[s]).map((s) => h("option", { value: s }, `기준: ${s}`)));
     baseSel.value = base;
-    baseSel.addEventListener("change", () => { base = baseSel.value; renderAll(); });
+    baseSel.addEventListener("change", () => { base = baseSel.value; setOrigin(base && o.gp?.suburbs[base] ? { name: base, ll: o.gp.suburbs[base] as [number, number] } : WAITEMATA); renderAll(); });
     const radSel = h("select", { "aria-label": "반경 표시" }, h("option", { value: "0" }, "반경: 끔"), ...[5, 10, 20].map((r) => h("option", { value: String(r) }, `반경 ${r}km`)));
     radSel.value = String(radius);
     radSel.addEventListener("change", () => { radius = +radSel.value; drawMap(); });
@@ -734,7 +738,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       rowOf("누구와", chip("🧒 아이와", who === "kids", () => { who = "kids"; savePref("who", who); }), chip("👫 둘이", who === "couple", () => { who = "couple"; savePref("who", who); }), chip("🧑 혼자", who === "solo", () => { who = "solo"; savePref("who", who); })),
       rowOf("예산", chip("무료만", budget === "free", () => { budget = "free"; savePref("budget", budget); }), chip("1인 $20 이하", budget === "20", () => { budget = "20"; savePref("budget", budget); }), chip("상관없음", budget === "any", () => { budget = "any"; savePref("budget", budget); })),
       rowOf("거리", ...(["5", "10", "20", "0"] as const).map((k) => chip(k === "0" ? "상관없음" : `${k}km 안`, far === k, () => { far = k; savePref("far", far); }))),
-      h("p", { class: "muted" }, `${base || "시내"} 기준 · ${wx} · 지금 닫힌 곳은 뒤로 미뤄요`),
+      h("p", { class: "muted" }, `${base || "와이테마타역"} 기준 · ${wx} · 지금 닫힌 곳은 뒤로 미뤄요`),
       picks.length ? h("div", { class: "lgrid" }, ...picks.map((x) => h("div", { class: "pick" }, card(x.f), h("p", { class: `pick-why${x.shut ? " shut" : ""}` }, x.why.join(" · ")))))
         : h("p", { class: "muted" }, "조건에 맞는 곳이 없어요. 예산이나 거리를 넓혀 보세요.")));
   }
@@ -844,7 +848,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const ageLabel = AGES.find((a) => a.key === age)?.label ?? "전체";
     picksBox.replaceChildren(h("section", { class: "hood-card picks" },
       h("h2", {}, rainy ? "☔ 오늘은 실내로 — 추천 3곳" : "☀️ 오늘 나가기 좋아요 — 추천 3곳"),
-      h("p", { class: "muted" }, `${ageLabel} 기준 · ${rainy ? "비 또는 쌀쌀한 날씨라 실내 시설 위주" : "날씨가 괜찮아 야외·물놀이 포함"} · ${base || "시내"}에서 가까운 순`),
+      h("p", { class: "muted" }, `${ageLabel} 기준 · ${rainy ? "비 또는 쌀쌀한 날씨라 실내 시설 위주" : "날씨가 괜찮아 야외·물놀이 포함"} · ${base || "와이테마타역"}에서 가까운 순`),
       h("div", { class: "lgrid" }, ...picks.map(card))));
   }
 
