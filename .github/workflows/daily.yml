@@ -39,6 +39,11 @@ on:
         description: "늦은 안전망(현지 11~14시): 오늘 브리핑이 없거나 요약이 실패했을 때만 다시. cron-job.org 가 11·12·13·14시에 호출 (GitHub 예약은 몇 시간씩 늦는 날이 있음)"
         type: boolean
         default: false
+      ai_profile:
+        description: "AI 모델 구성: auto(정해진 시각=실제, 수동=테스트) / production(수집 Flash·요약 Hydrogen) / test(Flash-Lite)"
+        type: choice
+        options: [auto, production, test]
+        default: auto
       ignore_cap:
         description: "AI 공용 예산(남은 몫) 무시 — 오늘 AI 호출이 서버 오류로 실패해 브리핑이 영어·휴리스틱으로 나왔을 때 한 번만"
         type: boolean
@@ -82,7 +87,7 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           # 정해진 시각의 실제 배포(예약·cron-job.org 의 force=false)는 Flash, 수동 '지금 생성'(force=true) 같은 테스트는 Flash-Lite
-          AI_PROFILE: ${{ (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.force)) && 'production' || 'test' }}
+          AI_PROFILE: ${{ (github.event_name == 'workflow_dispatch' && inputs.ai_profile != '' && inputs.ai_profile != 'auto' && inputs.ai_profile) || (github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.force)) && 'production' || 'test' }}
           FORCE: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '--force' || '' }}
           ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.processing_only && '--update-processing' || '' }}
           SKIP: ${{ github.event_name == 'workflow_dispatch' && !inputs.overwrite && !inputs.late && '--skip-existing' || '' }}  # 수동·외부 호출이 겹쳐도 하루 한 번만 AI 소모
