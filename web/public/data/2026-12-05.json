@@ -1,6 +1,6 @@
 {
  "date": "2026-12-05",
- "generated_at": "2026-12-05T13:21:58+13:00",
+ "generated_at": "2026-12-05T13:28:32+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -713,7 +713,19 @@
       "Forty-six patients reportedly died while waiting for their treatment.",
       "The figures highlight severe treatment delays in cancer care."
      ],
-     "why_it_matters_en": "It illustrates treatment delay issues in the NZ healthcare system you may rely on as a resident."
+     "why_it_matters_en": "It illustrates treatment delay issues in the NZ healthcare system you may rely on as a resident.",
+     "impact": {
+      "level": "medium",
+      "reason": "공공 의료 방사선 치료 적기 치료율이 1%에 불과해 사보험 필요성 등 가족 건강 대비 필요.",
+      "actions": [
+       "가족 민간 의료보험 가입 여부 및 보장 범위 점검"
+      ],
+      "watch": "",
+      "reason_en": "Severe public radiotherapy delays highlight the need for private health insurance.",
+      "actions_en": [
+       "Review family private health insurance policy and coverage"
+      ]
+     }
     },
     {
      "id": "2c466bfda845",
@@ -757,7 +769,31 @@
       "High winds cancelled eight Wellington flights while Napier faces a 32C heat alert.",
       "More significant weather is expected Monday, with new warnings due Sunday morning."
      ],
-     "why_it_matters_en": "Prepare for possible domestic flight disruptions and weather shifts from Monday onward."
+     "why_it_matters_en": "Prepare for possible domestic flight disruptions and weather shifts from Monday onward.",
+     "impact": {
+      "level": "low",
+      "reason": "북섬 및 남섬 악천후 경보 확대로 주말 및 월요일 이동 시 주의 필요.",
+      "actions": [
+       "기상청(MetService) 예보 확인 후 외출 일정 조정"
+      ],
+      "watch": "일요일 오전 기상청 추가 경보 발표",
+      "reason_en": "MetService expands severe weather warnings with more adverse weather expected Monday.",
+      "actions_en": [
+       "Check MetService updates before planning weekend or travel activities"
+      ],
+      "watch_en": "Additional MetService weather alert on Sunday morning"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-04",
+       "title_ko": "남섬 폭우·강풍 경보 및 크라이스트처치 등 폭염 주의보",
+       "title_en": "South Island Weather Warnings and Heat Alerts Issued",
+       "url": "https://www.rnz.co.nz/news/weather/2973912/weather-orange-wind-and-rain-warnings-for-south-island-heat-alerts-for-christchurch-and-napier",
+       "id": "3001ea6afedd"
+      }
+     ],
+     "changed": "타라루아 산맥 호우 경보 추가 및 월요일 추가 악천후 예고.",
+     "changed_en": "Added heavy rain warning for Tararua Range and forecasted worse conditions Monday."
     },
     {
      "id": "c0e6ff06fa3e",
@@ -796,7 +832,14 @@
       "Residents in affected regions face sweltering conditions throughout the weekend.",
       "People planning outdoor activities or travel should prepare for high temperatures."
      ],
-     "why_it_matters_en": "Check local forecasts for extreme heat if travelling outside Auckland this weekend."
+     "why_it_matters_en": "Check local forecasts for extreme heat if travelling outside Auckland this weekend.",
+     "impact": {
+      "level": "low",
+      "reason": "주말 일부 지역 30도 이상 폭염 예보로 야외 활동 시 온열 질환 주의 필요.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Weekend high temperatures exceeding 30C require caution during outdoor family outings."
+     }
     },
     {
      "id": "fd72b4d79217",
@@ -836,7 +879,24 @@
       "The suspects were detained over an alleged plot to smuggle cocaine.",
       "The operation targeted a large-scale drug network tied to organised crime."
      ],
-     "why_it_matters_en": "It offers a look at police enforcement against gang-linked drug crime in New Zealand."
+     "why_it_matters_en": "It offers a look at police enforcement against gang-linked drug crime in New Zealand.",
+     "impact": {
+      "level": "low",
+      "reason": "갱단 코만체로스 연계 코카인 밀수망 11명 체포로 마약 범죄 단속 강화 흐름 확인.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Arrest of 11 in Comancheros-linked cocaine smuggling shows continued police crackdowns."
+     },
+     "timeline": [
+      {
+       "date": "2026-11-26",
+       "title_ko": "코만체로스 조직 관련 오클랜드 고급 주택 등 1,160만 불 자산 압수",
+       "url": "https://www.1news.co.nz/2026/11/25/luxury-homes-among-116m-restrained-in-comancheros-probe/",
+       "id": "6c87c5ff1b6e"
+      }
+     ],
+     "changed": "코만체로스 자산 압류에 이어 코카인 밀수 연계 조직원 11명 체포.",
+     "changed_en": "Follows asset seizures with 11 arrests tied to a Comancheros cocaine smuggling ring."
     },
     {
      "id": "c04cbf09180a",
@@ -871,7 +931,19 @@
       "It makes up 30% of wastewater detections, the highest Covid levels since early April.",
       "Experts see no sign of worse severity but urge vulnerable people to get boosters."
      ],
-     "why_it_matters_en": "Take care to protect your health in Auckland ahead of graduation and job hunting."
+     "why_it_matters_en": "Take care to protect your health in Auckland ahead of graduation and job hunting.",
+     "impact": {
+      "level": "medium",
+      "reason": "코로나19 10차 유행 우려로 졸업 논문 마무리 및 가족 건강 관리에 유의 필요.",
+      "actions": [
+       "가족 기본 위생 수칙 점검 및 자가진단키트 구비"
+      ],
+      "watch": "",
+      "reason_en": "Possible 10th wave driven by new Covid variant PJ.2.1 warrants family health caution.",
+      "actions_en": [
+       "Ensure basic hygiene supplies and rapid antigen tests are stocked at home"
+      ]
+     }
     }
    ],
    "briefing_en": "Severe weather alerts and heat warnings hit NZ alongside cancer care delays and a rising Covid-19 variant."
@@ -914,7 +986,66 @@
       "Two major faults hit in three years, and only 65% of surveyed schools felt ready.",
       "Parent advocates urge reconsidering pen and paper exams to ensure fairness."
      ],
-     "why_it_matters_en": "It highlights ongoing debates over digital reliability in New Zealand's education system."
+     "why_it_matters_en": "It highlights ongoing debates over digital reliability in New Zealand's education system.",
+     "impact": {
+      "level": "low",
+      "reason": "중고교 NCEA 평가 시스템 결함 논란이나 초등 입학 예정 자녀와는 시기상 거리 있음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "NCEA digital exam glitches spark debates on paper assessments, though distant for young child."
+     },
+     "timeline": [
+      {
+       "date": "2026-11-18",
+       "title_ko": "NCEA 시험 또다시 차질 발생에 독립 조사 요구",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOYWVXazNLZm5DeEZTbWlHd3hXclRzZWJTMVZJR205ZXVxYlUtMWN2Q1dMVWp3aGVrbW9VX3h4WkZxT2VxeFJtWlppQkVjd3Q0QzB2QVlRcDFuWGtqeDAtM0kzbl9VMGxZWEFhVjNRaHZBYV85dk81Uk9wODN2MVFmMzIwOXVTUzNFbjZhQkI5RVFxQWMxNWpqNDBaVElDb21tSllUZjBjc2dsQVhJWFZR?oc=5",
+       "id": "22f90ad77557"
+      },
+      {
+       "date": "2026-11-19",
+       "title_ko": "NCEA 디지털 시험 잇따른 오류로 신뢰도 타격",
+       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQamZ2WDJZcUFhQTFYNEpIS2xrTnI2cmZOZVlpVUFxd2prYjBqQUx1WGpsSmlmRE5xUWVCS3g0N0lkQWxDSTRYb3FpWlMzQ3RESjNXYWM5QlB0WkJocm9zUERZT3dCOE5nTmhZd09taHBoSENPa01LcFNQR3k5VjJWbklWenJSRTkwV3dFWUtGRXZ0eXVkalhIclJudzVrb2c?oc=5",
+       "id": "99e86ad05db9"
+      },
+      {
+       "date": "2026-11-19",
+       "title_ko": "NCEA 레벨 1 영어 시험 차질에 교육부 장관 유감 표명",
+       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPQU9jNEM2Wm1HRW8zeXBGMVBSRnp3ckY2QlJWRERnYkNKQVRhZHpGd0xYZlZYWHR6cGRxNVVXWmppTzJna05QWXpFRE5BeVpVSThyRF92ZTNLc0xuYzVoOFVudXFzWEN6UmdRX2l2Ny1DZDFhRldiXzRDQUxNT1BUWm5aUmU0X0pqdFRRaEt2QWpNMEZYb205bG92ZXE5YVhwM0g1YlB2Z2d3dVB2WXRKU2lOLUFoN2F4bWI4MzF1UlVGQQ?oc=5",
+       "id": "84710eeb3850"
+      },
+      {
+       "date": "2026-11-20",
+       "title_ko": "NCEA 레벨 2 영어 시험 장애로 4만 5천 명 재시험 기회",
+       "url": "https://www.1news.co.nz/2026/11/19/ncea-level-2-english-students-get-second-shot-at-exam-after-outage/",
+       "id": "7eceaa08a500"
+      },
+      {
+       "date": "2026-11-21",
+       "title_ko": "디지털 시험 오류 발생으로 학생들에게 추가 NCEA 시험 기회 제공",
+       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQbUJrWmptakZEbUlGY256U0I2VjNqTUdkWFRfRFFvbkZHTlp1Wkl6TlU0anRMZnVyMXQ0TGJSNVZheVRtbGJGN1VkUWlRVDRLRVVwamYtZ3V2NExjOWZSUEZRNndISHVfVkNoSXZFcmw0eDI1TFlpczk3OFlvcWpRY2g0cG12LWlYRURTb0lEV3RLb0dxdUkwUUhEM25wT09CSXc?oc=5",
+       "id": "f347971587d3"
+      },
+      {
+       "date": "2026-11-22",
+       "title_ko": "기술 결함 이후 영어 시험 재응시 고민",
+       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOYWVaNEpYd2ZOSXYzNzZXZHA1ZldlLU9iS0owdjA1V0Zyekp5YXY0U0Fad3l3U2Q3RVE5WVpLcmNuMHJxQ29uRzlKLXlhM1JQYnJjSThEYXJWNXlNTUsxcDNvenVfZDVFUW9xbC1ySXZEaVNRNXBRRjJXUEpQSzNmVDZodEZGVmdnMWE1TktTNzdGaTFrLUR3ZU90dWFhOWh2c2dXNi15TUxqMTlNWFBlTDh4NUpUZVNEY1Eyd1Rn?oc=5",
+       "id": "33094417b610"
+      },
+      {
+       "date": "2026-11-25",
+       "title_ko": "NCEA 영어 시험 기술 오류 관련 재시험 기회 보장",
+       "url": "https://www.rnz.co.nz/news/education/2767972/no-students-will-be-turned-away-from-re-sitting-exam-regardless-of-nzqa-deadline",
+       "id": "eb6bc9a36bad"
+      },
+      {
+       "date": "2026-11-27",
+       "title_ko": "NCEA 영어 시험 오류로 1만 5천 명 학생들이 재시험 선택",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNcEN5OVBuakhoSHNURlRoUUdrZ0FsQkstR3I1WG1fcWNjUGxVZmNEMzlwMVJvQkYwdEx1UW10dzZBbXd3Mm4ybTJjN1E4emdTN3ljZWd6SHplcVRmeWVpZzRPRmxEVnRxZ2t3ck44bEZQSTlvTm9RdjE4aFg3N2l5akFTazdkZGk2QjZkRVJHbkY4NGxHTWp2TWdCei1ZNWhId1FoRnVmOHRiNjRSWk8wclIwVDBQUQ?oc=5",
+       "id": "c7d3783d9b41"
+      }
+     ],
+     "changed": "디지털 시험 장애 반복에 학부모 단체 등의 지필평가 환원 요구 본격화.",
+     "changed_en": "Repeated system glitches prompt calls from parents to reconsider pen-and-paper exams."
     },
     {
      "id": "d6ef89d587af",
@@ -946,7 +1077,14 @@
       "Repeated exam disruptions have put focus on the provider's track record.",
       "Attention is growing on the reliability of New Zealand's national exam platform."
      ],
-     "why_it_matters_en": "It sheds light on public tech procurement and national assessment infrastructure in NZ."
+     "why_it_matters_en": "It sheds light on public tech procurement and national assessment infrastructure in NZ.",
+     "impact": {
+      "level": "none",
+      "reason": "NZQA 시험 위탁 IT 업체의 과거 감사 이력 논란으로 직접적 영향 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Past scrutiny of IT vendor behind NZQA exams has no direct impact."
+     }
     },
     {
      "id": "936733e9653c",
@@ -977,7 +1115,14 @@
       "Related local reports also covered a new game craze among Dunedin primary pupils.",
       "The stories highlight both student road safety advocacy and schoolyard trends."
      ],
-     "why_it_matters_en": "It offers a glimpse into local civic participation and primary school life in NZ."
+     "why_it_matters_en": "It offers a glimpse into local civic participation and primary school life in NZ.",
+     "impact": {
+      "level": "none",
+      "reason": "더니든 초등학생의 횡단보도 설치 요구 사연으로 오클랜드 거주와 무관.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Dunedin primary student's pedestrian crossing initiative has no relevance."
+     }
     },
     {
      "id": "21ada73ba55d",
@@ -1007,7 +1152,14 @@
       "The deal resolves discussions between the school and the nearby airport.",
       "The agreement clears the way for the school to proceed with its expansion."
      ],
-     "why_it_matters_en": "It shows local cooperation between Maori education institutions and infrastructure."
+     "why_it_matters_en": "It shows local cooperation between Maori education institutions and infrastructure.",
+     "impact": {
+      "level": "none",
+      "reason": "로토루아 지역 마오리 학교 증축 합의 소식으로 직접적 관련 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Agreement over school expansion in Rotorua has no impact on Auckland residents."
+     }
     },
     {
      "id": "2119c4e574e7",
@@ -1037,7 +1189,14 @@
       "Schools are integrating activities linked to the international yachting race.",
       "The initiative connects marine sport with school learning across the country."
      ],
-     "why_it_matters_en": "It shows how NZ schools integrate local maritime culture and sport into education."
+     "why_it_matters_en": "It shows how NZ schools integrate local maritime culture and sport into education.",
+     "impact": {
+      "level": "none",
+      "reason": "요트 레이스 연계 해양 스포츠 교육 프로그램 소식으로 직접적 영향 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "The Ocean Race educational initiative in schools has no direct bearing."
+     }
     },
     {
      "id": "d1f9d1271698",
@@ -1067,7 +1226,14 @@
       "The approach helps students learn about agriculture within a school setting.",
       "Practical industry themes are increasingly being linked to classroom education."
      ],
-     "why_it_matters_en": "It reflects how NZ links schooling with its key agricultural sector."
+     "why_it_matters_en": "It reflects how NZ links schooling with its key agricultural sector.",
+     "impact": {
+      "level": "none",
+      "reason": "학교 농업 교육 도입 사례 소개로 이민 및 가족 생활과 직접 무관.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Farming in school classrooms is not directly relevant to visa or settlement goals."
+     }
     }
    ],
    "briefing_en": "Calls grow to rethink digital NCEA exams after failures, alongside regional school facility and curriculum updates."
@@ -1104,7 +1270,14 @@
       "Specific eligibility provisions affecting partnered recipients were examined.",
       "The rules show why couples need to check pension terms when planning retirement."
      ],
-     "why_it_matters_en": "Useful context on NZ pension rules when planning long-term settlement after residency."
+     "why_it_matters_en": "Useful context on NZ pension rules when planning long-term settlement after residency.",
+     "impact": {
+      "level": "low",
+      "reason": "뉴질랜드 국민연금(NZ Super) 부부 수령 규정은 영주 후 장기 노후 계획 시 참고.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "NZ Super couple pension rules provide long-term reference for future retirement planning."
+     }
     },
     {
      "id": "855a10db96e4",
@@ -1148,7 +1321,19 @@
       "At least four NZ media firms including The Spinoff and DoorDash also faced breaches.",
       "The wave of incidents highlights growing cybersecurity risks for NZ businesses."
      ],
-     "why_it_matters_en": "Stay alert to data security on retail and delivery platforms you use in Auckland."
+     "why_it_matters_en": "Stay alert to data security on retail and delivery platforms you use in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "울워스 및 도어대시 해킹으로 현지 온라인 서비스 이용 시 계정 보안 주의 필요.",
+      "actions": [
+       "울워스 및 배달 앱 계정 비밀번호 변경 및 2단계 인증 설정"
+      ],
+      "watch": "",
+      "reason_en": "Data breaches at retailers and delivery apps highlight the need for account security.",
+      "actions_en": [
+       "Update passwords and enable two-factor authentication on delivery and retail apps"
+      ]
+     }
     },
     {
      "id": "ff9218f50534",
@@ -1187,7 +1372,14 @@
       "About 80% are in Ashburton and Selwyn, areas already high in groundwater nitrates.",
       "With only 16% currently milked, advocates warn of worsening freshwater pollution."
      ],
-     "why_it_matters_en": "It illustrates environmental tensions following looser regulations in NZ's key dairy sector."
+     "why_it_matters_en": "It illustrates environmental tensions following looser regulations in NZ's key dairy sector.",
+     "impact": {
+      "level": "none",
+      "reason": "캔터베리 지역 젖소 사육 승인 및 질산염 오염 논란으로 오클랜드 생활과 무관.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Canterbury dairy consent and water pollution issues do not affect Auckland family."
+     }
     },
     {
      "id": "fc166995e7d3",
@@ -1223,7 +1415,30 @@
       "Diesel prices have climbed by $1.20 to $1.50 a litre since March hostilities.",
       "High fuel expenses have pushed some forestry owners to stop harvesting timber."
      ],
-     "why_it_matters_en": "Rising fuel costs add pressure to New Zealand's living expenses and primary sector jobs."
+     "why_it_matters_en": "Rising fuel costs add pressure to New Zealand's living expenses and primary sector jobs.",
+     "impact": {
+      "level": "low",
+      "reason": "경유 가격 급등이 물류비와 전반적인 물가에 영향을 미칠 수 있음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "High diesel prices impact forestry and signal ongoing fuel cost pressures on inflation."
+     },
+     "timeline": [
+      {
+       "date": "2026-11-17",
+       "title_ko": "휘발유 및 디젤 가격 연일 급등세 지속",
+       "url": "https://www.1news.co.nz/2026/11/17/petrol-and-diesel-prices-continue-to-surge-according-to-new-numbers/",
+       "id": "71033dc1772f"
+      },
+      {
+       "date": "2026-11-18",
+       "title_ko": "휘발유 및 경유 가격 상승세 지속",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOMG1BOVNzOWJQM2YxWmx5eEswQW5GQ1UyT2tZQ1JHOUJqZm9faUdvdUVaeGhjbXBuSDVUenpZbkNPaDhfNWc4eHRlakFMeVJrNXR0U0N2ZEZDeWxPVTVFWTlieUExeVVNNGhham9NeHVPeXd4SldWcU9pMktTS3k5NEtZVEVPYUFteVdtUFJpWC1DX1g2eHhRSkxSNkxYbVJsa0htQ2dn?oc=5",
+       "id": "0c3596f926d6"
+      }
+     ],
+     "changed": "경유 가격이 리터당 1.50달러까지 올라 소규모 임업 현장의 벌목 중단 사태 발생.",
+     "changed_en": "Diesel price reaching $1.50 per litre led to harvesting halts for small forest owners."
     },
     {
      "id": "a1631daa373c",
@@ -1259,7 +1474,14 @@
       "The outlook examines expected shifts across the housing sector in the coming year.",
       "Market watchers are looking closely at how property trends may unfold in 2027."
      ],
-     "why_it_matters_en": "Helps gauge Auckland rent trends and future housing conditions once you gain residency."
+     "why_it_matters_en": "Helps gauge Auckland rent trends and future housing conditions once you gain residency.",
+     "impact": {
+      "level": "low",
+      "reason": "2027년 뉴질랜드 부동산 시장 전망은 향후 렌트 시세 및 내 집 마련 계획에 참고 가능.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "2027 property market outlook provides context for long-term rental and housing decisions."
+     }
     }
    ],
    "briefing_en": "Cyber breaches, rising diesel costs halting forestry, and surging Canterbury dairy consents lead economy news."
@@ -1304,7 +1526,25 @@
       "Chris Hipkins will decide his leadership future once a new government is formed.",
       "Party rules require a leadership vote within three months alongside a review."
      ],
-     "why_it_matters_en": "Post-election shifts shape the incoming government and opposition stances on immigration."
+     "why_it_matters_en": "Post-election shifts shape the incoming government and opposition stances on immigration.",
+     "impact": {
+      "level": "low",
+      "reason": "총선 후 야당인 노동당의 내부 평가와 지도부 거취는 장기 정국 파악에 참고.",
+      "actions": [],
+      "watch": "3개월 내 노동당 대표 신임 투표 결과",
+      "reason_en": "Labour's post-election review and leadership vote outline the main opposition's trajectory.",
+      "watch_en": "Labour leadership vote within three months"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-30",
+       "title_ko": "노동당 크리스 힙킨스 대표, 의원들 만류로 사퇴 보류",
+       "url": "https://www.1news.co.nz/2026/11/29/chris-hipkins-talked-out-of-resigning-by-senior-labour-mps/",
+       "id": "784271f4526a"
+      }
+     ],
+     "changed": "노동당이 득표 1위에도 정권 창출에 실패한 원인 분석 및 신임 투표 절차 개시.",
+     "changed_en": "Labour starts formal review and confidence vote process after failing to form government."
     },
     {
      "id": "be3613e88b1e",
@@ -1335,7 +1575,14 @@
       "Voter preferences show distinct demographic patterns across New Zealand's parties.",
       "The findings help indicate how parties may tailor future policies to voter groups."
      ],
-     "why_it_matters_en": "Shows voter demographics shaping how parties approach housing and migrant policies."
+     "why_it_matters_en": "Shows voter demographics shaping how parties approach housing and migrant policies.",
+     "impact": {
+      "level": "none",
+      "reason": "정당별 인구통계학적 지지층 분석 기사로 이민 준비에 직접적 영향 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Demographic voter analysis offers general political context without direct visa impact."
+     }
     },
     {
      "id": "784aa8cc77bf",
@@ -1369,7 +1616,62 @@
       "Respondents favoured a fresh vote over continuing current coalition negotiations.",
       "Questions remain over whether another election would actually alter the outcome."
      ],
-     "why_it_matters_en": "Prolonged coalition talks could delay clarity on the new government's visa and immigration rules."
+     "why_it_matters_en": "Prolonged coalition talks could delay clarity on the new government's visa and immigration rules.",
+     "impact": {
+      "level": "medium",
+      "reason": "연정 협상 교착과 재총선 여론은 새 정부 출범 및 이민 정책 확정을 지연시킬 수 있음.",
+      "actions": [
+       "연정 협상 타결 소식 및 새 내각 이민부 장관 지명 확인"
+      ],
+      "watch": "주요 정당 간 연정 협상 최종 타결 발표",
+      "reason_en": "Coalition impasse and calls for re-election may delay new government immigration policies.",
+      "actions_en": [
+       "Track coalition negotiation outcomes and immigration minister appointment"
+      ],
+      "watch_en": "Final announcement on coalition government agreement"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-08",
+       "title_ko": "2026 뉴질랜드 총선 최종 결과 박빙 속 향방 주목",
+       "url": "https://www.stuff.co.nz/politics/361055813/election-night-results-live",
+       "id": "ee0cf5c19340"
+      },
+      {
+       "date": "2026-11-28",
+       "title_ko": "2026 총선 최종 결과: 럭슨 \"도전적인 협상 남았다\"",
+       "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPTGJlNEFndVVmQjZaOHdPanBTcnlxaVhHbFpidFpNcGRjcWhPaUlERnV2OVpHWV9PR1BIMkNiREZ3Z19aWTN1VU9vTmw5VGl3SjR6alZtUVoyTFRTTHZmaFpMX1hBMkZRT0phR2RjXzljME5zOWZPUmFzWFpNQlh4RldWRmZ4NThEbk5GS0dYR1JHcjlfdFlRQlIwclJIM0h4UUV6eWIzckd5S0s4THRJbVRhaTMyVGNiWWh6Z3liUS1EZHlZT0JPcFR6QUtKSzRrTVg4cV9vTW4zWk9JMkdIRktjVXFZUlp2RVdYNWxzY24xTGEtNElUMXFqRjBhZUk?oc=5",
+       "id": "059e8d3c9bb9"
+      },
+      {
+       "date": "2026-11-29",
+       "title_ko": "국민당, 정부 구성 위해 뉴질랜드 퍼스트·ACT·오포튜니티와 연정 협상 돌입",
+       "url": "https://www.rnz.co.nz/news/politics_election-2026/2844966/national-needs-nz-first-act-and-opportunity-to-govern-here-s-what-to-expect-from-coalition-talks",
+       "id": "cd7fa2032cea"
+      },
+      {
+       "date": "2026-11-30",
+       "title_ko": "국민당 럭슨 대표, 오퍼튜니티당과 첫 연정 회동 가져",
+       "url": "https://www.rnz.co.nz/news/politics_election-2026/2871781/national-opportunity-leaders-meet-with-government-hanging-in-balance",
+       "id": "8a3712632441"
+      },
+      {
+       "date": "2026-12-01",
+       "title_ko": "이아이 지도자들, 노동당과 뉴질랜드퍼스트당 연정 촉구",
+       "title_en": "Iwi leaders call on Labour and NZ First to enter coalition negotiations with each other",
+       "url": "https://www.stuff.co.nz/politics/361065198/live-coalition-talks-ramp-prospect-snap-election-looms",
+       "id": "2af52f5e1bd8"
+      },
+      {
+       "date": "2026-12-02",
+       "title_ko": "뉴질랜드 제일당과 행동당, 웰링턴서 연정 회담 가져",
+       "title_en": "'Very positive': NZ First and ACT leaders sit down for talks in Wellington",
+       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNLW9yRnhuM2NtUlJKbVhMMEJLRkE5T1RUaGVSUW1pajJCbkhrbmJYeXE3RGpzbGdXUkFoZlprc1F1RXpBMGtxS3BvLWpfcF9lSThyamZUZEVyOFlOVnAxeDBZX19FbVNTdExKRFZpNDB2VW1hNGt3NGNrZjdOLTNtczBMTDlGWG1ST0Z2aGpsOEZyRk03dy1DVFVlWFdoUVctRlY1dWZjSFFpa25PTDRxMHJYVjBjSmdVYlU1eWE5SzktN24wQWlfNw?oc=5",
+       "id": "7e27936d7460"
+      }
+     ],
+     "changed": "유권자 약 40%가 협상 지속 대신 재총선을 선호한다는 여론조사 결과 공개.",
+     "changed_en": "Poll shows nearly 40% of voters prefer returning to the polls over extended negotiations."
     },
     {
      "id": "c1bb41eab92d",
@@ -1403,7 +1705,14 @@
       "Analysis suggests Labour needs a bold leadership change rather than familiar faces.",
       "How Labour renews its leadership will be key to winning back non-voters next time."
      ],
-     "why_it_matters_en": "Opposition leadership renewal could reshape future policy alternatives on jobs and migration."
+     "why_it_matters_en": "Opposition leadership renewal could reshape future policy alternatives on jobs and migration.",
+     "impact": {
+      "level": "none",
+      "reason": "총선 기권율 분석과 노동당 쇄신 전략에 관한 논평으로 직접적 관련 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Commentary on voter turnout and Labour renewal has no direct effect on visa holders."
+     }
     }
    ],
    "briefing_en": "Amid coalition talks, nearly 40% of Kiwis want a new election as Labour reviews its post-election leadership."
@@ -1441,7 +1750,28 @@
       "The case is subject to heavy suppression orders restricting details.",
       "Further particulars beyond the charges have not been publicly disclosed."
      ],
-     "why_it_matters_en": "This crime report reflects ongoing safety and court cases in Auckland."
+     "why_it_matters_en": "This crime report reflects ongoing safety and court cases in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "10대 대상 성범죄 및 학대 기소 사건이나 보도 제한으로 상세 내용은 비공개됨.",
+      "actions": [
+       "자녀의 온라인 활동 및 안전 수칙 점검하기"
+      ],
+      "watch": "",
+      "reason_en": "Case involving grooming and abuse of a teen with widespread suppressions ordered.",
+      "actions_en": [
+       "Review child online safety rules and precautions"
+      ]
+     },
+     "incident": {
+      "severity": "1",
+      "crime": "미성년자 학대 및 그루밍",
+      "crime_en": "Child grooming and abuse",
+      "location": "",
+      "suburb": "",
+      "region": "",
+      "precision": "none"
+     }
     },
     {
      "id": "e32da3144759",
@@ -1475,7 +1805,14 @@
       "He was charged with misconduct after resisting guards in November.",
       "His mother expressed fear that he will not back down, Stuff and RNZ reported."
      ],
-     "why_it_matters_en": "This highlights an ongoing custody dispute at an Auckland correctional facility."
+     "why_it_matters_en": "This highlights an ongoing custody dispute at an Auckland correctional facility.",
+     "impact": {
+      "level": "none",
+      "reason": "오클랜드 교도소 수감자의 단식 농성 소식으로 직접적 영향 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Hunger strike by an inmate in Auckland prison has no impact on visa or settlement."
+     }
     },
     {
      "id": "c23c1bd41218",
@@ -1514,7 +1851,28 @@
       "The seizure was reported by 1News and Kaniva Tonga News.",
       "The discovery highlights ongoing roadside enforcement efforts in Auckland."
      ],
-     "why_it_matters_en": "This reflects active police checkpoint enforcement on Auckland roads."
+     "why_it_matters_en": "This reflects active police checkpoint enforcement on Auckland roads.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 도로 검문 중 마약과 현금이 적발된 사례로 치안 단속 참고 가능.",
+      "actions": [
+       "야간 운전 시 면허증 소지 및 교통 법규 준수"
+      ],
+      "watch": "",
+      "reason_en": "Police checkpoint seized cannabis and cash, highlighting local road enforcement.",
+      "actions_en": [
+       "Carry valid driver licence and comply with road rules"
+      ]
+     },
+     "incident": {
+      "severity": "1",
+      "crime": "마약 소지",
+      "crime_en": "Drug possession",
+      "location": "",
+      "suburb": "",
+      "region": "",
+      "precision": "none"
+     }
     }
    ],
    "briefing_en": "Auckland saw a checkpoint drug and cash seizure, a prison hunger strike, and heavy court suppressions."
@@ -1557,7 +1915,19 @@
       "The trial at the supermarket chain's local outlets was reported by RNZ.",
       "The move points to growing use of biometric tech in everyday Auckland retail."
      ],
-     "why_it_matters_en": "Shoppers in Auckland may encounter new biometric security at local stores."
+     "why_it_matters_en": "Shoppers in Auckland may encounter new biometric security at local stores.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 내 울워스 2개 매장에서 안면인식 기술 시범 도입 시작.",
+      "actions": [
+       "자주 찾는 마트 매장의 개인정보 보호 안내문 확인"
+      ],
+      "watch": "",
+      "reason_en": "Trial of facial recognition technology across two Woolworths stores in Auckland.",
+      "actions_en": [
+       "Check privacy notices when shopping at local supermarkets"
+      ]
+     }
     },
     {
      "id": "057a1ada8230",
@@ -1591,7 +1961,73 @@
       "Newstalk ZB and NZ Herald reported on potential trip impacts for drivers.",
       "The proposal may affect future commuting routes and daily travel costs."
      ],
-     "why_it_matters_en": "Future congestion charges could impact your post-graduation commute in Auckland."
+     "why_it_matters_en": "Future congestion charges could impact your post-graduation commute in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 혼잡통행료 도입 시 출퇴근 경로에 따라 이동 시간과 교통비가 늘어날 수 있음.",
+      "actions": [
+       "거주지 및 대학교 주변 통근 경로 대중교통 노선 점검"
+      ],
+      "watch": "혼잡통행료 도입 세부 일정 및 대상 구간 발표",
+      "reason_en": "Auckland congestion charge may increase travel times and commute costs depending on routes.",
+      "actions_en": [
+       "Review public transport alternatives for campus and home commute"
+      ],
+      "watch_en": "Official announcement on congestion charge timeline and zones"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-14",
+       "title_ko": "오클랜드시의회 혼잡통행료 반대 의견 개진 방법 안내",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWmFPejJja0JVakNBeTlHSVRCUlVvdTRYVUd4aVE1R1FqZEozTnMyLVlMUDhINUZCTFVaUmhONjZTRFF1LWZFaTdoNXRjcHMtZDAwSjE0QTV1ZUlyTTI4SlNwSkhnOUJDVUVGUmpkR0FEQ0ZEYnZjRUttV1VYR0JqZ2cyUDI4cmhhalFVQTJ5V2FKN29zajJDZnpTSi1neDNySmVtUkpidWREMVNSUk04?oc=5",
+       "id": "8508f50499e8"
+      },
+      {
+       "date": "2026-11-15",
+       "title_ko": "오클랜드 혼잡통행료 의견 수렴에 '반대' 선택지 없어 논란",
+       "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQeEtEMzhZajY2ZXNEOEg3aWxHRzVleDJfVjNycERHZWZaVTdjeU1Fc3dQZmQ3M2FYLVBabW4yTTZRM0ZFWkhzYll2TWtGREpWNzJBaDNwcjJPQ0kzeXZFMFBIalRxZ3czX2NsdDMtalpPTW5rQlE5eHpPTzRjTEV2NGE1LXM2V01zUkt6VQ?oc=5",
+       "id": "e6b7e1b78815"
+      },
+      {
+       "date": "2026-11-17",
+       "title_ko": "오클랜드 혼잡통행료 도입 찬반 의견 수렴",
+       "url": "https://www.rnz.co.nz/news/regional/2634356/auckland-councillor-pushes-for-option-to-reject-congestion-charging-in-feedback",
+       "id": "6123655b0c2b"
+      },
+      {
+       "date": "2026-11-18",
+       "title_ko": "오클랜드 혼잡통행료 도입 계획과 도시 계획 전문가 진단",
+       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOOHNkU3VYYXdobE1Hb09LQi1qbnJzNG9zQ0tZZmNCWjUzbndMa1VYb3gtNlpQX1BTSU8yVGdtSTdYdGVQRlJoLXVIMklMaHd3WFlJWnAtYXhNT0dyWUV6RDBNU1VUWGFxb1VTcGZBNmNXdDBTY3hIeWcxaUN4WFdSVWNPUTZvNjlaUUcwVWRYeFRoYVdjT3F6WUpCYkRCT2FxazA5bnphdXBldng5d1NGaHItZE9DOUlkemE3eVppbDBScTRmZ0I4bkI3Wl8?oc=5",
+       "id": "a1814fd2bc47"
+      },
+      {
+       "date": "2026-11-22",
+       "title_ko": "오클랜드 혼잡통행료 추진에 시민들 생활비 부담 우려 제기",
+       "url": "https://www.1news.co.nz/2026/11/21/just-crazy-auckland-motorists-question-proposed-congestion-charges/",
+       "id": "628e916f9484"
+      },
+      {
+       "date": "2026-11-23",
+       "title_ko": "오클랜드 운전자들, 혼잡 통행료 도입 제안에 반발",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNemVEN3FaQmpMcExLZUNIX3l4ZU9QbEtISWVvalJiZ0l4VGJQX1RuWng1OVJnTjJPY3FtaXJueWl6UnAxSUhTV2YtRnVqRm12eElhMXhSRHhDb0t4TFB6c3ZSZDNaQTdKb1hYTzhKRkNhZTBfN19WWkQxTW81TktDS3pGaVQ4NXBPajZTd3FqOEN3TGhHUDVtNHg2VmM4T0gyOUJOeQ?oc=5",
+       "id": "44697644f318"
+      },
+      {
+       "date": "2026-11-30",
+       "title_ko": "오클랜드 교통 혼잡통행료 도입 논의와 대상자 쟁점",
+       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNYmtteHFLZXc4cUZKS3ZpRWFaWjFESmRWVGo5NlU5UkFoVVBMSmR1RkkzUFphOHBRWkZlcmZldUJzQ3ZGVmlrMUQ4UGNUSEtSZ1F5dFplbVdRMWxTbS01bWdfUlhsdFN0U3d6ZXFZUlRZTi1IajVRYWZpQ2tvMGlVSmt3?oc=5",
+       "id": "83353546c4d8"
+      },
+      {
+       "date": "2026-12-04",
+       "title_ko": "오클랜드 혼잡통행료 도입 시 일부 통근자 이동 시간 증가 우려",
+       "title_en": "Auckland congestion charge: Some commuters could face longer trips",
+       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNUXVNNFV5UXFuaU81eGk2OW5NTnZpYjBoU0NWdDRUa2gteUcwR3ZaNXNOZFYtWGE0TENqVkdJendmQWI1VmZCZ0NMbnFsRktsUkpkRS1iUXVYVnF1OGlzZkxRazQ2T3NXUFNVOWxQRV9hdFZVMzhoVTdUUEpZcnRiZWItWTdlbVBLTERjYVhFNElvZUdhTlpXVTh5c2xFNUVVUUFGQmRBenhjaG5pb0JtTWsyaFZkVVMtOE9LV2Nqc0s2aEM4MDFnU2ZFV1BLb2tuNHBHeklBeXM?oc=5",
+       "id": "ca88d7dde58e"
+      }
+     ],
+     "changed": "혼잡통행료 도입 시 일부 경로에서 이동 시간이 오히려 늘어날 수 있다는 분석 제기.",
+     "changed_en": "Analysis shows some commuters could face longer trips due to route diversions."
     },
     {
      "id": "fd73d29b54ab",
@@ -1630,7 +2066,14 @@
       "Auckland Airport and 1News described the move as a major southern link expansion.",
       "The new service further strengthens Auckland's role as an international hub."
      ],
-     "why_it_matters_en": "Expanded international routes boost Auckland's aviation hub and travel links."
+     "why_it_matters_en": "Expanded international routes boost Auckland's aviation hub and travel links.",
+     "impact": {
+      "level": "low",
+      "reason": "중국동방항공의 남미 경유 노선 확대로 오클랜드 공항 연결편 및 물류 기회 증가.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "China Eastern expanding South America transit routes via Auckland Airport."
+     }
     },
     {
      "id": "cf1a67c664ae",
@@ -1660,7 +2103,19 @@
       "The Post NZ examined how the single letter halted the transit project.",
       "The decision affects long-term public transport options for the North Shore."
      ],
-     "why_it_matters_en": "Delayed North Shore rail plans matter if you live or plan to work there."
+     "why_it_matters_en": "Delayed North Shore rail plans matter if you live or plan to work there.",
+     "impact": {
+      "level": "medium",
+      "reason": "노스쇼어 철도 계획 보류로 해당 지역 대중교통 개선이 지연되어 주거지 선정에 영향.",
+      "actions": [
+       "향후 렌트 이사 시 노스쇼어 지역의 버스 전용차로 등 대안 교통편 확인"
+      ],
+      "watch": "",
+      "reason_en": "North Shore rail plan shelved, impacting future public transit connectivity and rental choice.",
+      "actions_en": [
+       "Assess alternative busway transit when considering future North Shore rentals"
+      ]
+     }
     }
    ],
    "briefing_en": "Updates include Woolworths facial recognition trials, congestion charge worries, shelved rail, and a new air route."
@@ -1707,7 +2162,29 @@
       "The retailer reportedly owes more than $20 million in debts.",
       "The closure highlights ongoing job losses and pressures in Auckland retail."
      ],
-     "why_it_matters_en": "Major retail closures signal tighter job prospects in Auckland's retail sector."
+     "why_it_matters_en": "Major retail closures signal tighter job prospects in Auckland's retail sector.",
+     "impact": {
+      "level": "medium",
+      "reason": "뉴마켓 데이비드 존스 청산 및 104명 감원으로 오클랜드 소매 유통업 일자리 위축.",
+      "actions": [
+       "취업 준비 시 유통 소매업 외에 안정적인 구직 업종 탐색"
+      ],
+      "watch": "",
+      "reason_en": "Liquidation of David Jones Newmarket results in 104 job cuts, softening retail job market.",
+      "actions_en": [
+       "Focus graduate job hunt on resilient sectors beyond retail"
+      ]
+     },
+     "timeline": [
+      {
+       "date": "2026-11-13",
+       "title_ko": "뉴마켓 데이비드 존스 백화점 포함 19개 점포 폐쇄 결정",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVFlxZlcyOWtxSy1aUFgzLVpINmJ4dFEySUMySzdPR1BaVlptTVlhcWlqcVdoR2l4RDFrcGhIYUs0X09lTExvb1ZHZE5zY2VWT0dwVmptQkFQMk9UYnVhNWhEaGo0a0MyVTcxUTE0b1B4THV4a2dPS1pwZk1IUktZY0dmVTBUeGpwZ2QwYVJmRHNvNzNlT1RxbkdZQUNka0dFbGN2YUFR?oc=5",
+       "id": "9e44811daff4"
+      }
+     ],
+     "changed": "데이비드 존스 뉴마켓 매장 폐점 및 청산으로 104명 감원 규모 확정.",
+     "changed_en": "Closure and liquidation confirmed 104 staff layoffs at the Newmarket store."
     },
     {
      "id": "99e9a5cdf48d",
@@ -1737,7 +2214,14 @@
       "Specific details beyond the title were not included in the provided excerpt.",
       "It reflects local community and lifestyle coverage across Auckland."
      ],
-     "why_it_matters_en": "This is a local Auckland community update with limited detail available."
+     "why_it_matters_en": "This is a local Auckland community update with limited detail available.",
+     "impact": {
+      "level": "none",
+      "reason": "오클랜드 지역 소식지의 단순 생활 체육 소개 기사로 직접적 영향 없음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Local sports newsletter snippet has no bearing on immigration or daily living."
+     }
     }
    ],
    "briefing_en": "David Jones NZ faces liquidation and 104 job cuts after its Newmarket closure, alongside local sports coverage."
@@ -1780,7 +2264,51 @@
       "1News reported the drop reflects an ongoing decline across the local market.",
       "Lower property values could affect long-term housing affordability in Auckland."
      ],
-     "why_it_matters_en": "Falling Auckland house prices matter for long-term settlement after residence."
+     "why_it_matters_en": "Falling Auckland house prices matter for long-term settlement after residence.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 중위 주택 가격이 100만 달러 아래로 하락해 장기 주택 마련 및 렌트 시장에 간접 영향.",
+      "actions": [
+       "향후 영주권 취득 후 주택 구매 예산 및 시세 동향 정기 모니터링"
+      ],
+      "watch": "",
+      "reason_en": "Auckland median house value entrenched below $1M, influencing long-term housing plans.",
+      "actions_en": [
+       "Monitor property price trends for future post-residence home ownership plans"
+      ]
+     },
+     "timeline": [
+      {
+       "date": "2026-12-01",
+       "title_ko": "뉴질랜드 주택 가격 하락 폭 세계 2위 기록",
+       "title_en": "New Zealand's house price fall second-biggest internationally",
+       "url": "https://www.rnz.co.nz/news/personal-finance/2891274/new-zealand-s-house-price-fall-second-biggest-internationally",
+       "id": "f89d9c4c346f"
+      },
+      {
+       "date": "2026-12-02",
+       "title_ko": "뉴질랜드 주택 가격 하락폭, 세계 두 번째로 커",
+       "title_en": "New Zealand's house price fall second-biggest internationally",
+       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSTZDZXp0OUJCY05ZQTlXODZ3WnNGZ3JZT3NtVWZVY1BtX1llYmZCWVFiM2lnM0lTdWxuMzBjdnplbzB6Wl9MbEJzX3lUT2U1UlNHVV81dC1YWXpFSXYwVjItd0NTME13Mmc1bDQyRUdIUzd5dHk4MHdjU2tHYnMwMm5RclJYTDlabTAwRS1vZUtQcVZxSUxpQWlJMDhEMGVudUxxekdGeTRvdGNsbmcyQWMyQQ?oc=5",
+       "id": "a97f2e22a8f7"
+      },
+      {
+       "date": "2026-12-03",
+       "title_ko": "오클랜드 주택 평균 가격, 2020년 이후 처음 100만 달러 아래로 하락",
+       "title_en": "Auckland home values fall below $1m for first time since 2020",
+       "url": "https://www.stuff.co.nz/home-property/361066431/auckland-home-values-fall-below-1m-first-time-2020",
+       "id": "0f2e8630ca5b"
+      },
+      {
+       "date": "2026-12-04",
+       "title_ko": "오클랜드 중위 주택 가격, 지속 하락세로 100만 달러 아래로 하락",
+       "title_en": "Entrenched fall takes Auckland median house value below $1 million",
+       "url": "https://www.rnz.co.nz/news/business/2967698/entrenched-fall-takes-auckland-median-house-value-below-1-million",
+       "id": "28f0ce39f405"
+      }
+     ],
+     "changed": "가격 하락이 단기가 아닌 구조적으로 고착화된 추세라는 분석 추가.",
+     "changed_en": "Analysis reports that the median house price drop below $1M has become entrenched."
     },
     {
      "id": "62e6381f2f5d",
@@ -1817,7 +2345,14 @@
       "Major rail upgrades over the past two years significantly boosted its connectivity.",
       "Improved transit access is emerging as a key driver of local property demand."
      ],
-     "why_it_matters_en": "Areas with upgraded rail links offer better commutes and growing housing demand."
+     "why_it_matters_en": "Areas with upgraded rail links offer better commutes and growing housing demand.",
+     "impact": {
+      "level": "low",
+      "reason": "철도 개선 지역의 부동산 선호도 변화는 향후 거주지 렌트비 변동에 참고 가능.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Rail upgrades shifting investor interest, relevant to future rental demand trends."
+     }
     },
     {
      "id": "072a144891f5",
@@ -1853,7 +2388,14 @@
       "B2B News examined the factors behind the gap between the two rail communities.",
       "The figures highlight wide performance differences even among rail-linked suburbs."
      ],
-     "why_it_matters_en": "Suburb-level performance gaps can guide where you choose to rent in Auckland."
+     "why_it_matters_en": "Suburb-level performance gaps can guide where you choose to rent in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "모닝사이드 등 역세권 지역별 가치 차이는 향후 가족 거주지 선택 시 참고 지표.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Property performance difference between rail suburbs like Morningside and Swanson."
+     }
     }
    ],
    "briefing_en": "Auckland's median house value fell below $1 million, while rail-linked suburbs showed stark performance gaps."
@@ -2008,7 +2550,14 @@
       "Indian Newslink reported on the achievement in traditional dance education.",
       "The effort reflects growing digital support for multicultural arts in Auckland."
      ],
-     "why_it_matters_en": "This highlights digital learning support for multicultural youth arts in Auckland."
+     "why_it_matters_en": "This highlights digital learning support for multicultural youth arts in Auckland.",
+     "impact": {
+      "level": "none",
+      "reason": "인도 전통무용 디지털 교육 지원 사례로 유학 및 정착과 직접 무관.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Multicultural arts education initiative has no direct relevance."
+     }
     },
     {
      "id": "5db1c4db41d2",
@@ -2038,7 +2587,19 @@
       "OurAuckland announced the comeback of the seasonal community program.",
       "The initiative encourages local reading participation over the summer break."
      ],
-     "why_it_matters_en": "Auckland's public library summer programs offer free local activities."
+     "why_it_matters_en": "Auckland's public library summer programs offer free local activities.",
+     "impact": {
+      "level": "low",
+      "reason": "초등 입학 예정 자녀의 방학 중 시립도서관 독서 프로그램 활용 가능.",
+      "actions": [
+       "가까운 오클랜드 시립도서관에서 라우마티 리즈 참가 안내 확인"
+      ],
+      "watch": "",
+      "reason_en": "Auckland summer reading challenge useful for child's holiday literacy activities.",
+      "actions_en": [
+       "Check local Auckland Council library for Raumati Reads participation details"
+      ]
+     }
     },
     {
      "id": "7d533cbfda43",
@@ -2069,7 +2630,24 @@
       "The University of Auckland highlighted the ongoing recognition of its researchers.",
       "The awards underscore strong research performance across the university."
      ],
-     "why_it_matters_en": "UoA research accolades boost your university's reputation as you graduate."
+     "why_it_matters_en": "UoA research accolades boost your university's reputation as you graduate.",
+     "impact": {
+      "level": "low",
+      "reason": "재학 중인 오클랜드대학교의 과학 연구 성과는 졸업 학위 평판에 긍정적.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Continued scientific accolades enhance reputation of the University of Auckland."
+     },
+     "timeline": [
+      {
+       "date": "2026-11-08",
+       "title_ko": "오클랜드대학교 연구원들 국가 과학 연구상 수상",
+       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOQUo1Z1AtNTRfWTRFZWFRLWRDc0VPekp6Q2hmUlNkWkwzTkpmNlRRV0lXNmNGVldycU1qbzZuWU1oRlhreHlhS2U3bVF3ZXM2Wm0zLUN2bjdZa0JoWVBZUDY4WDVmdlVyUU5LcWdsRk5EYm53d1lLT0JqRHpXSDhuQVZfdE53WG5vMjB4a044ekZmUlJJSWEzUTJWNE05a2pnTk1RMlhsYzktdE5P?oc=5",
+       "id": "7ba3f819ac0c"
+      }
+     ],
+     "changed": "오클랜드대학교 소속 과학자들의 추가적인 연속 수상 성과 발표.",
+     "changed_en": "Announcement of further consecutive awards won by University of Auckland scientists."
     }
    ],
    "briefing_en": "UoA scientists extended their winning streak as Auckland's summer reading challenge and youth arts programs progressed."
@@ -2108,7 +2686,58 @@
       "While automated systems speed up processing, concerns are rising over inadequate scrutiny of employers.",
       "The immigration sector warns this practice could lead to migrant exploitation and employment instability."
      ],
-     "why_it_matters_en": "Graduates seeking AEWV sponsorship must carefully verify the actual standing of accredited employers."
+     "why_it_matters_en": "Graduates seeking AEWV sponsorship must carefully verify the actual standing of accredited employers.",
+     "impact": {
+      "level": "high",
+      "reason": "인증 고용주의 자동 승인에 따른 부실 우려로 취업비자(AEWV) 스폰서 확인에 각별한 주의 필요.",
+      "actions": [
+       "구직 중인 고용주의 이민성 인증 상태 및 최근 운영 이력 확인",
+       "졸업 후 취업비자(PSW) 신청 자격 및 기간 우선 점검"
+      ],
+      "watch": "이민국의 고용주 인증 심사 강화 및 감사 대책 발표",
+      "reason_en": "Automated employer accreditations risk visa instability for migrant hires under AEWV.",
+      "actions_en": [
+       "Verify prospective employer accreditation validity and compliance status",
+       "Review Post Study Work Visa eligibility and processing requirements"
+      ],
+      "watch_en": "INZ announcement on tightened employer accreditation audits"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-17",
+       "title_ko": "가짜 비자 및 영어 시험 위조 불법 브로커 적발",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYkhrV0t6M04yUnRDYTJ5dnhvVXFFQnYzSlA5cXFhcTZhNkFKZkluRmZGTUx0YnBweWxzcjI2V2RMNVRPQ3ZTTGJGMU1rdWVKOTBnOUZDYjNoUDBBam5QQkZaYzZISVBVTXpNRERNdEJjNWYwWXNsWEk2RlFpRmVERENsNDVhUkZpcnpTNFpMMmhES2F1T2FUSWM4Vm52WVBjZF9yNlNKTUM2eURLb3V4RmwwcGQ2Smd2UDY2bHpPM3JTal9PN0I2WEpn?oc=5",
+       "id": "9aa61278d417"
+      },
+      {
+       "date": "2026-11-18",
+       "title_ko": "가짜 서류 제출 이민 브로커 적발로 다수 이주민 위기",
+       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeFZKWUgtcENHSHJnODVzdmR3Z2VqSVpNcUVBYUNhVHpIdFU0N0dydDJaV3kyalhTbW1hYVZvTFFIQm5iazROQ3h1WE42MTRNeTItVWI2MEkwWWFzQVV2RzFBLWlfeTFTX21JU3haNEJFOFp4ZGRnQnpIWmY1dk1sRFJTenpkUUFhVklWbEI2VlRLOVVZeEVSME9EUDFLUEtyWldDUUVTSE9jeWpBS0VNd1J6RjlhX1BDaFduOTlmUEVvUnc?oc=5",
+       "id": "8ca93936c6a6"
+      },
+      {
+       "date": "2026-11-19",
+       "title_ko": "이민 브로커의 허위 비자 조언으로 수천 달러 피해 발생",
+       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNbDMyb0ppVVNxbmY5RWp6WkVRUjcwZk1fTHFHQ1kzMkVzMWpDQzI0ZUtYdFZQRVVxUUpweVg5VUxYcXQ4Mng5TkxjX2N5cENKNE80VzJzRThpZzhnRmFmUXdvdGJSbkdiUlRJbElKc1U0NXR4UWRXc0JYa0Fwekpjbms1UjRfeU05YkVBUi1sX2M2Q0QxaFJOTXRPdl90T1BkU3JlTllsR1dhRTRaMDFuc0JDb2hEZmNiMVRoVjJ3OXV5dzM4X192anBZYm8xZkt0dXktWXNwOXdBN2FDUng1RlRBM21UUQ?oc=5",
+       "id": "db6354fa0fb8"
+      },
+      {
+       "date": "2026-12-02",
+       "title_ko": "이민국, 고용주 인증 심사의 40%를 인력 검토 없이 자동 승인",
+       "title_en": "Thousands of businesses approved to hire migrants without human checks",
+       "url": "https://www.rnz.co.nz/news/political/2925531/thousands-of-businesses-approved-to-hire-migrants-without-human-checks",
+       "id": "7fd0e9833d09"
+      },
+      {
+       "date": "2026-12-03",
+       "title_ko": "이민국 고용주 인증 중 40% 무인 자동 처리",
+       "title_en": "INZ auto-approves 40% of employer accreditations without human intervention",
+       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBreFE0VGVJejNPVUs2T1NjVklhRmJzTC1GaGxTMkF6VGRNNVBiUVdtN1gxQ2d4Zl9hel93azMxTWNrQzFNVFY1anJSOVQwa2ZuM09teDNMVmg?oc=5",
+       "id": "bb69020dfef8"
+      }
+     ],
+     "changed": "수천 개 기업이 인력 검토 없이 자동 승인된 구체적 실태와 업계 경고 보도.",
+     "changed_en": "Details thousands of businesses accredited without human checks, sparking worker risks."
     },
     {
      "id": "bb69020dfef8",
@@ -2145,7 +2774,65 @@
       "Immigration advisers worry that automated processing fails to detect non-compliant businesses.",
       "Subsequent audits and revocations could destabilize the visa status of sponsored migrant workers."
      ],
-     "why_it_matters_en": "Ensuring your sponsoring employer has solid compliance history is vital for AEWV and residence stability."
+     "why_it_matters_en": "Ensuring your sponsoring employer has solid compliance history is vital for AEWV and residence stability.",
+     "impact": {
+      "level": "high",
+      "reason": "고용주 인증 40% 자동 승인으로 추후 부실 업체 인증 취소 시 근로자 비자 취소 위험 존재.",
+      "actions": [
+       "취업 제안받은 회사의 재정 건전성 및 이민성 규정 준수 여부 점검",
+       "안전한 Post Study Work Visa를 1차 체류 방안으로 확보"
+      ],
+      "watch": "이민국의 사후 감사 결과 및 인증 규정 개정 발표",
+      "reason_en": "40% automated accreditation raises post-audit cancellation risks for migrant staff.",
+      "actions_en": [
+       "Check financial stability and compliance of prospective visa sponsoring firms",
+       "Rely primarily on Post Study Work Visa as the immediate safe pathway"
+      ],
+      "watch_en": "INZ post-audit review results and revised accreditation criteria"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-17",
+       "title_ko": "가짜 비자 및 영어 시험 위조 불법 브로커 적발",
+       "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQYkhrV0t6M04yUnRDYTJ5dnhvVXFFQnYzSlA5cXFhcTZhNkFKZkluRmZGTUx0YnBweWxzcjI2V2RMNVRPQ3ZTTGJGMU1rdWVKOTBnOUZDYjNoUDBBam5QQkZaYzZISVBVTXpNRERNdEJjNWYwWXNsWEk2RlFpRmVERENsNDVhUkZpcnpTNFpMMmhES2F1T2FUSWM4Vm52WVBjZF9yNlNKTUM2eURLb3V4RmwwcGQ2Smd2UDY2bHpPM3JTal9PN0I2WEpn?oc=5",
+       "id": "9aa61278d417"
+      },
+      {
+       "date": "2026-11-18",
+       "title_ko": "가짜 서류 제출 이민 브로커 적발로 다수 이주민 위기",
+       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOeFZKWUgtcENHSHJnODVzdmR3Z2VqSVpNcUVBYUNhVHpIdFU0N0dydDJaV3kyalhTbW1hYVZvTFFIQm5iazROQ3h1WE42MTRNeTItVWI2MEkwWWFzQVV2RzFBLWlfeTFTX21JU3haNEJFOFp4ZGRnQnpIWmY1dk1sRFJTenpkUUFhVklWbEI2VlRLOVVZeEVSME9EUDFLUEtyWldDUUVTSE9jeWpBS0VNd1J6RjlhX1BDaFduOTlmUEVvUnc?oc=5",
+       "id": "8ca93936c6a6"
+      },
+      {
+       "date": "2026-11-19",
+       "title_ko": "이민 브로커의 허위 비자 조언으로 수천 달러 피해 발생",
+       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNbDMyb0ppVVNxbmY5RWp6WkVRUjcwZk1fTHFHQ1kzMkVzMWpDQzI0ZUtYdFZQRVVxUUpweVg5VUxYcXQ4Mng5TkxjX2N5cENKNE80VzJzRThpZzhnRmFmUXdvdGJSbkdiUlRJbElKc1U0NXR4UWRXc0JYa0Fwekpjbms1UjRfeU05YkVBUi1sX2M2Q0QxaFJOTXRPdl90T1BkU3JlTllsR1dhRTRaMDFuc0JDb2hEZmNiMVRoVjJ3OXV5dzM4X192anBZYm8xZkt0dXktWXNwOXdBN2FDUng1RlRBM21UUQ?oc=5",
+       "id": "db6354fa0fb8"
+      },
+      {
+       "date": "2026-12-02",
+       "title_ko": "이민국, 고용주 인증 심사의 40%를 인력 검토 없이 자동 승인",
+       "title_en": "Thousands of businesses approved to hire migrants without human checks",
+       "url": "https://www.rnz.co.nz/news/political/2925531/thousands-of-businesses-approved-to-hire-migrants-without-human-checks",
+       "id": "7fd0e9833d09"
+      },
+      {
+       "date": "2026-12-03",
+       "title_ko": "이민국 고용주 인증 중 40% 무인 자동 처리",
+       "title_en": "INZ auto-approves 40% of employer accreditations without human intervention",
+       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBreFE0VGVJejNPVUs2T1NjVklhRmJzTC1GaGxTMkF6VGRNNVBiUVdtN1gxQ2d4Zl9hel93azMxTWNrQzFNVFY1anJSOVQwa2ZuM09teDNMVmg?oc=5",
+       "id": "bb69020dfef8"
+      },
+      {
+       "date": "2026-12-04",
+       "title_ko": "수천 개 기업, 인력 심사 없이 이민자 고용 승인 받아",
+       "title_en": "Thousands of businesses approved to hire migrants without human checks",
+       "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORWI2SUdsSmtTZzlvVWlVX0dINGY0bkJzd3RDMWhualpCOThNU2RGQ0Zid21UY09xVFVEaDlJUTJoOEJ3WWlzOXRrNmxtM2JQWWkwanM3Tmk4c0VVakdScTJoRXZCTW10eXFaeFZGSDBlcWpUTW9jQmx0UHUwclRqRnRna3NHWUZMZW0yNDluUGR3ME5nbG43ZTF0YmJJRUx1ZGdNV0JqcUd3a0xXcFVkd01Ja1pUeGV1bGtZM0ZraG5nNzQtak9Z?oc=5",
+       "id": "155acfd878f3"
+      }
+     ],
+     "changed": "이민 법무사 업계가 AI 및 무인 자동 심사의 구체적 폐해와 감사 리스크 집중 제기.",
+     "changed_en": "Immigration industry highlights AI approval flaws and risks to migrant employee visas."
     },
     {
      "id": "648e6ef21939",
@@ -2177,7 +2864,19 @@
       "Authorities found the claim was exploited to gain work rights rather than based on genuine protection needs.",
       "Immigration authorities continue strict deportations against attempts to circumvent regular visa processes."
      ],
-     "why_it_matters_en": "Maintaining a legitimate visa pathway is crucial, as any misuse can lead to deportation orders."
+     "why_it_matters_en": "Maintaining a legitimate visa pathway is crucial, as any misuse can lead to deportation orders.",
+     "impact": {
+      "level": "low",
+      "reason": "편법 비자 신청자에 대한 강제 추방 사례로 합법적 비자 유지의 중요성 확인.",
+      "actions": [
+       "공식 비자 요건에 맞춘 정식 경로(PSW, SMC)만 준비"
+      ],
+      "watch": "",
+      "reason_en": "Deportation for visa loophole abuse reinforces importance of adhering to lawful pathways.",
+      "actions_en": [
+       "Stick strictly to legitimate pathways such as Post Study Work Visa and SMC"
+      ]
+     }
     },
     {
      "id": "962fb7dc194e",
@@ -2214,7 +2913,21 @@
       "The client was left in distress and facing serious visa uncertainty due to the abandoned application.",
       "Regulatory bodies advise applicants to thoroughly verify adviser credentials before paying fees."
      ],
-     "why_it_matters_en": "Graduates hiring advisers for post-study or skilled visas must verify their active license and track record."
+     "why_it_matters_en": "Graduates hiring advisers for post-study or skilled visas must verify their active license and track record.",
+     "impact": {
+      "level": "high",
+      "reason": "비자 대행 수임료를 받고 잠적하는 사례가 발생해 비자 신청 대행사 선정 시 주의 필요.",
+      "actions": [
+       "이민법무사 등록청(IAA) 웹사이트에서 대행인 면허 유효 여부 조회",
+       "수임료 영수증 및 공식 계약서 반드시 작성·보관"
+      ],
+      "watch": "",
+      "reason_en": "Unlicensed or absconding adviser incident underscores need for verified immigration advisers.",
+      "actions_en": [
+       "Check active licence on Immigration Advisers Authority (IAA) register",
+       "Ensure written service agreement and payment receipts are retained"
+      ]
+     }
     },
     {
      "id": "88ee80b7fff7",
@@ -2251,7 +2964,14 @@
       "Mutual visa rights for Australian citizens and perceived lifestyle benefits are driving this trend.",
       "Experts note that this inward migration could support persistent demand in regional housing markets."
      ],
-     "why_it_matters_en": "Migration from Australia affects domestic housing demand and long-term regional population trends."
+     "why_it_matters_en": "Migration from Australia affects domestic housing demand and long-term regional population trends.",
+     "impact": {
+      "level": "low",
+      "reason": "호주 은퇴자 유입은 지방 및 일부 주택 렌트 수요에 장기적 영향을 줄 수 있음.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Inflow of Australian retirees adds demand to regional housing and rental markets."
+     }
     },
     {
      "id": "83fc5c65224f",
@@ -2288,7 +3008,14 @@
       "The court handed down the sentence reflecting the severe gravity of the offense, with deportation pending post-release.",
       "Judicial and immigration authorities strictly enforce automatic deportation policies for serious criminal convictions."
      ],
-     "why_it_matters_en": "New Zealand strictly deports non-citizens convicted of serious crimes regardless of their immigration status."
+     "why_it_matters_en": "New Zealand strictly deports non-citizens convicted of serious crimes regardless of their immigration status.",
+     "impact": {
+      "level": "low",
+      "reason": "중범죄 외국인에 대한 징역형 선고 및 복역 후 즉시 추방 원칙 확인.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Jailing and subsequent deportation of a migrant offender confirms strict deportation policy."
+     }
     }
    ],
    "briefing_en": "Concerns grow over INZ's automated employer accreditation, alongside stricter enforcement against visa fraud."
@@ -2727,15 +3454,20 @@
     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNeEVSWHV1eHJ1ZzFJeGoyMmRBemxvbk1wTU9xUjE2d2U1RTN3WUh1TERJWk8tWE84ZmNZejZIeUtOd212cEdpWkdmVmZsTTM0WmVjSExseUZ4eS1RT1FyMnpkcUhVSUlsNjVVdmstLU1JWEdKR3A3cG9RN0wtSExsYnU3bE9BQXdNOVJaVzl2QlZHQ1FKMzZJRzVxMVc5ZjZhbjgyMFJCRms2WkxPU0RtZ0pHYXNTUQ?oc=5"
    }
   ],
-  "degraded": true,
-  "degraded_reason": "영향 분석 실패",
+  "degraded": false,
+  "degraded_reason": "",
   "rank_fallback": false,
-  "retries": 0,
+  "retries": 1,
   "quality": {
    "items": 60,
    "bad": 0,
    "redone": [],
    "bad_ids": []
+  },
+  "repaired": {
+   "summary": [],
+   "insight": true,
+   "requests": 1
   }
  }
 }
