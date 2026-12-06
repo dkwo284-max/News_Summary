@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-06",
- "checked_at": "2026-12-05T14:15:26+00:00",
+ "updated": "2026-12-07",
+ "checked_at": "2026-12-06T14:16:41+00:00",
  "since": "2026-11-29",
  "proc": {
   "smc": {
@@ -10,7 +10,7 @@
    "pct": 80,
    "d50": 106.39999999999999,
    "d90": 152.0,
-   "as_of": "2026-12-05"
+   "as_of": "2026-12-06"
   },
   "gl_str": {
    "name": "그린리스트 1단계 (Straight to Residence)",
@@ -19,7 +19,7 @@
    "pct": 80,
    "d50": 70.0,
    "d90": 121.6,
-   "as_of": "2026-12-05"
+   "as_of": "2026-12-06"
   },
   "wtr": {
    "name": "그린리스트 2단계 (Work to Residence)",
@@ -28,7 +28,7 @@
    "pct": 80,
    "d50": 70.0,
    "d90": 91.19999999999999,
-   "as_of": "2026-12-05"
+   "as_of": "2026-12-06"
   }
  },
  "gap": {
@@ -371,7 +371,7 @@
   "Welder"
  ],
  "roles_status": "ok",
- "roles_ok_at": "2026-12-06",
+ "roles_ok_at": "2026-12-07",
  "ict_roles": [
   "Analyst Programmer",
   "Chief Information Officer",
