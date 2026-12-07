@@ -1,0 +1,38 @@
+name: Job market map data (MBIE Jobs Online)
+
+# 채용 레이더 '시장 지형' 탭용: MBIE Jobs Online(정부 공고 지수)을 받아 web/public/data/market.json 생성 (AI 없음).
+# 지금은 1회성 탐색(market_probe.py)으로 파일 구조를 확인하는 단계.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/market_probe.py"
+      - "scripts/market.py"
+      - ".github/workflows/market.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market
+  cancel-in-progress: false
+
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q httpx openpyxl
+      - run: python scripts/market_probe.py
+      - name: Commit
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market-raw
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: market probe"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
