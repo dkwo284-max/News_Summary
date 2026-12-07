@@ -727,7 +727,10 @@ feeds:
     reserve: true
     lookback_hours: 168
     # 학교 신설·통폐합·학군·학생 수·공사
-    url: "https://news.google.com/rss/search?q=Auckland+(%22new+school%22+OR+%22school+closure%22+OR+%22school+roll%22+OR+%22school+merger%22+OR+%22school+rebuild%22+OR+%22school+zone%22+OR+%22school+enrolment+scheme%22+OR+%22school+classrooms%22)+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en"
+    # 따옴표 구절을 여러 개 OR 로 묶으면 결과가 0건인 날이 많아 넓은 검색어를 먼저, 예전 정밀 검색어는 대체로
+    url: "https://news.google.com/rss/search?q=Auckland+school+(zone+OR+roll+OR+closure+OR+rebuild+OR+enrolment+OR+classrooms+OR+merger)+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en"
+    fallbacks:
+      - "https://news.google.com/rss/search?q=Auckland+(%22new+school%22+OR+%22school+closure%22+OR+%22school+roll%22+OR+%22school+merger%22+OR+%22school+rebuild%22+OR+%22school+zone%22+OR+%22school+enrolment+scheme%22+OR+%22school+classrooms%22)+when:7d&hl=en-NZ&gl=NZ&ceid=NZ:en"
   - id: gn_akl_edu_safety
     name: "Google News"
     section: nz_auckland
