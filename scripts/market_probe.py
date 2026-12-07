@@ -64,7 +64,7 @@ def main():
     if "--seek-data" in sys.argv:
         pg = "https://nz.seek.com/about/news/article/employment-and-salary-data"
         raw = c.get(pg).text
-        links = list(dict.fromkeys(httpx.URL(pg).join(m.group(1)).__str__() for m in re.finditer(r'href="([^"]+\.(?:xlsx|xls|csv)[^"]*)"', raw, re.I)))
+        links = list(dict.fromkeys(m.group(1) for m in re.finditer(r'href="(https://[^"]*graphassets\.com/[^"]+)"', raw) if "resize=" not in m.group(1)))
         txt = text(raw)
         allh = [m.group(1) for m in re.finditer(r'href="([^"]+)"', raw)]
         res["seek_data"] = {"page": pg, "links": links, "files": [], "status": c.get(pg).status_code,
