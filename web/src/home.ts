@@ -62,7 +62,7 @@ async function getJSON<T>(p: string): Promise<T | null> {
 
 const sectionLabel = (b: Brief, key: SectionKey) => {
   const l = b.sections[key]?.label ?? "";
-  return key.startsWith("kr_") ? `한국 ${l}` : key.startsWith("akl_") ? `오클랜드 ${l}` : ["nz_auckland", "nz_immigration"].includes(key) ? l : `뉴질랜드 ${l}`;
+  return (key === "kr_world" || key === "kr_tech") ? `세계 ${l}` : key.startsWith("kr_") ? `한국 ${l}` : key.startsWith("akl_") ? `오클랜드 ${l}` : ["nz_auckland", "nz_immigration"].includes(key) ? l : `뉴질랜드 ${l}`;
 };
 
 let onWeekly: ((w: Weekly) => void) | null = null;

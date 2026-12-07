@@ -34,6 +34,8 @@ export type SectionKey =
   | "kr_economy"
   | "kr_entertainment"
   | "kr_politics"
+  | "kr_world" // 세계 탭: 국제 (2026-12-08~)
+  | "kr_tech" // 세계 탭: 기술·과학 (2026-12-08~)
   | "nz_national" // 이전 브리핑(10/19 이전) 호환
   | "nz_society"
   | "nz_education"

@@ -10,7 +10,8 @@ from datetime import date, timedelta
 from pathlib import Path
 
 GROUPS = [("akl", "오클랜드", ("akl_", "nz_auckland")), ("nz", "뉴질랜드", ("nz_society", "nz_education", "nz_economy", "nz_politics", "nz_national")),
-          ("imm", "이민 레이더", ("nz_immigration",)), ("kr", "한국", ("kr_society", "kr_economy", "kr_entertainment"))]  # 한국 정치는 제외(앱에서 켠 사람만 봄)
+          ("imm", "이민 레이더", ("nz_immigration",)), ("kr", "한국", ("kr_society", "kr_economy", "kr_entertainment")),
+          ("world", "세계", ("kr_world", "kr_tech"))]  # 한국 정치는 제외(앱에서 켠 사람만 봄)
 PER_GROUP = 5
 KO_STOP = {"오클", "뉴질", "한국", "정부", "올해", "최근", "발생"}  # 어느 기사에나 나와 다른 이슈를 한데 묶어 버리는 말
 GENERIC = {"사회", "경제", "정치"}  # 거의 모든 기사에 붙어 흐름을 보여 주지 못하는 태그

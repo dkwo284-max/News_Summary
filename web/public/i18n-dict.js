@@ -1,5 +1,11 @@
 /* 한국어 → English 화면 문구 사전 (i18n.js 가 사용). 자동 생성: scratchpad build_dict.py */
 window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"세계": "World",
+"국제": "International",
+"기술·과학": "Tech & Science",
+"🛡 안보": "🛡 Security",
+"세계 국제": "World · International",
+"세계 기술·과학": "World · Tech & Science",
 "본문으로 건너뛰기": "Skip to content",
 "불러오는 중…": "Loading…",
 "날짜 선택": "Select date",

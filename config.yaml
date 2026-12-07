@@ -40,10 +40,14 @@ output:
 # region: kr | nz  (nz 섹션은 "이민자 관점(why_it_matters)"을 생성)
 # candidate_limit: AI 선별 단계에 보낼 최대 후보 수 (한국+뉴질랜드 합계가 rank_batch_size 이하면 선별 요청 1회)
 sections:
-  kr_society:       { label: "사회",     region: kr, top_n: 5, candidate_limit: 35 }
-  kr_economy:       { label: "경제",     region: kr, top_n: 5, candidate_limit: 35 }
-  kr_entertainment: { label: "연예",     region: kr, top_n: 5, candidate_limit: 35 }
-  kr_politics:      { label: "정치",     region: kr, top_n: 5, candidate_limit: 35 }
+  # 한국·세계 섹션은 피드가 아니라 AI 분류(kr_category)로 기사를 나눕니다(경제 피드의 정치 기사 → 정치). 칸 수는 아래 slots 참고.
+  kr_society:       { label: "사회",     region: kr, top_n: 5, candidate_limit: 35, kr_category: society }
+  kr_economy:       { label: "경제",     region: kr, top_n: 5, candidate_limit: 35, kr_category: economy }
+  kr_entertainment: { label: "연예",     region: kr, top_n: 3, max_n: 4, candidate_limit: 35, kr_category: entertainment }
+  kr_politics:      { label: "정치",     region: kr, top_n: 5, candidate_limit: 35, kr_category: politics }
+  # 세계 탭: 국제·기술/과학 (한국어 기사로 수집 → 한국 섹션과 같은 방식으로 요약)
+  kr_world:         { label: "국제",     region: kr, top_n: 5, candidate_limit: 35, kr_category: world }
+  kr_tech:          { label: "기술·과학", region: kr, top_n: 4, candidate_limit: 35, kr_category: tech }
   # 뉴질랜드 전국 기사는 nz_national 한 묶음으로 수집·선별한 뒤, AI 분류(category)에 따라 아래 4개 섹션으로 나눕니다.
   nz_national:      { label: "뉴질랜드", region: nz, pool: true, top_n: 18, candidate_limit: 130 }
   nz_society:       { label: "사회", region: nz, from: nz_national, category: society,   top_n: 5 }
@@ -53,7 +57,7 @@ sections:
   # 오클랜드 기사도 nz_auckland 한 묶음으로 선별한 뒤 AI 주제 분류(akl_topic)로 치안·생활·부동산·의료·교육 섹션으로 나눕니다.
   # carry_days: 그날 새 소식이 없으면 최근 N일 브리핑의 같은 섹션 기사를 '지난 소식'으로 이어서 보여줍니다.
   nz_auckland:      { label: "오클랜드", region: nz, pool: true, top_n: 20, candidate_limit: 90 }
-  akl_safety:       { label: "치안",   region: nz, from: nz_auckland, topic: safety,    top_n: 3, carry_days: 2 }   # 사건사고는 하루 최대 3건
+  akl_safety:       { label: "치안",   region: nz, from: nz_auckland, topic: safety,    top_n: 3, max_n: 3, carry_days: 2 }   # 사건사고는 하루 최대 3건
   akl_local:        { label: "동네",   region: nz, from: nz_auckland, topic: local,     top_n: 4, carry_days: 3 }   # 시의회·교통 변경·행사·한인 커뮤니티
   akl_life:         { label: "생활",   region: nz, from: nz_auckland, topic: life,      top_n: 5 }
   akl_property:     { label: "부동산", region: nz, from: nz_auckland, topic: property,  top_n: 4, carry_days: 3 }
@@ -85,6 +89,22 @@ weights:
 # 한 섹션에 같은 출처(언론사)는 하루 최대 몇 건까지 (부족하면 그때만 채움)
 diversity:
   max_per_source: 2
+  # 한 섹션에 같은 성격 기사가 몰리지 않게 (AI 가 매긴 kind: incident=사건사고, weather=날씨). 오클랜드 치안은 예외
+  kind_caps: { incident: 2, weather: 1 }
+  kind_cap_exempt: [akl_safety]
+
+# ── 칸 나누기 ───────────────────────────────────────────────
+# 섹션마다 고정 칸(top_n) 대신, 묶음 안에서 그날 중요도로 칸을 나눕니다.
+# 섹션마다 상위 min 건은 보장하고, 나머지 칸(total)은 점수 높은 기사 순으로 섹션별 max_n(기본 top_n+2)까지.
+# 점수가 filler_min_score 미만인 기사로는 남는 칸을 채우지 않습니다(조용한 날은 짧게).
+slots:
+  min_per_section: 2
+  filler_min_score: 5
+  groups:
+    - { sections: [kr_society, kr_economy, kr_entertainment, kr_politics], total: 18 }
+    - { sections: [kr_world, kr_tech], total: 9 }
+    - { sections: [nz_society, nz_education, nz_economy, nz_politics], total: 20 }
+    - { sections: [akl_safety, akl_local, akl_life, akl_property, akl_health, akl_education], total: 22 }
 
 # ── 제외할 기사 ─────────────────────────────────────────────
 # 제목에 아래 단어가 있거나 출처가 아래 목록이면 수집 단계에서 아예 뺍니다 (대소문자 무시, 영어는 단어 단위).
@@ -265,7 +285,7 @@ llm:
     - [nz_society, nz_education, nz_economy, nz_politics]
     - [nz_immigration]
     - [kr_society, kr_politics]
-    - [kr_economy, kr_entertainment]
+    - [kr_economy, kr_entertainment, kr_world, kr_tech]   # 세계 탭(국제·기술)도 같은 요청에 묶어 요청 수를 늘리지 않음
   summary_chunk: 24            # 요약 1회 요청에 넣는 최대 기사 수. 넘으면 묶음으로 나눠 요청(과부하·시간 초과에 강해지고, 실패한 묶음의 섹션만 복구)
   rank_batch_size: 520         # 선별 1회 요청에 넣을 최대 후보 수. 한국+뉴질랜드 후보 합계(보통 350건 안팎)가 이 이하면 요청 1회
   combined_rank: true          # true: 한국·뉴질랜드를 한 번에 선별 / false: 지역별 2회
@@ -497,6 +517,29 @@ feeds:
     section: kr_politics
     google_news: true
     url: "https://news.google.com/rss/search?q=%EC%A0%95%EC%B9%98+when:1d&hl=ko&gl=KR&ceid=KR:ko"
+
+  # ── 세계: 국제 · 기술/과학 (한국어 기사) ──
+  - { id: yna_international, name: "연합뉴스", section: kr_world, url: "https://www.yna.co.kr/rss/international.xml" }
+  - { id: hani_international, name: "한겨레", section: kr_world, url: "https://www.hani.co.kr/rss/international/" }
+  - id: gn_kr_world
+    name: "Google 뉴스"
+    section: kr_world
+    google_news: true
+    url: "https://news.google.com/rss/headlines/section/topic/WORLD?hl=ko&gl=KR&ceid=KR:ko"
+    fallbacks: ["https://news.google.com/rss/search?q=%EA%B5%AD%EC%A0%9C+when:1d&hl=ko&gl=KR&ceid=KR:ko"]
+  - { id: hani_science, name: "한겨레", section: kr_tech, url: "https://www.hani.co.kr/rss/science/" }
+  - id: gn_kr_tech
+    name: "Google 뉴스"
+    section: kr_tech
+    google_news: true
+    url: "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=ko&gl=KR&ceid=KR:ko"
+    fallbacks: ["https://news.google.com/rss/search?q=AI+%EB%B0%98%EB%8F%84%EC%B2%B4+when:1d&hl=ko&gl=KR&ceid=KR:ko"]
+  - id: gn_kr_science
+    name: "Google 뉴스"
+    section: kr_tech
+    google_news: true
+    url: "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=ko&gl=KR&ceid=KR:ko"
+    fallbacks: ["https://news.google.com/rss/search?q=%EA%B3%BC%ED%95%99+%EC%97%B0%EA%B5%AC+when:1d&hl=ko&gl=KR&ceid=KR:ko"]
 
   # ── 한국: 기타 언론사 (필요에 따라 enabled 조정) ──
   - { id: hani_society,   name: "한겨레",   section: kr_society,  url: "https://www.hani.co.kr/rss/society/" }

@@ -35,8 +35,9 @@ RANK_SCHEMA = {
                     "category": {"type": "string"},
                     "nz_related": {"type": "boolean"},
                     "akl_topic": {"type": "string"},
+                    "kind": {"type": "string"},
                 },
-                "required": ["id", "score", "immigration", "auckland", "same_as", "junk", "radar", "category", "nz_related", "akl_topic"],
+                "required": ["id", "score", "immigration", "auckland", "same_as", "junk", "radar", "category", "nz_related", "akl_topic", "kind"],
                 "additionalProperties": False,
             },
         }
@@ -47,7 +48,16 @@ RANK_SCHEMA = {
 
 KR_CRITERIA = """한국 독자 기준으로 중요도를 매기세요.
 - 높음: 전국적 영향, 다수 언론이 보도한 사건, 정책·제도 변화, 경제 지표·시장 급변, 대형 사고·재난
-- 낮음: 단순 홍보·행사 안내, 지역 단신, 같은 내용의 반복 기사, 칼럼·사설, 낚시성 제목"""
+- 낮음: 단순 홍보·행사 안내, 지역 단신, 같은 내용의 반복 기사, 칼럼·사설, 낚시성 제목
+- 해외(국제) 기사: 전쟁·외교·주요국 선거·무역·세계 금리처럼 한국·뉴질랜드에도 파급이 큰 것은 6~9점, 해외 단순 사건사고·가십은 1~3점.
+- 기술·과학 기사: AI·반도체·빅테크·우주·의학 연구의 큰 진전, 기술 규제·정책은 6~9점, 신제품 홍보·게임·단순 리뷰·코인 시세는 1~3점."""
+
+KR_CATEGORY_RULE = """- category: [KR] 기사 분류 — "politics"(정치: 국회·정당·대통령실·선거·한국 정부의 외교·안보), "economy"(경제: 금리·물가·증시·부동산·기업·고용),
+  "society"(사회: 사건사고·법원·교육·복지·날씨·노동), "entertainment"(연예·방송·스포츠 스타), "world"(국제: 외국 정부·전쟁·해외 경제·해외 사건),
+  "tech"(기술·과학: AI·반도체·IT 기업·통신·우주·의학 연구). 실린 피드와 상관없이 내용으로 정하세요."""
+
+KIND_RULE = """- kind: 기사 성격 — "incident"(범죄·사고·화재·실종·재난 피해 같은 사건사고 단건), "weather"(날씨·기상 특보·폭염·호우 예보), 그 외 "other".
+  치안 대책·범죄 통계 추세·재난 대응 정책은 "other"."""
 
 
 def _nz_criteria(cfg: dict) -> str:
@@ -112,7 +122,8 @@ def _system_prompt(cfg: dict, region: str) -> str:
 {AUCKLAND_RULE if region == "nz" else '- auckland: 항상 false.'}
 {JUNK_RULE}
 {_radar_rule(cfg) if region == "nz" else '- radar: 항상 0.'}
-{CATEGORY_RULE if region == "nz" else '- category: 항상 빈 문자열 "".'}
+{CATEGORY_RULE if region == "nz" else KR_CATEGORY_RULE}
+{KIND_RULE}
 {NZ_RELATED_RULE if region == "nz" else '- nz_related: 항상 true.'}
 {AKL_TOPIC_RULE if region == "nz" else '- akl_topic: 항상 빈 문자열 "".'}
 - same_as: 목록의 다른 항목과 같은 사건이거나 같은 이슈의 후속·관련 기사이면(예: 같은 병원 인력난을 다룬 여러 기사,
@@ -134,7 +145,8 @@ def _combined_system_prompt(cfg: dict) -> str:
 
 ## [KR] 기사
 {KR_CRITERIA}
-- auckland 는 false, radar 는 0, category 는 "", nz_related 는 true, akl_topic 은 "" 로 고정.
+{KR_CATEGORY_RULE}
+- auckland 는 false, radar 는 0, nz_related 는 true, akl_topic 은 "" 로 고정.
 
 ## [NZ] 기사
 {_nz_criteria(cfg)}
@@ -146,6 +158,7 @@ def _combined_system_prompt(cfg: dict) -> str:
 
 ## 모든 기사 공통
 - immigration: 비자·이민·영주권·시민권·이민 정책/통계와 직접 관련 있으면 true, 아니면 false.
+{KIND_RULE}
 {JUNK_RULE}
 {SAME_AS_RULE}
 목록의 모든 id 에 대해 정확히 한 번씩 점수를 반환하세요."""
@@ -261,6 +274,23 @@ def heuristic_category(a: Article, cfg: dict) -> str:
     return "society"
 
 
+KR_CATEGORIES = ("politics", "economy", "society", "entertainment", "world", "tech")
+KINDS = ("incident", "weather", "other")
+INCIDENT_KW = ["crash", "killed", "dies", "died", "dead", "death", "police", "arrested", "charged", "stabbing", "shooting", "fire",
+               "missing", "assault", "robbery", "burglary", "homicide", "murder", "ram raid", "injured", "collision",
+               "사고", "숨져", "숨진", "사망", "체포", "구속", "화재", "실종", "살인", "흉기", "폭행", "추락", "부상"]
+WEATHER_KW = ["weather", "MetService", "storm", "heavy rain", "heatwave", "snow", "gale", "thunderstorm", "forecast",
+              "날씨", "호우", "폭염", "한파", "폭설", "태풍", "특보", "강풍", "무더위"]
+
+
+def heuristic_kind(a: Article) -> str:
+    if _kw_hits(a.title, WEATHER_KW) or any(k in a.title for k in WEATHER_KW if not k.isascii()):
+        return "weather"
+    if _kw_hits(a.title, INCIDENT_KW) or any(k in a.title for k in INCIDENT_KW if not k.isascii()):
+        return "incident"
+    return "other"
+
+
 AKL_TOPICS = ("life", "health", "education", "safety", "property", "local")
 # 스포츠 경기·구단 기사가 의료·교육 섹션으로 잘못 들어가는 것 막기 (예: Auckland FC)
 SPORT_KW = ["rugby", "All Blacks", "cricket", "netball", "Black Caps", "Super Rugby", "NRL", "Warriors", "Auckland FC", "football", "soccer",
@@ -308,6 +338,7 @@ def _heuristic_fill(a: Article, cfg: dict, region: str, now: datetime) -> None:
     a.radar_score = heuristic_radar(a, cfg) if region == "nz" else 0
     a.category = heuristic_category(a, cfg) if region == "nz" else ""
     a.akl_topic = heuristic_akl_topic(a, cfg) if region == "nz" else ""
+    a.kind = heuristic_kind(a)
 
 
 def _apply_row(a: Article, row: dict, cfg: dict, region: str, known_ids) -> None:
@@ -318,7 +349,9 @@ def _apply_row(a: Article, row: dict, cfg: dict, region: str, known_ids) -> None
     a.same_as = same if same in known_ids and same != a.id else ""
     a.junk = bool(row.get("junk"))
     cat = (row.get("category") or "").lower()
-    a.category = (cat if cat in CATEGORIES else heuristic_category(a, cfg)) if region == "nz" else ""
+    a.category = (cat if cat in CATEGORIES else heuristic_category(a, cfg)) if region == "nz" else (cat if cat in KR_CATEGORIES else "")
+    kind = (row.get("kind") or "").lower()
+    a.kind = kind if kind in KINDS else heuristic_kind(a)
     topic = (row.get("akl_topic") or "").lower()
     a.akl_topic = (topic if topic in AKL_TOPICS else heuristic_akl_topic(a, cfg)) if region == "nz" else ""
     a.radar_score = cap_radar(a, cfg, max(0, min(10, int(row.get("radar") or 0)))) if region == "nz" else 0
@@ -635,6 +668,51 @@ def _top(items: list[Article], n: int) -> list[Article]:
     return _diverse([a for a in ranked if a.score >= MIN_SCORE], n)
 
 
+KIND_CAPS: dict[str, int] = {}   # config diversity.kind_caps (select 에서 설정) — 예: 사건사고 2건·날씨 1건
+KIND_EXEMPT: set[str] = set()    # 쏠림 제한을 안 받는 섹션 (예: 오클랜드 치안)
+
+
+def _pick(items: list[Article], n: int, key: str) -> list[Article]:
+    """순위대로 n 건 후보: 같은 출처는 MAX_PER_SOURCE 건, 같은 성격(사건사고·날씨)은 KIND_CAPS 건까지.
+    제한 때문에 3건도 못 채우면 그때만 밀린 기사로 채운다(빈 섹션 방지)."""
+    ranked = sorted((a for a in items if a.score >= MIN_SCORE), key=lambda a: (a.score, len(a.sources)), reverse=True)
+    caps = {} if key in KIND_EXEMPT else KIND_CAPS
+    out, src, kinds, rest = [], {}, {}, []
+    for a in ranked:
+        k, kd = _src_key(a), a.kind or "other"
+        if (k and src.get(k, 0) >= MAX_PER_SOURCE) or (kd in caps and kinds.get(kd, 0) >= caps[kd]):
+            rest.append(a)
+            continue
+        src[k] = src.get(k, 0) + 1
+        kinds[kd] = kinds.get(kd, 0) + 1
+        out.append(a)
+        if len(out) >= n:
+            return out
+    return (out + rest)[:n] if len(out) < min(n, 3) else out
+
+
+def allocate(cands: dict[str, list[Article]], total: int, min_n: int, max_n: dict[str, int], filler: int) -> dict[str, int]:
+    """섹션별 고정 칸 대신 그날 중요도로 칸을 나눈다.
+    1) 섹션마다 순위 상위 min_n 건(있으면)은 보장 → 섹션이 비지 않게
+    2) 남은 칸(total 까지)은 묶음 전체에서 점수 높은 기사 순으로, 섹션별 max_n 까지. 점수가 filler 미만인 기사로는 채우지 않음."""
+    alloc = {k: min(len(v), min_n, max_n.get(k, min_n)) for k, v in cands.items()}
+    left = total - sum(alloc.values())
+    while left > 0:
+        best, best_key = None, None
+        for k, v in cands.items():
+            i = alloc[k]
+            if i >= len(v) or i >= max_n.get(k, len(v)) or v[i].score < filler:
+                continue
+            cand = (v[i].score, len(v[i].sources), -alloc[k])   # 같으면 칸을 덜 받은 섹션 먼저
+            if best is None or cand > best:
+                best, best_key = cand, k
+        if best_key is None:
+            break
+        alloc[best_key] += 1
+        left -= 1
+    return alloc
+
+
 def _top_radar(items: list[Article], n: int, min_radar: int) -> list[Article]:
     """이민 레이더: 독자 프로필 관련도 우선, 같으면 중요도. 같은 출처는 하루 최대 MAX_PER_SOURCE 건."""
     ranked = sorted(items, key=lambda a: (a.radar_score, a.score, len(a.sources)), reverse=True)
@@ -646,9 +724,12 @@ def _ids(a: Article) -> set[str]:
 
 
 def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = None) -> dict[str, list[Article]]:
-    global FAILED, MAX_PER_SOURCE
+    global FAILED, MAX_PER_SOURCE, KIND_CAPS, KIND_EXEMPT
     FAILED = False
-    MAX_PER_SOURCE = int((cfg.get("diversity") or {}).get("max_per_source", 2))
+    div = cfg.get("diversity") or {}
+    MAX_PER_SOURCE = int(div.get("max_per_source", 2))
+    KIND_CAPS = {k: int(v) for k, v in (div.get("kind_caps") or {}).items()}
+    KIND_EXEMPT = set(div.get("kind_cap_exempt") or [])
     now = now or datetime.now(timezone.utc)
     sections = cfg["sections"]
     articles = apply_exclusions(articles, cfg)  # 개인 사연·매물·광고성 기사 (키워드·출처)
@@ -668,10 +749,34 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     score_regions(by_region, cfg, llm, now)
 
     threshold = cfg["dedupe"]["title_similarity"]
-    # 한국: 섹션 안에서 AI 가 같은 사건이라고 본 기사 합치기
-    for key, sec in sections.items():
-        if sec["region"] == "kr":
-            by_section[key] = merge_same_story(by_section[key], threshold)
+    kr_keys = [k for k, s in sections.items() if s["region"] == "kr" and not s.get("from") and not s.get("pool")]
+    by_cat = {sections[k]["kr_category"]: k for k in kr_keys if sections[k].get("kr_category")}
+    if by_cat:
+        # 한국·세계: 피드가 아니라 AI 분류(category)로 섹션을 정한다 — 경제 피드의 정치 기사, 사회 피드의 해외 기사가 제자리로.
+        # 한 묶음에서 같은 사건을 합치므로 같은 소식이 두 섹션(예: 경제·정치)에 실리지 않는다. 분류가 없으면 원래 피드 섹션.
+        seen, pool = set(), []
+        for k in kr_keys:
+            for a in by_section.get(k, []):
+                if a.id not in seen:
+                    seen.add(a.id)
+                    pool.append(a)
+        pool = merge_same_story(pool, threshold)
+        for k in kr_keys:
+            by_section[k] = []
+        moved = 0
+        for a in pool:
+            target = by_cat.get(a.category) or a.section
+            if target not in kr_keys:
+                target = kr_keys[0]
+            moved += target != a.section
+            a.section = target
+            by_section[target].append(a)
+        log.info("kr: %d stories, %d moved to another section by AI category", len(pool), moved)
+    else:
+        # 한국: 섹션 안에서 AI 가 같은 사건이라고 본 기사 합치기
+        for key, sec in sections.items():
+            if sec["region"] == "kr":
+                by_section[key] = merge_same_story(by_section[key], threshold)
     # 뉴질랜드/오클랜드: 겹치지 않게 다시 나누기
     # 별도 이슈 묶기 호출이 없으면(기본) 제목 핵심 단어가 3개 이상 겹치는 기사도 같은 이슈로 합친다
     overlap = 0 if (llm is not None and cfg["llm"].get("regroup_call", False)) else 3
@@ -703,6 +808,9 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     in_radar = set().union(*(_ids(a) for a in chosen["nz_immigration"])) if chosen["nz_immigration"] else set()
     from dedupe import similar
 
+    slots = cfg.get("slots") or {}
+    slot_groups = [g for g in slots.get("groups", []) if g.get("sections")]
+    slot_of = {k for g in slot_groups for k in g["sections"]}
     kr_used: list[Article] = []  # 한국: 같은 기사가 여러 카테고리(예: 경제·정치)에 나오지 않게, 앞 카테고리 우선
     for key, sec in sections.items():
         if key == "nz_immigration" or sec.get("pool"):
@@ -718,9 +826,22 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
             used_ids = set().union(*(_ids(x) for x in kr_used)) if kr_used else set()
             items = [a for a in items if not (_ids(a) & used_ids)
                      and not any(similar(a.title, x.title, threshold) for x in kr_used)]
-        chosen[key] = _top(items, sec["top_n"])
+        grouped = key in slot_of
+        chosen[key] = _pick(items, sec.get("max_n", sec["top_n"] + 2) if grouped else sec["top_n"], key)
         if sec["region"] == "kr":
             kr_used.extend(chosen[key])
+    # 칸 나누기: 묶음(slots.groups)마다 그날 중요도로 섹션별 건수를 정한다
+    for g in slot_groups:
+        keys = [k for k in g["sections"] if k in chosen]
+        if not keys:
+            continue
+        total = int(g.get("total", sum(sections[k]["top_n"] for k in keys)))
+        alloc = allocate({k: chosen[k] for k in keys}, total, int(g.get("min", slots.get("min_per_section", 2))),
+                         {k: int(sections[k].get("max_n", sections[k]["top_n"] + 2)) for k in keys},
+                         int(slots.get("filler_min_score", 5)))
+        for k in keys:
+            chosen[k] = chosen[k][:alloc[k]]
+        log.info("slots %s: %s (total %d)", "/".join(keys), " ".join(f"{k.split('_', 1)[1]}={alloc[k]}" for k in keys), sum(alloc.values()))
     # 묶음 섹션(nz_national)은 출력하지 않지만, 로그·점검용으로 카테고리 섹션들의 합을 담아 둔다
     for key, sec in sections.items():
         if sec.get("pool"):

@@ -28,7 +28,7 @@ const TABS: TabDef[] = [
   { id: "nz", icon: "🇳🇿", label: "뉴질랜드", sections: ["nz_society", "nz_education", "nz_economy", "nz_politics", "nz_national"] },
   { id: "leisure", icon: "🏌️", label: "레저", sections: [] },
   { id: "imm", icon: "🛂", label: "이민", sections: ["nz_immigration"] },
-  { id: "world", icon: "🌐", label: "안보", sections: [] },
+  { id: "world", icon: "🌐", label: "세계", sections: ["kr_world", "kr_tech"] },
   { id: "kr", icon: "🇰🇷", label: "한국", sections: ["kr_society", "kr_economy", "kr_entertainment", "kr_politics"] },
 ];
 const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
@@ -42,7 +42,7 @@ const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
 // ── 상태 ──────────────────────────────────────────────────
 const settings: Settings = loadSettings();
 let brief: Brief | null = null;
-type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car";
+type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension";
 type Chip = { key: ChipKey; label: string };
 const NZ_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -63,7 +63,13 @@ const AKL_CHIPS: Chip[] = [
   { key: "akl_education", label: "교육" },
 ];
 // 탭별로 선택한 카테고리 칩
-const chipState: Record<string, ChipKey> = { kr: "all", nz: "all", akl: "all" };
+const chipState: Record<string, ChipKey> = { kr: "all", nz: "all", akl: "all", world: "all" };
+const WORLD_CHIPS: Chip[] = [
+  { key: "all", label: "전체" },
+  { key: "kr_world", label: "국제" },
+  { key: "kr_tech", label: "기술·과학" },
+  { key: "tension", label: "🛡 안보" },
+];
 let query = "";
 let viewingLatest = true;
 let live: LiveData | null = loadLive();
@@ -415,6 +421,9 @@ function renderChips(tabId: string): HTMLElement | null {
   } else if (tabId === "akl") {
     if (!brief?.sections.akl_life) return null; // 예전 브리핑(오클랜드 단일 섹션)
     chips = AKL_CHIPS;
+  } else if (tabId === "world") {
+    if (!brief?.sections.kr_world) return null; // 예전 브리핑(세계 뉴스 섹션 없음 → 안보만)
+    chips = WORLD_CHIPS;
   } else {
     // 예전 브리핑(뉴질랜드 단일 섹션)에는 칩을 보여주지 않음
     if (!brief?.sections.nz_society) return null;
@@ -451,7 +460,7 @@ function renderSearch(): void {
   for (const { item, key } of hits) {
     // 검색 결과에서는 '사회'처럼 같은 이름이 두 나라에 있으므로 나라를 붙여 표시
     const label = brief.sections[key].label;
-    const tagged = key.startsWith("kr_") ? `한국 ${label}` : key.startsWith("akl_") ? `오클랜드 ${label}`
+    const tagged = (key === "kr_world" || key === "kr_tech") ? `세계 ${label}` : key.startsWith("kr_") ? `한국 ${label}` : key.startsWith("akl_") ? `오클랜드 ${label}`
       : ["nz_auckland", "nz_immigration"].includes(key) ? label : `뉴질랜드 ${label}`;
     main.append(card(item, key.startsWith("kr_") ? "kr" : "nz", tagged));
   }
@@ -482,7 +491,7 @@ function renderSearch(): void {
 
 const sectionLabelOf = (b: Brief, key: SectionKey): string => {
   const l = b.sections[key]?.label ?? "";
-  return key.startsWith("kr_") ? `한국 ${l}` : key.startsWith("akl_") ? `오클랜드 ${l}` : ["nz_auckland", "nz_immigration"].includes(key) ? l : `뉴질랜드 ${l}`;
+  return (key === "kr_world" || key === "kr_tech") ? `세계 ${l}` : key.startsWith("kr_") ? `한국 ${l}` : key.startsWith("akl_") ? `오클랜드 ${l}` : ["nz_auckland", "nz_immigration"].includes(key) ? l : `뉴질랜드 ${l}`;
 };
 
 async function allBriefs(): Promise<Brief[]> {
@@ -612,7 +621,10 @@ function renderMain(): void {
     void renderLeisure();
     return;
   }
-  if (tab.id === "world") {
+  if (tab.id === "world" && (!brief.sections.kr_world || chipState.world === "tension")) {
+    // 안보(세계 군사 긴장도): 예전 브리핑은 이것만, 새 브리핑은 '🛡 안보' 칩에서
+    const wchips = renderChips("world");
+    if (wchips) main.append(wchips);
     const slot = h("div", {}, h("p", { class: "muted" }, "세계 군사 긴장도를 불러오는 중…"));
     main.append(slot);
     void loadTension().then((t) => {
@@ -621,11 +633,11 @@ function renderMain(): void {
     });
     return;
   }
-  if (tab.id === "kr" || tab.id === "nz" || tab.id === "akl") {
+  if (tab.id === "kr" || tab.id === "nz" || tab.id === "akl" || tab.id === "world") {
     const chips = renderChips(tab.id);
     if (chips) main.append(chips);
     const sel = chipState[tab.id];
-    if (sel !== "hood" && sel !== "leisure" && sel !== "car") {
+    if (sel !== "hood" && sel !== "leisure" && sel !== "car" && sel !== "tension") {
       const ov = overview((sel === "all" ? visibleSections(tab) : [sel as SectionKey]).filter((k) => brief!.sections[k]));
       if (ov) main.append(ov);
       const fs = followSection();
@@ -967,7 +979,7 @@ const GUIDES: Partial<Record<SectionKey, Guide>> = {
 };
 
 function topicGuide(sel: ChipKey): HTMLElement | null {
-  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" ? undefined : GUIDES[sel];
+  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" ? undefined : GUIDES[sel];
   if (!g) return null;
   const empty = !(brief?.sections[sel as SectionKey]?.items.length);
   return h("details", { class: "guide", ...(empty ? { open: "" } : {}) },
@@ -995,7 +1007,7 @@ function briefItemsForTension(): { label: string; title: string; text: string; u
   const out: { label: string; title: string; text: string; url: string }[] = [];
   for (const [key, sec] of Object.entries(brief.sections) as [SectionKey, Section][]) {
     if (key === "nz_national" || key === "nz_auckland") continue;
-    const region = key.startsWith("kr_") ? "한국" : key.startsWith("akl_") ? "오클랜드" : ["nz_immigration"].includes(key) ? "이민" : "뉴질랜드";
+    const region = (key === "kr_world" || key === "kr_tech") ? "세계" : key.startsWith("kr_") ? "한국" : key.startsWith("akl_") ? "오클랜드" : ["nz_immigration"].includes(key) ? "이민" : "뉴질랜드";
     for (const it of sec.items ?? []) {
       const url = it.sources?.[0]?.url;
       if (url) out.push({ label: `${region} ${sec.label}`.replace(/^이민 이민 레이더$/, "이민 레이더"), title: it.title_ko, text: [it.title_ko, ...(it.summary_ko ?? []), it.original_title ?? "", ...(it.tags ?? [])].join(" "), url });
