@@ -65,7 +65,11 @@ def main():
         pg = "https://nz.seek.com/about/news/article/employment-and-salary-data"
         raw = c.get(pg).text
         links = list(dict.fromkeys(httpx.URL(pg).join(m.group(1)).__str__() for m in re.finditer(r'href="([^"]+\.(?:xlsx|xls|csv)[^"]*)"', raw, re.I)))
-        res["seek_data"] = {"page": pg, "links": links, "files": []}
+        txt = text(raw)
+        allh = [m.group(1) for m in re.finditer(r'href="([^"]+)"', raw)]
+        res["seek_data"] = {"page": pg, "links": links, "files": [], "status": c.get(pg).status_code,
+                            "text": txt[txt.find("Employment"):][:3000], "hrefs": [h for h in allh if re.search(r"(?i)ctfassets|download|xls|csv|asset|data", h)][:40],
+                            "rawhints": [raw[max(0, m.start()-150): m.end()+150] for m in re.finditer(r"(?i)xlsx|\.csv|ctfassets", raw)][:8]}
         for d in links[:4]:
             try:
                 f = c.get(d); b = f.content; info = {"url": d, "status": f.status_code, "bytes": len(b)}
