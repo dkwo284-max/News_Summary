@@ -28,7 +28,7 @@ def main():
         if u in seen or not re.search(r"(?i)dmsdocument|\.csv|\.xlsx", u) or re.search(r"(?i)pdf", u + l["label"]):
             continue
         seen.add(u)
-        if len(seen) > 8: break
+        if len(seen) > 8 or "--seek-only" in sys.argv: break
         try:
             f = c.get(u); ct = f.headers.get("content-type", ""); b = f.content
             info = {"url": u, "label": l["label"], "status": f.status_code, "type": ct, "bytes": len(b)}
@@ -65,7 +65,23 @@ def main():
         try:
             t = text(c.get(u).text)
             hits = [t[max(0, m.start() - 300): m.end() + 500] for m in re.finditer(r"(?i)applications per", t)][:6]
-            res["seek"].append({"url": u, "chars": len(t), "hits": hits})
+            raw = c.get(u).text
+            dl = [httpx.URL(u).join(m.group(1)).__str__() for m in re.finditer(r'<a[^>]+href="([^"]+)"[^>]*>[^<]*(?:here|download)[^<]*</a>', raw, re.I)]
+            files = []
+            for d in dl[:3]:
+                try:
+                    f = c.get(d); b = f.content; info = {"url": d, "status": f.status_code, "type": f.headers.get("content-type", ""), "bytes": len(b), "final": str(f.url)}
+                    if b[:2] == b"PK":
+                        import openpyxl
+                        wb = openpyxl.load_workbook(io.BytesIO(b), data_only=True)
+                        info["sheets"] = {ws.title: [[str(x)[:30] if x is not None else "" for x in row[:14]] for row in list(ws.iter_rows(values_only=True))[:14]] for ws in wb.worksheets[:10]}
+                        (OUT / ("seek-" + re.sub(r"[^A-Za-z0-9._-]", "_", d.rsplit("/", 1)[-1])[:60] + ".xlsx")).write_bytes(b)
+                    else:
+                        info["head"] = b[:400].decode("utf-8", "replace")
+                    files.append(info)
+                except Exception as e:
+                    files.append({"url": d, "error": str(e)[:200]})
+            res["seek"].append({"url": u, "chars": len(t), "hits": hits[:1], "downloads": files})
         except Exception as e:
             res["seek"].append({"url": u, "error": str(e)[:200]})
     (OUT / "probe.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
