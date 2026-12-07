@@ -640,6 +640,40 @@ def refine_nz(by_section: dict[str, list[Article]], radar: list[Article], cfg: d
     return radar
 
 
+RADAR_RECHECK_SCHEMA = {
+    "type": "object",
+    "properties": {"groups": {"type": "array", "items": {
+        "type": "object", "properties": {"ids": {"type": "array", "items": {"type": "string"}}}, "required": ["ids"], "additionalProperties": False}}},
+    "required": ["groups"],
+    "additionalProperties": False,
+}
+RADAR_RECHECK_SYSTEM = """당신은 뉴질랜드 이민 뉴스 편집자입니다. 아래는 '이민 레이더'에 실릴 상위 후보 기사입니다.
+같은 비자·이민 이슈(같은 정책 발표·같은 제도 변경·같은 사건의 후속 보도)를 다룬 기사들만 한 그룹으로 묶으세요.
+주제가 비슷해 보여도 다른 정책·다른 사건이면 따로 두세요(잘못 묶는 것보다 따로 두는 것이 낫습니다).
+모든 id 가 정확히 한 그룹에 들어가야 합니다(혼자인 기사는 1개짜리 그룹)."""
+
+
+def recheck_radar(merged: list[Article], cfg: dict, llm, min_radar: int) -> list[Article]:
+    """이민 레이더 상위 후보만 AI 로 한 번 더 '같은 이슈' 확인 (요청 1회, 짧은 목록).
+    하루 요청 몫이 넉넉할 때만 한다(요약·인사이트가 먼저). 실패하면 그대로 둔다."""
+    lcfg = cfg["llm"]
+    top_n = cfg["sections"]["nz_immigration"]["top_n"]
+    cands = sorted([a for a in merged if a.radar_score >= min_radar], key=lambda a: (a.radar_score, a.score), reverse=True)[: top_n * 2]
+    left = getattr(llm, "max_requests", 0) - getattr(llm, "requests", 0)
+    if len(cands) < 2 or left < int(lcfg.get("radar_recheck_min_left", 6)):
+        return merged
+    try:
+        out = llm.json_call(task="rank", system=RADAR_RECHECK_SYSTEM, user="\n".join(_line(a) for a in cands),
+                            schema=RADAR_RECHECK_SCHEMA, max_tokens=2000)
+    except Exception as e:  # noqa: BLE001
+        log.warning("radar recheck AI failed (%s); keeping first-pass grouping", e)
+        return merged
+    ids = {a.id for a in cands}
+    regrouped = _apply_groups(cands, out.get("groups", []), None, min_shared=1)
+    log.info("radar recheck: top %d → %d", len(cands), len(regrouped))
+    return regrouped + [a for a in merged if a.id not in ids]
+
+
 MAX_PER_SOURCE = 2   # config diversity.max_per_source 로 바꿈 (select 에서 설정)
 
 
@@ -796,6 +830,10 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     # 제목 핵심어 겹침(merge_same_story)으로 묶는다. llm.regroup_call: true 로 예전처럼 따로 호출할 수 있다.
     if llm is not None and cfg["llm"].get("regroup_call", False) and "nz_national" in sections and "nz_auckland" in sections:
         merged = refine_nz(by_section, merged, cfg, llm)
+
+    elif llm is not None and cfg["llm"].get("radar_recheck", False):
+        # 이슈 묶기 호출을 따로 하지 않을 때: 레이더 상위 후보만 짧게 '같은 이슈' 재확인 (같은 정책을 다룬 기사 2장 방지)
+        merged = recheck_radar(merged, cfg, llm, int(cfg.get("profile", {}).get("radar_min_score", 5)))
 
     junk = sum(1 for items in by_section.values() for a in items if a.junk)
     if junk:

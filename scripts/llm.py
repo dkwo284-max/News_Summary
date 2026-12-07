@@ -88,7 +88,10 @@ class BaseLLM:
             cost = u["input_tokens"] / 1e6 * p["input"] + u["output_tokens"] / 1e6 * p["output"]
             total += cost
             models[model] = {**u, "cost_usd": round(cost, 4)}
-        return {"provider": self.provider, "requests": self.requests, "models": models, "total_cost_usd": round(total, 4)}
+        rep = {"provider": self.provider, "requests": self.requests, "models": models, "total_cost_usd": round(total, 4)}
+        if getattr(self, "skipped", None):
+            rep["skipped_models"] = sorted(self.skipped)
+        return rep
 
     def log_report(self) -> dict:
         rep = self.report()
@@ -132,6 +135,11 @@ class GeminiLLM(BaseLLM):
             self.min_interval = max(self.min_interval, float(self.pcfg.get("production_min_interval_seconds", 13)))
         self._last = 0.0
         self._working: dict[str, list[str]] = {}
+        # 모델 건너뛰기: 한 실행 안에서 과부하·시간 초과로 연달아 skip_after_failures 번 실패한 모델은
+        # 남은 요청에서 시도하지 않는다(매 요청마다 같은 모델을 기다리느라 실행 시간이 바닥나는 것 방지).
+        self.skip_after = int(self.pcfg.get("skip_after_failures", 2) or 0)
+        self._fails: dict[str, int] = {}
+        self.skipped: set[str] = set()
         # 실행 전체 상한: 서버가 느려도 한 번 실행이 이 시간(초)을 넘기면 더 기다리지 않고 실패로 처리 → 원문 브리핑 + 자동 재시도로 넘어간다
         self.deadline = float(self.pcfg.get("run_deadline_seconds", 0) or 0)
         self._t0 = time.monotonic()
@@ -178,6 +186,8 @@ class GeminiLLM(BaseLLM):
         for rnd in range(rounds):
             transient = False
             for model in candidates:
+                if model in self.skipped and any(m not in self.skipped for m in candidates):
+                    continue
                 if self._expired():
                     raise LLMError(f"gemini run deadline ({int(self.deadline)}s) reached — {last_err or 'no response'}")
                 r = self._post(model, body)
@@ -194,6 +204,11 @@ class GeminiLLM(BaseLLM):
                 if r.status_code in (404, 429, 500, 503):
                     last_err = f"gemini HTTP {r.status_code} for {model}: {r.text[:200]}"
                     transient = transient or r.status_code != 404
+                    if r.status_code != 404 and self.skip_after:
+                        self._fails[model] = self._fails.get(model, 0) + 1
+                        if self._fails[model] >= self.skip_after and model not in self.skipped:
+                            self.skipped.add(model)
+                            log.warning("gemini %s failed %d times in a row — skipping it for the rest of this run", model, self._fails[model])
                     log.warning("gemini model %s failed (HTTP %s) — trying next candidate", model, r.status_code)
                     continue
                 if r.status_code >= 400:
@@ -201,6 +216,7 @@ class GeminiLLM(BaseLLM):
                         self.disabled = f"gemini HTTP {r.status_code} (API 키 확인 필요)"
                     raise LLMError(f"gemini HTTP {r.status_code}: {r.text[:300]}")
                 self._working[task] = [model]
+                self._fails[model] = 0
                 return self._parse(model, r.json())
             if not transient or rnd == rounds - 1:
                 break

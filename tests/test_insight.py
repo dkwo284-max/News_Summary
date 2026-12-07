@@ -84,3 +84,13 @@ def test_pick_targets_follow_menu_order():
     sections = {k: {"label": k, "items": [_item(f"id-{k}", "제목", "Title")]} for k in ("kr_society", "nz_immigration", "nz_economy", "akl_life")}
     out = pick_targets(sections, cfg, [])
     assert [k for k, *_ in out] == ["akl_life", "nz_economy", "nz_immigration"]   # 한국은 지난 보도 후보가 없어 제외
+
+
+def test_pick_targets_assesses_world_tab():
+    """세계 탭(kr_world·kr_tech)은 지난 보도가 없어도 '내게 미치는 영향'을 평가한다."""
+    keys = ("kr_society", "kr_world", "nz_economy")
+    cfg = {"sections": {k: {"region": "kr" if k.startswith("kr_") else "nz"} for k in keys},
+           "llm": {"summary_groups": [["nz_economy"], ["kr_world"], ["kr_society"]]}, "insight": {"assess_sections": ["kr_world"]}}
+    sections = {k: {"label": k, "items": [_item(f"id-{k}", "제목", "Title")]} for k in keys}
+    out = pick_targets(sections, cfg, [])
+    assert [(k, assess) for k, _, assess, _ in out] == [("nz_economy", True), ("kr_world", True)]

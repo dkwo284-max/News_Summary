@@ -1020,3 +1020,23 @@ def test_summarize_all_order_auckland_nz_immigration_korea(cfg):
         u = c["user"]
         firsts.append("akl" if "[섹션] akl_life" in u else "nz" if "[섹션] nz_society" in u else "imm" if "[섹션] nz_immigration" in u else "kr")
     assert firsts == ["akl", "nz", "imm", "kr"], firsts
+
+
+def test_gemini_skips_model_after_repeated_failures(cfg):
+    """한 실행에서 연달아 2번 과부하된 모델은 남은 요청에서 아예 시도하지 않는다."""
+    cfg["llm"]["gemini"]["skip_after_failures"] = 2
+    urls = []
+
+    def handler(req):
+        urls.append(str(req.url))
+        if "gemini-flash-lite-latest:" in str(req.url):
+            return httpx.Response(503, json={"error": {"status": "UNAVAILABLE"}})
+        return httpx.Response(200, json=_gemini_ok())
+
+    llm = _gemini(cfg, handler)
+    for _ in range(4):
+        llm._working.clear()   # 성공 모델 기억을 지워 매번 첫 후보부터 시도하게
+        llm.json_call(task="summary", system="s", user="u", schema={})
+    lite = [u for u in urls if "gemini-flash-lite-latest:" in u]
+    assert len(lite) == 2 and "gemini-flash-lite-latest" in llm.skipped
+    assert llm.report()["skipped_models"] == ["gemini-flash-lite-latest"]

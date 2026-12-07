@@ -290,6 +290,8 @@ llm:
   rank_batch_size: 520         # 선별 1회 요청에 넣을 최대 후보 수. 한국+뉴질랜드 후보 합계(보통 350건 안팎)가 이 이하면 요청 1회
   combined_rank: true          # true: 한국·뉴질랜드를 한 번에 선별 / false: 지역별 2회
   regroup_call: false          # true: 같은 이슈 묶기를 별도 AI 호출(+1회)로 한 번 더. 기본은 선별 호출의 same_as + 제목 핵심어 겹침으로 처리
+  radar_recheck: true          # 이민 레이더 상위 후보(최대 top_n×2건)만 AI 로 '같은 이슈' 한 번 더 확인 (+1회, 짧은 목록)
+  radar_recheck_min_left: 6    # 남은 요청 몫이 이 수 이상일 때만 (요약·인사이트·팟캐스트가 먼저)
 
   gemini:
     # 모델 후보 목록: 앞에서부터 시도하고, 단종·사용 불가(404)면 다음 후보로 넘어갑니다.
@@ -311,7 +313,8 @@ llm:
     min_interval_seconds: 10     # 요청 간 최소 간격 (분당 한도 보호)
     retry_wait_seconds: 60       # 429(분당 한도 초과) 시 한 번만 재시도하기 전 대기
     overload_wait_seconds: 20    # 500/503(일시 과부하) 시 재시도 전 대기. 그래도 실패하면 다음 모델 후보로
-    timeout_seconds: 180         # 응답 대기 한도. 넘기면 재시도 후 다음 모델 후보로
+    timeout_seconds: 90          # 응답 대기 한도. 넘기면 재시도 후 다음 모델 후보로 (180초는 과부하 때 두 번만 기다려도 6분이 사라져 90초로)
+    skip_after_failures: 2       # 한 실행에서 과부하·시간 초과로 연달아 2번 실패한 모델은 남은 요청에서 건너뜀 (0 = 끔)
     run_deadline_seconds: 900    # 한 번 실행에서 AI 호출에 쓸 수 있는 전체 시간(15분). 넘으면 포기하고 원문 브리핑 + 자동 재시도
 
   # 유료(Claude API) 로 바꾸려면 provider: "anthropic" + Secret ANTHROPIC_API_KEY. 구독(Pro/Max)과 별도로 청구됩니다.
@@ -334,6 +337,7 @@ insight:
   batch_size: 60
   history_days: 30
   skip_sections: [kr_entertainment]
+  assess_sections: [kr_world, kr_tech]   # 세계 탭(국제·기술)에도 '내게 미치는 영향' 한 줄 (환율·IT 일자리 등 고리가 있을 때만)
 
 # ── 치안 지도 (오클랜드 탭 → 치안) ────────────────────────
 # 오클랜드 기사에서 뽑은 사건 위치·등급(1급: 살인·흉기·총기·성범죄·납치·마약 / 2급: 강도·폭행·램레이드 / 3급: 절도·파손 / 사고)을

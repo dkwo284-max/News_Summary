@@ -69,6 +69,9 @@ def _system(cfg: dict) -> str:
 - watch: 앞으로 지켜볼 신호·날짜 하나(45자 이내, 예: 시행일·발표 예정·의견 수렴 마감). 없으면 "".
 - impact 가 "none" 이면 reason 만 짧게, actions 는 [], watch 는 "".
 [영향 평가: 생략] 기사는 impact "none", reason "", actions [], watch "".
+[영향 평가] 표시가 붙은 세계(국제·기술·과학) 기사는 '뉴질랜드에 사는 한국인 가족'의 눈으로 봅니다: 환율·송금, 한국·뉴질랜드 경제와 금리,
+  IT·기술 일자리, 항공·여행, 한국과 뉴질랜드의 관계처럼 실제로 이어지는 고리가 기사에 있을 때만 low 이상. 고리가 약하면 "none" 으로 두고
+  reason 에 한 줄만. 억지로 연결하지 마세요.
 
 [지난 보도 후보]가 있는 기사:
 - same_issue: 후보 중 이 기사와 '같은 이슈'(같은 정책·사건·논란의 이전 보도)인 것의 id 만. 단어만 겹치는 다른 사건은 제외.
@@ -166,9 +169,10 @@ def _block(item: dict, label: str, art: Article | None, assess: bool, cands: lis
 
 
 def pick_targets(sections: dict, cfg: dict, history: list[dict]) -> list[tuple[str, dict, bool, list[dict]]]:
-    """(섹션, 기사, 영향 평가 여부, 지난 보도 후보). 뉴질랜드 기사는 전부, 한국 기사는 지난 보도 후보가 있을 때만."""
+    """(섹션, 기사, 영향 평가 여부, 지난 보도 후보). 뉴질랜드 기사·assess_sections(세계 탭)는 전부, 그 밖의 한국 기사는 지난 보도 후보가 있을 때만."""
     region = lambda k: cfg["sections"].get(k, {}).get("region", "kr" if k.startswith("kr_") else "nz")
     skip = set(cfg.get("insight", {}).get("skip_sections", []))
+    assess = set(cfg.get("insight", {}).get("assess_sections", []))   # 한국 기사 중에서도 영향 평가를 붙일 섹션(세계 탭)
     out, seen = [], set()
     from summarize import group_rank
     order = sorted(sections.items(), key=lambda kv: group_rank(kv[0], cfg))  # 요약과 같은 순서: 오클랜드 → 뉴질랜드 → 이민 레이더 → 한국 (메뉴 순서)
@@ -179,7 +183,7 @@ def pick_targets(sections: dict, cfg: dict, history: list[dict]) -> list[tuple[s
             if it.get("carried_from") or it["id"] in seen:
                 continue
             cands = candidates({**it, "_section": k}, history)
-            nz = region(k) == "nz"
+            nz = region(k) == "nz" or k in assess
             if nz or cands:
                 seen.add(it["id"])
                 out.append((k, it, nz, cands))

@@ -81,3 +81,27 @@ def test_kr_articles_go_to_section_by_ai_category(cfg):
     chosen = select(arts, cfg, CatLLM(), T)
     where = {a.id: k for k, items in chosen.items() for a in items}
     assert where["1"] == "kr_politics" and where["2"] == "kr_world" and where["3"] == "kr_tech" and where["4"] == "kr_economy"
+
+
+class RadarLLM:
+    provider, max_requests, requests = "fake", 9, 1
+
+    def __init__(self):
+        self.calls = 0
+
+    def json_call(self, *, task, system, user, schema, max_tokens=16000):
+        self.calls += 1
+        return {"groups": [{"ids": ["1", "2"]}, {"ids": ["3"]}]}
+
+
+def test_radar_recheck_merges_same_issue(cfg):
+    a1 = art(1, "Immigration NZ accredits thousands of employers without checks", section="nz_immigration", score=8)
+    a2 = art(2, "40% of employer accreditations auto-approved, AI concerns", section="nz_immigration", score=7)
+    a3 = art(3, "Man deported for abusing refugee claim", section="nz_immigration", score=6)
+    for a in (a1, a2, a3):
+        a.radar_score = 8
+    llm = RadarLLM()
+    out = rank.recheck_radar([a1, a2, a3], cfg, llm, 5)
+    assert llm.calls == 1 and [a.id for a in out] == ["1", "3"] and a2.title in out[0].related
+    llm.requests = 5   # 남은 몫이 적으면 부르지 않음
+    assert rank.recheck_radar([a1, a3], cfg, llm, 5) == [a1, a3] and llm.calls == 1
