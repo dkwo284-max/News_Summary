@@ -1,8 +1,11 @@
 """알림(선택): Telegram Bot / Gmail SMTP. 비밀값은 환경변수(GitHub Secrets)에서만 읽는다."""
 from __future__ import annotations
 
+import json
 import os
 import smtplib
+from datetime import date, timedelta
+from pathlib import Path
 from email.message import EmailMessage
 
 import httpx
@@ -44,8 +47,48 @@ def compose(brief: dict, cfg: dict) -> str:
         w = ex.get("auckland_weather")
         if w:
             lines.append(f"🌤 오클랜드 {w['min']}~{w['max']}°C {w['desc']}")
+    if c.get("hub_digest", False):
+        lines.extend(hub_digest(brief, cfg))
     lines.append(cfg["output"]["app_url"])
     return "\n".join(lines)
+
+
+HUB = "https://dkwo284-max.github.io"
+
+
+def _get_json(url: str) -> dict | None:
+    try:
+        r = httpx.get(url, timeout=15, headers={"User-Agent": "DailyBrief-notify/1.0 (personal news digest)"})
+        return r.json() if r.status_code == 200 else None
+    except Exception:  # noqa: BLE001 — 허브 요약은 덤이라 실패해도 알림은 나감
+        return None
+
+
+def hub_digest(brief: dict, cfg: dict, fetch=_get_json) -> list[str]:
+    """My Hub 하루 요약: FX 방향·최근 7일 INZ 공식 페이지 변경·최근 3일 새 13F. 개인 값(목표 환율·프로필)은 기기에만 있어 넣지 않는다."""
+    out: list[str] = []
+    today = date.fromisoformat(brief["date"])
+    fx = fetch(f"{HUB}/FX_Radar/data/fx.json") or {}
+    k, sg = (fx.get("pairs") or {}).get("KRW") or {}, fx.get("signal") or {}
+    if k.get("last") and sg:
+        out.append(f"💱 FX: NZD/KRW {k['last']:.2f} · 한국→NZ {sg.get('to_nz', '—')} · NZ→한국 {sg.get('to_kr', '—')}")
+    try:
+        inz = json.loads((Path(cfg["output"]["data_dir"]) / "inz-changes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        inz = {}
+    since = (today - timedelta(days=7)).isoformat()
+    for e in sorted((x for x in inz.get("entries") or [] if x.get("date", "") >= since), key=lambda x: x["date"], reverse=True)[:3]:
+        f = (e.get("facts") or [{}])[0]
+        detail = f"{f['name']}: {f['before']} → {f['after']}" if f.get("name") else (e.get("summary_ko") or "내용 변경")
+        out.append(f"🛂 INZ {e['date'][5:]} {e.get('label', '')} — {detail}")
+    wh = fetch(f"{HUB}/Whale_Radar/data/dashboard.json") or {}
+    names = {i.get("id"): i.get("name") for i in wh.get("investors") or []}
+    recent = [a for a in (wh.get("season") or {}).get("arrived") or [] if a.get("filed", "")[:10] >= (today - timedelta(days=3)).isoformat()]
+    if recent:
+        out.append(f"🐋 새 13F {len(recent)}명: {', '.join(names.get(a['id'], a['id']) for a in recent[:4])}")
+    if out:
+        out.insert(0, "🧭 My Hub 요약")
+    return out
 
 
 def send_telegram(text: str) -> None:

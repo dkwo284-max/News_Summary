@@ -479,6 +479,7 @@ notify:
     immigration_alerts: true    # 🚨 이민 알림(중요 뉴스·처리 기간 변화)
     high_impact: true           # 🎯 내게 영향 큰 소식 제목 최대 3개
     status_note: true           # ⚠️ AI 요약 실패로 원문 중심 브리핑일 때 안내 한 줄
+    hub_digest: true            # 🧭 My Hub 요약: FX 방향·최근 7일 INZ 공식 변경·최근 3일 새 13F (텔레그램을 켜야 받음)
     weather_fx: true            # 💱 환율·🌤 날씨
 
 # ── 피드 ────────────────────────────────────────────────────

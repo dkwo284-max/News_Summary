@@ -1195,6 +1195,14 @@ async function init(): Promise<void> {
     chipState.akl = "hood";
     watch = loadWatch();
   }
+  { // 다른 앱(My Hub 알림 등)에서 탭을 바로 여는 링크: #tab=imm
+    const m = location.hash.match(/^#tab=([a-z]+)$/);
+    if (m && TABS.some((t) => t.id === m[1])) {
+      settings.tab = m[1];
+      saveSettings(settings);
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  }
   initSearch();
   initSettings();
   initOffline();
