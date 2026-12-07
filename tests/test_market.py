@@ -1,7 +1,7 @@
 import datetime as dt
 import math
 
-from scripts import market as m
+import market as m
 
 
 def _q(year_vals):

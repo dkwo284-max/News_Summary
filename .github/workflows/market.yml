@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q httpx openpyxl pytest
+      - run: pip install -q -r requirements-dev.txt openpyxl
       - run: python -m pytest -q tests/test_market.py
       - run: python scripts/market.py
       - name: Commit
