@@ -88,3 +88,63 @@ def test_publisher_domain_from_google_source_and_link():
     assert g[0].publisher_domain == "vietnam.vn" and g[0].source == "Vietnam.vn"
     d = parse_feed(RSS, FEED, FIXTURE_NOW, 24, 30)
     assert d[0].publisher_domain == "a.example"
+
+
+# ── 구글 뉴스 줄 세우기·재시도·캐시 ──
+from fetch import GoogleGate  # noqa: E402
+
+G1 = "https://news.google.com/rss/search?q=a"
+
+
+def _seq_client(seq):
+    """같은 주소에 차례로 다른 응답(seq: [(status, body), ...])."""
+    calls = []
+
+    def handler(request):
+        calls.append(str(request.url))
+        st, body = seq[min(len(calls) - 1, len(seq) - 1)]
+        return httpx.Response(st, content=body)
+    return httpx.Client(transport=httpx.MockTransport(handler)), calls
+
+
+def test_google_gate_retries_after_429():
+    client, calls = _seq_client([(429, ""), (200, RSS)])
+    waits = []
+    gate = GoogleGate(gap=0, retries=2, backoff=(5.0,), sleep=waits.append)
+    feed = {**FEED, "url": G1}
+    items, used, err = fetch_feed(client, feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30}, gate)
+    assert err is None and len(items) == 1 and len(calls) == 2
+    assert 5.0 in waits and gate.hits_429 == 1
+
+
+def test_google_gate_respects_wait_budget():
+    client, calls = _seq_client([(429, "")])
+    gate = GoogleGate(gap=0, retries=5, backoff=(30.0,), wait_budget=40, sleep=lambda s: None)
+    feed = {**FEED, "url": G1}
+    items, used, err = fetch_feed(client, feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30}, gate)
+    assert items == [] and "429" in err
+    assert len(calls) == 2   # 첫 시도 + 30초 기다린 재시도 1번, 다음 30초는 한도(40초) 초과라 포기
+
+
+def test_non_google_url_tried_before_google_fallback():
+    feed = {**FEED, "url": G1, "fallbacks": ["https://direct.example/rss"]}
+    client, calls = _seq_client([(200, RSS)])
+    items, used, err = fetch_feed(client, feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30})
+    assert used == "https://direct.example/rss" and calls == ["https://direct.example/rss"]
+
+
+def test_blocked_feed_uses_recent_cache(tmp_path):
+    feed = {**FEED, "url": "https://a.example/rss"}
+    ok = _client({"https://a.example/rss": (200, RSS)})
+    fetch_feed(ok, feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30}, cache_dir=tmp_path)
+    items, used, err = fetch_feed(_client({}), feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30}, cache_dir=tmp_path)
+    assert err is None and used.startswith("cache:") and len(items) == 1
+
+
+def test_stale_cache_ignored(tmp_path):
+    from datetime import timedelta
+    feed = {**FEED, "url": "https://a.example/rss"}
+    ok = _client({"https://a.example/rss": (200, RSS)})
+    fetch_feed(ok, feed, FIXTURE_NOW - timedelta(hours=60), {"lookback_hours": 24, "max_items_per_feed": 30}, cache_dir=tmp_path)
+    items, used, err = fetch_feed(_client({}), feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30}, cache_dir=tmp_path)
+    assert items == [] and used is None and err

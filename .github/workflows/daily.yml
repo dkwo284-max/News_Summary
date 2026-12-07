@@ -75,6 +75,12 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+      # 피드 캐시: 성공한 피드 원문을 실행 사이에 이어 받아, 구글 뉴스가 막힌 날 대신 씀 (저장소에는 커밋하지 않음)
+      - uses: actions/cache@v4
+        with:
+          path: .cache/feeds
+          key: feeds-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: feeds-
 
       - name: Generate brief
         id: run

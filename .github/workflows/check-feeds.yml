@@ -20,6 +20,17 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Real fetch (same path as the daily run, no AI)
+        continue-on-error: true
+        env:
+          PYTHONPATH: scripts
+        run: |
+          python -c "
+          from common import load_config; from fetch import fetch_all
+          a, f, s = fetch_all(load_config())
+          print(f'REAL FETCH: {len(a)} articles, {len(s)} feeds, {len(f)} failed', [x['id'] for x in f])
+          print('cache used:', [x['id'] for x in s if str(x.get('url') or '').startswith('cache:')])
+          "
       - name: Check feeds
         id: check
         run: |

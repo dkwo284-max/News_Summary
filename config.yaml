@@ -19,6 +19,13 @@ fetch:
   extract_body: true          # 상위 기사 본문 일부를 요약 입력으로만 사용 (저장하지 않음)
   body_chars: 1500            # 뉴질랜드 기사 본문 발췌 길이 (영향 분석·사건 위치 대조에 씀)
   body_chars_kr: 800          # 한국 기사는 요약만 하므로 짧게 (AI 입력 절감)
+  # 구글 뉴스 피드(33개)는 한꺼번에 보내면 429(요청 과다)로 막혀 섹션이 비므로 한 줄로 세워 보냄
+  google_news:
+    gap_seconds: 1.5              # 구글 요청 사이 최소 간격(+무작위 0~절반)
+    retries: 2                    # 429/503 이면 10초·25초 쉬고 다시 (Retry-After 가 있으면 그 시간, 최대 60초)
+    wait_budget_seconds: 240      # 한 실행에서 막힘 때문에 기다리는 시간 총량 상한
+    second_pass_pause_seconds: 30 # 그래도 막힌 피드는 30초 쉬고 한 번 더
+  cache_dir: .cache/feeds         # 성공한 피드 원문 보관(GitHub Actions 캐시, 커밋 안 함) → 다음 실행에서 막히면 48시간 안의 것 사용
 
 dedupe:
   title_similarity: 85        # rapidfuzz token_set_ratio 임계값
