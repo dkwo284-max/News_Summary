@@ -1,13 +1,15 @@
-name: Job market map data (MBIE Jobs Online)
+name: Job market map data (MBIE Jobs Online + SEEK)
 
-# 채용 레이더 '시장 지형' 탭용: MBIE Jobs Online(정부 공고 지수)을 받아 web/public/data/market.json 생성 (AI 없음).
-# 지금은 1회성 탐색(market_probe.py)으로 파일 구조를 확인하는 단계.
+# 채용 레이더 '시장 지형' 탭용: MBIE Jobs Online(정부 온라인 공고 지수)과 SEEK(지원자 수·광고 연봉 지수)를 받아
+# web/public/data/market.json 생성 (AI 없음). MBIE 월간 자료는 매달 중순, 분기 자료는 분기 끝 다음 달 말, SEEK는 매달 중순 발표.
+# 배포는 매일 Daily Brief 배포(daily.yml)에 함께 실립니다.
 on:
+  schedule:
+    - cron: "17 4 3,19 * *"
   workflow_dispatch:
   push:
     branches: [main]
     paths:
-      - "scripts/market_probe.py"
       - "scripts/market.py"
       - ".github/workflows/market.yml"
 
@@ -26,13 +28,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q httpx openpyxl
-      - run: python scripts/market_probe.py --seek-only --seek-data
+      - run: pip install -q httpx openpyxl pytest
+      - run: python -m pytest -q tests/test_market.py
+      - run: python scripts/market.py
       - name: Commit
         run: |
           git config user.name "daily-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/market-raw
+          git add web/public/data/market.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "data: market probe"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          git commit -m "data: job market map"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0; git rebase --abort 2>/dev/null; sleep 5; done
+          echo "::error::market data could not be pushed"; exit 1
