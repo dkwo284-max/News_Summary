@@ -4,6 +4,7 @@
 import { getOrigin, setOrigin, WAITEMATA } from "./origin";
 import { km, type GPData } from "./gpmap";
 import { dayStats, verdict, type Activity, type Hourly, type Level } from "./leisure-score";
+import { bookingDue, holidayPrograms, loadVisits, nzDate, saveVisit, schoolHoliday, STAR_OPTS, visitAdjust, type CalEvent } from "./leisure-life";
 import { familyCost, openStatus, todayHours, visitBits, weekendDays, type Details, type OsmInfo, type WeekDay } from "./leisure-plus";
 
 type H = <K extends keyof HTMLElementTagNameMap>(
@@ -213,7 +214,11 @@ function whenConnected(el: HTMLElement): Promise<boolean> {
 
 export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const root = h("div", { class: "leisure" });
-  const [data, spotData, osmData] = await Promise.all([loadJson<LeisureData>("data/leisure.json"), loadJson<SpotData>("data/spots.json"), loadJson<OsmData>("data/leisure-osm.json")]);
+  const [data, spotData, osmData, calData] = await Promise.all([loadJson<LeisureData>("data/leisure.json"), loadJson<SpotData>("data/spots.json"), loadJson<OsmData>("data/leisure-osm.json"), loadJson<{ events: CalEvent[] }>("data/calendar.json")]);
+  const calEvents = calData?.events ?? [];
+  const hol = schoolHoliday(calEvents);
+  let visits = loadVisits();
+  const lifeBox = h("div", {});
   const osm = osmData?.facilities ?? {};
   /** 운영 시간(opening_hours 형식): OpenStreetMap 값 우선, 없으면 공식 페이지에서 읽어 검증한 값 */
   const hoursOf = (f: Facility) => osm[f.id]?.hours || f.details?.hours_osm || undefined;
@@ -316,12 +321,12 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const listBox = h("div", {});
   const missBox = h("div", {});
   void picksBox;
-  views.today.append(pickerBox, weekendBox, today, favBox);
+  views.today.append(lifeBox, pickerBox, weekendBox, today, favBox);
   views.map.append(controls, settingsBox, h("div", { class: "leisure-mapbar" }, sizeBtn), stage, legend, cmpBox, listBox, missBox);
   views.member.append(golfBox, costBox);
   if (o.compact) root.append(h("section", { class: "hood-card lhead" }, h("h2", {}, "🏖️ 이번 주말 뭐 하지?"),
     h("p", { class: "board-note" }, "주말 코스와 오늘 날씨만 보여 드려요. 지도·요금·회원권 비교·낚시 규칙은 '주말 나들이' 앱에 있어요."),
-    h("a", { class: "chip", href: "./leisure.html", style: "display:inline-block;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), pickerBox, weekendBox, today);
+    h("a", { class: "chip", href: "./leisure.html", style: "display:inline-block;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), lifeBox, pickerBox, weekendBox, today);
   // 상단은 화면 전환 탭 + 한 줄 요약만. 자료 설명은 눌러서 펼침(앱 제목이 이미 '주말 나들이'라 큰 제목은 생략)
   else root.append(h("section", { class: "hood-card lhead lhead-slim" }, viewBar,
     h("details", { class: "lhead-src" }, h("summary", {}, `시설 ${facilities.length}곳 · 요금 확인 ${facilities.filter((f) => f.fees.length || f.free).length}곳 · 운영 시간 확인 ${facilities.filter((f) => hoursOf(f) || f.details?.hours).length}곳 · 자료 기준`),
@@ -661,6 +666,23 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     renderFavs();
   }
 
+  function visitSelect(f: Facility): HTMLElement {
+    const v = visits[f.id];
+    const sel = h("select", { class: "lc-visit", "aria-label": `${f.name} 다녀온 곳 기록` }) as HTMLSelectElement;
+    for (const [val, label] of STAR_OPTS) {
+      if (val === "x" && !v) continue;
+      sel.append(h("option", { value: val }, val === "" && v ? `✅ ${v.d.slice(5).replace("-", "/")} ${"★".repeat(v.s)}` : label));
+    }
+    sel.value = "";
+    sel.addEventListener("change", () => {
+      const x = sel.value;
+      if (!x) return;
+      visits = saveVisit(f.id, x === "x" ? null : { d: nzDate(), s: +x });
+      renderAll();
+    });
+    return sel;
+  }
+
   function card(f: Facility): HTMLElement {
     const d = distF(f), pb = priceBadge(f), ki = kindInfo(f.kind);
     const top = [...f.fees].sort((a, b) => feeRank(a) - feeRank(b)).slice(0, 2).map((x) => `${x.label.replace(/\s*\(.*?\)\s*/g, " ").trim().slice(0, 26)} ${money(x.amount, x.period)}`);
@@ -684,7 +706,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       extraLine(f),
       h("div", { class: "lc-ages" }, ...ages.filter((a) => a !== "adult" || ages.length < 3).map((a) => h("span", { class: "age-b" }, AGE_SHORT[a]))),
       top.length ? h("ul", { class: "lc-fees" }, ...top.map((t) => h("li", {}, t))) : null,
-      h("label", { class: "lc-cmp" }, box, " 비교"));
+      h("div", { class: "lc-foot" }, h("label", { class: "lc-cmp" }, box, " 비교"), visitSelect(f)));
   }
 
   /** 운영 시간 한 줄: OSM 값이 있으면 "지금 영업 중 · 21:00 마감", 없으면 공식 페이지에 적힌 글 그대로, 둘 다 없으면 표시 안 함 */
@@ -727,7 +749,10 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       if (d != null) why.push(`${d.toFixed(1)}km`);
       if (rainy && indoor) why.push("비 와도 가능");
       if (!rainy && !indoor && (f.kind === "swim" || f.kind === "walk")) why.push("오늘 날씨에 맞음");
-      const score = (d ?? 30) + (st.open ? -4 : st.open === false ? 25 : 0) + (pb.cls === "free" ? -4 : pb.cls === "cheap" ? -2 : pb.cls === "na" ? 6 : 0)
+      const va = visitAdjust(visits[f.id]);
+      if (Object.keys(visits).length) why.push(va.why);   // 기록을 쓰기 시작한 사람에게만 '안 가 본 곳' 표시
+      if (hol?.now && who === "kids" && ["kids", "swim", "climb"].includes(f.kind)) why.push("방학이라 붐빔 — 일찍");
+      const score = va.score + (d ?? 30) + (st.open ? -4 : st.open === false ? 25 : 0) + (pb.cls === "free" ? -4 : pb.cls === "cheap" ? -2 : pb.cls === "na" ? 6 : 0)
         + (!rainy && !indoor && (f.kind === "swim" || f.kind === "walk") ? -3 : 0) + (favs.includes(f.id) ? -3 : 0);
       return { f, ok: okBudget && okFar && okWx, score, why, shut: st.open === false };
     });
@@ -750,11 +775,12 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const MOOD = { wet: ["☔ 비 예보 — 실내 코스", (f: Facility) => isIndoor(f)], hot: ["🏖️ 더운 날 — 물놀이 코스", (f: Facility) => f.kind === "swim" || f.kind === "kayak"],
       mild: ["🌤️ 선선한 날 — 걷기·놀이 코스", (f: Facility) => f.kind === "walk" || f.kind === "climb" || (f.kind === "kids" && !isIndoor(f)) || f.kind === "swim"] } as const;
     const used = new Set<string>();
+    weekendMains = [];
     const blocks = days.map((d) => {
       const [title, fit] = MOOD[d.mood];
       const mains = facilities.filter((f) => f.status !== "closed" && f.ll && fitsWho(f) && fit(f) && !used.has(f.id) && !["golf", "sailing", "fishing"].includes(f.kind))
         .sort((a, b) => (distF(a) ?? 99) - (distF(b) ?? 99) + (priceBadge(a).cls === "free" ? -3 : 0) - (priceBadge(b).cls === "free" ? -3 : 0)).slice(0, 2);
-      mains.forEach((f) => used.add(f.id));
+      mains.forEach((f) => { used.add(f.id); weekendMains.push(f); });
       const items = mains.map((f, i) => {
         const near = d.mood === "wet" || !f.ll ? null : spots.map((sp) => ({ sp, d: km(f.ll!, sp.ll) })).filter((x) => (x.sp.t === "playground" || x.sp.t === "beach" || x.sp.t === "splash") && x.d <= 2.5).sort((a, b) => a.d - b.d)[0];
         const b = h("button", { type: "button", class: "leisure-name" }, `${kindInfo(f.kind).icon} ${f.name}`);
@@ -766,8 +792,39 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       return h("div", { class: "wk-day" }, h("h3", {}, `${d.label} `, h("small", {}, `${d.date.slice(5).replace("-", "/")} · ${d.text}`)), h("p", { class: "wk-mood" }, title),
         items.length ? h("ol", { class: "wk-course" }, ...items) : h("p", { class: "muted" }, "조건에 맞는 곳을 찾지 못했어요."));
     });
+    renderLife();
     weekendBox.replaceChildren(h("section", { class: "hood-card" }, h("h2", {}, "🗓️ 이번 주말 코스"), h("div", { class: "wk-grid" }, ...blocks),
       h("p", { class: "board-note" }, "주말 예보(오늘 브리핑 기준)와 위에서 고른 ‘누구와’에 맞춰 가까운 순으로 골랐어요. 화살표 뒤는 그 근처의 무료 놀이터·해변이에요. 이름을 누르면 지도에서 볼 수 있어요.")));
+  }
+
+  // ── 방학·예약 챙기기·다녀온 곳 ──
+  let weekendMains: Facility[] = [];
+  function renderLife() {
+    const parts: HTMLElement[] = [];
+    if (hol) {
+      const progs = holidayPrograms(calEvents, hol.ev);
+      parts.push(h("section", { class: "hood-card life-hol" }, h("h2", {}, hol.label),
+        h("p", { class: "muted" }, "방학에는 실내 놀이터·수영장·도서관이 특히 붐벼요. 문 여는 시간에 맞춰 가거나 평일 오전을 노리세요. 방학 프로그램은 일찍 마감돼요."),
+        progs.length ? h("ul", { class: "leisure-fees" }, ...progs.map((e) => h("li", {}, `${e.date.slice(5).replace("-", "/")}${e.end ? "~" + e.end.slice(5).replace("-", "/") : ""} `, e.url ? o.link(e.url, e.title) : h("span", {}, e.title),
+          h("small", { class: "muted" }, `${e.free ? " · 무료" : ""}${e.place ? " · " + e.place : ""}`)))) : null,
+        o.link(hol.ev.url || "https://www.education.govt.nz/school/school-terms-and-holidays/", "공식 학기·방학 날짜")));
+    }
+    const fav = favs.map((id) => facilities.find((f) => f.id === id)).filter((f): f is Facility => !!f);
+    const liked = facilities.filter((f) => (visits[f.id]?.s ?? 0) >= 4);
+    const bk = bookingDue([...weekendMains, ...fav, ...liked]);
+    if (bk.due && bk.list.length) {
+      parts.push(h("section", { class: "hood-card life-book" }, h("h2", {}, "📞 이번 주말 예약 챙기기"),
+        h("ul", { class: "leisure-fees" }, ...bk.list.slice(0, 6).map((f) => h("li", {}, `${kindInfo(f.kind).icon} ${f.name} `,
+          h("span", { class: `pb ${f.details?.booking === "required" ? "warn" : "io"}` }, f.details?.booking === "required" ? "예약 필수" : "예약 권장"), " ",
+          f.home ? o.link(f.home, "예약·안내") : null))),
+        h("p", { class: "board-note" }, "목·금·토에만 보여요. 주말 코스·즐겨찾기·좋았던 곳(★4 이상) 중 공식 안내에 예약이 필요하다고 적힌 곳이에요.")));
+    }
+    const log = Object.entries(visits).map(([id, v]) => ({ f: facilities.find((x) => x.id === id), v })).filter((x): x is { f: Facility; v: typeof x.v } => !!x.f).sort((a, b) => b.v.d.localeCompare(a.v.d));
+    if (log.length) {
+      parts.push(h("details", { class: "hood-card life-log" }, h("summary", {}, `📒 다녀온 곳 ${log.length}곳 `, h("small", { class: "muted" }, `· 새로운 곳을 먼저 추천해요`)),
+        h("ul", { class: "leisure-fees" }, ...log.slice(0, 30).map(({ f, v }) => h("li", {}, `${v.d.slice(5).replace("-", "/")} ${kindInfo(f.kind).icon} ${f.name} `, h("span", { class: "muted" }, "★".repeat(v.s)))))));
+    }
+    lifeBox.replaceChildren(...parts);
   }
 
   function showView(v: View) {

@@ -1258,3 +1258,9 @@ small { font-size: max(12px, 80%); }
 .lc-cmp { min-height: 36px; display: inline-flex; align-items: center; gap: 6px; }
 .lc-cmp input { width: 20px; height: 20px; }
 .lc-name { min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+/* 주말 나들이: 다녀온 곳 기록·방학·예약 챙기기 */
+.lc-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.lc-visit { font: inherit; font-size: max(12px, .75rem); min-height: 36px; max-width: 60%; padding: 4px 6px; border-radius: 8px; border: 1px solid var(--line, #e5e7eb); background: var(--card, transparent); color: inherit; }
+.life-hol { border-left: 4px solid #f59e0b; }
+.life-book { border-left: 4px solid #2563eb; }
+.life-log summary { cursor: pointer; font-weight: 600; }
