@@ -755,7 +755,7 @@ def test_new_exclusions_and_radar_caps(cfg):
     from rank import cap_radar
     a = art(1, "'Fundraising to stay alive': Nurse's rare cancer")
     assert excluded_reason(a, cfg)
-    assert cap_radar(art(2, "Express Entry points: 3 critical changes for applicants"), cfg, 9) == 3
+    assert cap_radar(art(2, "Express Entry points: 3 critical changes for applicants"), cfg, 9) <= 3
 
 
 def test_preselect_keeps_reserved_feed_items():
@@ -1040,3 +1040,23 @@ def test_gemini_skips_model_after_repeated_failures(cfg):
     lite = [u for u in urls if "gemini-flash-lite-latest:" in u]
     assert len(lite) == 2 and "gemini-flash-lite-latest" in llm.skipped
     assert llm.report()["skipped_models"] == ["gemini-flash-lite-latest"]
+
+
+@pytest.mark.parametrize("title,source,allowed", [
+    ("Where house prices rose and fell in 2026 as housing downturn deepens", "NZ Herald", False),       # 이민 피드에 섞인 집값 기사
+    ("'You could barely move': Police find more than 800 cannabis plants", "NZ Herald", False),
+    ("I asked Waikato Museum to respect our flag. Someone asked if I had a say as a migrant", "awaaz", False),  # migrant 만 등장
+    ("Full video: The parties react to the final election results", "1News", False),
+    ("Thousands of businesses approved to hire migrants without human checks", "RNZ", True),
+    ("NZ's $5 million investor visa shift: what does it mean for housing", "Indianweekender", True),
+    ("新西兰技术移民优先级大洗牌", "新西兰中文先驱网", True),
+    ("뉴질랜드 영주권 신청 수수료 인상", "Google News", True),
+    ("Two ways of showing your commitment to be suspended", "Immigration New Zealand", True),         # INZ 공식은 항상 통과
+])
+def test_radar_gate_keeps_only_immigration_system_stories(cfg, title, source, allowed):
+    from rank import cap_radar
+    a = art(1, title)
+    a.source = source
+    a.section = "nz_immigration"
+    assert (cap_radar(a, cfg, 8) >= 5) is allowed          # AI 가 8점을 줘도 관문에서 걸러짐
+    assert (heuristic_radar(a, cfg) >= 5) is allowed       # AI 가 실패한 날(키워드 대체)도 같은 기준

@@ -92,7 +92,9 @@ def _radar_rule(cfg: dict) -> str:
   독자: {profile}
   기준: 독자의 다음 단계(졸업 후 취업비자, 취업비자, 영주권, 시민권)에 직접 영향을 주는 정책 변경·처리 지연·수수료·
   규정 해석은 8~10, 관련 통계·고용시장은 5~7, 신규 학생비자·관광비자·계절근로·타국 이민정책은 0~3.
-  총선 정당별 이민·취업비자·영주권 공약, 연정 협상·새 정부의 이민 정책 방향은 7~9 (독자의 다음 단계에 영향)."""
+  총선 정당별 이민·취업비자·영주권 공약, 연정 협상·새 정부의 이민 정책 방향은 7~9 (독자의 다음 단계에 영향).
+  이민자가 등장할 뿐 이민 제도와 무관한 기사(범죄·재판·사고, 개인 사연·오피니언, 집값·치안·일반 정치·선거 결과)는 0~2.
+  개별 이민 사건(추방 결정·난민 신청 악용·이민 법무사 비위)은 제도 변화가 아니므로 3~5."""
 
 
 CATEGORY_RULE = """- category: 뉴질랜드 기사 분류 — "education"(교육: 초등·중간학교(primary/intermediate) 정책·교사·교육과정·학교 급식·
@@ -197,10 +199,22 @@ def heuristic_score(a: Article, cfg: dict, region: str, now: datetime) -> tuple[
     return max(1, min(10, round(score))), immigration
 
 
+def radar_gate(a: Article, cfg: dict) -> bool:
+    """이민 레이더 관문: INZ 공식 기사이거나, 제목·설명에 이민 제도 낱말(profile.radar_gate)이 있어야 통과.
+    관문 목록이 없으면 모두 통과(예전 동작)."""
+    gate = cfg.get("profile", {}).get("radar_gate")
+    if not gate or a.source == "Immigration New Zealand" or "immigration.govt.nz" in (a.publisher_domain or a.url or ""):
+        return True
+    return _kw_hits(f"{a.title} {a.description}", gate) > 0
+
+
 def heuristic_radar(a: Article, cfg: dict) -> int:
-    """AI 없이: 독자 프로필 키워드로 이민 레이더 관련도(0~10)."""
+    """AI 없이: 독자 프로필 키워드로 이민 레이더 관련도(0~10). 관문을 못 넘으면 0 —
+    이민 전용 피드(커뮤니티 매체)에 섞여 온 집값·치안 기사가 기본 5점으로 레이더에 오르지 않게."""
     prof = cfg.get("profile", {})
     text = f"{a.title} {a.description}"
+    if not radar_gate(a, cfg):
+        return 0
     high = _kw_hits(text, prof.get("radar_high", []))
     low = _kw_hits(text, prof.get("radar_low", []))
     if high:
@@ -214,6 +228,8 @@ def cap_radar(a: Article, cfg: dict, score: int) -> int:
     """AI 가 관심 밖 주제(신규 학생비자·관광비자·행사 안내 등)를 높게 매겨도, 제목에 radar_low 키워드만 있고
     radar_high 키워드가 없으면 3점 이하로 제한한다."""
     prof = cfg.get("profile", {})
+    if not radar_gate(a, cfg):
+        return min(score, 2)   # 이민 제도 낱말이 없으면 AI 가 높게 매겨도 레이더에 싣지 않음
     if _kw_hits(a.title, prof.get("radar_low", [])) and not _kw_hits(a.title, prof.get("radar_high", [])):
         return min(score, 3)
     return score

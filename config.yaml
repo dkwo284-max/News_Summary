@@ -180,11 +180,50 @@ profile:
     다른 나라의 이민 정책.
   radar_min_score: 5     # 레이더 관련도(0~10)가 이 점수 이상인 기사만 이민 레이더에 표시
   alert_radar_score: 9   # 이 점수 이상이면 '이민 알림'(앱 상단 배너 + 텔레그램/이메일 알림 맨 위)
+  # 이민 레이더 관문: 제목·설명에 이 낱말이 하나도 없으면(INZ 공식 기사 제외) AI 점수와 상관없이 레이더에 싣지 않는다(관련도 2 이하).
+  # 'migrant' 만 나오는 사건·범죄·개인 사연·오피니언, 이민 피드에 섞여 들어온 집값·치안 기사를 걸러낸다.
+  radar_gate:
+    - immigration
+    - immigrant
+    - immigrants
+    - visa
+    - visas
+    - residence
+    - residency
+    - resident
+    - citizenship
+    - INZ
+    - AEWV
+    - PSWV
+    - "accredited employer"
+    - "skilled migrant"
+    - "green list"
+    - "migrant worker"
+    - "migrant workers"
+    - "migrant exploitation"
+    - "hire migrants"
+    - "migration"
+    - overstayer
+    - overstayers
+    - deport
+    - deportation
+    - deported
+    - asylum
+    - refugee
+    - 이민
+    - 비자
+    - 영주권
+    - 시민권
+    - 移民
+    - 签证
+    - 永居
+    - 居留
+    - 绿卡
   radar_high:            # AI 없이 돌 때 레이더 점수를 높게 줄 키워드
     - "immigration policy"
     - "immigration pledge"
-    - "migrant"
-    - "migrants"
+    - "migrant workers"
+    - "skilled migrants"
     - "post study work"
     - "post-study work"
     - PSWV
