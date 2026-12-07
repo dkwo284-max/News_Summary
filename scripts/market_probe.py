@@ -61,6 +61,26 @@ def main():
             res["files"].append(info)
         except Exception as e:
             res["files"].append({"url": u, "error": str(e)[:200]})
+    if "--seek-data" in sys.argv:
+        pg = "https://nz.seek.com/about/news/article/employment-and-salary-data"
+        raw = c.get(pg).text
+        links = list(dict.fromkeys(httpx.URL(pg).join(m.group(1)).__str__() for m in re.finditer(r'href="([^"]+\.(?:xlsx|xls|csv)[^"]*)"', raw, re.I)))
+        res["seek_data"] = {"page": pg, "links": links, "files": []}
+        for d in links[:4]:
+            try:
+                f = c.get(d); b = f.content; info = {"url": d, "status": f.status_code, "bytes": len(b)}
+                if b[:2] == b"PK":
+                    import openpyxl
+                    wb = openpyxl.load_workbook(io.BytesIO(b), data_only=True)
+                    info["sheets"] = {ws.title: {"dims": f"{ws.max_row}x{ws.max_column}", "head": [[str(x)[:30] if x is not None else "" for x in row[:16]] for row in list(ws.iter_rows(values_only=True))[:12]]} for ws in wb.worksheets[:12]}
+                    (OUT / ("seek-" + re.sub(r"[^A-Za-z0-9._-]", "_", d.rsplit("/", 1)[-1].split("?")[0])[:60])).write_bytes(b)
+                else:
+                    info["head"] = b[:600].decode("utf-8", "replace")
+                res["seek_data"]["files"].append(info)
+            except Exception as e:
+                res["seek_data"]["files"].append({"url": d, "error": str(e)[:200]})
+        (OUT / "probe-seek.json").write_text(json.dumps(res["seek_data"], ensure_ascii=False, indent=1))
+        return
     for u in SEEK:
         try:
             t = text(c.get(u).text)
