@@ -1,6 +1,6 @@
 {
  "date": "2026-12-09",
- "generated_at": "2026-12-09T03:19:17+13:00",
+ "generated_at": "2026-12-09T03:38:43+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -187,17 +187,20 @@
   },
   "kr_economy": {
    "label": "경제",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "현대카드와 NHN페이코에서 대규모 개인정보 유출 사고가 발생해 보안 강화 조치가 시급합니다.",
    "items": [
     {
      "id": "bc2476f53780",
-     "title_ko": "현대카드, 해킹으로 가맹점주 개인정보 80만건 유출",
+     "title_ko": "현대카드, 가맹점주 개인정보 80만건 유출",
      "summary_ko": [
-      "현대카드는 가맹점주 개인정보 유출을 확인했다고 8일 밝혔다.",
-      "지난 6일 오후 12시 현대카드는 ‘가맹점별 적립률 조회’ 페이지에서 대량의 정보 조회가 발생한 것을 발견했고, 접근 기록을 확인하는 과정에서…",
-      "현재까지 확인된 유출 규모는 약 80여만건인 것으로 전해졌다."
+      "현대카드는 가맹점별 적립률 조회 페이지에서 대규모 정보 조회가 발생해 개인정보 유출을 확인했습니다.",
+      "현재까지 확인된 유출 규모는 약 80여만 건에 달하는 것으로 전해졌습니다.",
+      "이번 유출 사고로 인해 가맹점주들의 추가 피해 우려와 함께 금융권 보안 점검이 강화될 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "사건사고"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -214,17 +217,31 @@
       }
      ],
      "original_title": "현대카드, 해킹으로 가맹점주 개인정보 80만건 유출",
-     "published_at": "2026-12-08T09:57+00:00"
+     "published_at": "2026-12-08T09:57+00:00",
+     "figure": {
+      "v": "80만 건",
+      "l": "유출 규모",
+      "l_en": "Leak Scale"
+     },
+     "title_en": "Hyundai Card Leaks 800,000 Personal Info Records of Franchise Owners",
+     "summary_en": [
+      "Hyundai Card confirmed personal information leaks after detecting a massive surge of inquiries on its franchise reward rate inquiry page.",
+      "The scale of leaked information confirmed so far is reported to be around 800,000 cases.",
+      "This incident raises concerns over additional damages to franchise owners and is expected to prompt tighter financial security checks."
+     ]
     },
     {
      "id": "98767ad52458",
-     "title_ko": "[속보] 국세청, ‘세무냥이’ 세무사 합격 취소 결정…추가 합격자는 없어",
+     "title_ko": "국세청, AI 부정행위 세무사 수석합격 취소",
      "summary_ko": [
-      "인공지능(AI)을 활용해 세무사 시험에서 부정행위를 저질렀다고 자수한 수석 합격자가 결국 합격 취소 처분을 받았다.",
-      "향후 5년간 세무사 시험에도 응시할 수 없다.",
-      "국세청은 8일 세.."
+      "국세청은 AI를 활용해 세무사 시험에서 부정행위를 저질렀다고 자수한 수석 합격자 한모 씨의 합격을 취소했습니다.",
+      "한 씨는 향후 5년간 세무사 시험 응시 자격이 박탈되며, 최소합격인원 충족으로 추가 합격자는 없습니다.",
+      "이번 조치는 첨단 기술을 악용한 부정행위에 대응하여 국가자격시험의 공정성을 지키기 위한 것입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -237,15 +254,32 @@
       }
      ],
      "original_title": "[속보] 국세청, ‘세무냥이’ 세무사 합격 취소 결정…추가 합격자는 없어",
-     "published_at": "2026-12-08T07:42+00:00"
+     "published_at": "2026-12-08T07:42+00:00",
+     "figure": {
+      "v": "5년",
+      "l": "응시 제한",
+      "l_en": "Exam Ban"
+     },
+     "title_en": "National Tax Service Cancels Top Tax Accountant Pass Due to AI Cheating",
+     "summary_en": [
+      "The National Tax Service canceled the passing qualification of a top applicant who confessed to cheating using AI in the tax accountant exam.",
+      "The individual is banned from taking the exam for the next 5 years, and no additional passer will be selected as the minimum requirement is met.",
+      "This measure aims to protect the fairness of national qualification exams against cheating using advanced technology."
+     ]
     },
     {
      "id": "8f992ac8d989",
-     "title_ko": "\"韓경제 K자형 양극화 극심…물가안정 확신때까지 긴축\"",
+     "title_ko": "한국은행 총재 \"K자형 양극화 심화…물가 안정까지 긴축\"",
      "summary_ko": [
-      "신현송 한국은행 총재(사진)는 인공지능(AI) 투자 붐에 따른 반도체 호황에도 성장의 온기가 내수 전반으로 확산하지 못하면서 한국 경제의 'K…"
+      "신현송 한국은행 총재는 반도체 호황에도 성장의 온기가 내수로 퍼지지 않아 K자형 양극화가 심화하고 있다고 진단했습니다.",
+      "한은은 비용과 수요 압력 대응을 위해 물가상승률이 목표치인 2%로 수렴한다는 확신이 들 때까지 긴축을 유지할 방침입니다.",
+      "이러한 기조 아래 내년 근원물가 상승률 전망치를 상향 조정하며 경제 전반의 불확실성을 주시하고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "금리",
+      "물가"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -254,17 +288,30 @@
       }
      ],
      "original_title": "\"韓경제 K자형 양극화 극심…물가안정 확신때까지 긴축\"",
-     "published_at": "2026-12-08T13:55+00:00"
+     "published_at": "2026-12-08T13:55+00:00",
+     "figure": {
+      "v": "2%",
+      "l": "물가 목표치",
+      "l_en": "Inflation Target"
+     },
+     "title_en": "BOK Governor Warns of K-shaped Polarization and Stances on Tightening",
+     "summary_en": [
+      "BOK Governor Shin Hyun-song diagnosed that K-shaped polarization is worsening as the warmth of growth fails to spread domestically despite the semiconductor boom.",
+      "The BOK plans to maintain tightening until confident that inflation converges to the 2% target to cope with cost and demand pressures.",
+      "Under this stance, next year's core inflation forecast was revised upward while monitoring overall economic uncertainties."
+     ]
     },
     {
      "id": "819f4f428a9c",
-     "title_ko": "與지도부 “조희대 탄핵소추안 금주 처리… 9일 의총서 보고”",
+     "title_ko": "민주당 지도부, 조희대 대법원장 탄핵소추안 금주 처리",
      "summary_ko": [
-      "더불어민주당 지도부가 조희대 대법원장 탄핵소추안을 주중 처리하기로 결정했다고 8일 밝혔다.",
-      "박성준 민주당 수석대변인은 이날 국회에서 열린 야간 최고위 회의가 끝난 뒤 “금주 중 탄핵소추안을 처리하는 데 의견을 모았다”고 밝혔다.",
-      "국회 법제사법위원회 회부는 하지 않기로 했다."
+      "더불어민주당 지도부는 조희대 대법원장 탄핵소추안을 이번 주 중에 처리하기로 결정했습니다.",
+      "박성준 수석대변인은 야간 최고위원 회의 후 법제사법위원회 회부 없이 본회의에서 탄핵소추안을 처리하겠다고 밝혔습니다.",
+      "이번 결정으로 향후 정치권과 법원 간의 극심한 대립과 파장이 예상됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -273,15 +320,26 @@
       }
      ],
      "original_title": "與지도부 “조희대 탄핵소추안 금주 처리… 9일 의총서 보고”",
-     "published_at": "2026-12-08T12:14+00:00"
+     "published_at": "2026-12-08T12:14+00:00",
+     "title_en": "DPK Leadership to Process Chief Justice Cho Hee-dae Impeachment This Week",
+     "summary_en": [
+      "The leadership of the Democratic Party of Korea decided to process the impeachment motion against Chief Justice Cho Hee-dae within this week.",
+      "Senior Spokesperson Park Sung-joon stated after a nighttime supreme council meeting that the motion will be processed without referral to the Legislation and Judiciary C…",
+      "This decision is expected to cause severe political conflict and repercussions between the political circle and the judiciary."
+     ]
     },
     {
      "id": "0dda1e5b31e5",
-     "title_ko": "NHN페이코 606만 명 개인정보 유출…“NHN클라우드 해킹 여파”",
+     "title_ko": "NHN페이코 606만 명 개인정보 유출 발생",
      "summary_ko": [
-      "NHN페이코 606만 명 개인정보 유출…“NHN클라우드 해킹 여파”"
+      "NHN페이코 가입자 606만 명의 개인정보가 유출되는 사고가 발생했습니다.",
+      "이번 유출은 NHN클라우드 해킹 여파로 발생한 것으로 파악되고 있습니다.",
+      "관계 당국의 조사를 통해 정확한 피해 규모와 유출 경위가 추가로 밝혀질 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -290,24 +348,82 @@
       }
      ],
      "original_title": "NHN페이코 606만 명 개인정보 유출…“NHN클라우드 해킹 여파”",
-     "published_at": "2026-12-08T12:12+00:00"
+     "published_at": "2026-12-08T12:12+00:00",
+     "figure": {
+      "v": "606만 명",
+      "l": "유출 규모",
+      "l_en": "Leak Scale"
+     },
+     "title_en": "NHN Payco Suffers Personal Info Leak Affecting 6.06 Million Users",
+     "summary_en": [
+      "An incident occurred where personal information of 6.06 million NHN Payco subscribers was leaked.",
+      "The leak has been identified as a fallout from the hacking of NHN Cloud.",
+      "Precise damage scale and leakage routes are expected to be revealed through further investigations by relevant authorities."
+     ],
+     "timeline": [
+      {
+       "date": "2026-11-25",
+       "title_ko": "하나저축은행 고객 552명 개인정보 유출 발생",
+       "url": "https://www.mk.co.kr/news/economy/12217458",
+       "id": "ee9f79a20def"
+      },
+      {
+       "date": "2026-11-27",
+       "title_ko": "CJ올리브영 업무시스템 해킹으로 개인정보 유출",
+       "url": "https://www.yna.co.kr/view/AKR20261126192200030",
+       "id": "87d3f091d9b3"
+      },
+      {
+       "date": "2026-12-06",
+       "title_ko": "웅진씽크빅, 해킹으로 고객·교사 등 개인정보 유출",
+       "title_en": "Woongjin ThinkBig Suffers Personal Info Leak of Customers and Teachers Due to Hacking",
+       "url": "https://www.yna.co.kr/view/AKR20261205049800030",
+       "id": "caac4bdc686e"
+      },
+      {
+       "date": "2026-12-06",
+       "title_ko": "11번가, 비정상적 접근으로 7485명 개인정보 유출",
+       "title_en": "11st Leaks Personal Information of 7,485 People Due to Abnormal Access",
+       "url": "https://www.chosun.com/economy/industry-company/2026/12/05/GM3DKMJZMM2TSMBXGFTDOYLFGU/",
+       "id": "17ac7f61fa6a"
+      },
+      {
+       "date": "2026-12-07",
+       "title_ko": "공소청 전·현직 직원 1만3927명 정보 유출",
+       "title_en": "Personal data of 13,927 prosecution agency staff leaked",
+       "url": "https://www.mk.co.kr/news/society/12227105",
+       "id": "970eff90c84c"
+      },
+      {
+       "date": "2026-12-08",
+       "title_ko": "산업은행 해킹 발생…고객 216명 개인정보 유출",
+       "title_en": "KDB hacking incident results in personal info leak for 216 customers",
+       "url": "https://www.mk.co.kr/news/economy/12228174",
+       "id": "23322891a99c"
+      }
+     ],
+     "changed": "이번에는 NHN클라우드 해킹 여파로 페이코 가입자 606만 명의 대규모 개인정보가 유출되었습니다.",
+     "changed_en": "This incident involves a large-scale data leak of 6,060,000 PAYCO users following a breach at NHN Cloud."
     }
    ],
-   "error": "gemini HTTP 503 for gemini-flash-latest: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "briefing_en": "Large-scale personal information leaks occurred at Hyundai Card and NHN Payco, requiring urgent security enhancements."
   },
   "kr_entertainment": {
    "label": "연예",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "뉴진스가 내년 해린과 혜인의 2인 체제 컴백을 알리며 멤버별 개별 활동 계획을 공개했습니다.",
    "items": [
     {
      "id": "2701f0a47336",
-     "title_ko": "'유방암 극복' 박미선, BTS와 처음 끝 같이...\"자랑스러워\"",
+     "title_ko": "박미선, 방탄소년단 월드투어 완주 소감 전해",
      "summary_ko": [
-      "유방암 투병 후 일상으로 돌아온 방송인 박미선이 방탄소년단을 향한 변함없는 팬심을 드러냈다.",
-      "오랜만에 장거리 여행에 나서며 행복한 근황을 전했다.",
-      "8일 박미선은 개인 SNS를 통해 \"월드투어 처음과 끝을 같이 했어요."
+      "유방암 투병을 극복한 방송인 박미선이 방탄소년단의 월드투어 처음과 끝을 함께했다고 밝혔습니다.",
+      "오랜만의 장거리 여행 속에서 방탄소년단을 향한 변함없는 팬심과 행복한 근황을 전했습니다.",
+      "팬들과 대중은 박미선의 건강한 일상 복귀와 따뜻한 행보에 응원을 보내고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -316,17 +432,25 @@
       }
      ],
      "original_title": "'유방암 극복' 박미선, BTS와 처음 끝 같이...\"자랑스러워\"",
-     "published_at": "2026-12-08T13:47+00:00"
+     "published_at": "2026-12-08T13:47+00:00",
+     "title_en": "Park Mi-sun Shares Thoughts on Completing BTS World Tour Journey",
+     "summary_en": [
+      "Broadcaster Park Mi-sun, who overcame breast cancer, shared that she accompanied the beginning and end of BTS's world tour.",
+      "Amid a long-distance trip, she showed unwavering fandom toward BTS and expressed her happy daily life.",
+      "Fans and the public are sending support for Park's healthy return to daily life and warm activities."
+     ]
     },
     {
      "id": "ac73eafa2074",
-     "title_ko": "박수홍♥김다예 딸, 손끝 야무지네..벌써 케이크 만들기 성공 ‘흐뭇’",
+     "title_ko": "박수홍 아내 김다예, 딸과 함께 만든 케이크 공개",
      "summary_ko": [
-      "박수홍의 아내 김다예가 딸과의 일상을 공유했다.",
-      "김다예는 8일 개인 채널에 “아기가 만든 케이크”라는 글과 함께 사진 한 장을 게재했다.",
-      "공개된 사진에는 블루베리와 딸기를 얹은 생크림 케이크가 담겨 있다."
+      "박수홍의 아내 김다예가 딸과 함께 케이크 만들기에 성공한 일상을 공개했습니다.",
+      "블루베리와 딸기를 얹은 생크림 케이크 사진을 통해 단목 조화로운 가족의 모습을 보여줬습니다.",
+      "대중은 야무진 손끝으로 완성된 아들의 모습에 흐뭇한 반응을 보이고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -335,15 +459,26 @@
       }
      ],
      "original_title": "박수홍♥김다예 딸, 손끝 야무지네..벌써 케이크 만들기 성공 ‘흐뭇’",
-     "published_at": "2026-12-08T13:22+00:00"
+     "published_at": "2026-12-08T13:22+00:00",
+     "title_en": "Park Soo-hong's Wife Kim Da-ye Reveals Cake Made with Daughter",
+     "summary_en": [
+      "Kim Da-ye, wife of Park Soo-hong, shared her daily life of successfully making a cake with her daughter.",
+      "She shared a picture of a fresh cream cake topped with blueberries and strawberries, showing a harmonious family moment.",
+      "The public is responding warmly to the child's deft skills shown in the creation."
+     ]
     },
     {
      "id": "f44d4104bba4",
-     "title_ko": "“조진웅 처음 보자마자…” 두번째 시그널 엇갈린 반응",
+     "title_ko": "드라마 '시그널' 두 번째 시즌 향한 엇갈린 반응",
      "summary_ko": [
-      "“조진웅 처음 보자마자…” 두번째 시그널 엇갈린 반응"
+      "배우 조진웅 등이 출연하는 드라마 '시그널' 두 번째 시즌에 대한 시청자들의 반응이 엇갈리고 있습니다.",
+      "첫 방송 직후 배우들의 연기와 연출 스타일에 대해 다양한 평가가 오가고 있습니다.",
+      "앞으로 전개될 스토리와 회차를 거듭함에 따라 시청자들의 평가가 어떻게 바뀔지 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -352,15 +487,26 @@
       }
      ],
      "original_title": "“조진웅 처음 보자마자…” 두번째 시그널 엇갈린 반응",
-     "published_at": "2026-12-08T11:16+00:00"
+     "published_at": "2026-12-08T11:16+00:00",
+     "title_en": "Mixed Reactions Follow the Premiere of 'Signal' Season 2",
+     "summary_en": [
+      "Viewers are showing mixed reactions to the second season of the drama 'Signal' starring Cho Jin-woong and others.",
+      "Various evaluations are being exchanged regarding the actors' performances and directing style right after the premiere.",
+      "Attention is focused on how viewer evaluations will shift as the story unfolds in upcoming episodes."
+     ]
     },
     {
      "id": "6f0a9db0dc41",
-     "title_ko": "뉴진스, 내년 해린·혜인 2인 체제 컴백…민지 연기·하니 솔로(종합2보)",
+     "title_ko": "뉴진스, 내년 해린·혜인 2인 체제 컴백",
      "summary_ko": [
-      "걸그룹 뉴진스가 내년 상반기 새 앨범을 내고 3년 만에 컴백한다."
+      "걸그룹 뉴진스가 내년 상반기 멤버 해린과 혜인 중심의 2인 체제로 새 앨범을 발표하며 3년 만에 컴백합니다.",
+      "민지는 배우로 전향해 연기 활동에 도전하고, 하니는 솔로 가수로 독자적인 음악 활동을 이어갈 예정입니다.",
+      "완전체 활동 여부는 미정인 가운데 멤버들의 개별 도약이 향후 가요계에 미칠 영향이 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -369,10 +515,21 @@
       }
      ],
      "original_title": "뉴진스, 내년 해린·혜인 2인 체제 컴백…민지 연기·하니 솔로(종합2보)",
-     "published_at": "2026-12-08T09:09+00:00"
+     "published_at": "2026-12-08T09:09+00:00",
+     "figure": {
+      "v": "3년",
+      "l": "컴백 주기",
+      "l_en": "Comeback Period"
+     },
+     "title_en": "NewJeans to Make Comeback as Duo of Haerin and Hyein Next Year",
+     "summary_en": [
+      "Girl group NewJeans will make a comeback after 3 years by releasing a new album in the first half of next year as a duo focusing on Haerin and Hyein.",
+      "Minji will transition into acting to take on new challenges, while Hanni will continue independent music activities as a solo singer.",
+      "While full-group activities remain undecided, the individual leaps of the members are drawing attention for their impact on the K-pop scene."
+     ]
     }
    ],
-   "error": "gemini HTTP 503 for gemini-flash-latest: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "briefing_en": "NewJeans announced their comeback as a duo of Haerin and Hyein next year, while revealing individual activity plans."
   },
   "kr_politics": {
    "label": "정치",
@@ -507,15 +664,20 @@
   },
   "kr_world": {
    "label": "국제",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "독일 작센안할트 주에서 극우 정당 AfD가 제2차 세계대전 이후 처음으로 주정부 집권에 성공했습니다.",
    "items": [
     {
      "id": "beb6c9f57a8a",
-     "title_ko": "사우디 연합군 \"후티 반군, 민간 주유소 공격해 4명 부상\"",
+     "title_ko": "사우디 주도 연합군 \"후티 반군 민간 주유소 공격… 4명 부상\"",
      "summary_ko": [
-      "김상훈 특파원 = 사우디아라비아 남서부 카미스 무샤이트의 한 민간 주유소가 후티 반군의 드론 공격을 받아 4명이 다쳤다고 사..."
+      "사우디아라비아 남서부 카미스 무샤이트의 민간 주유소가 후티 반군의 드론 공격을 받았습니다.",
+      "이번 공격으로 초기 집계 결과 4명의 부상자가 발생해 관계 당국이 현장에 출동했습니다.",
+      "중동 지역의 군사적 긴장이 지속되는 가운데 민간 시설을 겨냥한 공격에 대한 우려가 커지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사건사고",
+      "국제"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -528,15 +690,38 @@
       }
      ],
      "original_title": "사우디 연합군 \"후티 반군, 민간 주유소 공격해 4명 부상\"",
-     "published_at": "2026-12-08T12:53+00:00"
+     "published_at": "2026-12-08T12:53+00:00",
+     "figure": {
+      "v": "4명",
+      "l": "부상자 수",
+      "l_en": "Injured Count"
+     },
+     "title_en": "Saudi-led Coalition Says Houthi Drone Attack on Gas Station Injures 4",
+     "summary_en": [
+      "A private gas station in Khamis Mushait, southwestern Saudi Arabia, was targeted by a Houthi drone attack.",
+      "The attack resulted in 4 injuries according to initial counts, prompting authorities to rush to the scene.",
+      "Concerns are growing over attacks targeting civilian facilities amid ongoing military tensions in the Middle East."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "중동 지역의 군사적 충돌 뉴스로 뉴질랜드 현지 생활이나 이민 수속에 직접적인 연관이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This is a Middle Eastern military conflict news story with no direct connection to life or immigration processes in New Zealand."
+     }
     },
     {
      "id": "c47054110d10",
-     "title_ko": "독일 '극우 방화벽' 무너져…AfD, 나치 이후 첫 주정부 집권(종합)",
+     "title_ko": "독일 극우 AfD, 2차대전 후 첫 주정부 집권",
      "summary_ko": [
-      "김계연 특파원 = 독일대안당(AfD)이 극우 성향 정당으로는 제2차 세계대전 이후 처음으로 독일 주정부에서 집권에 성공했다."
+      "독일대안당(AfD)이 작센안할트 주의회 투표를 통해 제2차 세계대전 이후 극우 정당으로는 처음으로 주정부 집권에 성공했습니다.",
+      "울리히 지크문트 AfD 원내대표가 두 차례 투표 끝에 과반 찬성으로 주총리로 선출되었습니다.",
+      "기성 정당들의 극우 '방화벽'이 무너지면서 독일 정계 내 책임 공방과 정치적 파장이 거세질 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "국제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -545,15 +730,38 @@
       }
      ],
      "original_title": "독일 '극우 방화벽' 무너져…AfD, 나치 이후 첫 주정부 집권(종합)",
-     "published_at": "2026-12-08T13:18+00:00"
+     "published_at": "2026-12-08T13:18+00:00",
+     "figure": {
+      "v": "44표",
+      "l": "주총리 득표수",
+      "l_en": "Premier Votes"
+     },
+     "title_en": "German Far-right AfD Wins State Government for First Time Since WWII",
+     "summary_en": [
+      "The Alternative for Germany (AfD) succeeded in taking power in a state government for the first time since WWII through a vote in the Saxony-Anhalt state parliament.",
+      "Ulrich Siegmund, AfD's parliamentary leader, was elected state premier with a majority vote after two rounds.",
+      "As the mainstream parties' 'firewall' against the far-right collapsed, political fallout and debates over responsibility are expected to intensify in Germany."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "독일 주정부 정세 변화로 오클랜드 유학생 가족의 취업비자나 영주권 준비에 영향이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This political development in a German state does not affect the family's work visa or residency preparations in Auckland."
+     }
     },
     {
      "id": "100f09ae56db",
-     "title_ko": "네타냐후 전화 ‘수신 거부’ 트럼프, 이란전 출구 전략은 ‘안갯속’",
+     "title_ko": "네타냐후 전화 거부한 트럼프, 이란전 출구 전략은 안갯속",
      "summary_ko": [
-      "네타냐후 전화 ‘수신 거부’ 트럼프, 이란전 출구 전략은 ‘안갯속’"
+      "도널드 트럼프 미국 대통령이 베냐민 네타냐후 이스라엘 총리의 전화를 수신 거부한 것으로 전해졌습니다.",
+      "중동 정세가 요동치는 가운데 미국의 이란전 출구 전략은 여전히 안갯속에 빠져 있습니다.",
+      "향후 미국의 외교적 개입 방향에 따라 중동 안보 지형이 크게 좌우될 것으로 보입니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "국제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -562,15 +770,33 @@
       }
      ],
      "original_title": "네타냐후 전화 ‘수신 거부’ 트럼프, 이란전 출구 전략은 ‘안갯속’",
-     "published_at": "2026-12-08T11:41+00:00"
+     "published_at": "2026-12-08T11:41+00:00",
+     "title_en": "Trump Avoids Netanyahu's Call as Iran Conflict Exit Strategy Remains Unclear",
+     "summary_en": [
+      "Reports indicate that U.S. President Donald Trump declined a phone call from Israeli Prime Minister Benjamin Netanyahu.",
+      "Amid shifting Middle Eastern dynamics, the U.S. exit strategy regarding the Iran conflict remains shrouded in uncertainty.",
+      "The security landscape in the Middle East is expected to heavily depend on the direction of future U.S. diplomatic intervention."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "미국과 이스라엘 외교 갈등 보도로 뉴질랜드 정착 과정에 직접적인 영향을 주지 않습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This diplomatic friction between the US and Israel does not directly impact the family's settlement process in New Zealand."
+     }
     },
     {
      "id": "3cf30934c219",
-     "title_ko": "이란 외교장관 “최우선 목표 외교”…협상 상대로는 밴스 부통령 지목",
+     "title_ko": "이란 외교장관 \"외교 최우선\"…협상 상대로 밴스 지목",
      "summary_ko": [
-      "이란 외교장관 “최우선 목표 외교”…협상 상대로는 밴스 부통령 지목"
+      "이란 외교장관은 외교를 최우선 목표로 삼겠다고 밝히며 대화의 가능성을 열어두었습니다.",
+      "특히 향후 협상 상대로 미국의 밴스 부통령을 지목해 눈길을 끌었습니다.",
+      "국제사회의 중재 노력과 함께 양측 간의 외교적 접촉이 성사될지 관심이 모아지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "국제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -579,15 +805,33 @@
       }
      ],
      "original_title": "이란 외교장관 “최우선 목표 외교”…협상 상대로는 밴스 부통령 지목",
-     "published_at": "2026-12-08T11:41+00:00"
+     "published_at": "2026-12-08T11:41+00:00",
+     "title_en": "Iran Foreign Minister Puts Diplomacy First and Points to Vance for Talks",
+     "summary_en": [
+      "The Iranian foreign minister stated that diplomacy is the top priority, keeping the door open for dialogue.",
+      "Notably, he designated U.S. Vice President Vance as his preferred counterpart for future negotiations.",
+      "Attention is focused on whether diplomatic contact between the two sides will materialize alongside international mediation efforts."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "이란 외교 관련 국제 뉴스로 뉴질랜드 유학생의 구직이나 비자 절차와 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This international news regarding Iranian diplomacy is unrelated to the job search or visa procedures of students in New Zealand."
+     }
     },
     {
      "id": "9f5fd0d489f2",
-     "title_ko": "‘전후 첫 극우 주총리’ 노린 독일대안당, 1차 투표서 단 1표 차로 과반 실패",
+     "title_ko": "독일대안당, 1차 투표서 1표 차로 과반 실패",
      "summary_ko": [
-      "‘전후 첫 극우 주총리’ 노린 독일대안당, 1차 투표서 단 1표 차로 과반 실패"
+      "독일 작센안할트 주에서 극우 정당인 독일대안당이 주총리 선출 1차 투표에서 단 1표 차이로 과반 확보에 실패했습니다.",
+      "과반을 목전에 뒀던 AfD는 이어진 투표를 통해 집권 시도를 이어갔습니다.",
+      "기성 정당들의 정치적 방어선이 흔들리는 가운데 독일 정계의 긴장감이 고조되고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "국제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -596,22 +840,45 @@
       }
      ],
      "original_title": "‘전후 첫 극우 주총리’ 노린 독일대안당, 1차 투표서 단 1표 차로 과반 실패",
-     "published_at": "2026-12-08T11:26+00:00"
+     "published_at": "2026-12-08T11:26+00:00",
+     "figure": {
+      "v": "1표",
+      "l": "표차",
+      "l_en": "Vote Margin"
+     },
+     "title_en": "Germany's AfD Misses Majority by 1 Vote in First Round of State Premier Vote",
+     "summary_en": [
+      "Germany's far-right AfD failed to secure a majority by just 1 vote in the first round of voting for the state premier in Saxony-Anhalt.",
+      "Having narrowly missed the majority, the AfD continued its bid for power through subsequent rounds of voting.",
+      "Tensions in German politics are escalating as the political defense lines of established parties begin to shake."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "독일 정당 관련 소식으로 뉴질랜드 이민 생활이나 취업 시장에 영향을 미치지 않습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This news about German political parties does not affect New Zealand's immigration life or job market."
+     }
     }
    ],
-   "error": "gemini HTTP 503 for gemini-flash-latest: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "briefing_en": "The far-right AfD successfully took power in a German state government for the first time since World War II in Saxony-Anhalt."
   },
   "kr_tech": {
    "label": "기술·과학",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "가상자산 시장의 변동성이 커지고 차세대 무기 체계와 통신 기술에 대한 관심이 높아지고 있습니다.",
    "items": [
     {
      "id": "e9c40edd5a39",
-     "title_ko": "부자아빠, 가상자산 전부 팔았다...\"폭락 때마다 사라더니\" 부글",
+     "title_ko": "부자아빠 저자 로버트 기요사키, 가상자산 전량 매각",
      "summary_ko": [
-      "부자아빠, 가상자산 전부 팔았다...\"폭락 때마다 사라더니\" 부글"
+      "유명 저자 로버트 기요사키가 보유하고 있던 가상자산을 전량 매각한 것으로 알려졌습니다.",
+      "폭락 장세마다 자산을 처분하는 행보에 투자자들 사이에서 엇갈린 반응이 나오고 있습니다.",
+      "암호화폐 시장의 변동성이 커진 가운데 주요 투자자들의 움직임이 시장에 미치는 영향이 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "기술"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -620,15 +887,33 @@
       }
      ],
      "original_title": "부자아빠, 가상자산 전부 팔았다...\"폭락 때마다 사라더니\" 부글",
-     "published_at": "2026-12-08T13:24+00:00"
+     "published_at": "2026-12-08T13:24+00:00",
+     "title_en": "'Rich Dad' Author Robert Kiyosaki Sells All Crypto Holdings",
+     "summary_en": [
+      "Renowned author Robert Kiyosaki is known to have sold off all of his cryptocurrency holdings.",
+      "His pattern of liquidating assets during market slumps has drawn mixed reactions among investors.",
+      "Amid growing volatility in the crypto market, the impact of major investors' movements on the market is drawing attention."
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "개인의 가상자산 매각 소식은 뉴질랜드 거주 가족의 환율이나 자산 관리에 간접적으로만 참고됩니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This news on an individual selling crypto assets is only of indirect reference for asset management or exchange rates."
+     }
     },
     {
      "id": "8a0c3e062f09",
-     "title_ko": "양자 이슈에 비트코인 창시자가 움직였다?",
+     "title_ko": "양자 컴퓨팅 이슈 속 비트코인 창시자 지갑 움직임 포착",
      "summary_ko": [
-      "양자 이슈에 비트코인 창시자가 움직였다?"
+      "양자 컴퓨팅 관련 기술적 이슈가 대두되는 가운데 비트코인 창시자의 지갑과 관련된 움직임이 포착되었습니다.",
+      "초기 가상자산 생태계의 보안과 양자 위협에 대한 우려가 동시에 제기되고 있습니다.",
+      "향후 양자 기술 발전이 암호화폐 보안 체계에 미칠 파장에 관심이 집중됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -637,15 +922,32 @@
       }
      ],
      "original_title": "양자 이슈에 비트코인 창시자가 움직였다?",
-     "published_at": "2026-12-08T09:11+00:00"
+     "published_at": "2026-12-08T09:11+00:00",
+     "title_en": "Bitcoin Creator's Wallet Activity Spotted Amid Quantum Computing Issues",
+     "summary_en": [
+      "Activity related to the Bitcoin creator's wallet has been spotted as quantum computing technology issues emerge.",
+      "Concerns regarding security in the early cryptocurrency ecosystem and quantum threats are being raised simultaneously.",
+      "Attention is focused on the impact that future quantum technology advancements will have on cryptocurrency security systems."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "가상자산 보안 및 양자 컴퓨팅 관련 기술 이슈로 뉴질랜드 영주권 및 취업 준비와 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This technical issue regarding crypto security and quantum computing is unrelated to New Zealand residency and job preparation."
+     }
     },
     {
      "id": "4749cfbcac9d",
-     "title_ko": "어, 자주포는 어디 갔지?... 드론·우주 무기가 뜬다",
+     "title_ko": "현대전의 변화… 드론·우주 무기 체계 급부상",
      "summary_ko": [
-      "어, 자주포는 어디 갔지?... 드론·우주 무기가 뜬다"
+      "최근 전장에서 전통적인 무기 체계 대신 드론과 우주 무기 등 첨단 기술 장비의 비중이 빠르게 커지고 있습니다.",
+      "무인화와 첨단 과학기술의 결합이 현대전의 양상을 근본적으로 바꾸고 있다는 분석입니다.",
+      "방산 산업의 패러다임이 첨단 기술 중심으로 재편되면서 관련 기술 확보 경쟁이 치열해질 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -654,15 +956,32 @@
       }
      ],
      "original_title": "어, 자주포는 어디 갔지?... 드론·우주 무기가 뜬다",
-     "published_at": "2026-12-08T08:05+00:00"
+     "published_at": "2026-12-08T08:05+00:00",
+     "title_en": "Shifting Modern Warfare: Drones and Space Weapons Rapidly Rise",
+     "summary_en": [
+      "The proportion of advanced technological equipment such as drones and space weapons is rapidly growing in modern battlefields instead of traditional weapon systems.",
+      "Analysis suggests that the combination of unmanned systems and advanced science and technology is fundamentally changing modern warfare patterns.",
+      "As the paradigm of the defense industry reorganizes around high technology, competition to secure related technologies is expected to intensify."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "현대전의 무기 체계 변화에 관한 기사로 뉴질랜드 현지 취업이나 생활에 영향을 주지 않습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This article on modern warfare weapon systems does not affect local employment or daily life in New Zealand."
+     }
     },
     {
      "id": "e239942208e0",
-     "title_ko": "\"LTE 섞어 쓰던 5G 안녕\"…5G 단독모드, 오해와 진실",
+     "title_ko": "5G 단독모드(SA) 도입 확산과 주요 오해와 진실",
      "summary_ko": [
-      "\"LTE 섞어 쓰던 5G 안녕\"…5G 단독모드, 오해와 진실"
+      "LTE를 혼용하던 방식에서 벗어나 순수 5G 통신만을 사용하는 단독모드(SA) 서비스가 주목받고 있습니다.",
+      "기존 비단독모드(NSA) 대비 속도와 지연 시간 면에서 장점이 있지만 소비자의 오해도 존재합니다.",
+      "통신 인프라의 고도화에 따라 향후 차세대 모바일 서비스 품질이 한층 향상될 것으로 기대됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -671,10 +990,23 @@
       }
      ],
      "original_title": "\"LTE 섞어 쓰던 5G 안녕\"…5G 단독모드, 오해와 진실",
-     "published_at": "2026-12-08T07:54+00:00"
+     "published_at": "2026-12-08T07:54+00:00",
+     "title_en": "Expansion of 5G Standalone Mode (SA) and Its Myths vs. Facts",
+     "summary_en": [
+      "Standalone mode (SA) service, which uses pure 5G communication rather than mixing with LTE, is gaining attention.",
+      "It offers advantages in speed and latency compared to the existing non-standalone (NSA) mode, though consumer misconceptions persist.",
+      "With the advancement of communication infrastructure, the quality of next-generation mobile services is expected to improve further."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "5G 통신 기술 방식에 대한 설명으로 오클랜드 유학생 가족의 이민·취업 목표와 직접 관련이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This explanation of 5G communication technology is not directly related to the family's immigration and employment goals in Auckland."
+     }
     }
    ],
-   "error": "gemini HTTP 503 for gemini-flash-latest: {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+   "briefing_en": "Volatility in the cryptocurrency market is growing alongside increasing interest in next-generation weapon systems and communication technologies."
   },
   "nz_society": {
    "label": "사회",
@@ -2598,27 +2930,14 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_economy, kr_entertainment, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics",
+  "degraded_reason": "요약 실패: nz_society, nz_education, nz_economy, nz_politics",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
    "items": 75,
-   "bad": 33,
+   "bad": 20,
    "redone": [],
    "bad_ids": [
-    "8f992ac8d989",
-    "0dda1e5b31e5",
-    "f44d4104bba4",
-    "6f0a9db0dc41",
-    "beb6c9f57a8a",
-    "c47054110d10",
-    "100f09ae56db",
-    "3cf30934c219",
-    "9f5fd0d489f2",
-    "e9c40edd5a39",
-    "8a0c3e062f09",
-    "4749cfbcac9d",
-    "e239942208e0",
     "2cd0dd1fdf39",
     "77806d25a355",
     "407272e9c6c5",
@@ -2635,8 +2954,21 @@
     "db8fae2bd570",
     "db1b508cf0ba",
     "1de3c21d7e21",
-    "2f21c3800971"
+    "2f21c3800971",
+    "38b4d4b4154c",
+    "60787079690e",
+    "4128ffed0f20"
    ]
+  },
+  "repaired": {
+   "summary": [
+    "kr_economy",
+    "kr_entertainment",
+    "kr_world",
+    "kr_tech"
+   ],
+   "insight": true,
+   "requests": 2
   }
  }
 }
