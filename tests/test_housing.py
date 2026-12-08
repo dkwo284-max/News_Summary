@@ -100,11 +100,13 @@ def test_validate_requires_core():
 
 import io  # noqa: E402
 
+import pytest  # noqa: E402
+
 import housing_outlook as ho  # noqa: E402
 
 
 def _efu_xlsx() -> bytes:
-    import openpyxl
+    openpyxl = pytest.importorskip("openpyxl")  # CI 공통 실행에는 없음 (housing.yml 은 설치)
 
     wb = openpyxl.Workbook()
     ws = wb.active
