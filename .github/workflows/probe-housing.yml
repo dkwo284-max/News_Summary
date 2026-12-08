@@ -1,0 +1,22 @@
+name: Probe housing sources (temporary)
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/probe_housing.py, .github/workflows/probe-housing.yml]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install httpx
+      - run: python scripts/probe_housing.py /tmp/raw
+      - name: Push raw files to housing-raw branch
+        run: |
+          cd /tmp/raw && git init -q && git checkout -q -b housing-raw
+          git config user.name probe && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -qm raw
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" housing-raw
