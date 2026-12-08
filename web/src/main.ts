@@ -42,7 +42,7 @@ const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
 // ── 상태 ──────────────────────────────────────────────────
 const settings: Settings = loadSettings();
 let brief: Brief | null = null;
-type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension";
+type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing";
 type Chip = { key: ChipKey; label: string };
 const NZ_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -50,6 +50,7 @@ const NZ_CHIPS: Chip[] = [
   { key: "nz_education", label: "교육" },
   { key: "nz_economy", label: "경제" },
   { key: "nz_politics", label: "정치" },
+  { key: "housing", label: "🏠 집값·호주" },
 ];
 const AKL_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -637,6 +638,16 @@ function renderMain(): void {
     const chips = renderChips(tab.id);
     if (chips) main.append(chips);
     const sel = chipState[tab.id];
+    if (tab.id === "nz" && sel === "housing") {
+      // 부동산 시장판: 집값·렌트·호주 동조 (housing.json, 월 2회 갱신)
+      const slot = h("div", {}, h("p", { class: "muted" }, "부동산 자료를 불러오는 중…"));
+      main.append(slot);
+      void import("./housing").then(async (m) => {
+        const d = await m.loadHousing();
+        if (slot.isConnected) slot.replaceChildren(d ? m.housingView(h, d) : h("p", { class: "muted" }, "아직 부동산 자료가 없어요. 매달 6일·20일에 갱신됩니다."));
+      });
+      return;
+    }
     if (sel !== "hood" && sel !== "leisure" && sel !== "car" && sel !== "tension") {
       const ov = overview((sel === "all" ? visibleSections(tab) : [sel as SectionKey]).filter((k) => brief!.sections[k]));
       if (ov) main.append(ov);
@@ -680,6 +691,12 @@ function renderMain(): void {
     if (tab.id === "akl") {
       // 생활비 지표는 부동산에서만, 주제별 안내 링크는 해당 칩에서
       if (sel === "akl_property") {
+        const hslot = h("div", {});
+        main.append(hslot);
+        void import("./housing").then(async (m) => {
+          const d = await m.loadHousing();
+          if (d && hslot.isConnected) hslot.replaceWith(m.housingSummary(h, d, () => { chipState.nz = "housing"; selectTab("nz"); }));
+        });
         const costs = costBoard();
         if (costs) main.append(costs);
       }
@@ -979,7 +996,7 @@ const GUIDES: Partial<Record<SectionKey, Guide>> = {
 };
 
 function topicGuide(sel: ChipKey): HTMLElement | null {
-  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" ? undefined : GUIDES[sel];
+  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" ? undefined : GUIDES[sel];
   if (!g) return null;
   const empty = !(brief?.sections[sel as SectionKey]?.items.length);
   return h("details", { class: "guide", ...(empty ? { open: "" } : {}) },

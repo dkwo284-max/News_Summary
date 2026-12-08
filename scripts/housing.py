@@ -1,0 +1,527 @@
+"""부동산 시장판: 뉴질랜드·오클랜드 집값·렌트와 호주와의 동조 (AI 없음, 키 없음).
+
+자료 (모두 공개, 사람이 브라우저로 보는 공개 페이지·통계 파일만 씀):
+- BIS 주거용 부동산 가격 (WS_SPP, 분기): 뉴질랜드·호주 명목·실질 지수와 1년 변화 → 동조(상관·시차)·고점 대비
+- OECD 주택가격 (분기): 소득 대비·렌트 대비 집값 (장기 평균 = 100)
+- BIS 정책금리 (WS_CBPOL, 월말): OCR·호주 기준금리
+- Tenancy Services 렌트 보증금 (월간, 지역별): 새 임대차 주간 렌트 중간값
+- QV House Price Index 공개 페이지·월간 보고서: 전국 평균 집값·3개월 변화, 오클랜드 분기 변화 (보고서 문장에서 숫자만)
+- ABS Total Value of Dwellings (분기): 호주 주요 도시 기존 주택 거래 중간값
+
+    python scripts/housing.py              # 받아서 web/public/data/housing.json 저장
+    python scripts/housing.py --raw DIR    # 미리 받아 둔 파일로 (개발·테스트용)
+
+동조 계산: 두 나라 명목 집값 1년 변화율(분기)의 상관계수. 시차는 '호주 k분기 전 ↔ 뉴질랜드 지금' 상관이 가장 큰 k.
+상관은 함께 움직였다는 뜻일 뿐 원인을 말하지 않는다 (화면에도 표시).
+"""
+from __future__ import annotations
+
+import csv
+import html
+import io
+import json
+import math
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urljoin
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "web" / "public" / "data" / "housing.json"
+UA = "Mozilla/5.0 (compatible; DailyBriefBot/1.0; +https://github.com/dkwo284-max/News_Summary)"
+
+URL = {
+    "bis_spp": "https://stats.bis.org/api/v1/data/WS_SPP/Q.NZ+AU.N+R.628+771/all?startPeriod=2000&format=csv",
+    "bis_cbpol": "https://stats.bis.org/api/v1/data/WS_CBPOL/M.NZ+AU/all?startPeriod=2012&format=csv",
+    "oecd": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/"
+            "NZL+AUS.Q.HPI_YDH_AVG+HPI_RPI_AVG.?startPeriod=2000-Q1&format=csvfilewithlabels",
+    "oecd_all": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/"
+                "all?startPeriod=2000-Q1&format=csvfilewithlabels&dimensionAtObservation=AllDimensions",
+    "bond_page": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "qv": "https://www.qv.co.nz/price-index/",
+    "abs": "https://www.abs.gov.au/statistics/economy/price-indexes-and-inflation/total-value-dwellings/latest-release",
+}
+SRC_PAGES = {
+    "bis_spp": "https://data.bis.org/topics/RPP",
+    "bis_cbpol": "https://data.bis.org/topics/CBPOL",
+    "oecd": "https://www.oecd.org/en/data/indicators/housing-prices.html",
+}
+AU_CITIES = ["Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide", "Canberra", "Hobart", "Darwin"]
+KO = {"Sydney": "시드니", "Melbourne": "멜버른", "Brisbane": "브리즈번", "Perth": "퍼스", "Adelaide": "애들레이드",
+      "Canberra": "캔버라", "Hobart": "호바트", "Darwin": "다윈"}
+REGION_KO = {"Auckland Region": "오클랜드", "Wellington Region": "웰링턴", "Canterbury Region": "캔터베리", "Waikato Region": "와이카토",
+             "Bay of Plenty Region": "베이 오브 플렌티", "Otago Region": "오타고", "Northland Region": "노스랜드",
+             "Manawatu-Wanganui Region": "마나와투-왕가누이", "Hawke's Bay Region": "호크스베이", "Nelson Region": "넬슨",
+             "Taranaki Region": "타라나키", "Southland Region": "사우스랜드", "Tasman Region": "태즈먼", "Marlborough Region": "말버러",
+             "Gisborne Region": "기즈번", "West Coast Region": "웨스트코스트"}
+
+
+def _f(x) -> float | None:
+    try:
+        v = float(str(x).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+    return v if math.isfinite(v) else None
+
+
+def _r(x: float | None, n: int = 1) -> float | None:
+    return None if x is None else round(x, n)
+
+
+# ── 파서 ────────────────────────────────────────────────────
+
+def parse_bis_spp(text: str) -> dict[str, dict[str, list[tuple[str, float]]]]:
+    """→ {'NZ': {'N628': [(q, v)], 'N771': …, 'R628': …, 'R771': …}, 'AU': …} (분기 'YYYY-Qn' 오름차순)."""
+    out: dict[str, dict[str, list[tuple[str, float]]]] = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        v = _f(r.get("OBS_VALUE"))
+        if v is None:
+            continue
+        out.setdefault(r["REF_AREA"], {}).setdefault(r["VALUE"] + r["UNIT_MEASURE"], []).append((r["TIME_PERIOD"], v))
+    for c in out.values():
+        for k in c:
+            c[k].sort()
+    return out
+
+
+def parse_cbpol(text: str) -> dict[str, list[tuple[str, float]]]:
+    out: dict[str, list[tuple[str, float]]] = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        v = _f(r.get("OBS_VALUE"))
+        if v is not None:
+            out.setdefault(r["REF_AREA"], []).append((r["TIME_PERIOD"], v))
+    for k in out:
+        out[k].sort()
+    return out
+
+
+def parse_oecd(text: str) -> dict[str, dict[str, list[tuple[str, float]]]]:
+    """→ {'NZL': {'HPI_YDH_AVG': [(q, v)], 'HPI_RPI_AVG': …}, 'AUS': …} (분기만, 두 나라만)."""
+    out: dict[str, dict[str, list[tuple[str, float]]]] = {}
+    for r in csv.DictReader(io.StringIO(text)):
+        if r.get("REF_AREA") not in ("NZL", "AUS") or r.get("FREQ") != "Q" or r.get("MEASURE") not in ("HPI_YDH_AVG", "HPI_RPI_AVG"):
+            continue
+        v = _f(r.get("OBS_VALUE"))
+        if v is not None:
+            out.setdefault(r["REF_AREA"], {}).setdefault(r["MEASURE"], []).append((r["TIME_PERIOD"], v))
+    for c in out.values():
+        for k in c:
+            c[k].sort()
+    return out
+
+
+def parse_bond_regions(text: str) -> dict:
+    """Tenancy Services 지역별 월간 CSV → 지역마다 최근 값·1년 변화·최근 24개월, 오클랜드는 60개월."""
+    rows: dict[str, list[tuple[str, float, float | None]]] = {}
+    for r in csv.DictReader(io.StringIO(text.lstrip("﻿"))):
+        loc = (r.get("Location") or "").strip()
+        med = _f(r.get("Median Rent"))
+        if loc in ("", "NA", "ALL") or med is None:
+            continue
+        rows.setdefault(loc, []).append(((r.get("Time Frame") or "")[:7], med, _f(r.get("Lodged Bonds"))))
+    regions = []
+    month = ""
+    for loc, pts in rows.items():
+        pts.sort()
+        m, med, _ = pts[-1]
+        month = max(month, m)
+        by = {p[0]: p for p in pts}
+        y, mo = int(m[:4]), int(m[5:7])
+        prev = by.get(f"{y - 1:04d}-{mo:02d}")
+        lodged3 = sum(p[2] or 0 for p in pts[-3:])
+        lodged3_prev = sum((by.get(f"{int(p[0][:4]) - 1:04d}-{p[0][5:7]}") or (0, 0, 0))[2] or 0 for p in pts[-3:])
+        regions.append({
+            "name": loc, "ko": REGION_KO.get(loc, loc.replace(" Region", "")), "month": m, "median": med,
+            "yoy": _r((med / prev[1] - 1) * 100) if prev and prev[1] else None,
+            "lodged_yoy": _r((lodged3 / lodged3_prev - 1) * 100) if lodged3_prev else None,
+            "hist": [p[1] for p in pts[-24:]],
+            **({"hist60": [[p[0], p[1]] for p in pts[-60:]]} if loc == "Auckland Region" else {}),
+        })
+    regions.sort(key=lambda x: -x["median"])
+    return {"month": month, "regions": regions}
+
+
+def _text(html_src: str) -> str:
+    t = re.sub(r"<script.*?</script>|<style.*?</style>", "", html_src, flags=re.S)
+    t = re.sub(r"</(p|h\d|li|div|tr)>", "\n", t)
+    t = html.unescape(re.sub(r"<[^>]+>", " ", t))
+    return re.sub(r"\n\s*\n+", "\n", re.sub(r"[ \t]+", " ", t))
+
+
+def parse_qv_page(src: str) -> dict:
+    """QV 공개 페이지: 기준 달·전국 평균 집값·3개월 변화·한 줄 요약·월간 보고서 주소."""
+    out: dict = {}
+    m = re.search(r"<h2[^>]*>\s*([A-Z][a-z]+ 20\d\d)\s*</h2>", src)
+    if m:
+        out["month"] = m.group(1)
+    m = re.search(r"Average price</h3>\s*<span[^>]*>([^<]+)</span>", src)
+    if m:
+        out["avg"] = _f(re.sub(r"[^\d.]", "", html.unescape(m.group(1))))
+    m = re.search(r"Change in 3 months</h3>\s*<span[^>]*>([^<]+)<", src)
+    if m:
+        out["chg3m"] = _f(re.sub(r"[^\d.\-]", "", html.unescape(m.group(1)).replace("−", "-")))
+    m = re.search(r"20\d\d</h2>\s*(?:<div[^>]*>\s*)?<p[^>]*>(.*?)</p>", src, re.S)
+    if m:
+        out["summary"] = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip()[:300]
+    m = re.search(r'href="(https://www\.qv\.co\.nz/news/qv-house-price-index[^"]+)"', src)
+    if m:
+        out["report_url"] = m.group(1)
+    return out
+
+
+VERB_DOWN = r"(?:reduced|decreased|fell|dropped|declined|eased|slipped)"
+VERB_UP = r"(?:increased|rose|grew|lifted|climbed)"
+
+
+def parse_qv_auckland(src: str) -> dict | None:
+    """QV 월간 보고서의 오클랜드 단락에서 평균 집값·분기 변화·올해 들어 변화만 뽑는다 (못 찾으면 None)."""
+    t = _text(src)
+    m = re.search(r"\n\s*Auckland\s*\n(.*?)(?:\n\s*(?:Bay of Plenty|Waikato|Northland|Wellington|Hawke|Canterbury)[^\n]{0,20}\n)", t, re.S)
+    if not m:
+        return None
+    sec = m.group(1)
+    out: dict = {}
+    m2 = re.search(rf"average (?:home )?value (?:has )?({VERB_DOWN}|{VERB_UP}) (?:slightly )?by ([\d.]+)% to \$([\d,]+)(?: in the ([A-Za-z]+ quarter))?", sec)
+    if m2:
+        sign = -1 if re.fullmatch(VERB_DOWN, m2.group(1)) else 1
+        out["chg_q"] = sign * float(m2.group(2))
+        out["avg"] = _f(m2.group(3))
+        if m2.group(4):
+            out["period"] = m2.group(4)
+    m3 = re.search(r"([\d.]+)% (lower|higher) than at the start of the (?:year|calendar year)", sec)
+    if m3:
+        out["ytd"] = float(m3.group(1)) * (-1 if m3.group(2) == "lower" else 1)
+    m4 = re.search(r"down across Auckland by around ([\d.]+)% over the past 12 months", sec)
+    if m4:
+        out["y12"] = -float(m4.group(1))
+    m5 = re.search(r"around ([\d.]+)% below the [^.]{0,30}peak", sec)
+    if m5:
+        out["from_peak"] = -float(m5.group(1))
+    return out if "avg" in out else None
+
+
+def parse_abs_xlsx(data: bytes) -> dict:
+    """ABS 643202 Data1: 도시별 기존 주택(House)·아파트 등(Attached) 거래 중간값 ($'000, 분기)."""
+    import openpyxl
+
+    wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    ws = wb["Data1"]
+    rows = list(ws.iter_rows(values_only=True))
+    head = rows[0]
+    data_rows = [r for r in rows[1:] if isinstance(r[0], datetime)]
+    cities = []
+    for city in AU_CITIES:
+        col = {kind: next((i for i, c in enumerate(head) if c and kind in str(c) and f"; {city} ;" in re.sub(r"\s+", " ", str(c))), None)
+               for kind in ("Established House", "Attached Dwelling")}
+        series = {k: [(r[0], _f(r[i])) for r in data_rows if i is not None and _f(r[i]) is not None] for k, i in col.items()}
+        hs = series["Established House"]
+        if len(hs) < 5:
+            continue
+        last, prev, year = hs[-1][1], hs[-2][1], hs[-5][1]
+        at = series["Attached Dwelling"]
+        cities.append({
+            "name": city, "ko": KO[city], "house": round(last * 1000), "house_qoq": _r((last / prev - 1) * 100), "house_yoy": _r((last / year - 1) * 100),
+            "unit": round(at[-1][1] * 1000) if at else None, "unit_yoy": _r((at[-1][1] / at[-5][1] - 1) * 100) if len(at) >= 5 else None,
+            "hist": [round(v) for _, v in hs[-20:]],
+        })
+    q = data_rows[-1][0] if data_rows else None
+    return {"quarter": f"{q.year}-Q{(q.month - 1) // 3 + 1}" if q else None, "cities": cities}
+
+
+def parse_abs_page(src: str) -> dict:
+    t = re.sub(r"\s+", " ", _text(src))
+    out: dict = {}
+    m = re.search(r"Reference period ([A-Z][a-z]+ Quarter 20\d\d)", t)
+    if m:
+        out["period"] = m.group(1)
+    m = re.search(r"mean price of residential dwellings (rose|fell) by \$([\d,]+) to \$([\d,]+)", t)
+    if m:
+        out["mean_price"] = _f(m.group(3))
+        out["mean_change"] = _f(m.group(2)) * (1 if m.group(1) == "rose" else -1)
+    links = re.findall(r'href="([^"]+643202\.xlsx)"', src)
+    out["xlsx"] = urljoin("https://www.abs.gov.au", links[0]) if links else None
+    return out
+
+
+# ── 계산 ────────────────────────────────────────────────────
+
+def pearson(a: list[float], b: list[float]) -> float | None:
+    n = len(a)
+    if n < 6 or n != len(b):
+        return None
+    ma, mb = sum(a) / n, sum(b) / n
+    sa = math.sqrt(sum((x - ma) ** 2 for x in a))
+    sb = math.sqrt(sum((y - mb) ** 2 for y in b))
+    if not sa or not sb:
+        return None
+    return sum((x - ma) * (y - mb) for x, y in zip(a, b)) / (sa * sb)
+
+
+def aligned(nz: list[tuple[str, float]], au: list[tuple[str, float]]) -> list[tuple[str, float, float]]:
+    d = dict(au)
+    return [(q, v, d[q]) for q, v in nz if q in d]
+
+
+def lead_lag(pairs: list[tuple[str, float, float]], window: int = 40, max_lag: int = 4) -> tuple[int, float | None]:
+    """최근 window 분기에서 corr(뉴질랜드[t], 호주[t-k]) 가 가장 큰 k (k>0: 호주가 k분기 먼저)."""
+    best = (0, None)
+    nz = [p[1] for p in pairs]
+    au = [p[2] for p in pairs]
+    for k in range(-max_lag, max_lag + 1):
+        if k >= 0:
+            a, b = nz[k:], au[: len(au) - k]
+        else:
+            a, b = nz[: len(nz) + k], au[-k:]
+        a, b = a[-window:], b[-window:]
+        c = pearson(a, b)
+        if c is not None and (best[1] is None or c > best[1] + 1e-9):
+            best = (k, c)
+    return best[0], (None if best[1] is None else round(best[1], 2))
+
+
+def sync_label(c: float | None) -> str:
+    if c is None:
+        return "계산 불가"
+    if c >= 0.7:
+        return "강하게 함께 움직임"
+    if c >= 0.4:
+        return "대체로 함께 움직임"
+    if c >= 0:
+        return "약하게 함께 움직임"
+    return "반대로 움직임"
+
+
+def cycle(series: list[tuple[str, float]]) -> dict:
+    """지수의 최고점·지금 고점 대비(%)."""
+    if not series:
+        return {}
+    pq, pv = max(series, key=lambda x: x[1])
+    q, v = series[-1]
+    return {"quarter": q, "peak_quarter": pq, "from_peak": _r((v / pv - 1) * 100)}
+
+
+def build_sync(spp: dict) -> dict:
+    nz, au = spp.get("NZ", {}), spp.get("AU", {})
+    pairs = aligned(nz.get("N771", []), au.get("N771", []))
+    pairs_r = aligned(nz.get("R771", []), au.get("R771", []))
+    out: dict = {"basis": "명목 집값 1년 변화율(분기, BIS)"}
+    for name, n in (("corr_5y", 20), ("corr_10y", 40), ("corr_all", len(pairs))):
+        sub = pairs[-n:]
+        c = pearson([p[1] for p in sub], [p[2] for p in sub])
+        out[name] = None if c is None else round(c, 2)
+    cr = pearson([p[1] for p in pairs_r[-40:]], [p[2] for p in pairs_r[-40:]])
+    out["corr_10y_real"] = None if cr is None else round(cr, 2)
+    out["lag_q"], out["lag_corr"] = lead_lag(pairs)
+    out["label"] = sync_label(out["corr_5y"])
+    out["series"] = [{"q": q, "nz": round(a, 1), "au": round(b, 1)} for q, a, b in pairs if q >= "2005"]
+    roll = []
+    for i in range(20, len(pairs) + 1):
+        sub = pairs[i - 20: i]
+        c = pearson([p[1] for p in sub], [p[2] for p in sub])
+        if c is not None and sub[-1][0] >= "2008":
+            roll.append({"q": sub[-1][0], "c": round(c, 2)})
+    out["rolling_5y"] = roll
+    if pairs:
+        q, a, b = pairs[-1]
+        out["latest"] = {"q": q, "nz": round(a, 1), "au": round(b, 1), "gap": round(a - b, 1)}
+    return out
+
+
+def rate_summary(pts: list[tuple[str, float]]) -> dict | None:
+    if not pts:
+        return None
+    m, v = pts[-1]
+    by = dict(pts)
+    y = f"{int(m[:4]) - 1:04d}-{m[5:7]}"
+    prev_change = next(((pm, pv) for pm, pv in reversed(pts) if pv != v), None)
+    out = {"value": v, "month": m, "year_ago": by.get(y)}
+    if prev_change:
+        idx = pts.index(prev_change)
+        out["changed"] = pts[idx + 1][0]
+        out["previous"] = prev_change[1]
+    return out
+
+
+def valuation(oecd: dict, c: str) -> dict:
+    d = oecd.get(c, {})
+    out = {}
+    for k, name in (("HPI_YDH_AVG", "income"), ("HPI_RPI_AVG", "rent")):
+        s = d.get(k) or []
+        if s:
+            out[name] = {"q": s[-1][0], "v": round(s[-1][1], 1), "hist": [[q, round(v, 1)] for q, v in s if q >= "2005"]}
+    return out
+
+
+def build(raw: dict) -> dict:
+    """raw: 이름 → 원문(문자열·바이트). 일부가 없어도 나머지로 만든다(warnings 에 기록)."""
+    warn: list[str] = []
+    out: dict = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
+
+    spp = parse_bis_spp(raw["bis_spp"]) if raw.get("bis_spp") else {}
+    if not spp:
+        warn.append("BIS 집값 지수 없음")
+    for c in ("NZ", "AU"):
+        s = spp.get(c, {})
+        if s.get("N628"):
+            n771, r771 = s.get("N771") or [], s.get("R771") or []
+            out.setdefault(c.lower(), {})["index"] = {
+                **cycle(s["N628"]), "yoy": _r(n771[-1][1]) if n771 else None, "yoy_real": _r(r771[-1][1]) if r771 else None,
+                "real_from_peak": cycle(s.get("R628") or []).get("from_peak"),
+                "hist": [[q, round(v, 1)] for q, v in s["N628"] if q >= "2005"],
+            }
+    out["sync"] = build_sync(spp) if spp else {}
+
+    if raw.get("oecd"):
+        oe = parse_oecd(raw["oecd"])
+        for c, k in (("NZL", "nz"), ("AUS", "au")):
+            v = valuation(oe, c)
+            if v:
+                out.setdefault(k, {})["valuation"] = v
+        if not oe:
+            warn.append("OECD 소득·렌트 대비 집값 없음")
+
+    if raw.get("bis_cbpol"):
+        cb = parse_cbpol(raw["bis_cbpol"])
+        out["rates"] = {"nz": rate_summary(cb.get("NZ", [])), "au": rate_summary(cb.get("AU", [])),
+                        "series": [{"m": m, "nz": v, "au": dict(cb.get("AU", [])).get(m)} for m, v in cb.get("NZ", []) if m >= "2015"]}
+    else:
+        warn.append("정책금리 없음")
+
+    if raw.get("bond"):
+        out["rent"] = parse_bond_regions(raw["bond"] if isinstance(raw["bond"], str) else raw["bond"].decode("utf-8", "ignore"))
+        out["rent"]["url"] = URL["bond_page"]
+    else:
+        warn.append("렌트 보증금 자료 없음")
+
+    if raw.get("qv"):
+        qv = parse_qv_page(raw["qv"])
+        if raw.get("qv_report"):
+            akl = parse_qv_auckland(raw["qv_report"])
+            if akl:
+                qv["auckland"] = akl
+            else:
+                warn.append("QV 보고서에서 오클랜드 숫자를 찾지 못함")
+        qv["url"] = URL["qv"]
+        if qv.get("avg"):
+            out.setdefault("nz", {})["qv"] = qv
+        else:
+            warn.append("QV 페이지 형식이 바뀜 (평균 집값 없음)")
+
+    if raw.get("abs_page"):
+        ab = parse_abs_page(raw["abs_page"])
+        if raw.get("abs_xlsx"):
+            try:
+                ab.update(parse_abs_xlsx(raw["abs_xlsx"]))
+            except Exception as e:  # noqa: BLE001
+                warn.append(f"ABS 표 읽기 실패: {type(e).__name__}")
+        ab["url"] = URL["abs"]
+        ab.pop("xlsx", None)
+        out.setdefault("au", {})["abs"] = ab
+
+    out["notes"] = [
+        "동조는 두 나라 집값 1년 변화율의 상관계수예요. 함께 움직였다는 뜻일 뿐, 한쪽이 다른 쪽을 움직인다는 뜻은 아니에요.",
+        "BIS·OECD 분기 자료는 발표가 몇 달 늦어요. 최신 흐름은 QV(뉴질랜드 월간)·ABS(호주 분기) 숫자로 함께 봐요.",
+        "소득·렌트 대비 집값은 OECD 가 장기 평균을 100 으로 맞춘 값이라, 100 보다 높을수록 역사적으로 비싼 편이에요.",
+        "렌트는 그 달 새로 맺은 임대차의 보증금 신고 기준 주간 렌트 중간값이에요.",
+    ]
+    out["sources"] = [
+        {"label": "BIS 주거용 부동산 가격 (분기)", "url": SRC_PAGES["bis_spp"]},
+        {"label": "BIS 정책금리", "url": SRC_PAGES["bis_cbpol"]},
+        {"label": "OECD 주택가격 (소득·렌트 대비)", "url": SRC_PAGES["oecd"]},
+        {"label": "Tenancy Services 렌트 보증금", "url": URL["bond_page"]},
+        {"label": "QV House Price Index", "url": URL["qv"]},
+        {"label": "ABS Total Value of Dwellings", "url": URL["abs"]},
+    ]
+    out["warnings"] = warn
+    return out
+
+
+def validate(d: dict) -> list[str]:
+    """올리기 전 점검: 핵심(동조·두 나라 지수)이 없으면 올리지 않는다."""
+    errs = []
+    if not d.get("sync", {}).get("series"):
+        errs.append("동조 시계열 없음")
+    for c in ("nz", "au"):
+        if not d.get(c, {}).get("index", {}).get("hist"):
+            errs.append(f"{c} 지수 없음")
+    s = d.get("sync", {})
+    for k in ("corr_5y", "corr_10y"):
+        v = s.get(k)
+        if v is not None and not -1 <= v <= 1:
+            errs.append(f"{k} 범위 밖")
+    return errs
+
+
+# ── 수집 ────────────────────────────────────────────────────
+
+def fetch_all() -> dict:
+    import httpx
+
+    raw: dict = {}
+    with httpx.Client(timeout=60, headers={"User-Agent": UA}, follow_redirects=True) as c:
+        def get(key: str, url: str, binary: bool = False):
+            try:
+                r = c.get(url)
+                r.raise_for_status()
+                raw[key] = r.content if binary else r.text
+            except Exception as e:  # noqa: BLE001
+                print(f"warn: {key} failed: {type(e).__name__} {e}"[:200], file=sys.stderr)
+
+        get("bis_spp", URL["bis_spp"])
+        get("bis_cbpol", URL["bis_cbpol"])
+        get("oecd", URL["oecd"])
+        if not raw.get("oecd") or "HPI_YDH_AVG" not in raw["oecd"]:
+            get("oecd", URL["oecd_all"])
+        get("bond_page", URL["bond_page"])
+        m = re.search(r'href="([^"]*detailed-monthly-region-tenancy[^"]*\.csv[^"]*)"', raw.get("bond_page", ""), re.I)
+        if m:
+            get("bond", urljoin("https://www.tenancy.govt.nz", html.unescape(m.group(1))))
+        get("qv", URL["qv"])
+        rep = parse_qv_page(raw.get("qv", "")).get("report_url")
+        if rep:
+            get("qv_report", rep)
+        get("abs_page", URL["abs"])
+        x = parse_abs_page(raw.get("abs_page", "")).get("xlsx")
+        if x:
+            get("abs_xlsx", x, binary=True)
+    return raw
+
+
+def load_raw(d: Path) -> dict:
+    """개발용: 탐색 때 받아 둔 파일 이름 그대로."""
+    names = {"bis_spp": "bis_spp.csv", "bis_cbpol": "bis_cbpol.csv", "oecd": "oecd_hp.csv", "qv": "qv.html",
+             "qv_report": "qv_article.html", "abs_page": "abs_latest.html"}
+    raw: dict = {}
+    for k, n in names.items():
+        p = d / n
+        if p.exists():
+            raw[k] = p.read_text(errors="ignore")
+    b = sorted(d.glob("bond_detailed-monthly-region-tenancy-*.csv"))
+    if b:
+        raw["bond"] = b[-1].read_text(errors="ignore")
+    x = d / "abs_643202.xlsx"
+    if x.exists():
+        raw["abs_xlsx"] = x.read_bytes()
+    return raw
+
+
+def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    raw = load_raw(Path(argv[argv.index("--raw") + 1])) if "--raw" in argv else fetch_all()
+    data = build(raw)
+    errs = validate(data)
+    for w in data["warnings"]:
+        print("warn:", w, file=sys.stderr)
+    if errs:
+        print("invalid:", "; ".join(errs), file=sys.stderr)
+        return 1
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False), encoding="utf-8")
+    s = data["sync"]
+    print(f"housing.json: {OUT.stat().st_size // 1024}KB, sync 5y {s.get('corr_5y')} 10y {s.get('corr_10y')} lag {s.get('lag_q')}q "
+          f"(r={s.get('lag_corr')}), warnings {len(data['warnings'])}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

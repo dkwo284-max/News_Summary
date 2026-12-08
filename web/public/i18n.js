@@ -25,7 +25,7 @@
   function build() {
     // '{n}' 이 든 키: 숫자가 바뀌는 문장 통째 번역 (예: '추적 {n}명 중 최근 공시' → 'Latest filings from {n} tracked')
     PATS = Object.keys(DICT).filter(function (k) { return k.indexOf("{n}") >= 0; }).sort(function (a, b) { return b.length - a.length; }).map(function (k) {
-      var src = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{n\\\}/g, "([-+−]?[\\d][\\d,.]*%?|[-+−]?\\$?[\\d][\\d,.]*[kKMB]?)");
+      var src = k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\\\{n\\\}/g, "(\\d{4}-\\d{2}(?:-\\d{2})?|\\d{4}년 \\d분기|[A-Z][a-z]+ \\d{4}|[-+−]?[\\d][\\d,.]*%?|[-+−]?\\$?[\\d][\\d,.]*[kKMB]?)");
       return [new RegExp("^" + src + "$"), DICT[k]];
     });
     var EX = window.I18N_EXACT || {};   // 짧은 이름 등: 문장 속 조각으로는 바꾸지 않음(예: '버리' ↔ '레버리지')
@@ -92,7 +92,7 @@
     if (pm && (pm[1] || pm[3]) && pm[2] && pm[2] !== kn) { var w = whole(pm[2]); if (w != null) return pm[1] + w + pm[3]; }
     return null;
   }
-  function fill(tpl, mm) { var ix = 1; return tpl.replace(/\{n(\d?)\}/g, function (a, d) { return d ? mm[+d] : mm[ix++]; }); }
+  function fill(tpl, mm) { var ix = 1; return tpl.replace(/\{n(\d?)\}/g, function (a, d) { return String(d ? mm[+d] : mm[ix++]).replace(/^(\d{4})년 (\d)분기$/, "$1 Q$2"); }); }
   function tr(s, lv) {
     if (!EN || !s || !H.test(s)) return s;
     var k = s.trim();
