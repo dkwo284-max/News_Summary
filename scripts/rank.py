@@ -296,6 +296,8 @@ def excluded_reason(a: Article, cfg: dict) -> str | None:
 def is_nz_source(a: Article, cfg: dict) -> bool:
     """뉴질랜드 언론·기관 기사인지: 도메인이 .nz 로 끝나거나 nz_sources.extra_domains 에 있으면 True."""
     rule = cfg.get("nz_sources", {})
+    if a.feed_id and a.feed_id in {f["id"] for f in cfg.get("feeds", []) if f.get("nz_source")}:
+        return True  # 이민 자문사·법무법인 전용 피드 (해외 도메인이지만 피드 자체가 뉴질랜드 글만 걸러 받음)
     d = a.publisher_domain.lower()
     if not d:
         return False  # 출처 도메인을 알 수 없으면 제외 (해외 재가공 기사 방지)

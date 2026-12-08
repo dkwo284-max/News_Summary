@@ -195,6 +195,9 @@ profile:
     - INZ
     - AEWV
     - PSWV
+    - PRV
+    - SMC
+    - "work rights"
     - "accredited employer"
     - "skilled migrant"
     - "green list"
@@ -893,6 +896,71 @@ feeds:
     lookback_hours: 48
     # 총선 정당별 이민·비자·영주권 공약 (뉴질랜드 언론만 남음: nz_sources)
     url: "https://news.google.com/rss/search?q=%22New+Zealand%22+election+(immigration+OR+migrants+OR+visa+OR+residency)+(policy+OR+pledge+OR+party)+when:2d&hl=en-NZ&gl=NZ&ceid=NZ:en"
+
+  # ── 이민 자문사·이민 변호사 소식 ──
+  # 규정 변경을 실무자 시각으로 풀어 주는 글. 글이 드물어 reserve 로 후보에 항상 넣고, 제목 거르기(title_require/
+  # title_exclude)로 회사 소식·다른 나라 이민·일반 안내 글을 뺀 뒤 이민 레이더 관문·해외 기사 거르기·AI 관련도를 똑같이 거친다.
+  # 확인(2026.12): IMMagine·Malcolm Pacific·NZAMI 는 피드가 없거나 자동 접속을 막아 넣지 못함.
+  - id: adv_visamatters
+    name: "Visa Matters (이민 자문사)"
+    section: nz_immigration
+    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
+    reserve: true
+    lookback_hours: 72
+    url: "https://www.visamatters.co.nz/feed/"
+  - id: adv_duncancotterill
+    name: "Duncan Cotterill (이민 변호사)"
+    section: nz_immigration
+    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
+    reserve: true
+    lookback_hours: 72
+    url: "https://www.duncancotterill.com/feed/"
+    # 법무법인 전체 글 피드라 이민 글만
+    title_require: ["immigra", "visa", "resident", "residence", "citizenship", "\\bPRV\\b", "\\bAEWV\\b", "\\bSMC\\b", "green list", "migrant", "work rights"]
+  - id: adv_nzimmigration_info
+    name: "NZ Immigration Info"
+    section: nz_immigration
+    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
+    reserve: true
+    lookback_hours: 72
+    url: "https://www.nzimmigration.info/feed/"
+    # 직업별 이민 방법 같은 일반 안내 글은 빼고, 규정이 바뀌었다는 글만
+    title_require: ["chang", "update", "announc", "suspend", "added", "remov", "tighten", "strengthen", "relax", "expand", "introduc", "increas", "new rule", "from \\d{1,2} \\w+ 20\\d\\d", "effective", "closes", "reopen", "pause"]
+    title_exclude: ["^how to ", "\\bguide\\b", "\\bexplained\\b"]
+  - id: adv_eiglaw
+    name: "EIG Law (이민 변호사)"
+    section: nz_immigration
+    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
+    reserve: true
+    lookback_hours: 72
+    url: "https://www.eiglaw.com/feed/"
+    title_require: ["New Zealand"]
+  - id: adv_fragomen
+    name: "Google News"
+    section: nz_immigration
+    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
+    google_news: true
+    reserve: true
+    lookback_hours: 72
+    # 이민 전문 법무법인 Fragomen 의 각국 속보 중 'New Zealand:' 글만
+    url: "https://news.google.com/rss/search?q=site:fragomen.com+%22New+Zealand%22+when:3d&hl=en-NZ&gl=NZ&ceid=NZ:en"
+    title_require: ["New Zealand"]
+  - id: adv_iaa
+    name: "Google News"
+    section: nz_immigration
+    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
+    google_news: true
+    reserve: true
+    lookback_hours: 72
+    # 이민자문사 관리청(IAA): 자문사에게 전달되는 'INZ 소식'과 자문사 징계·주의 안내 (자문사 내부 행정 글은 관문에서 빠짐)
+    url: "https://news.google.com/rss/search?q=site:iaa.govt.nz+when:3d&hl=en-NZ&gl=NZ&ceid=NZ:en"
+  - id: gn_imm_advisers
+    name: "Google News"
+    section: nz_immigration
+    google_news: true
+    lookback_hours: 48
+    # 언론에 실린 이민 자문사·이민 변호사 발언·경고·징계 (뉴질랜드 언론만 남음: nz_sources)
+    url: "https://news.google.com/rss/search?q=%22New+Zealand%22+(%22immigration+adviser%22+OR+%22immigration+advisers%22+OR+%22immigration+lawyer%22+OR+%22immigration+consultant%22)+when:2d&hl=en-NZ&gl=NZ&ceid=NZ:en"
 
   # ── 오클랜드 ──
   - id: gn_auckland

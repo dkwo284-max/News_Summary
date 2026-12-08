@@ -65,11 +65,17 @@ def parse_feed(raw: bytes | str, feed: dict, now: datetime, lookback_hours: int,
     if parsed.bozo and not parsed.entries:
         raise ValueError(f"unparseable feed: {parsed.get('bozo_exception')!r}")
     cutoff = now - timedelta(hours=lookback_hours)
+    # 피드별 제목 거르기 (정규식, 대소문자 무시): title_require 중 하나는 맞아야 하고 title_exclude 는 하나도 안 맞아야 함.
+    # 이민 자문사·법무법인 블로그처럼 이민 외 글(회사 소식·다른 나라 이민·이민 일반 안내)이 섞인 피드용.
+    req = [re.compile(p, re.I) for p in feed.get("title_require") or []]
+    exc = [re.compile(p, re.I) for p in feed.get("title_exclude") or []]
     out: list[Article] = []
     for entry in parsed.entries:
         link = entry.get("link") or ""
         title = clean_text(entry.get("title"), 300)
         if not link or not title:
+            continue
+        if (req and not any(r.search(title) for r in req)) or any(r.search(title) for r in exc):
             continue
         published = _entry_time(entry)
         # 날짜 없는 항목은 최신으로 간주하지 않음 (오래된 고정 글 방지)

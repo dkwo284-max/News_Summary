@@ -1090,3 +1090,32 @@ def test_heuristic_radar_needs_title_word(cfg):
     b = art(2, "Migration linked to rental housing development takes effect")
     b.section, b.is_immigration = "nz_immigration", True
     assert heuristic_radar(b, cfg) >= 5
+
+
+def test_feed_title_require_exclude():
+    """이민 자문사·법무법인 피드: 제목 거르기 (title_require 중 하나 + title_exclude 없음)."""
+    from fetch import parse_feed
+    now = datetime(2026, 12, 9, tzinfo=timezone.utc)
+    rss = ("<rss><channel>"
+           + "".join(f"<item><title>{t}</title><link>https://ex.co.nz/{i}</link><pubDate>Tue, 08 Dec 2026 10:00:00 GMT</pubDate></item>"
+                     for i, t in enumerate([
+                         "Green List Changes from 8 March 2027: What They Mean",
+                         "How to Immigrate to New Zealand as a Software Engineer: Visa changes",
+                         "Can I Work Full-Time in New Zealand After Graduation?",
+                         "Active Investor Plus Visa: Build to Rent Added",
+                     ]))
+           + "</channel></rss>")
+    feed = {"id": "x", "name": "X", "section": "nz_immigration",
+            "title_require": ["chang", "added"], "title_exclude": ["^how to "]}
+    titles = [a.title for a in parse_feed(rss, feed, now, 72, 30)]
+    assert titles == ["Green List Changes from 8 March 2027: What They Mean", "Active Investor Plus Visa: Build to Rent Added"]
+
+
+def test_nz_source_feed_flag(cfg):
+    """nz_source: true 피드로 들어온 해외 도메인 글만 인정 (같은 도메인이 일반 검색 피드로 오면 제외)."""
+    from rank import is_nz_source
+    a = art(1, "New Zealand: Green List Changes")
+    a.publisher_domain, a.feed_id = "fragomen.com", "adv_fragomen"
+    assert is_nz_source(a, cfg)
+    a.feed_id = "gn_nz_work_visa"
+    assert not is_nz_source(a, cfg)
