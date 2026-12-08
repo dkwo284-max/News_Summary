@@ -954,6 +954,8 @@ feeds:
     lookback_hours: 72
     # 이민자문사 관리청(IAA): 자문사에게 전달되는 'INZ 소식'과 자문사 징계·주의 안내 (자문사 내부 행정 글은 관문에서 빠짐)
     url: "https://news.google.com/rss/search?q=site:iaa.govt.nz+when:3d&hl=en-NZ&gl=NZ&ceid=NZ:en"
+    # 자문사 등록부·웨비나·심판소 결정 목록·점검 같은 자문사 내부 행정 글은 빼고, 이민자에게 닿는 글만
+    title_require: ["update from immigration new zealand", "\\bINZ\\b", "visa", "scam", "unlicensed", "warning", "migrant"]
   - id: gn_imm_advisers
     name: "Google News"
     section: nz_immigration
