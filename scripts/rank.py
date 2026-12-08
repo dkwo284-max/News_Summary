@@ -208,12 +208,52 @@ def radar_gate(a: Article, cfg: dict) -> bool:
     return _kw_hits(f"{a.title} {a.description}", gate) > 0
 
 
+def _marker_hits(text: str, words: list[str]) -> bool:
+    """지명·인물 단서 맞추기: 대문자 약어(US·UK·EU·ICE·NZ)는 대소문자 구분, 나머지는 _kw_hits 와 같은 단어 단위
+    (한국어·중국어는 부분 문자열)."""
+    for w in words:
+        w = str(w)
+        if re.fullmatch(r"[A-Z][A-Z.]*", w):
+            if re.search(r"(?<![A-Za-z])" + re.escape(w) + r"(?![A-Za-z])", text):
+                return True
+        elif _kw_hits(text, [w]):
+            return True
+    return False
+
+
+WORLD_PATH = re.compile(r"/(world|world-news|international)(/|-)", re.I)
+
+
+def foreign_story(a: Article, cfg: dict) -> bool:
+    """뉴질랜드와 무관한 해외 기사인지 (이민 레이더 전용).
+    - 제목에 해외 지명·인물(profile.radar_foreign_markers)이 있고 뉴질랜드 단서(radar_nz_markers)가 없거나
+    - 제목에 단서가 전혀 없고 설명에만 해외 단서가 있으며 뉴질랜드 단서가 없거나
+    - 언론사 세계면 주소(/world/, /world-news/)인데 제목에 뉴질랜드 단서가 없으면 True."""
+    prof = cfg.get("profile", {})
+    nz, fx = prof.get("radar_nz_markers") or [], prof.get("radar_foreign_markers") or []
+    if not fx or a.source == "Immigration New Zealand":
+        return False
+    title, desc = a.title or "", a.description or ""
+    nz_title = _marker_hits(title, nz)
+    if nz_title:
+        return False
+    if _marker_hits(title, fx):
+        return True
+    if WORLD_PATH.search(a.url or ""):
+        return True
+    return bool(desc) and _marker_hits(desc, fx) and not _marker_hits(desc, nz)
+
+
 def heuristic_radar(a: Article, cfg: dict) -> int:
     """AI 없이: 독자 프로필 키워드로 이민 레이더 관련도(0~10). 관문을 못 넘으면 0 —
     이민 전용 피드(커뮤니티 매체)에 섞여 온 집값·치안 기사가 기본 5점으로 레이더에 오르지 않게."""
     prof = cfg.get("profile", {})
     text = f"{a.title} {a.description}"
-    if not radar_gate(a, cfg):
+    if not radar_gate(a, cfg) or foreign_story(a, cfg):
+        return 0
+    # AI 판단이 없을 때는 제목에 이민 제도 낱말이 있어야 한다 (설명에만 'migration'·'immigrant'가 스친
+    # 집값·대마초·직장 내 성추행 기사가 이민 전용 피드 기본 5점으로 레이더에 오르던 문제)
+    if not radar_gate(replace(a, description=""), cfg):
         return 0
     high = _kw_hits(text, prof.get("radar_high", []))
     low = _kw_hits(text, prof.get("radar_low", []))
@@ -228,6 +268,8 @@ def cap_radar(a: Article, cfg: dict, score: int) -> int:
     """AI 가 관심 밖 주제(신규 학생비자·관광비자·행사 안내 등)를 높게 매겨도, 제목에 radar_low 키워드만 있고
     radar_high 키워드가 없으면 3점 이하로 제한한다."""
     prof = cfg.get("profile", {})
+    if foreign_story(a, cfg):
+        return 0               # 해외 기사(독일 정치·뉴욕 사건 등)는 AI 가 높게 매겨도 레이더에 싣지 않음
     if not radar_gate(a, cfg):
         return min(score, 2)   # 이민 제도 낱말이 없으면 AI 가 높게 매겨도 레이더에 싣지 않음
     if _kw_hits(a.title, prof.get("radar_low", [])) and not _kw_hits(a.title, prof.get("radar_high", [])):

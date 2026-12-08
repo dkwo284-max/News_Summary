@@ -219,6 +219,143 @@ profile:
     - 永居
     - 居留
     - 绿卡
+  # 해외 기사 거르기: 제목(또는 제목에 단서가 없을 때 설명)에 아래 해외 지명·인물이 있고 뉴질랜드 단서가 없으면
+  # AI 점수와 상관없이 이민 레이더에 싣지 않는다 (예: 독일 극우 정당 집권, 뉴욕 지하철 습격 — 'immigrant'·'移民'만 걸쳐 관문 통과).
+  # 대문자 약어(US·UK·EU 등)는 대소문자를 구분해 맞춘다.
+  radar_nz_markers:
+    - "New Zealand"
+    - NZ
+    - Kiwi
+    - Kiwis
+    - Aotearoa
+    - INZ
+    - Auckland
+    - Wellington
+    - Christchurch
+    - Hamilton
+    - Tauranga
+    - Dunedin
+    - Queenstown
+    - Waikato
+    - Canterbury
+    - Otago
+    - Northland
+    - Rotorua
+    - Nelson
+    - Napier
+    - Hastings
+    - Whangārei
+    - Whangarei
+    - Taranaki
+    - "Hawke's Bay"
+    - Southland
+    - Invercargill
+    - Gisborne
+    - Marlborough
+    - "Palmerston North"
+    - Havelock
+    - Luxon
+    - Stanford
+    - Hipkins
+    - "Winston Peters"
+    - "Trans-Tasman"
+    - 뉴질랜드
+    - 오클랜드
+    - 웰링턴
+    - 크라이스트처치
+    - 키위
+    - 新西兰
+    - 纽西兰
+    - 奥克兰
+    - 惠灵顿
+    - 基督城
+    - 纽国
+  radar_foreign_markers:
+    - Germany
+    - German
+    - France
+    - French
+    - Britain
+    - British
+    - UK
+    - England
+    - London
+    - Ireland
+    - US
+    - U.S.
+    - USA
+    - America
+    - American
+    - Americans
+    - "New York"
+    - NYC
+    - Washington
+    - California
+    - Texas
+    - Florida
+    - Chicago
+    - Trump
+    - "White House"
+    - ICE
+    - Canada
+    - Canadian
+    - Toronto
+    - Australia
+    - Australian
+    - Sydney
+    - Melbourne
+    - Brisbane
+    - Queensland
+    - Canberra
+    - Europe
+    - European
+    - EU
+    - Italy
+    - Spain
+    - Netherlands
+    - Dutch
+    - Sweden
+    - Poland
+    - Ukraine
+    - Russia
+    - Israel
+    - Gaza
+    - Iran
+    - Japan
+    - Tokyo
+    - Singapore
+    - India
+    - Delhi
+    - Mumbai
+    - Punjab
+    - Pakistan
+    - Bangladesh
+    - Dubai
+    - 미국
+    - 뉴욕
+    - 트럼프
+    - 독일
+    - 영국
+    - 프랑스
+    - 호주
+    - 캐나다
+    - 일본
+    - 유럽
+    - 美国
+    - 纽约
+    - 特朗普
+    - 川普
+    - 德国
+    - 英国
+    - 法国
+    - 澳洲
+    - 澳大利亚
+    - 悉尼
+    - 墨尔本
+    - 加拿大
+    - 日本
+    - 欧洲
+    - 伦敦
   radar_high:            # AI 없이 돌 때 레이더 점수를 높게 줄 키워드
     - "immigration policy"
     - "immigration pledge"

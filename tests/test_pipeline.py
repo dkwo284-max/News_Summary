@@ -1060,3 +1060,33 @@ def test_radar_gate_keeps_only_immigration_system_stories(cfg, title, source, al
     a.section = "nz_immigration"
     assert (cap_radar(a, cfg, 8) >= 5) is allowed          # AI 가 8점을 줘도 관문에서 걸러짐
     assert (heuristic_radar(a, cfg) >= 5) is allowed       # AI 가 실패한 날(키워드 대체)도 같은 기준
+
+
+@pytest.mark.parametrize("title,desc,url,foreign", [
+    ("A far-right party will lead a German state for the first time since the Nazi era", "", "https://www.stuff.co.nz/world-news/1/x", True),
+    ("纽约地铁遇袭的中国移民恐脑死亡，华社拟示威抗议仇恨犯罪", "", "https://news.google.com/x", True),
+    ("Trump expands immigration raids", "", "https://www.rnz.co.nz/news/x", True),
+    ("Immigration crackdown sparks protests", "US agents detained hundreds in Chicago.", "https://ex.co.nz/a", True),
+    ("NZ's $5 million investor visa shift: What does it mean?", "", "https://ex.co.nz/a", False),
+    ("反向移民！澳洲人为什么退休后选择来新西兰？", "", "https://ex.co.nz/a", False),
+    ("Kiwis in Australia face new residency rules", "", "https://ex.co.nz/a", False),
+    ("Immigration adviser ordered to pay $15,600", "The family planned to move to New Zealand from the US.", "https://ex.co.nz/a", False),
+    ("Thousands of businesses approved to hire migrants without human checks", "", "https://ex.co.nz/a", False),
+])
+def test_radar_foreign_story(cfg, title, desc, url, foreign):
+    from rank import cap_radar, foreign_story
+    a = art(1, title)
+    a.description, a.url = desc, url
+    assert foreign_story(a, cfg) is foreign
+    if foreign:
+        assert cap_radar(a, cfg, 9) == 0 and heuristic_radar(a, cfg) == 0
+
+
+def test_heuristic_radar_needs_title_word(cfg):
+    """AI 없이 고를 때: 설명에만 이민 낱말이 스친 기사(집값·사건)는 이민 전용 피드에서 왔어도 레이더 0."""
+    a = art(1, "Where house prices rose and fell in 2026")
+    a.description, a.section, a.is_immigration = "Net migration slowed and prices fell.", "nz_immigration", True
+    assert heuristic_radar(a, cfg) == 0
+    b = art(2, "Migration linked to rental housing development takes effect")
+    b.section, b.is_immigration = "nz_immigration", True
+    assert heuristic_radar(b, cfg) >= 5
