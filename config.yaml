@@ -900,7 +900,7 @@ feeds:
   # ── 이민 자문사·이민 변호사 소식 ──
   # 규정 변경을 실무자 시각으로 풀어 주는 글. 글이 드물어 reserve 로 후보에 항상 넣고, 제목 거르기(title_require/
   # title_exclude)로 회사 소식·다른 나라 이민·일반 안내 글을 뺀 뒤 이민 레이더 관문·해외 기사 거르기·AI 관련도를 똑같이 거친다.
-  # 확인(2026.12): IMMagine·Malcolm Pacific·NZAMI 는 피드가 없거나 자동 접속을 막아 넣지 못함.
+  # 확인(2026.12): IMMagine·Malcolm Pacific·NZAMI 는 피드가 없거나 자동 접속을 막고, NZ Immigration Info 는 수집기 접속을 끊어 넣지 못함.
   - id: adv_visamatters
     name: "Visa Matters (이민 자문사)"
     section: nz_immigration
@@ -917,16 +917,6 @@ feeds:
     url: "https://www.duncancotterill.com/feed/"
     # 법무법인 전체 글 피드라 이민 글만
     title_require: ["immigra", "visa", "resident", "residence", "citizenship", "\\bPRV\\b", "\\bAEWV\\b", "\\bSMC\\b", "green list", "migrant", "work rights"]
-  - id: adv_nzimmigration_info
-    name: "NZ Immigration Info"
-    section: nz_immigration
-    nz_source: true    # 이 피드로 들어온 글만 뉴질랜드 출처로 인정 (도메인 전체를 인정하지는 않음)
-    reserve: true
-    lookback_hours: 72
-    url: "https://www.nzimmigration.info/feed/"
-    # 직업별 이민 방법 같은 일반 안내 글은 빼고, 규정이 바뀌었다는 글만
-    title_require: ["chang", "update", "announc", "suspend", "added", "remov", "tighten", "strengthen", "relax", "expand", "introduc", "increas", "new rule", "from \\d{1,2} \\w+ 20\\d\\d", "effective", "closes", "reopen", "pause"]
-    title_exclude: ["^how to ", "\\bguide\\b", "\\bexplained\\b"]
   - id: adv_eiglaw
     name: "EIG Law (이민 변호사)"
     section: nz_immigration
