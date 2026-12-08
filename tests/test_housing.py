@@ -94,3 +94,137 @@ def test_validate_requires_core():
     assert hz.validate({}) and not hz.validate({
         "sync": {"series": [1], "corr_5y": 0.5, "corr_10y": 0.4},
         "nz": {"index": {"hist": [1]}}, "au": {"index": {"hist": [1]}}})
+
+
+# ── 3단계: 전망·모기지 금리·신호등·해설 ──────────────────
+
+import io  # noqa: E402
+
+import housing_outlook as ho  # noqa: E402
+
+
+def _efu_xlsx() -> bytes:
+    import openpyxl
+
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "Fig 1.1"
+    ws.append(["nothing"])
+    t = wb.create_sheet("Table 1.2")
+    t.append([None, "Table 1.2: Economic forecasts"])
+    t.append([None, "Year ending 30 June ", 2025, 2026, 2027, 2028])
+    t.append([None, "Annual average % change", "Actual", "Forecast", "Forecast", "Forecast"])
+    t.append([None, "Unemployment rate4", 5.2, 5.5, 5.0, 4.5])
+    t.append([None, "House prices (annual % change)8", -0.7, -0.5, 4, 4.6])
+    t.append([None, "90-day bank bill rate10", 3.4, 2.5, 2.8, 3.1])
+    b = io.BytesIO()
+    wb.save(b)
+    return b.getvalue()
+
+
+def test_parse_efu_xlsx_and_mark_past():
+    ef = ho.parse_efu_xlsx(_efu_xlsx())
+    assert ef["years"] == [2025, 2026, 2027, 2028]
+    assert ef["house"] == [-0.7, -0.5, 4.0, 4.6] and ef["unemp"][0] == 5.2 and ef["bill90"][-1] == 3.1
+    assert ef["kinds"] == ["actual", "forecast", "forecast", "forecast"]
+    assert ho.mark_past(ef, "2026-12-09")["kinds"] == ["actual", "past", "forecast", "forecast"]
+
+
+def test_efu_candidates_newest_first():
+    c = ho.efu_candidates(2026)
+    assert c[0]["url"].endswith("half-year-economic-and-fiscal-update-2026") and c[2]["url"].endswith("budget-economic-and-fiscal-update-2026")
+    assert c[3]["url"].endswith("half-year-economic-and-fiscal-update-2025")
+    assert ho.efu_xlsx_link('<a href="/sites/default/files/2026-05/befu26-charts-data.xlsx">x</a>').endswith("befu26-charts-data.xlsx")
+
+
+def _row(logo, product, *vals):
+    cells = [f'<td class="inst-name">{f"<img alt=\"{logo}\"/>" if logo else ""}</td>', f"<td>{product}</td>"]
+    cells += [f"<td><a>{v}</a></td>" for v in vals]
+    return "<tr>" + "".join(cells) + "</tr>"
+
+
+MORT = ("<table><tr><th>Institution</th><th>Product</th><th>Variable floating</th><th>6 months</th><th>1 year</th><th>2 years</th></tr>"
+        + _row("ANZ", "Standard", "6.29", "5.39", "5.59", "5.95")
+        + "<tr><td></td><td colspan=7>18 months = 5.89</td></tr>"
+        + _row("", "Special LVR under 80%", "", "4.79", "4.99", "5.35")
+        + _row("ASB - creating futures.", "Standard", "6.29", "4.79", "4.89", "5.35")
+        + _row("click to contact BNZ", "Standard", "6.34", "4.79", "5.09", "5.45")
+        + _row("Heartland Bank", "Standard", "6.00", "", "4.00", "")
+        + _row("Kiwibank", "Reno loan", "", "", "", "2.50")
+        + "</table>")
+
+
+def test_parse_mortgage_big_banks():
+    m = ho.parse_mortgage(MORT)
+    assert [b["bank"] for b in m["banks"]] == ["ANZ", "ASB", "BNZ"]
+    anz = m["banks"][0]
+    assert anz["standard"]["y1"] == 5.59 and anz["special"]["y1"] == 4.99 and "fl" not in anz["special"]
+    assert m["median"]["y1"] == 4.99  # ANZ 특별 4.99, ASB 4.89, BNZ 5.09 의 중간값 (기타 은행·리노 대출 제외)
+    assert ho.parse_mortgage("<table><tr><th>x</th></tr></table>") is None
+
+
+def _item(title, outlet, domain, date="Thu, 26 Nov 2026 08:00:00 GMT"):
+    return (f"<item><title>{title} - {outlet}</title><link>https://news.google.com/x/{abs(hash(title))}</link>"
+            f"<pubDate>{date}</pubDate><source url=\"{domain}\">{outlet}</source></item>")
+
+
+FEED = "<rss><channel>" + "".join([
+    _item("House prices won't return to 2021 peak until at least 2029 - ASB", "RNZ", "https://www.rnz.co.nz"),
+    _item("ANZ tips NZ house prices to keep drifting lower until mid-2027", "NZ Advisor", "https://www.nzadviser.co.nz", "Wed, 21 Oct 2026 08:00:00 GMT"),
+    _item("ANZ now expects bigger house price falls with smaller recovery in 2028", "Yahoo Finance Australia", "https://au.finance.yahoo.com", "Tue, 20 Oct 2026 08:00:00 GMT"),
+    _item("NAB deepens price forecast, now tips 14% peak-to-trough fall", "Australian Broker", "https://www.brokernews.com.au"),
+    _item("NZ HOUSING WARNING: PRICES STILL UNDER PRESSURE", "Property Noise", "https://propertynoise.com"),
+    _item("House prices to keep falling, economists say", "Stuff", "https://www.stuff.co.nz"),
+    _item("Kiwibank boosts term deposit rates", "Interest.co.nz", "https://www.interest.co.nz"),
+]) + "</channel></rss>"
+
+
+def test_parse_forecast_feed_region_and_filters():
+    nz = ho.parse_forecast_feed(FEED, "nz")
+    assert [(x["who"], x["dir"]) for x in nz] == [("ASB", "down"), ("ANZ", "down")]  # 같은 기관은 최근 1건, 이름 없는 'economists'·예금 금리·제외 매체 빠짐
+    assert nz[0]["title"].endswith("- ASB") and nz[0]["outlet"] == "RNZ" and nz[0]["date"] == "2026-11-26"
+    au = ho.parse_forecast_feed(FEED, "au")
+    assert [x["who"] for x in au] == ["NAB", "ANZ"] and au[1]["dir"] == "mixed"
+
+
+def _d():
+    return {
+        "nz": {"qv": {"month": "November 2026", "avg": 889796, "chg3m": -0.6, "auckland": {"chg_q": -1.2, "avg": 1151954, "from_peak": -25.0}},
+               "valuation": {"income": {"q": "2026-Q2", "v": 123.5}}},
+        "rates": {"nz": {"value": 2.75, "previous": 2.5, "changed": "2026-09"}, "au": {"value": 4.6}},
+        "mortgage": {"median": {"y1": 4.99, "y2": 5.35}},
+        "rent": {"regions": [{"name": "Auckland Region", "median": 650, "yoy": 0.0}]},
+        "sync": {"latest": {"q": "2026-Q2", "nz": -0.7, "au": 8.3, "gap": -9.0}, "corr_5y": 0.94},
+        "au": {"abs": {"quarter": "2026-Q3", "mean_change_pct": -3.6}},
+        "outlook": {"official": {"years": [2026, 2027, 2028], "kinds": ["past", "forecast", "forecast"], "house": [-0.5, 4.0, 4.6], "name_ko": "2026년 5월 예산 경제·재정 전망"},
+                    "nz": [{"who": "ASB", "title": "House prices won't return to 2021 peak until at least 2029 - ASB", "date": "2026-11-26", "dir": "down"}]},
+    }
+
+
+def test_signals_rules():
+    s = {x["key"]: x for x in ho.signals(_d())}
+    assert s["nz_price"]["state"] == "good" and s["akl_price"]["state"] == "good"
+    assert s["ocr"]["state"] == "bad"  # 최근 인상
+    assert s["rent_vs_buy"]["value"] == round(4.99 - round(650 * 52 / 1151954 * 100, 2), 2) and s["rent_vs_buy"]["state"] == "bad"
+    assert s["value"]["state"] == "bad" and s["rent"]["state"] == "good"
+    assert all(x["rule"] for x in s.values())
+
+
+def test_rule_commentary_bilingual_and_skips_past_forecast():
+    c = ho.rule_commentary(_d())
+    assert len(c["ko"]) == len(c["en"]) == 4
+    assert "방향이 바뀌었어요" in c["ko"][2] and "change of direction" in c["en"][2]
+    assert "2027년 6월까지 1년 +4.0%" in c["ko"][3] and "−0.5%" not in c["ko"][3]
+
+
+def test_check_ai_rejects_invented_numbers():
+    d = _d()
+    _, items = ho.ai_prompt(d)
+    good = {"commentary_ko": ["뉴질랜드 집값은 최근 3개월 −0.6%, 오클랜드는 −1.2%예요."], "commentary_en": ["NZ values fell 0.6% in 3 months."],
+            "items": [{"id": "nz0", "ko": "ASB: 2029년 전에는 2021년 고점 회복 어려움", "dir": "down"}]}
+    r = ho.check_ai(good, d, items)
+    assert r["commentary"]["ko"] and r["items"]["nz0"]["dir"] == "down"
+    bad = {"commentary_ko": ["집값이 7% 더 내릴 거예요."], "commentary_en": ["Prices will fall 7%."],
+           "items": [{"id": "nz0", "ko": "ASB: 2030년까지 15% 하락", "dir": "down"}]}
+    r = ho.check_ai(bad, d, items)
+    assert "commentary" not in r and r["items"] == {}

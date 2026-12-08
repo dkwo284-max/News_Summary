@@ -1,4 +1,4 @@
-"""부동산 시장판: 뉴질랜드·오클랜드 집값·렌트와 호주와의 동조 (AI 없음, 키 없음).
+"""부동산 시장판: 뉴질랜드·오클랜드 집값·렌트와 호주와의 동조, 전망·신호등·해설 (3단계는 housing_outlook.py).
 
 자료 (모두 공개, 사람이 브라우저로 보는 공개 페이지·통계 파일만 씀):
 - BIS 주거용 부동산 가격 (WS_SPP, 분기): 뉴질랜드·호주 명목·실질 지수와 1년 변화 → 동조(상관·시차)·고점 대비
@@ -7,9 +7,12 @@
 - Tenancy Services 렌트 보증금 (월간, 지역별): 새 임대차 주간 렌트 중간값
 - QV House Price Index 공개 페이지·월간 보고서: 전국 평균 집값·3개월 변화, 오클랜드 분기 변화 (보고서 문장에서 숫자만)
 - ABS Total Value of Dwellings (분기): 호주 주요 도시 기존 주택 거래 중간값
+- 재무부 경제·재정 전망 표, interest.co.nz 은행 금리표, 집값 전망 뉴스 제목 (housing_outlook.py)
+- AI 는 한 번만(해설·전망 제목 한국어), 숫자 검증을 통과한 것만 쓰고 실패하면 규칙 해설로 (공용 예산 budget.py)
 
     python scripts/housing.py              # 받아서 web/public/data/housing.json 저장
-    python scripts/housing.py --raw DIR    # 미리 받아 둔 파일로 (개발·테스트용)
+    python scripts/housing.py --raw DIR    # 미리 받아 둔 파일로 (개발·테스트용, AI 없음)
+    python scripts/housing.py --no-ai      # AI 해설 없이
 
 동조 계산: 두 나라 명목 집값 1년 변화율(분기)의 상관계수. 시차는 '호주 k분기 전 ↔ 뉴질랜드 지금' 상관이 가장 큰 k.
 상관은 함께 움직였다는 뜻일 뿐 원인을 말하지 않는다 (화면에도 표시).
@@ -21,11 +24,15 @@ import html
 import io
 import json
 import math
+import os
 import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import housing_outlook as ho  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "web" / "public" / "data" / "housing.json"
@@ -417,7 +424,38 @@ def build(raw: dict) -> dict:
                 warn.append(f"ABS 표 읽기 실패: {type(e).__name__}")
         ab["url"] = URL["abs"]
         ab.pop("xlsx", None)
+        if ab.get("mean_price") and ab.get("mean_change") is not None and ab["mean_price"] - ab["mean_change"] > 0:
+            ab["mean_change_pct"] = _r(ab["mean_change"] / (ab["mean_price"] - ab["mean_change"]) * 100)
         out.setdefault("au", {})["abs"] = ab
+
+    # ── 3단계: 모기지 금리·공식 전망·기관 전망·신호등·규칙 해설
+    if raw.get("mortgage"):
+        mo = ho.parse_mortgage(raw["mortgage"])
+        if mo:
+            out["mortgage"] = mo
+        else:
+            warn.append("모기지 금리표 형식이 바뀜")
+    else:
+        warn.append("모기지 금리 없음")
+    outlook: dict = {}
+    if raw.get("efu_xlsx"):
+        try:
+            ef = ho.parse_efu_xlsx(raw["efu_xlsx"])
+        except Exception as e:  # noqa: BLE001
+            ef = None
+            warn.append(f"재무부 전망 표 읽기 실패: {type(e).__name__}")
+        if ef:
+            outlook["official"] = {**ho.mark_past(ef, out["updated"][:10]), **(raw.get("efu_meta") or {})}
+        elif "재무부 전망 표 읽기 실패" not in " ".join(warn):
+            warn.append("재무부 전망 표 형식이 바뀜")
+    else:
+        warn.append("재무부 전망 없음")
+    for reg in ("nz", "au"):
+        if raw.get(f"fc_{reg}"):
+            outlook[reg] = ho.parse_forecast_feed(raw[f"fc_{reg}"], reg)
+    out["outlook"] = outlook
+    out["signals"] = ho.signals(out)
+    out["commentary"] = {"rule": ho.rule_commentary(out)}
 
     out["notes"] = [
         "동조는 두 나라 집값 1년 변화율의 상관계수예요. 함께 움직였다는 뜻일 뿐, 한쪽이 다른 쪽을 움직인다는 뜻은 아니에요.",
@@ -432,7 +470,10 @@ def build(raw: dict) -> dict:
         {"label": "Tenancy Services 렌트 보증금", "url": URL["bond_page"]},
         {"label": "QV House Price Index", "url": URL["qv"]},
         {"label": "ABS Total Value of Dwellings", "url": URL["abs"]},
+        {"label": "interest.co.nz 은행 모기지 금리", "url": ho.MORTGAGE_URL},
     ]
+    if outlook.get("official", {}).get("url"):
+        out["sources"].append({"label": f"NZ Treasury {outlook['official'].get('name', '')}", "url": outlook["official"]["url"]})
     out["warnings"] = warn
     return out
 
@@ -485,6 +526,24 @@ def fetch_all() -> dict:
         x = parse_abs_page(raw.get("abs_page", "")).get("xlsx")
         if x:
             get("abs_xlsx", x, binary=True)
+        get("mortgage", ho.MORTGAGE_URL)
+        for reg, u in ho.FORECAST_FEEDS.items():
+            get(f"fc_{reg}", u)
+        # 재무부: 가장 최근 발표(12월 → 선거 전 → 5월 → 작년)의 표 파일
+        for cand in ho.efu_candidates(datetime.now(timezone.utc).year):
+            try:
+                r = c.get(cand["url"])
+                if r.status_code != 200:
+                    continue
+                link = ho.efu_xlsx_link(r.text)
+                if not link:
+                    continue
+                x = c.get(urljoin(cand["url"], link))
+                x.raise_for_status()
+                raw["efu_xlsx"], raw["efu_meta"] = x.content, cand
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"warn: treasury {cand['url']} {type(e).__name__}"[:200], file=sys.stderr)
     return raw
 
 
@@ -503,13 +562,49 @@ def load_raw(d: Path) -> dict:
     x = d / "abs_643202.xlsx"
     if x.exists():
         raw["abs_xlsx"] = x.read_bytes()
+    for k, n in (("mortgage", "interest_borrowing.html"), ("fc_nz", "gn_nz_forecast.xml"), ("fc_au", "gn_au_forecast.xml")):
+        if (d / n).exists():
+            raw[k] = (d / n).read_text(errors="ignore")
+    if (d / "treasury_befu26_0.xlsx").exists():
+        raw["efu_xlsx"] = (d / "treasury_befu26_0.xlsx").read_bytes()
+        raw["efu_meta"] = {"url": ho.EFU_BASE + "budget-economic-and-fiscal-update-2026", "name": "Budget Update 2026", "name_ko": "2026년 5월 예산 경제·재정 전망"}
     return raw
+
+
+def add_ai(data: dict, no_ai: bool) -> None:
+    """AI 해설 1회 (공용 예산 안에서). 실패해도 규칙 해설이 남는다."""
+    if no_ai or not os.environ.get("GEMINI_API_KEY"):
+        return
+    try:
+        from budget import allowance, describe, nz_today
+        from common import load_config
+        from llm import make_llm
+        from usage import record, used_today
+
+        cfg = load_config()
+        data_dir = ROOT / cfg["output"]["data_dir"]
+        day = nz_today()
+        left, info = allowance("daily-brief", used_today(data_dir, day), int(cfg["llm"].get("guaranteed", 7)), day)
+        print(describe("daily-brief", left, info), file=sys.stderr)
+        if left < 1:
+            print("warn: AI 예산 없음 — 규칙 해설만", file=sys.stderr)
+            return
+        llm = make_llm(cfg)
+        llm.max_requests = 1
+        try:
+            ho.apply_ai(data, llm, llm.model_for("summary"))
+        finally:
+            if llm.requests:
+                record(data_dir, day, llm.requests, cfg, kind="side")
+    except Exception as e:  # noqa: BLE001
+        print(f"warn: AI 해설 건너뜀: {type(e).__name__} {e}"[:300], file=sys.stderr)
 
 
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     raw = load_raw(Path(argv[argv.index("--raw") + 1])) if "--raw" in argv else fetch_all()
     data = build(raw)
+    add_ai(data, "--no-ai" in argv or "--raw" in argv)
     errs = validate(data)
     for w in data["warnings"]:
         print("warn:", w, file=sys.stderr)
