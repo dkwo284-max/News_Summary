@@ -2194,5 +2194,6 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "새 문장 {n}개": "{n} new sentence(s)",
 "사라진 문장 {n}개": "{n} removed sentence(s)",
 "누적 변경 {n}건 한눈에": "{n} changes at a glance",
+" 한국어 '이전 → 이후' 요약은 준비 중": " Plain before → after summary coming",
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

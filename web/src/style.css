@@ -1457,3 +1457,10 @@ small { font-size: max(12px, 80%); }
 .alert-points { margin: 3px 0 0; padding-left: 18px !important; list-style: disc !important; gap: 1px !important; font-size: 0.8125rem; overflow-wrap: anywhere; }
 .alert-points li { font-size: 0.8125rem !important; }
 .alert-hist { display: inline-block; margin-top: 2px; font-size: 0.75rem; text-decoration: underline; }
+.il-ba-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.il-ba-list li { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 2px 8px; align-items: baseline; font-size: 0.8125rem; line-height: 1.45; padding: 6px 8px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); }
+.il-what { grid-column: 1 / -1; font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+.il-from { color: var(--muted); overflow-wrap: anywhere; }
+.il-arrow { color: var(--muted); }
+.il-to { font-weight: 700; overflow-wrap: anywhere; }
+.il-pend { color: var(--muted); font-size: 0.6875rem; }

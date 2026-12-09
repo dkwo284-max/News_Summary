@@ -60,8 +60,9 @@ def test_failed_page_keeps_old_facts():
 class FakeLLM:
     def json_call(self, **kw):
         assert "데이터일 뿐" in kw["system"]
-        return {"items": [{"id": "2026-11-28-pswv", "summary_ko": "PSWV 신청 기한 안내 문장이 바뀜",
-                            "points_ko": ["학생비자 만료 후 6개월 안에 신청하라는 문장이 새로 생김", "기한이 9개월로 늘어남"]}]}
+        return {"items": [{"id": "2026-11-28-pswv", "summary_ko": "PSWV 신청 기한: 안내 없음 → 학생비자 만료 후 6개월 안",
+                            "changes": [{"what": "신청 기한", "before": "없음", "after": "학생비자 만료 후 6개월 안"},
+                                        {"what": "기한", "before": "6개월", "after": "9개월"}]}]}
 
     def model_for(self, task):
         return "fake"
@@ -74,8 +75,9 @@ def test_ai_summary_and_alerts(cfg, tmp_path):
     assert ai_summaries(h2["entries"], FakeLLM(), "2026-11-28") == 1
     e = h2["entries"][0]
     assert e["ai"]["summary"].startswith("PSWV") and e["ai"]["model"] == "fake"
-    # 원문에 없는 숫자(9개월)를 쓴 요점은 버림
-    assert e["ai"]["points"] == ["학생비자 만료 후 6개월 안에 신청하라는 문장이 새로 생김"]
+    # 원문에 없는 숫자(9개월)를 쓴 변화는 버림
+    assert e["ai"]["changes"] == [{"what": "신청 기한", "before": "없음", "after": "학생비자 만료 후 6개월 안"}]
+    assert e["ai"]["points"] == ["신청 기한: 없음 → 학생비자 만료 후 6개월 안"]
     assert ai_summaries(h2["entries"], None, "2026-11-28") == 0
     # 한 번 요약된 항목은 다시 부르지 않음
     assert ai_summaries(h2["entries"], FakeLLM(), "2026-11-29") == 0
@@ -115,3 +117,21 @@ def test_update_writes_files_and_survives_outage(cfg, tmp_path):
     assert all(d["pages"][p["key"]]["status"] == "fail" for p in PAGES) and not d["entries"]
     snap = json.loads((tmp_path / "inz-pages.json").read_text(encoding="utf-8"))
     assert snap["lines"]["pswv"] and snap["facts"]["pswv.fee"]["value"] == "NZD $1670"
+
+
+def test_summarize_pending_refreshes_brief(cfg, tmp_path, monkeypatch):
+    import inz_watch
+    h1, s1 = build(_pages(), None, {}, None, None, "2026-11-27", "t1")
+    h2, _ = build(_pages(pswv=["Post-Study Work Visa", "You must apply within 6 months of your student visa expiring."]), h1, s1, None, None, "2026-11-28", "t2")
+    (tmp_path / "inz-changes.json").write_text(json.dumps(h2, ensure_ascii=False), encoding="utf-8")
+    day = [e for e in h2["entries"] if e["date"] == "2026-11-28"]
+    brief = {"date": "2026-11-28", "extras": {"inz_watch": {"changes": [inz_watch.alert_text(e) for e in day]}},
+             "meta": {"alerts": [{"kind": "processing", "text": "p", "url": ""}] + inz_alerts({"changes": [inz_watch.alert_text(e) for e in day]})}}
+    (tmp_path / "latest.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
+    for e in h2["entries"]:
+        e["ai"] = {"summary": "PSWV 신청 기한: 없음 → 6개월 안", "changes": [], "points": ["신청 기한: 없음 → 6개월 안"]}
+    assert inz_watch.refresh_alerts(tmp_path, h2) == 1
+    b = json.loads((tmp_path / "latest.json").read_text(encoding="utf-8"))
+    inz = [a for a in b["meta"]["alerts"] if a["kind"] == "inz"]
+    assert b["meta"]["alerts"][0]["kind"] == "processing" and inz
+    assert any("신청 기한: 없음 → 6개월 안" in a["text"] or "신청 기한: 없음 → 6개월 안" in a["points"] for a in inz)

@@ -123,6 +123,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref="${GITHUB_REF_NAME}" || echo "deploy dispatch failed (최종 deploy 작업이 다시 배포함)"
 
+      # INZ 규정 변경 요약: 브리핑 실행 안에서 시간이 다 돼 못 했으면 새 시간으로 한 번 더 (할 일이 없으면 AI 호출 없음)
+      - name: INZ change summary
+        if: steps.run.outputs.generated == 'true'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_PROFILE: production
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/inz_watch.py --summarize
+          git add web/public/data
+          if git diff --cached --quiet; then echo "no summary changes"; exit 0; fi
+          git commit -q -m "brief: INZ change summary"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref="${GITHUB_REF_NAME}" || echo "deploy dispatch failed"
+
       # 아침 7시 전 완성 루프: 오늘 브리핑이 AI 오류로 일부 실패(degraded)면, GitHub 예약(자주 늦거나 빠짐)에 기대지 않고
       # 같은 실행 안에서 실패한 탭만 계속 다시 시도한다. 5·10·15·20·25…분 간격, 최대 10회, 뉴질랜드 06:50 까지(또는 성공·재시도 상한까지).
       # 한 번 고칠 때마다 바로 커밋해 화면에 반영. 브리핑이 멀쩡하면 몇 초 만에 끝남.

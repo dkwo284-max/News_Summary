@@ -1,0 +1,44 @@
+name: INZ change summary (before → after)
+
+# INZ 규정 변경 이력(inz-changes.json)에서 아직 AI 요약이 없는 변경만 골라, 한국어 '무엇: 이전 → 이후' 요약을 채운다.
+# 브리핑 생성 안에서 시간(15분)이 다 돼 요약을 못 한 날을 위해 따로 돈다: 공용 AI 예산 1회, 할 일이 없으면 AI 호출 없음.
+# 요약이 채워지면 그날 브리핑의 '오늘의 이민 알림'도 새 요약으로 바꾸고 바로 배포한다.
+on:
+  schedule:
+    - cron: "47 18 * * *"   # 뉴질랜드 아침 7시 47분(서머타임) — 브리핑 복구 루프(06:50까지)가 끝난 뒤
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: inz-summary
+  cancel-in-progress: false
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Summarize pending changes
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          AI_PROFILE: production
+        run: python scripts/inz_watch.py --summarize
+      - name: Commit and deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "data: INZ change summary"
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; git rebase --abort 2>/dev/null; sleep $((i * 5)); done
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref="${GITHUB_REF_NAME}" || echo "deploy dispatch failed"

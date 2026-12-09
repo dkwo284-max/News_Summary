@@ -5,7 +5,7 @@ type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, 
 interface Fact { key: string; name: string; before: string; after: string }
 interface Pair { before: string; after: string; ops: [string, string][]; numeric: boolean }
 interface Text { pairs: Pair[]; added: string[]; removed: string[]; counts: { pairs: number; added: number; removed: number } }
-interface Entry { id: string; date: string; page: string; topic: string; label: string; url: string; facts?: Fact[]; text?: Text; ai?: { summary: string; points?: string[]; model?: string }; key?: string[]; reverted?: string; revert_of?: string }
+interface Entry { id: string; date: string; page: string; topic: string; label: string; url: string; facts?: Fact[]; text?: Text; ai?: { summary: string; changes?: { what: string; before: string; after: string }[]; points?: string[]; model?: string }; key?: string[]; reverted?: string; revert_of?: string }
 interface PageMeta { topic: string; label: string; url: string; status: string; checked: string; since?: string; ok_at?: string }
 export interface InzLog { updated: string; checked_at: string; topics: Record<string, string>; pages: Record<string, PageMeta>; baseline?: boolean; entries: Entry[] }
 
@@ -37,10 +37,19 @@ export function inzLogCard(h: H, d: InzLog): HTMLElement {
   // 핵심 요약: AI 요약(요점 포함)이 있으면 그것, 없으면 원문에서 자동으로 뽑은 핵심
   const keyBox = (e: Entry) => {
     const ai = e.ai?.summary ? e.ai : null;
+    if (ai?.changes?.length) {
+      // 한눈에: 무엇이 · 이전 상태 → 바뀐 상태
+      return h("div", { class: "il-key" },
+        h("p", { class: "il-ai" }, h("span", { class: "il-aitag" }, "AI 요약"), " ", h("b", {}, ai.summary)),
+        h("ul", { class: "il-ba-list" }, ...ai.changes.map((c) => h("li", {},
+          h("span", { class: "il-what" }, c.what),
+          h("span", { class: "il-from" }, c.before), h("span", { class: "il-arrow", "aria-label": "에서" }, "→"), h("span", { class: "il-to" }, c.after)))));
+    }
     const pts = ai?.points?.length ? ai.points : ai ? [] : (e.key ?? []).filter((k) => !e.facts?.some((f) => k.startsWith(f.name)));
     if (!ai && !pts.length) return null;
     return h("div", { class: "il-key" },
-      h("p", { class: "il-ai" }, h("span", { class: "il-aitag" }, ai ? "AI 요약" : "핵심 (자동 추출)"), ai ? ` ${ai.summary}` : ""),
+      h("p", { class: "il-ai" }, h("span", { class: "il-aitag" }, ai ? "AI 요약" : "핵심 (자동 추출)"), ai ? ` ${ai.summary}` : "",
+        ai ? null : h("small", { class: "il-pend" }, " 한국어 '이전 → 이후' 요약은 준비 중")),
       pts.length ? h("ul", { class: "il-keys" }, ...pts.map((x) => h("li", {}, x))) : null);
   };
   const oneLine = (e: Entry) => e.ai?.summary || (e.facts?.[0] ? `${e.facts[0].name}: ${e.facts[0].before} → ${e.facts[0].after}` : e.key?.[0]) || "문장 변경";
