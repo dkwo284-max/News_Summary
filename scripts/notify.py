@@ -13,6 +13,10 @@ import httpx
 from common import log
 
 
+def uv_grade(u: float) -> str:
+    """WHO 자외선 지수 등급 (화면 home-extra.ts 의 UV() 와 같은 구간)"""
+    return "낮음" if u < 3 else "보통" if u < 6 else "높음" if u < 8 else "매우 높음" if u < 11 else "위험"
+
 def compose(brief: dict, cfg: dict) -> str:
     """알림 본문. 구성은 config.yaml 의 notify.content 로 고른다(기본값은 이전과 같은 전체 구성).
     sections: 알림에 넣을 섹션 키 목록(없으면 전체, 한국 정치 제외) / immigration_alerts / high_impact(영향 큰 기사 제목) / status_note(품질 저하 안내) / weather_fx"""
@@ -46,7 +50,9 @@ def compose(brief: dict, cfg: dict) -> str:
             lines.append(f"💱 1 NZD = {ex['nzd_krw']:,}원")
         w = ex.get("auckland_weather")
         if w:
-            lines.append(f"🌤 오클랜드 {w['min']}~{w['max']}°C {w['desc']}")
+            uv = w.get("uv")
+            uv_txt = f" · 자외선 {round(uv)}({uv_grade(uv)})" if isinstance(uv, (int, float)) else ""
+            lines.append(f"🌤 오클랜드 {w['min']}~{w['max']}°C {w['desc']}{uv_txt}")
     if c.get("hub_digest", False):
         lines.extend(hub_digest(brief, cfg))
     lines.append(cfg["output"]["app_url"])

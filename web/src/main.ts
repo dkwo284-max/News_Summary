@@ -2,6 +2,7 @@ import "./style.css";
 import { immNumbersCard, incidentPinsCard, laneOf, LANES, scheduleCard, visaChips, visaTags, weeklyCard } from "./diverse";
 import { applySettings, loadSettings, saveSettings, type Settings } from "./settings";
 import { fetchLive, loadLive, type LiveData } from "./live";
+import { uvPill, uvTitle } from "./home-extra";
 import { headerPill, importFromHash, renderEditor, visaCard } from "./visa";
 import { gpSection, loadGP } from "./gpmap";
 import { loadIncidents, safetyAlert, safetySection, placeLabel, vaguePlace } from "./crimemap";
@@ -204,10 +205,11 @@ function renderHeader(): void {
   const w = brief.extras?.auckland_weather;
   if (lw) {
     const rain = lw.rain != null ? ` · 강수 ${lw.rain}%` : "";
-    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 지금 ${lw.now}° (${lw.min}°~${lw.max}°) ${lw.desc}${rain}` }, "🌤 ", h("strong", {}, `${lw.now}°`), ` ${lw.desc}${lw.rain != null ? ` · ☂${lw.rain}%` : ""}`));
+    const uv = lw.uv ?? w?.uv;
+    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 지금 ${lw.now}° (${lw.min}°~${lw.max}°) ${lw.desc}${rain}${uvTitle(uv)}` }, "🌤 ", h("strong", {}, `${lw.now}°`), ` ${lw.desc}${lw.rain != null ? ` · ☂${lw.rain}%` : ""}`, uvPill(h, uv)));
   } else if (w) {
     const rain = w.rain_chance != null ? ` · 강수 ${w.rain_chance}%` : "";
-    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 ${w.min}°~${w.max}° ${w.desc}${rain}` }, "🌤 ", h("strong", {}, `${w.min}~${w.max}°`), ` ${w.desc}${w.rain_chance != null ? ` · ☂${w.rain_chance}%` : ""}`));
+    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 ${w.min}°~${w.max}° ${w.desc}${rain}${uvTitle(w.uv)}` }, "🌤 ", h("strong", {}, `${w.min}~${w.max}°`), ` ${w.desc}${w.rain_chance != null ? ` · ☂${w.rain_chance}%` : ""}`, uvPill(h, w.uv)));
   }
   const vp = headerPill(h);
   if (vp) extras.append(vp);

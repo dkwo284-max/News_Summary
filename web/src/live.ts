@@ -5,7 +5,7 @@ export interface LiveData {
   usd?: number | null; // 1 USD = 원
   jpy?: number | null; // 100 JPY = 원
   btc?: number | null; // 1 BTC = USD
-  weather: { now: number; max: number; min: number; desc: string; rain?: number } | null;
+  weather: { now: number; max: number; min: number; desc: string; rain?: number; uv?: number } | null;
   weatherAt?: string; // 날씨를 마지막으로 받은 시각 (ISO)
   at: string; // ISO
 }
@@ -74,7 +74,7 @@ async function fetchWeather(): Promise<LiveData["weather"]> {
   try {
     const j = await getJSON(
       "https://api.open-meteo.com/v1/forecast?latitude=-36.8485&longitude=174.7633" +
-        "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+        "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max" +
         "&timezone=Pacific%2FAuckland&forecast_days=1",
     );
     return {
@@ -83,6 +83,7 @@ async function fetchWeather(): Promise<LiveData["weather"]> {
       min: Math.round(j.daily.temperature_2m_min[0]),
       desc: WMO_KO[j.current.weather_code] ?? "알 수 없음",
       rain: j.daily.precipitation_probability_max?.[0] ?? undefined,
+      uv: j.daily.uv_index_max?.[0] ?? undefined,
     };
   } catch {
     return null;

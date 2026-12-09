@@ -1,5 +1,5 @@
 // 홈 화면: 오늘 핵심 3 · 내게 영향 큰 소식 · 탭별 새 소식 · 추이 그래프 · 최근 7일 정리 · 저장한 기사. AI 없음 (이미 만들어진 브리핑·데이터 파일만 읽는다).
-import { costsCard, numbersCard, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, type Monthly, type Topics, type WeekThread } from "./home-extra";
+import { costsCard, numbersCard, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, UV, type Monthly, type Topics, type WeekThread } from "./home-extra";
 import { loadSaved, removeSaved } from "./news-tools";
 import { calendarCard, loadCalendar, seasonGuides } from "./calendar";
 import { canListen, loadPodAudio, startAudio, startListening, type PodAudio, type Track } from "./listen";
@@ -115,7 +115,7 @@ export function listenTracks(ctx: HomeCtx, all: Row[], top: Row[]): Track[] {
   const d = new Date(b.date + "T12:00:00");
   const day = `${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
   const w = b.extras?.auckland_weather;
-  const intro = [w ? `오클랜드 날씨는 ${w.desc}, 최저 ${w.min}도 최고 ${w.max}도${w.rain_chance != null ? `, 비 올 확률 ${w.rain_chance}퍼센트` : ""}입니다.` : "",
+  const intro = [w ? `오클랜드 날씨는 ${w.desc}, 최저 ${w.min}도 최고 ${w.max}도${w.rain_chance != null ? `, 비 올 확률 ${w.rain_chance}퍼센트` : ""}${w.uv != null ? `, 자외선 지수 ${Math.round(w.uv)}로 ${UV(w.uv)}${w.uv >= 6 ? ", 선크림을 챙기세요" : ""}` : ""}입니다.` : "",
     b.extras?.nzd_krw ? `환율은 뉴질랜드 1달러에 ${Math.round(b.extras.nzd_krw).toLocaleString("ko-KR")}원입니다.` : ""].filter(Boolean).join(" ");
   out.push({ title: `${day} 데일리 브리프입니다.`, text: intro });
   const alerts = b.meta?.alerts ?? [];

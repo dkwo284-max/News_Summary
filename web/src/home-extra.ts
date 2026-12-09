@@ -66,7 +66,14 @@ export function threadsCard(h: H, brief: Brief, rows: Row[], week: WeekThread[] 
 
 // ── 주간 날씨 ──
 const WICON = (c: number) => (c <= 1 ? "☀️" : c === 2 ? "🌤" : c === 3 ? "☁️" : c <= 48 ? "🌫" : c <= 67 ? "🌧" : c <= 77 ? "❄️" : c <= 82 ? "🌦" : "⛈");
-const UV = (u: number) => (u < 3 ? "낮음" : u < 6 ? "보통" : u < 8 ? "높음" : u < 11 ? "매우 높음" : "위험");
+export const UV = (u: number) => (u < 3 ? "낮음" : u < 6 ? "보통" : u < 8 ? "높음" : u < 11 ? "매우 높음" : "위험");
+const uvCls = (u: number) => (u < 3 ? "" : u < 6 ? " mid" : u < 8 ? " hi" : " vhi");
+/** 상단 날씨 알약용: ' · UV 9' (6 이상이면 강조) */
+export function uvPill(h: H, u: number | null | undefined): HTMLElement | null {
+  if (u == null) return null;
+  return h("span", { class: `uvp${uvCls(u)}` }, ` · UV ${Math.round(u)}`);
+}
+export const uvTitle = (u: number | null | undefined) => (u == null ? "" : ` · 자외선 ${Math.round(u)} (${UV(u)})`);
 /** [13,14,15,19] → "13~16시, 19~20시" */
 export function hourRanges(hs: number[]): string {
   const out: string[] = [];
@@ -90,12 +97,13 @@ export function weatherCard(h: H, brief: Brief): HTMLElement | null {
   const best = [...w.days.slice(1)].filter((d) => (d.rain_chance ?? 0) < 40).sort((x, y) => y.max - x.max)[0];
   if (best) chips.push(`🏖 야외 활동 추천 ${dow(best.date)}요일 (${best.max}°, 비 ${best.rain_chance ?? 0}%)`);
   return card(h, "hm-wx", "🌤 오클랜드 주간 날씨",
-    h("div", { class: "wx", role: "list" }, ...w.days.map((d, i) => h("div", { class: `wx-d${i === 0 ? " today" : ""}`, role: "listitem", title: `${md(d.date)} ${d.desc} ${d.min}~${d.max}° 강수 ${d.rain_chance ?? "?"}%` },
+    h("div", { class: "wx", role: "list" }, ...w.days.map((d, i) => h("div", { class: `wx-d${i === 0 ? " today" : ""}`, role: "listitem", title: `${md(d.date)} ${d.desc} ${d.min}~${d.max}° 강수 ${d.rain_chance ?? "?"}%${uvTitle(d.uv)}` },
       h("span", { class: "wx-w" }, i === 0 ? "오늘" : dow(d.date)), h("span", { class: "wx-i", "aria-hidden": "true" }, WICON(d.code)),
       h("span", { class: "wx-bar", "aria-hidden": "true" }, h("i", { style: `top:${((hi - d.max) / span * 100).toFixed(1)}%;bottom:${((d.min - lo) / span * 100).toFixed(1)}%` })),
-      h("span", { class: "wx-t" }, h("b", {}, `${d.max}°`), ` ${d.min}°`), h("span", { class: `wx-r${(d.rain_chance ?? 0) >= 50 ? " wet" : ""}` }, d.rain_chance != null ? `${d.rain_chance}%` : "")))),
+      h("span", { class: "wx-t" }, h("b", {}, `${d.max}°`), ` ${d.min}°`), h("span", { class: `wx-r${(d.rain_chance ?? 0) >= 50 ? " wet" : ""}` }, d.rain_chance != null ? `${d.rain_chance}%` : ""),
+      h("span", { class: `wx-uv${d.uv != null ? uvCls(d.uv) : ""}`, title: d.uv != null ? `자외선 ${Math.round(d.uv)} (${UV(d.uv)})` : "" }, d.uv != null ? `UV ${Math.round(d.uv)}` : "")))),
     h("ul", { class: "wx-chips" }, ...chips.map((c) => h("li", {}, c))),
-    h("p", { class: "board-note" }, "막대는 최저~최고 기온, 아래 숫자는 강수 확률이에요. 출처: Open-Meteo."));
+    h("p", { class: "board-note" }, "막대는 최저~최고 기온, 아래 숫자는 강수 확률과 자외선 지수(UV, 그날 최고치)예요. 출처: Open-Meteo."));
 }
 
 // ── 생활비 대시보드 ──
