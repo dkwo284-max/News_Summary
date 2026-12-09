@@ -3837,13 +3837,13 @@
     {
      "label": "졸업 후 취업비자 (PSWV)",
      "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
-     "text": "새로 들어간 숫자·기간·조건: 'up to a maximum of 2 years', 'up to a maximum of 3 years', 'level 4 to 7'",
+     "text": "PSWV 체류 기간: '공부한 기간' → '학교가 확인한 기간' 기준, 자격별 최대 1·2·3년 명시",
      "points": [
-      "빠진 숫자·기간·조건: 'NZQCF level 7'",
-      "문장에 추가된 말: 'as confirmed by your education provider', 'or bachelor honours', 'provider, up to a maximum of 2 years' 외 2곳",
-      "새 문장 3개: 'The same length as the time you spent studying the qualification, as confirmed by your ed…' 등"
+      "체류 기간 산정 기준: NZ에서 공부한 기간 → 학교(교육기관)가 확인한 공부 기간",
+      "기간 상한: 학위 등은 상한 문구 없음 → 자격별 최대 1년·2년·3년 명시",
+      "학사 인정 범위: 학사(bachelor's degree) → 학사 또는 우등 학사(honours)"
      ],
-     "ai": false
+     "ai": true
     }
    ]
   },
@@ -3992,14 +3992,14 @@
   "alerts": [
    {
     "kind": "inz",
-    "text": "졸업 후 취업비자 (PSWV): 새로 들어간 숫자·기간·조건: 'up to a maximum of 2 years', 'up to a maximum of 3 years', 'level 4 to 7'",
+    "text": "졸업 후 취업비자 (PSWV): PSWV 체류 기간: '공부한 기간' → '학교가 확인한 기간' 기준, 자격별 최대 1·2·3년 명시",
     "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
     "points": [
-     "빠진 숫자·기간·조건: 'NZQCF level 7'",
-     "문장에 추가된 말: 'as confirmed by your education provider', 'or bachelor honours', 'provider, up to a maximum of 2 years' 외 2곳",
-     "새 문장 3개: 'The same length as the time you spent studying the qualification, as confirmed by your ed…' 등"
+     "체류 기간 산정 기준: NZ에서 공부한 기간 → 학교(교육기관)가 확인한 공부 기간",
+     "기간 상한: 학위 등은 상한 문구 없음 → 자격별 최대 1년·2년·3년 명시",
+     "학사 인정 범위: 학사(bachelor's degree) → 학사 또는 우등 학사(honours)"
     ],
-    "ai": false
+    "ai": true
    }
   ],
   "degraded": false,

@@ -279,7 +279,40 @@
     "문장에 추가된 말: 'as confirmed by your education provider', 'or bachelor honours', 'provider, up to a maximum of 2 years' 외 2곳",
     "새 문장 3개: 'The same length as the time you spent studying the qualification, as confirmed by your ed…' 등",
     "사라진 문장 5개: 'Post-Study Work Visa eligibility is now extended to applicants who have' 등"
-   ]
+   ],
+   "ai": {
+    "summary": "PSWV 체류 기간: '공부한 기간' → '학교가 확인한 기간' 기준, 자격별 최대 1·2·3년 명시",
+    "changes": [
+     {
+      "what": "체류 기간 산정 기준",
+      "before": "NZ에서 공부한 기간",
+      "after": "학교(교육기관)가 확인한 공부 기간"
+     },
+     {
+      "what": "기간 상한",
+      "before": "학위 등은 상한 문구 없음",
+      "after": "자격별 최대 1년·2년·3년 명시"
+     },
+     {
+      "what": "학사 인정 범위",
+      "before": "학사(bachelor's degree)",
+      "after": "학사 또는 우등 학사(honours)"
+     },
+     {
+      "what": "레벨 4~7 비학위 자격",
+      "before": "이 페이지에 안내 없음",
+      "after": "PSWV 대상 목록 자격을 전 기간 풀타임 이수하면 대상"
+     }
+    ],
+    "points": [
+     "체류 기간 산정 기준: NZ에서 공부한 기간 → 학교(교육기관)가 확인한 공부 기간",
+     "기간 상한: 학위 등은 상한 문구 없음 → 자격별 최대 1년·2년·3년 명시",
+     "학사 인정 범위: 학사(bachelor's degree) → 학사 또는 우등 학사(honours)",
+     "레벨 4~7 비학위 자격: 이 페이지에 안내 없음 → PSWV 대상 목록 자격을 전 기간 풀타임 이수하면 대상"
+    ],
+    "model": "claude (변경 문장 직접 대조)",
+    "date": "2026-12-10"
+   }
   },
   {
    "id": "2026-12-02-proc",

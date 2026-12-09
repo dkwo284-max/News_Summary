@@ -405,7 +405,8 @@ def alert_text(e: dict) -> dict:
     key = e.get("key") or key_points(e)
     what = (f"{f['name']} {f['before']} → {f['after']}" if f else ai.get("summary")
             or (key[0] if key else f"문장 {sum(t.get('counts', {}).values())}곳 변경"))
-    pts = [p for p in (ai.get("points") or key) if p != what][:3]
+    # 값 변경(처리 기간 등)만 있는 항목은 한 줄로 충분 — 같은 내용을 요점으로 되풀이하지 않음
+    pts = [] if f and not t else [p for p in (ai.get("points") or key) if p != what][:3]
     return {"label": e["label"], "url": e["url"], "text": what, "points": pts, "ai": bool(ai.get("summary") and not f)}
 
 
@@ -460,6 +461,7 @@ def summarize_pending(data_dir: Path) -> int:
     left, info = allowance("daily-brief", used_today(data_dir, day), int(cfg["llm"].get("guaranteed", 7)), day)
     log.info(describe("daily-brief", left, info))
     if left < 1:
+        log.info("inz summary: no AI budget left today — next run retries (up to %d days)", AI_RETRY_DAYS)
         return 0
     llm = make_llm(cfg)
     llm.max_requests = 1
@@ -476,6 +478,9 @@ def summarize_pending(data_dir: Path) -> int:
 
 if __name__ == "__main__":
     if "--summarize" in sys.argv:
+        import logging
+        logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
+        logging.getLogger("httpx").setLevel(logging.WARNING)
         _cfg = load_config()
         summarize_pending(Path(__file__).resolve().parent.parent / _cfg["output"]["data_dir"])
         sys.exit(0)
