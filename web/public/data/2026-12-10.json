@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T03:57:22+13:00",
+ "generated_at": "2026-12-10T04:23:44+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -665,10 +665,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "미·우크라 갈등 보도로 뉴질랜드 생활·취업과 직접 관련 없음",
+      "reason": "우크라이나 지원 둘러싼 미·우 갈등 보도로 뉴질랜드 생활과 직접 연관이 적습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Report on US-Ukraine aid friction has no direct impact on life or jobs in NZ."
+      "reason_en": "This US-Ukraine dispute over war aid has little direct link to life or immigration in New Zealand."
      }
     },
     {
@@ -704,10 +704,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 자본시장 위원회 인선 정정 소식으로 뉴질랜드 생활과 무관",
+      "reason": "한국 자본시장 위원회 인원 정정 소식으로 뉴질랜드 이민·생활과 직접 관련이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Correction on a Korean capital market advisory panel has no link to life in NZ."
+      "reason_en": "A Korean capital market committee headcount correction has no direct impact on life or visas in NZ."
      }
     },
     {
@@ -739,10 +739,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "영국·이란 간 사이버 안보 갈등으로 뉴질랜드 생활과 직접 연관 적음",
+      "reason": "영국 기반시설 겨냥 사이버 공격 배후 발표로 뉴질랜드 생활·취업과 직접 연관이 약합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "UK-Iran cyber conflict has little direct relevance to daily life in NZ."
+      "reason_en": "UK attribution of cyberattacks on industrial gear has little direct impact on NZ life or job plans."
      }
     },
     {
@@ -773,10 +773,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한중 관광업계 교류 소식으로 뉴질랜드 체류 가족과 직접 관련 없음",
+      "reason": "한중 여행업계 교류 소식으로 뉴질랜드 거주 가족의 생활·항공·이민과 직접 연관이 적습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Korea-China travel industry exchange news has no direct link to NZ residents."
+      "reason_en": "Korea-China travel industry exchange news has little direct relevance to family life or visas in NZ."
      }
     }
    ],
@@ -820,10 +820,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "이론적 양자 보안 연구 발표로 당장 뉴질랜드 취업·생활 영향은 적음",
+      "reason": "양자컴퓨터의 가상자산 보안 위협 연구로 뉴질랜드 이민·취업과 직접 연관이 적습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Theoretical quantum security paper has minimal immediate impact on NZ life or jobs."
+      "reason_en": "Research on quantum threats to crypto security has little direct link to NZ immigration or jobs."
      }
     },
     {
@@ -856,14 +856,14 @@
      ],
      "impact": {
       "level": "low",
-      "reason": "AI 데이터센터 전력·설비 인력 수요 증가는 기술직 취업 시장 참고 정보",
+      "reason": "AI 데이터센터 확산으로 전력·냉각 등 IT·설비 기술 인력 수요가 커지는 흐름입니다.",
       "actions": [
-       "뉴질랜드 데이터센터·인프라 관련 채용 동향 살펴보기"
+       "뉴질랜드 내 관련 엔지니어·IT 채용 수요 확인"
       ],
       "watch": "",
-      "reason_en": "Rising demand for AI data center power and cooling engineers informs tech job trends.",
+      "reason_en": "AI data center growth is boosting demand for power, cooling, and tech infrastructure engineers.",
       "actions_en": [
-       "Monitor hiring trends in NZ data center and infrastructure sectors"
+       "Check NZ job demand in related IT and engineering roles"
       ]
      }
     },
@@ -896,10 +896,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 정부의 사이버 보안 대응 강화로 뉴질랜드 생활과 직접 무관",
+      "reason": "한국 정부의 AI 해킹 대응 조직 가동 소식으로 뉴질랜드 생활·취업과 직접 연관이 적습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "South Korea's early cyber chief launch has no direct impact on life in NZ."
+      "reason_en": "Korea's early launch of a cyber czar against AI hacking has little direct link to life in NZ."
      }
     },
     {
@@ -930,10 +930,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 전남 고흥 우주센터 건립 계획으로 뉴질랜드 체류와 직접 무관",
+      "reason": "한국 전남 고흥 제2우주센터 건립 계획으로 뉴질랜드 이민·생활과 직접 연관이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Plan to build a second space center in Goheung, Korea has no direct link to NZ."
+      "reason_en": "Korea's plan to build a second space center in Goheung has no direct link to NZ life or visas."
      }
     }
    ],
@@ -3267,7 +3267,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 2,
+  "retries": 3,
   "quality": {
    "items": 75,
    "bad": 0,
