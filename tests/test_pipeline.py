@@ -19,6 +19,9 @@ from summarize import clamp_line, summarize_all, summarize_region
 T = datetime(2026, 10, 15, 20, tzinfo=timezone.utc)
 
 
+import rank as rank_mod  # noqa: E402
+
+
 def art(i, title, section="nz_national", desc=""):
     return Article(id=str(i), section=section, title=title, url=f"https://ex.co.nz/{i}", source="RNZ", published=T,
                    description=desc, publisher_domain="ex.co.nz")
@@ -909,26 +912,72 @@ def test_summary_prompt_asks_for_area_on_home_invasions_and_forbids_ethnicity():
     assert "발생 지역" not in _system_prompt("kr", {"kr_society": "사회"})
 
 
-# ── 통합 선별 (한국+뉴질랜드 1회) · 이슈 묶기 호출 없음 ──
+# ── 지역별 선별 (뉴질랜드 1회 + 한국 1회) · 이슈 묶기 호출 없음 ──
 
-def test_combined_rank_is_one_request_for_both_regions(cfg):
+def test_rank_is_one_request_per_region_nz_first(cfg):
     kr = [art(f"k{i}", f"한국 뉴스 {i}", section="kr_society") for i in range(3)]
     nz = [art("n1", "New visa rules announced"), art("n2", "Council library hours change")]
     llm = FakeLLM()
     select([*kr, *nz], cfg, llm, FIXTURE_NOW)
     ranks = [c for c in llm.calls if c["task"] == "rank"]
-    assert len(ranks) == 1
-    user = ranks[0]["user"]
-    assert "[KR] k0 | " in user and "[NZ] n1 | " in user  # 지역 표시가 붙는다
-    assert "[KR]" in ranks[0]["system"] and "[NZ]" in ranks[0]["system"]
-    assert "같은 대표 id" in ranks[0]["system"]  # 이슈 묶기 지시가 같은 호출에 들어 있다
+    assert len(ranks) == 2
+    assert "n1 | " in ranks[0]["user"] and "k0 | " not in ranks[0]["user"]   # 뉴질랜드 먼저, 지역이 섞이지 않음
+    assert "k0 | " in ranks[1]["user"] and "n1 | " not in ranks[1]["user"]
+    assert "같은 대표 id" in ranks[0]["system"]          # 이슈 묶기 지시가 선별 호출에 들어 있다
+    assert "akl_topic" not in ranks[1]["system"]        # 한국 요청에는 오클랜드 규칙이 없다(짧은 프롬프트)
+    assert rank_mod.STATS["rank"]["nz"]["ai"] == 2 and rank_mod.STATS["rank"]["kr"]["ai"] == 3
 
 
-def test_combined_rank_can_be_turned_off(cfg):
-    cfg["llm"]["combined_rank"] = False
-    llm = FakeLLM()
-    select([art("k1", "한국 뉴스", section="kr_society"), art("n1", "New visa rules")], cfg, llm, FIXTURE_NOW)
-    assert sum(1 for c in llm.calls if c["task"] == "rank") == 2
+def test_rank_accepts_compact_rows(cfg):
+    """압축 응답 {"r":[{i,s,a,f,c,k,o,t,x,d}]} — 기사당 출력 토큰을 절반으로."""
+    class Compact(FakeLLM):
+        def json_call(self, *, task, system, user, schema, max_tokens=16000):
+            self.calls.append({"task": task, "user": user, "system": system, "schema": schema})
+            return {"r": [{"i": "n1", "s": 8, "a": [3, 2, 3, 1], "f": "ia", "c": "politics", "k": "other", "o": "neutral", "t": "none", "x": 9, "d": ""},
+                          {"i": "n2", "s": 6, "a": [1, 1, 1, 1], "f": "j", "c": "society", "k": "other", "o": "neutral", "t": "life", "x": 0, "d": ""}]}
+    llm = Compact()
+    items = [art("n1", "New visa rules announced"), art("n2", "Open home this weekend")]
+    rank_mod._configure(cfg)
+    rank_mod.score_articles(items, cfg, "nz", llm, FIXTURE_NOW)
+    a, b = items
+    assert a.score == 8 and a.is_immigration and a.is_auckland and a.radar_score == 9 and a.axes == [3, 2, 3, 1] and a.scored_by == "ai"
+    assert a.priority == rank_mod.priority_of(8, [3, 2, 3, 1], cfg) and a.priority > 80
+    assert b.junk and b.score == 0 and b.priority == 0
+    props = llm.calls[0]["schema"]["properties"]["r"]["items"]["properties"]
+    assert set(props) >= {"i", "s", "a", "f", "c", "k", "o", "t", "x", "d"}
+
+
+def test_rank_splits_in_half_on_max_tokens(cfg):
+    """출력 한도 초과(MAX_TOKENS)면 반으로 나눠 다시 — 나눈 두 묶음 모두 AI 점수를 받는다."""
+    class Overflow(FakeLLM):
+        def json_call(self, *, task, system, user, schema, max_tokens=16000):
+            n = sum(1 for line in user.splitlines() if " | " in line)
+            if task == "rank" and n > 60:
+                self.calls.append({"task": "overflow", "user": "", "system": ""})
+                raise RuntimeError("gemini finishReason=MAX_TOKENS")
+            return super().json_call(task=task, system=system, user=user, schema=schema, max_tokens=max_tokens)
+    llm = Overflow()
+    llm.max_requests, llm.requests = 9, 0
+    items = [art(f"n{i}", f"Story number {i} about council") for i in range(100)]
+    rank_mod.FAILED = False
+    rank_mod.STATS.clear()
+    rank_mod.score_articles(items, cfg, "nz", llm, FIXTURE_NOW)
+    assert [c["task"] for c in llm.calls] == ["overflow", "rank", "rank"]
+    assert all(a.scored_by == "ai" for a in items) and not rank_mod.FAILED
+    assert rank_mod.STATS["rank"]["nz"]["split"] == 1
+
+
+def test_rank_failure_of_one_region_keeps_the_other(cfg):
+    class KrDown(FakeLLM):
+        def json_call(self, *, task, system, user, schema, max_tokens=16000):
+            if task == "rank" and "k1 | " in user:
+                raise RuntimeError("gemini HTTP 503")
+            return super().json_call(task=task, system=system, user=user, schema=schema, max_tokens=max_tokens)
+    items = [art("k1", "한국 뉴스", section="kr_society"), art("n1", "New visa rules")]
+    select(items, cfg, KrDown(), FIXTURE_NOW)
+    st = rank_mod.STATS["rank"]
+    assert st["nz"]["ai"] == 1 and not st["nz"]["failed"]
+    assert st["kr"]["rules"] == 1 and "503" in st["kr"]["failed"] and rank_mod.FAILED
 
 
 def test_same_issue_merges_without_regroup_call(cfg):

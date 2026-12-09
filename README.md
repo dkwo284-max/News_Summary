@@ -30,8 +30,10 @@ cron-job.org 06:00 (NZ) → GitHub Actions  (보조: GitHub 예약 06:05 / 06:20
        ├─ 시각 확인: config.yaml 의 timezone 기준 06~07시대가 아니거나 오늘 파일이 이미 있으면 종료
        ├─ fetch.py      RSS 수집 (최근 24시간, 피드당 30건, 피드별 실패 격리, 대체 피드 자동 시도)
        ├─ dedupe.py     URL 정규화 + 제목 유사도(rapidfuzz ≥ 85)로 같은 사건 묶기, 출처는 모두 보존
-       ├─ rank.py       Gemini(flash-lite 계열)로 지역(한국/NZ)별 1회씩 중요도 1~10 채점 → 섹션별 상위 N건 (한국 5 / NZ 8 / 오클랜드 5)
+       ├─ rank.py       피드별 몫 + 최신순으로 후보를 줄인 뒤 Gemini 로 지역(NZ → 한국)별 1회씩 중요도 1~10 + 4축(관련·범위·새로움·쓸모) 채점
+       │                → 정렬 점수 0~100 → 탭 묶음마다 지면 구성(비슷한 기사 감점·생활 주제 고루·약한 기사로 억지로 채우지 않음)
        │                같은 사건 묶기(AI same_as + 제목 유사도), 오클랜드 지역 소식은 오클랜드 탭·전국 소식은 뉴질랜드 탭으로 재배치
+       ├─ snapshot.py   선별 스냅샷(후보 전체 + AI 판단 + 단계별 기록) → web/public/data/selection/YYYY-MM-DD.json.gz (30일 보관)
        ├─ summarize.py  Gemini(flash)로 지역별 1회 호출: 한국어 제목, 3줄 요약, 이민자 관점, 태그, 섹션별 한 줄 브리핑
        ├─ extras.py     NZD/KRW 환율(frankfurter), 오클랜드 날씨(Open-Meteo)
        ├─ build.py      스키마 검증 → web/public/data/YYYY-MM-DD.json, latest.json, index.json / 30일 지난 파일 삭제
@@ -81,6 +83,19 @@ cron-job.org 06:00 (NZ) → GitHub Actions  (보조: GitHub 예약 06:05 / 06:20
 - 뉴질랜드 서머타임(9월 말~4월 초, UTC+13)과 표준시(UTC+12)는 자동으로 처리합니다(cron-job.org 는 타임존 설정으로, GitHub 예약은 17시·18시 UTC 를 모두 걸어서).
 - 시각을 바꾸려면 `config.yaml` 의 `run_hour`, cron-job.org 실행 시각, `daily.yml` 의 cron 을 함께 바꾸세요.
 
+## 기사 선별 방식
+
+1. **후보 줄이기(AI 없음)**: 섹션마다 `candidate_limit` 건까지. 여러 언론사가 함께 보도한 기사를 먼저 넣고, 나머지는 **피드마다 돌아가며 최신 기사부터** 한 건씩 — 사건·재난 같은 특정 키워드가 후보를 독차지하지 않게 했습니다. 스포츠·연예 등 낮은 주제는 자리가 남을 때만.
+2. **AI 채점(지역당 1회)**: 중요도 1~10 + **4축** — 관련(우리 가족 생활과 직접 이어지나)·범위(영향받는 사람 규모)·새로움(새 결정·수치인가, 재탕인가)·쓸모(알면 할 일이 있나), 각 0~3. **정렬 점수 0~100** = 중요도×10 + 4축 가감(`scoring.axes`). 하루 기사 절반이 같은 7점이어도 순서가 갈립니다. 동점은 최신순.
+   - 치안·기상재해(`weights.high` 의 `boost: false`)는 가중치 높음 목록에서 빼고 "단건 사건·사고는 4~5점, 생활에 직접 영향이 있는 재난만 6~8점"으로 매깁니다. AI 가 실패해 규칙으로 채점할 때도 사건·재난 키워드에 가산하지 않습니다(규칙 점수의 정렬 점수는 최대 65 — AI 판단 기사를 앞지르지 않게). 치안 탭 3건은 그대로(`akl_safety` 의 `min_n: 3`).
+3. **지면 구성(AI 없음)**: 탭 묶음(`slots.groups`)마다 한 번에 고릅니다. 효용 = 정렬 점수 − 이미 고른 기사와 제목 핵심어가 겹치면 감점(`assembly.overlap_penalty`) + 아직 안 다룬 생활 주제(`assembly.topics`: 이민·일자리·집·생활비·교육·의료·교통)면 가산 + 좋은 소식이 모자라면 가산. 섹션 최소 칸은 첫째 칸 4점·둘째 칸 5점 이상일 때만 채웁니다(`assembly.min_scores`) — 약한 기사로 억지로 채우지 않아요.
+4. **고른 이유**: 카드 아래에 4축 중 강한 축(예: "내 생활과 직결 · 새로 나온 발표·결정")을 한 줄로 보여 줍니다(AI 추가 요청 없음, 영어 화면은 영어).
+
+측정·검증 (AI 요청 없음)
+- **선별 스냅샷**: 매일 후보 전체와 AI 판단·단계별 기록(입력 → 제외 → 해외·중복 → 사전 선별 → 섹션별)을 `web/public/data/selection/YYYY-MM-DD.json.gz` 에 남깁니다(30일).
+- **선별 성적표**: 화면 아래 '데이터 상태'에 지난 7일 AI 채점 비율·규칙 대체일·5점 미만 기사·사건사고/좋은 소식 비율·생활 주제 수·8점 이상인데 빠진 기사. 표로 보려면 `python scripts/scorecard.py`.
+- **재현 도구**: 가중치를 바꾼 뒤 지난 후보 그대로 무엇이 달라지는지 — `python scripts/replay.py --set assembly.overlap_penalty=20` (`--date`, `--days 7`).
+
 ## 기사 제외 · 이민 레이더 맞춤 설정
 
 - **제외 기사**: `config.yaml` 의 `exclude.title_keywords`(제목 키워드)와 `exclude.sources`(출처)에 걸리는 기사는 수집 직후 뺍니다. 개인 사연·모금, 부동산 매물·분양, 광고·협찬이 기본으로 들어 있어요. 키워드로 못 거른 기사는 AI 가 선별 단계에서 한 번 더 걸러냅니다(`junk`). 지역 공동체·학교·주민의 성과와 선행, 새 시설 개장 같은 반가운 지역 소식은 걸러내지 않습니다(모금 호소·개인 투병기·광고·매물만 제외).
@@ -127,7 +142,7 @@ cron-job.org 06:00 (NZ) → GitHub Actions  (보조: GitHub 예약 06:05 / 06:20
 - **🆕 새 소식만 보기**: 최근 3일 브리핑에 이미 나온 기사, 제목 핵심어가 크게 겹치는 반복 기사, '지난 소식'을 숨깁니다(후속 보도로 '달라진 점'이 있는 기사는 남김). 설정은 이 기기에만 저장, AI 없음.
 - **📌 이슈 팔로우**: 기사 카드의 "팔로우" → 이후 브리핑에서 같은 기사·그 기사가 흐름에 있는 후속 보도·제목 핵심어 3개 이상 겹치는 기사를 탭 위 "팔로우 중인 이슈"에 모아 보여줍니다(이 기기에만 저장).
 - **🧭 이민 단계 트래커**(이민 레이더 탭): 학생 → PSWV → 취업 → 영주권 → 영구 → 시민권 단계 표시, 단계별 현재 처리 기간, 내 비자 만료일 기준 권장 신청 시점(만료 − 처리 기간 − 1개월), 다음 단계 관련 최근 2주 기사.
-- **AI 실패 자동 복구**: 요약·선별이 Gemini 오류로 실패하면 브리핑에 `meta.degraded` 를 남기고, 화면에 안내를 띄운 뒤 오클랜드 10:10·14:10(표준시 09:10·13:10) 예약 실행이 다시 생성합니다(하루 최대 2번, 실패한 날만 AI 사용).
+- **AI 실패 자동 복구**: 요약이 Gemini 오류로 실패하면 브리핑에 `meta.degraded` 를 남기고 화면에 안내를 띄운 뒤, 새벽 복구 루프·늦은 안전망이 실패한 탭만 다시 요약합니다. **선별**이 실패해 규칙으로 고른 날(`meta.rank_fallback`)은 저장해 둔 후보(선별 스냅샷)를 AI 로 다시 채점해 구성이 바뀐 탭만 다시 요약합니다(`scripts/rerank.py`, 하루 2번까지, 뉴스를 다시 모으지 않음). 요청 몫이 모자라거나 요약이 실패한 탭은 원래 지면을 그대로 둡니다.
 - 카드 왼쪽 색 띠: 내게 미치는 영향 높음(빨강)·보통(주황)·낮음(회색).
 
 - **교육 기사 수집 확대**: 구글 뉴스 검색 피드를 정책·교육과정, 교사·노조·인력, 급식·출결·안전·시설·학습지원, 교육 전문 매체(Education Central·RNZ 교육), 영어 지원·다양성·특수교육, 대학·유학생, 오클랜드 지역 학교(노스쇼어·동·서·남), 학교 신설·통폐합·학군, 학교 안전·통학으로 나눠 추가했습니다. 교육 섹션은 뉴질랜드·오클랜드 각 6건까지(오클랜드는 새 소식이 없으면 최근 5일 기사로 채움), 후보 풀도 넓혔습니다.
@@ -323,8 +338,8 @@ AI 요약은 **Google Gemini API 무료 등급**을 씁니다. 다음만 지키�
 3. 키를 GitHub Secret `GEMINI_API_KEY` 로 등록합니다.
 
 요청 수 제한
-- 하루 1회 실행에 보내는 AI 요청은 보통 **4회**입니다(한국+NZ 통합 선별 1회 + 요약 지역별 2회 + 인사이트 1회). 같은 이슈 묶기는 선별 호출의 `same_as`(+제목 핵심어 겹침)로 처리해 별도 호출이 없습니다. `llm.max_requests_per_run`(기본 7)을 넘지 않습니다.
-- 예전 방식으로 되돌리려면 `config.yaml` 의 `llm.combined_rank: false`(지역별 선별 2회), `llm.regroup_call: true`(이슈 묶기 호출 +1회)로 바꾸세요.
+- 선별은 지역마다 1회(뉴질랜드 → 한국)입니다. 응답을 짧은 키로 압축해(기사당 약 50토큰) 후보 수백 건도 한 번에 받고, 그래도 출력 한도(MAX_TOKENS)를 넘으면 반으로 나눠 다시 보냅니다(남은 요청이 있을 때만). 한쪽 지역이 실패해도 다른 쪽은 AI 선별이 남습니다. 선별 요청만 응답 대기를 `llm.gemini.rank_timeout_seconds`(150초)로 길게 둡니다.
+- 같은 이슈 묶기는 선별 호출의 `same_as`(+제목 핵심어 겹침)로 처리해 별도 호출이 없습니다. `llm.regroup_call: true` 로 이슈 묶기 호출(+1회)을 켤 수 있습니다. `llm.max_requests_per_run` 을 넘지 않습니다.
 - 분당 한도를 넘지 않도록 요청 사이에 10초 간격을 둡니다(`min_interval_seconds`).
 - 무료 등급 한도(분당·일일 요청 수)는 모델마다 다르고 Google 이 자주 바꿉니다. AI Studio 의 Rate limit 화면에서 확인하세요. 한도에 걸리면 그날은 AI 없이 원문 정보로 표시되고, 다음 날 자동으로 회복됩니다.
 - 수동 실행(Run workflow)도 한 번에 4~5회 정도를 씁니다.
@@ -380,6 +395,7 @@ Claude API 로 바꾸고 싶다면 `llm.provider: "anthropic"` 으로 바꾸고 
 .github/workflows/  daily.yml (수집·요약·커밋·배포) · deploy.yml (Pages) · ci.yml · check-feeds.yml
 config.yaml         피드, 섹션별 건수, 타임존, 가중치, 모델, 알림
 scripts/            main.py fetch.py dedupe.py rank.py summarize.py build.py llm.py extras.py processing.py costs.py notify.py check_feeds.py
+                    snapshot.py(선별 스냅샷) scorecard.py(선별 성적표) replay.py(지면 구성 재현) rerank.py(선별 실패일 재선별)
 schema/             brief.schema.json
 tests/              pytest + 합성 샘플 피드(tests/fixtures)
 web/                Vite + TypeScript PWA (index.html, src/, public/manifest.json, public/sw.js, public/icons/)
@@ -392,6 +408,7 @@ web/                Vite + TypeScript PWA (index.html, src/, public/manifest.jso
 | 사이트가 갱신되지 않음 | Actions → Daily Brief 로그의 `skip:` 줄 (시각 조건 / 이미 생성됨) |
 | 특정 언론사 기사가 안 나옴 | 화면 하단 "수집 실패한 피드", **Check feeds** 워크플로 |
 | `GEMINI_API_KEY 가 없습니다` | Secrets 설정 확인 |
+| 기사 구성이 이상함(약한 기사·쏠림) | `python scripts/scorecard.py` 로 지난 7일 성적표, `python scripts/replay.py --set …` 로 가중치를 바꿔 지난 후보에 다시 돌려 비교 |
 | 요약 없이 영어 원문/RSS 설명만 나옴 | Actions 로그의 `gemini HTTP ...` 줄: 400 API_KEY_INVALID = 키 오류, 429 = 무료 한도 초과(다음 날 자동 회복) |
 | 데이터 커밋 push 실패 | Settings → Actions → Workflow permissions 가 Read and write 인지 확인 |
 | 홈 화면 앱이 옛 화면을 보여줌 | 앱을 완전히 닫았다가 다시 열기 (서비스 워커가 다음 실행 때 갱신) |

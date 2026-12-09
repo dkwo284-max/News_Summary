@@ -38,7 +38,9 @@ def test_apply_row_uses_ai_tone_and_falls_back(cfg):
     assert a.tone == "negative"
     rank._apply_row(a, {**row, "tone": "mixed"}, cfg, "nz", {})   # 모르는 값 → 휴리스틱
     assert a.tone == "negative"
-    assert "tone" in rank.RANK_SCHEMA["properties"]["scores"]["items"]["required"]
+    assert "o" in rank._rank_schema("nz")["properties"]["r"]["items"]["required"]   # 압축 응답의 tone
+    rank._apply_row(a, {**row, "tone": "positive"}, cfg, "nz", {})
+    assert a.tone == "positive"
 
 
 def test_weather_kind_is_narrow():
@@ -52,7 +54,7 @@ def test_weather_kind_is_narrow():
 # ── 미담 규칙 ─────────────────────────────────────────────
 
 def test_prompt_allows_community_good_news(cfg):
-    p = rank._combined_system_prompt(cfg)
+    p = rank._system_prompt(cfg, "nz")
     assert "미담" not in rank.JUNK_RULE                 # 미담은 더 이상 junk 가 아님
     assert "모금 호소" in rank.JUNK_RULE and "광고" in rank.JUNK_RULE
     assert "독자가 반길 지역 소식도 false" in rank.JUNK_RULE

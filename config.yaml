@@ -39,7 +39,7 @@ output:
 
 # ── 섹션 ────────────────────────────────────────────────────
 # region: kr | nz  (nz 섹션은 "이민자 관점(why_it_matters)"을 생성)
-# candidate_limit: AI 선별 단계에 보낼 최대 후보 수 (한국+뉴질랜드 합계가 rank_batch_size 이하면 선별 요청 1회)
+# candidate_limit: AI 선별 단계에 보낼 최대 후보 수. 고르는 순서는 피드별 몫 + 최신순(키워드 가산 없음). 지역(한국/뉴질랜드)마다 선별 요청 1회
 sections:
   # 한국·세계 섹션은 피드가 아니라 AI 분류(kr_category)로 기사를 나눕니다(경제 피드의 정치 기사 → 정치). 칸 수는 아래 slots 참고.
   kr_society:       { label: "사회",     region: kr, top_n: 5, candidate_limit: 35, kr_category: society }
@@ -50,15 +50,15 @@ sections:
   kr_world:         { label: "국제",     region: kr, top_n: 5, candidate_limit: 35, kr_category: world }
   kr_tech:          { label: "기술·과학", region: kr, top_n: 4, candidate_limit: 35, kr_category: tech }
   # 뉴질랜드 전국 기사는 nz_national 한 묶음으로 수집·선별한 뒤, AI 분류(category)에 따라 아래 4개 섹션으로 나눕니다.
-  nz_national:      { label: "뉴질랜드", region: nz, pool: true, top_n: 18, candidate_limit: 130 }
+  nz_national:      { label: "뉴질랜드", region: nz, pool: true, top_n: 18, candidate_limit: 160 }
   nz_society:       { label: "사회", region: nz, from: nz_national, category: society,   top_n: 5 }
   nz_education:     { label: "교육", region: nz, from: nz_national, category: education, top_n: 6 }
   nz_economy:       { label: "경제", region: nz, from: nz_national, category: economy,   top_n: 5 }
   nz_politics:      { label: "정치", region: nz, from: nz_national, category: politics,  top_n: 4 }
   # 오클랜드 기사도 nz_auckland 한 묶음으로 선별한 뒤 AI 주제 분류(akl_topic)로 치안·생활·부동산·의료·교육 섹션으로 나눕니다.
   # carry_days: 그날 새 소식이 없으면 최근 N일 브리핑의 같은 섹션 기사를 '지난 소식'으로 이어서 보여줍니다.
-  nz_auckland:      { label: "오클랜드", region: nz, pool: true, top_n: 20, candidate_limit: 90 }
-  akl_safety:       { label: "치안",   region: nz, from: nz_auckland, topic: safety,    top_n: 3, max_n: 3, carry_days: 2 }   # 사건사고는 하루 최대 3건
+  nz_auckland:      { label: "오클랜드", region: nz, pool: true, top_n: 20, candidate_limit: 120 }
+  akl_safety:       { label: "치안",   region: nz, from: nz_auckland, topic: safety,    top_n: 3, max_n: 3, min_n: 3, min_score: 4, carry_days: 2 }   # 사건사고는 하루 3건 (4점 이상이면 3칸 보장)
   akl_local:        { label: "동네",   region: nz, from: nz_auckland, topic: local,     top_n: 4, carry_days: 3 }   # 시의회·교통 변경·행사·한인 커뮤니티
   akl_life:         { label: "생활",   region: nz, from: nz_auckland, topic: life,      top_n: 5 }
   akl_property:     { label: "부동산", region: nz, from: nz_auckland, topic: property,  top_n: 4, carry_days: 3 }
@@ -81,8 +81,8 @@ weights:
     - { topic: "환율", keywords: [NZD, "kiwi dollar", "exchange rate", currency, KRW, won] }
     - { topic: "교육", keywords: [school, schools, education, university, NCEA, students, "international students"] }
     - { topic: "의료", keywords: [health, hospital, "Health NZ", "Te Whatu Ora", GP, "emergency department"] }
-    - { topic: "치안", keywords: [crime, police, burglary, "ram raid", assault, safety] }
-    - { topic: "기상재해", keywords: [flood, flooding, storm, cyclone, earthquake, "state of emergency", MetService, "red warning", "orange warning"] }
+    - { topic: "치안", boost: false, keywords: [crime, police, burglary, "ram raid", assault, safety] }   # boost: false = 규칙 점수·AI 기준에서 가산하지 않음(치안 탭은 그대로)
+    - { topic: "기상재해", boost: false, keywords: [flood, flooding, storm, cyclone, earthquake, "state of emergency", MetService, "red warning", "orange warning"] }
     - { topic: "쇼핑 시즌·소비자 권리", keywords: ["Black Friday", "Boxing Day", "Cyber Monday", "Christmas shopping", "retail spending", "Consumer Guarantees Act", "Fair Trading Act", "Commerce Commission", scam, scams, Netsafe, "trading hours"] }
   low:
     - { topic: "스포츠", keywords: [rugby, "All Blacks", cricket, netball, "Black Caps", match, score, "Super Rugby", NRL, Warriors] }
@@ -112,13 +112,33 @@ good_news:
 # 섹션마다 상위 min 건은 보장하고, 나머지 칸(total)은 점수 높은 기사 순으로 섹션별 max_n(기본 top_n+2)까지.
 # 점수가 filler_min_score 미만인 기사로는 남는 칸을 채우지 않습니다(조용한 날은 짧게).
 slots:
-  min_per_section: 2
-  filler_min_score: 5
+  min_per_section: 2           # 섹션 최소 칸 수 — 단, i 번째 칸은 assembly.min_scores[i] 점 이상일 때만 (섹션별 min_n·min_score 로 바꿀 수 있음)
+  filler_min_score: 5          # 남는 칸은 이 점수 이상인 기사로만 채움
   groups:
     - { sections: [kr_society, kr_economy, kr_entertainment, kr_politics], total: 18 }
     - { sections: [kr_world, kr_tech], total: 9 }
     - { sections: [nz_society, nz_education, nz_economy, nz_politics], total: 20 }
     - { sections: [akl_safety, akl_local, akl_life, akl_property, akl_health, akl_education], total: 22 }
+
+# ── 지면 구성 ───────────────────────────────────────────────
+# 탭 묶음(slots.groups)마다 한 번에 고른다: 효용 = 정렬 점수(0~100) − 비슷한 기사 감점 + 아직 안 다룬 생활 주제 가산 (+ 좋은 소식이 모자라면 가산)
+# 정렬 점수 = AI 중요도×10 + 4축 가감(scoring.axes). 바꾼 뒤에는 python scripts/replay.py 로 지난 후보에 다시 돌려 비교해 보세요(AI 요청 없음).
+scoring:
+  axes: { relevance: 6, reach: 3, novelty: 3, usefulness: 3 }   # 축 값이 1.5(보통)에서 1 오를 때마다 더하는 점수 (관련·범위·새로움·쓸모)
+assembly:
+  min_scores: [4, 5]           # 섹션 최소 칸: 첫째 칸은 4점, 둘째 칸은 5점 이상일 때만 채움 (약한 기사로 억지로 채우지 않음)
+  overlap_keys: 2              # 이미 고른 기사와 제목 핵심어가 이만큼 겹치면 비슷한 기사로 보고
+  overlap_penalty: 12          # 이만큼 감점 (0~100 기준)
+  topic_bonus: 6               # 탭 묶음에서 아직 안 다룬 생활 주제를 다룬 기사에 가산
+  good_bonus: 4                # 좋은 소식이 good_news.min_per_tab 보다 적을 때 좋은 소식에 가산
+  topics:                      # 생활 주제: weights.high 의 주제 이름 또는 {topic, keywords}
+    - "이민/비자 정책"
+    - "고용·임금·실업"
+    - "주거·금리"
+    - "생활비·물가"
+    - "교육"
+    - "의료"
+    - { topic: "교통", keywords: ["Auckland Transport", "public transport", bus, buses, train, trains, rail, ferry, ferries, motorway, roadworks, "road closure", "road closures", fares, "City Rail Link", CRL, cycleway, "park and ride"] }
 
 # ── 제외할 기사 ─────────────────────────────────────────────
 # 제목에 아래 단어가 있거나 출처가 아래 목록이면 수집 단계에서 아예 뺍니다 (대소문자 무시, 영어는 단어 단위).
@@ -472,12 +492,12 @@ auckland_keywords: [Auckland, "Tāmaki Makaurau", "North Shore", Manukau, "Waite
 #     그 키의 Google Cloud 프로젝트에 결제(Billing)를 연결하지 마세요.
 #     결제가 연결되지 않은 키는 무료 등급으로만 동작하고, 한도를 넘으면 요금 대신 429 오류가 납니다.
 #   - 무료 등급 한도(분당/일일 요청 수)는 Google 이 자주 바꿉니다. AI Studio 의 Rate limit 화면에서 확인하세요.
-#   - 하루 1회 실행에 보내는 요청은 보통 4회(선별 1 + 요약 2 + 인사이트 1)이고, max_requests_per_run 을 넘지 않습니다.
+#   - 하루 1회 실행에 보내는 요청은 보통 8~10회(선별 지역별 2 + 이민 레이더 재확인 1 + 요약 탭 묶음별 5 + 인사이트 1 + 팟캐스트 1)이고, max_requests_per_run 을 넘지 않습니다.
 #   - 같은 날 다시 실행한 요청까지 web/public/data/ai-usage.json 에 합산되며, 내 몫(보장량 + 공유 예비분)이 모자란 재실행은 건너뜁니다.
 #   - 한도 초과·오류 시 그날은 AI 없이(키워드 선별 + RSS 원문 설명) 표시됩니다.
 llm:
   provider: "gemini"
-  max_requests_per_run: 9      # 한 번 실행에서 보낼 수 있는 최대 AI 요청 수. 보통 4회(선별 1 + 요약 2 + 인사이트 1) + 처리기간 추출·치안 지도 채우기가 필요할 때 각 1회
+  max_requests_per_run: 10     # 한 번 실행에서 보낼 수 있는 최대 AI 요청 수. 선별을 지역별 2회로 나누며 9 → 10 (모자라면 뒤쪽의 팟캐스트·규정 변경 요약부터 빠짐)
   # 세 앱(Daily Brief·웨일 레이더·로보틱스 레이더)이 같은 키의 하루 몫을 My Hub 의 budget.json 으로 나눠 씁니다.
   # 하루 = 오클랜드 00시 리셋. 내 보장량은 다른 앱이 못 뺏고, 남은 보장량·공유 예비분은 필요한 앱이 가져갑니다.
   # 아래 값은 My Hub 를 읽지 못할 때 쓰는 안전값이고, 실제 배분은 https://dkwo284-max.github.io/budget.json 에서 바꿉니다.
@@ -491,8 +511,8 @@ llm:
     - [kr_society, kr_politics]
     - [kr_economy, kr_entertainment, kr_world, kr_tech]   # 세계 탭(국제·기술)도 같은 요청에 묶어 요청 수를 늘리지 않음
   summary_chunk: 24            # 요약 1회 요청에 넣는 최대 기사 수. 넘으면 묶음으로 나눠 요청(과부하·시간 초과에 강해지고, 실패한 묶음의 섹션만 복구)
-  rank_batch_size: 520         # 선별 1회 요청에 넣을 최대 후보 수. 한국+뉴질랜드 후보 합계(보통 350건 안팎)가 이 이하면 요청 1회
-  combined_rank: true          # true: 한국·뉴질랜드를 한 번에 선별 / false: 지역별 2회
+  rank_batch_size: 450         # 선별 1회 요청에 넣을 최대 후보 수(지역별). 한국 약 210건·뉴질랜드 약 350건 → 지역마다 1회.
+                               # 응답은 짧은 키로 압축(기사당 약 50토큰)하고, 그래도 출력 한도를 넘으면 반으로 나눠 다시 보낸다
   regroup_call: false          # true: 같은 이슈 묶기를 별도 AI 호출(+1회)로 한 번 더. 기본은 선별 호출의 same_as + 제목 핵심어 겹침으로 처리
   radar_recheck: true          # 이민 레이더 상위 후보(최대 top_n×2건)만 AI 로 '같은 이슈' 한 번 더 확인 (+1회, 짧은 목록)
   radar_recheck_min_left: 6    # 남은 요청 몫이 이 수 이상일 때만 (요약·인사이트·팟캐스트가 먼저)
@@ -518,6 +538,7 @@ llm:
     retry_wait_seconds: 60       # 429(분당 한도 초과) 시 한 번만 재시도하기 전 대기
     overload_wait_seconds: 20    # 500/503(일시 과부하) 시 재시도 전 대기. 그래도 실패하면 다음 모델 후보로
     timeout_seconds: 90          # 응답 대기 한도. 넘기면 재시도 후 다음 모델 후보로 (180초는 과부하 때 두 번만 기다려도 6분이 사라져 90초로)
+    rank_timeout_seconds: 150    # 선별 요청만 응답 대기를 더 길게 (후보 수백 건의 점수를 한 번에 받아 90초를 넘기는 날 대비)
     skip_after_failures: 2       # 한 실행에서 과부하·시간 초과로 연달아 2번 실패한 모델은 남은 요청에서 건너뜀 (0 = 끔)
     run_deadline_seconds: 900    # 한 번 실행에서 AI 호출에 쓸 수 있는 전체 시간(15분). 넘으면 포기하고 원문 브리핑 + 자동 재시도
 

@@ -55,7 +55,10 @@ jobs:
           f = f"web/public/data/{now.date().isoformat()}.json"
           if not os.path.exists(f):
               print("none"); raise SystemExit
-          print("degraded" if (json.load(open(f, encoding="utf-8")).get("meta") or {}).get("degraded") else "fine")
+          m = json.load(open(f, encoding="utf-8")).get("meta") or {}
+          # AI 선별 실패(규칙 선별)도 재선별 대상 (하루 2번까지, 저장해 둔 후보가 있을 때만)
+          rerank = m.get("rank_fallback") and int(m.get("rank_retries", 0)) < 2 and os.path.exists(f"web/public/data/selection/{now.date().isoformat()}.json.gz")
+          print("degraded" if (m.get("degraded") or rerank) else "fine")
           PY
           }
           git pull -q --rebase origin "${GITHUB_REF_NAME}" || true

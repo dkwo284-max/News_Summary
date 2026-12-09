@@ -21,6 +21,8 @@ export interface Item {
   figure?: { v: string; l: string }; // 오늘의 숫자: 기사 핵심 수치와 그 뜻
   carried_from?: string; // 그날 새 소식이 없어 최근 브리핑에서 이어 온 기사
   tone?: "positive" | "neutral" | "negative"; // AI 논조 — positive 면 '좋은 소식' 표시 (2026-12-09~)
+  axes?: number[]; // AI 4축 [관련, 범위, 새로움, 쓸모] 각 0~3 (2026-12-10~)
+  pick?: string; // 카드의 '고른 이유' 한 줄 (4축에서 강한 축, 영어 화면은 pick_en)
 }
 
 /** 날씨 특보: 뉴스 목록 대신 날씨 카드에 한 줄 (2026-12-09~). auckland = 오클랜드 지역 특보 */

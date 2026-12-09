@@ -1,52 +1,74 @@
-"""선별: 섹션별 중요도(1~10)를 매기고 상위 N건을 고른다.
+"""선별: 섹션별 중요도(1~10)와 4축 점수를 매기고, 탭 묶음마다 지면을 구성한다.
 
-AI(기본 Gemini 무료 등급)가 있으면 한국·뉴질랜드 후보를 한 번에 채점한다 — 보통 요청 1회(llm.combined_rank).
-이슈 묶기(같은 사건·후속 기사)도 같은 호출의 same_as 로 처리해 별도 묶기 호출을 하지 않는다(llm.regroup_call 로 되살릴 수 있음).
-없거나(--no-llm) 실패하면 키워드·출처수 기반 휴리스틱.
+1) 후보 모으기(AI 없음): 피드별 몫 + 최신순 (키워드 가산 없음, 스포츠·연예만 뒤로)
+2) AI 채점: 한국·뉴질랜드를 따로 1회씩. 출력은 짧은 키로 압축하고, 넘치면(MAX_TOKENS) 반으로 나눠 다시 보낸다.
+   중요도 s(1~10) + 4축 a=[관련, 범위, 새로움, 쓸모](각 0~3) → 정렬 점수 priority(0~100).
+   이슈 묶기(같은 사건·후속 기사)도 같은 호출의 same_as 로 처리한다(llm.regroup_call 로 별도 호출을 되살릴 수 있음).
+3) 지면 구성(AI 없음): 탭 묶음마다 한 번에 고른다 — priority − 비슷한 기사 감점 + 아직 안 다룬 생활 주제 가산,
+   출처·사건사고·날씨 상한, 섹션 최소 칸은 기준 점수를 넘을 때만.
+AI 가 없거나(--no-llm) 실패하면 규칙(출처 수·최신·생활 주제 키워드, 사건·재난 가산 없음)으로 채점한다.
 """
 from __future__ import annotations
 
 import json
 import re
 from dataclasses import replace
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime, timezone
 
-from common import ROOT, Article, log
+from common import ROOT, Article, Source, log
 from dedupe import dedupe
 
 FAILED = False  # 이번 실행에서 AI 선별이 실패해 휴리스틱으로 대체된 묶음이 있었는지 (main.py 가 degraded 판단에 사용)
 MIN_SCORE = 3  # 이 점수 미만(스포츠 결과·가십 등)은 자리가 남아도 싣지 않음
 
-RANK_SCHEMA = {
-    "type": "object",
-    "properties": {
-        "scores": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "id": {"type": "string"},
-                    "score": {"type": "integer"},
-                    "immigration": {"type": "boolean"},
-                    "auckland": {"type": "boolean"},
-                    "same_as": {"type": "string"},
-                    "junk": {"type": "boolean"},
-                    "radar": {"type": "integer"},
-                    "category": {"type": "string"},
-                    "nz_related": {"type": "boolean"},
-                    "akl_topic": {"type": "string"},
-                    "kind": {"type": "string"},
-                    "tone": {"type": "string", "enum": ["positive", "neutral", "negative"]},
-                },
-                "required": ["id", "score", "immigration", "auckland", "same_as", "junk", "radar", "category", "nz_related", "akl_topic", "kind", "tone"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["scores"],
-    "additionalProperties": False,
-}
+# 선별 응답은 기사 수(400건 안팎)만큼 길어서, 키를 한 글자로 줄이고 참/거짓 4개는 글자 묶음(f)으로 합쳐 출력 토큰을 절반 아래로 줄인다.
+# (예전 형식은 기사당 약 100토큰 → 460건이 넘으면 48,000토큰 한도를 넘겨 선별 전체가 규칙으로 대체됐다.)
+AKL_TOPIC_CODES = ("none", "health", "education", "safety", "property", "local", "life")
+
+
+def _rank_schema(region: str) -> dict:
+    props: dict = {
+        "i": {"type": "string"},                                   # 기사 id (목록 줄 맨 앞)
+        "s": {"type": "integer"},                                  # 중요도 1~10
+        "a": {"type": "array", "items": {"type": "integer"}},      # 4축 [관련, 범위, 새로움, 쓸모] 각 0~3
+        "d": {"type": "string"},                                   # same_as: 같은 이슈 대표 기사 id, 없으면 ""
+        "f": {"type": "string"},                                   # 표시 글자 묶음 (i·a·j·w)
+        "c": {"type": "string", "enum": list(CATEGORIES if region == "nz" else KR_CATEGORIES)},
+        "k": {"type": "string", "enum": list(KINDS)},
+        "o": {"type": "string", "enum": list(TONES)},
+    }
+    if region == "nz":
+        props["t"] = {"type": "string", "enum": list(AKL_TOPIC_CODES)}
+        props["x"] = {"type": "integer"}                           # 이민 레이더 0~10
+    return {
+        "type": "object",
+        "properties": {"r": {"type": "array", "items": {
+            "type": "object", "properties": props, "required": list(props), "additionalProperties": False}}},
+        "required": ["r"],
+        "additionalProperties": False,
+    }
+
+
+def _rows(out: dict) -> list[dict]:
+    """AI 응답 → 예전 키 이름의 행 목록. 압축 형식(r: i·s·a·d·f·c·t·k·o·x)과 예전 형식(scores: id·score…)을 모두 받는다."""
+    if isinstance(out.get("scores"), list):
+        return [r for r in out["scores"] if isinstance(r, dict)]
+    rows = []
+    for r in out.get("r") or []:
+        if not isinstance(r, dict) or "i" not in r:
+            continue
+        flags = str(r.get("f") or "").lower()
+        topic = str(r.get("t") or "").lower()
+        rows.append({
+            "id": str(r["i"]).strip(), "score": r.get("s", 0), "axes": r.get("a") or [],
+            "same_as": str(r.get("d") or "").strip(), "immigration": "i" in flags, "auckland": "a" in flags,
+            "junk": "j" in flags, "nz_related": "w" not in flags, "category": r.get("c", ""),
+            "akl_topic": "" if topic == "none" else topic, "kind": r.get("k", ""), "tone": r.get("o", ""),
+            "radar": r.get("x", 0),
+        })
+    return rows
+
 
 KR_CRITERIA = """한국 독자 기준으로 중요도를 매기세요.
 - 높음: 전국적 영향, 다수 언론이 보도한 사건, 정책·제도 변화, 경제 지표·시장 급변, 대형 사고·재난
@@ -72,11 +94,14 @@ TONE_RULE = """- tone: 독자가 읽고 느낄 기사 논조 —
 
 def _nz_criteria(cfg: dict) -> str:
     w = cfg["weights"]
-    high = "\n".join(f"  - {t['topic']}: {', '.join(t['keywords'][:8])}" for t in w["high"])
+    high = "\n".join(f"  - {t['topic']}: {', '.join(t['keywords'][:8])}" for t in w["high"] if t.get("boost", True))
+    calm = [t["topic"] for t in w["high"] if not t.get("boost", True)]
     low = "\n".join(f"  - {t['topic']}: {', '.join(t['keywords'][:6])}" for t in w["low"])
+    calm_rule = (f"\n- {'·'.join(calm)}: 단건 사건·사고는 4~5점. 치안 추세·경찰 대책, 대피·휴교·도로 통제·전국 경보처럼"
+                 f"\n  생활에 직접 영향이 있는 재난만 6~8점 (자극적인 사건이라고 점수를 올리지 마세요).") if calm else ""
     return f"""뉴질랜드 이민을 준비하는 한국인 관점에서 중요도를 매기세요.
 - 가중치 높음 (7~10점 후보):
-{high}
+{high}{calm_rule}
 - 가중치 낮음 (1~3점):
 {low}
 - 그 외 일반 뉴스는 사회적 파급력에 따라 4~6점.
@@ -129,58 +154,52 @@ NZ_RELATED_RULE = """- nz_related: 뉴질랜드 안의 일이거나 뉴질랜드
   호주·피지·미국 등 다른 나라의 학교·사건·정책 소식이면 false (해당 기사는 싣지 않음)."""
 
 
-def _system_prompt(cfg: dict, region: str) -> str:
-    criteria = KR_CRITERIA if region == "kr" else _nz_criteria(cfg)
-    return f"""당신은 뉴스 편집자입니다. 주어진 기사 목록의 각 항목에 1~10 정수 중요도를 매깁니다.
-{criteria}
-- immigration: 비자·이민·영주권·시민권·이민 정책/통계와 직접 관련 있으면 true, 아니면 false.
-{AUCKLAND_RULE if region == "nz" else '- auckland: 항상 false.'}
-{JUNK_RULE}
-{_radar_rule(cfg) if region == "nz" else '- radar: 항상 0.'}
-{CATEGORY_RULE if region == "nz" else KR_CATEGORY_RULE}
-{KIND_RULE}
-{TONE_RULE}
-{NZ_RELATED_RULE if region == "nz" else '- nz_related: 항상 true.'}
-{AKL_TOPIC_RULE if region == "nz" else '- akl_topic: 항상 빈 문자열 "".'}
-- same_as: 목록의 다른 항목과 같은 사건이거나 같은 이슈의 후속·관련 기사이면(예: 같은 병원 인력난을 다룬 여러 기사,
-  같은 기상 악화의 지역별 피해, 같은 비자 정책을 다룬 국내외 보도, 같은 인물의 사연, 같은 사건의 추적·체포·기소·재판 단계처럼
-  장소·인물이 같은 사건사고 보도) 그 묶음에서 가장 대표적인 기사의 id,
-  아니면 빈 문자열 "". 대표 기사 자신은 "".
-목록의 모든 id 에 대해 정확히 한 번씩 점수를 반환하세요."""
-
+AXES_RULE = """- 4축(a): [관련, 범위, 새로움, 쓸모] 네 정수, 각 0~3. 중요도(s)와 따로 매기세요.
+  관련 = {reader}의 생활·돈·비자·자녀 교육·안전과 얼마나 직접 이어지나 (0 무관, 1 간접, 2 관련, 3 직접 영향)
+  범위 = 영향받는 사람 규모 (0 개인·단건, 1 한 동네·한 기관, 2 한 도시·한 업계, 3 전국·국제)
+  새로움 = 새 결정·발표·수치·사건인가 (0 재탕·반복 보도, 1 조금 새로움, 2 새 소식, 3 처음 나온 큰 변화)
+  쓸모 = 독자가 알면 할 수 있는 일이 있나 (0 없음, 1 참고, 2 일정·신청·대비에 도움, 3 마감·시행일·바로 행동 필요)"""
 
 SAME_AS_RULE = """- same_as: 목록의 다른 항목과 같은 사건이거나 같은 이슈의 후속·관련 기사이면(예: 같은 병원 인력난을 다룬 여러 기사,
   같은 기상 악화의 지역별 피해, 같은 비자 정책을 다룬 국내외 보도, 같은 인물의 사연, 같은 사건의 추적·체포·기소·재판 단계처럼
   장소·인물이 같은 사건사고 보도) 그 묶음에서 가장 대표적인 기사의 id,
   아니면 빈 문자열 "". 대표 기사 자신은 "". 한 묶음의 모든 기사는 같은 대표 id 를 가리키게 하세요(묶음이 둘로 갈라지지 않게).
-  중요도가 높아 상위에 오를 만한 기사끼리는 특히 빠짐없이 묶으세요. 서로 다른 지역([KR]/[NZ]) 기사끼리는 묶지 않습니다."""
+  중요도가 높아 상위에 오를 만한 기사끼리는 특히 빠짐없이 묶으세요."""
+
+KEYS_RULE = {
+    "nz": """출력: r 배열에 목록의 기사마다 정확히 한 항목. 키는 짧게 줄인 이름입니다 —
+i=id(줄 맨 앞 문자열 그대로), s=중요도(1~10), a=4축, d=same_as(대표 기사 id, 없으면 ""), c=category,
+t=akl_topic(오클랜드 소식이 아니면 "none"), k=kind, o=tone, x=radar(0~10),
+f=표시 글자를 이어 붙인 문자열(해당 없으면 ""): "i"=immigration 이 true, "a"=auckland 가 true, "j"=junk 가 true, "w"=nz_related 가 false.""",
+    "kr": """출력: r 배열에 목록의 기사마다 정확히 한 항목. 키는 짧게 줄인 이름입니다 —
+i=id(줄 맨 앞 문자열 그대로), s=중요도(1~10), a=4축, d=same_as(대표 기사 id, 없으면 ""), c=category, k=kind, o=tone,
+f=표시 글자(해당 없으면 ""): "j"=junk 가 true.""",
+}
 
 
-def _combined_system_prompt(cfg: dict) -> str:
-    """한국·뉴질랜드 기사를 한 번에 채점하는 프롬프트. 각 기사 줄 맨 앞의 [KR]/[NZ] 가 적용할 규칙을 정한다."""
-    return f"""당신은 뉴스 편집자입니다. 주어진 기사 목록의 각 항목에 1~10 정수 중요도를 매깁니다.
-각 줄 맨 앞의 [KR] 또는 [NZ] 는 그 기사의 지역이며, 지역마다 아래 규칙을 따로 적용하세요.
-
-## [KR] 기사
-{KR_CRITERIA}
-{KR_CATEGORY_RULE}
-- auckland 는 false, radar 는 0, nz_related 는 true, akl_topic 은 "" 로 고정.
-
-## [NZ] 기사
-{_nz_criteria(cfg)}
-{AUCKLAND_RULE}
-{_radar_rule(cfg)}
-{CATEGORY_RULE}
-{NZ_RELATED_RULE}
-{AKL_TOPIC_RULE}
-
-## 모든 기사 공통
-- immigration: 비자·이민·영주권·시민권·이민 정책/통계와 직접 관련 있으면 true, 아니면 false.
-{KIND_RULE}
-{TONE_RULE}
-{JUNK_RULE}
-{SAME_AS_RULE}
-목록의 모든 id 에 대해 정확히 한 번씩 점수를 반환하세요."""
+def _system_prompt(cfg: dict, region: str) -> str:
+    """지역별 선별 프롬프트 (한국·뉴질랜드를 따로 1회씩 보낸다 — 한쪽이 실패해도 다른 쪽은 AI 선별)."""
+    nz = region == "nz"
+    reader = "뉴질랜드 오클랜드로 이주를 준비하는 한국인 가족(초등학생 자녀)" if nz else "한국 독자"
+    rules = [
+        _nz_criteria(cfg) if nz else KR_CRITERIA,
+        AXES_RULE.format(reader=reader),
+        "- immigration: 비자·이민·영주권·시민권·이민 정책/통계와 직접 관련 있으면 true." if nz else "",
+        AUCKLAND_RULE if nz else "",
+        JUNK_RULE,
+        _radar_rule(cfg) if nz else "",
+        CATEGORY_RULE if nz else KR_CATEGORY_RULE,
+        AKL_TOPIC_RULE if nz else "",
+        NZ_RELATED_RULE if nz else "",
+        KIND_RULE,
+        TONE_RULE,
+        SAME_AS_RULE,
+    ]
+    body = "\n".join(r for r in rules if r)
+    return f"""당신은 뉴스 편집자입니다. 기사 목록(줄마다 'id | 출처 | 제목 — 설명')의 각 기사에 1~10 정수 중요도와 4축 점수를 매기고 분류합니다.
+{body}
+{KEYS_RULE[region]}
+목록의 모든 id 에 대해 정확히 한 번씩 반환하세요."""
 
 
 def _line(a: Article) -> str:
@@ -211,7 +230,8 @@ def heuristic_score(a: Article, cfg: dict, region: str, now: datetime) -> tuple[
         for i, topic in enumerate(cfg["weights"]["high"]):
             hits = _kw_hits(text, topic["keywords"])
             if hits:
-                score += 2 + min(hits, 2)
+                if topic.get("boost", True):   # 치안·기상재해(boost: false)는 가산하지 않는다 — 규칙 선별이 사건·재난 기사로 쏠리지 않게
+                    score += 2 + min(hits, 2)
                 if i == 0:
                     immigration = True
         for topic in cfg["weights"]["low"]:
@@ -461,6 +481,36 @@ def heuristic_auckland(a: Article, cfg: dict) -> bool:
 
 # ── 채점 ────────────────────────────────────────────────────
 
+RULES_FLOOR, RULES_SLOPE = 20.0, 4.5   # 규칙 채점의 정렬 점수 = 20 + 4.5×점수 (최대 65) — AI 가 빠뜨린 기사가 AI 판단 기사를 앞지르지 않게
+AXES_DEFAULT = {"relevance": 6, "reach": 3, "novelty": 3, "usefulness": 3}
+AXES_NAMES = ("relevance", "reach", "novelty", "usefulness")
+STATS: dict = {}   # 이번 실행의 선별 단계별 기록 (select 가 채우고 main.py 가 스냅샷·로그에 쓴다)
+OVERFLOW = re.compile(r"MAX_TOKENS|max_tokens|invalid JSON", re.I)
+RANK_MAX_TOKENS = 48000   # 출력 상한 — 모델의 생각(thinking) 토큰도 여기에 포함되므로 기사 수와 상관없이 넉넉히 (압축 응답은 기사당 약 50토큰)
+
+
+def _axes_weights(cfg: dict) -> list[float]:
+    w = {**AXES_DEFAULT, **((cfg.get("scoring") or {}).get("axes") or {})}
+    return [float(w[k]) for k in AXES_NAMES]
+
+
+def priority_of(score: float, axes: list[int], cfg: dict) -> float:
+    """정렬 점수 0~100 = 중요도×10 + Σ 가중치×(축 − 1.5). 축이 보통이면 중요도 그대로, 모두 3이거나 0이면 ±22.5점(기본 가중치).
+    하루 기사 절반이 같은 7점이어도 관련·범위·새로움·쓸모로 순서가 갈린다 — 동점을 출처 수·키워드 순서로 가르지 않는다."""
+    base = 10.0 * float(score)
+    if len(axes) == 4:
+        base += sum(w * (x - 1.5) for w, x in zip(_axes_weights(cfg), axes))
+    return round(max(0.0, min(100.0, base)), 1)
+
+
+def _clean_axes(raw) -> list[int]:
+    try:
+        axes = [max(0, min(3, int(x))) for x in (raw or [])]
+    except (TypeError, ValueError):
+        return []
+    return axes if len(axes) == 4 else []
+
+
 def _heuristic_fill(a: Article, cfg: dict, region: str, now: datetime) -> None:
     a.score, a.is_immigration = heuristic_score(a, cfg, region, now)
     a.is_auckland = region == "nz" and heuristic_auckland(a, cfg)
@@ -469,6 +519,9 @@ def _heuristic_fill(a: Article, cfg: dict, region: str, now: datetime) -> None:
     a.akl_topic = heuristic_akl_topic(a, cfg) if region == "nz" else ""
     a.kind = heuristic_kind(a)
     a.tone = heuristic_tone(a)
+    a.axes = []
+    a.priority = round(RULES_FLOOR + RULES_SLOPE * a.score, 1)
+    a.scored_by = "rules"
 
 
 def _apply_row(a: Article, row: dict, cfg: dict, region: str, known_ids) -> None:
@@ -491,95 +544,117 @@ def _apply_row(a: Article, row: dict, cfg: dict, region: str, known_ids) -> None
         a.junk = True  # 뉴질랜드와 무관한 해외 기사
     if a.junk:
         a.score = 0  # MIN_SCORE 미만 → 싣지 않음
+    a.axes = _clean_axes(row.get("axes"))
+    a.priority = priority_of(a.score, a.axes, cfg) if a.score else 0.0
+    a.scored_by = "ai"
 
 
 def score_regions(by_region: dict[str, list[Article]], cfg: dict, llm, now: datetime) -> None:
-    """한국·뉴질랜드 후보를 한 번에 채점한다(요청 1회). 후보가 rank_batch_size 를 넘으면 그만큼 나눠서 보낸다.
-    AI 가 없거나(--no-llm) 실패한 묶음은 휴리스틱. llm.combined_rank: false 면 예전처럼 지역별로 따로 보낸다."""
-    regions = [r for r, items in by_region.items() if items]
-    if not regions:
-        return
-    if llm is None or len(regions) == 1 or not cfg["llm"].get("combined_rank", True):
-        for region in regions:
-            score_articles(by_region[region], cfg, region, llm, now)
-        return
-    # 같은 기사가 여러 섹션에 있으면 id 가 같다 → 한 번만 보내고 점수는 모두에 적용
-    by_id: dict[str, list[tuple[str, Article]]] = defaultdict(list)
-    for region in regions:
-        for a in by_region[region]:
-            by_id[a.id].append((region, a))
-    unique = [group[0] for group in by_id.values()]
-    system = _combined_system_prompt(cfg)
-    batch = int(cfg["llm"].get("rank_batch_size", 420))
-    for start in range(0, len(unique), batch):
-        chunk = unique[start:start + batch]
-        user = "기사 목록 ([지역] id | 출처 | 제목 — 설명):\n" + "\n".join(f"[{region.upper()}] {_line(a)}" for region, a in chunk)
-        scored: dict[str, dict] = {}
-        try:
-            out = llm.json_call(task="rank", system=system, user=user, schema=RANK_SCHEMA, max_tokens=48000)
-            for row in out.get("scores", []):
-                if row.get("id") in by_id:
-                    scored[row["id"]] = row
-        except Exception as e:  # noqa: BLE001 — 선별 실패 시 휴리스틱으로 대체
-            global FAILED
-            FAILED = True
-            log.warning("rank AI failed (%s); falling back to heuristic for %d items", e, len(chunk))
-        for _, rep in chunk:
-            row = scored.get(rep.id)
-            for region, a in by_id[rep.id]:
-                if row is None:  # 모델이 빠뜨린 항목·실패한 배치는 휴리스틱
-                    _heuristic_fill(a, cfg, region, now)
-                else:
-                    _apply_row(a, row, cfg, region, by_id)
+    """뉴질랜드·한국 후보를 지역마다 따로 채점한다(지역당 요청 1회, 뉴질랜드 먼저).
+    한쪽이 실패해도 다른 쪽은 AI 판단이 남고, 응답이 짧아 과부하·시간 초과에도 덜 걸린다."""
+    for region in sorted((r for r, items in by_region.items() if items), key=lambda r: r != "nz"):
+        score_articles(by_region[region], cfg, region, llm, now)
+
+
+def _rank_chunk(chunk: list[Article], system: str, schema: dict, llm, known: dict, st: dict, depth: int = 0) -> dict[str, dict]:
+    """한 묶음을 채점한다. 출력 한도 초과(MAX_TOKENS)·잘린 JSON 이면 반으로 나눠 다시 보낸다(최대 3단계, 남은 요청이 있을 때만).
+    나눈 반쪽 하나가 실패해도 다른 반쪽의 점수는 살린다. 나눌 수 없으면 예외를 그대로 올린다(호출한 쪽이 규칙으로 대체)."""
+    global FAILED
+    user = "기사 목록 (id | 출처 | 제목 — 설명):\n" + "\n".join(_line(a) for a in chunk)
+    try:
+        out = llm.json_call(task="rank", system=system, user=user, schema=schema, max_tokens=RANK_MAX_TOKENS)
+    except Exception as e:  # noqa: BLE001
+        left = getattr(llm, "max_requests", 99) - getattr(llm, "requests", 0)
+        if not (OVERFLOW.search(str(e)) and len(chunk) >= 40 and depth < 3 and left >= 2):
+            raise
+        st["split"] = st.get("split", 0) + 1
+        log.warning("rank output too long for %d items (%s) — splitting in two", len(chunk), str(e)[:60])
+        got: dict[str, dict] = {}
+        half = len(chunk) // 2
+        for part in (chunk[:half], chunk[half:]):
+            try:
+                got.update(_rank_chunk(part, system, schema, llm, known, st, depth + 1))
+            except Exception as e2:  # noqa: BLE001
+                FAILED = True
+                st["failed"] = str(e2)[:200]
+                log.warning("rank AI failed for %d items (%s); rules for those", len(part), e2)
+        return got
+    st["calls"] = st.get("calls", 0) + 1
+    return {r["id"]: r for r in _rows(out) if r.get("id") in known}
 
 
 def score_articles(items: list[Article], cfg: dict, region: str, llm, now: datetime) -> None:
     if not items:
         return
-    if llm is None:
-        for a in items:
-            _heuristic_fill(a, cfg, region, now)
-        return
-    system = _system_prompt(cfg, region)
+    st = STATS.setdefault("rank", {}).setdefault(region, {"items": 0, "ai": 0, "rules": 0, "calls": 0, "split": 0, "failed": ""})
     # 같은 기사가 여러 섹션에 있으면 id 가 같다 → 한 번만 보내고 점수는 모두에 적용
     by_id: dict[str, list[Article]] = defaultdict(list)
     for a in items:
         by_id[a.id].append(a)
     unique = [group[0] for group in by_id.values()]
-    batch = int(cfg["llm"].get("rank_batch_size", 200))
-    for start in range(0, len(unique), batch):
-        chunk = unique[start:start + batch]
-        user = "기사 목록 (id | 출처 | 제목 — 설명):\n" + "\n".join(_line(a) for a in chunk)
-        scored: dict[str, dict] = {}
-        try:
-            out = llm.json_call(task="rank", system=system, user=user, schema=RANK_SCHEMA, max_tokens=32000)
-            for row in out.get("scores", []):
-                if row.get("id") in by_id:
-                    scored[row["id"]] = row
-        except Exception as e:  # noqa: BLE001 — 선별 실패 시 휴리스틱으로 대체
-            global FAILED
-            FAILED = True
-            log.warning("rank AI failed (%s); falling back to heuristic for %d items", e, len(chunk))
-        for rep in chunk:
-            row = scored.get(rep.id)
-            for a in by_id[rep.id]:
-                if row is None:  # 모델이 빠뜨린 항목·실패한 배치는 휴리스틱
-                    _heuristic_fill(a, cfg, region, now)
-                else:
-                    _apply_row(a, row, cfg, region, by_id)
+    st["items"] += len(unique)
+    scored: dict[str, dict] = {}
+    if llm is not None:
+        global FAILED
+        system, schema = _system_prompt(cfg, region), _rank_schema(region)
+        batch = max(20, int(cfg["llm"].get("rank_batch_size", 450)))
+        for start in range(0, len(unique), batch):
+            chunk = unique[start:start + batch]
+            try:
+                scored.update(_rank_chunk(chunk, system, schema, llm, by_id, st))
+            except Exception as e:  # noqa: BLE001 — 선별 실패 시 규칙으로 대체
+                FAILED = True
+                st["failed"] = str(e)[:200]
+                log.warning("rank AI failed for %s (%s); falling back to rules for %d items", region, e, len(chunk))
+    for rep in unique:
+        row = scored.get(rep.id)
+        for a in by_id[rep.id]:
+            if row is None:  # 모델이 빠뜨린 항목·실패한 묶음·AI 없음은 규칙
+                _heuristic_fill(a, cfg, region, now)
+            else:
+                _apply_row(a, row, cfg, region, by_id)
+    n_ai = sum(1 for rep in unique if rep.id in scored)
+    st["ai"] += n_ai
+    st["rules"] += len(unique) - n_ai
+    if llm is not None and scored and n_ai < len(unique):
+        log.info("rank %s: AI left out %d of %d item(s) — rules used for those", region, len(unique) - n_ai, len(unique))
+
+
+def low_topic(a: Article, cfg: dict) -> bool:
+    """스포츠 결과·연예 가십처럼 weights.low 주제 (뉴질랜드 기사만)."""
+    text = f"{a.title} {a.description}"
+    return any(_kw_hits(text, t["keywords"]) for t in (cfg.get("weights") or {}).get("low", []))
 
 
 def _preselect(items: list[Article], limit: int, reserved_feeds: set[str] = frozenset(),
-               relevance=None) -> list[Article]:
-    """비용 상한: 키워드 관련도(relevance) → 여러 곳이 보도한 기사 → 최신 기사 순으로 candidate_limit 건만 채점.
-    관련도로 먼저 거르면 후보를 줄여도 이민·주거·생활비 기사가 밀려나지 않고, 스포츠·연예성 기사가 먼저 빠진다.
-    reserve: true 인 피드(예: 초등학교 교육 피드)의 기사는 출처가 1곳이어도 밀려나지 않게 항상 포함."""
+               relevance=None, low=None) -> list[Article]:
+    """비용 상한: AI 에 보낼 후보를 candidate_limit 건으로 줄인다 — 키워드 관련도가 아니라 피드별 몫 + 최신순.
+    1) 여러 언론사가 함께 보도한 기사(출처 2곳 이상)를 먼저 (많이 보도될수록, 최신일수록 앞)
+    2) 나머지는 피드마다 돌아가며 가장 최신 기사부터 한 건씩 → 사건·재난 같은 특정 키워드가 후보를 독차지하지 않고,
+       지역 행사·학교·커뮤니티 소식처럼 키워드가 없는 기사도 AI 가 본다
+    3) 스포츠·연예 등 낮은 주제(low)는 자리가 남을 때만
+    reserve: true 인 피드(예: 초등학교 교육 피드)의 기사는 한도를 넘어도 피드당 10건까지 더 넣는다.
+    relevance 는 예전 호출 호환용: low 가 없으면 관련도 3 이하를 낮은 주제로 본다."""
     epoch = datetime.min.replace(tzinfo=timezone.utc)
-    ranked = sorted(items, key=lambda a: (relevance(a) if relevance else 0, len(a.sources), a.published or epoch), reverse=True)
-    picked = ranked[:limit]
+    newest = lambda a: a.published or epoch
+    if low is not None:
+        lowset = {id(a) for a in items if low(a)}
+    else:
+        lowset = {id(a) for a in items if relevance is not None and relevance(a) <= 3}
+    main = [a for a in items if id(a) not in lowset]
+    order = sorted((a for a in main if len(a.sources) >= 2), key=lambda a: (len(a.sources), newest(a)), reverse=True)
+    queues: dict[str, list[Article]] = {}
+    for a in sorted((a for a in main if len(a.sources) < 2), key=newest, reverse=True):
+        queues.setdefault(a.feed_id, []).append(a)
+    while any(queues.values()):
+        for q in queues.values():
+            if q:
+                order.append(q.pop(0))
+    order += sorted((a for a in items if id(a) in lowset), key=newest, reverse=True)
+    picked = order[:limit]
     per_feed: dict[str, int] = defaultdict(int)
     extra = []
-    for a in ranked[limit:]:
+    for a in order[limit:]:
         if a.feed_id in reserved_feeds and per_feed[a.feed_id] < 10:
             per_feed[a.feed_id] += 1
             extra.append(a)
@@ -628,7 +703,7 @@ def merge_same_story(items: list[Article], threshold: int, key_overlap: int = 0,
         groups[find(id(a))].append(by_obj[id(a)])
     reps = []
     for members in groups.values():
-        members.sort(key=lambda x: (x.score, len(x.sources)), reverse=True)
+        members.sort(key=lambda x: (*_order(x), len(x.sources)), reverse=True)
         rep = members[0]
         for other in members[1:]:
             if other is not rep and other.id != rep.id:
@@ -817,7 +892,7 @@ def ensure_good_news(chosen: dict[str, list[Article]], pools: dict[str, list[Art
         used = set().union(set(), *(_ids(a) for k in group_keys for a in chosen[k]))
         cands = sorted(((a, k) for k in keys for a in pools.get(k, [])
                         if a.tone == "positive" and a.score >= min_score and not a.junk and not (_ids(a) & used)),
-                       key=lambda x: (x[0].score, len(x[0].sources)), reverse=True)
+                       key=lambda x: _order(x[0]), reverse=True)
         added = []
         for a, k in cands:
             if have >= want:
@@ -826,14 +901,14 @@ def ensure_good_news(chosen: dict[str, list[Article]], pools: dict[str, list[Art
                 continue
             if cap is not None and sum(len(chosen[g]) for g in group_keys) >= cap:
                 # 같은 섹션에서 바꾸면 그 섹션 칸 수는 그대로라 최소 칸 제한에 걸리지 않는다
-                victims = [(v.score, len(v.sources), vk, v) for vk in keys for v in chosen[vk]
-                           if v.tone != "positive" and v.score < 8 and len(chosen[vk]) + (vk == k) > min_keep]
+                victims = [(_order(v), vk, v) for vk in keys for v in chosen[vk]
+                           if v.tone != "positive" and v.score < 8 and len(chosen[vk]) + (vk == k) > _min_n(cfg, vk, min_keep)]
                 if victims:
-                    _, _, vk, v = min(victims, key=lambda x: (x[0], x[1]))
+                    _, vk, v = min(victims, key=lambda x: x[0])
                     chosen[vk].remove(v)
                     log.info("good news: '%s' (%s, %d점) → '%s' (%s, %d점)", v.title[:50], vk, v.score, a.title[:50], k, a.score)
             chosen[k].append(a)
-            chosen[k].sort(key=lambda x: (x.score, len(x.sources)), reverse=True)
+            chosen[k].sort(key=_order, reverse=True)
             used |= _ids(a)
             have += 1
             added.append(k)
@@ -855,7 +930,7 @@ def _apply_groups(items: list[Article], groups: list[dict], tab_key: str | None,
         members = [by_id[i] for i in dict.fromkeys(g.get("ids", [])) if i in by_id and i not in used]
         if not members:
             continue
-        members.sort(key=lambda x: (x.score, len(x.sources)), reverse=True)
+        members.sort(key=lambda x: (*_order(x), len(x.sources)), reverse=True)
         accepted = [members[0]]
         keys = _keys(members[0].title)
         for m in members[1:]:
@@ -885,7 +960,7 @@ def _apply_groups(items: list[Article], groups: list[dict], tab_key: str | None,
 def refine_nz(by_section: dict[str, list[Article]], radar: list[Article], cfg: dict, llm) -> list[Article]:
     """상위 후보만 모아 AI 로 이슈 묶기 + 탭 재배정을 한 번 더 한다 (요청 1회). 실패하면 그대로 둔다."""
     sec = cfg["sections"]
-    window = lambda items, n: sorted(items, key=lambda a: (a.score, len(a.sources)), reverse=True)[: n * 2]
+    window = lambda items, n: sorted(items, key=_order, reverse=True)[: n * 2]
     nz_items = window(by_section["nz_national"], sec["nz_national"]["top_n"]) + window(by_section["nz_auckland"], sec["nz_auckland"]["top_n"])
     radar_items = sorted(radar, key=lambda a: (a.radar_score, a.score), reverse=True)[: sec["nz_immigration"]["top_n"] * 2]
     if not nz_items and not radar_items:
@@ -969,8 +1044,16 @@ def _diverse(ranked: list[Article], n: int, cap: int | None = None) -> list[Arti
     return (out + rest)[:n] if len(out) < min(n, 3) else out
 
 
+_EPOCH = datetime.min.replace(tzinfo=timezone.utc)
+
+
+def _order(a: Article) -> tuple[float, datetime]:
+    """정렬 기준: 정렬 점수(priority, 없으면 중요도×10) → 최신순. 동점을 출처 수나 후보 목록 순서(예전엔 키워드 관련도)로 가르지 않는다."""
+    return (a.priority or 10.0 * a.score, a.published or _EPOCH)
+
+
 def _top(items: list[Article], n: int) -> list[Article]:
-    ranked = sorted(items, key=lambda a: (a.score, len(a.sources)), reverse=True)
+    ranked = sorted(items, key=_order, reverse=True)
     return _diverse([a for a in ranked if a.score >= MIN_SCORE], n)
 
 
@@ -981,7 +1064,7 @@ KIND_EXEMPT: set[str] = set()    # 쏠림 제한을 안 받는 섹션 (예: 오�
 def _pick(items: list[Article], n: int, key: str) -> list[Article]:
     """순위대로 n 건 후보: 같은 출처는 MAX_PER_SOURCE 건, 같은 성격(사건사고·날씨)은 KIND_CAPS 건까지.
     제한 때문에 3건도 못 채우면 그때만 밀린 기사로 채운다(빈 섹션 방지)."""
-    ranked = sorted((a for a in items if a.score >= MIN_SCORE), key=lambda a: (a.score, len(a.sources)), reverse=True)
+    ranked = sorted((a for a in items if a.score >= MIN_SCORE), key=_order, reverse=True)
     caps = {} if key in KIND_EXEMPT else KIND_CAPS
     out, src, kinds, rest = [], {}, {}, []
     for a in ranked:
@@ -1020,8 +1103,8 @@ def allocate(cands: dict[str, list[Article]], total: int, min_n: int, max_n: dic
 
 
 def _top_radar(items: list[Article], n: int, min_radar: int) -> list[Article]:
-    """이민 레이더: 독자 프로필 관련도 우선, 같으면 중요도. 같은 출처는 하루 최대 MAX_PER_SOURCE 건."""
-    ranked = sorted(items, key=lambda a: (a.radar_score, a.score, len(a.sources)), reverse=True)
+    """이민 레이더: 독자 프로필 관련도 우선, 같으면 정렬 점수·최신순. 같은 출처는 하루 최대 MAX_PER_SOURCE 건."""
+    ranked = sorted(items, key=lambda a: (a.radar_score, *_order(a)), reverse=True)
     return _diverse([a for a in ranked if a.radar_score >= min_radar and a.score >= MIN_SCORE and not a.junk], n)
 
 
@@ -1029,21 +1112,43 @@ def _ids(a: Article) -> set[str]:
     return {a.id, *a.merged_ids}
 
 
-def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = None, recent: dict | None = None) -> dict[str, list[Article]]:
-    global FAILED, MAX_PER_SOURCE, KIND_CAPS, KIND_EXEMPT
-    FAILED = False
+def _configure(cfg: dict) -> None:
+    global MAX_PER_SOURCE, KIND_CAPS, KIND_EXEMPT
     div = cfg.get("diversity") or {}
     MAX_PER_SOURCE = int(div.get("max_per_source", 2))
     KIND_CAPS = {k: int(v) for k, v in (div.get("kind_caps") or {}).items()}
     KIND_EXEMPT = set(div.get("kind_cap_exempt") or [])
+
+
+def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = None, recent: dict | None = None) -> dict[str, list[Article]]:
+    """후보 준비(AI 없음) → AI 채점(지역별 1회) → 지면 구성(AI 없음).
+    채점 직후 후보 전체를 STATS['candidates'] 에 담아 둔다 — main.py 가 스냅샷으로 저장하고,
+    replay.py 는 그 스냅샷으로 AI 없이 지면 구성만 다시 돌려 본다(가중치 조정 검증)."""
+    global FAILED
+    FAILED = False
+    STATS.clear()
+    _configure(cfg)
     now = now or datetime.now(timezone.utc)
+    by_section, by_region = prepare(articles, cfg, now, recent)
+    score_regions(by_region, cfg, llm, now)
+    STATS["candidates"] = [snap_row(a) for items in by_section.values() for a in items]
+    return assemble(by_section, cfg, llm, now)
+
+
+def prepare(articles: list[Article], cfg: dict, now: datetime, recent: dict | None = None) -> tuple[dict, dict]:
+    """채점 전 단계: 제외 규칙 → 해외·지난 브리핑 중복 거르기 → 섹션별 후보 줄이기(피드별 몫 + 최신순).
+    돌려주는 것: (섹션별 후보, 지역별 후보). 단계마다 몇 건이 빠졌는지 STATS['funnel'] 에 남긴다."""
     sections = cfg["sections"]
-    articles = apply_exclusions(articles, cfg)  # 개인 사연·매물·광고성 기사 (키워드·출처)
+    funnel = STATS.setdefault("funnel", {})
+    funnel["input"] = dict(Counter(a.section for a in articles))
+    articles = apply_exclusions(articles, cfg)  # 개인 사연·매물·광고성 기사 (키워드·출처), 뉴질랜드 탭은 뉴질랜드 언론사만
+    funnel["after_exclusions"] = dict(Counter(a.section for a in articles))
     nz_pools = {k for k, s in sections.items() if s.get("pool") and s["region"] == "nz"}
     # 뉴질랜드·오클랜드 탭: 해외 기사(시드니·멜버른 사건 등)와 지난 며칠 브리핑에 이미 실린 기사는 채점 전에 뺀다
     foreign = [a for a in articles if a.section in nz_pools and foreign_news(a, cfg)]
     foreign_ids = {id(a) for a in foreign}
     repeat = [a for a in articles if recent and a.section in nz_pools and id(a) not in foreign_ids and recent_repeat(a, recent)]
+    funnel["foreign"], funnel["repeat"] = len(foreign), len(repeat)
     if foreign or repeat:
         drop = {id(a) for a in foreign + repeat}
         articles = [a for a in articles if id(a) not in drop]
@@ -1054,18 +1159,62 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     by_section: dict[str, list[Article]] = defaultdict(list)
     for a in articles:
         by_section[a.section].append(a)
-
-    # 섹션별 후보를 추린 뒤, 같은 지역(kr/nz) 후보를 한꺼번에 채점해 요청 수를 최소화
+    # 섹션별 후보를 추린 뒤 지역(kr/nz)별로 모아 채점 (지역당 요청 1회)
     by_region: dict[str, list[Article]] = defaultdict(list)
+    pre = funnel.setdefault("preselect", {})
     for key, sec in sections.items():
         if sec.get("from"):  # 카테고리 섹션(nz_society 등)은 묶음(nz_national)에서 나중에 나눔
             continue
         reserved = {f["id"] for f in cfg.get("feeds", []) if f.get("reserve") and f["section"] == key}
-        relevance = lambda a, region=sec["region"]: heuristic_score(a, cfg, region, now)[0]
-        by_section[key] = _preselect(by_section.get(key, []), sec.get("candidate_limit", 80), reserved, relevance)
+        low = (lambda a: low_topic(a, cfg)) if sec["region"] == "nz" else None
+        pool = by_section.get(key, [])
+        by_section[key] = _preselect(pool, sec.get("candidate_limit", 80), reserved, low=low)
+        if pool:
+            pre[key] = {"pool": len(pool), "kept": len(by_section[key])}
         by_region[sec["region"]].extend(by_section[key])
-    score_regions(by_region, cfg, llm, now)
+    cut = {k: v["pool"] - v["kept"] for k, v in pre.items() if v["pool"] > v["kept"]}
+    if cut:
+        log.info("preselect (feed-fair, newest first): cut %s", " ".join(f"{k}={n}/{pre[k]['pool']}" for k, n in cut.items()))
+    return by_section, by_region
 
+
+def snap_row(a: Article) -> dict:
+    """스냅샷 한 줄: 다시 채점(원문 정보)과 다시 구성(AI 판단) 모두에 필요한 값."""
+    return {"id": a.id, "section": a.section, "title": a.title, "url": a.url, "source": a.source,
+            "published": a.published.isoformat() if a.published else None, "description": (a.description or "")[:300],
+            "feed_id": a.feed_id, "domain": a.publisher_domain, "extra": [[x.name, x.url] for x in a.extra_sources],
+            "merged": list(a.merged_ids), "related": list(a.related)[:5],
+            "by": a.scored_by, "score": a.score, "priority": a.priority, "axes": list(a.axes), "imm": a.is_immigration,
+            "akl": a.is_auckland, "same_as": a.same_as, "radar": a.radar_score, "junk": a.junk, "category": a.category,
+            "kind": a.kind, "akl_topic": a.akl_topic, "tone": a.tone}
+
+
+def from_snap(row: dict, scored: bool = True) -> Article:
+    """스냅샷 한 줄 → Article. scored=False 면 원문 정보만 (다시 채점할 때)."""
+    pub = None
+    if row.get("published"):
+        try:
+            pub = datetime.fromisoformat(row["published"])
+        except ValueError:
+            pub = None
+    a = Article(id=row["id"], section=row["section"], title=row.get("title", ""), url=row.get("url", ""), source=row.get("source", ""),
+                published=pub, description=row.get("description", ""), feed_id=row.get("feed_id", ""),
+                publisher_domain=row.get("domain", ""), extra_sources=[Source(n, u) for n, u in row.get("extra", [])],
+                merged_ids=list(row.get("merged") or []), related=list(row.get("related") or []))
+    if scored:
+        a.score, a.priority, a.axes, a.scored_by = float(row.get("score", 0)), float(row.get("priority", 0)), list(row.get("axes") or []), row.get("by", "")
+        a.is_immigration, a.is_auckland, a.same_as = bool(row.get("imm")), bool(row.get("akl")), row.get("same_as", "")
+        a.radar_score, a.junk = int(row.get("radar", 0)), bool(row.get("junk"))
+        a.category, a.kind, a.akl_topic, a.tone = row.get("category", ""), row.get("kind", ""), row.get("akl_topic", ""), row.get("tone", "")
+    return a
+
+
+def assemble(by_section: dict[str, list[Article]], cfg: dict, llm=None, now: datetime | None = None) -> dict[str, list[Article]]:
+    """채점된 후보로 지면을 구성한다 (AI 는 이민 레이더 재확인·묶기 호출을 켠 경우에만)."""
+    _configure(cfg)
+    sections = cfg["sections"]
+    by_section = defaultdict(list, by_section)
+    nz_pools = {k for k, s in sections.items() if s.get("pool") and s["region"] == "nz"}
     threshold = cfg["dedupe"]["title_similarity"]
     kr_keys = [k for k, s in sections.items() if s["region"] == "kr" and not s.get("from") and not s.get("pool")]
     by_cat = {sections[k]["kr_category"]: k for k in kr_keys if sections[k].get("kr_category")}
@@ -1128,15 +1277,12 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     min_radar = int(cfg.get("profile", {}).get("radar_min_score", 5))
     chosen["nz_immigration"] = _top_radar(merged, sections["nz_immigration"]["top_n"], min_radar)
     in_radar = set().union(*(_ids(a) for a in chosen["nz_immigration"])) if chosen["nz_immigration"] else set()
-    from dedupe import similar
 
     slots = cfg.get("slots") or {}
     slot_groups = [g for g in slots.get("groups", []) if g.get("sections")]
-    slot_of = {k for g in slot_groups for k in g["sections"]}
     # 날씨 특보 섹션(weather: true)이 있으면 날씨 기사는 뉴스 목록 대신 그 섹션으로 → 화면의 날씨 카드에 한 줄로
     weather_routed = any(s.get("weather") for s in sections.values())
-    pools: dict[str, list[Article]] = {}   # 섹션별 후보 (좋은 소식 보충용)
-    kr_used: list[Article] = []  # 한국: 같은 기사가 여러 카테고리(예: 경제·정치)에 나오지 않게, 앞 카테고리 우선
+    pools: dict[str, list[Article]] = {}   # 섹션별 후보 (지면 구성·좋은 소식 보충용)
     for key, sec in sections.items():
         if key == "nz_immigration" or sec.get("pool"):
             continue
@@ -1152,34 +1298,158 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
         if sec.get("from") in ("nz_national", "nz_auckland") or sec.get("weather"):
             items = [a for a in items if not (_ids(a) & in_radar)]
         pools[key] = items
-        if sec["region"] == "kr":
-            used_ids = set().union(*(_ids(x) for x in kr_used)) if kr_used else set()
-            items = [a for a in items if not (_ids(a) & used_ids)
-                     and not any(similar(a.title, x.title, threshold) for x in kr_used)]
-        grouped = key in slot_of
-        chosen[key] = _pick(items, sec.get("max_n", sec["top_n"] + 2) if grouped else sec["top_n"], key)
-        if sec["region"] == "kr":
-            kr_used.extend(chosen[key])
-    # 칸 나누기: 묶음(slots.groups)마다 그날 중요도로 섹션별 건수를 정한다
+    # 지면 구성: 탭 묶음(slots.groups)마다 한 번에 — 정렬 점수 − 비슷한 기사 감점 + 아직 안 다룬 생활 주제 가산
+    used = set(in_radar)
+    kr_titles: list[str] = []   # 한국: 같은 소식이 두 섹션(경제·정치 등)에 나오지 않게
     for g in slot_groups:
-        keys = [k for k in g["sections"] if k in chosen]
+        keys = [k for k in g["sections"] if k in pools]
         if not keys:
             continue
         total = int(g.get("total", sum(sections[k]["top_n"] for k in keys)))
-        alloc = allocate({k: chosen[k] for k in keys}, total, int(g.get("min", slots.get("min_per_section", 2))),
-                         {k: int(sections[k].get("max_n", sections[k]["top_n"] + 2)) for k in keys},
-                         int(slots.get("filler_min_score", 5)))
-        for k in keys:
-            chosen[k] = chosen[k][:alloc[k]]
-        log.info("slots %s: %s (total %d)", "/".join(keys), " ".join(f"{k.split('_', 1)[1]}={alloc[k]}" for k in keys), sum(alloc.values()))
+        got = assemble_group(keys, pools, total, cfg, used, kr_titles if sections[keys[0]]["region"] == "kr" else None)
+        chosen.update(got)
+        log.info("slots %s: %s (total %d)", "/".join(keys), " ".join(f"{k.split('_', 1)[1]}={len(got[k])}" for k in keys), sum(len(v) for v in got.values()))
+    for key in pools:   # 묶음에 없는 섹션(날씨 특보 등): 순위대로
+        if key not in chosen:
+            chosen[key] = _pick([a for a in pools[key] if not (_ids(a) & used)], sections[key]["top_n"], key)
+            for a in chosen[key]:
+                used |= _ids(a)
     ensure_good_news(chosen, pools, cfg)
     # 묶음 섹션(nz_national)은 출력하지 않지만, 로그·점검용으로 카테고리 섹션들의 합을 담아 둔다
     for key, sec in sections.items():
         if sec.get("pool"):
             chosen[key] = [a for k, s in sections.items() if s.get("from") == key for a in chosen.get(k, [])]
-    chosen = {k: chosen[k] for k in sections}
+    chosen = {k: chosen.get(k, []) for k in sections}
+    funnel = STATS.setdefault("funnel", {})
+    funnel["sections"] = {k: {"pool": len(pools.get(k, [])), "chosen": len(chosen[k]),
+                              "weak": sum(1 for a in pools.get(k, []) if a.score < MIN_SCORE and not a.junk),
+                              "junk": sum(1 for a in pools.get(k, []) if a.junk)}
+                          for k in sections if k in pools or k == "nz_immigration"}
+    STATS["chosen"] = {k: [a.id for a in v] for k, v in chosen.items() if not sections[k].get("pool")}
+    # 카드로 합쳐진 기사 id 까지 (성적표의 '높은 점수인데 빠진 기사'에서 같은 이슈로 합쳐진 기사는 빼려고)
+    STATS["covered"] = sorted(set().union(*(_ids(a) for k, v in chosen.items() if not sections[k].get("pool") for a in v)))
     for key, items in chosen.items():
         log.info("selected %-17s %d", key, len(items))
+    return chosen
+
+
+def _min_n(cfg: dict, key: str, default: int) -> int:
+    return int(cfg["sections"].get(key, {}).get("min_n", default))
+
+
+def reader_topics(cfg: dict) -> list[tuple[str, list[str]]]:
+    """지면 구성의 '생활 주제' (assembly.topics): weights.high 의 주제 이름 또는 {topic, keywords}."""
+    high = {t["topic"]: t["keywords"] for t in (cfg.get("weights") or {}).get("high", [])}
+    out = []
+    for t in (cfg.get("assembly") or {}).get("topics", []):
+        if isinstance(t, dict) and t.get("keywords"):
+            out.append((str(t.get("topic", "")), [str(k) for k in t["keywords"]]))
+        elif isinstance(t, str) and t in high:
+            out.append((t, [str(k) for k in high[t]]))
+    return out
+
+
+def assemble_group(keys: list[str], pools: dict[str, list[Article]], total: int, cfg: dict, used: set[str],
+                   seen_titles: list[str] | None = None) -> dict[str, list[Article]]:
+    """한 탭 묶음(예: 오클랜드 6개 섹션, 22칸)을 한 번에 구성한다.
+    1) 섹션 최소 칸: i 번째 칸은 중요도 assembly.min_scores[i] 이상일 때만 채운다 (약한 기사로 억지로 채우지 않음;
+       섹션 설정 min_n·min_score 로 따로 정할 수 있음 — 예: 치안 3칸).
+    2) 남은 칸: 묶음 전체에서 효용이 가장 큰 기사부터 (중요도 filler_min_score 이상). 효용 = 정렬 점수
+       − 이미 고른 기사와 제목 핵심어가 겹치면 감점 + 아직 안 다룬 생활 주제(집·학교·일자리·생활비·교통·건강·이민)면 가산
+       + 좋은 소식이 모자라면 좋은 소식 가산.
+    같은 출처(섹션당 MAX_PER_SOURCE)·사건사고·날씨(KIND_CAPS) 상한은 지킨다(최소 칸이 비면 그때만 상한을 푼다).
+    used 는 다른 탭에 이미 실린 기사 id — 고른 기사를 더해 돌려준다."""
+    from dedupe import similar
+
+    sections = cfg["sections"]
+    slots, asm = cfg.get("slots") or {}, cfg.get("assembly") or {}
+    min_default = int(slots.get("min_per_section", 2))
+    floors = [float(x) for x in asm.get("min_scores", [4, 5])] or [float(MIN_SCORE)]
+    filler = float(slots.get("filler_min_score", 5))
+    threshold = cfg["dedupe"]["title_similarity"]
+    overlap_keys, penalty = int(asm.get("overlap_keys", 2)), float(asm.get("overlap_penalty", 12))
+    topic_bonus, good_bonus = float(asm.get("topic_bonus", 6)), float(asm.get("good_bonus", 4))
+    topics = reader_topics(cfg)
+    gn = cfg.get("good_news") or {}
+    want_good = int(gn.get("min_per_tab", 0)) if any(set(keys) & set(t) for t in gn.get("tabs", [])) else 0
+    max_n = {k: int(sections[k].get("max_n", sections[k]["top_n"] + 2)) for k in keys}
+    cands = {k: sorted((a for a in pools.get(k, []) if a.score >= MIN_SCORE and not a.junk), key=_order, reverse=True) for k in keys}
+    chosen: dict[str, list[Article]] = {k: [] for k in keys}
+    src = {k: Counter() for k in keys}
+    kinds = {k: Counter() for k in keys}
+    picked_keys: list[set[str]] = []
+    covered: set[str] = set()
+    state = {"good": 0}
+    topic_cache: dict[int, set[str]] = {}
+
+    def topics_of(a: Article) -> set[str]:
+        if id(a) not in topic_cache:
+            text = f"{a.title} {a.description}"
+            topic_cache[id(a)] = {name for name, kws in topics if _kw_hits(text, kws)}
+        return topic_cache[id(a)]
+
+    def ok(a: Article, k: str, relax: bool = False) -> bool:
+        if _ids(a) & used or len(chosen[k]) >= max_n[k]:
+            return False
+        if seen_titles is not None and any(similar(a.title, t, threshold) for t in seen_titles):
+            return False
+        if relax:
+            return True
+        sk = _src_key(a)
+        if sk and src[k][sk] >= MAX_PER_SOURCE:
+            return False
+        caps = {} if k in KIND_EXEMPT else KIND_CAPS
+        kd = a.kind or "other"
+        return not (kd in caps and kinds[k][kd] >= caps[kd])
+
+    def utility(a: Article) -> float:
+        u = a.priority or 10.0 * a.score
+        ka = _keys(a.title)
+        if any(len(ka & kb) >= overlap_keys for kb in picked_keys):
+            u -= penalty
+        if topics_of(a) - covered:
+            u += topic_bonus
+        if want_good and state["good"] < want_good and a.tone == "positive":
+            u += good_bonus
+        return u
+
+    def take(a: Article, k: str) -> None:
+        chosen[k].append(a)
+        used.update(_ids(a))
+        src[k][_src_key(a)] += 1
+        kinds[k][a.kind or "other"] += 1
+        picked_keys.append(_keys(a.title))
+        covered.update(topics_of(a))
+        state["good"] += a.tone == "positive"
+        if seen_titles is not None:
+            seen_titles.append(a.title)
+
+    # 1) 섹션 최소 칸 (약한 기사로 억지로 채우지 않음)
+    for i in range(max(_min_n(cfg, k, min_default) for k in keys)):
+        for k in keys:
+            if len(chosen[k]) > i or i >= _min_n(cfg, k, min_default):
+                continue
+            floor = float(sections[k].get("min_score", floors[min(i, len(floors) - 1)]))
+            for relax in (False, True):
+                pool = [a for a in cands[k] if a.score >= floor and ok(a, k, relax)]
+                if pool:
+                    take(max(pool, key=lambda a: (utility(a), a.published or _EPOCH)), k)
+                    break
+    # 2) 남은 칸: 묶음 전체에서 효용이 큰 기사부터
+    while sum(len(v) for v in chosen.values()) < total:
+        best, best_k, best_u = None, None, None
+        for k in keys:
+            for a in cands[k]:
+                if a.score < filler or not ok(a, k):
+                    continue
+                u = (utility(a), a.published or _EPOCH, -len(chosen[k]))
+                if best_u is None or u > best_u:
+                    best, best_k, best_u = a, k, u
+        if best is None:
+            break
+        take(best, best_k)
+    for k in keys:
+        chosen[k].sort(key=_order, reverse=True)
     return chosen
 
 

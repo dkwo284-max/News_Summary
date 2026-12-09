@@ -170,19 +170,36 @@ def update_processing_only(cfg: dict, data_dir: Path) -> int:
     return 0
 
 
+def write_selection_snapshot(cfg: dict, out_dir: Path, day: str, used_ai: bool) -> None:
+    try:
+        import rank as _rank
+        import scorecard
+        import snapshot
+
+        snap = snapshot.build(day, _rank.STATS, used_ai and _rank.FAILED, datetime.now(timezone.utc).isoformat(timespec="seconds"))
+        snap["card"] = scorecard.day_card(snap, cfg)
+        snapshot.write(out_dir, day, snap)
+        log.info("selection card: %s", scorecard.describe(snap["card"]))
+    except Exception as e:  # noqa: BLE001 — 측정 실패가 브리핑을 막지 않게
+        log.warning("selection snapshot failed: %s", e)
+
+
 MAX_RETRIES = 10   # 하루 자동 복구 시도 상한 = 새벽 복구 루프 10회 (실패한 단계만 고치므로 한 번에 AI 1~3회)
 LATE_EXTRA = 4     # 늦은 안전망(현지 11·12·13·14시)이 새벽 시도를 다 쓴 뒤에도 돌 수 있게 더하는 횟수
 
 
 def repair_only(cfg: dict, data_dir: Path, cur: dict, local_now, retries: int, args) -> int | None:
     """오늘 브리핑의 실패한 단계(요약·영향 분석)만 고쳐 저장한다.
-    AI 선별 실패(규칙 선별로 대체)는 고칠 대상이 아니다: 기사 구성은 그대로 두고 품질 저하 표시만 푼다."""
+    AI 선별 실패(규칙 선별로 대체)는 저장해 둔 후보(선별 스냅샷)로 다시 채점해 바뀐 탭만 다시 요약한다(rerank.py, 하루 2번까지).
+    스냅샷이 없거나 재선별 횟수를 다 썼으면 기사 구성은 그대로 두고 품질 저하 표시만 푼다."""
     import repair
+    import rerank
     from llm import LLMError, make_llm
 
     todo = repair.needs(cur, cfg)
     today = local_now.date().isoformat()
-    if not (todo["summary"] or todo["insight"]):
+    want_rank = rerank.wanted(cur, data_dir)
+    if not (todo["summary"] or todo["insight"] or want_rank):
         m = cur.setdefault("meta", {})
         if todo["rank"]:
             m["rank_fallback"] = True
@@ -213,7 +230,17 @@ def repair_only(cfg: dict, data_dir: Path, cur: dict, local_now, retries: int, a
             log.warning("skip repair: 오늘 AI 몫이 남지 않음")
             return 0
         llm.max_requests = min(llm.max_requests, left)
-    done = repair.repair(cur, cfg, llm, data_dir, today)
+    was_degraded = bool((cur.get("meta") or {}).get("degraded"))
+    rr = {"sections": [], "reordered": [], "rescored": []}
+    if want_rank:
+        try:
+            rr = rerank.rerank(cur, cfg, llm, data_dir)
+        except Exception as e:  # noqa: BLE001 — 재선별이 실패해도 요약 복구는 계속
+            log.warning("rerank failed: %s", e)
+        if rr["sections"]:
+            carry_over(cur["sections"], cfg, data_dir, today)
+    nz_new = any(cfg["sections"][k]["region"] == "nz" for k in rr["sections"])
+    done = repair.repair(cur, cfg, llm, data_dir, today, force_insight=nz_new)
     usage = llm.log_report()
     from usage import record
     record(data_dir, today, usage.get("requests", 0), cfg, kind="retry")
@@ -225,7 +252,7 @@ def repair_only(cfg: dict, data_dir: Path, cur: dict, local_now, retries: int, a
     m = cur.setdefault("meta", {})
     m.update({"degraded": bool(reason), "degraded_reason": reason, "retries": retries, "repaired": {"summary": done["summary"], "insight": done["insight"], "requests": done["requests"]},
               "quality": {"items": q["items"], "bad": q["bad"], "redone": [], "bad_ids": q["bad_ids"]}, "alerts": build_alerts(cur["sections"], cur.get("extras", {}), cfg)})
-    if not (done["summary"] or done["insight"]):
+    if not (done["summary"] or done["insight"] or rr["sections"] or rr["reordered"] or rr["rescored"]):
         log.warning("repair: 고친 것이 없음 (AI 가 여전히 실패) — 다음 시도에서 다시")
         from status import write_status
         write_status(data_dir, cur)
@@ -252,7 +279,7 @@ def repair_only(cfg: dict, data_dir: Path, cur: dict, local_now, retries: int, a
     set_output("generated", "true")
     set_output("date", f"{today} (repaired)")
     log.info("repaired %s: %s", today, reason or "모두 복구")
-    if not reason:  # 처음 알림은 원문 상태로 나갔으니, 복구되면 한 번 다시 알린다
+    if not reason and was_degraded:  # 처음 알림은 원문 상태로 나갔으니, 복구되면 한 번 다시 알린다 (재선별만 한 날은 다시 보내지 않음)
         from notify import notify
         notify(cur, cfg)
     return 0
@@ -315,13 +342,14 @@ def main(argv: list[str] | None = None) -> int:
         else:
             m = cur.get("meta") or {}
             retries = int(m.get("retries", 0))
-            if not m.get("degraded"):
+            import rerank
+            if not (m.get("degraded") or rerank.wanted(cur, data_dir)):
                 log.info("skip: today's brief is fine (--retry-degraded)")
                 return 0
             if retries >= MAX_RETRIES + (LATE_EXTRA if args.retry_late else 0):
                 log.warning("skip: already retried %d times today (--retry-degraded)", retries)
                 return 0
-            log.info("retrying degraded brief (%s), attempt %d", m.get("degraded_reason", ""), retries + 1)
+            log.info("retrying degraded brief (%s), attempt %d", m.get("degraded_reason", "") or "AI 선별 실패 → 재선별", retries + 1)
             retries += 1
             args.force = True
 
@@ -381,6 +409,8 @@ def main(argv: list[str] | None = None) -> int:
     # 지난 며칠 브리핑에 이미 실린 뉴질랜드·오클랜드 기사는 다시 싣지 않는다 (실제 실행만 — 테스트 기사 묶음은 제외)
     recent = load_recent(data_dir, today, cfg) if args.fixtures is None else None
     chosen = select(articles, cfg, llm, now_utc, recent=recent)
+    # 선별 스냅샷: 후보 전체(원문 + AI 판단)·단계별 기록 → 성적표·재현 도구·선별 실패일 재선별 (selection/YYYY-MM-DD.json.gz)
+    write_selection_snapshot(cfg, out_dir, today, llm is not None)
 
     from summarize import attach_excerpts, summarize_all
     if llm is not None and args.fixtures is None:

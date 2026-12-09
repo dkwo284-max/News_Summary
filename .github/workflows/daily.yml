@@ -147,7 +147,9 @@ jobs:
               print("none"); raise SystemExit
           m = json.load(open(f, encoding="utf-8")).get("meta") or {}
           late = now.hour > 6 or (now.hour == 6 and now.minute >= 50)
-          print("fine" if not m.get("degraded") else ("late" if late else "degraded"))
+          # AI 선별 실패(규칙 선별)도 복구 대상: 저장해 둔 후보로 다시 채점 (하루 2번까지, scripts/rerank.py)
+          rerank = m.get("rank_fallback") and int(m.get("rank_retries", 0)) < 2 and os.path.exists(f"web/public/data/selection/{now.date().isoformat()}.json.gz")
+          print("fine" if not (m.get("degraded") or rerank) else ("late" if late else "degraded"))
           PY
           }
           waits=(300 600 900 1200 1500 1500 1500 1800 1800 1800)   # 10회, 5·10·15·20·25·25·25·30·30·30분 간격(합 215분: 03:20 시작 → 약 06:55)

@@ -71,6 +71,9 @@ class Article:
     kind: str = ""              # 기사 성격: incident(사건사고·범죄) | weather(날씨·기상 특보) | other — 한 섹션 쏠림 제한용
     akl_topic: str = ""         # 오클랜드 기사 주제: life | health | education | safety | property | local(동네: 시의회·교통 변경·행사·커뮤니티)
     tone: str = ""              # 기사 논조: positive(좋은 소식) | neutral | negative — 탭마다 좋은 소식 칸 보장·'좋은 소식' 표시용
+    axes: list[int] = field(default_factory=list)  # AI 4축 [관련, 범위, 새로움, 쓸모] 각 0~3 (규칙 대체면 빈 목록)
+    priority: float = 0.0       # 정렬 점수 0~100: 중요도×10 + 4축 가감 (규칙 대체는 상한 65). 지면 구성·동점 처리에 사용
+    scored_by: str = ""         # "ai" | "rules" — 측정용 (규칙 대체 비율)
     # transient: article body excerpt used only as summary input, never written out
     excerpt: str = ""
 

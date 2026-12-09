@@ -358,6 +358,8 @@ function card(item: Item, region: "kr" | "nz", sectionLabel?: string): HTMLEleme
     art.append(h("p", { class: "orig", lang: region === "nz" ? "en" : "ko" }, item.original_title));
     if (region === "nz" && /[A-Za-z]{3,}/.test(item.original_title)) art.append(englishPanel(item.original_title, item.title_ko));
   }
+  // 고른 이유: AI 가 매긴 4축(관련·범위·새로움·쓸모) 중 강한 축 — 왜 이 기사가 실렸는지
+  if (item.pick) art.append(h("p", { class: "pick" }, h("span", { class: "pick-label" }, "고른 이유"), item.pick));
   const foot = h("div", { class: "card-foot" });
   if (item.tags.length) foot.append(h("ul", { class: "tags", "aria-label": "태그" }, ...item.tags.map((t) => h("li", {}, `#${t}`))));
   const fol = h("button", { type: "button", class: "follow-btn", "aria-pressed": String(isFollowed(item)) }, isFollowed(item) ? "📌 팔로우 중" : "📌 팔로우");

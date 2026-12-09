@@ -41,7 +41,20 @@ def build_status(data_dir: Path, brief: dict, usage: dict | None = None) -> dict
         "ai": {"today": (ai.get("days", {}).get(day) or {}).get("requests", 0), "cap": ai.get("cap")},
         "files": files,
         "week": week_quality(data_dir, day, ai),
+        "selection": _selection(data_dir, day),
     }
+
+
+def _selection(data_dir: Path, day: str | None) -> dict:
+    """선별 성적표(지난 7일): 선별 스냅샷의 하루 카드 요약 (scorecard.py). 스냅샷이 없으면 빈 값."""
+    if not day:
+        return {}
+    try:
+        from scorecard import week
+
+        return week(data_dir, day)
+    except Exception:  # noqa: BLE001 — 상태 파일은 성적표가 없어도 쓴다
+        return {}
 
 
 def week_quality(data_dir: Path, day: str | None, ai: dict, span: int = 7) -> dict:

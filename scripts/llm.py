@@ -147,14 +147,20 @@ class GeminiLLM(BaseLLM):
     def _expired(self, extra: float = 0.0) -> bool:
         return bool(self.deadline) and time.monotonic() - self._t0 + extra > self.deadline
 
-    def _post(self, model: str, body: dict) -> httpx.Response:
+    def _timeout(self, task: str) -> dict:
+        """작업별 응답 대기 한도: config 의 <task>_timeout_seconds 가 있으면 그 요청만 기본값(timeout_seconds) 대신 사용.
+        선별(rank)은 후보 수백 건의 점수를 한 번에 받아 응답이 길다 — 스트리밍이 아니라 '읽기 대기 = 생성 전체 시간'이다."""
+        t = self.pcfg.get(f"{task}_timeout_seconds")
+        return {"timeout": httpx.Timeout(float(t), connect=30)} if t else {}
+
+    def _post(self, model: str, body: dict, **kw) -> httpx.Response:
         wait = self._last + self.min_interval - time.monotonic()
         if wait > 0:  # 분당 요청 한도(RPM)를 넘지 않도록 간격 유지
             self.sleep(wait)
         self._last = time.monotonic()
         # 키는 URL 이 아닌 헤더로 보낸다 (오류 메시지·로그에 키가 찍히지 않게)
         try:
-            return self.client.post(GEMINI_URL.format(model=model), headers={"x-goog-api-key": self.key}, json=body)
+            return self.client.post(GEMINI_URL.format(model=model), headers={"x-goog-api-key": self.key}, json=body, **kw)
         except httpx.TransportError as e:
             # 시간 초과·연결 끊김("Server disconnected") 등 네트워크 오류는 과부하(503)처럼 취급
             # → 같은 모델 1회 재시도 후 다음 모델 후보로
@@ -179,6 +185,7 @@ class GeminiLLM(BaseLLM):
         #  - 429(한도)·500/503(일시 과부하): 잠시 후 한 번 재시도, 그래도 안 되면 다음 후보 (모델마다 한도가 따로라 효과 있음)
         # 성공한 모델은 기억해 다음 요청에 먼저 사용
         candidates = self._working.get(task, []) + [m for m in self.models_for(task) if m not in self._working.get(task, [])]
+        tkw = self._timeout(task)
         last_err = None
         # 모든 후보가 429·503 처럼 '잠시 뒤 나아질 수 있는' 오류로 실패하면, 잠깐 쉬었다가 후보 전체를 한 번 더(라운드) 시도한다.
         # (404 처럼 영구적인 실패만 있으면 쉬지 않는다.)
@@ -190,7 +197,7 @@ class GeminiLLM(BaseLLM):
                     continue
                 if self._expired():
                     raise LLMError(f"gemini run deadline ({int(self.deadline)}s) reached — {last_err or 'no response'}")
-                r = self._post(model, body)
+                r = self._post(model, body, **tkw)
                 # 빠른 전환: 첫 라운드에서 과부하·한도 오류가 나면 같은 모델을 기다리지 않고 바로 다음 후보로 넘어간다
                 # (모델마다 한도·부하가 따로라 대개 다음 모델은 바로 된다). 기다렸다 다시 하는 것은 둘째 라운드부터.
                 fast = bool(self.pcfg.get("fast_fallback", True)) and rnd == 0 and len(candidates) > 1
@@ -200,7 +207,7 @@ class GeminiLLM(BaseLLM):
                     if self._expired(wait):
                         raise LLMError(f"gemini run deadline ({int(self.deadline)}s) reached — HTTP {r.status_code}")
                     self.sleep(wait)
-                    r = self._post(model, body)
+                    r = self._post(model, body, **tkw)
                 if r.status_code in (404, 429, 500, 503):
                     last_err = f"gemini HTTP {r.status_code} for {model}: {r.text[:200]}"
                     transient = transient or r.status_code != 404

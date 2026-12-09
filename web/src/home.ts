@@ -385,6 +385,9 @@ interface Status {
   ai: { today: number; cap: number | null };
   files: Record<string, string | null>;
   week?: { days: number; degraded: number; repaired: number; retries: number; bad_items: number; items: number; redone: number; requests: number; by: Record<string, number> };
+  // 선별 성적표(지난 7일, scorecard.py): AI 채점 비율·규칙 대체일·약한 기사·사건사고/좋은 소식 비율·생활 주제·높은 점수인데 빠진 기사
+  selection?: { days: number; ai_share: number; rule_days: number; chosen: number; weak: number; incident_pct: number; positive_pct: number; negative_pct: number;
+    topics: number; topics_total: number; left_out: number; cut_pct: number };
 }
 const KIND_KO: Record<string, string> = { scheduled: "정기", retry: "복구", manual: "수동", side: "부가 작업" };
 
@@ -420,6 +423,14 @@ export async function statusPanel(h: H, host: HTMLElement): Promise<void> {
     const by = Object.entries(wk.by ?? {}).filter(([, v]) => v > 0).map(([k, v]) => `${KIND_KO[k] ?? k} ${v}`).join(" · ");
     rows.push(h("li", {}, dot(wk.degraded === 0, wk.degraded <= 1), h("span", {}, "지난 7일 품질"),
       h("small", {}, `요약 실패로 끝난 날 ${wk.degraded}/${wk.days}일 · 자동 복구 ${wk.repaired}일 · 재시도 ${wk.retries}회${wk.items ? ` · 기준 미달 기사 ${wk.bad_items}/${wk.items}건` : ""}${wk.redone ? ` · 품질 재요약 ${wk.redone}회` : ""} · AI ${wk.requests}회${by ? ` (${by})` : ""}`)));
+  }
+  const sel = st.selection;
+  if (sel && sel.days) {
+    // 숫자가 바뀌는 조각마다 따로 두어 영어 화면에서 조각별로 번역되게
+    const parts = [`AI 채점 ${sel.ai_share}%`, `규칙 대체 ${sel.rule_days}일`, `5점 미만 기사 ${sel.weak}건`, `사건사고 ${sel.incident_pct}%`,
+      `좋은 소식 ${sel.positive_pct}%`, `생활 주제 ${sel.topics}/${sel.topics_total}`, `8점 이상인데 빠짐 ${sel.left_out}건`];
+    rows.push(h("li", {}, dot(sel.rule_days === 0 && sel.ai_share >= 90, sel.rule_days <= 1), h("span", {}, "선별 성적표"),
+      h("small", {}, ...parts.flatMap((p, i) => (i ? [" · ", h("span", {}, p)] : [h("span", {}, p)])))));
   }
   host.replaceChildren(h("ul", { class: "st-list" }, ...rows),
     h("p", { class: "board-note" }, "초록: 최신 · 노랑: 며칠 지남 · 빨강: 오래됨/문제. 레저·장소·동네·매장은 일부러 드물게(연 몇 회) 갱신해요."));

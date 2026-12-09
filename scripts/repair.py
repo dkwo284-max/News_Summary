@@ -39,11 +39,14 @@ def to_article(it: dict, section: str) -> Article:
     a.score = float(it.get("importance", 1))
     a.radar_score = int(it.get("radar", 0))
     a.tone = it.get("tone", "")   # 다시 요약해도 '좋은 소식' 표시가 남게
+    a.axes = [int(x) for x in it.get("axes") or []][:4]   # '고른 이유'도 남게
+    a.scored_by = "ai" if len(a.axes) == 4 else ""
     return a
 
 
-def repair(brief: dict, cfg: dict, llm, data_dir, today: str, fetch_bodies: bool = True) -> dict:
-    """고친 것: {summary: [섹션…], insight: bool, requests: n}. brief 를 제자리에서 고친다."""
+def repair(brief: dict, cfg: dict, llm, data_dir, today: str, fetch_bodies: bool = True, force_insight: bool = False) -> dict:
+    """고친 것: {summary: [섹션…], insight: bool, requests: n}. brief 를 제자리에서 고친다.
+    force_insight: 재선별로 새 기사가 들어온 날 — 영향 분석이 빠진 기사가 절반 미만이어도 다시 붙인다."""
     from insight import attach_insights
     from summarize import attach_excerpts, summarize_region
 
@@ -69,7 +72,7 @@ def repair(brief: dict, cfg: dict, llm, data_dir, today: str, fetch_bodies: bool
                     carried = [it for it in secs[k].get("items", []) if it.get("carried_from")]
                     secs[k] = {**out[k], "items": out[k]["items"] + carried}
                     done["summary"].append(k)
-    if todo["insight"] or done["summary"]:
+    if todo["insight"] or done["summary"] or force_insight:
         try:
             done["insight"] = attach_insights(secs, chosen, cfg, llm, data_dir, today) > 0
         except Exception as e:  # noqa: BLE001

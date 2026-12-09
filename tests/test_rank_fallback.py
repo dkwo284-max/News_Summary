@@ -37,7 +37,7 @@ def test_rank_plus_summary_failure_repairs_summary_instead_of_full_regen(tmp_pat
     monkeypatch.setattr(llm_mod, "make_llm", lambda cfg: FakeLLM())
     called = []
 
-    def fake_repair(cur, cfg, llm, data_dir, today):
+    def fake_repair(cur, cfg, llm, data_dir, today, **kw):
         called.append(today)
         cur["sections"]["kr_society"].pop("error", None)
         return {"summary": ["kr_society"], "insight": False, "requests": 1}

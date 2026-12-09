@@ -134,6 +134,33 @@ def _split_sentences(text: str) -> list[str]:
     return [p.strip() for p in parts if p and p.strip()]
 
 
+# 카드의 '고른 이유' 한 줄: AI 4축 [관련, 범위, 새로움, 쓸모](각 0~3) 중 강한 축 최대 2개 (AI 요청 없음).
+# 중요도·보도 언론사 수는 카드 윗줄에 이미 있으므로 여기서는 '왜 이 기사인지'만.
+PICK_PHRASES = (
+    ("내 생활과 직결", "Directly affects you", "생활과 관련", "Relevant to you"),
+    ("많은 사람에게 영향", "Affects many people", "여러 사람에게 영향", "Affects a fair number of people"),
+    ("새로 나온 발표·결정", "New announcement or decision", "새로운 전개", "New development"),
+    ("할 일·기한이 있음", "Something to act on", "알아두면 쓸모", "Useful to know"),
+)
+
+
+def pick_reason(a: Article) -> tuple[str, str]:
+    """('고른 이유' 한국어, 영어). 4축이 없거나(규칙 선별) 두드러진 축이 없으면 빈 문자열."""
+    ko, en = [], []
+    if a.radar_score >= 7:
+        ko.append(f"이민 관련도 {a.radar_score}/10")
+        en.append(f"Immigration relevance {a.radar_score}/10")
+    axes = list(a.axes or [])
+    if len(axes) == 4:
+        for i in sorted(range(4), key=lambda i: (-axes[i], i)):
+            if axes[i] < 2 or len(ko) >= 2:
+                break
+            k3, e3, k2, e2 = PICK_PHRASES[i]
+            ko.append(k3 if axes[i] >= 3 else k2)
+            en.append(e3 if axes[i] >= 3 else e2)
+    return " · ".join(ko), " · ".join(en)
+
+
 def _item_dict(a: Article, *, title_ko: str, summary: list[str], why: str, tags: list[str], region: str, figure: tuple[str, str] = ("", ""),
                en: dict | None = None) -> dict:
     lines = [clamp_line(s) for s in summary if s and s.strip()][:3] or [clamp_line(a.title)]
@@ -156,6 +183,11 @@ def _item_dict(a: Article, *, title_ko: str, summary: list[str], why: str, tags:
         item["radar"] = int(a.radar_score)  # 이민 레이더 관련도 (중요 알림 판단용)
     if a.tone in ("positive", "neutral", "negative"):
         item["tone"] = a.tone  # 논조: positive 면 화면에 '좋은 소식' 표시
+    if len(a.axes or []) == 4:
+        item["axes"] = [int(x) for x in a.axes]   # AI 4축 [관련, 범위, 새로움, 쓸모] — 복구(다시 요약)·성적표용
+    pk, pe = pick_reason(a)
+    if pk:
+        item["pick"], item["pick_en"] = pk, pe   # 카드의 '고른 이유' (영어 화면은 pick_en)
     # 영어판(English 화면): 화면이 xxx_en 을 xxx 대신 쓴다
     en = en or {}
     t_en = str(en.get("title") or "").strip()
