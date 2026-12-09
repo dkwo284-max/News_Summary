@@ -7,6 +7,7 @@ import { headerPill, importFromHash, renderEditor, visaCard } from "./visa";
 import { gpSection, loadGP } from "./gpmap";
 import { loadIncidents, safetyAlert, safetySection, placeLabel, vaguePlace } from "./crimemap";
 import { loadTension, worldView } from "./tension";
+import { loadTrends, trendView } from "./trend";
 import { findHits, importWatchFromHash, loadAreas, loadWatch, mentions, neighbourhoodView, renderWatchEditor, type Hit } from "./areas";
 import { EDU_OTHER, EDU_TOPICS, buildSeen, eduTopic, followUpdates, isFollowed, isOld, isSaved, loadFollows, loadNewOnly, saveNewOnly, toggleFollow, toggleSaved, unfollow, type SeenIndex, englishPanel, englishUrl, setEnglishUrl } from "./news-tools";
 import { homeView, statusPanel } from "./home";
@@ -31,6 +32,7 @@ const TABS: TabDef[] = [
   { id: "imm", icon: "🛂", label: "이민", sections: ["nz_immigration"] },
   { id: "world", icon: "🌐", label: "세계", sections: ["kr_world", "kr_tech"] },
   { id: "kr", icon: "🇰🇷", label: "한국", sections: ["kr_society", "kr_economy", "kr_entertainment", "kr_politics"] },
+  { id: "trend", icon: "🔥", label: "트렌드", sections: [] },
 ];
 const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
   { key: "all", label: "전체" },
@@ -624,6 +626,15 @@ function renderMain(): void {
   }
   if (tab.id === "leisure") {
     void renderLeisure();
+    return;
+  }
+  if (tab.id === "trend") {
+    const slot = h("div", {}, h("p", { class: "muted" }, "트렌드를 불러오는 중…"));
+    main.append(slot);
+    void loadTrends().then((t) => {
+      if (!slot.isConnected) return;
+      slot.replaceChildren(t ? trendView(h, t) : h("p", { class: "muted" }, "아직 트렌드 자료가 없어요. 하루 두 번(오전·오후 6시쯤) 갱신됩니다."));
+    });
     return;
   }
   if (tab.id === "world" && (!brief.sections.kr_world || chipState.world === "tension")) {

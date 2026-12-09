@@ -1,0 +1,52 @@
+name: Trends (search, Netflix, YouTube, box office)
+
+# 트렌드 탭: Google Trends 지금 뜨는 검색어(한국·뉴질랜드), Netflix 국가별 주간 Top 10,
+# (Secrets 에 키가 있으면) YouTube 인기 차트·KOBIS 일별 박스오피스를 받아 web/public/data/trends.json 저장.
+# 하루 두 번(뉴질랜드 오전 6시·오후 6시쯤). AI 는 처음 보는 검색어의 '왜 뜨나' 한 줄에만 1요청(공용 예산 안에서).
+on:
+  schedule:
+    - cron: "11 17,5 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/trends.py"
+      - ".github/workflows/trends.yml"
+
+permissions:
+  contents: write
+  actions: write   # 저장 뒤 Pages 배포(deploy.yml) 호출
+
+concurrency:
+  group: trends
+  cancel-in-progress: false
+
+jobs:
+  trends:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements-dev.txt
+      - run: python -m pytest -q tests/test_trends.py
+      - name: Collect
+        env:
+          GEMINI_API_KEY: ${{ github.event_name != 'push' && secrets.GEMINI_API_KEY || '' }}
+          AI_PROFILE: test   # Flash-Lite 우선 — 기사 제목에 없는 숫자는 버림
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          KOBIS_API_KEY: ${{ secrets.KOBIS_API_KEY }}
+        run: python scripts/trends.py
+      - name: Commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/trends.json web/public/data/trends-history.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: trends"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref=main || echo "deploy dispatch failed (다음 배포 때 반영)"
