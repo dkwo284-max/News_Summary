@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T03:19:58+13:00",
+ "generated_at": "2026-12-10T03:37:23+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -662,7 +662,14 @@
       "Ukrainian President Volodymyr Zelenskyy criticized the US Trump administration for sluggish support.",
       "He stated that Washington holds the power to deter Russia but hesitates over escalation concerns.",
       "Zelenskyy called for immediate air defense deliveries and stronger sanctions to prevent further casualties."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "미·우크라이나 지원 갈등으로 뉴질랜드 취업·이민과 직접 관련이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "US-Ukraine aid disputes have no direct link to NZ jobs or immigration."
+     }
     },
     {
      "id": "07b60941c987",
@@ -694,7 +701,14 @@
       "The Capital Market Transformation Committee corrected its international advisory panel count from three to two.",
       "The committee clarified the roster discrepancy and is gearing up for fundamental market structure reviews.",
       "The updated advisory panel will focus on aligning domestic standards with global financial regulations."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "한국 자본시장 위원회 인선 정정 소식으로 뉴질랜드 생활과 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "A Korean committee member-count correction has no bearing on life in NZ."
+     }
     },
     {
      "id": "7c650eb5f70c",
@@ -722,7 +736,14 @@
       "The British government officially identified Iran as the perpetrator behind cyberattacks on industrial assets.",
       "Intelligence authorities detected sustained hostile attempts targeting essential operational technology systems.",
       "The announcement is expected to heighten diplomatic tensions while strengthening allied cyber defense pacts."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "영국과 이란 간 사이버 안보 갈등으로 뉴질랜드 이민·취업과 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "UK-Iran cyber conflict has no connection to NZ immigration or employment."
+     }
     },
     {
      "id": "d9e0db1fc44c",
@@ -749,7 +770,14 @@
       "The Korea Association of Travel Agents attended the International Travel Service Conference in China.",
       "Industry stakeholders from both countries met to discuss revitalizing bilateral inbound tourism routes.",
       "KATA aims to leverage this engagement to accelerate international travel exchange and tourist recovery."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "한중 여행업계 교류 소식으로 뉴질랜드 체류·취업 계획과 직접 관련 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Korea-China tourism exchange news has no direct link to NZ stay or job plans."
+     }
     }
    ],
    "briefing_en": "The UN warned of surging drug trafficking in Africa, while President Zelenskyy urged stronger US military support."
@@ -789,7 +817,14 @@
       "Google researchers published a quantum paper demonstrating substantially shortened cryptographic decryption times.",
       "The theoretical model suggests quantum systems could compromise Bitcoin keys in just 21 seconds.",
       "The crypto industry faces growing pressure to accelerate the deployment of post-quantum cryptography."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "양자컴퓨터의 가상자산 보안 위협 연구로 뉴질랜드 생활·이민과 직접 관련 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Quantum computing crypto-security research has no direct link to NZ life."
+     }
     },
     {
      "id": "cd9d6f628050",
@@ -818,7 +853,19 @@
       "Surging data center construction driven by AI adoption has caused an acute shortage of technical personnel.",
       "Specialists capable of managing high-density power grids and liquid cooling systems are in high demand.",
       "Competition for talent is escalating, pushing compensation higher and fueling retraining programs."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "AI 데이터센터 확대로 전력·설비 기술 인력 수요가 늘어 IT·공학 취업 동향 참고용입니다.",
+      "actions": [
+       "뉴질랜드 데이터센터·IT 인프라 채용 수요 확인"
+      ],
+      "watch": "",
+      "reason_en": "Rising demand for power and cooling engineers in AI data centers informs IT/tech job trends.",
+      "actions_en": [
+       "Check NZ job demand in data center and IT infrastructure"
+      ]
+     }
     },
     {
      "id": "b5f3e8183ced",
@@ -846,7 +893,14 @@
       "The government will fast-track the deployment of a Cyber Tsar control tower to counter AI-assisted cyberattacks.",
       "The measure is aimed at unifying defenses across critical public and private infrastructure networks.",
       "Authorities plan to coordinate rapid response operations among key agencies to safeguard digital security."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "한국 정부의 사이버 보안 대응 체계 가동 소식으로 뉴질랜드 생활과 직접 관련 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "South Korea's early cyber-defense launch has no direct link to NZ life."
+     }
     },
     {
      "id": "c195c5804c12",
@@ -873,7 +927,14 @@
       "The South Korean government is planning a second space center in Goheung equipped for rocket recovery.",
       "Modeled after SpaceX-style reusable rocketry, the facility aims to cut orbital launch costs drastically.",
       "The site is anticipated to serve as a pivotal testing and launch ground for private aerospace startups."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "한국 고흥 우주센터 건립 계획으로 뉴질랜드 체류·이민과 직접 관련 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "South Korea's Goheung space center plan has no direct link to NZ immigration."
+     }
     }
    ],
    "briefing_en": "Tech headlines featured quantum computing risks, enhanced cybersecurity leadership, and Korea's second space center."
@@ -3206,12 +3267,17 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
    "items": 75,
    "bad": 0,
    "redone": [],
    "bad_ids": []
+  },
+  "repaired": {
+   "summary": [],
+   "insight": true,
+   "requests": 1
   }
  }
 }
