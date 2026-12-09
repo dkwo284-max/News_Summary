@@ -555,8 +555,10 @@ def test_refine_groups_issue_and_moves_tab(cfg):
     nat = {a.id for a in chosen["nz_national"]}
     akl = {a.id for a in chosen["nz_auckland"]}
     assert len(akl) == 1 and akl <= {"a1", "n1"} and nat.isdisjoint({"a1", "n1"})
-    assert len(nat & {"n2", "n3", "n4"}) == 1 and "n5" in nat
-    weather = next(a for a in chosen["nz_national"] if a.id in {"n2", "n3", "n4"})
+    # 날씨 3건은 한 이슈로 묶여 뉴스 목록이 아니라 날씨 특보(날씨 카드 한 줄)로 간다
+    wx = {a.id for a in chosen["nz_weather"]}
+    assert not nat & {"n2", "n3", "n4"} and len(wx & {"n2", "n3", "n4"}) == 1 and "n5" in nat
+    weather = next(a for a in chosen["nz_weather"] if a.id in {"n2", "n3", "n4"})
     assert len(weather.related) == 2
     assert len(chosen["nz_immigration"]) == 1
     assert sum(1 for c in llm.calls if c["task"] == "group") == 1

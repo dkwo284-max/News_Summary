@@ -6,12 +6,13 @@ AI(기본 Gemini 무료 등급)가 있으면 한국·뉴질랜드 후보를 한 
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import replace
 from collections import defaultdict
 from datetime import datetime, timezone
 
-from common import Article, log
+from common import ROOT, Article, log
 from dedupe import dedupe
 
 FAILED = False  # 이번 실행에서 AI 선별이 실패해 휴리스틱으로 대체된 묶음이 있었는지 (main.py 가 degraded 판단에 사용)
@@ -36,8 +37,9 @@ RANK_SCHEMA = {
                     "nz_related": {"type": "boolean"},
                     "akl_topic": {"type": "string"},
                     "kind": {"type": "string"},
+                    "tone": {"type": "string", "enum": ["positive", "neutral", "negative"]},
                 },
-                "required": ["id", "score", "immigration", "auckland", "same_as", "junk", "radar", "category", "nz_related", "akl_topic", "kind"],
+                "required": ["id", "score", "immigration", "auckland", "same_as", "junk", "radar", "category", "nz_related", "akl_topic", "kind", "tone"],
                 "additionalProperties": False,
             },
         }
@@ -57,7 +59,15 @@ KR_CATEGORY_RULE = """- category: [KR] 기사 분류 — "politics"(정치: 국�
   "tech"(기술·과학: AI·반도체·IT 기업·통신·우주·의학 연구). 실린 피드와 상관없이 내용으로 정하세요."""
 
 KIND_RULE = """- kind: 기사 성격 — "incident"(범죄·사고·화재·실종·재난 피해 같은 사건사고 단건), "weather"(날씨·기상 특보·폭염·호우 예보), 그 외 "other".
-  치안 대책·범죄 통계 추세·재난 대응 정책은 "other"."""
+  치안 대책·범죄 통계 추세·재난 대응 정책은 "other".
+  "weather" 는 기상 예보·특보·경보(MetService 경보·주의보, 폭염·호우·강풍 예보) 기사만. 홍수·산사태로 도로가 끊기는 등
+  실제 피해 보도는 "incident". 경제 전망(forecast)·'위기를 견디다(weather)' 같은 비유는 "other"."""
+
+TONE_RULE = """- tone: 독자가 읽고 느낄 기사 논조 —
+  "positive"(좋은 소식: 새 시설·도로·노선 개장·개통, 새 일자리·투자, 수상·성과·기록, 구조 성공·회복, 지원·혜택 확대,
+  생활비·금리 하락, 지역 행사·축제, 공동체·학교·주민의 선행과 성취),
+  "negative"(나쁜 소식: 범죄·사고·사망·화재·재난 피해, 감원·폐업·파산, 추문·소송·파업, 경보·위험, 가격·요금 인상, 대기·적체 악화),
+  그 외 발표·일정·분석·논쟁은 "neutral". 확신이 없으면 "neutral"."""
 
 
 def _nz_criteria(cfg: dict) -> str:
@@ -70,7 +80,9 @@ def _nz_criteria(cfg: dict) -> str:
 - 가중치 낮음 (1~3점):
 {low}
 - 그 외 일반 뉴스는 사회적 파급력에 따라 4~6점.
-- 개인 사연·투병기·미담처럼 사회적 파급이 없는 개인 이야기, 뉴질랜드와 직접 관련 없는 해외 뉴스는 1~3점.
+- 모금 호소·개인 투병기처럼 독자 생활과 무관한 개인 이야기, 뉴질랜드와 직접 관련 없는 해외 뉴스는 1~3점.
+- 지역 공동체·학교·주민의 성과(수상·개장·개통·자원봉사·구조 성공·지역 행사)처럼 뉴질랜드·오클랜드 생활에
+  반가운 소식은 4~6점 (사회적 파급이 작아도 싣는다).
 - 교육 기사는 초등·중간학교(primary/intermediate) 관련(교육과정·교사·학교 급식·학군·안전·학부모 안내)을 7~9점,
   대학·유학생·특정 고등학교 개별 소식은 3~5점으로.
 - 오클랜드에 사는 초등학생 자녀 가족에게 실용적인 오클랜드 소식(병원·GP·응급실 대기, 학교·학군, 동네 치안·범죄 추세,
@@ -82,8 +94,9 @@ AUCKLAND_RULE = """- auckland: 오클랜드 지역 소식이면 true — 오클�
   오클랜드가 언급돼도 false. 다른 지역(웰링턴, 크라이스트처치 등) 소식도 false."""
 
 
-JUNK_RULE = """- junk: 다음이면 true (해당 기사는 싣지 않음) — 개인 사연·미담·투병기·모금 호소, 부동산 매물·분양·집 구경 소개,
-  광고·협찬·할인/이벤트 홍보, 상품 추천·쇼핑 정보. 사회 문제(병원 인력난, 주거비 등)를 다룬 보도는 개인 사례가 나와도 false."""
+JUNK_RULE = """- junk: 다음이면 true (해당 기사는 싣지 않음) — 모금 호소(Givealittle 등)·개인 투병기, 부동산 매물·분양·집 구경 소개,
+  광고·협찬·할인/이벤트 홍보, 상품 추천·쇼핑 정보. 사회 문제(병원 인력난, 주거비 등)를 다룬 보도는 개인 사례가 나와도 false.
+  지역 공동체·학교·주민의 성과와 선행, 새 시설 개장, 구조·회복 소식처럼 독자가 반길 지역 소식도 false."""
 
 
 def _radar_rule(cfg: dict) -> str:
@@ -126,16 +139,19 @@ def _system_prompt(cfg: dict, region: str) -> str:
 {_radar_rule(cfg) if region == "nz" else '- radar: 항상 0.'}
 {CATEGORY_RULE if region == "nz" else KR_CATEGORY_RULE}
 {KIND_RULE}
+{TONE_RULE}
 {NZ_RELATED_RULE if region == "nz" else '- nz_related: 항상 true.'}
 {AKL_TOPIC_RULE if region == "nz" else '- akl_topic: 항상 빈 문자열 "".'}
 - same_as: 목록의 다른 항목과 같은 사건이거나 같은 이슈의 후속·관련 기사이면(예: 같은 병원 인력난을 다룬 여러 기사,
-  같은 기상 악화의 지역별 피해, 같은 비자 정책을 다룬 국내외 보도, 같은 인물의 사연) 그 묶음에서 가장 대표적인 기사의 id,
+  같은 기상 악화의 지역별 피해, 같은 비자 정책을 다룬 국내외 보도, 같은 인물의 사연, 같은 사건의 추적·체포·기소·재판 단계처럼
+  장소·인물이 같은 사건사고 보도) 그 묶음에서 가장 대표적인 기사의 id,
   아니면 빈 문자열 "". 대표 기사 자신은 "".
 목록의 모든 id 에 대해 정확히 한 번씩 점수를 반환하세요."""
 
 
 SAME_AS_RULE = """- same_as: 목록의 다른 항목과 같은 사건이거나 같은 이슈의 후속·관련 기사이면(예: 같은 병원 인력난을 다룬 여러 기사,
-  같은 기상 악화의 지역별 피해, 같은 비자 정책을 다룬 국내외 보도, 같은 인물의 사연) 그 묶음에서 가장 대표적인 기사의 id,
+  같은 기상 악화의 지역별 피해, 같은 비자 정책을 다룬 국내외 보도, 같은 인물의 사연, 같은 사건의 추적·체포·기소·재판 단계처럼
+  장소·인물이 같은 사건사고 보도) 그 묶음에서 가장 대표적인 기사의 id,
   아니면 빈 문자열 "". 대표 기사 자신은 "". 한 묶음의 모든 기사는 같은 대표 id 를 가리키게 하세요(묶음이 둘로 갈라지지 않게).
   중요도가 높아 상위에 오를 만한 기사끼리는 특히 빠짐없이 묶으세요. 서로 다른 지역([KR]/[NZ]) 기사끼리는 묶지 않습니다."""
 
@@ -161,6 +177,7 @@ def _combined_system_prompt(cfg: dict) -> str:
 ## 모든 기사 공통
 - immigration: 비자·이민·영주권·시민권·이민 정책/통계와 직접 관련 있으면 true, 아니면 false.
 {KIND_RULE}
+{TONE_RULE}
 {JUNK_RULE}
 {SAME_AS_RULE}
 목록의 모든 id 에 대해 정확히 한 번씩 점수를 반환하세요."""
@@ -174,9 +191,13 @@ def _line(a: Article) -> str:
 
 # ── 휴리스틱 ────────────────────────────────────────────────
 
+_APOS = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "`": "'", "´": "'"})
+
+
 def _kw_hits(text: str, keywords: list[str]) -> int:
-    text = text.lower()
-    return sum(1 for k in keywords if re.search(r"(?<![a-z])" + re.escape(k.lower()) + r"(?![a-z])", text))
+    """단어 단위로 맞는 키워드 수. 둥근 따옴표(Hawke’s Bay)도 곧은 따옴표 키워드(Hawke's Bay)와 맞춘다."""
+    text = text.translate(_APOS).lower()
+    return sum(1 for k in keywords if re.search(r"(?<![a-z])" + re.escape(str(k).translate(_APOS).lower()) + r"(?![a-z])", text))
 
 
 def heuristic_score(a: Article, cfg: dict, region: str, now: datetime) -> tuple[int, bool]:
@@ -242,6 +263,21 @@ def foreign_story(a: Article, cfg: dict) -> bool:
     if WORLD_PATH.search(a.url or ""):
         return True
     return bool(desc) and _marker_hits(desc, fx) and not _marker_hits(desc, nz)
+
+
+def foreign_news(a: Article, cfg: dict) -> bool:
+    """뉴질랜드·오클랜드 탭용 해외 기사 판별 (예: 'Sydney man charged…', 'Melbourne school bus driver dies…').
+    제목에 해외 지명(foreign_places)이 있거나 언론사 세계면 주소(/world/)인데, 제목·설명 어디에도 뉴질랜드 단서
+    (profile.radar_nz_markers + 지역·오클랜드 지명)가 없으면 True. 'Australian'·'British' 같은 국적 낱말은 보지 않는다
+    ('Australian charged after … seized in Auckland', 'British backpacker missing in Tongariro' 는 뉴질랜드 소식)."""
+    places = cfg.get("foreign_places") or []
+    if not places:
+        return False
+    nz = [*(cfg.get("profile", {}).get("radar_nz_markers") or []), *cfg.get("other_region_keywords", []), *cfg.get("auckland_keywords", [])]
+    title, desc = a.title or "", a.description or ""
+    if _marker_hits(title, nz) or (desc and _marker_hits(desc, nz)):
+        return False
+    return _marker_hits(title, places) or bool(WORLD_PATH.search(a.url or ""))
 
 
 def heuristic_radar(a: Article, cfg: dict) -> int:
@@ -339,16 +375,49 @@ KINDS = ("incident", "weather", "other")
 INCIDENT_KW = ["crash", "killed", "dies", "died", "dead", "death", "police", "arrested", "charged", "stabbing", "shooting", "fire",
                "missing", "assault", "robbery", "burglary", "homicide", "murder", "ram raid", "injured", "collision",
                "사고", "숨져", "숨진", "사망", "체포", "구속", "화재", "실종", "살인", "흉기", "폭행", "추락", "부상"]
-WEATHER_KW = ["weather", "MetService", "storm", "heavy rain", "heatwave", "snow", "gale", "thunderstorm", "forecast",
+# 날씨 기사는 뉴스 목록 대신 날씨 카드로 가므로, 'weather the storm'·'economic forecast' 같은 비유에 걸리지 않게 좁게 잡는다
+WEATHER_KW = ["MetService", "heavy rain", "heatwave", "heat wave", "thunderstorm", "thunderstorms", "snowfall", "heavy snow", "snow",
+              "gale", "gales", "tornado", "weather warning", "weather warnings", "rain warning", "rain warnings", "wind warning",
+              "wind warnings", "rain watch", "wind watch", "thunderstorm watch", "orange warning", "red warning", "weather forecast",
+              "weather watch", "weather alert", "weather alerts",
               "날씨", "호우", "폭염", "한파", "폭설", "태풍", "특보", "강풍", "무더위"]
+WEATHER_HEAD = re.compile(r"^\s*weather\b", re.I)   # 'Weather: Orange wind and rain warnings…', 'Weather live: …'
 
 
 def heuristic_kind(a: Article) -> str:
-    if _kw_hits(a.title, WEATHER_KW) or any(k in a.title for k in WEATHER_KW if not k.isascii()):
+    if WEATHER_HEAD.match(a.title or "") or _kw_hits(a.title, WEATHER_KW) or any(k in a.title for k in WEATHER_KW if not k.isascii()):
         return "weather"
     if _kw_hits(a.title, INCIDENT_KW) or any(k in a.title for k in INCIDENT_KW if not k.isascii()):
         return "incident"
     return "other"
+
+
+TONES = ("positive", "neutral", "negative")
+POSITIVE_KW = ["opens", "opened", "opening", "reopens", "reopened", "launches", "launched", "unveils", "unveiled", "celebrates",
+               "celebration", "festival", "award", "awards", "awarded", "wins", "winner", "winners", "champion", "champions", "medal",
+               "record-breaking", "success", "successful", "rescued", "reunited", "recovery", "recovers", "boost", "boosts", "new jobs",
+               "upgrade", "upgraded", "milestone", "volunteers", "donates", "donated", "scholarship", "breakthrough", "cheaper",
+               "price drop", "prices fall", "rate cut", "rates cut", "welcomes", "welcomed", "thriving", "first-ever", "hero", "heroes",
+               "kindness", "honoured", "honored", "praised", "makes history", "free entry",
+               "개장", "개통", "개관", "수상", "우승", "구조돼", "회복", "지원 확대", "인하", "축제", "선정", "흑자", "호조"]
+NEGATIVE_KW = ["cuts", "job cuts", "job losses", "layoffs", "redundancies", "redundancy", "closure", "closes", "shut", "shuts",
+               "collapse", "collapses", "liquidation", "receivership", "voluntary administration", "strike", "strikes", "scandal",
+               "fraud", "scam", "warning", "warnings", "crisis", "shortage", "shortages", "outbreak", "flooding", "evacuated",
+               "evacuate", "drowned", "sentenced", "jailed", "guilty", "lawsuit", "sued", "price hike", "fears",
+               "감원", "폐업", "파산", "파업", "논란", "의혹", "사기", "인상", "급락", "적자", "경보", "피해"]
+
+
+def heuristic_tone(a: Article) -> str:
+    """AI 없이: 제목 낱말로 논조를 추정한다. 좋은·나쁜 낱말이 함께 있으면 neutral (확신이 없으면 neutral)."""
+    t = a.title or ""
+    ko = lambda kws: any(k in t for k in kws if not k.isascii())
+    neg = _kw_hits(t, NEGATIVE_KW) or _kw_hits(t, INCIDENT_KW) or ko(NEGATIVE_KW) or ko(INCIDENT_KW)
+    pos = _kw_hits(t, POSITIVE_KW) or ko(POSITIVE_KW)
+    if pos and not neg:
+        return "positive"
+    if neg and not pos:
+        return "negative"
+    return "neutral"
 
 
 AKL_TOPICS = ("life", "health", "education", "safety", "property", "local")
@@ -399,6 +468,7 @@ def _heuristic_fill(a: Article, cfg: dict, region: str, now: datetime) -> None:
     a.category = heuristic_category(a, cfg) if region == "nz" else ""
     a.akl_topic = heuristic_akl_topic(a, cfg) if region == "nz" else ""
     a.kind = heuristic_kind(a)
+    a.tone = heuristic_tone(a)
 
 
 def _apply_row(a: Article, row: dict, cfg: dict, region: str, known_ids) -> None:
@@ -412,6 +482,8 @@ def _apply_row(a: Article, row: dict, cfg: dict, region: str, known_ids) -> None
     a.category = (cat if cat in CATEGORIES else heuristic_category(a, cfg)) if region == "nz" else (cat if cat in KR_CATEGORIES else "")
     kind = (row.get("kind") or "").lower()
     a.kind = kind if kind in KINDS else heuristic_kind(a)
+    tone = (row.get("tone") or "").lower()
+    a.tone = tone if tone in TONES else heuristic_tone(a)
     topic = (row.get("akl_topic") or "").lower()
     a.akl_topic = (topic if topic in AKL_TOPICS else heuristic_akl_topic(a, cfg)) if region == "nz" else ""
     a.radar_score = cap_radar(a, cfg, max(0, min(10, int(row.get("radar") or 0)))) if region == "nz" else 0
@@ -514,9 +586,11 @@ def _preselect(items: list[Article], limit: int, reserved_feeds: set[str] = froz
     return picked + extra
 
 
-def merge_same_story(items: list[Article], threshold: int, key_overlap: int = 0) -> list[Article]:
+def merge_same_story(items: list[Article], threshold: int, key_overlap: int = 0, places: re.Pattern | None = None) -> list[Article]:
     """AI 의 same_as 판단 + 제목 유사도로 같은 사건을 하나로 합친다. 대표는 점수·출처 수가 가장 높은 기사.
-    key_overlap > 0 이면 제목 핵심 단어가 그만큼 겹치는 기사도 같은 이슈로 본다(별도 이슈 묶기 호출을 쓰지 않을 때의 보강)."""
+    key_overlap > 0 이면 제목 핵심 단어가 그만큼 겹치는 기사도 같은 이슈로 본다(별도 이슈 묶기 호출을 쓰지 않을 때의 보강).
+    places(오클랜드 동네 이름 정규식)가 있으면 같은 동네의 사건사고 기사끼리 제목 핵심어 2개만 겹쳐도 합친다
+    (예: 'Police helicopter tracks woman after … property damage in Avondale' 과 'Woman charged … over Auckland property damage')."""
     from dedupe import _merge, similar
 
     parent = {id(a): id(a) for a in items}
@@ -545,7 +619,8 @@ def merge_same_story(items: list[Article], threshold: int, key_overlap: int = 0)
     for i, a in enumerate(items):
         for b in items[i + 1:]:
             if find(id(a)) != find(id(b)) and (similar(a.title, b.title, threshold)
-                                               or (key_overlap and len(_keys(a.title) & _keys(b.title)) >= key_overlap)):
+                                               or (key_overlap and len(_keys(a.title) & _keys(b.title)) >= key_overlap)
+                                               or (places is not None and same_place_incident(a, b, places))):
                 union(a, b)
 
     groups: dict[int, list[Article]] = defaultdict(list)
@@ -565,11 +640,11 @@ def merge_same_story(items: list[Article], threshold: int, key_overlap: int = 0)
     return reps
 
 
-def split_nz(by_section: dict[str, list[Article]], threshold: int, key_overlap: int = 0) -> None:
+def split_nz(by_section: dict[str, list[Article]], threshold: int, key_overlap: int = 0, places: re.Pattern | None = None) -> None:
     """뉴질랜드/오클랜드 후보를 합쳐 같은 사건을 하나로 묶고, 오클랜드 지역 소식은 오클랜드 탭으로,
     전국 소식은 뉴질랜드 탭으로 다시 나눈다. → 두 탭에 같은 소식이 겹치지 않는다."""
     pool = [*by_section.get("nz_national", []), *by_section.get("nz_auckland", [])]
-    reps = merge_same_story(pool, threshold, key_overlap)
+    reps = merge_same_story(pool, threshold, key_overlap, places)
     nat, akl = [], []
     for a in reps:
         a.section = "nz_auckland" if a.is_auckland else "nz_national"
@@ -626,6 +701,143 @@ def _keys(title: str) -> set[str]:
     en = {w[:5] for w in re.findall(r"[a-z]{4,}", t) if w not in STOPWORDS}
     ko = {w[:2] for w in re.findall(r"[가-힣]{2,}", t)}
     return en | ko
+
+
+# ── 같은 동네 사건 묶기 · 지난 브리핑과 겹치는 기사 거르기 ─────────────────
+
+GENERIC_PLACES = {"auckland", "auckland council", "auckland transport", "tāmaki makaurau", "eden park", "crl", "city rail link",
+                  "starship", "waitematā", "north shore", "manukau"}   # 너무 넓어 같은 사건 판단에 쓰지 않는 이름
+_PLACES_RE: dict[str, re.Pattern | None] = {}
+
+
+def akl_places(cfg: dict) -> re.Pattern | None:
+    """오클랜드 동네 이름 정규식 (대소문자 구분): config areas.suburbs·auckland_keywords
+    + 인구조사 지역(SA2) 이름(data_dir/census-akl.json 이 있으면, 'Avondale West (Auckland)' → 'Avondale')."""
+    data_dir = str(cfg.get("output", {}).get("data_dir", ""))
+    if data_dir in _PLACES_RE:
+        return _PLACES_RE[data_dir]
+    names = {str(n) for n in (cfg.get("areas", {}) or {}).get("suburbs", {}) or {}} | {str(n) for n in cfg.get("auckland_keywords", [])}
+    try:
+        census = json.loads((ROOT / data_dir / "census-akl.json").read_text(encoding="utf-8")) if data_dir else {}
+        for f in census.get("features", []):
+            n = re.sub(r"\s*\([^)]*\)\s*$", "", str((f.get("properties") or {}).get("n", "")))
+            n = re.sub(r"(\s+(North|South|East|West|Central|Inner|Outer|Upper|Lower))+$", "", n).strip()
+            if n and not re.search(r"[-0-9]|Inlet|Island|Oceanic|Water", n):
+                names.add(n)
+    except Exception as e:  # noqa: BLE001 — 없으면 config 목록만
+        log.debug("census places unavailable: %s", e)
+    names = sorted({n for n in names if len(n) >= 4 and n.lower() not in GENERIC_PLACES}, key=len, reverse=True)
+    rx = re.compile(r"(?<![A-Za-zāēīōū])(" + "|".join(re.escape(n) for n in names) + r")(?![A-Za-zāēīōū])") if names else None
+    _PLACES_RE[data_dir] = rx
+    return rx
+
+
+def same_place_incident(a: Article, b: Article, places: re.Pattern) -> bool:
+    """둘 다 사건사고이고, 제목·설명에 같은 오클랜드 동네가 나오며, 동네 이름 말고도 제목 핵심어가 2개 이상 겹치면 같은 사건."""
+    if a.kind != "incident" or b.kind != "incident":
+        return False
+    shared = set(places.findall(f"{a.title} {a.description}")) & set(places.findall(f"{b.title} {b.description}"))
+    if not shared:
+        return False
+    place_keys = set().union(*(_keys(p) for p in shared))
+    return len((_keys(a.title) - place_keys) & (_keys(b.title) - place_keys)) >= 2
+
+
+def load_recent(data_dir, today: str, cfg: dict) -> dict | None:
+    """지난 dedupe.recent_days 일(오늘 제외) 브리핑에 실린 뉴질랜드·오클랜드·이민 기사의 URL·제목.
+    같은 기사가 다음 날 다시 실리지 않게 select(recent=...) 에 넘긴다. 0 이면 끔."""
+    from datetime import date, timedelta
+    from pathlib import Path
+
+    from dedupe import normalize_title, normalize_url
+
+    days = int(cfg.get("dedupe", {}).get("recent_days", 3))
+    if days <= 0:
+        return None
+    nz = {k for k, s in cfg["sections"].items() if s.get("region") == "nz"}
+    urls, titles = set(), []
+    t = date.fromisoformat(today)
+    for back in range(1, days + 1):
+        try:
+            old = json.loads((Path(data_dir) / f"{(t - timedelta(days=back)).isoformat()}.json").read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            continue
+        for k, sec in (old.get("sections") or {}).items():
+            if k not in nz:
+                continue
+            for it in sec.get("items", []):
+                urls.update(normalize_url(x.get("url", "")) for x in it.get("sources", []) if x.get("url"))
+                title = it.get("original_title") or it.get("title_ko") or ""
+                if title:
+                    titles.append((normalize_title(title), _keys(title)))
+        for it in (old.get("extras") or {}).get("weather_alerts") or []:
+            urls.update(normalize_url(x.get("url", "")) for x in it.get("sources", []) if x.get("url"))
+    return {"urls": urls, "titles": titles} if urls or titles else None
+
+
+def recent_repeat(a: Article, recent: dict) -> bool:
+    """지난 브리핑에 이미 실린 기사인지: 같은 URL, 거의 같은 제목(어순 무시 80% 이상),
+    또는 제목 핵심어 4개 이상이 겹치고 짧은 쪽 핵심어의 80% 이상이 겹치면 True. 서로 다른 사고(지역·도로만 다른 제목)는 남긴다."""
+    from rapidfuzz import fuzz
+
+    from dedupe import normalize_title, normalize_url
+
+    if {normalize_url(x.url) for x in a.sources if x.url} & recent["urls"]:
+        return True
+    t, ka = normalize_title(a.title), _keys(a.title)
+    for pt, pk in recent["titles"]:
+        if fuzz.token_sort_ratio(t, pt) >= 80:
+            return True
+        n = len(ka & pk)
+        if n >= 4 and n >= 0.8 * min(len(ka), len(pk)):
+            return True
+    return False
+
+
+def ensure_good_news(chosen: dict[str, list[Article]], pools: dict[str, list[Article]], cfg: dict) -> None:
+    """탭마다 좋은 소식(tone=positive)을 good_news.min_per_tab 건까지 보장한다.
+    점수 good_news.min_score 이상인 좋은 소식을 같은 탭 후보에서 끌어올리고, 탭이 꽉 찼으면 그 탭에서 점수가 가장 낮은
+    좋은 소식 아닌 기사(중요도 8 미만, 섹션 최소 칸은 지킴)와 바꾼다. tabs 에 없는 섹션(예: 오클랜드 치안)은 건드리지 않는다."""
+    gn = cfg.get("good_news") or {}
+    want, min_score = int(gn.get("min_per_tab", 0)), int(gn.get("min_score", 4))
+    if want <= 0:
+        return
+    slots = cfg.get("slots") or {}
+    min_keep = int(slots.get("min_per_section", 2))
+    for keys in gn.get("tabs", []):
+        keys = [k for k in keys if k in chosen]
+        if not keys:
+            continue
+        have = sum(1 for k in keys for a in chosen[k] if a.tone == "positive")
+        if have >= want:
+            continue
+        group = next((g for g in slots.get("groups", []) if set(keys) <= set(g.get("sections", []))), None)
+        cap = int(group["total"]) if group and group.get("total") else None
+        group_keys = [k for k in (group["sections"] if group else keys) if k in chosen]
+        used = set().union(set(), *(_ids(a) for k in group_keys for a in chosen[k]))
+        cands = sorted(((a, k) for k in keys for a in pools.get(k, [])
+                        if a.tone == "positive" and a.score >= min_score and not a.junk and not (_ids(a) & used)),
+                       key=lambda x: (x[0].score, len(x[0].sources)), reverse=True)
+        added = []
+        for a, k in cands:
+            if have >= want:
+                break
+            if _ids(a) & used:
+                continue
+            if cap is not None and sum(len(chosen[g]) for g in group_keys) >= cap:
+                # 같은 섹션에서 바꾸면 그 섹션 칸 수는 그대로라 최소 칸 제한에 걸리지 않는다
+                victims = [(v.score, len(v.sources), vk, v) for vk in keys for v in chosen[vk]
+                           if v.tone != "positive" and v.score < 8 and len(chosen[vk]) + (vk == k) > min_keep]
+                if victims:
+                    _, _, vk, v = min(victims, key=lambda x: (x[0], x[1]))
+                    chosen[vk].remove(v)
+                    log.info("good news: '%s' (%s, %d점) → '%s' (%s, %d점)", v.title[:50], vk, v.score, a.title[:50], k, a.score)
+            chosen[k].append(a)
+            chosen[k].sort(key=lambda x: (x.score, len(x.sources)), reverse=True)
+            used |= _ids(a)
+            have += 1
+            added.append(k)
+        log.info("good news %s: %d건 (보충 %d)", "/".join(keys), have, len(added))
 
 
 def _apply_groups(items: list[Article], groups: list[dict], tab_key: str | None, min_shared: int = 2,
@@ -817,7 +1029,7 @@ def _ids(a: Article) -> set[str]:
     return {a.id, *a.merged_ids}
 
 
-def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = None) -> dict[str, list[Article]]:
+def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = None, recent: dict | None = None) -> dict[str, list[Article]]:
     global FAILED, MAX_PER_SOURCE, KIND_CAPS, KIND_EXEMPT
     FAILED = False
     div = cfg.get("diversity") or {}
@@ -827,6 +1039,18 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     now = now or datetime.now(timezone.utc)
     sections = cfg["sections"]
     articles = apply_exclusions(articles, cfg)  # 개인 사연·매물·광고성 기사 (키워드·출처)
+    nz_pools = {k for k, s in sections.items() if s.get("pool") and s["region"] == "nz"}
+    # 뉴질랜드·오클랜드 탭: 해외 기사(시드니·멜버른 사건 등)와 지난 며칠 브리핑에 이미 실린 기사는 채점 전에 뺀다
+    foreign = [a for a in articles if a.section in nz_pools and foreign_news(a, cfg)]
+    foreign_ids = {id(a) for a in foreign}
+    repeat = [a for a in articles if recent and a.section in nz_pools and id(a) not in foreign_ids and recent_repeat(a, recent)]
+    if foreign or repeat:
+        drop = {id(a) for a in foreign + repeat}
+        articles = [a for a in articles if id(a) not in drop]
+        if foreign:
+            log.info("dropped %d foreign story(ies) from NZ/Auckland (e.g. %s)", len(foreign), "; ".join(a.title[:40] for a in foreign[:3]))
+        if repeat:
+            log.info("dropped %d story(ies) already in recent briefs (e.g. %s)", len(repeat), "; ".join(a.title[:40] for a in repeat[:3]))
     by_section: dict[str, list[Article]] = defaultdict(list)
     for a in articles:
         by_section[a.section].append(a)
@@ -875,7 +1099,7 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     # 별도 이슈 묶기 호출이 없으면(기본) 제목 핵심 단어가 3개 이상 겹치는 기사도 같은 이슈로 합친다
     overlap = 0 if (llm is not None and cfg["llm"].get("regroup_call", False)) else 3
     if "nz_national" in sections and "nz_auckland" in sections:
-        split_nz(by_section, threshold, overlap)
+        split_nz(by_section, threshold, overlap, akl_places(cfg))
 
     # 이민 레이더: 이민 전용 피드 + 다른 NZ 섹션에서 이민 관련으로 분류된 기사
     flagged = [a for k in ("nz_national", "nz_auckland") for a in by_section.get(k, []) if a.is_immigration]
@@ -909,17 +1133,25 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
     slots = cfg.get("slots") or {}
     slot_groups = [g for g in slots.get("groups", []) if g.get("sections")]
     slot_of = {k for g in slot_groups for k in g["sections"]}
+    # 날씨 특보 섹션(weather: true)이 있으면 날씨 기사는 뉴스 목록 대신 그 섹션으로 → 화면의 날씨 카드에 한 줄로
+    weather_routed = any(s.get("weather") for s in sections.values())
+    pools: dict[str, list[Article]] = {}   # 섹션별 후보 (좋은 소식 보충용)
     kr_used: list[Article] = []  # 한국: 같은 기사가 여러 카테고리(예: 경제·정치)에 나오지 않게, 앞 카테고리 우선
     for key, sec in sections.items():
         if key == "nz_immigration" or sec.get("pool"):
             continue
-        if sec.get("from"):  # 뉴질랜드 사회·교육·경제·정치 / 오클랜드 생활·의료·교육·치안·부동산: 묶음에서 분류별로
+        if sec.get("weather"):
+            items = [a for k in ("nz_national", "nz_auckland") for a in by_section.get(k, []) if a.kind == "weather"]
+        elif sec.get("from"):  # 뉴질랜드 사회·교육·경제·정치 / 오클랜드 생활·의료·교육·치안·부동산: 묶음에서 분류별로
             want = sec.get("category") or sec.get("topic")
             items = [a for a in by_section.get(sec["from"], []) if section_topic(a, sec["from"], cfg) == want]
+            if weather_routed and sec["from"] in nz_pools:
+                items = [a for a in items if a.kind != "weather"]
         else:
             items = by_section[key]
-        if sec.get("from") in ("nz_national", "nz_auckland"):
+        if sec.get("from") in ("nz_national", "nz_auckland") or sec.get("weather"):
             items = [a for a in items if not (_ids(a) & in_radar)]
+        pools[key] = items
         if sec["region"] == "kr":
             used_ids = set().union(*(_ids(x) for x in kr_used)) if kr_used else set()
             items = [a for a in items if not (_ids(a) & used_ids)
@@ -940,6 +1172,7 @@ def select(articles: list[Article], cfg: dict, llm=None, now: datetime | None = 
         for k in keys:
             chosen[k] = chosen[k][:alloc[k]]
         log.info("slots %s: %s (total %d)", "/".join(keys), " ".join(f"{k.split('_', 1)[1]}={alloc[k]}" for k in keys), sum(alloc.values()))
+    ensure_good_news(chosen, pools, cfg)
     # 묶음 섹션(nz_national)은 출력하지 않지만, 로그·점검용으로 카테고리 섹션들의 합을 담아 둔다
     for key, sec in sections.items():
         if sec.get("pool"):

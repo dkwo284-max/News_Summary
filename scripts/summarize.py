@@ -154,6 +154,8 @@ def _item_dict(a: Article, *, title_ko: str, summary: list[str], why: str, tags:
         item["figure"] = {"v": num, "l": clamp_line(label, 20)}
     if a.radar_score:
         item["radar"] = int(a.radar_score)  # 이민 레이더 관련도 (중요 알림 판단용)
+    if a.tone in ("positive", "neutral", "negative"):
+        item["tone"] = a.tone  # 논조: positive 면 화면에 '좋은 소식' 표시
     # 영어판(English 화면): 화면이 xxx_en 을 xxx 대신 쓴다
     en = en or {}
     t_en = str(en.get("title") or "").strip()

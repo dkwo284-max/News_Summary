@@ -38,6 +38,7 @@ def to_article(it: dict, section: str) -> Article:
                 published=pub, description=desc, extra_sources=[Source(s.get("name", ""), s.get("url", "")) for s in srcs[1:]])
     a.score = float(it.get("importance", 1))
     a.radar_score = int(it.get("radar", 0))
+    a.tone = it.get("tone", "")   # 다시 요약해도 '좋은 소식' 표시가 남게
     return a
 
 

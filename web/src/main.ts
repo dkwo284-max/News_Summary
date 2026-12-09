@@ -205,13 +205,18 @@ function renderHeader(): void {
   if (btc) extras.append(h("span", { class: "pill", title: `1 BTC = $${btc.toLocaleString("en-US")}` }, "BTC ", h("strong", {}, `$${(btc / 1000).toFixed(1)}k`)));
   const lw = useLive ? live!.weather : null;
   const w = brief.extras?.auckland_weather;
+  // 오클랜드 기상 특보가 있으면 날씨 칸 아이콘을 ⚠️ 로 (다른 지역 특보는 홈 날씨 카드에만)
+  const aklAlerts = (brief.extras?.weather_alerts ?? []).filter((x) => x.auckland);
+  const wxIcon = aklAlerts.length ? "⚠️ " : "🌤 ";
+  const wxWarn = aklAlerts.length ? ` · 기상 특보: ${aklAlerts.map((x) => x.title_ko).join(" / ")}` : "";
+  const wxCls = `pill wxp${aklAlerts.length ? " wx-warn" : ""}`;
   if (lw) {
     const rain = lw.rain != null ? ` · 강수 ${lw.rain}%` : "";
     const uv = lw.uvNow ?? lw.uv ?? w?.uv;
-    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 지금 ${lw.now}° (${lw.min}°~${lw.max}°) ${lw.desc}${rain}${lw.uvNow != null ? ` · 지금 자외선 ${Math.round(lw.uvNow)}${lw.uv != null ? ` (오늘 최고 ${Math.round(lw.uv)})` : ""}` : uvTitle(uv)}` }, "🌤 ", h("strong", {}, `${lw.now}°`), ` ${lw.desc}${lw.rain != null ? ` · ☂${lw.rain}%` : ""}`, uvPill(h, uv)));
+    extras.prepend(h("span", { class: wxCls, title: `오클랜드 지금 ${lw.now}° (${lw.min}°~${lw.max}°) ${lw.desc}${rain}${lw.uvNow != null ? ` · 지금 자외선 ${Math.round(lw.uvNow)}${lw.uv != null ? ` (오늘 최고 ${Math.round(lw.uv)})` : ""}` : uvTitle(uv)}${wxWarn}` }, wxIcon, h("strong", {}, `${lw.now}°`), ` ${lw.desc}${lw.rain != null ? ` · ☂${lw.rain}%` : ""}`, uvPill(h, uv)));
   } else if (w) {
     const rain = w.rain_chance != null ? ` · 강수 ${w.rain_chance}%` : "";
-    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 ${w.min}°~${w.max}° ${w.desc}${rain}${uvTitle(w.uv)}` }, "🌤 ", h("strong", {}, `${w.min}~${w.max}°`), ` ${w.desc}${w.rain_chance != null ? ` · ☂${w.rain_chance}%` : ""}`, uvPill(h, w.uv)));
+    extras.prepend(h("span", { class: wxCls, title: `오클랜드 ${w.min}°~${w.max}° ${w.desc}${rain}${uvTitle(w.uv)}${wxWarn}` }, wxIcon, h("strong", {}, `${w.min}~${w.max}°`), ` ${w.desc}${w.rain_chance != null ? ` · ☂${w.rain_chance}%` : ""}`, uvPill(h, w.uv)));
   }
   const vp = headerPill(h);
   if (vp) extras.append(vp);
@@ -298,6 +303,7 @@ function card(item: Item, region: "kr" | "nz", sectionLabel?: string): HTMLEleme
   const title = h("h3", { class: "card-title" }, item.title_ko);
   const meta = h("div", { class: "card-meta" });
   if (sectionLabel) meta.append(h("span", { class: "sec-label" }, sectionLabel));
+  if (region === "nz" && item.tone === "positive") meta.append(h("span", { class: "good", title: "개장·개통·성과·지원 확대처럼 반가운 소식" }, "🌱 좋은 소식"));
   if (item.importance >= 8) meta.append(h("span", { class: "hot", title: `중요도 ${item.importance}/10` }, `중요 ${item.importance}`));
   if (item.sources.length >= 2) meta.append(h("span", { class: "press", title: item.sources.map((s) => s.name).join(", ") }, `📰 ${item.sources.length}곳 보도`));
   const near = mentions(item, [...watch.suburbs, ...watch.schools]);

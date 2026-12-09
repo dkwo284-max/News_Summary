@@ -20,6 +20,18 @@ export interface Item {
   changed?: string; // 지난 보도와 달라진 점
   figure?: { v: string; l: string }; // 오늘의 숫자: 기사 핵심 수치와 그 뜻
   carried_from?: string; // 그날 새 소식이 없어 최근 브리핑에서 이어 온 기사
+  tone?: "positive" | "neutral" | "negative"; // AI 논조 — positive 면 '좋은 소식' 표시 (2026-12-09~)
+}
+
+/** 날씨 특보: 뉴스 목록 대신 날씨 카드에 한 줄 (2026-12-09~). auckland = 오클랜드 지역 특보 */
+export interface WeatherAlert {
+  id?: string;
+  title_ko: string;
+  summary_ko?: string[];
+  sources: Source[];
+  original_title?: string;
+  published_at?: string | null;
+  auckland?: boolean;
 }
 
 export interface Section {
@@ -61,6 +73,7 @@ export interface Brief {
       max: number; min: number; desc: string; code?: number; rain_chance?: number; uv?: number | null; wind?: number | null; rain_hours?: number[];
       days?: { date: string; max: number; min: number; code: number; desc: string; rain_chance?: number | null; uv?: number | null; wind?: number | null; uv_hours?: (number | null)[] }[];
     } | null;
+    weather_alerts?: WeatherAlert[];
     processing_times?: { updated_at: string; items: ProcessingItem[] };
     living_costs?: LivingCosts;
     usd_krw?: number | null;

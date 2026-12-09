@@ -24,6 +24,14 @@
             "min": { "type": "number" },
             "desc": { "type": "string" }
           }
+        },
+        "weather_alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["title_ko", "sources"],
+            "properties": { "title_ko": { "type": "string" }, "sources": { "type": "array" } }
+          }
         }
       }
     },
@@ -74,7 +82,8 @@
           }
         },
         "original_title": { "type": "string" },
-        "published_at": { "type": ["string", "null"] }
+        "published_at": { "type": ["string", "null"] },
+        "tone": { "enum": ["positive", "neutral", "negative"] }
       }
     }
   }

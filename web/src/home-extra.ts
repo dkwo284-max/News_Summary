@@ -2,7 +2,7 @@
 // 주제 흐름 히트맵 · 3분 읽기. 모두 이미 만들어진 브리핑·데이터 파일만 읽는다 (AI 요청 없음).
 import { loadIncidents, pinned, placeLabel } from "./crimemap";
 import { km, loadGP } from "./gpmap";
-import type { Brief, Item, SectionKey } from "./types";
+import type { Brief, Item, SectionKey, WeatherAlert } from "./types";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 export interface Row { it: Item; key: SectionKey; tab: string }
@@ -94,9 +94,23 @@ function nzNow(): { date: string; hour: number } {
 }
 const H0 = 6, H1 = 20; // 시간대 그래프 범위(6~20시) — 그 밖은 자외선이 거의 0
 
+/** 기상 특보 한 줄: 뉴스 목록 대신 날씨 카드에. 오클랜드 특보가 먼저, 나머지는 '외 N건'을 눌러 펼친다. */
+export function weatherAlerts(h: H, list: WeatherAlert[]): HTMLElement | null {
+  const items = [...list].filter((x) => x.title_ko && x.sources?.length).sort((x, y) => Number(!!y.auckland) - Number(!!x.auckland));
+  if (!items.length) return null;
+  const line = (x: WeatherAlert) => h("span", { class: "wxa-line" }, h("b", {}, x.auckland ? "오클랜드 특보" : "기상 특보"), " ",
+    h("a", { href: safe(x.sources[0].url), target: "_blank", rel: "noopener noreferrer", title: (x.summary_ko ?? []).join(" ") }, `${x.title_ko} ↗`));
+  const [first, ...rest] = items;
+  if (!rest.length) return h("div", { class: `wxa${first.auckland ? " akl" : ""}`, role: "note" }, h("span", { class: "wxa-i", "aria-hidden": "true" }, "⚠️"), line(first));
+  return h("div", { class: `wxa${first.auckland ? " akl" : ""}`, role: "note" }, h("span", { class: "wxa-i", "aria-hidden": "true" }, "⚠️"),
+    h("details", { class: "wxa-more" }, h("summary", {}, line(first), h("span", { class: "wxa-n" }, ` 외 ${rest.length}건 ▾`)),
+      ...rest.map((x) => h("p", {}, line(x)))));
+}
+
 export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): HTMLElement | null {
   const w = brief.extras?.auckland_weather;
-  if (!w?.days?.length) return null;
+  const alerts = weatherAlerts(h, brief.extras?.weather_alerts ?? []);
+  if (!w?.days?.length) return alerts ? card(h, "hm-wx", "🌤 오클랜드 주간 날씨", alerts) : null;
   const days = w.days;
   const lo = Math.min(...days.map((d) => d.min)), hi = Math.max(...days.map((d) => d.max)), span = Math.max(1, hi - lo);
   const dow = (d: string) => "일월화수목금토"[new Date(d + "T00:00:00").getDay()];
@@ -185,7 +199,7 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
   const onLive = () => { if (!panel.isConnected) { window.removeEventListener("db:live", onLive); return; } if (!sel) nowView(); };
   window.addEventListener("db:live", onLive);
 
-  return card(h, "hm-wx", "🌤 오클랜드 주간 날씨", strip, panel,
+  return card(h, "hm-wx", "🌤 오클랜드 주간 날씨", alerts, strip, panel,
     h("ul", { class: "wx-chips" }, ...chips.map((c) => h("li", {}, c))),
     h("p", { class: "board-note" }, "막대는 최저~최고 기온, 아래 숫자는 강수 확률과 그날 최고 자외선(UV)이에요. 요일을 누르면 시간대별 자외선이 나와요. 출처: Open-Meteo."));
 }

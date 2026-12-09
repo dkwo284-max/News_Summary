@@ -2162,5 +2162,10 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "모기지 금리 없음": "Mortgage rates",
 "재무부 전망 없음": "Treasury forecasts",
 "재무부 전망 표 형식이 바뀜": "Treasury forecast table (format changed)",
+"🌱 좋은 소식": "🌱 Good news",
+"개장·개통·성과·지원 확대처럼 반가운 소식": "Welcome news: openings, achievements, expanded support",
+"오클랜드 특보": "Auckland alert",
+"기상 특보": "Weather alert",
+"외 {n}건 ▾": "+{n} more ▾",
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

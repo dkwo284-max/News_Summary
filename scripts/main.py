@@ -67,6 +67,25 @@ def build_alerts(sections: dict, extras: dict, cfg: dict) -> list[dict]:
     return alerts
 
 
+WEATHER_ALERT_KEYS = ("id", "title_ko", "title_en", "summary_ko", "summary_en", "sources", "original_title", "published_at")
+
+
+def pop_hidden(sections: dict, cfg: dict, chosen: dict | None = None) -> list[dict]:
+    """hidden: true 섹션(날씨 특보)을 브리핑 섹션에서 빼고, 날씨 카드에 붙일 항목 목록으로 돌려준다.
+    auckland: 오클랜드 지역 특보인지 (화면 위 '오클랜드 날씨' 칸의 ⚠️ 표시는 오클랜드 특보만)."""
+    out: list[dict] = []
+    for key, sec in cfg["sections"].items():
+        if not sec.get("hidden"):
+            continue
+        akl = {a.id for a in (chosen or {}).get(key, []) if a.is_auckland}
+        for it in (sections.pop(key, None) or {}).get("items", []):
+            if it.get("sources"):
+                out.append({**{k: it[k] for k in WEATHER_ALERT_KEYS if it.get(k)}, "auckland": it["id"] in akl})
+    if out:
+        log.info("weather alerts → weather card: %s", "; ".join(x["title_ko"][:40] for x in out))
+    return out
+
+
 def carry_over(sections: dict, cfg: dict, data_dir: Path, today: str, max_items: int = 2) -> None:
     """carry_days 가 있는 섹션(오클랜드 의료·교육·치안·부동산)이 비면 최근 브리핑의 같은 섹션 기사를 '지난 소식'으로 채운다."""
     from datetime import date, timedelta
@@ -358,13 +377,17 @@ def main(argv: list[str] | None = None) -> int:
         if ai_left is not None:  # 오늘 남은 몫을 넘지 않게 (핵심 선별·요약이 앞에 있어 모자라면 뒤의 인사이트가 먼저 빠짐)
             llm.max_requests = min(llm.max_requests, max(ai_left, 0))
 
-    from rank import select
-    chosen = select(articles, cfg, llm, now_utc)
+    from rank import load_recent, select
+    # 지난 며칠 브리핑에 이미 실린 뉴질랜드·오클랜드 기사는 다시 싣지 않는다 (실제 실행만 — 테스트 기사 묶음은 제외)
+    recent = load_recent(data_dir, today, cfg) if args.fixtures is None else None
+    chosen = select(articles, cfg, llm, now_utc, recent=recent)
 
     from summarize import attach_excerpts, summarize_all
     if llm is not None and args.fixtures is None:
         attach_excerpts(chosen, cfg)
     sections = summarize_all(chosen, cfg, llm)
+    # 숨김 섹션(날씨 특보)은 뉴스 목록이 아니라 날씨 카드 한 줄로: 섹션에서 빼서 extras 로 옮긴다
+    weather_alerts = pop_hidden(sections, cfg, chosen)
     # 품질 점검: 응답은 왔지만 한국어가 아니거나 요약이 빈약한 지역은 한 번만 다시 요약한다 (하루 1회 상한은 실행당 1회로 지킨다)
     import quality as _quality
     qrep = _quality.check(sections, cfg)
@@ -474,6 +497,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception as e:  # noqa: BLE001
             log.warning("living costs failed: %s", e)
 
+    extras["weather_alerts"] = weather_alerts
     # AI 가 있었는데 요약·선별이 실패해 원문·휴리스틱으로 나간 섹션이 있으면 '품질 저하' 표시 → 화면 안내 + 같은 날 자동 재시도
     import rank as _rank
     failed_secs = [k for k, sec in sections.items() if sec.get("error")]

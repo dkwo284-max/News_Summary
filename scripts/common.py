@@ -70,6 +70,7 @@ class Article:
     category: str = ""          # 뉴질랜드 전국 기사 분류: society | education | economy | politics
     kind: str = ""              # 기사 성격: incident(사건사고·범죄) | weather(날씨·기상 특보) | other — 한 섹션 쏠림 제한용
     akl_topic: str = ""         # 오클랜드 기사 주제: life | health | education | safety | property | local(동네: 시의회·교통 변경·행사·커뮤니티)
+    tone: str = ""              # 기사 논조: positive(좋은 소식) | neutral | negative — 탭마다 좋은 소식 칸 보장·'좋은 소식' 표시용
     # transient: article body excerpt used only as summary input, never written out
     excerpt: str = ""
 
