@@ -2176,5 +2176,14 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "좋은 소식 {n}%": "good news {n}%",
 "생활 주제 {n}/{n}": "everyday topics {n}/{n}",
 "8점 이상인데 빠짐 {n}건": "{n} high scorers (8+) left out",
+"🚘 많이 팔리는 차 TOP 10 · 테슬라": "🚘 Top 10 best-sellers · Tesla",
+"막대는 올해 누적 대수": "bars show registrations so far this year",
+"가격은 등록비 등 별도(ORC)가 대부분": "most prices exclude on-road costs (ORC)",
+"테슬라 나머지 차종": "Other Tesla models",
+"읽는 법과 출처": "How to read & sources",
+"등록 대수 없음": "No registration figure",
+"⏳ 대기": "⏳ Wait",
+"시장 합계": "Market totals",
+"조사일": "Researched",
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

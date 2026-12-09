@@ -211,8 +211,77 @@ function trustSection(h: H): HTMLElement {
     h("ul", {}, ...L.map(([t, d, u]) => h("li", {}, ext(h, u, t), h("span", { class: "guide-desc" }, d)))));
 }
 
-export function carSection(h: H, data: CarData | null, homes: { s: string; at: LL }[]): HTMLElement {
+// 많이 팔리는 차 TOP 10 + 테슬라 전 차종: 업계 보도(MIA 집계)·브랜드 가격·대기 발표를 출처·날짜와 함께 손으로 모은 자료 (car_market.json)
+type KE = { ko: string; en: string };
+interface MarketCar {
+  rank?: number; make: string; model: string; type: KE; ytd: number | null; nov: number | null; tesla?: boolean; ytd_note?: KE; nov_note?: KE;
+  price: { from: number | null; to: number | null; basis: KE; src: string; url: string; weak?: boolean };
+  wait: { level: string; ko: string; en: string; src: string; url: string; date: string };
+}
+export interface CarMarket {
+  updated: string; period: KE;
+  market: { ytd: number; ytd_change: number; month: string; month_total: number; month_change: number; plugin_ytd: number; src: { n: string; u: string }[] };
+  models: MarketCar[]; tesla_extra: MarketCar[]; tesla_note: KE; tesla_src: { n: string; u: string }; notes: KE;
+}
+let mcache: CarMarket | null = null;
+export async function loadMarket(): Promise<CarMarket | null> {
+  if (mcache) return mcache;
+  try {
+    const r = await fetch("data/car_market.json", { cache: "no-cache" });
+    if (r.ok) mcache = (await r.json()) as CarMarket;
+  } catch { /* 오프라인 */ }
+  return mcache;
+}
+const isEN = (): boolean => !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
+const tx = (v?: KE) => (v ? (isEN() ? v.en : v.ko) : "");
+const n0 = (v: number) => v.toLocaleString("en-NZ");
+const usd = (v: number) => "$" + n0(v);
+const pct = (v: number) => (v >= 0 ? "+" : "") + v + "%";
+const monthEN = (mo: number) => ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][mo - 1] ?? String(mo);
+
+function marketSection(h: H, m: CarMarket): HTMLElement {
+  const max = Math.max(...m.models.map((c) => c.ytd ?? 0), 1);
+  const mo = Number(m.market.month.slice(5));
+  const top = m.models[0];
+  const sec = h("section", { class: "hood-card car-mkt" },
+    h("h2", {}, "🚘 많이 팔리는 차 TOP 10 · 테슬라"),
+    h("p", { class: "car-mkt-lead" }, isEN()
+      ? `${top.make} ${top.model} leads · ${n0(m.market.ytd)} registered this year (${pct(m.market.ytd_change)}) · ${monthEN(mo)} ${n0(m.market.month_total)} · plug-in ${n0(m.market.plugin_ytd)}`
+      : `${top.make} ${top.model} 올해 1위 · 올해 ${n0(m.market.ytd)}대 등록 (${pct(m.market.ytd_change)}) · ${mo}월 ${n0(m.market.month_total)}대 · 전기·PHEV ${n0(m.market.plugin_ytd)}대`));
+  const row = (c: MarketCar) => {
+    const w = c.wait, p = c.price;
+    const price = p.from == null ? "–" : usd(p.from) + (p.to ? "–" + n0(p.to) : "~");
+    const lvl = w.level === "long" ? "long" : w.level === "short" ? "short" : "none";
+    return h("li", { class: "car-row" + (c.tesla ? " tesla" : "") },
+      h("span", { class: "car-rk" }, c.rank ? String(c.rank) : "·"),
+      h("div", { class: "car-main" },
+        h("div", { class: "car-name" }, h("strong", {}, `${c.make} ${c.model}`), " ", h("span", { class: "car-type" }, tx(c.type)), c.tesla ? h("span", { class: "car-tag" }, "Tesla") : null),
+        c.ytd != null
+          ? h("div", { class: "car-bar" }, h("i", { style: `width:${((c.ytd / max) * 100).toFixed(1)}%` }), h("span", {}, n0(c.ytd)))
+          : h("div", { class: "car-na" }, tx(c.ytd_note) || "등록 대수 없음"),
+        h("div", { class: "car-facts" },
+          h("span", {}, h("b", {}, price), " ", p.src ? ext(h, safe(p.url) || "#", p.src + (p.weak ? (isEN() ? " · indicative" : " · 참고용") : "")) : null),
+          c.nov != null ? h("span", {}, isEN() ? `${monthEN(mo)} ${n0(c.nov)}` : `${mo}월 ${n0(c.nov)}대`) : null),
+        h("p", { class: "car-basis" }, tx(p.basis), c.ytd_note && c.ytd != null ? " · " + tx(c.ytd_note) : "", c.nov_note ? " · " + tx(c.nov_note) : ""),
+        h("p", { class: "car-wait " + lvl }, h("span", { class: "car-wl" }, "⏳ 대기"), " ", tx(w),
+          w.url && safe(w.url) ? h("span", { class: "car-ws" }, " ", ext(h, safe(w.url), w.src + (w.date ? " " + w.date.replace("-", ".") : ""))) : null)));
+  };
+  sec.append(
+    h("p", { class: "board-note" }, tx(m.period), " · ", "막대는 올해 누적 대수", " · ", "가격은 등록비 등 별도(ORC)가 대부분"),
+    h("ol", { class: "car-list" }, ...m.models.map(row)),
+    h("h3", {}, "테슬라 나머지 차종"),
+    h("ol", { class: "car-list" }, ...m.tesla_extra.map(row)),
+    h("p", { class: "board-note" }, tx(m.tesla_note), " ", ext(h, safe(m.tesla_src.u), m.tesla_src.n)),
+    h("details", { class: "guide" }, h("summary", {}, "읽는 법과 출처"),
+      h("p", {}, tx(m.notes)),
+      h("p", { class: "board-note" }, "시장 합계", ": ", ...m.market.src.flatMap((s, i) => [i ? " · " : "", ext(h, safe(s.u), s.n)])),
+      h("p", { class: "board-note" }, "조사일", " ", m.updated)));
+  return sec;
+}
+
+export function carSection(h: H, data: CarData | null, homes: { s: string; at: LL }[], market?: CarMarket | null): HTMLElement {
   const root = h("div", { class: "car-root" });
+  if (market?.models?.length) root.append(marketSection(h, market));
   if (data) root.append(koreanSection(h, data, homes), shopSection(h, data, homes));
   else root.append(h("section", { class: "hood-card" }, h("h2", {}, "🔧 정비소 지도"), h("p", { class: "muted" }, "정비소 데이터는 다음 달 갱신 작업 뒤 표시됩니다.")));
   root.append(insuranceSection(h), accidentSection(h), trustSection(h));

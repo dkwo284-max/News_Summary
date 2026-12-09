@@ -695,9 +695,9 @@ function renderMain(): void {
       const slot = h("div", {}, h("p", { class: "muted" }, "불러오는 중…"));
       main.append(slot);
       void Promise.all([import("./carmap"), loadGP()]).then(async ([m, gp]) => {
-        const data = await m.loadCar();
+        const [data, market] = await Promise.all([m.loadCar(), m.loadMarket()]);
         const homes = watch.suburbs.filter((x) => gp?.suburbs[x]).map((x) => ({ s: x, at: gp!.suburbs[x] as [number, number] }));
-        if (slot.isConnected) slot.replaceChildren(m.carSection(h, data, homes));
+        if (slot.isConnected) slot.replaceChildren(m.carSection(h, data, homes, market));
       });
       return;
     }

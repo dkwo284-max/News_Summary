@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-10",
+  "period": { "ko": "2026년 1~11월 신차 등록", "en": "New-vehicle registrations, Jan–Nov 2026" },
+  "market": {
+    "ytd": 141054, "ytd_change": 9.7, "month": "2026-11", "month_total": 13763, "month_change": 1.5, "plugin_ytd": 32426,
+    "src": [
+      { "n": "Driven (MIA 집계)", "u": "https://www.drivencarguide.co.nz/news/new-zealand-new-vehicle-sales-november-cautious-fleet-purchasing-putting-the-brakes-on-growth/" },
+      { "n": "Autotrader NZ", "u": "https://autotrader.co.nz/news/november-2026-new-vehicle-registrations" },
+      { "n": "Autotrader NZ (플러그인)", "u": "https://autotrader.co.nz/news/2026-new-zealand-biggest-year-plug-in-cars" }
+    ]
+  },
+  "models": [
+    { "rank": 1, "make": "Ford", "model": "Ranger", "type": { "ko": "유트(픽업)", "en": "Ute" }, "ytd": 8864, "nov": 999,
+      "nov_note": { "ko": "Autotrader·AfMA는 1,000대", "en": "Autotrader/AfMA say 1,000" },
+      "price": { "from": 54990, "to": null, "basis": { "ko": "XL 싱글캡 섀시 · 등록비 등 별도", "en": "XL single-cab chassis · plus on-road costs" }, "src": "Driven", "url": "https://www.drivencarguide.co.nz/news/ford-new-zealand-reveals-ranger-pricing-for-2026/" },
+      "wait": { "level": "none", "ko": "NZ 공식 발표 없음. 호주 참고치 약 1~4개월(V6·랩터 등급이 더 김).", "en": "No NZ figure published. Australian guide about 1–4 months (V6 and Raptor take longest).", "src": "호주 대기 지수", "url": "https://www.bookatestdrive.com.au/delivery-wait-index", "date": "2026-10" } },
+    { "rank": 2, "make": "Toyota", "model": "RAV4", "type": { "ko": "SUV · 하이브리드·PHEV", "en": "SUV · hybrid/PHEV" }, "ytd": 8039, "nov": 1265,
+      "ytd_note": { "ko": "Autofile·Canstar는 8,038대", "en": "Autofile/Canstar say 8,038" },
+      "price": { "from": 49990, "to": 66990, "basis": { "ko": "GX 하이브리드 FWD ~ GR Sport PHEV · 출처에 따라 $1,000 높게 표시", "en": "GX Hybrid FWD to GR Sport PHEV · some sources list $1,000 higher" }, "src": "CarExpert NZ", "url": "https://www.carexpert.co.nz/toyota/rav4/2026/price-and-specs" },
+      "wait": { "level": "long", "ko": "일반 하이브리드는 지금 주문하면 2027년 1분기 이후 인도(Toyota NZ 관계자). PHEV는 더 짧음.", "en": "Regular hybrid ordered now arrives Q1 2027 at the earliest (Toyota NZ). PHEV is shorter.", "src": "CarExpert NZ", "url": "https://www.carexpert.co.nz/car-news/toyota-rav4-hybrid-sold-out-in-nz-until-2027", "date": "2026-07" } },
+    { "rank": 3, "make": "Toyota", "model": "Hilux", "type": { "ko": "유트(픽업)", "en": "Ute" }, "ytd": 7443, "nov": 589,
+      "price": { "from": 49990, "to": 63990, "basis": { "ko": "SR 프리러너 2WD 더블캡 ~ 어드벤처 하이브리드 4WD · 가격 비교 사이트 값이라 참고용", "en": "SR PreRunner 2WD double cab to Adventure Hybrid 4WD · price-comparison site, indicative" }, "src": "Openboot (2026.4)", "url": "https://openboot.co.nz/brands/toyota", "weak": true },
+      "wait": { "level": "none", "ko": "새 세대가 2026년 상반기 출시. NZ 대기기간 발표 없음.", "en": "New generation launched in H1 2026. No NZ wait published.", "src": "Toyota NZ", "url": "https://www.toyota.co.nz/about-toyota/toyota-news/2026/january/toyota-ends-year-on-a-high-with-no.-1-selling-car-and-a-wave-of-new-models/", "date": "2026-01" } },
+    { "rank": 4, "make": "Toyota", "model": "Corolla Cross", "type": { "ko": "소형 SUV · 하이브리드", "en": "Small SUV · hybrid" }, "ytd": 5037, "nov": 680,
+      "price": { "from": 44990, "to": 54990, "basis": { "ko": "GX ~ GR Sport · 등록비 등 별도", "en": "GX to GR Sport · plus on-road costs" }, "src": "CarExpert NZ", "url": "https://www.carexpert.co.nz/toyota/corolla-cross/2026" },
+      "wait": { "level": "none", "ko": "NZ 대기기간 발표 없음. 신형 초기 주문분 인도 시작.", "en": "No NZ wait published. Early orders of the update are being delivered.", "src": "Toyota NZ", "url": "https://www.toyota.co.nz/about-toyota/toyota-news/2026/january/toyota-ends-year-on-a-high-with-no.-1-selling-car-and-a-wave-of-new-models/", "date": "2026-01" } },
+    { "rank": 5, "make": "Mitsubishi", "model": "Outlander", "type": { "ko": "SUV · 휘발유·PHEV", "en": "SUV · petrol/PHEV" }, "ytd": 4121, "nov": null,
+      "ytd_note": { "ko": "Canstar(NZTA)는 4,111대", "en": "Canstar (NZTA) says 4,111" },
+      "price": { "from": 71490, "to": 91590, "basis": { "ko": "제조사 권장가(CarExpert). 딜러의 2026년식 재고는 $62,990부터(등록비 포함) 보여 차이가 커요", "en": "Maker list price (CarExpert). Dealer 2026 stock shows from $62,990 drive-away, a big gap" }, "src": "CarExpert NZ", "url": "https://www.carexpert.co.nz/mitsubishi/outlander/2026", "weak": true },
+      "wait": { "level": "none", "ko": "NZ 발표 없음. 호주 참고치 즉시~2개월. 딜러 재고 차량은 바로 가능.", "en": "No NZ figure. Australian guide immediate to 2 months. Dealer stock is available now.", "src": "호주 대기 지수", "url": "https://www.bookatestdrive.com.au/delivery-wait-index", "date": "2026-10" } },
+    { "rank": 6, "make": "Mitsubishi", "model": "ASX", "type": { "ko": "소형 SUV", "en": "Small SUV" }, "ytd": 3827, "nov": 384,
+      "ytd_note": { "ko": "Canstar(NZTA)는 3,832대", "en": "Canstar (NZTA) says 3,832" },
+      "price": { "from": 32990, "to": null, "basis": { "ko": "블랙 에디션 딜러 표시가 · 등록비 포함 여부가 딜러마다 달라요", "en": "Black Edition dealer price · on-road costs vary by dealer" }, "src": "Morrison Mitsubishi", "url": "https://www.morrisonmitsubishi.co.nz/stock/list-all", "weak": true },
+      "wait": { "level": "none", "ko": "NZ 발표 없음. 딜러 재고 차량이 있음.", "en": "No NZ figure. Dealers hold stock.", "src": "", "url": "", "date": "" } },
+    { "rank": 7, "make": "Mitsubishi", "model": "Triton", "type": { "ko": "유트(픽업)", "en": "Ute" }, "ytd": 3380, "nov": 184,
+      "price": { "from": 38690, "to": null, "basis": { "ko": "GLX 권장가 · 등록비 등 별도", "en": "GLX RRP · plus on-road costs" }, "src": "Ingham Mitsubishi", "url": "https://www.inghamdriven.nz/mitsubishi/model/9/4197/next-generation-triton" },
+      "wait": { "level": "none", "ko": "NZ 발표 없음.", "en": "No NZ figure published.", "src": "", "url": "", "date": "" } },
+    { "rank": 8, "make": "Tesla", "model": "Model Y", "type": { "ko": "SUV · 전기차", "en": "SUV · EV" }, "ytd": 3127, "nov": 75, "tesla": true,
+      "price": { "from": 67900, "to": 95900, "basis": { "ko": "프리미엄 RWD ~ 퍼포먼스(최근 $100,900에서 인하) · 롱레인지 AWD $77,900 · 등록비 등 별도", "en": "Premium RWD to Performance (recently cut from $100,900) · Long Range AWD $77,900 · plus on-road costs" }, "src": "CarExpert NZ", "url": "https://www.carexpert.co.nz/tesla/model-y/pricing" },
+      "wait": { "level": "none", "ko": "NZ 발표 없음. 테슬라 NZ 주문 화면에 예상 인도일이 나와요. 호주 참고치 1~2개월.", "en": "No NZ figure. Tesla's NZ order page shows an estimated delivery date. Australian guide 1–2 months.", "src": "Tesla NZ", "url": "https://www.tesla.com/en_nz/modely", "date": "" } },
+    { "rank": 9, "make": "Kia", "model": "Sportage", "type": { "ko": "SUV · 휘발유·하이브리드", "en": "SUV · petrol/hybrid" }, "ytd": 2974, "nov": 398,
+      "price": { "from": 43990, "to": 64990, "basis": { "ko": "LX FWD ~ HEV X-Line AWD · 등록비 등 별도", "en": "LX FWD to HEV X-Line AWD · plus on-road costs" }, "src": "Tarmac Life", "url": "https://www.tarmaclife.co.nz/news/hybrid-tech-and-a-fresh-face-2026-kia-sportage-nz-price-and-specs/" },
+      "wait": { "level": "none", "ko": "NZ 발표 없음. 호주 참고치 2~3개월.", "en": "No NZ figure. Australian guide 2–3 months.", "src": "호주 대기 지수", "url": "https://www.bookatestdrive.com.au/delivery-wait-index", "date": "2026-10" } },
+    { "rank": 10, "make": "Ford", "model": "Everest", "type": { "ko": "7인승 SUV", "en": "7-seat SUV" }, "ytd": 2736, "nov": null,
+      "ytd_note": { "ko": "Canstar(NZTA)는 2,735대", "en": "Canstar (NZTA) says 2,735" },
+      "price": { "from": 68990, "to": 93490, "basis": { "ko": "새 기본형 액티브 ~ 플래티넘 · CarExpert 가격표는 $74,990부터로 표시", "en": "New Active base to Platinum · CarExpert's price page starts at $74,990" }, "src": "Driven", "url": "https://www.drivencarguide.co.nz/news/ford-nz-reveals-2026-everest-pricing-new-active-model-leads-the-line-up/" },
+      "wait": { "level": "none", "ko": "NZ 공식 발표 없음. 호주 참고치 약 1~4개월.", "en": "No NZ figure published. Australian guide about 1–4 months.", "src": "호주 대기 지수", "url": "https://www.bookatestdrive.com.au/delivery-wait-index", "date": "2026-10" } }
+  ],
+  "tesla_extra": [
+    { "make": "Tesla", "model": "Model 3", "type": { "ko": "세단 · 전기차", "en": "Sedan · EV" }, "ytd": null, "nov": null, "tesla": true,
+      "ytd_note": { "ko": "등록 대수는 출처끼리 맞지 않아 싣지 않았어요", "en": "Registration counts disagree between sources, so not shown" },
+      "price": { "from": 54900, "to": null, "basis": { "ko": "새 기본형 · 프리미엄 RWD $63,900 · 등록비 등 별도", "en": "New entry version · Premium RWD $63,900 · plus on-road costs" }, "src": "Driven", "url": "https://www.drivencarguide.co.nz/news/tesla-launches-cut-price-model-3-for-new-zealand-plus-updates-for-model-y/" },
+      "wait": { "level": "none", "ko": "NZ 발표 없음. 테슬라 NZ 주문 화면에서 예상 인도일 확인.", "en": "No NZ figure. Check the estimated delivery date on Tesla's NZ order page.", "src": "Tesla NZ", "url": "https://www.tesla.com/en_nz/model3", "date": "" } }
+  ],
+  "tesla_note": { "ko": "뉴질랜드에서 지금 파는 테슬라는 Model 3와 Model Y 두 차종이에요(웹 검색 기준). 테슬라는 11월에 84대를 등록했고, Model Y는 올해 가장 많이 팔린 전기차예요.", "en": "Tesla currently sells two models in New Zealand, Model 3 and Model Y (per web search). Tesla registered 84 cars in November, and Model Y is the year's best-selling EV." },
+  "tesla_src": { "n": "AutoTalk", "u": "https://autotalk.co.nz/private-buyers-lift-november-new-passenger-registrations-as-rental-fleets-ease/" },
+  "notes": {
+    "ko": "순위와 대수는 업계 보도(MIA 집계)이고, 출처끼리 몇 대 차이가 나면 따로 적었어요. 가격은 각 출처에 실린 시작가~최고가이며 대부분 등록비 등 도로 주행 비용(ORC)이 빠져 있어요. 대기기간은 뉴질랜드 공식 통계가 없어 브랜드 발표나 보도가 있는 것만 날짜와 함께 싣고, 없으면 호주 참고치를 표시했어요. 계약 전에 딜러에게 확인하세요.",
+    "en": "Rankings and counts come from trade reports (MIA data); where sources differ by a few units we say so. Prices are the from–to range in each source and mostly exclude on-road costs (ORC). There is no official NZ wait-time data, so we show brand statements or reports with their date, or an Australian guide where nothing local exists. Check with the dealer before signing."
+  }
+}

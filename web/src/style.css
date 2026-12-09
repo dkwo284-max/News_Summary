@@ -1419,3 +1419,29 @@ small { font-size: max(12px, 80%); }
 :root[data-theme="dark"] .tr-badge.up { color: #f87171; } :root[data-theme="dark"] .tr-badge.down { color: #93c5fd; }
 .trend .board-note { color: var(--muted); }
 .tr-sec { margin-bottom: 12px; } .tr-sec h3 { color: var(--text); }
+
+/* 자동차: 많이 팔리는 차 TOP 10 + 테슬라 */
+.car-mkt { margin-bottom: 12px; --car-bar: #338ced; --car-tesla: #c93636; --car-long: #a8520e; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .car-mkt { --car-tesla: #ff7b7b; --car-long: #f0a35e; } }
+:root[data-theme="dark"] .car-mkt { --car-tesla: #ff7b7b; --car-long: #f0a35e; }
+.car-mkt h3 { margin: 14px 0 6px; font-size: 0.9375rem; }
+.car-mkt-lead { margin: 0 0 4px; font-size: 0.875rem; }
+.car-list { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.car-row { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 10px 0 0; border-top: 1px solid var(--line); }
+.car-row:first-child { border-top: 0; padding-top: 0; }
+.car-rk { font-weight: 800; font-size: 1rem; text-align: center; color: var(--muted); padding-top: 1px; }
+.car-main { min-width: 0; display: grid; gap: 4px; }
+.car-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; }
+.car-type, .car-tag { font-size: 0.6875rem; padding: 1px 7px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.car-tag { border-color: var(--car-tesla); color: var(--car-tesla); }
+.car-bar { display: flex; align-items: center; gap: 8px; height: 18px; }
+.car-bar i { display: block; height: 10px; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--car-bar); }
+.car-row.tesla .car-bar i { background: var(--car-tesla); }
+.car-bar span { font-size: 0.8125rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.car-na { font-size: 0.8125rem; color: var(--muted); }
+.car-facts { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.8125rem; }
+.car-facts a, .car-wait a { color: var(--accent); font-size: 0.75rem; }
+.car-basis { margin: 0; font-size: 0.75rem; color: var(--muted); }
+.car-wait { margin: 0; font-size: 0.8125rem; }
+.car-wait.long { color: var(--car-long); font-weight: 600; }
+.car-wl { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
