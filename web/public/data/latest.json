@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T04:23:44+13:00",
+ "generated_at": "2026-12-10T05:32:31+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -635,7 +635,14 @@
       "The UNODC warned that Africa is rapidly transforming into a major hub for synthetic drug production.",
       "Cocaine seizures surged 20-fold over a decade, with illicit drug profits directly financing armed groups.",
       "The UN stressed that illegal trafficking destabilizes government institutions and undermines regional security."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "유엔의 아프리카 마약 밀매 경고 소식은 뉴질랜드 거주 가족의 이민·취업비자 및 일상 생활과 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "UN warnings on African drug trafficking are irrelevant to an immigrant family's visa, employment, or daily life in New Zealand."
+     }
     },
     {
      "id": "10135dc97ac0",
@@ -665,11 +672,22 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "우크라이나 지원 둘러싼 미·우 갈등 보도로 뉴질랜드 생활과 직접 연관이 적습니다.",
+      "reason": "뉴질랜드 유학생 및 영주권 준비 과정에 직접적인 연관이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "This US-Ukraine dispute over war aid has little direct link to life or immigration in New Zealand."
-     }
+      "reason_en": "This is not directly related to the New Zealand student and residency preparation process."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-08",
+       "title_ko": "EU 외교 수장, 트럼프 맏사위 우크라 발언 공개 비판",
+       "title_en": "EU foreign policy chief publicly criticizes Trump's son-in-law over Ukraine views",
+       "url": "https://www.yna.co.kr/view/AKR20261207165100098",
+       "id": "b69cad13ea61"
+      }
+     ],
+     "changed": "우크라이나 대통령이 트럼프 행정부의 소극적 지원과 방공망 지연을 직접 비판하며 구체적인 무기 공급을 호소했습니다.",
+     "changed_en": "The Ukrainian president directly criticized the Trump administration's passive support and delayed air defense, appealing for specific weapon supplies."
     },
     {
      "id": "07b60941c987",
@@ -704,10 +722,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 자본시장 위원회 인원 정정 소식으로 뉴질랜드 이민·생활과 직접 관련이 없습니다.",
+      "reason": "한국 자본시장 위원회 구성 변경으로 뉴질랜드 거주 가족에게 영향이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "A Korean capital market committee headcount correction has no direct impact on life or visas in NZ."
+      "reason_en": "Changes in South Korea's capital market committee composition have no impact on a family living in New Zealand."
      }
     },
     {
@@ -739,10 +757,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "영국 기반시설 겨냥 사이버 공격 배후 발표로 뉴질랜드 생활·취업과 직접 연관이 약합니다.",
+      "reason": "영국의 사이버 공격 배후 지목 뉴스로 뉴질랜드 현지 생활과 무관합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "UK attribution of cyberattacks on industrial gear has little direct impact on NZ life or job plans."
+      "reason_en": "UK's attribution of cyber attacks has no relevance to daily life in New Zealand."
      }
     },
     {
@@ -773,10 +791,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한중 여행업계 교류 소식으로 뉴질랜드 거주 가족의 생활·항공·이민과 직접 연관이 적습니다.",
+      "reason": "한국과 중국 간 여행업 교류 소식으로 뉴질랜드 정착 목표와 무관합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Korea-China travel industry exchange news has little direct relevance to family life or visas in NZ."
+      "reason_en": "Tourism exchange news between Korea and China is unrelated to the goal of settling in New Zealand."
      }
     }
    ],
@@ -820,10 +838,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "양자컴퓨터의 가상자산 보안 위협 연구로 뉴질랜드 이민·취업과 직접 연관이 적습니다.",
+      "reason": "글로벌 가상자산 및 양자 컴퓨팅 연구 내용으로 뉴질랜드 취업에 직접 영향이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Research on quantum threats to crypto security has little direct link to NZ immigration or jobs."
+      "reason_en": "Global crypto and quantum computing research has no direct impact on finding a job in New Zealand."
      }
     },
     {
@@ -856,15 +874,10 @@
      ],
      "impact": {
       "level": "low",
-      "reason": "AI 데이터센터 확산으로 전력·냉각 등 IT·설비 기술 인력 수요가 커지는 흐름입니다.",
-      "actions": [
-       "뉴질랜드 내 관련 엔지니어·IT 채용 수요 확인"
-      ],
+      "reason": "전력 및 냉각 기술 엔지니어 수요 증가로 IT 인프라 직군 취업 시장 동향을 파악하는 데 참고가 됩니다.",
+      "actions": [],
       "watch": "",
-      "reason_en": "AI data center growth is boosting demand for power, cooling, and tech infrastructure engineers.",
-      "actions_en": [
-       "Check NZ job demand in related IT and engineering roles"
-      ]
+      "reason_en": "Rising demand for power and cooling engineers serves as background knowledge for the IT infrastructure job market."
      }
     },
     {
@@ -896,10 +909,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 정부의 AI 해킹 대응 조직 가동 소식으로 뉴질랜드 생활·취업과 직접 연관이 적습니다.",
+      "reason": "한국 정부의 사이버 위협 대응 조치로 뉴질랜드 현지 생활과 무관합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Korea's early launch of a cyber czar against AI hacking has little direct link to life in NZ."
+      "reason_en": "The South Korean government's cyber threat response measures are unrelated to local life in New Zealand."
      }
     },
     {
@@ -930,10 +943,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 전남 고흥 제2우주센터 건립 계획으로 뉴질랜드 이민·생활과 직접 연관이 없습니다.",
+      "reason": "한국의 우주센터 건립 뉴스로 뉴질랜드 유학생의 현지 취업 및 영주권과는 관련이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Korea's plan to build a second space center in Goheung has no direct link to NZ life or visas."
+      "reason_en": "South Korea's space center construction news is unrelated to a New Zealand student's local employment and residency."
      }
     }
    ],
@@ -975,7 +988,14 @@
       "Emergency services were called to the scene, but the man did not survive.",
       "The fatal incident in Lincoln was reported across local media outlets."
      ],
-     "why_it_matters_en": "This Canterbury incident has little direct impact on Auckland life or visa plans."
+     "why_it_matters_en": "This Canterbury incident has little direct impact on Auckland life or visa plans.",
+     "impact": {
+      "level": "none",
+      "reason": "남섬 캔터베리에서 발생한 안전사고로 오클랜드 거주 및 취업 준비 중인 가족에게는 직접적인 영향이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "A safety accident in Canterbury, South Island, has no direct impact on a family living and job-hunting in Auckland."
+     }
     },
     {
      "id": "a9125e717022",
@@ -1011,7 +1031,20 @@
       "The Europol-led international Project Medusa has so far recorded 57 arrests and 158 victims.",
       "Police withheld details to protect inquiries while pledging support to international partners."
      ],
-     "why_it_matters_en": "Calls for vigilance regarding personal safety and drink spiking around Auckland."
+     "why_it_matters_en": "Calls for vigilance regarding personal safety and drink spiking around Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "약물 이용 성범죄 수사 착수 소식은 오클랜드 유흥가나 늦은 시간 외출 시 안전에 각별한 주의가 필요함을 시사합니다.",
+      "actions": [
+       "야간 외출 시 모르는 사람이 건네는 음료를 경계하고 일행과 동행하세요."
+      ],
+      "watch": "경찰의 성범죄 예방 및 수사 관련 추가 발표",
+      "reason_en": "Investigations into drug-facilitated sexual assaults highlight the need for extra safety caution when visiting nightlife areas in Auckland.",
+      "actions_en": [
+       "Stay vigilant with drinks offered by strangers and stay with companions during night outings."
+      ],
+      "watch_en": "Further announcements by police regarding sexual assault prevention and investigations"
+     }
     },
     {
      "id": "b2235806b31e",
@@ -1041,7 +1074,14 @@
       "The choir said Crummer is okay and being supported by family during her recovery.",
       "They added that she is recovering slowly and steadily after the incident."
      ],
-     "why_it_matters_en": "Local entertainment news with no direct impact on Auckland work or visa plans."
+     "why_it_matters_en": "Local entertainment news with no direct impact on Auckland work or visa plans.",
+     "impact": {
+      "level": "none",
+      "reason": "현지 유명 가수의 건강 회복 소식으로 졸업생의 취업비자나 영주권 준비에는 영향이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "The recovery news of a local singer does not affect a graduate's work visa or residency preparations."
+     }
     },
     {
      "id": "bebd20a256c6",
@@ -1077,7 +1117,20 @@
       "Up to 350mm of rain in Westland and 120 km/h gales in Canterbury High Country are forecast.",
       "As the front moves to the North Island, officials warned of flooding and slips."
      ],
-     "why_it_matters_en": "Check weather updates before commuting or outdoor plans in Auckland as the front moves north."
+     "why_it_matters_en": "Check weather updates before commuting or outdoor plans in Auckland as the front moves north.",
+     "impact": {
+      "level": "medium",
+      "reason": "남섬에서 북섬으로 이동하는 폭우와 강풍 전선으로 오클랜드 야외활동이나 출퇴근길 날씨 대비가 필요합니다.",
+      "actions": [
+       "기상 경보 발령 시 외출을 자제하고 아파트 주변 시설물 안전을 점검하세요."
+      ],
+      "watch": "메트서비스(MetService)의 오클랜드 기상 특보 발령 여부",
+      "reason_en": "Storm fronts moving from the South Island to the North Island require weather precautions for outdoor activities and commuting in Auckland.",
+      "actions_en": [
+       "Limit outdoor trips during severe weather warnings and check secure fixtures around your apartment."
+      ],
+      "watch_en": "MetService weather advisory and warning issuances for Auckland"
+     }
     },
     {
      "id": "41f462bdf107",
@@ -1113,7 +1166,44 @@
       "Facing an $11.8m deficit, RNZ plans to cut up to 58 roles by March next year.",
       "Unions want an immediate halt to all restructuring plans and accused RNZ of pressuring staff."
      ],
-     "why_it_matters_en": "Restructuring in media and public sectors reflects cautious local graduate hiring."
+     "why_it_matters_en": "Restructuring in media and public sectors reflects cautious local graduate hiring.",
+     "impact": {
+      "level": "medium",
+      "reason": "공영방송 RNZ의 인력 감축과 노사 갈등은 미디어 및 공공 부문의 전반적인 채용 축소와 보수적 고용 시장 분위기를 보여줍니다.",
+      "actions": [
+       "미디어 및 공공 부문 구직 시 채용 공고와 조직 규모 변동을 면밀히 살피세요."
+      ],
+      "watch": "고용관계청(ERA)의 RNZ 감원 관련 법적 심의 결과",
+      "reason_en": "RNZ's layoffs and labor dispute reflect a conservative hiring climate and reduced recruitment in the media and public sectors.",
+      "actions_en": [
+       "Closely monitor job postings and organizational changes when applying in media and public sectors."
+      ],
+      "watch_en": "Employment Relations Authority (ERA) hearing decisions regarding RNZ layoffs"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-20",
+       "title_ko": "노조, RNZ의 58명 감원 결정을 '기만적 절차'라며 강력 비판",
+       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQdDNvWDNseTEwMEp2WXFPdFFfbHRya2pQbEY4bHhnZi1Id0dQUGhjR19rNU01Q1FzXzV5YUNQOXBGRi14ZkphdDVsVHpEYjI1aE1zMzB2cmdqUlhoWVFyYi1nWF9IeGNGVm1nd0FEbmM4S1FuUXg5SkU2STNnUWQ2UkFVSTJuWTIyZktwQllrT09uM3dQMWFmSEhuNl9QVzdOa21ULXFGcTVCWm9MakFTbGRBeGNIcVU?oc=5",
+       "id": "84253c3c8037"
+      },
+      {
+       "date": "2026-12-01",
+       "title_ko": "RNZ, 58명 감원 계획으로 노동조합 법적 대응 직면",
+       "title_en": "RNZ faces legal action over plan to cut 58 full-time roles",
+       "url": "https://www.rnz.co.nz/news/media-technology/2901885/rnz-faces-legal-action-over-plan-to-cut-58-full-time-roles",
+       "id": "4f58a8551ca6"
+      },
+      {
+       "date": "2026-12-04",
+       "title_ko": "노조 법적 대응에 RNZ, 추가 감원 잠정 중단",
+       "title_en": "RNZ Halts Further Job Cuts Amid Union Legal Action",
+       "url": "https://www.nzherald.co.nz/business/media-insider/media-insider-rnz-pauses-further-job-cut-proposals-amid-union-legal-action/premium/FHMC3KV6LRBPZFWSU26SEK6OLQ/",
+       "id": "8343ae82cc4c"
+      }
+     ],
+     "changed": "노사 간 조정이 결렬되면서 노조가 고용관계청(ERA)에 긴급 법적 심의를 청구하는 단계로 격화되었습니다.",
+     "changed_en": "Mediation failed, and unions have escalated the dispute by filing for an urgent Employment Relations Authority hearing."
     }
    ],
    "briefing_en": "South Island faces storm warnings while RNZ job-cut talks fail and police probe assaults."
@@ -1150,7 +1240,14 @@
       "The event was highlighted as a festive gift initiative for students.",
       "The NZ Herald reported on the local school community celebration."
      ],
-     "why_it_matters_en": "A local school festive story with no direct relevance to postgraduate work or visas."
+     "why_it_matters_en": "A local school festive story with no direct relevance to postgraduate work or visas.",
+     "impact": {
+      "level": "none",
+      "reason": "학생들의 크리스마스 행사 소식으로 대학원 졸업생의 취업비자나 영주권 준비에는 관련이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Student Christmas event news has no relevance to a postgraduate graduate's work visa or residency preparations."
+     }
     },
     {
      "id": "c1a96e74da95",
@@ -1186,7 +1283,20 @@
       "Enrolment numbers among international students have risen by 9 percent.",
       "The figures highlight the growing economic weight of international education in New Zealand."
      ],
-     "why_it_matters_en": "Strong economic value from students supports expectations for stable post-study visa settings."
+     "why_it_matters_en": "Strong economic value from students supports expectations for stable post-study visa settings.",
+     "impact": {
+      "level": "high",
+      "reason": "유학생 등록 인원과 경제적 기여도 증가 소식은 졸업 후 취업비자(Post Study Work Visa) 정책 유지와 유학생 고용 시장에 긍정적인 신호입니다.",
+      "actions": [
+       "졸업 후 신청할 수 있는 Post Study Work Visa 요건과 Green List 직종을 미리 확인하세요."
+      ],
+      "watch": "정부 및 이민성의 유학생 취업비자 관련 정책 기조 유지 여부",
+      "reason_en": "Rising international student numbers and economic value are positive signals for the maintenance of Post Study Work Visa policies and the job market.",
+      "actions_en": [
+       "Check Post Study Work Visa requirements and Green List occupations ahead of your graduation."
+      ],
+      "watch_en": "Government and INZ stance on maintaining international student work visa policies"
+     }
     },
     {
      "id": "3f0ee54949df",
@@ -1220,7 +1330,14 @@
       "In a related story, a student's fantasy featuring ghosts and geysers won an architecture award.",
       "The student achievements were featured by Eastern Bay App and the University of Auckland."
      ],
-     "why_it_matters_en": "Student award news with minimal direct impact on graduate jobs or visa policies."
+     "why_it_matters_en": "Student award news with minimal direct impact on graduate jobs or visa policies.",
+     "impact": {
+      "level": "none",
+      "reason": "학생들의 방송·건축 공모전 수상 소식은 취업비자나 영주권 이민 규정과 직접적인 연관이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Student awards in broadcasting and architecture competitions have no direct connection to work visa or residency immigration regulations."
+     }
     },
     {
      "id": "a2c6fb4e41da",
@@ -1250,7 +1367,14 @@
       "The initiative brought festive gifts and cheer to the school community.",
       "The NZ Herald covered the charity's holiday pop-up event."
      ],
-     "why_it_matters_en": "A primary school charity event with no impact on graduate employment or visas."
+     "why_it_matters_en": "A primary school charity event with no impact on graduate employment or visas.",
+     "impact": {
+      "level": "none",
+      "reason": "초등학교 대상의 크리스마스 자선 행사 소식으로 졸업생의 취업 및 비자 준비에 영향이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "A Christmas charity event at a primary school has no impact on a graduate's employment and visa preparations."
+     }
     },
     {
      "id": "3a420a424272",
@@ -1285,7 +1409,20 @@
       "Teachers identified the AI presence before the Ministry of Education acknowledged it.",
       "B2B News reported on educators detecting the technology ahead of official confirmation."
      ],
-     "why_it_matters_en": "Growing AI adoption in education is worth noting for tech and education job seekers."
+     "why_it_matters_en": "Growing AI adoption in education is worth noting for tech and education job seekers.",
+     "impact": {
+      "level": "low",
+      "reason": "학교 시험 내 AI 활용 및 포착 소식은 교육 및 기술 분야의 AI 도입 트렌드를 보여주어 관련 구직 시 참고할 수 있습니다.",
+      "actions": [
+       "기술 및 교육 관련 직무 지원 시 AI 활용 역량을 점검해 보세요."
+      ],
+      "watch": "교육부의 학교 시험 내 AI 사용 관련 공식 가이드라인 발표",
+      "reason_en": "Reports on AI use in school tests highlight technology trends in education, useful for related job seekers.",
+      "actions_en": [
+       "Assess your AI-related competencies when applying for tech or education roles."
+      ],
+      "watch_en": "Official Ministry of Education guidelines regarding AI use in school assessments"
+     }
     }
    ],
    "briefing_en": "International students contribute $5.1b as enrolments rise, while school test AI use emerges."
@@ -1328,7 +1465,20 @@
       "Prices are projected to fall 0.4 percent next year before lifting 2.9 percent in 2028.",
       "Economists noted economic activity and jobs are expected to grow despite softer housing."
      ],
-     "why_it_matters_en": "Projected employment growth aids graduate job prospects while softer housing eases settlement costs."
+     "why_it_matters_en": "Projected employment growth aids graduate job prospects while softer housing eases settlement costs.",
+     "impact": {
+      "level": "high",
+      "reason": "중앙은행의 금리 인상과 고용·경제 회복 전망은 졸업 후 취업 시장 안정성에 긍정적이며 집값 정체는 장기 거주 안정에 도움이 됩니다.",
+      "actions": [
+       "내년 취업 시장 회복세에 맞춰 이력서와 포트폴리오를 준비하세요."
+      ],
+      "watch": "2027년 고용 지표 및 주요 기업 채용 동향 발표",
+      "reason_en": "Interest rate hikes alongside employment recovery forecasts are positive for post-graduation job stability, and stagnant housing prices ease long-term settlemen",
+      "actions_en": [
+       "Prepare your resume and portfolio in alignment with next year's job market recovery."
+      ],
+      "watch_en": "2027 employment indicator and major corporate hiring trend releases"
+     }
     },
     {
      "id": "da42bd0ecab7",
@@ -1364,7 +1514,38 @@
       "It marks the third hike since the Middle East conflict began, with more rises likely.",
       "Annual inflation sits at 3.7% and is not expected back in the 1-3% target band until mid-2027."
      ],
-     "why_it_matters_en": "Persistent inflation and higher interest rates may add pressure to Auckland living costs."
+     "why_it_matters_en": "Persistent inflation and higher interest rates may add pressure to Auckland living costs.",
+     "impact": {
+      "level": "high",
+      "reason": "중앙은행의 기준금리 3% 인상과 추가 인상 시사는 오클랜드 생활비, 관리비, 대출 금리 상승으로 이어져 가계 재정에 직접적 영향을 줍니다.",
+      "actions": [
+       "생활비 예산을 점검하고 고금리 기조에 맞춰 지출 계획을 조정하세요."
+      ],
+      "watch": "내년 중앙은행 통화정책방정식 발표 및 시중은행 금리 추가 변동",
+      "reason_en": "The RBNZ raising the OCR to 3% with signals of further hikes directly affects household finances through higher living costs and mortgage rates in Auckland.",
+      "actions_en": [
+       "Review your living cost budget and adjust spending plans for a high-interest rate environment."
+      ],
+      "watch_en": "Next year's RBNZ monetary policy statements and further commercial bank rate changes"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-08",
+       "title_ko": "중앙은행 기준금리 인상 전망 속 남겨진 주요 과제들",
+       "title_en": "Reserve Bank expected to raise OCR after October surprise, but bigger questions remain",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbUZ6b2pPSGhTUk1rSEo3a0JBc0daTWh5eWZCODhGR1llQXE1dWN1aHBUQ0tBa2hCQW9uZU1jWlR4UFV2RVhpTkVZWUl0RElGYXFjTk52Ny1DOG1MaFhGT2pKRHpyZXJUYWFIRFRXeXRydGJ4c29aamI4RWxKRzh2RzFadnp6VlF2MXVJTnhJNjBLUzlLMlVnTkxUR0p1Nm9RcWZ4TXlndXJ0Z2o2M3lGd0lZeWdXSmNoM1hlUFRTSEk?oc=5",
+       "id": "7648e43202d0"
+      },
+      {
+       "date": "2026-12-09",
+       "title_ko": "모든 주요 은행, 중앙은행의 기준금리 3% 인상 전망",
+       "title_en": "All five major banks tip Reserve Bank to lift OCR in final call",
+       "url": "https://www.1news.co.nz/2026/12/08/all-five-major-banks-tip-reserve-bank-to-lift-ocr-in-final-call/",
+       "id": "db8fae2bd570"
+      }
+     ],
+     "changed": "중앙은행이 기준금리를 3%로 0.25%포인트 인상하고 향후 추가 인상 가능성을 공식화했습니다.",
+     "changed_en": "The Reserve Bank raised the OCR by 0.25% to 3% and formalized the possibility of future hikes."
     },
     {
      "id": "d0b306b9bf47",
@@ -1400,7 +1581,20 @@
       "Auckland's Newmarket recorded the sharpest fall at 11.3%, driven by weaker apartment values.",
       "Meanwhile Te Anau rose 9.7%, and analysts expect the market to stay subdued into next year."
      ],
-     "why_it_matters_en": "Softer apartment values in central Auckland areas like Newmarket help housing and rent options."
+     "why_it_matters_en": "Softer apartment values in central Auckland areas like Newmarket help housing and rent options.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 뉴마켓 등 도심 아파트 중심의 집값 하락은 렌트 계약 협상이나 향후 주택 구입 계획 시 유리한 조건으로 작용합니다.",
+      "actions": [
+       "관심 있는 오클랜드 지역의 아파트 매매가 및 임대 시세를 비교해 보세요."
+      ],
+      "watch": "오클랜드 지역별 주택 가격 및 아파트 렌트비 분기별 변동 지표",
+      "reason_en": "Price drops in apartment-heavy areas like Newmarket in Auckland can offer favorable conditions for rent negotiations or future home buying.",
+      "actions_en": [
+       "Compare apartment sales prices and rental rates in target Auckland neighborhoods."
+      ],
+      "watch_en": "Quarterly housing price and apartment rent variation indices across Auckland regions"
+     }
     },
     {
      "id": "c8f7af1b9311",
@@ -1439,7 +1633,38 @@
       "Chief economist Paul Conway rejected claims that holding rates in October drove higher tracks.",
       "The bank signalled every 2027 meeting remains live, pointing to uncertain future rate moves."
      ],
-     "why_it_matters_en": "Ongoing rate uncertainty affects local business hiring capacity and Auckland living expenses."
+     "why_it_matters_en": "Ongoing rate uncertainty affects local business hiring capacity and Auckland living expenses.",
+     "impact": {
+      "level": "medium",
+      "reason": "중앙은행의 금리 인상과 변동성 지속은 현지 기업들의 고용 여력과 오클랜드 가계의 생활비 부담에 간접적인 압박을 줍니다.",
+      "actions": [
+       "가계 예산과 저축 계획을 점검하여 금리 변동 리스크에 대비하세요."
+      ],
+      "watch": "내년 첫 통화정책회의에서의 기준금리 추가 조정 여부",
+      "reason_en": "Continued interest rate volatility places indirect pressure on corporate hiring capacity and household living costs in Auckland.",
+      "actions_en": [
+       "Review household budgets and savings plans to guard against interest rate volatility risks."
+      ],
+      "watch_en": "Further rate adjustments at the first Monetary Policy Committee meeting next year"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-08",
+       "title_ko": "중앙은행 기준금리 인상 전망 속 남겨진 주요 과제들",
+       "title_en": "Reserve Bank expected to raise OCR after October surprise, but bigger questions remain",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPbUZ6b2pPSGhTUk1rSEo3a0JBc0daTWh5eWZCODhGR1llQXE1dWN1aHBUQ0tBa2hCQW9uZU1jWlR4UFV2RVhpTkVZWUl0RElGYXFjTk52Ny1DOG1MaFhGT2pKRHpyZXJUYWFIRFRXeXRydGJ4c29aamI4RWxKRzh2RzFadnp6VlF2MXVJTnhJNjBLUzlLMlVnTkxUR0p1Nm9RcWZ4TXlndXJ0Z2o2M3lGd0lZeWdXSmNoM1hlUFRTSEk?oc=5",
+       "id": "7648e43202d0"
+      },
+      {
+       "date": "2026-12-09",
+       "title_ko": "모든 주요 은행, 중앙은행의 기준금리 3% 인상 전망",
+       "title_en": "All five major banks tip Reserve Bank to lift OCR in final call",
+       "url": "https://www.1news.co.nz/2026/12/08/all-five-major-banks-tip-reserve-bank-to-lift-ocr-in-final-call/",
+       "id": "db8fae2bd570"
+      }
+     ],
+     "changed": "중앙은행이 금리를 3%로 올리면서 인상 실기론을 반박하고 향후 매 회의마다 금리 경로를 열어두겠다고 밝혔습니다.",
+     "changed_en": "The RBNZ raised the rate to 3%, rejected claims of acting too late, and left the rate path open at every upcoming meeting."
     },
     {
      "id": "af8556c4458a",
@@ -1475,7 +1700,31 @@
       "Unemployment remains elevated at 5.7% while fourth-quarter inflation is forecast at 4.3%.",
       "ANZ tipped two more hikes next year, raising concern over tightening amid a weak job market."
      ],
-     "why_it_matters_en": "High unemployment at 5.7% and rate tightening indicate a competitive post-study job market."
+     "why_it_matters_en": "High unemployment at 5.7% and rate tightening indicate a competitive post-study job market.",
+     "impact": {
+      "level": "high",
+      "reason": "높은 실업률(5.7%)과 긴축 기조 유지는 졸업 후 현지 취업 시장의 경쟁을 심화시켜 일자리 확보에 직접적인 영향을 줍니다.",
+      "actions": [
+       "전공 분야의 구인난 직종(Green List 등)을 파악하고 맞춤형 구직 전략을 세우세요."
+      ],
+      "watch": "통계청의 다음 분기 실업률 및 고용 지표 발표",
+      "reason_en": "High unemployment (5.7%) and tight monetary policy intensify competition in the local job market for graduates seeking employment.",
+      "actions_en": [
+       "Identify in-demand occupations (such as Green List roles) in your field and build a targeted job hunt strategy."
+      ],
+      "watch_en": "Stats NZ's release of the next quarter's unemployment and employment indicators"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-09",
+       "title_ko": "기준금리 발표 앞두고 뉴질랜드 증시 소폭 상승 마감",
+       "title_en": "NZ sharemarket has a small gain ahead of Wednesday’s OCR announcement – Market close",
+       "url": "https://www.nzherald.co.nz/business/markets/shares/nz-sharemarket-has-a-small-gain-ahead-of-wednesdays-ocr-announcement-market-close/premium/TMT62QIMIVCP5HG7KMBZMZKC7Q/",
+       "id": "db1b508cf0ba"
+      }
+     ],
+     "changed": "기준금리 인상 속에서도 증시가 소폭 올랐으나 실업률이 5.7%에 달하는 등 고용 시장의 취약성이 재확인되었습니다.",
+     "changed_en": "Despite the rate hike, the share market rose slightly, but vulnerability in the job market was reaffirmed with unemployment at 5.7%."
     },
     {
      "id": "eb44c78b33ae",
@@ -1510,7 +1759,31 @@
       "The adjustments follow the Reserve Bank's 25-basis-point increase to the benchmark rate.",
       "Borrowers face higher loan costs while savers may see higher returns on bank deposits."
      ],
-     "why_it_matters_en": "Higher savings rates help local deposit returns, though borrowing costs rise for employers."
+     "why_it_matters_en": "Higher savings rates help local deposit returns, though borrowing costs rise for employers.",
+     "impact": {
+      "level": "medium",
+      "reason": "시중은행의 대출 및 예금 금리 인상은 현지 계좌의 저축 수익을 높여주지만 대출을 낀 가계와 기업의 비용 부담을 가중시킵니다.",
+      "actions": [
+       "주요 은행별 예금 상품 금리를 비교해 여유 자금 운용 방안을 검토하세요."
+      ],
+      "watch": "시중은행들의 추가 예금·대출 금리 조정 움직임",
+      "reason_en": "Commercial banks raising mortgage and savings rates increases savings returns while adding cost burdens to mortgaged households and businesses.",
+      "actions_en": [
+       "Compare savings rates across major banks to optimize surplus fund management."
+      ],
+      "watch_en": "Further adjustments to savings and lending rates by major commercial banks"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-09",
+       "title_ko": "모든 주요 은행, 중앙은행의 기준금리 3% 인상 전망",
+       "title_en": "All five major banks tip Reserve Bank to lift OCR in final call",
+       "url": "https://www.1news.co.nz/2026/12/08/all-five-major-banks-tip-reserve-bank-to-lift-ocr-in-final-call/",
+       "id": "db8fae2bd570"
+      }
+     ],
+     "changed": "중앙은행의 기준금리 3% 인상 직후 주요 시중은행들이 즉각 모기지와 예금 금리 인상에 돌입했습니다.",
+     "changed_en": "Following the RBNZ's 3% rate hike, major commercial banks immediately moved to raise mortgage and savings rates."
     }
    ],
    "briefing_en": "RBNZ hikes OCR to 3% as shares climb and housing decouples from the wider economy."
@@ -1553,7 +1826,20 @@
       "His remarks came alongside live updates covering the central bank's rate announcement.",
       "1News tracked political and market reactions to the final interest rate decision of the year."
      ],
-     "why_it_matters_en": "Worth monitoring how leadership's economic stance shapes incoming fiscal and immigration policy."
+     "why_it_matters_en": "Worth monitoring how leadership's economic stance shapes incoming fiscal and immigration policy.",
+     "impact": {
+      "level": "medium",
+      "reason": "정부 수장의 경제 회복력 강조는 향후 차기 내각의 경제 및 이민 정책 기조를 가늠하는 지표가 됩니다.",
+      "actions": [
+       "새 정부 출범에 따른 경제 정책과 이민성 지침 변화를 주시하세요."
+      ],
+      "watch": "새 연립정부의 경제 및 고용 정책 관련 공식 발표",
+      "reason_en": "The Prime Minister's emphasis on economic resilience serves as an indicator for the incoming cabinet's economic and immigration policy stance.",
+      "actions_en": [
+       "Monitor official announcements regarding economic and immigration policies from the new government."
+      ],
+      "watch_en": "Official announcements regarding economic and employment policies by the new coalition government"
+     }
     },
     {
      "id": "80096bc56062",
@@ -1588,7 +1874,20 @@
       "Separately, growing voices urged the Government to step in and save hundreds of Kaitaia mill jobs.",
       "The Forestry Minister is set to travel north as pressure builds for state support."
      ],
-     "why_it_matters_en": "Highlights political tension over monetary leadership and regional job protection."
+     "why_it_matters_en": "Highlights political tension over monetary leadership and regional job protection.",
+     "impact": {
+      "level": "medium",
+      "reason": "통화정책 책임론과 지역 산업 일자리 지원 요구는 차기 정부의 고용 및 지역 경제 정책 방향에 간접적인 영향을 미칩니다.",
+      "actions": [
+       "정부의 지역 경제 지원 및 고용 안정 대책 뉴스를 확인하세요."
+      ],
+      "watch": "임업부 장관의 지역 제재소 방문 및 지원 대책 발표",
+      "reason_en": "Debates over monetary policy accountability and regional job support indirectly influence the incoming government's employment and regional economic policies.",
+      "actions_en": [
+       "Check news on government regional economic support and employment stabilization measures."
+      ],
+      "watch_en": "The Forestry Minister's regional sawmill visit and support measure announcements"
+     }
     },
     {
      "id": "70537eff8a95",
@@ -1624,7 +1923,20 @@
       "He urged further spending cuts, saying failure to balance books leaves the public paying higher rates.",
       "Caretaker PM Christopher Luxon noted Middle East conflict fuel costs are affecting countries globally."
      ],
-     "why_it_matters_en": "Coalition push for spending cuts may affect public sector hiring and visa processing capacity."
+     "why_it_matters_en": "Coalition push for spending cuts may affect public sector hiring and visa processing capacity.",
+     "impact": {
+      "level": "medium",
+      "reason": "재정 지출 절제 경고와 공공지출 삭감 요구는 향후 공공 부문 채용과 이민성 심사 인력 등 공공 서비스에 간접 영향을 줍니다.",
+      "actions": [
+       "정부 예산안 발표 시 공공 서비스 및 이민 관련 예산 배정을 확인하세요."
+      ],
+      "watch": "새 내각의 재정 지출 계획 및 예산안 편성 방향",
+      "reason_en": "Warnings for fiscal restraint and public spending cuts indirectly impact public services, including public sector recruitment and INZ staffing.",
+      "actions_en": [
+       "Check budget allocations for public services and immigration upon government budget releases."
+      ],
+      "watch_en": "Fiscal spending plans and budget formulation directions by the new cabinet"
+     }
     },
     {
      "id": "f15f098c1f51",
@@ -1659,7 +1971,30 @@
       "Luxon and negotiator Simeon Brown cited good progress but declined to reveal who they are meeting.",
       "Inter-party negotiations continue in good faith as New Zealanders await the new government."
      ],
-     "why_it_matters_en": "The resulting coalition deal and cabinet lineup will shape upcoming work visa and residency rules."
+     "why_it_matters_en": "The resulting coalition deal and cabinet lineup will shape upcoming work visa and residency rules.",
+     "impact": {
+      "level": "high",
+      "reason": "새 연립정부 출범을 위한 연정 협상 결과는 향후 취업비자(AEWV), 그린리스트, 영주권 제도 개편 등 이민 정책의 방향을 결정하는 핵심 요인입니다.",
+      "actions": [
+       "새 연립정부의 공식 이민 정책 공약과 연정 합의문을 확인하세요."
+      ],
+      "watch": "새 정부 내각 명단 발표 및 이민 정책 관련 합의문 공개",
+      "reason_en": "Coalition negotiations to form a new government are a core factor determining future immigration policy directions such as AEWV, Green List, and residency rules",
+      "actions_en": [
+       "Review official immigration policy pledges and coalition agreements from the new coalition government."
+      ],
+      "watch_en": "New cabinet member announcements and release of immigration policy coalition agreements"
+     },
+     "timeline": [
+      {
+       "date": "2026-11-29",
+       "title_ko": "국민당, 정부 구성 위해 뉴질랜드 퍼스트·ACT·오포튜니티와 연정 협상 돌입",
+       "url": "https://www.rnz.co.nz/news/politics_election-2026/2844966/national-needs-nz-first-act-and-opportunity-to-govern-here-s-what-to-expect-from-coalition-talks",
+       "id": "cd7fa2032cea"
+      }
+     ],
+     "changed": "총선 최종 결과 발표 후 연정 협상이 장기화되며 럭슨 대표가 웰링턴에서 물밑 조율을 이어가고 있습니다.",
+     "changed_en": "Coalition talks have prolonged following final election results, with Luxon continuing behind-the-scenes coordination in Wellington."
     }
    ],
    "briefing_en": "Coalition talks continue 13 days post-election results amid political debate over the 3% OCR."
@@ -1674,7 +2009,7 @@
      "summary_ko": [
       "서부 오클랜드에서 재물 손괴 및 폭행과 관련해 27세 여성이 살해 협박 혐의로 기소됐다.",
       "관련 보도에 따르면 서부 오클랜드의 한 홀리스틱 치료 클리닉 수사로 남성도 중대 성범죄 혐의로 기소됐다.",
-      "경찰의 오클랜드 서부 지역 폭력 및 성범죄 수사가 이어지며 지역 치안 경각심이 높아지고 있다."
+      "경찰의 오클랜드 지역 폭력 및 성범죄 수사가 이어지며 지역 치안 경각심이 높아지고 있다."
      ],
      "tags": [
       "치안",
@@ -1705,7 +2040,49 @@
       "Related reports also state a man was charged with serious sex crimes following a probe into a West Auckland holistic clinic.",
       "Ongoing police investigations into violent and sexual offences in West Auckland are raising local safety awareness."
      ],
-     "why_it_matters_en": "Recent assault and sex crime charges in West Auckland call for extra caution when visiting clinics or travelling in the area."
+     "why_it_matters_en": "Recent assault and sex crime charges in West Auckland call for extra caution when visiting clinics or travelling in the area.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 서부 지역에서 범죄와 폭행 사건이 이어져 주거지 치안과 외출 시 안전에 유의해야 합니다.",
+      "actions": [
+       "외출 시 인적이 드문 시간대와 장소를 피하세요.",
+       "거주 지역의 경찰 치안 뉴스를 수시로 확인하세요."
+      ],
+      "watch": "서부 오클랜드 지역 경찰의 후속 수사 및 치안 강화 발표",
+      "reason_en": "Recent crime and assault cases in West Auckland require caution regarding local safety and outdoor activities.",
+      "actions_en": [
+       "Avoid isolated areas during late hours.",
+       "Check local police safety updates regularly."
+      ],
+      "watch_en": "Further police investigations and security updates in West Auckland"
+     },
+     "incident": {
+      "severity": "2",
+      "crime": "살해 협박 및 재산 피해",
+      "crime_en": "Threats to kill and property damage",
+      "location": "",
+      "suburb": "",
+      "region": "",
+      "precision": "none"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-09",
+       "title_ko": "아본데일 재산 피해 및 살해 협박 27세 여성 기소",
+       "title_en": "Woman charged with threats to kill over Auckland property damage",
+       "url": "https://www.1news.co.nz/2026/12/08/woman-charged-with-threats-to-kill-over-auckland-property-damage/",
+       "id": "db3f2342dc74"
+      },
+      {
+       "date": "2026-12-09",
+       "title_ko": "경찰 헬기, 아본데일 폭행 및 재산 피해 용의자 추적",
+       "title_en": "Police helicopter tracks woman after alleged assault and property damage in Avondale",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNN0lmQW01VGdvbDdCVmlaMl9WcUFtRDFyZHhtUGpLQ1V0VzJnSWVnajlZcnBDQmg1dFl3MXltMkU2TkNmZDJlY0lIQVQ1czJJbE1CbkhUOEhDZkhuQTlhZXVBeWliY2pyTWNNRTRhUWQwTTdTdm9GdmNodm9teDctRjJ6RFBQZnF0VkJXUzRUWEhTckpCbHlDWmp3SzRLNzRZcXJMY3hlR0RrY1FrVkJxa3haSUNUMmE3bGItTVppNDI?oc=5",
+       "id": "0929f0bea6bf"
+      }
+     ],
+     "changed": "아본데일 지역의 재산 피해 및 살해 협박 혐의로 27세 여성이 기소된 구체적 사건이 보도되었습니다.",
+     "changed_en": "A 27-year-old woman was formally charged with threats to kill and property damage in Avondale."
     },
     {
      "id": "88305a76e459",
@@ -1735,7 +2112,20 @@
       "Officers have issued warnings to associates of the wanted man regarding his ongoing evasion.",
       "Search efforts and heightened police vigilance in Auckland are expected to continue until he is apprehended."
      ],
-     "why_it_matters_en": "With a police manhunt underway in Auckland, staying alert during late-night travel is advisable."
+     "why_it_matters_en": "With a police manhunt underway in Auckland, staying alert during late-night travel is advisable.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 도심에서 수배범 추적이 진행 중이므로 야간 이동이나 주변 안전 관리에 신경 써야 합니다.",
+      "actions": [
+       "늦은 시간 단독 외출을 자제하고 주변을 잘 살피세요."
+      ],
+      "watch": "오클랜드 경찰의 수배범 검거 관련 후속 발표",
+      "reason_en": "As a wanted suspect remains at large in Auckland, caution is needed during late-night travels.",
+      "actions_en": [
+       "Avoid traveling alone late at night and stay alert."
+      ],
+      "watch_en": "Follow-up announcements regarding the suspect's capture by Auckland police"
+     }
     },
     {
      "id": "275ed3ba6fe9",
@@ -1770,7 +2160,13 @@
       "Five years have passed since the serious assault before the formal coronial examination into his death began.",
       "The coronial process is set to formally review the circumstances surrounding the death linked to the past Auckland attack."
      ],
-     "why_it_matters_en": "This update highlights ongoing legal proceedings stemming from a past serious assault in Auckland's nightlife area."
+     "why_it_matters_en": "This update highlights ongoing legal proceedings stemming from a past serious assault in Auckland's nightlife area.",
+     "impact": {
+      "level": "none",
+      "reason": "과거 오클랜드 펍에서 발생한 폭행 사건에 대한 해외 검시 조사로 가족의 직접적인 비자나 생활에는 영향이 없습니다.",
+      "actions": [],
+      "watch": ""
+     }
     }
    ],
    "briefing_en": "Auckland safety updates include West Auckland assault and sex crime charges and a police manhunt."
@@ -1806,7 +2202,20 @@
       "The event is presented as a local maritime-themed exhibition taking place in Auckland.",
       "Residents and visitors in Auckland will have the opportunity to view this unique maritime exhibit."
      ],
-     "why_it_matters_en": "This local exhibition update offers a cultural option for weekend leisure activities in Auckland."
+     "why_it_matters_en": "This local exhibition update offers a cultural option for weekend leisure activities in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드에서 열리는 해양 문화 전시로 주말 가족 여가 활동 계획 시 참고할 수 있습니다.",
+      "actions": [
+       "전시회 일정과 장소를 확인해 주말 나들이를 계획해 보세요."
+      ],
+      "watch": "오클랜드 해양 전시회 개막 및 관람 정보",
+      "reason_en": "A maritime exhibition in Auckland offers a good reference for weekend family leisure activities.",
+      "actions_en": [
+       "Check the exhibition schedule and location to plan a weekend visit."
+      ],
+      "watch_en": "Opening and ticketing details for the Auckland maritime exhibition"
+     }
     }
    ],
    "briefing_en": "A crocheted canoe has set sail to be featured in an Auckland maritime exhibition."
@@ -1853,7 +2262,22 @@
       "An Immigration NZ probe found over $42,000 in minimum wage arrears, long hours, and inadequate living conditions.",
       "The court ordered about $40,142 in reparation, underscoring enforcement of temporary worker protections under immigration law."
      ],
-     "why_it_matters_en": "When seeking post-study employment, checking employer wage compliance and knowing INZ enforces worker rights is essential."
+     "why_it_matters_en": "When seeking post-study employment, checking employer wage compliance and knowing INZ enforces worker rights is essential.",
+     "impact": {
+      "level": "high",
+      "reason": "오클랜드 식당의 이주 노동자 착취 적발 사례로 졸업 후 취업 시 고용주의 노동법 준수 여부 확인이 필수적입니다.",
+      "actions": [
+       "취업 계약 체결 전 최저임금과 근로기준법 준수 여부를 철저히 점검하세요.",
+       "고용 형태와 급여 지급 내역을 공식 서류로 남기세요."
+      ],
+      "watch": "이민성의 AEWV 및 고용주 컴플라이언스 단속 강화 추이",
+      "reason_en": "This migrant exploitation case in Auckland highlights the importance of checking employers' compliance with labor laws for post-study employment.",
+      "actions_en": [
+       "Thoroughly verify minimum wage and labor standards compliance before signing employment contracts.",
+       "Keep official records of employment terms and pay slips."
+      ],
+      "watch_en": "INZ's intensified enforcement of AEWV and employer compliance"
+     }
     },
     {
      "id": "2372e14ab490",
@@ -1884,7 +2308,20 @@
       "Delivered via YS, the initiative aims to give queer sexual health statistics greater public visibility.",
       "The joint university and health foundation effort is expected to broaden access to sexual health information."
      ],
-     "why_it_matters_en": "As a University of Auckland student, this campus-backed health initiative offers useful community health awareness."
+     "why_it_matters_en": "As a University of Auckland student, this campus-backed health initiative offers useful community health awareness.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드대학교가 참여하는 보건 캠페인으로 재학생으로서 교내 복지 및 건강 정보를 확인할 수 있습니다.",
+      "actions": [
+       "대학 포털을 통해 학생 건강 지원 프로그램과 통계 정보를 살펴보세요."
+      ],
+      "watch": "오클랜드대학교의 추가 학생 보건 지원 정책 발표",
+      "reason_en": "As a UoA student, this health campaign provides useful references for campus well-being and health info.",
+      "actions_en": [
+       "Check student health support programs and statistical resources via the university portal."
+      ],
+      "watch_en": "Further student health support policy announcements by UoA"
+     }
     },
     {
      "id": "7c7daecdb3f3",
@@ -1939,7 +2376,28 @@
       "Emergency services responded around 4:20pm to reports of a fall and trench collapse, but could not save him.",
       "Worksafe has been notified, and police inquiries into the circumstances of the fatality remain ongoing."
      ],
-     "why_it_matters_en": "This North Shore workplace fatality underscores the importance of workplace safety compliance if working on sites."
+     "why_it_matters_en": "This North Shore workplace fatality underscores the importance of workplace safety compliance if working on sites.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 노스쇼어에서 발생한 작업장 안전사고로 향후 현장 근무나 관련 업종 취업 시 안전 수칙 준수가 중요합니다.",
+      "actions": [
+       "현장직 또는 건설 관련 분야 구직 시 산업안전보건 기준을 확인하세요."
+      ],
+      "watch": "워크세이프(WorkSafe)의 노스쇼어 작업장 사고 조사 결과",
+      "reason_en": "A workplace safety incident on the North Shore emphasizes the importance of safety compliance for future employment.",
+      "actions_en": [
+       "Review occupational health and safety standards when seeking manual or construction-related jobs."
+      ],
+      "watch_en": "WorkSafe's investigation results regarding the North Shore workplace accident"
+     },
+     "incident": {
+      "severity": "accident",
+      "crime": "작업장 안전사고",
+      "location": "",
+      "suburb": "",
+      "region": "north",
+      "precision": "region"
+     }
     },
     {
      "id": "77aa4f43a1f1",
@@ -1969,7 +2427,20 @@
       "The announcement highlights academic perspectives linking public health research with climate equity issues.",
       "It reflects continuing scholarly engagement on climate and health agendas within the university."
      ],
-     "why_it_matters_en": "This highlights current health and climate research trends at the University of Auckland."
+     "why_it_matters_en": "This highlights current health and climate research trends at the University of Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드대학교 보건학자의 기후 연구 발표로 대학 내 관련 학술 동향과 연구 분야를 파악하는 데 참고됩니다.",
+      "actions": [
+       "오클랜드대학교 보건학부의 세미나 및 연구 발표 일정을 확인하세요."
+      ],
+      "watch": "오클랜드대학교의 보건 및 기후 관련 후속 연구 발표",
+      "reason_en": "This research presentation by a UoA health academic offers insight into academic trends at the university.",
+      "actions_en": [
+       "Check seminar and research presentation schedules at the UoA Faculty of Medical and Health Sciences."
+      ],
+      "watch_en": "Upcoming health and climate-related research publications from UoA"
+     }
     }
    ],
    "briefing_en": "An Auckland restaurateur was sentenced for migrant exploitation, and a North Shore workplace fatality occurred."
@@ -2012,7 +2483,20 @@
       "Around 22 staff are among those owed money just weeks ahead of Christmas.",
       "The collapse underscores financial pressures in Auckland's residential construction sector, affecting workers and creditors."
      ],
-     "why_it_matters_en": "Ongoing insolvencies in Auckland's housing sector mean jobseekers should check prospective employers' stability."
+     "why_it_matters_en": "Ongoing insolvencies in Auckland's housing sector mean jobseekers should check prospective employers' stability.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 주택 건설사의 대규모 청산으로 관련 건설 및 엔지니어링 분야의 고용 시장과 구직 활동에 간접적 영향이 있습니다.",
+      "actions": [
+       "건설·주택 관련 분야 구직 시 해당 기업의 재무 건전성을 꼼꼼히 확인하세요."
+      ],
+      "watch": "오클랜드 건설 업계 추가 부실 여부 및 연말 고용 시장 동향",
+      "reason_en": "The liquidation of an Auckland housing firm may indirectly impact the job market and stability in the construction sector.",
+      "actions_en": [
+       "Carefully check the financial stability of companies when applying for construction or housing sector jobs."
+      ],
+      "watch_en": "Further insolvencies in the Auckland construction sector and year-end job market trends"
+     }
     },
     {
      "id": "10012ba818fe",
@@ -2042,7 +2526,20 @@
       "The report focuses on evaluating current market conditions as the year draws to a close.",
       "Residents and market watchers are following year-end trends to gauge housing conditions for the new year."
      ],
-     "why_it_matters_en": "This overview helps gauge broader housing market sentiment before planning a move or rental renewal next year."
+     "why_it_matters_en": "This overview helps gauge broader housing market sentiment before planning a move or rental renewal next year.",
+     "impact": {
+      "level": "medium",
+      "reason": "내년 부동산 시장 흐름 점검 보도로 오클랜드 렌트 및 주거지 이동 계획을 세울 때 시장 분위기를 파악하는 데 유용합니다.",
+      "actions": [
+       "주요 부동산 플랫폼을 통해 오클랜드 지역별 렌트비 추이를 모니터링하세요."
+      ],
+      "watch": "2027년 초 오클랜드 주택 매매 및 임대 시장 지표 발표",
+      "reason_en": "Reviewing property market trends helps in planning rental adjustments and housing moves in Auckland for next year.",
+      "actions_en": [
+       "Monitor rental price trends across Auckland regions via major real estate platforms."
+      ],
+      "watch_en": "Early 2027 property sales and rental market indicator releases in Auckland"
+     }
     },
     {
      "id": "781f6dfc6ab2",
@@ -2072,7 +2569,20 @@
       "The feature contrasts standout strengths with the weakest areas across the market over the past year.",
       "The annual summary offers context on how different segments of the housing market fared throughout 2026."
      ],
-     "why_it_matters_en": "Reviewing 2026 market highs and lows helps contextualize housing cost and market trends in Auckland."
+     "why_it_matters_en": "Reviewing 2026 market highs and lows helps contextualize housing cost and market trends in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "올해 한 해 부동산 시장 결산을 통해 오클랜드의 주거비용과 임대 시장 여건의 변화 양상을 이해할 수 있습니다.",
+      "actions": [
+       "올해 오클랜드 지역별 렌트비와 주택 가격 변동 데이터를 검토하세요."
+      ],
+      "watch": "연말 부동산 협회의 연간 최종 시장 결산 보고서",
+      "reason_en": "Reviewing this year's property market summary helps understand changes in Auckland housing costs and rental conditions.",
+      "actions_en": [
+       "Review this year's data on rent and property price fluctuations across Auckland."
+      ],
+      "watch_en": "Year-end final market summary reports from real estate institutes"
+     }
     },
     {
      "id": "7d97d8dc9b17",
@@ -2102,7 +2612,20 @@
       "Recent monthly market performance marked a notable shift compared with previous trends.",
       "Observers are watching how these late-year housing market developments may influence local residential conditions."
      ],
-     "why_it_matters_en": "Shifts in monthly property market benchmarks can eventually affect housing supply and rental trends in Auckland."
+     "why_it_matters_en": "Shifts in monthly property market benchmarks can eventually affect housing supply and rental trends in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "부동산 시장 지표의 변화 기록은 향후 오클랜드 아파트 렌트 계약 연장이나 주거지 이동 시 가격 협상에 참고됩니다.",
+      "actions": [
+       "최근 주택 시장 거래 지표를 참고해 임대차 계약 조건에 반영하세요."
+      ],
+      "watch": "이달 말 발표되는 부동산 관련 주요 시장 지표",
+      "reason_en": "Changes in property market indicators serve as a reference for rent negotiations or moving decisions in Auckland.",
+      "actions_en": [
+       "Incorporate recent housing market transaction indicators into your lease agreement terms."
+      ],
+      "watch_en": "Key property market indicator releases at the end of this month"
+     }
     },
     {
      "id": "71a2633ff5d5",
@@ -2133,7 +2656,33 @@
       "Reduced rental stock on the market is gradually adding to housing cost pressures for tenants.",
       "If tight supply persists, competition for rentals in major centres like Auckland could intensify."
      ],
-     "why_it_matters_en": "With rental stock tightening and rents edging up, budgeting ahead for housing after graduation is important."
+     "why_it_matters_en": "With rental stock tightening and rents edging up, budgeting ahead for housing after graduation is important.",
+     "impact": {
+      "level": "high",
+      "reason": "전국적인 임대 주택 물량 감소와 렌트비 상승은 오클랜드에서 아파트 렌트로 거주하는 가족의 주거비 부담에 직접적인 타격을 줍니다.",
+      "actions": [
+       "현재 거주 중인 아파트의 임대 계약 조건과 갱신 시기를 미리 점검하세요.",
+       "주변 지역 렌트 시세를 비교해 예산 범위를 재조정하세요."
+      ],
+      "watch": "오클랜드 지역 주간 평균 렌트비 변동 추이",
+      "reason_en": "Tightening rental stock and rising rents nationwide directly impact housing costs for families living in Auckland rental apartments.",
+      "actions_en": [
+       "Check your current apartment lease terms and renewal dates in advance.",
+       "Compare surrounding rental rates and readjust your housing budget."
+      ],
+      "watch_en": "Weekly average rent price trends in the Auckland region"
+     },
+     "timeline": [
+      {
+       "date": "2026-12-09",
+       "title_ko": "전국 렌트 매물 감소 속 임대료 상승세 지속",
+       "title_en": "Rents creep up as rental stock tightens across the country",
+       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQSFd1Y3MxMThoNkRqZWtiNFZvTlJYX1dNa2VNTGw0aGRDWHk2X1Z6MEo0MGhNUmxQWVRicWtNbnpMUDBaVldmWXpsX2F1M09SX2t5YzZDRTJETzBmaldlTHBvc3ozb3dwR3BCZnBkX1VWbVVLMU1Zb3JFZXhOWWRIOTFsQ1pEYjloNW9fajZHNzRRa2NPM09Z?oc=5",
+       "id": "e92854ff83aa"
+      }
+     ],
+     "changed": "전국적인 임대 물량 부족이 심화되면서 렌트비가 점진적으로 오르는 양상이 구체화되었습니다.",
+     "changed_en": "The shortage of rental stock has intensified, leading to a gradual increase in rents nationwide."
     }
    ],
    "briefing_en": "Rents are creeping up amid tight stock, while an Auckland housing firm entered liquidation owing $9m."
@@ -2175,7 +2724,20 @@
       "The deal resolves local discussions surrounding the proposed major healthcare facility development.",
       "The agreement clears a hurdle for expanding large-scale healthcare infrastructure in Auckland."
      ],
-     "why_it_matters_en": "Progress on a $150m hospital project signals future healthcare capacity and potential jobs in Auckland."
+     "why_it_matters_en": "Progress on a $150m hospital project signals future healthcare capacity and potential jobs in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 부촌의 대규모 병원 건립 합의 소식으로 향후 의료 인프라 확충과 관련 보건 분야 고용 기회를 엿볼 수 있습니다.",
+      "actions": [
+       "오클랜드 지역 민간 의료 시설 건립 진행 상황을 관심 있게 지켜보세요."
+      ],
+      "watch": "병원 건립 프로젝트의 인허가 및 착공 일정",
+      "reason_en": "A large hospital plan agreement in Auckland indicates potential expansion of healthcare infrastructure and future job opportunities.",
+      "actions_en": [
+       "Monitor the progress of private healthcare facility construction projects in Auckland."
+      ],
+      "watch_en": "Permitting and construction schedules for the hospital project"
+     }
     },
     {
      "id": "adbf61c6a0eb",
@@ -2205,7 +2767,20 @@
       "A mother's terror during the critical situation turned to relief as the child received urgent care.",
       "The case highlights the vital role of air ambulance services in emergency paediatric medical responses."
      ],
-     "why_it_matters_en": "This story illustrates how New Zealand's air ambulance network supports emergency medical responses."
+     "why_it_matters_en": "This story illustrates how New Zealand's air ambulance network supports emergency medical responses.",
+     "impact": {
+      "level": "low",
+      "reason": "위급 상황 시 항공 응급 이송 시스템이 작동하는 뉴질랜드의 응급 의료 환경을 미리 파악해 두는 데 도움이 됩니다.",
+      "actions": [
+       "응급 상황 발생 시 연락할 수 있는 111 서비스 이용 방법을 숙지하세요."
+      ],
+      "watch": "응급 의료 서비스 관련 정부 지원 및 예산 개편안",
+      "reason_en": "Knowing New Zealand's emergency air ambulance system helps understand the local emergency medical environment.",
+      "actions_en": [
+       "Familiarize yourself with how to use the 111 emergency service."
+      ],
+      "watch_en": "Government support and budget updates for emergency medical services"
+     }
     }
    ],
    "briefing_en": "Residents agreed on a $150m Auckland hospital plan, and an air ambulance helped save a toddler."
@@ -2247,7 +2822,22 @@
       "School classroom expansion has failed to keep pace with residential housing growth in Auckland.",
       "Without matched infrastructure investment, capacity pressures on Auckland schools are likely to persist."
      ],
-     "why_it_matters_en": "Auckland's classroom shortage amid rapid housing growth is worth noting when assessing local infrastructure for long-term settlement."
+     "why_it_matters_en": "Auckland's classroom shortage amid rapid housing growth is worth noting when assessing local infrastructure for long-term settlement.",
+     "impact": {
+      "level": "high",
+      "reason": "오클랜드 학교 과밀화와 교실 부족 문제는 초등 입학 예정 자녀를 둔 가족의 거주지 선택과 학교 배정에 직접적인 영향을 줍니다.",
+      "actions": [
+       "자녀가 다닐 학교의 학군(Zone)과 입학 정원 여유를 미리 확인하세요.",
+       "거주지 아파트 주변 학교들의 과밀화 여부를 점검하세요."
+      ],
+      "watch": "교육부의 오클랜드 지역 학교 교실 증설 및 학군 조정 계획",
+      "reason_en": "School overcrowding and classroom shortages in Auckland directly affect housing choices and school placements for families with children entering primary school",
+      "actions_en": [
+       "Check the school zones and enrollment capacities for schools your child may attend.",
+       "Verify overcrowding conditions in schools near your apartment."
+      ],
+      "watch_en": "The Ministry of Education's plans for classroom expansions and school zone adjustments in Auckland"
+     }
     },
     {
      "id": "897fa6aa186c",
@@ -2276,7 +2866,20 @@
       "The visit establishes public and academic engagement events hosted by the university's architecture department.",
       "The initiative is set to draw interest from architecture students and the wider Auckland community."
      ],
-     "why_it_matters_en": "As a University of Auckland student, you can watch for campus talks or networking events tied to this visit."
+     "why_it_matters_en": "As a University of Auckland student, you can watch for campus talks or networking events tied to this visit.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드대학교 건축대학의 초청 행사 소식으로 재학생으로서 교내 학술 및 네트워킹 기회를 활용할 수 있습니다.",
+      "actions": [
+       "대학 건축대학의 공개 강연 및 이벤트 일정을 확인하세요."
+      ],
+      "watch": "오클랜드대학교 건축·디자인 관련 추가 초청 행사 일정",
+      "reason_en": "As a student, guest lecture events hosted by the UoA architecture school offer campus networking opportunities.",
+      "actions_en": [
+       "Check public lecture and event schedules hosted by the architecture school."
+      ],
+      "watch_en": "Upcoming guest lecture schedules at the UoA School of Architecture and Planning"
+     }
     },
     {
      "id": "2b86c6a563b2",
@@ -2306,7 +2909,14 @@
       "Preventive health measures are being implemented at school sites to curb disease spread and safeguard students.",
       "New Zealand media covered the effort as an international example of school-based public health management."
      ],
-     "why_it_matters_en": "This international school health report has little direct bearing on Auckland life or post-study plans."
+     "why_it_matters_en": "This international school health report has little direct bearing on Auckland life or post-study plans.",
+     "impact": {
+      "level": "none",
+      "reason": "콩고 학교의 에볼라 예방 소식으로 뉴질랜드 이민 생활이나 취업·학업 계획과는 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This news about schools in Congo is unrelated to immigration, employment, or life in New Zealand."
+     }
     },
     {
      "id": "3ac38ae0c836",
@@ -2335,7 +2945,14 @@
       "The students' participation and results were highlighted as local education news.",
       "Their engagement in the challenge was reported positively within the school community."
      ],
-     "why_it_matters_en": "This school competition update has minimal direct relevance to your visa or post-graduation job plans."
+     "why_it_matters_en": "This school competition update has minimal direct relevance to your visa or post-graduation job plans.",
+     "impact": {
+      "level": "none",
+      "reason": "학생들의 경진대회 입상 소식으로 석사 졸업생의 취업비자 및 영주권 준비에는 직접적인 영향이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Student competition achievements have no direct impact on a Master's graduate's work visa and residency preparations."
+     }
     },
     {
      "id": "5548148cd853",
@@ -2365,7 +2982,14 @@
       "Following the rare resignation of all board members, new leadership steps are underway for school governance.",
       "Attention is on whether the leadership transition will restore stability to the school's operations."
      ],
-     "why_it_matters_en": "This school governance update has little direct connection to your Auckland visa or career plans."
+     "why_it_matters_en": "This school governance update has little direct connection to your Auckland visa or career plans.",
+     "impact": {
+      "level": "none",
+      "reason": "지방 학교의 이사회 및 지도부 교체 소식으로 오클랜드 유학생 가족의 정착이나 취업 계획과는 관련이 없습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Leadership changes at a regional school are irrelevant to the settlement or employment plans of an immigrant family in Auckland."
+     }
     },
     {
      "id": "254bb378938f",
@@ -2395,7 +3019,14 @@
       "The report examines how fluctuations in student rolls are impacting schools across the region.",
       "Changing enrolment levels highlight operational and resourcing challenges for regional schools."
      ],
-     "why_it_matters_en": "This regional Hawke's Bay schools report has limited direct relevance to Auckland living or job goals."
+     "why_it_matters_en": "This regional Hawke's Bay schools report has limited direct relevance to Auckland living or job goals.",
+     "impact": {
+      "level": "none",
+      "reason": "혹스베이 지역 학교 현황 보도로 오클랜드에 거주하며 취업을 준비하는 가족의 상황과는 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "This report on Hawke's Bay schools is unrelated to a family living and job-hunting in Auckland."
+     }
     },
     {
      "id": "a00a124bfe43",
@@ -2430,7 +3061,20 @@
       "Small cash rewards and essential food vouchers are being used to encourage students to attend classes regularly.",
       "The varied attendance rewards reflect ongoing efforts across Kiwi schools to lift student attendance rates."
      ],
-     "why_it_matters_en": "This offers a glimpse into attendance challenges and social support dynamics in New Zealand schools."
+     "why_it_matters_en": "This offers a glimpse into attendance challenges and social support dynamics in New Zealand schools.",
+     "impact": {
+      "level": "low",
+      "reason": "뉴질랜드 학교들의 출석 장려 보상 제도는 현지 초등 교육 환경의 현황을 파악하는 데 참고할 수 있습니다.",
+      "actions": [
+       "자녀가 입학할 초등학교의 출석 관리 정책을 미리 알아보세요."
+      ],
+      "watch": "교육부의 학생 출석률 개선 종합 대책 발표",
+      "reason_en": "School attendance incentive programs provide insight into the local primary education environment for your child.",
+      "actions_en": [
+       "Research the attendance policies of primary schools your child may attend."
+      ],
+      "watch_en": "Comprehensive student attendance improvement measures by the Ministry of Education"
+     }
     }
    ],
    "briefing_en": "Documents highlight Auckland school overcrowding, alongside UoA events and school attendance initiatives."
@@ -2474,7 +3118,20 @@
       "The affected paths require a two-year NZ$1M investment or a 12-month NZ business, with existing holders eligible until 30 May 2027.",
       "Those unable to meet criteria in time can apply for a 24-month travel extension or subsequent resident visa to use remaining pathways."
      ],
-     "why_it_matters_en": "This targets investor and business paths rather than skilled work routes, though tightening PRV rules warrant monitoring."
+     "why_it_matters_en": "This targets investor and business paths rather than skilled work routes, though tightening PRV rules warrant monitoring.",
+     "impact": {
+      "level": "medium",
+      "reason": "영구영주권(PRV) 투자·사업 경로 폐지는 직접적인 취업·기술 이민 경로에는 영향이 없으나 전반적인 영주권 규정 강화 기조를 주시해야 합니다.",
+      "actions": [
+       "현재 준비 중인 Skilled Migrant Category 또는 Green List 영주권 요건을 재확인하세요."
+      ],
+      "watch": "2027년 5월 PRV 경과 조치 종료 전 추가 이민 규정 변경 공지",
+      "reason_en": "The abolition of two PRV commitment pathways does not directly affect skilled employment pathways, but overall tighter residency regulations must be monitored.",
+      "actions_en": [
+       "Re-verify the requirements for the Skilled Migrant Category or Green List residency pathways you are preparing."
+      ],
+      "watch_en": "Further immigration regulation change notices ahead of the PRV transitional period ending in May 2027"
+     }
     },
     {
      "id": "3e99b5d43a81",
@@ -2506,7 +3163,22 @@
       "According to the headline reported by Awaaz, the departure was for passport renewal, but his visa lapsed before return.",
       "No further details were provided, underscoring the risk of international travel when a visa nears expiration."
      ],
-     "why_it_matters_en": "Watch visa expiry dates carefully before travelling overseas to renew a passport during post-study or residence steps."
+     "why_it_matters_en": "Watch visa expiry dates carefully before travelling overseas to renew a passport during post-study or residence steps.",
+     "impact": {
+      "level": "high",
+      "reason": "여권 갱신을 위한 출국 중 비자 만료로 영주권 거절된 사례는 비자 유효기간과 출국 일정 관리의 중요성을 보여줍니다.",
+      "actions": [
+       "현재 소유한 학생비자 및 향후 취업비자의 만료일을 여권 유효기간과 함께 철저히 관리하세요.",
+       "비자 유효기간 중 해외 출국 시 INZ 규정을 사전에 확인하세요."
+      ],
+      "watch": "이민성(INZ)의 해외 체류 비자 소지자 출입국 및 갱신 관련 지침",
+      "reason_en": "A case where residency was denied due to a visa expiring while abroad for passport renewal highlights the critical need to manage visa validity and travel sched",
+      "actions_en": [
+       "Carefully track the expiry dates of your current student visa and future work visa alongside your passport validity.",
+       "Check INZ regulations prior to traveling overseas while holding a temporary visa."
+      ],
+      "watch_en": "INZ guidelines regarding travel and renewals for temporary visa holders overseas"
+     }
     },
     {
      "id": "10122696bf38",
@@ -2537,7 +3209,20 @@
       "Specific reasons or timelines were not detailed beyond the headline in the provided summary.",
       "Any policy shift could affect future travel requirements to the US for New Zealand passport holders."
      ],
-     "why_it_matters_en": "This does not directly affect Korean student or work visas in NZ, though it relates to future NZ citizenship travel."
+     "why_it_matters_en": "This does not directly affect Korean student or work visas in NZ, though it relates to future NZ citizenship travel.",
+     "impact": {
+      "level": "low",
+      "reason": "뉴질랜드 여권 소지자의 미국 무비자 입국 혜택 변동 가능성은 당장 한국 국적 유학생에게는 영향이 없으나 향후 시민권 취득 시 참고됩니다.",
+      "actions": [
+       "추후 뉴질랜드 시민권 취득 후 해외 여행 시 비자 면제 프로그램(ESTA 등) 규정을 확인하세요."
+      ],
+      "watch": "미국 정부의 뉴질랜드 대상 비자 면제 프로그램(VWP) 유지 여부",
+      "reason_en": "Potential changes to visa-free travel to the US for NZ passport holders do not affect Korean nationals currently, but are worth noting for future citizenship.",
+      "actions_en": [
+       "Check Visa Waiver Program (ESTA) regulations when traveling abroad after obtaining New Zealand citizenship."
+      ],
+      "watch_en": "Whether the US government maintains the Visa Waiver Program (VWP) for New Zealand"
+     }
     },
     {
      "id": "0c5af9b79b2c",
@@ -2574,7 +3259,22 @@
       "Stuff reported the penalty ruling, while specific details of the case were not included beyond the headline.",
       "The case highlights the importance of carefully vetting licensed immigration advisers and reviewing every submission."
      ],
-     "why_it_matters_en": "Always review your own work visa or residence documents carefully even when using a licensed immigration adviser."
+     "why_it_matters_en": "Always review your own work visa or residence documents carefully even when using a licensed immigration adviser.",
+     "impact": {
+      "level": "high",
+      "reason": "부실 서류 처리로 이주 계획을 망친 이민 법무사 배상 판정은 졸업 후 취업비자와 영주권 신청 시 대리인 선임과 서류 검증의 중요성을 경고합니다.",
+      "actions": [
+       "이민 법무사를 통해 비자를 준비하더라도 신청서와 증빙 서류를 본인이 직접 검토하세요.",
+       "IAA(이민자문국)에 등록된 공인 이민 법무사인지 자격을 확인하세요."
+      ],
+      "watch": "이민자문국(IAA)의 불법·부실 이민 대리인 단속 및 징계 결과",
+      "reason_en": "An immigration adviser ordered to pay damages for mishandling an application warns of the importance of verifying agents and documents for work visas and reside",
+      "actions_en": [
+       "Review your application forms and supporting documents yourself even if using an immigration adviser.",
+       "Verify that your adviser is licensed with the Immigration Advisers Authority (IAA)."
+      ],
+      "watch_en": "IAA crackdown and disciplinary results against illegal or incompetent immigration agents"
+     }
     },
     {
      "id": "97727be02696",
@@ -2611,7 +3311,20 @@
       "Reported by BusinessDesk, the specific fund names and reasons for removal were not provided beyond the headline.",
       "Adjustments to eligible investment lists may narrow asset allocation options for prospective investor visa applicants."
      ],
-     "why_it_matters_en": "This relates to investor immigration rules and does not directly affect post-study work or skilled residence routes."
+     "why_it_matters_en": "This relates to investor immigration rules and does not directly affect post-study work or skilled residence routes.",
+     "impact": {
+      "level": "low",
+      "reason": "고액 투자이민(골든비자)의 적격 투자 목록 조정 소식으로 졸업 후 취업 및 기술 이민 경로를 준비하는 유학생과는 직접 관련이 없습니다.",
+      "actions": [
+       "자신이 준비 중인 Skilled Migrant Category 및 Green List 규정에 집중하세요."
+      ],
+      "watch": "이민성의 투자이민 적격 자산 관련 추가 세칙 개정",
+      "reason_en": "Changes to golden visa investment lists are unrelated to international students preparing for post-study work and skilled residency pathways.",
+      "actions_en": [
+       "Focus on the Skilled Migrant Category and Green List regulations you are preparing for."
+      ],
+      "watch_en": "Further amendments to INZ's acceptable investment asset rules for golden visas"
+     }
     },
     {
      "id": "80632865172b",
@@ -2643,7 +3356,20 @@
       "The headline highlights concerns that the new detailed rules may be holding back many Chinese investor applicants.",
       "While exact rule changes are not detailed beyond the title, the report points to tighter scrutiny on investor visas."
      ],
-     "why_it_matters_en": "This reflects tighter rules on high-net-worth investor visas and has limited direct impact on skilled work pathways."
+     "why_it_matters_en": "This reflects tighter rules on high-net-worth investor visas and has limited direct impact on skilled work pathways.",
+     "impact": {
+      "level": "low",
+      "reason": "투자이민 세칙 보완과 심사 강화 흐름에 관한 보도로 일반 취업·기술 이민 준비생에게는 직접적인 영향이 없습니다.",
+      "actions": [
+       "취업비자 및 기술이민 관련 공식 이민성(INZ) 안내 지침을 확인하세요."
+      ],
+      "watch": "이민성의 투자이민 및 전반적인 비자 심사 기준 변경 공지",
+      "reason_en": "Reports on tighter investment immigration rules have no direct impact on general work and skilled migrant applicants.",
+      "actions_en": [
+       "Check official INZ guidance documents related to work visas and skilled residency."
+      ],
+      "watch_en": "INZ announcements on investment visa and general visa assessment criteria changes"
+     }
     }
    ],
    "briefing_en": "INZ ended two PRV pathways and tightened golden visa rules, alongside warnings on adviser vetting and visa expiry."
@@ -3264,10 +3990,10 @@
     "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/"
    }
   ],
-  "degraded": true,
-  "degraded_reason": "영향 분석 실패",
+  "degraded": false,
+  "degraded_reason": "",
   "rank_fallback": true,
-  "retries": 4,
+  "retries": 5,
   "quality": {
    "items": 75,
    "bad": 0,
@@ -3276,8 +4002,8 @@
   },
   "repaired": {
    "summary": [],
-   "insight": false,
-   "requests": 0
+   "insight": true,
+   "requests": 2
   }
  }
 }
