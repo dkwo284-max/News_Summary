@@ -1,6 +1,6 @@
 {
  "date": "2026-12-10",
- "generated_at": "2026-12-10T03:37:23+13:00",
+ "generated_at": "2026-12-10T03:57:22+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -665,10 +665,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "미·우크라이나 지원 갈등으로 뉴질랜드 취업·이민과 직접 관련이 없습니다.",
+      "reason": "미·우크라 갈등 보도로 뉴질랜드 생활·취업과 직접 관련 없음",
       "actions": [],
       "watch": "",
-      "reason_en": "US-Ukraine aid disputes have no direct link to NZ jobs or immigration."
+      "reason_en": "Report on US-Ukraine aid friction has no direct impact on life or jobs in NZ."
      }
     },
     {
@@ -704,10 +704,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 자본시장 위원회 인선 정정 소식으로 뉴질랜드 생활과 무관합니다.",
+      "reason": "한국 자본시장 위원회 인선 정정 소식으로 뉴질랜드 생활과 무관",
       "actions": [],
       "watch": "",
-      "reason_en": "A Korean committee member-count correction has no bearing on life in NZ."
+      "reason_en": "Correction on a Korean capital market advisory panel has no link to life in NZ."
      }
     },
     {
@@ -739,10 +739,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "영국과 이란 간 사이버 안보 갈등으로 뉴질랜드 이민·취업과 무관합니다.",
+      "reason": "영국·이란 간 사이버 안보 갈등으로 뉴질랜드 생활과 직접 연관 적음",
       "actions": [],
       "watch": "",
-      "reason_en": "UK-Iran cyber conflict has no connection to NZ immigration or employment."
+      "reason_en": "UK-Iran cyber conflict has little direct relevance to daily life in NZ."
      }
     },
     {
@@ -773,10 +773,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한중 여행업계 교류 소식으로 뉴질랜드 체류·취업 계획과 직접 관련 없습니다.",
+      "reason": "한중 관광업계 교류 소식으로 뉴질랜드 체류 가족과 직접 관련 없음",
       "actions": [],
       "watch": "",
-      "reason_en": "Korea-China tourism exchange news has no direct link to NZ stay or job plans."
+      "reason_en": "Korea-China travel industry exchange news has no direct link to NZ residents."
      }
     }
    ],
@@ -820,10 +820,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "양자컴퓨터의 가상자산 보안 위협 연구로 뉴질랜드 생활·이민과 직접 관련 없습니다.",
+      "reason": "이론적 양자 보안 연구 발표로 당장 뉴질랜드 취업·생활 영향은 적음",
       "actions": [],
       "watch": "",
-      "reason_en": "Quantum computing crypto-security research has no direct link to NZ life."
+      "reason_en": "Theoretical quantum security paper has minimal immediate impact on NZ life or jobs."
      }
     },
     {
@@ -856,14 +856,14 @@
      ],
      "impact": {
       "level": "low",
-      "reason": "AI 데이터센터 확대로 전력·설비 기술 인력 수요가 늘어 IT·공학 취업 동향 참고용입니다.",
+      "reason": "AI 데이터센터 전력·설비 인력 수요 증가는 기술직 취업 시장 참고 정보",
       "actions": [
-       "뉴질랜드 데이터센터·IT 인프라 채용 수요 확인"
+       "뉴질랜드 데이터센터·인프라 관련 채용 동향 살펴보기"
       ],
       "watch": "",
-      "reason_en": "Rising demand for power and cooling engineers in AI data centers informs IT/tech job trends.",
+      "reason_en": "Rising demand for AI data center power and cooling engineers informs tech job trends.",
       "actions_en": [
-       "Check NZ job demand in data center and IT infrastructure"
+       "Monitor hiring trends in NZ data center and infrastructure sectors"
       ]
      }
     },
@@ -896,10 +896,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 정부의 사이버 보안 대응 체계 가동 소식으로 뉴질랜드 생활과 직접 관련 없습니다.",
+      "reason": "한국 정부의 사이버 보안 대응 강화로 뉴질랜드 생활과 직접 무관",
       "actions": [],
       "watch": "",
-      "reason_en": "South Korea's early cyber-defense launch has no direct link to NZ life."
+      "reason_en": "South Korea's early cyber chief launch has no direct impact on life in NZ."
      }
     },
     {
@@ -930,10 +930,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 고흥 우주센터 건립 계획으로 뉴질랜드 체류·이민과 직접 관련 없습니다.",
+      "reason": "한국 전남 고흥 우주센터 건립 계획으로 뉴질랜드 체류와 직접 무관",
       "actions": [],
       "watch": "",
-      "reason_en": "South Korea's Goheung space center plan has no direct link to NZ immigration."
+      "reason_en": "Plan to build a second space center in Goheung, Korea has no direct link to NZ."
      }
     }
    ],
@@ -3267,7 +3267,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 1,
+  "retries": 2,
   "quality": {
    "items": 75,
    "bad": 0,
