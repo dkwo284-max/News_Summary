@@ -1,5 +1,5 @@
 // 홈 화면: 오늘 핵심 3 · 내게 영향 큰 소식 · 탭별 새 소식 · 추이 그래프 · 최근 7일 정리 · 저장한 기사. AI 없음 (이미 만들어진 브리핑·데이터 파일만 읽는다).
-import { costsCard, numbersCard, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, UV, type Monthly, type Topics, type WeekThread } from "./home-extra";
+import { costsCard, numbersCard, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, UV, type LiveWx, type Monthly, type Topics, type WeekThread } from "./home-extra";
 import { loadSaved, removeSaved } from "./news-tools";
 import { calendarCard, loadCalendar, seasonGuides } from "./calendar";
 import { canListen, loadPodAudio, startAudio, startListening, type PodAudio, type Track } from "./listen";
@@ -20,6 +20,8 @@ export interface HomeCtx {
   goSafety: () => void;
   suburbs: string[];
   rerender: () => void;
+  /** 최신 브리핑을 볼 때만: 실시간 날씨(지금 자외선·시간대별 자외선) */
+  liveWx?: () => LiveWx | null;
 }
 
 const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
@@ -244,7 +246,7 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
     const mc = monthlyCard(h, w.monthly);
     if (mc) monSlot.replaceChildren(mc);
   };
-  for (const c of [weatherCard(h, brief), costsCard(h, brief, ctx.recent), pairsCard(h, all)]) if (c) root.append(c);
+  for (const c of [weatherCard(h, brief, ctx.liveWx), costsCard(h, brief, ctx.recent), pairsCard(h, all)]) if (c) root.append(c);
   const safeSlot = h("div", { class: "home-slot" });
   root.append(monSlot, safeSlot);
   void safetyCard(h, brief, ctx.suburbs, ctx.goSafety).then((c) => { if (c) safeSlot.append(c); }).catch(() => undefined);

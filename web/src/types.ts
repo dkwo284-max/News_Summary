@@ -59,7 +59,7 @@ export interface Brief {
     nzd_krw: number | null;
     auckland_weather: {
       max: number; min: number; desc: string; code?: number; rain_chance?: number; uv?: number | null; wind?: number | null; rain_hours?: number[];
-      days?: { date: string; max: number; min: number; code: number; desc: string; rain_chance?: number | null; uv?: number | null; wind?: number | null }[];
+      days?: { date: string; max: number; min: number; code: number; desc: string; rain_chance?: number | null; uv?: number | null; wind?: number | null; uv_hours?: (number | null)[] }[];
     } | null;
     processing_times?: { updated_at: string; items: ProcessingItem[] };
     living_costs?: LivingCosts;

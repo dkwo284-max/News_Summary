@@ -84,26 +84,110 @@ export function hourRanges(hs: number[]): string {
   }
   return out.join(", ");
 }
-export function weatherCard(h: H, brief: Brief): HTMLElement | null {
+export interface LiveWx { uvNow?: number; uvHours?: Record<string, (number | null)[]> }
+const UV_COLOR = (u: number) => (u < 3 ? "#4d9a2f" : u < 6 ? "#d9a400" : u < 8 ? "#ea6c00" : u < 11 ? "#d1222f" : "#7448c2");
+/** 오클랜드 현재 날짜(YYYY-MM-DD)·시(0~23) */
+function nzNow(): { date: string; hour: number } {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
+    .formatToParts(new Date()).map((x) => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour % 24 };
+}
+const H0 = 6, H1 = 20; // 시간대 그래프 범위(6~20시) — 그 밖은 자외선이 거의 0
+
+export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): HTMLElement | null {
   const w = brief.extras?.auckland_weather;
   if (!w?.days?.length) return null;
-  const lo = Math.min(...w.days.map((d) => d.min)), hi = Math.max(...w.days.map((d) => d.max)), span = Math.max(1, hi - lo);
+  const days = w.days;
+  const lo = Math.min(...days.map((d) => d.min)), hi = Math.max(...days.map((d) => d.max)), span = Math.max(1, hi - lo);
   const dow = (d: string) => "일월화수목금토"[new Date(d + "T00:00:00").getDay()];
   const chips: string[] = [];
   if (w.rain_hours?.length) chips.push(`☔ 비 올 가능성 높은 시간 ${hourRanges(w.rain_hours)}`);
   else if (w.rain_chance != null) chips.push(w.rain_chance >= 50 ? `☔ 강수 확률 ${w.rain_chance}%` : "☂️ 오늘은 비 걱정 적음");
-  if (w.uv != null) chips.push(`🕶 자외선 ${Math.round(w.uv)} (${UV(w.uv)})${w.uv >= 6 ? " · 선크림 필수" : ""}`);
   if (w.wind != null) chips.push(`💨 최대 풍속 ${Math.round(w.wind)}km/h${w.wind >= 40 ? " · 강풍 주의" : ""}`);
-  const best = [...w.days.slice(1)].filter((d) => (d.rain_chance ?? 0) < 40).sort((x, y) => y.max - x.max)[0];
+  const best = [...days.slice(1)].filter((d) => (d.rain_chance ?? 0) < 40).sort((x, y) => y.max - x.max)[0];
   if (best) chips.push(`🏖 야외 활동 추천 ${dow(best.date)}요일 (${best.max}°, 비 ${best.rain_chance ?? 0}%)`);
-  return card(h, "hm-wx", "🌤 오클랜드 주간 날씨",
-    h("div", { class: "wx", role: "list" }, ...w.days.map((d, i) => h("div", { class: `wx-d${i === 0 ? " today" : ""}`, role: "listitem", title: `${md(d.date)} ${d.desc} ${d.min}~${d.max}° 강수 ${d.rain_chance ?? "?"}%${uvTitle(d.uv)}` },
+
+  let sel: string | null = null; // null = 지금(실시간), 날짜 = 그날 시간대별
+  const hoursOf = (date: string) => liveWx?.()?.uvHours?.[date] ?? days.find((d) => d.date === date)?.uv_hours ?? null;
+  const panel = h("div", { class: "uvx", "aria-live": "polite" });
+  const cells: HTMLElement[] = [];
+
+  const summary = (hrs: (number | null)[]) => {
+    const vals = hrs.map((v) => v ?? 0), peak = Math.max(...vals), at = vals.indexOf(peak);
+    const strong = vals.map((v, i) => (v >= 6 ? i : -1)).filter((i) => i >= 0);
+    return { peak, at, txt: `최고 ${Math.round(peak)} (${at}시)` + (strong.length ? ` · 6 이상 ${hourRanges(strong)} — 그늘·선크림·모자` : " · 종일 6 미만") };
+  };
+
+  function nowView(): void {
+    const now = nzNow(), lv = liveWx?.() ?? null;
+    const todayHrs = hoursOf(now.date);
+    let v: number | null = lv?.uvNow ?? null, src = "실시간";
+    if (v == null && todayHrs) { v = todayHrs[now.hour] ?? null; src = "이 시간 예보"; }
+    const today = days.find((d) => d.date === now.date);
+    if (v == null) { // 지난 브리핑: 실시간 대신 그날 최고치
+      const u = days[0].uv;
+      panel.replaceChildren(u == null ? "" : h("p", { class: "uvx-now" }, h("span", { class: "uvx-lbl" }, "🕶 자외선 최고"), h("b", { class: "uvx-v", style: `--uv:${UV_COLOR(u)}` }, String(Math.round(u))), h("span", { class: "uvx-g" }, UV(u))),
+        h("p", { class: "uvx-hint" }, "요일을 누르면 시간대별 자외선을 볼 수 있어요"));
+      return;
+    }
+    const sum = todayHrs ? summary(todayHrs) : null;
+    panel.replaceChildren(
+      h("p", { class: "uvx-now" }, h("span", { class: "uvx-lbl" }, "🕶 지금 자외선"), h("b", { class: "uvx-v", style: `--uv:${UV_COLOR(v)}` }, String(Math.round(v))),
+        h("span", { class: "uvx-g" }, UV(v)), h("small", { class: "uvx-src" }, `${src} · ${now.hour}시`)),
+      h("p", { class: "uvx-sub" }, sum ? `오늘 ${sum.txt}` : today?.uv != null ? `오늘 최고 ${Math.round(today.uv)}` : "", v >= 6 ? h("b", {}, " · 지금 선크림 필수") : null),
+      h("p", { class: "uvx-hint" }, "요일을 누르면 시간대별 자외선을 볼 수 있어요"));
+  }
+
+  function dayView(date: string): void {
+    const hrs = hoursOf(date), d = days.find((x) => x.date === date)!, now = nzNow();
+    const back = h("button", { class: "uvx-x", type: "button", "aria-label": "지금 자외선으로 돌아가기" }, "지금 ✕");
+    back.addEventListener("click", () => pick(null));
+    const head = h("div", { class: "uvx-head" }, h("b", {}, `🕶 ${date === now.date ? "오늘" : dow(date) + "요일"} ${md(date)} 시간대별 자외선`), back);
+    if (!hrs) { panel.replaceChildren(head, h("p", { class: "uvx-sub" }, d.uv != null ? `이 날은 시간대별 자료가 없어요 · 최고 ${Math.round(d.uv)} (${UV(d.uv)})` : "이 날은 자외선 자료가 없어요")); return; }
+    const sum = summary(hrs), top = Math.max(10, sum.peak);
+    const pct = (v: number) => Math.max(v > 0 ? 3 : 0, v / top * 100).toFixed(1);
+    const cap = h("p", { class: "uvx-cap" }, "막대를 누르면 그 시간 값이 보여요");
+    const plot = h("div", { class: "uvx-plot", role: "img", "aria-label": `${md(date)} 시간대별 자외선 ${sum.txt}` },
+      h("span", { class: "uvx-th", style: `bottom:${(6 / top * 100).toFixed(1)}%` }, h("em", {}, "6")));
+    for (let hr = H0; hr <= H1; hr++) {
+      const v = hrs[hr] ?? 0, isNow = date === now.date && hr === now.hour;
+      const col = h("span", { class: `uvx-c${isNow ? " now" : ""}`, title: `${hr}시 자외선 ${v} (${UV(v)})` },
+        h("i", { style: `height:${pct(v)}%;background:${UV_COLOR(v)}` }),
+        hr === sum.at || isNow ? h("span", { class: "uvx-n", style: `bottom:calc(${pct(v)}% + 2px)` }, String(Math.round(v))) : null,
+        h("span", { class: "uvx-h" }, hr % 3 === 0 ? `${hr}` : isNow ? "지금" : ""));
+      col.addEventListener("click", () => { cap.textContent = `${hr}시 자외선 ${v} (${UV(v)})${v >= 6 ? " · 선크림 필수" : ""}`; });
+      plot.append(col);
+    }
+    panel.replaceChildren(head, plot, h("p", { class: "uvx-sub" }, sum.txt), cap);
+  }
+
+  function pick(date: string | null): void {
+    sel = date;
+    cells.forEach((c) => { const on = c.dataset.date === sel; c.classList.toggle("sel", on); c.setAttribute("aria-pressed", String(on)); });
+    if (sel) dayView(sel); else nowView();
+  }
+
+  const strip = h("div", { class: "wx", role: "group", "aria-label": "요일을 누르면 그날 시간대별 자외선" }, ...days.map((d, i) => {
+    const c = h("div", { class: `wx-d${i === 0 ? " today" : ""}`, role: "button", tabindex: "0", "aria-pressed": "false", "data-date": d.date,
+      title: `${md(d.date)} ${d.desc} ${d.min}~${d.max}° 강수 ${d.rain_chance ?? "?"}%${uvTitle(d.uv)} — 누르면 시간대별 자외선` },
       h("span", { class: "wx-w" }, i === 0 ? "오늘" : dow(d.date)), h("span", { class: "wx-i", "aria-hidden": "true" }, WICON(d.code)),
       h("span", { class: "wx-bar", "aria-hidden": "true" }, h("i", { style: `top:${((hi - d.max) / span * 100).toFixed(1)}%;bottom:${((d.min - lo) / span * 100).toFixed(1)}%` })),
       h("span", { class: "wx-t" }, h("b", {}, `${d.max}°`), ` ${d.min}°`), h("span", { class: `wx-r${(d.rain_chance ?? 0) >= 50 ? " wet" : ""}` }, d.rain_chance != null ? `${d.rain_chance}%` : ""),
-      h("span", { class: `wx-uv${d.uv != null ? uvCls(d.uv) : ""}`, title: d.uv != null ? `자외선 ${Math.round(d.uv)} (${UV(d.uv)})` : "" }, d.uv != null ? `UV ${Math.round(d.uv)}` : "")))),
+      h("span", { class: `wx-uv${d.uv != null ? uvCls(d.uv) : ""}` }, d.uv != null ? `UV ${Math.round(d.uv)}` : ""));
+    const go = () => pick(sel === d.date ? null : d.date);
+    c.addEventListener("click", go);
+    c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+    cells.push(c);
+    return c;
+  }));
+  pick(null);
+  // 실시간 값이 새로 오면(1분 자동 갱신) '지금' 화면을 다시 그린다
+  const onLive = () => { if (!panel.isConnected) { window.removeEventListener("db:live", onLive); return; } if (!sel) nowView(); };
+  window.addEventListener("db:live", onLive);
+
+  return card(h, "hm-wx", "🌤 오클랜드 주간 날씨", strip, panel,
     h("ul", { class: "wx-chips" }, ...chips.map((c) => h("li", {}, c))),
-    h("p", { class: "board-note" }, "막대는 최저~최고 기온, 아래 숫자는 강수 확률과 자외선 지수(UV, 그날 최고치)예요. 출처: Open-Meteo."));
+    h("p", { class: "board-note" }, "막대는 최저~최고 기온, 아래 숫자는 강수 확률과 그날 최고 자외선(UV)이에요. 요일을 누르면 시간대별 자외선이 나와요. 출처: Open-Meteo."));
 }
 
 // ── 생활비 대시보드 ──

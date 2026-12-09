@@ -47,7 +47,7 @@ def fetch_weather(client: httpx.Client, w: dict) -> dict | None:
                 "latitude": w["latitude"],
                 "longitude": w["longitude"],
                 "daily": "temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,uv_index_max,wind_speed_10m_max",
-                "hourly": "precipitation_probability",
+                "hourly": "precipitation_probability,uv_index",
                 "timezone": w["timezone"],
                 "forecast_days": 7,
             },
@@ -74,6 +74,11 @@ def fetch_weather(client: httpx.Client, w: dict) -> dict | None:
             out["uv"], out["wind"] = col("uv_index_max", 0), col("wind_speed_10m_max", 0)
             hp = (body.get("hourly") or {}).get("precipitation_probability") or []
             out["rain_hours"] = [i for i, p in enumerate(hp[:24]) if p is not None and p >= 50]
+            uvh = (body.get("hourly") or {}).get("uv_index") or []
+            for i, day in enumerate(out["days"]):  # 요일별 시간대 자외선 (0~23시, 소수 1자리)
+                hrs = uvh[i * 24:(i + 1) * 24]
+                if len(hrs) == 24:
+                    day["uv_hours"] = [None if v is None else round(v, 1) for v in hrs]
         except Exception as e:  # noqa: BLE001
             log.warning("weather week failed: %s", e)
         return out

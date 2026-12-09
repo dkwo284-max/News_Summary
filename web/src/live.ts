@@ -5,7 +5,7 @@ export interface LiveData {
   usd?: number | null; // 1 USD = 원
   jpy?: number | null; // 100 JPY = 원
   btc?: number | null; // 1 BTC = USD
-  weather: { now: number; max: number; min: number; desc: string; rain?: number; uv?: number } | null;
+  weather: { now: number; max: number; min: number; desc: string; rain?: number; uv?: number; uvNow?: number; uvHours?: Record<string, (number | null)[]> } | null;
   weatherAt?: string; // 날씨를 마지막으로 받은 시각 (ISO)
   at: string; // ISO
 }
@@ -70,12 +70,23 @@ async function fetchBtc(): Promise<number | null> {
   }
 }
 
+/** Open-Meteo hourly(time: 'YYYY-MM-DDTHH:00') → { 'YYYY-MM-DD': [0시..23시] } */
+function hourlyByDay(time?: string[], vals?: (number | null)[]): Record<string, (number | null)[]> | undefined {
+  if (!time?.length || !vals?.length) return undefined;
+  const out: Record<string, (number | null)[]> = {};
+  time.forEach((t, i) => {
+    const d = t.slice(0, 10), hr = +t.slice(11, 13);
+    (out[d] ??= Array(24).fill(null))[hr] = vals[i] == null ? null : Math.round(vals[i]! * 10) / 10;
+  });
+  return out;
+}
+
 async function fetchWeather(): Promise<LiveData["weather"]> {
   try {
     const j = await getJSON(
       "https://api.open-meteo.com/v1/forecast?latitude=-36.8485&longitude=174.7633" +
-        "&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max" +
-        "&timezone=Pacific%2FAuckland&forecast_days=1",
+        "&current=temperature_2m,weather_code,uv_index&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,uv_index_max" +
+        "&hourly=uv_index&timezone=Pacific%2FAuckland&forecast_days=7",
     );
     return {
       now: Math.round(j.current.temperature_2m),
@@ -84,6 +95,8 @@ async function fetchWeather(): Promise<LiveData["weather"]> {
       desc: WMO_KO[j.current.weather_code] ?? "알 수 없음",
       rain: j.daily.precipitation_probability_max?.[0] ?? undefined,
       uv: j.daily.uv_index_max?.[0] ?? undefined,
+      uvNow: j.current.uv_index ?? undefined,
+      uvHours: hourlyByDay(j.hourly?.time, j.hourly?.uv_index),
     };
   } catch {
     return null;

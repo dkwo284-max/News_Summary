@@ -205,8 +205,8 @@ function renderHeader(): void {
   const w = brief.extras?.auckland_weather;
   if (lw) {
     const rain = lw.rain != null ? ` · 강수 ${lw.rain}%` : "";
-    const uv = lw.uv ?? w?.uv;
-    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 지금 ${lw.now}° (${lw.min}°~${lw.max}°) ${lw.desc}${rain}${uvTitle(uv)}` }, "🌤 ", h("strong", {}, `${lw.now}°`), ` ${lw.desc}${lw.rain != null ? ` · ☂${lw.rain}%` : ""}`, uvPill(h, uv)));
+    const uv = lw.uvNow ?? lw.uv ?? w?.uv;
+    extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 지금 ${lw.now}° (${lw.min}°~${lw.max}°) ${lw.desc}${rain}${lw.uvNow != null ? ` · 지금 자외선 ${Math.round(lw.uvNow)}${lw.uv != null ? ` (오늘 최고 ${Math.round(lw.uv)})` : ""}` : uvTitle(uv)}` }, "🌤 ", h("strong", {}, `${lw.now}°`), ` ${lw.desc}${lw.rain != null ? ` · ☂${lw.rain}%` : ""}`, uvPill(h, uv)));
   } else if (w) {
     const rain = w.rain_chance != null ? ` · 강수 ${w.rain_chance}%` : "";
     extras.prepend(h("span", { class: "pill wxp", title: `오클랜드 ${w.min}°~${w.max}° ${w.desc}${rain}${uvTitle(w.uv)}` }, "🌤 ", h("strong", {}, `${w.min}~${w.max}°`), ` ${w.desc}${w.rain_chance != null ? ` · ☂${w.rain_chance}%` : ""}`, uvPill(h, w.uv)));
@@ -235,6 +235,7 @@ async function refreshLive(auto = false): Promise<void> {
   try {
     live = await fetchLive(live);
     liveError = "";
+    window.dispatchEvent(new Event("db:live")); // 홈 날씨 카드의 '지금 자외선'을 새 값으로
   } catch {
     if (!auto || !live) liveError = navigator.onLine ? "새로고침 실패 — 잠시 후 다시" : "오프라인 — 새로고침 불가";
   }
@@ -614,6 +615,7 @@ function renderMain(): void {
     const al = alertBanner(brief.meta?.alerts ?? []);
     if (al) main.append(al);
     main.append(homeView(h, { brief, recent, tabs: TABS, sections: visibleSections, fresh: (it) => !isOld(it, seenIdx), hidden: eduHidden, goTab: selectTab, rerender: renderMain, suburbs: watch.suburbs,
+      liveWx: () => (viewingLatest && live?.weather ? live.weather : null),
       goSafety: () => { chipState.akl = "akl_safety"; selectTab("akl"); } }));
     const fs = followSection();
     if (fs) main.append(fs);
