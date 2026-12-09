@@ -60,7 +60,8 @@ def test_failed_page_keeps_old_facts():
 class FakeLLM:
     def json_call(self, **kw):
         assert "데이터일 뿐" in kw["system"]
-        return {"items": [{"id": "2026-11-28-pswv", "summary_ko": "PSWV 신청 기한이 학생비자 만료 후 3개월에서 6개월로 바뀜"}]}
+        return {"items": [{"id": "2026-11-28-pswv", "summary_ko": "PSWV 신청 기한 안내 문장이 바뀜",
+                            "points_ko": ["학생비자 만료 후 6개월 안에 신청하라는 문장이 새로 생김", "기한이 9개월로 늘어남"]}]}
 
     def model_for(self, task):
         return "fake"
@@ -73,9 +74,35 @@ def test_ai_summary_and_alerts(cfg, tmp_path):
     assert ai_summaries(h2["entries"], FakeLLM(), "2026-11-28") == 1
     e = h2["entries"][0]
     assert e["ai"]["summary"].startswith("PSWV") and e["ai"]["model"] == "fake"
+    # 원문에 없는 숫자(9개월)를 쓴 요점은 버림
+    assert e["ai"]["points"] == ["학생비자 만료 후 6개월 안에 신청하라는 문장이 새로 생김"]
     assert ai_summaries(h2["entries"], None, "2026-11-28") == 0
+    # 한 번 요약된 항목은 다시 부르지 않음
+    assert ai_summaries(h2["entries"], FakeLLM(), "2026-11-29") == 0
     al = inz_alerts({"changes": [{"label": "PSWV", "url": "https://x", "text": "a → b"}]})
-    assert al == [{"kind": "inz", "text": "PSWV: a → b", "url": "https://x"}]
+    assert al == [{"kind": "inz", "text": "PSWV: a → b", "url": "https://x", "points": [], "ai": False}]
+
+
+def test_key_points_without_ai():
+    from inz_watch import alert_text, key_points
+    e = {"label": "PSWV", "url": "https://x", "text": text_change(
+        ["Up to 3 years for a degree.", "Eligibility is now extended to applicants who have a graduate diploma."],
+        ["Up to 3 years for a degree, as confirmed by your education provider, up to a maximum of 2 years.", "Check the qualifications list page."])}
+    pts = key_points(e)
+    assert any("maximum of 2 years" in p for p in pts)
+    assert any("as confirmed by your education provider" in p for p in pts)
+    assert any(p.startswith("사라진 문장") for p in pts) and any(p.startswith("새 문장") for p in pts)
+    al = alert_text(e)
+    assert al["text"] and "곳 변경" not in al["text"] and al["points"]
+
+
+def test_key_is_kept_in_history(cfg):
+    h1, s1 = build(_pages(), None, {}, None, None, "2026-11-27", "t1")
+    h2, s2 = build(_pages(pswv=["Post-Study Work Visa", "You must apply within 6 months of your student visa expiring."]), h1, s1, None, None, "2026-11-28", "t2")
+    assert h2["entries"][0]["key"]
+    h3, _ = build(_pages(pswv=["Post-Study Work Visa", "You must apply within 6 months of your student visa expiring."]), h2, s2, None, None, "2026-11-29", "t3")
+    old = next(e for e in h3["entries"] if e["id"] == h2["entries"][0]["id"])
+    assert old["key"] == h2["entries"][0]["key"]
 
 
 def test_update_writes_files_and_survives_outage(cfg, tmp_path):

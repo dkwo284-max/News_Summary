@@ -5,7 +5,7 @@ type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, 
 interface Fact { key: string; name: string; before: string; after: string }
 interface Pair { before: string; after: string; ops: [string, string][]; numeric: boolean }
 interface Text { pairs: Pair[]; added: string[]; removed: string[]; counts: { pairs: number; added: number; removed: number } }
-interface Entry { id: string; date: string; page: string; topic: string; label: string; url: string; facts?: Fact[]; text?: Text; ai?: { summary: string; model?: string }; reverted?: string; revert_of?: string }
+interface Entry { id: string; date: string; page: string; topic: string; label: string; url: string; facts?: Fact[]; text?: Text; ai?: { summary: string; points?: string[]; model?: string }; key?: string[]; reverted?: string; revert_of?: string }
 interface PageMeta { topic: string; label: string; url: string; status: string; checked: string; since?: string; ok_at?: string }
 export interface InzLog { updated: string; checked_at: string; topics: Record<string, string>; pages: Record<string, PageMeta>; baseline?: boolean; entries: Entry[] }
 
@@ -34,6 +34,16 @@ export function inzLogCard(h: H, d: InzLog): HTMLElement {
   const pairEl = (p: Pair) => h("div", { class: `il-pair${p.numeric ? " num" : ""}`, lang: "en" },
     p.numeric ? h("span", { class: "il-tag" }, "숫자 변경") : null,
     ...p.ops.flatMap(([t, s], i) => [i ? " " : "", t === "=" ? s : t === "-" ? h("del", {}, s) : h("ins", {}, s)]));
+  // 핵심 요약: AI 요약(요점 포함)이 있으면 그것, 없으면 원문에서 자동으로 뽑은 핵심
+  const keyBox = (e: Entry) => {
+    const ai = e.ai?.summary ? e.ai : null;
+    const pts = ai?.points?.length ? ai.points : ai ? [] : (e.key ?? []).filter((k) => !e.facts?.some((f) => k.startsWith(f.name)));
+    if (!ai && !pts.length) return null;
+    return h("div", { class: "il-key" },
+      h("p", { class: "il-ai" }, h("span", { class: "il-aitag" }, ai ? "AI 요약" : "핵심 (자동 추출)"), ai ? ` ${ai.summary}` : ""),
+      pts.length ? h("ul", { class: "il-keys" }, ...pts.map((x) => h("li", {}, x))) : null);
+  };
+  const oneLine = (e: Entry) => e.ai?.summary || (e.facts?.[0] ? `${e.facts[0].name}: ${e.facts[0].before} → ${e.facts[0].after}` : e.key?.[0]) || "문장 변경";
   const entryEl = (e: Entry) => {
     const t = e.text, more = t ? t.counts.pairs + t.counts.added + t.counts.removed - (t.pairs.length + t.added.length + t.removed.length) : 0;
     return h("li", { class: `il-entry${e.reverted || e.revert_of ? " rev" : ""}` },
@@ -41,7 +51,7 @@ export function inzLogCard(h: H, d: InzLog): HTMLElement {
         h("a", { href: safe(e.url), ...ext }, `${e.label} ↗`),
         e.reverted ? h("small", { class: "il-flag" }, ` ${ymd(e.reverted)}에 원래대로 돌아감`) : e.revert_of ? h("small", { class: "il-flag" }, " 이전 변경을 되돌림") : null),
       e.facts?.length ? h("ul", { class: "il-facts" }, ...e.facts.map(factRow)) : null,
-      e.ai?.summary ? h("p", { class: "il-ai" }, h("span", { class: "il-aitag" }, "AI 요약"), ` ${e.ai.summary}`) : null,
+      keyBox(e),
       t ? h("details", { class: "il-text", ...(e.facts?.length ? {} : { open: "" }) },
         h("summary", {}, `바뀐 문장 ${t.counts.pairs + t.counts.added + t.counts.removed}곳 (원문)`),
         ...t.pairs.map(pairEl),
@@ -64,7 +74,12 @@ export function inzLogCard(h: H, d: InzLog): HTMLElement {
       return;
     }
     const ul = h("ol", { class: "il-list" }, ...list.slice(0, st.n).map(entryEl));
-    const nodes: Node[] = [ul];
+    const nodes: Node[] = [];
+    // 누적 한눈에: 이 주제에서 지금까지 바뀐 것을 날짜순 한 줄씩
+    if (list.length >= 2) nodes.push(h("details", { class: "il-digest", open: "" },
+      h("summary", {}, `${st.topic === "all" ? "전체" : d.topics[st.topic] ?? st.topic} 누적 변경 ${list.length}건 한눈에`),
+      h("ol", {}, ...list.map((e) => h("li", {}, h("b", {}, ymd(e.date)), " ", h("span", { class: "il-dl" }, e.label), " — ", oneLine(e))))));
+    nodes.push(ul);
     if (list.length > st.n) {
       const mb = h("button", { type: "button", class: "il-more" }, `더 보기 (${list.length - st.n}건)`);
       mb.onclick = () => { st.n += 10; draw(); };
@@ -84,5 +99,5 @@ export function inzLogCard(h: H, d: InzLog): HTMLElement {
     body,
     h("details", { class: "il-pages" }, h("summary", {}, "감시 중인 공식 페이지"),
       h("ul", {}, ...pages.map(([, p]) => h("li", {}, h("a", { href: safe(p.url), ...ext }, `${p.label} ↗`), h("small", {}, ` · ${d.topics[p.topic] ?? ""}${p.since ? ` · ${ymd(p.since)}부터` : ""}${p.status !== "ok" ? ` · 확인 실패${p.ok_at ? `(마지막 성공 ${md(p.ok_at)})` : ""}` : ""}`))))),
-    h("p", { class: "il-note" }, "숫자·요건은 AI 없이 원문 값으로 비교하고, 'AI 요약'은 바뀐 문장을 읽기 쉽게 옮긴 보조 설명이에요. 판단은 아래 원문 문장과 공식 링크로 하세요. 서식·메뉴만 바뀐 줄은 빼고, 3년치를 보관합니다."));
+    h("p", { class: "il-note" }, "숫자·요건은 AI 없이 원문 값으로 비교해요. '핵심 (자동 추출)'은 바뀐 숫자·조건·문장을 원문에서 그대로 뽑은 것이고, 'AI 요약'은 이를 읽기 쉽게 옮긴 보조 설명이에요(원문에 없는 숫자가 나오면 버림). 판단은 아래 원문 문장과 공식 링크로 하세요. 서식·메뉴만 바뀐 줄은 빼고, 3년치를 보관합니다."));
 }

@@ -908,7 +908,10 @@ function alertBanner(alerts: Alert[]): HTMLElement | null {
   // 2건만 먼저 보이고 나머지는 '더 보기'
   const item = (a: Alert) => h("li", {},
     h("span", { class: "alert-kind" }, a.kind === "processing" ? "처리 기간" : a.kind === "smc" ? "SMC 규정" : a.kind === "inz" ? "INZ 규정" : "중요 뉴스"),
-    a.url ? h("a", { href: safeUrl(a.url), target: "_blank", rel: "noopener noreferrer" }, a.text) : a.text);
+    a.url ? h("a", { href: safeUrl(a.url), target: "_blank", rel: "noopener noreferrer" }, a.text) : a.text,
+    a.ai ? h("span", { class: "alert-ai" }, "AI 요약") : null,
+    a.points?.length ? h("ul", { class: "alert-points" }, ...a.points.map((p) => h("li", {}, p))) : null,
+    a.kind === "inz" ? h("a", { class: "alert-hist", href: "#inz-history" }, "누적 변경 이력 보기") : null);
   const ul = h("ul", {}, ...alerts.slice(0, 2).map(item));
   let more: HTMLElement | null = null;
   if (alerts.length > 2) {

@@ -2185,5 +2185,14 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "⏳ 대기": "⏳ Wait",
 "시장 합계": "Market totals",
 "조사일": "Researched",
+"핵심 (자동 추출)": "Key changes (auto-extracted)",
+"누적 변경 이력 보기": "See change history",
+"새로 들어간 숫자·기간·조건": "New numbers/limits/conditions",
+"빠진 숫자·기간·조건": "Removed numbers/limits/conditions",
+"문장에 추가된 말": "Words added to sentences",
+"문장에서 빠진 말": "Words removed from sentences",
+"새 문장 {n}개": "{n} new sentence(s)",
+"사라진 문장 {n}개": "{n} removed sentence(s)",
+"누적 변경 {n}건 한눈에": "{n} changes at a glance",
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

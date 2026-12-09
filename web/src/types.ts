@@ -114,6 +114,8 @@ export interface Alert {
   kind: "processing" | "radar" | "smc" | "inz";
   text: string;
   url: string;
+  points?: string[];   // INZ 규정 변경: 바뀐 내용 핵심 2~3개
+  ai?: boolean;        // text 가 AI 요약인지
 }
 
 export interface FuelPrice {
