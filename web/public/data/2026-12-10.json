@@ -3267,7 +3267,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 3,
+  "retries": 4,
   "quality": {
    "items": 75,
    "bad": 0,
@@ -3276,8 +3276,8 @@
   },
   "repaired": {
    "summary": [],
-   "insight": true,
-   "requests": 1
+   "insight": false,
+   "requests": 0
   }
  }
 }
