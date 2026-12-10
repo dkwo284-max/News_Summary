@@ -1483,3 +1483,18 @@ small { font-size: max(12px, 80%); }
 .alert-tag { font-size: 0.6875rem; font-weight: 800; padding: 0 5px; border-radius: 4px; border: 1px solid currentColor; }
 .alert-tag.gain { color: var(--il-gain); }
 .alert-tag.loss { color: var(--il-loss); }
+
+/* 🔖 저장 코드(숫자 4자리) 입력 창 */
+.code-dlg { width: min(360px, calc(100vw - 32px)); overflow: hidden; }
+.code-dlg, .code-dlg * { box-sizing: border-box; }
+.code-dlg form { padding: 20px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.code-dlg h2 { margin: 0; font-size: 1.125rem; }
+.code-dlg .code-note { margin: 0; font-size: .875rem; }
+.code-in { width: 100%; min-width: 0; font-size: 1.75rem; letter-spacing: .5em; text-align: center; padding: 10px 0 10px .5em; border-radius: 12px; border: 1px solid var(--line, color-mix(in srgb, var(--muted) 35%, transparent)); background: var(--bg, transparent); color: var(--text); font-variant-numeric: tabular-nums; }
+.code-err { margin: 0; min-height: 1.2em; color: #dc2626; font-size: .8125rem; }
+.code-row { display: flex; justify-content: flex-end; gap: 8px; }
+.code-row button { min-height: 44px; padding: 0 18px; border-radius: 999px; font-weight: 700; cursor: pointer; border: 1px solid var(--accent); background: transparent; color: var(--text); }
+.code-row .code-ok { background: var(--accent); color: var(--surface); }
+.code-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px; background: var(--text); color: var(--surface); font-size: .875rem; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
+.saved-card .quick-btn { margin-top: 4px; }
+.saved-who { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }

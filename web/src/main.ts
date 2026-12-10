@@ -9,7 +9,8 @@ import { loadIncidents, safetyAlert, safetySection, placeLabel, vaguePlace } fro
 import { loadTension, worldView } from "./tension";
 import { loadTrends, trendView } from "./trend";
 import { findHits, importWatchFromHash, loadAreas, loadWatch, mentions, neighbourhoodView, renderWatchEditor, type Hit } from "./areas";
-import { EDU_OTHER, EDU_TOPICS, buildSeen, eduTopic, followUpdates, isFollowed, isOld, isSaved, loadFollows, loadNewOnly, saveNewOnly, toggleFollow, toggleSaved, unfollow, type SeenIndex, englishPanel, englishUrl, setEnglishUrl } from "./news-tools";
+import { isSavedNow, toggleSavedByCode } from "./saved";
+import { EDU_OTHER, EDU_TOPICS, buildSeen, eduTopic, followUpdates, isFollowed, isOld, loadFollows, loadNewOnly, saveNewOnly, toggleFollow, unfollow, type SeenIndex, englishPanel, englishUrl, setEnglishUrl } from "./news-tools";
 import { homeView, statusPanel } from "./home";
 import { trackerCard } from "./tracker";
 import { compareCard } from "./hood-compare";
@@ -368,9 +369,10 @@ function card(item: Item, region: "kr" | "nz", sectionLabel?: string): HTMLEleme
     fol.setAttribute("aria-pressed", String(on));
     fol.textContent = on ? "📌 팔로우 중" : "📌 팔로우";
   });
-  const sv = h("button", { type: "button", class: "follow-btn", "aria-pressed": String(isSaved(item.id)) }, isSaved(item.id) ? "🔖 저장됨" : "🔖 저장");
-  sv.addEventListener("click", () => {
-    const on = toggleSaved(item, brief?.date ?? "", sectionLabel ?? "");
+  const sv = h("button", { type: "button", class: "follow-btn", "aria-pressed": String(isSavedNow(item.id)) }, isSavedNow(item.id) ? "🔖 저장됨" : "🔖 저장");
+  sv.addEventListener("click", async () => {   // 숫자 4자리 코드를 받아 그 사람 목록에 저장/삭제
+    const on = await toggleSavedByCode(item, brief?.date ?? "", sectionLabel ?? "");
+    if (on == null) return;
     sv.setAttribute("aria-pressed", String(on));
     sv.textContent = on ? "🔖 저장됨" : "🔖 저장";
   });

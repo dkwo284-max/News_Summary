@@ -1,6 +1,6 @@
 // 홈 화면: 오늘 핵심 3 · 내게 영향 큰 소식 · 탭별 새 소식 · 추이 그래프 · 최근 7일 정리 · 저장한 기사. AI 없음 (이미 만들어진 브리핑·데이터 파일만 읽는다).
 import { costsCard, numbersCard, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, UV, type LiveWx, type Monthly, type Topics, type WeekThread } from "./home-extra";
-import { loadSaved, removeSaved } from "./news-tools";
+import { closeSavedView, localSaved, moveLocalToCode, openSavedByCode, removeSavedByCode, savedViewing } from "./saved";
 import { calendarCard, loadCalendar, seasonGuides } from "./calendar";
 import { canListen, loadPodAudio, startAudio, startListening, type PodAudio, type Track } from "./listen";
 import { loadTension, tensionHomeCard } from "./tension";
@@ -272,15 +272,31 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
   root.append(weekly);
   void fillWeekly(h, weekly);
 
-  // 6) 저장한 기사
-  const saved = loadSaved();
-  if (saved.length) {
-    root.append(h("section", { class: "home-card", "aria-labelledby": "hm-saved" }, h("h2", { id: "hm-saved" }, `🔖 저장한 기사 ${saved.length}`),
-      h("ul", { class: "hm-list" }, ...saved.slice(0, 12).map((s) => {
-        const x = h("button", { type: "button", class: "link-btn", "aria-label": `${s.title} 저장 해제` }, "삭제");
-        x.addEventListener("click", () => { removeSaved(s.id); ctx.rerender(); });
+  // 6) 저장한 기사 — 사람별 숫자 4자리 코드로 따로 (볼 때·삭제할 때 코드를 물어봄)
+  {
+    const v = savedViewing(), local = localSaved();
+    const body: (HTMLElement | null)[] = [];
+    if (v) {
+      const other = h("button", { type: "button", class: "link-btn" }, "닫기");
+      other.addEventListener("click", () => { closeSavedView(); ctx.rerender(); });
+      body.push(h("p", { class: "muted saved-who" }, `코드 ${v.code.slice(0, 1)}••• 의 저장 목록 · `, other));
+      body.push(v.list.length ? h("ul", { class: "hm-list" }, ...v.list.slice(0, 30).map((s) => {
+        const x = h("button", { type: "button", class: "link-btn", "aria-label": `${s.title} 저장 삭제` }, "삭제");
+        x.addEventListener("click", async () => { if (await removeSavedByCode(s.id)) ctx.rerender(); });
         return h("li", {}, h("small", { class: "muted" }, `${s.date.slice(5).replace("-", "/")} ${s.section} · `), h("a", { href: safe(s.url), target: "_blank", rel: "noopener noreferrer" }, s.title), " ", x);
-      }))));
+      })) : h("p", { class: "muted" }, "아직 저장한 기사가 없어요. 기사 아래 🔖 저장을 누르고 이 코드를 넣으면 여기에 모여요."));
+    } else {
+      const open = h("button", { type: "button", class: "quick-btn" }, "🔢 내 코드로 보기");
+      open.addEventListener("click", async () => { if (await openSavedByCode()) ctx.rerender(); });
+      body.push(h("p", { class: "muted" }, "사람마다 숫자 4자리 코드로 따로 저장돼요. 같은 코드를 넣으면 다른 기기에서도 보여요."), open);
+    }
+    if (local.length) {
+      const mv = h("button", { type: "button", class: "link-btn" }, "내 코드로 옮기기");
+      mv.addEventListener("click", async () => { if (await moveLocalToCode()) ctx.rerender(); });
+      body.push(h("p", { class: "muted" }, `코드 없이 이 기기에만 저장된 기사 ${local.length}개가 있어요 · `, mv));
+    }
+    root.append(h("section", { class: "home-card saved-card", "aria-labelledby": "hm-saved" },
+      h("h2", { id: "hm-saved" }, v ? `🔖 저장한 기사 ${v.list.length}` : "🔖 저장한 기사"), ...body));
   }
   foldCards(root);
   return root;

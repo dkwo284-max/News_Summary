@@ -141,7 +141,7 @@ export function eduTopic(item: Item): EduTopic {
   return EDU_TOPICS.find((t) => t.words.test(text)) ?? EDU_OTHER;
 }
 
-// ── 저장한 기사 (이 기기에만 저장) ──
+// ── 저장한 기사: 예전(코드 없이 이 기기에만) 저장 목록 ──
 const SAVED_KEY = "daily-brief:saved";
 export interface Saved { id: string; title: string; url: string; date: string; section: string; at: string }
 export function loadSaved(): Saved[] {
@@ -151,27 +151,7 @@ export function loadSaved(): Saved[] {
     return [];
   }
 }
-function putSaved(v: Saved[]): void {
-  try {
-    localStorage.setItem(SAVED_KEY, JSON.stringify(v.slice(0, 200)));
-  } catch {
-    /* 무시 */
-  }
-}
-export const isSaved = (id: string): boolean => loadSaved().some((x) => x.id === id);
-export function removeSaved(id: string): void {
-  putSaved(loadSaved().filter((x) => x.id !== id));
-}
-/** 저장/해제 토글. 저장하면 true */
-export function toggleSaved(item: Item, date: string, section: string): boolean {
-  const list = loadSaved();
-  if (list.some((x) => x.id === item.id)) {
-    putSaved(list.filter((x) => x.id !== item.id));
-    return false;
-  }
-  putSaved([{ id: item.id, title: item.title_ko, url: item.sources[0]?.url ?? "", date, section, at: new Date().toISOString() }, ...list]);
-  return true;
-}
+// 저장·삭제는 saved.ts (사람별 숫자 4자리 코드). 여기서는 예전에 이 기기에만 저장한 목록을 읽기만 한다.
 
 // ── 🔤 뉴스 영어 표현 → English Trainer 복습: 기사 영어 제목(또는 그 일부)을 영어 앱의 '복습 문장 직접 추가'로 보낸다 ──
 // 영어 앱 주소는 계정마다 달라(…workers.dev) 처음 한 번만 입력받아 이 기기에 저장한다. 서버로 보내는 것 없음.
