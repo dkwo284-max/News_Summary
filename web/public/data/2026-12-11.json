@@ -1,20 +1,24 @@
 {
  "date": "2026-12-11",
- "generated_at": "2026-12-11T04:07:29+13:00",
+ "generated_at": "2026-12-11T04:36:57+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "비급여 로봇수술비의 병원별 편차가 크고 민주노총 위원장에 양경수가 당선됐으며 해수부가 어항 내 낚시 전면 금지 우려에 해명했다.",
    "items": [
     {
      "id": "af63db851682",
-     "title_ko": "“같은 수술인데 1900만원 차이”…다급한 환자 울리는 로봇수술비",
+     "title_ko": "병원별 로봇수술비 최대 1900만원 차이",
      "summary_ko": [
-      "같은 암 로봇수술을 받더라도 병원에 따라 수술비가 최대 1900만원 차이 나는 것으로 나타났다.",
-      "건강보험이 적용되지 않는 로봇수술의 안전성과 효과성이 충분히 검증되지 않은 상황에서.."
+      "같은 암 로봇수술을 받더라도 병원에 따라 수술비가 최대 1900만 원까지 차이 나는 것으로 나타났다.",
+      "건강보험이 적용되지 않는 비급여 항목이어서 병원이 가격을 정하며 충분한 안전성 검증도 부족하다는 지적이다.",
+      "환자의 경제적 부담을 줄이고 대기 시간 단축용 급행료로 쓰이는 현상을 막기 위한 정부 관리가 필요하다."
      ],
-     "tags": [],
+     "tags": [
+      "의료",
+      "사회"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -24,6 +28,11 @@
      ],
      "original_title": "“같은 수술인데 1900만원 차이”…다급한 환자 울리는 로봇수술비",
      "published_at": "2026-12-10T11:51+00:00",
+     "figure": {
+      "v": "1900만 원",
+      "l": "수술비 최대 차이",
+      "l_en": "Max surgery cost difference"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -32,16 +41,26 @@
       2
      ],
      "pick": "내 생활과 직결 · 여러 사람에게 영향",
-     "pick_en": "Directly affects you · Affects a fair number of people"
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Robotic surgery costs vary by up to 19 million won depending on the hospital",
+     "summary_en": [
+      "Robotic surgery costs for the same cancer treatment showed a difference of up to 19 million won depending on the hospital.",
+      "Critics point out that prices are set by hospitals as non-reimbursable items without sufficient safety verification.",
+      "Government management is needed to reduce economic burdens on patients and prevent practices where robotic surgery acts as an express lane."
+     ]
     },
     {
      "id": "20ba8a9c4403",
      "title_ko": "민주노총 위원장에 양경수 당선…사상 첫 3선",
      "summary_ko": [
-      "양경수 민주노총 위원장이 노총 창립 이래 처음으로 3선 위원장에 당선됐다.",
-      "민주노총 중앙선거관리위원회는 10일 오후 10시께 제12기(직선 5기) 임원 선거 결선투표 개표를 마치고.."
+      "양경수 민주노총 위원장이 임원 선거 결선투표에서 당선되며 창립 이래 첫 3선 위원장이 되었다.",
+      "이번 선거는 닷새간 치러졌으며 유효투표 49만여 표 중 52.63%의 득표율을 기록했다.",
+      "양 당선자의 새로운 임기는 내년 1월부터 2029년 12월 말까지 이어질 예정이다."
      ],
-     "tags": [],
+     "tags": [
+      "고용",
+      "사회"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -59,6 +78,11 @@
      ],
      "original_title": "민주노총 위원장에 양경수 당선…사상 첫 3선",
      "published_at": "2026-12-10T12:45+00:00",
+     "figure": {
+      "v": "52.63%",
+      "l": "양경수 득표율",
+      "l_en": "Yang Kyung-soo vote share"
+     },
      "tone": "positive",
      "axes": [
       2,
@@ -67,15 +91,26 @@
       1
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
-     "pick_en": "Affects many people · Relevant to you"
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Yang Kyung-soo elected as KCTU leader for a historic third consecutive term",
+     "summary_en": [
+      "Yang Kyung-soo won the runoff election to become the first three-term leader in the history of the KCTU.",
+      "The five-day election recorded a voter turnout resulting in 52.63% of valid votes for the winning candidate.",
+      "His new term will run from January next year through the end of December 2029."
+     ]
     },
     {
      "id": "8a31e9bc07f2",
-     "title_ko": "해수부 \"어항 내 낚시 일률 금지 아냐…전용 공간 조성 검토\"",
+     "title_ko": "해수부 \"어항 내 낚시 일률 금지 아냐\"",
      "summary_ko": [
-      "해양수산부는 내년 4월부터 어항 내 수산동식물 포획·채취 행위 등을 원칙적으로 금지하는 것과 관련해 낚시를 일..."
+      "해양수산부는 내년 4월 어항 내 포획·채취 원칙적 금지와 관련해 낚시를 일률적으로 금지하는 것은 아니라고 밝혔다.",
+      "개정된 어촌·어항법에 따라 안전사고 예방과 어업활동 보장을 위해 원칙적 금지가 도입됐다.",
+      "안전 확보와 어촌 소득 증진 등의 조건을 충족하면 낚시 공간 조성과 허용을 검토할 방침이다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "교통"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -85,6 +120,11 @@
      ],
      "original_title": "해수부 \"어항 내 낚시 일률 금지 아냐…전용 공간 조성 검토\"",
      "published_at": "2026-12-10T10:12+00:00",
+     "figure": {
+      "v": "내년 4월",
+      "l": "법안 시행 시기",
+      "l_en": "Implementation timing"
+     },
      "tone": "neutral",
      "axes": [
       3,
@@ -93,10 +133,16 @@
       2
      ],
      "pick": "내 생활과 직결 · 여러 사람에게 영향",
-     "pick_en": "Directly affects you · Affects a fair number of people"
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Ministry clarifies fishing in fishing ports is not universally banned",
+     "summary_en": [
+      "The Ministry of Oceans and Fisheries stated that the upcoming ban on catching marine life in ports starting next April does not uniformly prohibit fishing.",
+      "The principle of restriction was introduced under the revised Fishing Village and Port Act to prevent safety accidents and protect fishing activities.",
+      "Fishing spaces may still be created and permitted if safety and local income-boosting conditions are met."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Hospital prices for non-reimbursable robotic surgeries vary significantly, Yang Kyung-soo was elected as the head of the KCTU, and the Ministry of Oc…"
   },
   "kr_economy": {
    "label": "경제",
@@ -364,17 +410,20 @@
   },
   "kr_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "조희대 대법원장 탄핵소추안이 통과돼 직무가 정지됐고, 여야는 장관 후보자 청문회와 예산안 처리 등을 두고 거센 공방을 벌였다.",
    "items": [
     {
      "id": "de096440b14f",
-     "title_ko": "[속보] 조희대 대법원장에 탄핵 소추의결서 송달…직무 정지",
+     "title_ko": "[속보] 조희대 대법원장 탄핵 소추의결서 송달…직무 정지",
      "summary_ko": [
-      "정점식 국민의힘 원내대표는 10일 조희대 대법원장 탄핵소추안이 국회를 통과하자 “삼권을 한 손에 쥔 괴물이 탄생했다”고 비판했다.",
-      "정 원내대표는 이날 오후 국회 본회의 직후 로텐더홀 앞에서 국민의힘 의원 전원이 참석한 가운데 발표한 입장문에서 “이 괴물은 결국 국민 개개인…",
-      "정 원내대표는 “대한민국은 민"
+      "조희대 대법원장에 대한 탄핵소추의결서가 송달되면서 10일 오후 7시 9분부로 직무가 정지됐다.",
+      "취임한 지 1095일 만에 이루어진 조치로, 국회법에 따라 소추의결서 송달 즉시 권한 행사가 정지된다.",
+      "헌법재판소의 결정이 내려질 때까지 천대엽 대법관이 대법원장 권한을 대행하게 된다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사건사고"
+     ],
      "importance": 10,
      "sources": [
       {
@@ -428,6 +477,11 @@
      ],
      "original_title": "[속보] 조희대 대법원장에 탄핵 소추의결서 송달…직무 정지",
      "published_at": "2026-12-10T13:50+00:00",
+     "figure": {
+      "v": "1095일",
+      "l": "취임 후 경과 기간",
+      "l_en": "Days in office"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -436,15 +490,25 @@
       3
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "[Breaking] Impeachment resolution delivered to Chief Justice Cho Hee-dae, suspending his duties",
+     "summary_en": [
+      "Chief Justice Cho Hee-dae's duties were suspended at 7:09 PM on the 10th following the delivery of his impeachment resolution.",
+      "The action came 1095 days after taking office, with authority suspended immediately upon delivery according to the National Assembly Act.",
+      "Supreme Court Justice Chun Dae-yeop will act as Chief Justice until a final decision is reached by the Constitutional Court."
+     ]
     },
     {
      "id": "3d45bed635b5",
-     "title_ko": "조정식, 국힘 연좌농성 뚫고 본회의 개의...국힘 “의원 9명 부상”",
+     "title_ko": "조정식, 국힘 연좌농성 뚫고 본회의 개의",
      "summary_ko": [
-      "조정식, 국힘 연좌농성 뚫고 본회의 개의...국힘 “의원 9명 부상”"
+      "조정식이 국민의힘의 연좌농성을 뚫고 본회의를 개의했다.",
+      "이 과정에서 국민의힘은 의원들이 부상을 입었다며 거세게 반발했다.",
+      "국회 운영과 본회의 개의를 둘러싼 여야 간의 대립이 한층 고조될 전망이다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -462,15 +526,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Cho Jung-sik opens plenary session through People Power Party sit-in",
+     "summary_en": [
+      "Cho Jung-sik convened the plenary session despite the sit-in protest by the People Power Party.",
+      "The opposition party strongly protested, claiming that several of its lawmakers sustained injuries during the process.",
+      "Confrontations between the ruling and opposition blocs over parliamentary operations are expected to further escalate."
+     ]
     },
     {
      "id": "f78cf8bf3280",
-     "title_ko": "“인건비도 편성 못 해”…추미애, 이 대통령 만나 경기도 재정난 호소",
+     "title_ko": "추미애, 이 대통령 만나 경기도 재정난 호소",
      "summary_ko": [
-      "추미애 경기도지사는 10일 급격한 세수 감소와 국고보조사업 매칭 부담 증가로 인한 지방정부의 재정위기를 토로하며 재정 분권과 국비 지원 확대를…"
+      "추미애 경기도지사는 중앙지방협력회의에 참석해 심각한 세수 감소로 인한 지방정부의 재정 위기를 호소했다.",
+      "경기도는 공무원 인건비 3개월분조차 편성하기 어려울 정도로 재정 상황이 악화된 상태다.",
+      "지방교부세 산정 기준 현실화와 필수 예산에 대한 국비 지원 확대로 도민 불안을 해소할 전망이다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -488,15 +563,25 @@
       2
      ],
      "pick": "내 생활과 직결 · 여러 사람에게 영향",
-     "pick_en": "Directly affects you · Affects a fair number of people"
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Choo Mi-ae appeals Gyeonggi Province's financial crisis to President Lee",
+     "summary_en": [
+      "Gyeonggi Governor Choo Mi-ae appealed local government fiscal crises caused by sharp revenue drops during a central-local cooperation meeting.",
+      "Gyeonggi Province's financial condition has worsened to the point where even three months of civil servant salaries are difficult to secure.",
+      "Realistic adjustments to local allocation taxes and expanded national funding for essential budgets are urged to resolve public anxiety."
+     ]
     },
     {
      "id": "73322db93c89",
-     "title_ko": "임웅순 \"북한이 처한 국제환경 바꿔야 의미있는 대화 가능\"(종합2보)",
+     "title_ko": "임웅순 \"북한 처한 국제환경 바꿔야 대화 가능\"",
      "summary_ko": [
-      "임웅순 외교부 장관 후보자는 북한을 대화로 불러내기 위해서는 북한의 계산을 바꿀 수 있어야 하고 그러려..."
+      "임웅순 외교부 장관 후보자는 북한을 대화로 이끌기 위해 북한이 처한 국제환경을 바꿔야 한다고 밝혔다.",
+      "북한의 셈법을 바꾸기 위해 주변국과의 관계를 다지고 외교적 소통을 유지할 필요성을 언급했다.",
+      "향후 미북 간 대화 재개를 위해 관련국들과 계속 협의해 나갈 계획이다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -514,15 +599,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Lim Woong-soon says changing North Korea's international environment is key to dialogue",
+     "summary_en": [
+      "Foreign Minister nominee Lim Woong-soon stated that North Korea's international environment must be changed to bring Pyongyang to the negotiating table.",
+      "He emphasized the need to strengthen ties with neighboring countries and maintain communication to alter North Korea's calculations.",
+      "He plans to continue consultations with relevant nations to facilitate future U.S.-North Korea talks."
+     ]
     },
     {
      "id": "e6c568efb8a5",
-     "title_ko": "韓청문회 대격돌…野 \"여의도 전청조\"·與 \"티끌 문제있다는 식\"(종합2보)",
+     "title_ko": "한준호 청문회 여야 격돌…경력 의혹 공방",
      "summary_ko": [
-      "11·23 개각에 뒤따른 국회 인사청문 정국에서 검증 공방의 뇌관으로 급부상한 한준호 행정안전부 장관 후보자 ..."
+      "한준호 행정안전부 장관 후보자 인사청문회에서 여야가 경력 의혹을 두고 거센 공방을 벌였다.",
+      "야당은 후보자의 학력과 이력 관련 거짓말 논란을 지적하며 전방위 낙마 공세를 펼쳤다.",
+      "여당은 가십성 청문회라고 반박하며 후보자 방어에 총력을 기울였다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "방송"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -540,15 +636,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Ruling and opposition parties clash at Han Jun-ho's confirmation hearing over career disputes",
+     "summary_en": [
+      "Rival parties engaged in a fierce battle over career-related suspicions during the confirmation hearing for Interior and Safety Minister nominee Han Jun-ho.",
+      "The opposition launched a full-scale offensive demanding his resignation, pointing out controversies over his academic and career background.",
+      "The ruling party countered that the proceedings resembled a gossip-oriented hearing and exerted efforts to defend the nominee."
+     ]
     },
     {
      "id": "20b67c501c0b",
      "title_ko": "\"가본 적 없는 길 진입\"…정치가 삼킨 '사법부 독립' 기준",
      "summary_ko": [
-      "\"가본 적 없는 길 진입\"…정치가 삼킨 '사법부 독립' 기준"
+      "사법부 독립의 기준이 정치적 갈등 속에 흔들리며 전례 없는 위기 국면에 진입했다.",
+      "사법부와 입법부 간의 긴장이 고조되면서 헌정 사상 유례없는 상황들이 이어지고 있다.",
+      "향후 정치권과 사법 체계 전반에 걸쳐 큰 파장과 제도적 변화를 불러올 것으로 보인다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -566,10 +673,16 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Entering uncharted territory as politics swallows judicial independence standards",
+     "summary_en": [
+      "Standards of judicial independence have entered an unprecedented crisis amid escalating political conflicts.",
+      "As tensions between the judiciary and legislature mount, unprecedented constitutional situations continue to unfold.",
+      "This is expected to trigger significant ripples and institutional shifts across the political sphere and legal system."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Chief Justice Cho Hee-dae was suspended following the passage of his impeachment motion, while rival parties engaged in fierce battles over ministeri…"
   },
   "kr_world": {
    "label": "국제",
@@ -2089,16 +2202,20 @@
   },
   "nz_immigration": {
    "label": "이민 레이더",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "뉴질랜드 이민·비자 제도가 개편되는 가운데 노동권 침해 및 투자 비자 변경 소식이 이어졌습니다.",
    "items": [
     {
      "id": "648a9f066ccf",
-     "title_ko": "Migrant got work visa for Auckland after signing both a job offer and a resignation letter",
+     "title_ko": "오클랜드 이주민, 입사 제의와 사직서 동시 서명 후 취업비자 발급",
      "summary_ko": [
-      "Migrant got work visa for Auckland after signing both a job offer and a resigna…"
+      "오클랜드에서 한 이주노동자가 입사 제의서와 사직서에 동시에 서명한 후 취업비자를 발급받았습니다.",
+      "이와 같은 고용 관행은 이주 노동자의 고용 안정성에 큰 위협이 될 수 있습니다.",
+      "향후 비자 신청 및 고용 계약 과정에서 불공정 계약에 대한 철저한 주의가 요구됩니다."
      ],
      "tags": [
-      "이민"
+      "비자",
+      "이민",
+      "고용"
      ],
      "importance": 9,
      "sources": [
@@ -2109,23 +2226,31 @@
      ],
      "original_title": "Migrant got work visa for Auckland after signing both a job offer and a resignation letter",
      "published_at": "2026-12-10T02:51+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "졸업 후 취업비자를 준비할 때 부당한 고용 조건이나 강요된 사직서 서명에 주의해야 합니다.",
      "radar": 8,
      "tone": "neutral",
      "pick": "이민 관련도 8/10",
      "pick_en": "Immigration relevance 8/10",
-     "title_en": "Migrant got work visa for Auckland after signing both a job offer and a resignation letter"
+     "title_en": "Migrant got work visa for Auckland after signing both a job offer and a resignation letter",
+     "summary_en": [
+      "A migrant worker in Auckland obtained a work visa after signing both a job offer and a resignation letter simultaneously.",
+      "Such employment practices can pose a significant threat to the job security of migrant workers.",
+      "Thorough attention to unfair contracts is required during future visa applications and employment processes."
+     ],
+     "why_it_matters_en": "Be cautious of unfair employment conditions or forced resignation letter signing when preparing for a post-study work visa."
     },
     {
      "id": "62a2417f9c31",
-     "title_ko": "The end of two PRV commitment pathways: are you affected?",
+     "title_ko": "영주권 확정을 위한 두 가지 투자·사업 경로 종료",
      "summary_ko": [
-      "The End of Two PRV Commitment Pathways: Are you Affected?",
-      "For many resident visa holders, obtaining a Permanent Resident Visa (PRV) is th…",
-      "On 30 November Immigration New Zealand (INZ) announced that two pathways to dem…"
+      "이민성(INZ)은 11월 30일자로 영주권자 자격 유지를 위한 두 가지 헌신 경로를 종료한다고 발표했습니다.",
+      "폐지되는 경로는 100만 뉴질랜드 달러 투자 유지 또는 12개월간 뉴질랜드에 유익한 사업 운영입니다.",
+      "기존 승인자는 2027년 5월 30일까지 요건을 충족해 PRV를 신청하거나 유예 기간을 활용해야 합니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "영주권",
+      "비자"
      ],
      "importance": 8,
      "sources": [
@@ -2136,28 +2261,36 @@
      ],
      "original_title": "The end of two PRV commitment pathways: are you affected?",
      "published_at": "2026-12-08T01:41+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "장기적인 영주권 취득 경로 변화를 파악하여 향후 비자 및 거주 전략을 세우는 데 참고해야 합니다.",
+     "figure": {
+      "v": "100만 달러",
+      "l": "최소 투자금",
+      "l_en": "Minimum Investment"
+     },
      "radar": 8,
      "tone": "neutral",
      "pick": "이민 관련도 8/10",
      "pick_en": "Immigration relevance 8/10",
      "title_en": "The end of two PRV commitment pathways: are you affected?",
      "summary_en": [
-      "The End of Two PRV Commitment Pathways: Are you Affected?",
-      "For many resident visa holders, obtaining a Permanent Resident Visa (PRV) is the final step in securing their future in New Zealand.",
-      "On 30 November Immigration New Zealand (INZ) announced that two pathways to demonstrate a commitment to New Zealand are ending."
-     ]
+      "Immigration New Zealand announced the termination of two commitment pathways for resident visa holders on November 30.",
+      "The ending pathways are maintaining a $1 million investment or operating a beneficial business for 12 months.",
+      "Existing applicants must meet requirements and apply by May 30, 2027, or utilize transition arrangements."
+     ],
+     "why_it_matters_en": "It helps to understand long-term resident visa pathway changes when planning your future residence strategy."
     },
     {
      "id": "5d2bca8beac9",
-     "title_ko": "New Zealand Changes Investor Visa Rules for Build to Rent Funds",
+     "title_ko": "임대용 주택 펀드를 포함한 투자자 비자 규정 변경",
      "summary_ko": [
-      "Immigration New Zealand (INZ) has announced that, from December 7, 2026, fund m…",
-      "AIP applicants will be able to invest in Build to Rent managed funds that have…"
+      "이민성은 2026년 12월 7일부터 AIP 성장 카테고리의 투자 옵션으로 임대용 주택 펀드를 추가했습니다.",
+      "이번 변경으로 AIP 신청자들은 승인된 임대용 주택 관리형 펀드에 투자할 수 있게 되었습니다.",
+      "성장 카테고리의 관리형 펀드와 직접 투자에 대해 주요 인사의 트랙 레코드 등 더 엄격한 요건이 적용됩니다."
      ],
      "tags": [
       "이민",
-      "주거"
+      "부동산",
+      "경제"
      ],
      "importance": 10,
      "sources": [
@@ -2172,23 +2305,34 @@
      ],
      "original_title": "New Zealand Changes Investor Visa Rules for Build to Rent Funds",
      "published_at": "2026-12-10T01:20+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "향후 뉴질랜드 이민 정책 및 자본 투자 관련 규제 동향을 이해하는 데 도움이 됩니다.",
+     "figure": {
+      "v": "3년",
+      "l": "최대 승인 기간",
+      "l_en": "Max Approval Period"
+     },
      "radar": 5,
      "tone": "neutral",
      "title_en": "New Zealand Changes Investor Visa Rules for Build to Rent Funds",
      "summary_en": [
-      "Immigration New Zealand (INZ) has announced that, from December 7, 2026, fund managers can apply to Invest New Zealand to have eligible Build to Rent developments become…",
-      "AIP applicants will be able to invest in Build to Rent managed funds that have been approved by Invest […] The post New Zealand Changes Investor Visa Rules for Build t"
-     ]
+      "Immigration New Zealand added Build to Rent managed funds as an acceptable investment option under the AIP Growth category from December 7, 2026.",
+      "This change allows AIP applicants to invest in approved Build to Rent managed funds.",
+      "Stricter requirements, including track-record rules, now apply to managed funds and direct investments under the Growth category."
+     ],
+     "why_it_matters_en": "It helps to understand future New Zealand immigration policy and capital investment regulatory trends."
     },
     {
      "id": "e661350e422f",
-     "title_ko": "Chinese migrant worker in Auckland denied job over English skills",
+     "title_ko": "오클랜드의 중국인 이주노동자, 영어 실력 부족으로 일자리 거절당해",
      "summary_ko": [
-      "Chinese migrant worker in Auckland denied job over English skills"
+      "오클랜드에서 일하고자 했던 한 중국인 이주노동자가 영어 실력 부족을 이유로 채용이 거절되었습니다.",
+      "현지 노동 시장에서는 직무 수행을 위한 원활한 영어 소통 능력이 점차 중요한 요소로 작용하고 있습니다.",
+      "취업을 앞둔 유학생들은 영어 역량 강화와 현지 구직 시장 적응에 집중해야 합니다."
      ],
      "tags": [
-      "이민"
+      "고용",
+      "이민",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -2199,19 +2343,29 @@
      ],
      "original_title": "Chinese migrant worker in Auckland denied job over English skills",
      "published_at": "2026-12-10T09:12+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "졸업 후 현지 취업을 위해 어학 능력과 직무 소통 역량을 키우는 것이 매우 중요함을 보여줍니다.",
      "radar": 5,
      "tone": "neutral",
-     "title_en": "Chinese migrant worker in Auckland denied job over English skills"
+     "title_en": "Chinese migrant worker in Auckland denied job over English skills",
+     "summary_en": [
+      "A Chinese migrant worker seeking employment in Auckland was denied a job due to insufficient English skills.",
+      "Fluent English communication skills are becoming an increasingly important factor in the local labor market.",
+      "Graduating international students must focus on strengthening English proficiency and adapting to the local job market."
+     ],
+     "why_it_matters_en": "It shows that developing language and workplace communication skills is vital for local employment after graduation."
     },
     {
      "id": "5e0bc1aea908",
-     "title_ko": "Migrant worker left searching dumpsters for food awarded $30k over dismissal",
+     "title_ko": "쓰레기통 뒤지던 이주노동자, 부당 해고로 3만 달러 배상 판정",
      "summary_ko": [
-      "Migrant worker left searching dumpsters for food awarded $30k over dismissal"
+      "생활고로 쓰레기통을 뒤지던 이주노동자가 부당 해고 소송에서 승소해 3만 달러를 배상받게 되었습니다.",
+      "이번 판결은 취약한 지위에 놓인 이주노동자에 대한 부당한 대우와 고용주의 책임을 엄중히 다뤘습니다.",
+      "이주노동자들은 자신의 노동 권리와 구제 절차를 숙지하고 부당 대우에 대처해야 합니다."
      ],
      "tags": [
-      "이민"
+      "고용",
+      "사건사고",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -2222,19 +2376,34 @@
      ],
      "original_title": "Migrant worker left searching dumpsters for food awarded $30k over dismissal",
      "published_at": "2026-12-09T23:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "취업비자로 일하는 동안 부당 해고나 노동권 침해에 맞설 수 있는 법적 권리를 확인시켜 줍니다.",
+     "figure": {
+      "v": "3만 달러",
+      "l": "배상금",
+      "l_en": "Compensation"
+     },
      "radar": 5,
      "tone": "positive",
-     "title_en": "Migrant worker left searching dumpsters for food awarded $30k over dismissal"
+     "title_en": "Migrant worker left searching dumpsters for food awarded $30k over dismissal",
+     "summary_en": [
+      "A migrant worker who was left searching dumpsters for food won a wrongful dismissal case and was awarded $30k.",
+      "This ruling strictly addressed unfair treatment and employer responsibilities toward vulnerable migrant workers.",
+      "Migrant workers should familiarize themselves with labor rights and remedies to address unfair treatment."
+     ],
+     "why_it_matters_en": "It confirms your legal rights to counter wrongful dismissal or labor rights violations while working on a work visa."
     },
     {
      "id": "10122696bf38",
-     "title_ko": "New Zealand’s visa-free access to US possibly under threat",
+     "title_ko": "뉴질랜드의 미국 무비자 입국 혜택 중단 위기 가능성",
      "summary_ko": [
-      "New Zealand’s visa-free access to US possibly under threat"
+      "뉴질랜드 국민이 누려온 미국 무비자 입국(ESTA 등) 혜택이 향후 위협받을 가능성이 제기되었습니다.",
+      "관련 규정 및 안보 기준 변화에 따라 국가 간 여행 허가 제도가 재검토되고 있습니다.",
+      "향후 양국 간 외교 및 이민 관련 정책 변화를 주시할 필요가 있습니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "정치",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -2245,13 +2414,19 @@
      ],
      "original_title": "New Zealand’s visa-free access to US possibly under threat",
      "published_at": "2026-12-09T08:19+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "시민권 취득 후 여권의 국제적 효력이나 해외 여행 계획에 간접적인 관심을 두어야 합니다.",
      "radar": 5,
      "tone": "neutral",
-     "title_en": "New Zealand’s visa-free access to US possibly under threat"
+     "title_en": "New Zealand’s visa-free access to US possibly under threat",
+     "summary_en": [
+      "The possibility has been raised that New Zealand's visa-free travel access to the US may face threats.",
+      "Travel authorization systems are being reassessed in light of changing regulations and security standards.",
+      "It is necessary to monitor future policy changes related to diplomacy and immigration between the two countries."
+     ],
+     "why_it_matters_en": "It is worth keeping an indirect eye on the international effectiveness of passports and travel plans after obtaining citizenship."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "As New Zealand's immigration and visa systems are reformed, reports of labor rights violations and investor visa changes continue."
   }
  },
  "extras": {
@@ -2895,26 +3070,20 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
+  "degraded_reason": "요약 실패: kr_economy, kr_entertainment, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics",
   "rank_fallback": true,
-  "retries": 2,
+  "retries": 3,
   "quality": {
    "items": 67,
-   "bad": 46,
+   "bad": 34,
    "redone": [],
    "bad_ids": [
-    "8a31e9bc07f2",
     "8abf1f6d0248",
     "c578e0bb376a",
     "16014a219f45",
     "fcd130bf277e",
     "31bfdf651025",
     "7154ccbc1ddb",
-    "3d45bed635b5",
-    "f78cf8bf3280",
-    "73322db93c89",
-    "e6c568efb8a5",
-    "20b67c501c0b",
     "923ffb40771a",
     "bb5861bc4b7b",
     "60cd7b50250c",
@@ -2932,14 +3101,24 @@
     "a9cf2decf471",
     "3c228b749045",
     "d5af505187f6",
-    "db82207190db"
+    "db82207190db",
+    "10b629660da9",
+    "c503bc45d07f",
+    "9ee7cd5af996",
+    "1fd5fc64358b",
+    "3a4d7b3b4b4a",
+    "dc6f7d33b16a"
    ]
   },
   "rank_retries": 2,
   "repaired": {
-   "summary": [],
+   "summary": [
+    "nz_immigration",
+    "kr_society",
+    "kr_politics"
+   ],
    "insight": false,
-   "requests": 0
+   "requests": 2
   },
   "reranked": {
    "at": "2026-12-10T15:07:02+00:00",
