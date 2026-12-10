@@ -225,6 +225,11 @@ def make(brief: dict, lang: str, man_name: str, prefix: str, pattern: str, clien
     if not chs:
         log(f"[{lang}] no script — skip")
         return "skip"
+    if lang == "ko":
+        letters = re.findall(r"[A-Za-z가-힣]", " ".join(c["text"] for c in chs))
+        if letters and sum(1 for c in letters if "가" <= c <= "힣") / len(letters) < 0.5:
+            log("[ko] script is mostly not Korean (AI summary failed?) — skip (browser voice is used)")
+            return "skip"
     h = script_hash(brief, chs, lang)
     man_p = OUT / man_name
     try:

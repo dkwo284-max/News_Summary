@@ -107,3 +107,14 @@ def test_english_audio_when_script_has_english(tmp_path, monkeypatch):
     en = json.loads((tmp_path / "audio" / "podcast-en.json").read_text(encoding="utf-8"))
     assert en["lang"] == "en" and en["src"].startswith("audio/podcast-en-") and (tmp_path / en["src"]).exists() and (tmp_path / ko["src"]).exists()
     assert pa.STYLE_EN in styles and pa.STYLE in styles
+
+
+def test_korean_audio_skipped_when_script_is_mostly_english(tmp_path, monkeypatch):
+    """요약 실패로 영어 원문이 섞인 '한국어' 대본은 음성 파일로 만들지 않는다 (화면은 폰 음성으로)"""
+    brief = json.loads(json.dumps(BRIEF, ensure_ascii=False))
+    for s in brief["podcast"]["segments"]:
+        s["text"] = "'So we're stuck here': Tree blocks road near school as fire burns nearby. Residents were told to leave."
+    calls = []
+    monkeypatch.setattr(pa, "OUT", tmp_path / "audio")
+    monkeypatch.setattr(pa, "synth", lambda *a, **k: calls.append(1) or (_ for _ in ()).throw(RuntimeError("no")))
+    assert pa.make(brief, "ko", "podcast.json", "podcast-", "podcast-[0-9]*.mp3", None, "k", ["m"]) == "skip" and not calls

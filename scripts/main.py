@@ -261,6 +261,11 @@ def repair_only(cfg: dict, data_dir: Path, cur: dict, local_now, retries: int, a
         set_output("generated", "true")
         set_output("date", f"{today} (repair pending)")
         return 0
+    try:   # 🎧 대본도 고친 지면에 맞춰 다시 (영어 원문으로 만든 대본이 남지 않게)
+        from podcast import refresh_podcast
+        refresh_podcast(cur, cfg, llm)
+    except Exception as e:  # noqa: BLE001
+        log.warning("podcast refresh failed: %s", e)
     cur["generated_at"] = datetime.now(timezone.utc).astimezone(tz(cfg)).isoformat(timespec="seconds")
     try:
         from incidents import update_incidents
