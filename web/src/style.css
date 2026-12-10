@@ -1498,3 +1498,42 @@ small { font-size: max(12px, 80%); }
 .code-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 1000; max-width: calc(100vw - 32px); padding: 10px 16px; border-radius: 12px; background: var(--text); color: var(--surface); font-size: .875rem; box-shadow: 0 6px 24px rgb(0 0 0 / .25); }
 .saved-card .quick-btn { margin-top: 4px; }
 .saved-who { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+
+/* 🧭 이민 정책 주도권: 우파(파랑)·중도(청록)·좌파(빨강) — 블록 색은 막대·점에만, 글자는 본문색 */
+.pl-card { --b-right: #2563eb; --b-centre: #0d9488; --b-left: #dc2626; margin: 10px 0; padding: 12px; border-radius: 14px; border: 1px solid var(--line, color-mix(in srgb, var(--muted) 30%, transparent)); background: var(--surface); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .pl-card { --b-right: #60a5fa; --b-centre: #2dd4bf; --b-left: #f87171; } }
+:root[data-theme="dark"] .pl-card { --b-right: #60a5fa; --b-centre: #2dd4bf; --b-left: #f87171; }
+.pl-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pl-head h3 { margin: 0; font-size: 1rem; }
+.pl-verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 10px 0 6px; }
+.pl-v { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--muted) 8%, transparent); }
+.pl-k { font-size: .72rem; color: var(--muted); }
+.pl-tag { font-weight: 800; font-size: .88rem; padding-left: 8px; border-left: 4px solid var(--muted); line-height: 1.25; }
+.pl-tag.b-right { border-color: var(--b-right); } .pl-tag.b-centre { border-color: var(--b-centre); } .pl-tag.b-left { border-color: var(--b-left); }
+.pl-text { font-size: .86rem; margin: 6px 0; }
+.pl-bar { position: relative; display: flex; gap: 2px; height: 26px; margin: 10px 0 4px; border-radius: 6px; overflow: visible; }
+.pl-seg { display: flex; align-items: center; justify-content: center; min-width: 0; color: #fff; font-size: .7rem; font-weight: 700; }
+.pl-seg:first-child { border-radius: 6px 0 0 6px; } .pl-seg:nth-last-child(2) { border-radius: 0 6px 6px 0; }
+.pl-seg em { font-style: normal; font-variant-numeric: tabular-nums; }
+.pl-seg.b-right { background: var(--b-right); } .pl-seg.b-centre { background: var(--b-centre); } .pl-seg.b-left { background: var(--b-left); }
+.pl-seg.s1 { filter: brightness(.82); } .pl-seg.s2 { filter: brightness(.68); }
+.pl-maj { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text); transform: translateX(-1px); }
+.pl-maj::after { content: "▲"; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); font-size: .55rem; color: var(--text); font-style: normal; }
+.pl-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .78rem; margin-top: 16px; }
+.pl-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.pl-dot.b-right { background: var(--b-right); } .pl-dot.b-centre { background: var(--b-centre); } .pl-dot.b-left { background: var(--b-left); }
+.pl-sub { margin: 14px 0 6px; font-size: .88rem; }
+.pl-sub small { font-weight: 400; font-size: .72rem; }
+.pl-scen { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.pl-scen li { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--muted) 6%, transparent); font-size: .82rem; }
+.pl-scen li.top { outline: 2px solid var(--b-right); outline-offset: -2px; }
+.pl-ss { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pl-so { grid-column: 1 / -1; }
+.pl-issues { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.pl-issues th, .pl-issues td { text-align: left; padding: 5px 4px; border-bottom: 1px solid color-mix(in srgb, var(--muted) 20%, transparent); vertical-align: middle; }
+.pl-issues thead th { font-size: .72rem; color: var(--muted); font-weight: 600; }
+.pl-issues tr.mine th[scope="row"] { font-weight: 800; }
+.pl-issues th[scope="row"] { white-space: nowrap; }
+.pl-lean small { display: block; margin-top: 2px; font-size: .7rem; }
+.pl-ins { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .84rem; }
+.pl-ins li { display: grid; grid-template-columns: 1.4em 1fr; gap: 6px; }

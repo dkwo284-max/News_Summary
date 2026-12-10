@@ -128,6 +128,36 @@
       "label": "RNZ 2026 선거 결과",
       "url": "https://www.rnz.co.nz/news/election-2026-results",
       "type": "언론"
+    },
+    "caretaker": {
+      "label": "내각사무처 회람 CO (26) 7 · 과도정부 기간 의사결정 (2026-11)",
+      "url": "https://www.dpmc.govt.nz/sites/default/files/2026-11/co-26-7-government-decision-making-caretaker-government.pdf",
+      "type": "공식"
+    },
+    "caretaker_rule": {
+      "label": "내각 매뉴얼 · 과도정부 관례",
+      "url": "https://www.dpmc.govt.nz/our-business-units/cabinet-office/supporting-work-cabinet/cabinet-manual/6-elections-transitions-and-government-formation/caretaker-convention",
+      "type": "공식"
+    },
+    "top_options": {
+      "label": "1News · 오퍼튜니티의 선택지 (2026-12-03)",
+      "url": "https://www.1news.co.nz/2026/12/03/opportunitys-options-decoded-from-coalition-to-the-cross-benches/",
+      "type": "언론"
+    },
+    "demo_brief": {
+      "label": "Democracy Project · 최소 연정 전망",
+      "url": "https://www.democracyproject.org.nz/p/democracy-briefing-the-signs-point",
+      "type": "분석"
+    },
+    "rnz_letter": {
+      "label": "RNZ · 힙킨스, 오퍼튜니티에 보낼 서한 준비",
+      "url": "https://www.rnz.co.nz/news/politics_election-2026/3138098/hipkins-had-letter-about-coalition-talks-ready-for-opportunity-after-final-election-results",
+      "type": "언론"
+    },
+    "stuff_top": {
+      "label": "Stuff · 오퍼튜니티, ACT·NZ퍼스트와 대화 안 해",
+      "url": "https://www.stuff.co.nz/politics/361068470/opportunity-goes-quiet-not-talking-act-or-nz-first",
+      "type": "언론"
     }
   },
   "dirs": {
@@ -889,5 +919,188 @@
         "inz_mar"
       ]
     }
-  ]
+  ],
+  "balance": {
+    "asof": "2026-12-10",
+    "total": 130,
+    "majority": 66,
+    "blocs": [
+      {
+        "id": "right",
+        "label": "우파",
+        "label_en": "Right",
+        "parties": [
+          {
+            "id": "national",
+            "name": "국민",
+            "name_en": "National",
+            "seats": 40
+          },
+          {
+            "id": "act",
+            "name": "ACT",
+            "seats": 13
+          },
+          {
+            "id": "nzfirst",
+            "name": "NZ퍼스트",
+            "name_en": "NZ First",
+            "seats": 12
+          }
+        ]
+      },
+      {
+        "id": "centre",
+        "label": "중도",
+        "label_en": "Centre",
+        "parties": [
+          {
+            "id": "top",
+            "name": "오퍼튜니티",
+            "name_en": "Opportunity",
+            "seats": 7
+          }
+        ]
+      },
+      {
+        "id": "left",
+        "label": "좌파",
+        "label_en": "Left",
+        "parties": [
+          {
+            "id": "labour",
+            "name": "노동",
+            "name_en": "Labour",
+            "seats": 36
+          },
+          {
+            "id": "greens",
+            "name": "녹색",
+            "name_en": "Green",
+            "seats": 17
+          },
+          {
+            "id": "tpm",
+            "name": "테 파티 마오리",
+            "name_en": "Te Pāti Māori",
+            "seats": 5
+          }
+        ]
+      }
+    ],
+    "lead": {
+      "bloc": "right",
+      "label": "우파 주도",
+      "label_en": "Right leads",
+      "text": "지금 이민 정책을 쥔 쪽은 우파입니다. 국민당 주도 정부가 새 정부가 설 때까지 과도정부로 업무를 이어 가고, 지금의 이민 규정(SMC 새 영주권 경로 등)도 이 정부가 만든 것이에요.",
+      "text_en": "The right holds immigration policy right now. The National-led government carries on as a caretaker until a new government is formed, and today's immigration rules (such as the new SMC residence pathways) were made by this government.",
+      "src": [
+        "caretaker",
+        "natrel"
+      ]
+    },
+    "edge": {
+      "bloc": "right",
+      "label": "우파 우세 · 65석",
+      "label_en": "Right ahead · 65 seats",
+      "text": "우파 3당 65석 대 좌파 3당 58석. 과반(66석)에는 둘 다 못 미쳐, 중도 오퍼튜니티(7석)가 결정권을 쥐고 있어요. 오퍼튜니티가 좌파 편에 서면 65 대 65 동수가 됩니다.",
+      "text_en": "The three right-bloc parties hold 65 seats to the left bloc's 58. Neither reaches a majority (66), so the centrist Opportunity Party (7) holds the balance. If Opportunity sided with the left, it would be 65–65.",
+      "src": [
+        "elofficial",
+        "abc_final"
+      ]
+    },
+    "scenarios": [
+      {
+        "label": "우파 정부 + 오퍼튜니티 기권",
+        "label_en": "Right government, Opportunity abstains",
+        "seats": "65 대 58",
+        "seats_en": "65 vs 58",
+        "odds": "가장 유력 (언론 분석)",
+        "odds_en": "Most likely (media analysis)",
+        "src": [
+          "demo_brief"
+        ]
+      },
+      {
+        "label": "우파 + 오퍼튜니티 합의",
+        "label_en": "Right + Opportunity agreement",
+        "seats": "72석",
+        "seats_en": "72 seats",
+        "odds": "협상 중 · 오퍼튜니티는 ACT·NZ퍼스트와 아직 대화 안 함(보도)",
+        "odds_en": "In talks · Opportunity not yet talking to ACT or NZ First (reported)",
+        "src": [
+          "stuff_top",
+          "top_options"
+        ]
+      },
+      {
+        "label": "좌파 + 오퍼튜니티",
+        "label_en": "Left + Opportunity",
+        "seats": "65 대 65",
+        "seats_en": "65 vs 65",
+        "odds": "동수라 과반 불가 · 노동당은 제안 서한을 준비했다고 공개",
+        "odds_en": "A tie, no majority · Labour says it had an offer letter ready",
+        "src": [
+          "rnz_letter"
+        ]
+      },
+      {
+        "label": "합의 실패 → 재선거",
+        "label_en": "No deal → new election",
+        "seats": "–",
+        "seats_en": "–",
+        "odds": "가능성 거론 (선관위 대비)",
+        "odds_en": "Being discussed (Electoral Commission preparing)",
+        "src": [
+          "nzh_talks"
+        ]
+      }
+    ],
+    "insights": [
+      {
+        "icon": "⏸",
+        "text": "과도정부는 관례상 새 정책·큰 정책 변경을 미뤄요. 그래서 새 정부가 서기 전까지는 지금의 SMC·AEWV 규정이 그대로일 가능성이 가장 큽니다.",
+        "text_en": "By convention a caretaker government defers new policy and major changes, so the current SMC and AEWV rules are most likely to stay as they are until a new government is formed.",
+        "src": [
+          "caretaker_rule",
+          "caretaker"
+        ]
+      },
+      {
+        "icon": "⚖️",
+        "text": "우파 안에서도 방향이 갈려요. 국민당(40석)은 영주권 경로 확대·영주권 유지 쪽, ACT·NZ퍼스트(합 25석)는 영주권·시민권 문턱을 높이는 공약이에요. 그래서 '우파 정부'라도 이민부 장관을 어느 당이 맡느냐가 방향을 가릅니다 — NZ퍼스트는 자기 당이 맡아야 한다고 주장했어요.",
+        "text_en": "The right is split too. National (40) favours wider residence pathways and keeping PR, while ACT and NZ First (25 combined) pledge higher thresholds for PR and citizenship. So even under a right government, which party gets the immigration portfolio decides the direction — NZ First has said it should be one of its MPs.",
+        "src": [
+          "natrel",
+          "rnz_act",
+          "rnz_nzf",
+          "nzh_talks"
+        ]
+      },
+      {
+        "icon": "🔁",
+        "text": "좌파라고 다 완화는 아니에요. 노동당도 영주권까지 필요한 거주 기간을 2년에서 4년으로 늘리는 공약이고, 뚜렷한 완화는 녹색당뿐이에요.",
+        "text_en": "The left isn't uniformly looser either. Labour also pledges to lengthen the residence needed for PR from 2 to 4 years; only the Greens clearly loosen.",
+        "src": [
+          "labour",
+          "rnz_conf"
+        ]
+      },
+      {
+        "icon": "❓",
+        "text": "열쇠를 쥔 중도 오퍼튜니티의 2026년 이민 공약은 공식 자료로 확인하지 못했어요. 협상에서 이민 조항이 나오면 여기에 반영합니다.",
+        "text_en": "We couldn't confirm the 2026 immigration platform of the kingmaker, Opportunity, from official sources. We'll add it here if immigration terms come out of the talks.",
+        "src": [
+          "top_options"
+        ]
+      },
+      {
+        "icon": "👉",
+        "text": "연정 합의문이 나오면 ① 이민부 장관이 어느 당인지 ② 영주권·시민권 기간 ③ 취업비자(AEWV) 개편, 이 세 가지를 먼저 보세요. 내 영주권 일정에 바로 닿는 부분이에요.",
+        "text_en": "When a coalition agreement is published, check three things first: (1) which party holds immigration, (2) PR and citizenship time requirements, (3) changes to work visas (AEWV). These directly affect your path to residence.",
+        "src": []
+      }
+    ]
+  }
 }

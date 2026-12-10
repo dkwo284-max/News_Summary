@@ -12,6 +12,15 @@ interface Issue { id: string; icon: string; label: string; stages: string[] }
 interface TLItem { date: string; party: string; issue: string; dir: string; title: string; detail: string; src: string[]; conf?: string }
 interface Govt { id: string; type: "done" | "pending" | "pledge"; title: string; party?: string; parties?: string[]; date?: string | null; stages: string[]; detail: string; src: string[]; conf?: string }
 interface Watch { when: string; title: string; why: string; src: string[] }
+interface BlocParty { id: string; name: string; seats: number }
+interface Bloc { id: "right" | "centre" | "left"; label: string; parties: BlocParty[] }
+interface Balance {
+  asof: string; total: number; majority: number; blocs: Bloc[];
+  lead: { bloc: string; label: string; text: string; src: string[] };
+  edge: { bloc: string; label: string; text: string; src: string[] };
+  scenarios: { label: string; seats: string; odds: string; src: string[] }[];
+  insights: { icon: string; text: string; src: string[] }[];
+}
 export interface PolicyData {
   updated: string; note: string;
   election: { date: string; status: string; detail: string; sources: string[] };
@@ -19,6 +28,7 @@ export interface PolicyData {
   dirs: Record<string, { label: string; icon: string }>;
   statuses: Record<string, string>;
   issues: Issue[]; parties: Party[]; timeline: TLItem[]; govt: Govt[]; watch: Watch[];
+  balance?: Balance;
 }
 export interface PolicyNews { updated: string; items: { date: string; title: string; url: string; source: string; parties: string[]; issues: string[]; change: boolean }[] }
 
@@ -203,6 +213,56 @@ export function policyPanel(h: H, d: PolicyData, news: PolicyNews | null): HTMLE
     return wrap;
   }
 
+  // ── 🧭 지금 이민 정책 주도권: 우파·중도·좌파 의석 · 주도/우세 · 정부 구성 시나리오 · 쟁점별 블록 기울기 · 해석 ──
+  function leadCard(b: Balance): HTMLElement {
+    const seatsOf = (bl: Bloc) => bl.parties.reduce((a, p) => a + p.seats, 0);
+    const blocOf = (id: string) => b.blocs.find((x) => x.id === id);
+    const sum = Object.fromEntries(b.blocs.map((bl) => [bl.id, seatsOf(bl)])) as Record<string, number>;
+    const tag = (bl: string | undefined, text: string) => h("span", { class: `pl-tag b-${bl ?? "none"}` }, text);
+    // 의석 막대: 우파 | 중도 | 좌파, 과반선 표시
+    const bar = h("div", { class: "pl-bar", role: "img", "aria-label": b.blocs.map((bl) => `${bl.label} ${sum[bl.id]}석`).join(", ") + `, 과반 ${b.majority}석` },
+      ...b.blocs.flatMap((bl) => bl.parties.map((p, i) => h("span", { class: `pl-seg b-${bl.id} s${Math.min(i, 2)}`, style: `flex:${p.seats}`, title: `${p.name} ${p.seats}석` },
+        p.seats >= 7 ? h("em", {}, String(p.seats)) : null))),
+      h("i", { class: "pl-maj", style: `left:${(b.majority / b.total * 100).toFixed(2)}%`, "aria-hidden": "true" }));
+    const legend = h("div", { class: "pl-legend" }, ...b.blocs.map((bl) => h("span", {}, h("b", { class: `pl-dot b-${bl.id}` }), `${bl.label} ${sum[bl.id]}석 `,
+      h("small", { class: "muted" }, bl.parties.map((p) => `${p.name} ${p.seats}`).join(" · ")))), h("span", { class: "muted" }, `▲ 과반 ${b.majority}석 / ${b.total}석`));
+    // 쟁점별: 블록 안에서 의석이 가장 많이 실린 방향 (공약 확인된 정당만)
+    const lean = (bl: Bloc, issue: string) => {
+      const by: Record<string, number> = {};
+      for (const bp of bl.parties) {
+        const dir = d.parties.find((x) => x.id === bp.id)?.positions[issue]?.dir;
+        if (!dir || dir === "none") continue;
+        by[dir] = (by[dir] ?? 0) + bp.seats;
+      }
+      const top = Object.entries(by).sort((a, z) => z[1] - a[1]);
+      if (!top.length) return h("span", { class: "muted" }, "확인 못함");
+      const [dir, n] = top[0];
+      const split = top.length > 1 && top[1][1] >= n * 0.5;
+      return h("span", { class: "pl-lean" }, dirBadge(dir), h("small", { class: "muted" }, `${n}/${sum[bl.id]}석${split ? ` · ${d.dirs[top[1][0]]?.label ?? top[1][0]} ${top[1][1]}석과 갈림` : ""}`));
+    };
+    const right = blocOf("right"), left = blocOf("left");
+    const issueTable = right && left ? h("div", { class: "table-wrap" }, h("table", { class: "pl-issues" },
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "쟁점"), h("th", { scope: "col" }, `우파 ${sum.right}석`), h("th", { scope: "col" }, `좌파 ${sum.left}석`))),
+      h("tbody", {}, ...d.issues.map((iss) => h("tr", { class: isMine(iss.stages) ? "mine" : "" },
+        h("th", { scope: "row" }, `${iss.icon} ${iss.label}`), h("td", {}, lean(right, iss.id)), h("td", {}, lean(left, iss.id))))))) : null;
+    return h("section", { class: "pl-card", "aria-labelledby": "pl-h" },
+      h("div", { class: "pl-head" }, h("h3", { id: "pl-h" }, "🧭 지금 이민 정책 주도권"), h("small", { class: "muted" }, `${fmtPolicyDate(b.asof)} 기준`)),
+      h("div", { class: "pl-verdict" },
+        h("div", { class: "pl-v" }, h("span", { class: "pl-k" }, "주도"), tag(b.lead.bloc, b.lead.label)),
+        h("div", { class: "pl-v" }, h("span", { class: "pl-k" }, "우세"), tag(b.edge.bloc, b.edge.label)),
+        h("div", { class: "pl-v" }, h("span", { class: "pl-k" }, "결정권 (중도)"), tag("centre", `${blocOf("centre")?.parties.map((p) => p.name).join("·") ?? ""} ${sum.centre ?? 0}석`))),
+      h("p", { class: "pl-text" }, b.lead.text, " ", srcLinks(b.lead.src)),
+      bar, legend,
+      h("p", { class: "pl-text" }, b.edge.text, " ", srcLinks(b.edge.src)),
+      h("h4", { class: "pl-sub" }, "정부 구성 시나리오"),
+      h("ol", { class: "pl-scen" }, ...b.scenarios.map((x, i) => h("li", { class: i === 0 ? "top" : "" },
+        h("span", { class: "pl-sl" }, x.label), h("b", { class: "pl-ss" }, x.seats), h("small", { class: "muted pl-so" }, x.odds, " ", srcLinks(x.src))))),
+      h("h4", { class: "pl-sub" }, "쟁점별 블록 기울기 ", h("small", { class: "muted" }, "블록 안에서 의석이 가장 많이 실린 방향 (공약 기준)")),
+      issueTable,
+      h("h4", { class: "pl-sub" }, "💡 인사이트 ", h("small", { class: "muted" }, "공개 자료를 바탕으로 한 해석 · 예측이 아니에요")),
+      h("ul", { class: "pl-ins" }, ...b.insights.map((x) => h("li", {}, h("span", { class: "pl-ic", "aria-hidden": "true" }, x.icon), h("span", {}, x.text, x.src.length ? " " : "", x.src.length ? srcLinks(x.src) : null)))));
+  }
+
   function render() {
     try { sessionStorage.setItem(TAB_KEY, tab); } catch { /* 무시 */ }
     tabBar.replaceChildren(...TABS.map((t) => {
@@ -216,6 +276,7 @@ export function policyPanel(h: H, d: PolicyData, news: PolicyNews | null): HTMLE
 
   return h("details", { class: "policy", open: "" },
     h("summary", {}, "🏛️ 정당 이민 정책 추적"),
+    d.balance ? leadCard(d.balance) : null,
     h("div", { class: "pol-election" }, h("strong", {}, `🗳️ ${d.election.status}`), h("p", {}, d.election.detail), srcLinks(d.election.sources)),
     tabBar, body,
     h("p", { class: "board-note" }, `${d.note} (정리일 ${fmtPolicyDate(d.updated)})`));
