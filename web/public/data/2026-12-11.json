@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "generated_at": "2026-12-11T03:21:41+13:00",
+ "generated_at": "2026-12-11T04:07:29+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -1357,330 +1357,707 @@
   },
   "akl_safety": {
    "label": "치안",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드에서 피아노 교사 성범죄 판결과 노스쇼어 주택 화재 등이 발생했습니다.",
    "items": [
     {
-     "id": "18efb9ad9e38",
-     "title_ko": "'So we're stuck here': Tree blocks road near school as fire burns nearby",
+     "id": "1eab129a04b6",
+     "title_ko": "학생에게 신체 노출한 오클랜드 피아노 교사 유죄 선고",
      "summary_ko": [
-      "'So we're stuck here': Tree blocks road near school as fire burns nearby"
+      "오클랜드의 한 피아노 교사가 레슨 중 8세 제자에게 신체를 노출한 혐의로 재판을 받았습니다.",
+      "교사는 다리의 흉터와 속옷 미착용 상태를 보여주었으며 변호인은 범행의 심각성이 낮다고 주장했습니다.",
+      "이번 사건으로 피아노 교사 협회 등록 취소 등의 행정적 처분이 내려질 가능성이 높습니다."
      ],
      "tags": [
-      "교육"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNG1FREpHX2MtMVZ4bkZpYldHX0g2OHBaazhwU290endTYXlFS0xQU1BXajF5NFRBQWljZWZWNzJ0dmFqamdTb0k1X0habUc1d1lnUkhFZGw0emwwd1g3TkFJWTJMNTNpMmhjY0QzX0RtN0VobjY4N0xXYzUxZmpiRk5pV2FkU2Q4dEc5Yk90aHF1VjRXazIyUUJjR3VxSXRkYUoyMTJQTUdIcVp0VWdEWHpzVEpzTVBEd2N4akFINTdjWnNDLWMzT0QzbXpIcnZtSDdGckdEalBBRDRoVTdLdk1B?oc=5"
-      }
-     ],
-     "original_title": "'So we're stuck here': Tree blocks road near school as fire burns nearby",
-     "published_at": "2026-12-10T04:55+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "negative",
-     "title_en": "'So we're stuck here': Tree blocks road near school as fire burns nearby"
-    },
-    {
-     "id": "8166e9d2a338",
-     "title_ko": "Two taken to hospital after rush-hour crash on busy North Shore road",
-     "summary_ko": [
-      "Two taken to hospital after rush-hour crash on busy North Shore road"
-     ],
-     "tags": [
-      "의료"
+      "치안",
+      "사건사고",
+      "사회"
      ],
      "importance": 7,
      "sources": [
       {
        "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPUllLSlY2OHZ2ekc5RGw5WDQyUFp0Sm1zVkV6dGlRX3VLbGQxZ0JRWGg0QVhKLVZoZHpoY3dZZnlpa0thU3Ywd3lvQURIWnotNzZQOHd3SUNYc29kSXkwNFRfODNGZWg4MURwLS1tdkZTX0RZeFdRc0UzN05vY0RRX19BdDNzaEM1U2R5eU9PNnBoeTBpeWxsaFpWUmN5WkRWRGswNXJiUXdHYnZXMkUtaHl2MjVGZzhqNFB0MFQzVWVpek5CRUQzd21LT1IydEFJYmY0cWMzOXJoclRRRjY3bEpB?oc=5"
+       "url": "https://www.nzherald.co.nz/nz/crime/glendowie-auckland-piano-teacher-andrew-portman-sentenced-for-exposing-self-to-student/ZVBXAN222BHC3MGVCKWOTJRV2I/"
       }
      ],
-     "original_title": "Two taken to hospital after rush-hour crash on busy North Shore road",
-     "published_at": "2026-12-08T21:39+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "Auckland piano teacher Andrew Portman sentenced for exposing himself to student",
+     "published_at": "2026-12-10T05:00+00:00",
+     "why_it_matters": "지역사회 범죄 소식으로 오클랜드 생활 안전과 아동 보호 관련 동향을 보여줍니다.",
+     "figure": {
+      "v": "8세",
+      "l": "피해 학생 연령",
+      "l_en": "Victim age"
+     },
      "tone": "negative",
-     "title_en": "Two taken to hospital after rush-hour crash on busy North Shore road"
+     "axes": [
+      3,
+      1,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 새로운 전개",
+     "pick_en": "Directly affects you · New development",
+     "title_en": "Auckland piano teacher Andrew Portman sentenced for exposing himself to student",
+     "summary_en": [
+      "An Auckland piano teacher stood trial for exposing himself to an 8-year-old pupil during a lesson.",
+      "The teacher showed his leg scar without wearing underwear, while his defense argued the offense was of low gravity.",
+      "He now faces almost certain deregistration from the music teachers association as a result of the case."
+     ],
+     "why_it_matters_en": "This local crime report highlights community safety and child protection trends in Auckland."
     },
     {
-     "id": "4e297c374414",
-     "title_ko": "Man charged after two injured, one critically, in west Auckland",
+     "id": "7b74b1bb13a1",
+     "title_ko": "오클랜드 노스쇼어 주택 화재로 짙은 연기 발생",
      "summary_ko": [
-      "Man charged after two injured, one critically, in west Auckland"
+      "오클랜드 노스쇼어 지역의 한 주택에서 화재가 발생해 두꺼운 검은 연기가 상공을 뒤덮었습니다.",
+      "현장에는 소방대원과 긴급 구조대가 출동해 진화 작업을 벌였으며 약 60명의 주민이 모였습니다.",
+      "이번 화재로 인한 인명 피해 상황과 정확한 화재 원인은 아직 공식적으로 발표되지 않았습니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "치안",
+      "재난",
+      "사건사고"
+     ],
+     "importance": 6,
      "sources": [
       {
-       "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQc05GcUZUbG4tdTQ1ckRQLWNNZHktV0hJclJwNEZFTG5vNkxxMzVFdGpyUFBwVnF4Z2hmTkh1Q1JuNWI1R0tBOUxSR2lzendIWGY4MHFzQmo4N3hfN3RuRHBoaHNpQkFaaFl6cHdrYW5FSUxRS0tPUGx4OUlwaHFXbmxUUjVOcW5LWE9iZkJNWGIxWWxKUktUem5fT3dGUQ?oc=5"
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNWHVXbnFRNlVoQU1SZjc1cHdWYS0wckZCTHlNVVNVYUp2bmRQUVBhdERZLThmZ1hnOW1BNHZ0TmhXMFdidHhqM0I0TUw4REMtaTk4bHFIZUtkN1FMZGwzdmp3NGFCYS1yRjRyX3lrRHdjQmI2clJXTzZxanhPU3B1WWpINEVkSFRnSU9vaUxJVDlyQzJKeTNpclozajRjWXNUZHo5NEd4R2lkSTlnOW9NNHFIcURrZ2JTSlFiOXFlYjhHclJGak9Rd25pdw?oc=5"
+      },
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONWxKc21mZmU1ZVg1NzlieXRRNFdqQnozTVdoOEhHdERYVUlhZzViZXNHRTVFQzFfTnBxRU5HUV9UZUlsU2wybkx4cUVrQldwQUZVYzg0bWNLOHpSczVtNjJJOENOQVlDZHBvWEY2UFBNMUtLamFOdkluOU1HeFphWlBHa05qd2t4dHB0d3FuZmlYUW0tVjdEdlZMSmptUnFxbk1adVR2Z01pR2hP?oc=5"
       }
      ],
-     "original_title": "Man charged after two injured, one critically, in west Auckland",
-     "published_at": "2026-12-10T05:52+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "Thick smoke billows across Auckland's North Shore as crews fight house fire",
+     "published_at": "2026-12-10T07:22+00:00",
+     "why_it_matters": "노스쇼어 지역의 긴급 재난 상황으로 해당 구역의 안전과 사고 소식을 전합니다.",
+     "figure": {
+      "v": "60명",
+      "l": "운집 주민 수",
+      "l_en": "Gathered crowd"
+     },
      "tone": "negative",
-     "title_en": "Man charged after two injured, one critically, in west Auckland"
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Thick smoke billows across Auckland's North Shore as crews fight house fire",
+     "summary_en": [
+      "A house fire broke out in Auckland's North Shore, sending thick black smoke across the suburb.",
+      "Emergency services and fire crews responded to the scene where about 60 people gathered.",
+      "Details regarding casualties and the exact cause of the fire have not yet been officially released."
+     ],
+     "why_it_matters_en": "This emergency incident report provides updates on local safety and accidents in the North Shore."
+    },
+    {
+     "id": "02eadcfe7d7f",
+     "title_ko": "가짜 난민 신청과 보조금 가로챈 오클랜드 남성 적발",
+     "summary_ko": [
+      "오클랜드에서 이민자들을 이용해 허위 난민 신청을 하고 15만 달러 이상의 수당을 가로챈 남성이 기소되었습니다.",
+      "피고인은 범죄가 발각되자 중국인 부유층 자녀를 대상으로 납치까지 모의한 것으로 법원 문서에서 드러났습니다.",
+      "그는 폭행 및 14건의 사기 혐의를 인정했으며 해외 도피를 계획하다가 당국에 적발되었습니다."
+     ],
+     "tags": [
+      "이민",
+      "치안",
+      "사건사고"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/crime-and-justice/3148379/fake-refugee-claims-alleged-kidnap-plot-and-stolen-benefits-court-documents-show"
+      }
+     ],
+     "original_title": "Fake refugee claims, alleged kidnap plot and stolen benefits court documents show",
+     "published_at": "2026-12-10T06:23+00:00",
+     "why_it_matters": "이민 제도를 악용한 중대 사기 사건으로 뉴질랜드의 엄격한 이민 규정과 단속 실태를 보여줍니다.",
+     "figure": {
+      "v": "15만 7천 달러",
+      "l": "가로챈 수당",
+      "l_en": "Stolen benefits"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Fake refugee claims, alleged kidnap plot and stolen benefits court documents show",
+     "summary_en": [
+      "An Auckland man was charged with using migrants for fake refugee claims and pocketing over $150,000 in benefits.",
+      "Court documents revealed he also plotted to kidnap a wealthy young Chinese person when his fraud began to unravel.",
+      "He pleaded guilty to assault and 14 fraud charges after attempting to evade authorities."
+     ],
+     "why_it_matters_en": "This major immigration fraud case highlights New Zealand's strict immigration regulations and enforcement."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland saw a piano teacher sentenced for indecent assault and a house fire on the North Shore."
   },
   "akl_local": {
    "label": "동네",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드는 혼잡 통행료 협의와 슈퍼컴퓨터 도입 등 대중교통과 인프라 논의가 활발합니다.",
    "items": [
     {
-     "id": "869a5d1cdf29",
-     "title_ko": "Tau Agafakamotu ha Niue exhibition preview",
+     "id": "4192417089c3",
+     "title_ko": "오클랜드 공공 도서관과 수영장 등 서비스 축소 위기",
      "summary_ko": [
-      "Tau Agafakamotu ha Niue exhibition preview"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "OurAuckland",
-       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUmVTa2xYcDZjMTJMd3pTR1lyR2xSenNTYjA3ZGdlRURCNW0xVjNSQXhsZDlGdzVOYUpGQmg1WkxWNUZqSnBMQzFDUzQ0ZUVTU3g0T1JYQVRxWUNHc1FpdGc1NDl3OEFMbWNoNDRzM19ZWVE5WjFsSDFLUUIzRHZrendHbEY4S2lOMmhjVmNHSER2Tkh6LUVlUzFyeUFqbGpBNm1Rbg?oc=5"
-      }
-     ],
-     "original_title": "Tau Agafakamotu ha Niue exhibition preview",
-     "published_at": "2026-12-10T08:35+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Tau Agafakamotu ha Niue exhibition preview"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "akl_life": {
-   "label": "생활",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "8567fcf18346",
-     "title_ko": "Mental health to mobile surgery: Health well-represented in NZer of Year semi-finalists",
-     "summary_ko": [
-      "Mental health to mobile surgery: Health well-represented in NZer of Year semi-f…"
+      "오클랜드 시의회의 예산 감축 기조에 따라 도서관과 수영장 등 지역 공공 시설이 축소될 위기에 처했습니다.",
+      "시민들이 누려왔던 다양한 공공 서비스와 편의시설이 예산 부족으로 유지하기 어려워지고 있습니다.",
+      "이러한 공공 인프라 축소는 향후 오클랜드 시민들의 생활 환경과 삶의 질에 부정적인 영향을 미칠 전망입니다."
      ],
      "tags": [
-      "의료"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "New Zealand Doctor",
-       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPal9mM19IXzVvc2lOLS1odVN3ZXBiME5BVzZNODJQY19DTFpFNjV4bDhnSnJ3N0poTl9Kbk0taDdicG9NbXg4UUloLTdYdEotOWVRdFdRS1VfaEVLakQ5TGlGcXZmZUU2TFh6azZ6RVc4cnIxdzY5cFpSemJlYVlIam93ZkFMaGdURmhmbGVsSkFLV3lSQXlYZmxCcGNESUNrdkQ0TWxGZ2M1b2hRc2xkVHRYbVNRSWtP?oc=5"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQNXJQSThPSGpLT3VMdjgtcFJuMHZfQm55QUhpRlJZeTU0SXRBQ25tTWxrM2xXRzRRQlRvNFdOUk5EY0lrN3d1MTZzMGcxc0tndkNTVjZOLW9YSWt5QzVCTkxBbGs1SThCamtSME5hVG9McmtCSzF2NDRZQ09MSG94SmlfWmpDdXZPdW40eUdRLXJwdHMtMzZhMWc0WnRlUGNRME0zMTVQR1U5UkgyWndIbXp1RVNJWS1ybU1uSmk0OTZiaU1VRVVmOFljTzhHLTdqN3U0SS0zNGd6UzZ0OXVCUXpBTUdZS0JJdWdVRl92Yw?oc=5"
-      }
-     ],
-     "original_title": "Mental health to mobile surgery: Health well-represented in NZer of Year semi-finalists",
-     "published_at": "2026-12-10T09:56+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Mental health to mobile surgery: Health well-represented in NZer of Year semi-finalists"
-    },
-    {
-     "id": "51c8f65054d2",
-     "title_ko": "Cost of living crisis stretches to the cost of dying, Auckland burial plot fees to rise by $500",
-     "summary_ko": [
-      "Aucklanders urged to have their say on council plans to hike fees, charges, rat…"
-     ],
-     "tags": [
-      "생활비"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/cost-of-living-crisis-stretches-to-the-cost-of-dying-auckland-burial-plot-fees-to-rise-by-500/U2HTNPM7HRAAXOC3TWBI6QX32U/"
-      }
-     ],
-     "original_title": "Cost of living crisis stretches to the cost of dying, Auckland burial plot fees to rise by $500",
-     "published_at": "2026-12-09T16:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "negative",
-     "title_en": "Cost of living crisis stretches to the cost of dying, Auckland burial plot fees to rise by $500",
-     "summary_en": [
-      "Aucklanders urged to have their say on council plans to hike fees, charges, rates."
-     ]
-    },
-    {
-     "id": "79fc934b3ae0",
-     "title_ko": "‘It’s pretty sickening’: Why one woman is facing a $470,000 property loss, and what she wants couples to know",
-     "summary_ko": [
-      "‘It’s pretty sickening’: Why one woman is facing a $470,000 property loss, and…"
-     ],
-     "tags": [
+      "경제",
+      "사회",
       "주거"
      ],
      "importance": 7,
      "sources": [
       {
-       "name": "Stuff",
-       "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMnNrZ3BCbkN1NGlfY3ZGSk9YRFlLclRDcGFDWUt0alFTUnptSGQ0UTllaEpUM1R3SUZnVHJ4d3g3VTNSMUlBdkZRQU5FYllwUHROOUFMVzJydnozYlpLQ1ZNRGhvT19wVm1iQ0V2Q05xdEFJQncweGV1SDRfZFRBNTBzOUxNaWxacDFLQTZhR29EeW04bTdFQXRGYjlZdkd1bWhheTlHcUlWWFdZR1l0Y2t3eThDVFFkUnpCU2o0b0R5SUk4bkdyZnhBalJpdjZROGRvTVctb2Y0UQ?oc=5"
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUDZpaFYzVERVZ0hrWDF6ZEFma0ZlQmxFc0VvTXhhemRBeDNqTDRYbjF2bmlwSENfWmhUb3dRX2J6SmNtQUMyOEg0MzFORVdKTnlRRlVQSjZkblJCNUlXY3FxM05GVWV3dlBiNHVlUWxJRHdUM2lqQ0ZRM1RiUy1QUFZCU3VDSFRfUG5Ma0l1X1JLYWo3ZmpnLUZrWFVSRl91UE9nR2ZuYlZnOVdTQkhIZ2xB?oc=5"
       }
      ],
-     "original_title": "‘It’s pretty sickening’: Why one woman is facing a $470,000 property loss, and what she wants couples to know",
-     "published_at": "2026-12-08T15:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "‘It’s pretty sickening’: Why one woman is facing a $470,000 property loss, and what she wants couples to know"
-    },
-    {
-     "id": "0894d21afcee",
-     "title_ko": "Annie Crummer recovering after serious fall at Auckland show on Sunday",
-     "summary_ko": [
-      "Annie Crummer's brother, Ron Crummer, said the legendary singer was conscious,…"
+     "original_title": "Libraries, pools and other nice-to-haves we’re told we can’t have any more",
+     "published_at": "2026-12-09T15:00+00:00",
+     "why_it_matters": "오클랜드의 공공 서비스 축소는 거주 비용 외 생활의 질에 직접적인 영향을 줍니다.",
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      1
      ],
-     "tags": [],
-     "importance": 6,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPRzJEdU1ubi1DNVViMm9uNFlxSEE4YUFNVWQ1NnhsYlg3UWlEWGRBREpaQmgtNXJZVld2OExJY3RCSHNtdlB2akkwazEyenRCazVFU29fWjhvOFpBV3dyWGs3aUtCX18zc0U3MkgtUEhqNmNzZlFQLWxlbXpYNE1naTNwOWVTYXlSaEM4Nk9XRG8wQTJ5dElESWxyemlYc09YaElzRkNCSDJDdmNkNG1Qam9ONXVSUQ?oc=5"
-      },
-      {
-       "name": "ODT",
-       "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNGRuMVNtMnN6U0VmRld6a2szYVV0SW1ER1k3N1pfUkQzb0tGZDg0RERWaUxDMlZEbEJ1RkU4NllDalVtOHB2cDJNZXVNTFBHZGx4NGNvamNrMlhnSjVtOENNUkh4OERqQWNtaFBWUVNJUmRwUlpoR1FRSng1clFKc0pvYm5Fb29wajYzVDFNM3dMNFJ6VGgySVBZaG9weGZnb3NNQzV1dXNucDNFVHZ5aVZPamh1cUdDUC1iUA?oc=5"
-      },
-      {
-       "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQWxtSlhHTi1QbXIxN2VMbTU1V3J0ZWN6SEF0MEIxWGthWHE1OERGTGpOZzNobUdhTEZiekhUUFRvaF9WYkpuanJFcDBqczV5VHo5WkpWRFAwLXpOR3FfUmdveFByNFdmVWFVQjcyU2JubXBEREVaZzc2T2F5b3Q5ZUxHdnVvZTVJSFVqTFl6S0FXMUtqbmUyaTBMRQ?oc=5"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNbmtxWjF2OVFub3o5a0pvWUMyM3FXNV81ZmxvYTllWEpSTmxvQmVpejVwQW1JTzNDeldjb25xUXgtcEg0NjJRRGdiOC1rSEhwN3AzTU5KR3BodnRnbFpXTTRkMElMV0N1VnRfQ2pQbUpfMWI0cXA4Y25IRm9pV050RkYtU0hDNk1idk1ES0g3el8yZ0dmYW1MQnREZ0lTX3lhcVNtS0JLSFpvblR3YTVFSWw2NVZzclE5YjRCcWJraHUwSVY1U3VkclE0YWtVMTZLWDBHM1lCbjJLeDNPa3B1ZA?oc=5"
-      },
-      {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVjBudnJRR29PVFBGaDk1dWdESmJTckt2bE1NeGlEVnkzWUphUEFfeXFaQVJpV2lpSHJqMkVYWld2SVBrZUxhZTQzU3VjaG9IdVZYVkdheE9jdGwtWTRhOE9IRnQxeXJ3em1XMHo0TjZaWkloRzRrN2xKckpXSW5jMlYwclExVG5BTFVvczBHaDVUYktzNm9Pc09uLXFXc0MyejNQT2pkNktCVElkM2lWdkRRZFkzM3paQXZRci1B?oc=5"
-      }
-     ],
-     "original_title": "Annie Crummer recovering after serious fall at Auckland show on Sunday",
-     "published_at": "2026-12-10T11:32+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Annie Crummer recovering after serious fall at Auckland show on Sunday",
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Libraries, pools and other nice-to-haves we’re told we can’t have any more",
      "summary_en": [
-      "Annie Crummer's brother, Ron Crummer, said the legendary singer was conscious, speaking and recovering from her injuries."
-     ]
+      "Public facilities like libraries and pools in Auckland face reduction due to council budget cuts.",
+      "Various public services and amenities that residents have enjoyed are becoming harder to maintain.",
+      "This reduction in public infrastructure is expected to negatively impact residents' living quality."
+     ],
+     "why_it_matters_en": "Reductions in Auckland's public services directly impact the overall quality of local life."
     },
     {
-     "id": "d7d7a87e7794",
-     "title_ko": "A rural champion",
+     "id": "96a20d0c72f7",
+     "title_ko": "오클랜드 시간대별 통행료 도입 협의 금요일 마감",
      "summary_ko": [
-      "A rural champion"
+      "오클랜드의 교통 혼잡을 줄이기 위한 시간대별 통행료 도입에 대한 대중 협의가 이번 주 금요일에 마감됩니다.",
+      "이번 정책은 출퇴근 시간대 교통량 분산을 목표로 도로 이용자들에게 차등 요금을 부과하는 방안을 담고 있습니다.",
+      "주민들의 의견 수렴 결과에 따라 향후 오클랜드의 출퇴근 교통 체증과 대중교통 이용 패턴에 큰 변화가 예상됩니다."
      ],
-     "tags": [],
-     "importance": 6,
+     "tags": [
+      "교통",
+      "경제",
+      "정치"
+     ],
+     "importance": 7,
      "sources": [
       {
-       "name": "King Country News",
-       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9FTHNCUUg3SGIyNTZHdE95V3BWTTh0OHFLUk9rS18zLWN0RVY1bWZTMThCY3NFckhQZmNZbnJTLXRhcG96a25LbHR6b3ZldnNIU2VFUlNVbGZoVkwxS2NmcTVJMFFFdw?oc=5"
-      },
-      {
-       "name": "Cambridge News",
-       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1jZzVCSXlkNWJJMWhHU2ZjRFVZZ2YwYmdjZEVWcEtjWnFkM1pFeGRJZ1BZWVpNYlVNUFU1N1pJZHRwREFBXzEyNjN2MG45OHEwN25mcDNSOWlkeDNsWVVvemhWdjlzdXlHN2psa1FCTzg?oc=5"
+       "name": "Greater Auckland",
+       "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ0xMM29DNjBFTjBNTkpYQ2l2RndJVXZoejlpSHFZcWRrMGNnd2V3OE9uTFY5bXBqcjFiQUVldW9IbFhXd0xGMU40LXNheGd0SExpcG1vTHllMjQtNnltc3QtNWhPNFBZVWM2WGIzVTZLSlRGVGVNeTV1VmFJeEhXWGlHalV4ZHpCY2Zmd0Fpc205cnBYQ09MLVln?oc=5"
       }
      ],
-     "original_title": "A rural champion",
-     "published_at": "2026-12-10T06:21+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "positive",
-     "title_en": "A rural champion"
-    },
-    {
-     "id": "1a483e7ad18d",
-     "title_ko": "'Dangerous' killer caught after allegedly breaching bail",
-     "summary_ko": [
-      "'Dangerous' killer caught after allegedly breaching bail"
-     ],
-     "tags": [],
-     "importance": 6,
-     "sources": [
-      {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxONFZINEYwZlUwc3NGVFg5U09NdU5DVWR5RGozbm5rLUU0OWRMdkJvT1FUV2tMTzJxemx3d2NaRXR2TG9aa1JMNnBGLXFISDN6b3pHRkJEa29QMnZ0QWRhSmVtWTEzZGhZWGFKSmdUUWhlZlpTcVVFczAzd0JNcnl4dE01ZDNmS2tTWWk4U2VOTE45TVFoSmNucE1aR19nQTV0NG1uNURjVlJhV01SNFZRQm9RVGY1aFkwSVdGclIzYlM?oc=5"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQYUZBM0FuSWlvenVzUXRESTRKX2ZKN0h3RFZfNXdkUktaWTlqbEVKNkRwb2ZlZXJFZGkxZUprX3puaEtaTHp1Zk5ZMnNUQ29HYjA0d011bWhmY1YydHl2SUR5cm1uMWZReExXbzRoTWZOanBDU2ZsbmlMblVjWF9JalNBbXFCd1N1ejZQV2hTU2ZXRUZYWVZSLVBBb21RVWl6aF9VTzUzVE9ncmZoYVBDYkxYM3MwcHFSWU5La0daQnplY0FSOEpDSWh6M01LcmJzbnZ3?oc=5"
-      }
-     ],
-     "original_title": "'Dangerous' killer caught after allegedly breaching bail",
-     "published_at": "2026-12-10T03:27+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "Time-of-Use Charging: Consultation Closes Friday",
+     "published_at": "2026-12-09T16:36+00:00",
+     "why_it_matters": "오클랜드 출퇴근 교통 비용과 이동 경로에 직접적인 변화를 주는 정책입니다.",
      "tone": "neutral",
-     "title_en": "'Dangerous' killer caught after allegedly breaching bail"
+     "axes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Time-of-Use Charging: Consultation Closes Friday",
+     "summary_en": [
+      "Public consultation on time-of-use charging to reduce traffic congestion in Auckland closes this Friday.",
+      "The policy aims to distribute traffic volume during peak hours by imposing variable road user fees.",
+      "Significant changes to commuting traffic and public transport patterns are expected based on public feedback."
+     ],
+     "why_it_matters_en": "This policy directly alters commuting costs and travel routes in Auckland."
     },
     {
-     "id": "e045892679da",
-     "title_ko": "Two Auckland professors in top 10 for major awards",
+     "id": "23dfbfb7f079",
+     "title_ko": "폰슨비가 오클랜드 혼잡 통행료 구역에서 제외되는 이유",
      "summary_ko": [
-      "Two Auckland professors in top 10 for major awards"
+      "오클랜드의 새로운 혼잡 통행료 부과 구역에서 폰슨비 지역이 제외될 예정인 배경이 공개되었습니다.",
+      "시당국은 교통 흐름 분석과 지역 상권에 미치는 영향을 고려하여 구역 경계를 설정했습니다.",
+      "이번 제외 조치는 해당 지역 주민과 상인들의 반발을 줄이고 교통 효율성을 높일 것으로 기대됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "교통",
+      "경제",
+      "부동산"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQSGljMXd6aVJGSFBYY0xHVUdXNk1pQ2lZaGlwcFQ4ZFRQdXpoWEtBMkxHaWVyVG5JMXZIWl9wRTRGVlNXc3VuOEY1SHdYX0Y2VmQ4N3VOZld0T3BvcDRYLWZFbkdTX1piTDRMNWVDaGpDeE0tN3l5Z1M0Q3hRQTF6UkoxQTN0NldGZ2I2SkZ2R0s1czIxbUtkc1RhUGVoaTJEUUVCcFJaMWtJMXV3Y3c?oc=5"
+      }
+     ],
+     "original_title": "Why Ponsonby is set to be excluded from Auckland's congestion charging cordon",
+     "published_at": "2026-12-09T05:52+00:00",
+     "why_it_matters": "오클랜드 특정 지역의 교통 정책 예외 적용은 거주 및 상업 활동에 영향을 미칩니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Why Ponsonby is set to be excluded from Auckland's congestion charging cordon",
+     "summary_en": [
+      "The reasons why the Ponsonby area will be excluded from Auckland's new congestion charge zone were revealed.",
+      "Authorities set the boundaries by analyzing traffic flows and potential impacts on local businesses.",
+      "This exclusion is expected to reduce local opposition and improve overall transportation efficiency."
+     ],
+     "why_it_matters_en": "Exemptions from local transport policies affect residential and commercial activities in the area."
+    },
+    {
+     "id": "187ccf663333",
+     "title_ko": "뉴질랜드 국가 슈퍼컴퓨터 마후이카 오클랜드에 설치",
+     "summary_ko": [
+      "뉴질랜드의 국가 슈퍼컴퓨터인 마후이카가 오클랜드의 CDC 데이터 센터에 새롭게 호스팅됩니다.",
+      "이번 배치로 오클랜드는 국가 고성능 컴퓨팅과 첨단 기술 연구의 주요 거점으로 자리 잡게 되었습니다.",
+      "향후 다양한 산업 분야의 데이터 분석 능력 향상과 기술 부문 고용 창출에 기여할 전망입니다."
+     ],
+     "tags": [
+      "기술",
+      "경제",
+      "고용"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "Reseller News",
+       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNRm5JeGhDbmNNbFhURmYyMy1WNlRCZTdRa29jWFVndFhqOEo1c29nRW92emNtUHNsajNxY0pQMWR0ZnFjLW9FLVQyMXZ5d2pfM2hGSmFSU2xkUENObkkzRVkwcW1pc05vNzBDSEEtY3QyUGNJUXZjeGpfbnpqaC1HWHI1cTRfbjdyUkNkaUJQZnU0ZXE2aHJPS2txcDh6QVlLcFhPX1JMQXFvTFVueGFUQjd3NUw2QQ?oc=5"
+      }
+     ],
+     "original_title": "CDC Data Centres to host national supercomputer Mahuika in Auckland",
+     "published_at": "2026-12-10T04:55+00:00",
+     "why_it_matters": "오클랜드의 기술 인프라 확충은 향후 관련 산업의 일자리와 취업 시장에 긍정적입니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "CDC Data Centres to host national supercomputer Mahuika in Auckland",
+     "summary_en": [
+      "New Zealand's national supercomputer Mahuika is set to be hosted at CDC Data Centres in Auckland.",
+      "This placement establishes Auckland as a major hub for national high-performance computing and research.",
+      "It is expected to enhance data analysis across industries and create new opportunities in the tech sector."
+     ],
+     "why_it_matters_en": "Expanding tech infrastructure in Auckland positively impacts future employment in related sectors."
+    },
+    {
+     "id": "522a2247d326",
+     "title_ko": "오클랜드 공항 공사 구간 이용 시 주의사항 안내",
+     "summary_ko": [
+      "오클랜드 공항 주변에서 대규모 도로 공사가 진행됨에 따라 이용객들의 주의가 요구됩니다.",
+      "공항 측은 공사로 인한 교통 혼잡과 소요 시간 증가를 방지하기 위해 여유 있는 출발을 당부했습니다.",
+      "이번 공사는 향후 공항 접근성을 개선하기 위한 인프라 개선 작업의 일환으로 진행되고 있습니다."
+     ],
+     "tags": [
+      "교통",
+      "생활",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
-       "name": "University of Auckland",
-       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQclQzcGN5Zkd4WnMtem1EamtFaGpTZG96bG9vREZDTl8ySzAzQXFtb1BxRlZFTUR2bC11OXpDSmZGOGMzLWZ2dXo0SDVCR1hINkhVR1RaVzloUFB1dXJvMXJYOUhVb2dxM0pSOElBckoxakFlVnBmbDdaNTVLZDBHbDVoa3p0clNWSzZqaE54eXdGWkFjTGNsdHA0S2NrVndfa2x3RWRyS2dJcnA2VlpyX2NRaVJJYllndVdNOGFDMFdEZV8yTmc?oc=5"
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQeThtTnpxLUFuLTBfa2Fkb3ZQU1NRanVKbklFSl9CVmFFSEJKUE96cWpiYlo3ajZTUjAxbGVPcG9Pa3RHa0tpUHVyR1RBRkV2bktDeThrUTVUYmVPbEFEQ1FOc2hyWFFlS0NibExESW5vTl9Wc2RGT2JTMkhFQV82TW5JMlRmeXp5aVlMZ1VwcG9PdWNHX25ScThVTjBXc1REbW9iRldqdy1BZVMwNDN1ZVI4MTREdXI2bzZwY1FsTGRrcGJ5TzdTU2gzcHgtM0FmLS1Idl9nNEdQcjBuX2R3TDFFRG9Vb0M3VTFn?oc=5"
       }
      ],
-     "original_title": "Two Auckland professors in top 10 for major awards",
-     "published_at": "2026-12-10T02:54+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "positive",
-     "title_en": "Two Auckland professors in top 10 for major awards"
+     "original_title": "Auckland Airport construction: What you need to know before you go",
+     "published_at": "2026-12-08T00:41+00:00",
+     "why_it_matters": "공항 이용 시 교통 지연 가능성을 미리 파악하여 이동 시간에 대비해야 합니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Auckland Airport construction: What you need to know before you go",
+     "summary_en": [
+      "Travelers are advised to exercise caution due to major road construction around Auckland Airport.",
+      "Airport authorities urged passengers to depart earlier to avoid traffic congestion and delays.",
+      "This construction is part of ongoing infrastructure upgrades to improve future airport accessibility."
+     ],
+     "why_it_matters_en": "Being aware of potential airport traffic delays helps plan travel schedules effectively."
+    },
+    {
+     "id": "5d294396c4de",
+     "title_ko": "오클랜드 버스 노선 25B 및 254번 12월 20일 변경",
+     "summary_ko": [
+      "오클랜드 교통국은 오는 12월 20일 일요일부터 25B와 254번 버스 노선이 변경된다고 밝혔습니다.",
+      "이번 노선 개편은 지역 대중교통의 효율성을 높이고 이용객 수요에 맞추기 위해 추진되었습니다.",
+      "대중교통을 이용하는 통근자와 학생들은 변경된 시간표와 정류장을 미리 확인해야 합니다."
+     ],
+     "tags": [
+      "교통",
+      "생활"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "Auckland Transport",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPOWN1SFpEVU1DSktyeThvSm9QeS1FRHQ0RXpWbFNiVldtUjRpMk5vUTFuZ0xxMjBXd1VPODdjTS15WkQzTWwxLWI2R1BtczM2SFhqY194MVhwTENZeEJVUlNfdGE2c29PbktKdXhPcThlUndNdnFQUmVqX2RPWm9MenI5eHRIeTFWWmk1OTNKeHJFeEUyLWowQ2xxd3VZTDQwcVI4eTB6OFZBbjFGY09R?oc=5"
+      }
+     ],
+     "original_title": "Changes to Routes 25B and 254 from Sunday 20 December",
+     "published_at": "2026-12-09T21:59+00:00",
+     "why_it_matters": "대중교통 노선 변경은 오클랜드 거주자의 매일 출퇴근과 등하교 이동에 직접적인 영향을 줍니다.",
+     "figure": {
+      "v": "12월 20일",
+      "l": "노선 변경일",
+      "l_en": "Change date"
+     },
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      1,
+      1
+     ],
+     "pick": "생활과 관련",
+     "pick_en": "Relevant to you",
+     "title_en": "Changes to Routes 25B and 254 from Sunday 20 December",
+     "summary_en": [
+      "Auckland Transport announced that bus routes 25B and 254 will change starting Sunday, December 20.",
+      "This route adjustment aims to improve public transport efficiency and match passenger demand.",
+      "Commuters and students who rely on public transit should check the updated timetables and stops."
+     ],
+     "why_it_matters_en": "Changes to public transport routes directly affect daily commuting and travel for Auckland residents."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland is actively discussing transport and infrastructure, including congestion charging and a supercomputer."
+  },
+  "akl_life": {
+   "label": "생활",
+   "briefing": "여름철을 맞아 오클랜드 주민들이 잔디 관리 방식을 재고하고 있습니다.",
+   "items": [
+    {
+     "id": "1b3a7814b3af",
+     "title_ko": "오클랜드 가정들, 건조한 여름 대비 잔디 관리 방식 변경",
+     "summary_ko": [
+      "여름철 건조한 날씨와 물 부족에 대비해 오클랜드 가정들이 전통적인 잔디밭을 대체할 조경을 찾고 있습니다.",
+      "클레이 토양과 잔디 품종의 특성상 여름철 관리가 어려워지면서 가뭄에 강한 식물로 바꾸는 추세입니다.",
+      "이러한 정원 관리 트렌드는 물 사용량을 줄이고 지속 가능한 주거 환경을 조성하는 데 기여할 것입니다."
+     ],
+     "tags": [
+      "생활",
+      "주거"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "Scoop - New Zealand News",
+       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPNjRVbjBvWDltbVV1S2NJcC1IS0x0c1g2TThnUTZGbExmN2R0UTgzWTl6d2hkUzNjZ2Fva1JKUjN0RTRKbzlJNF82dTFiYzZ3RE5pcXRJbXROUFBoZk1KRkpYczlhN3ptQ1JpSzJSNUhSc0Rrcm1hc0FGWGxyc0Y5SVBZUUx0bkp5VXZkc1VaSEZxQWZIVVpGQ1JPYzBQd21SOTVDNl9QM3MtTXBHU1JMamZ4QXJRcWE1QjliYkZXd2lxQVpLWWo5NjU1NlNQQlVhTUNCSA?oc=5"
+      }
+     ],
+     "original_title": "Brown Lawns, Clay And Kikuyu: Why Aucklanders Are Rethinking The Backyard Lawn This Summer",
+     "published_at": "2026-12-09T21:09+00:00",
+     "why_it_matters": "오클랜드 주거 생활에서 계절별 유지 관리 비용과 주택 관리 방식을 알려줍니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      1,
+      1
+     ],
+     "pick": "생활과 관련",
+     "pick_en": "Relevant to you",
+     "title_en": "Brown Lawns, Clay And Kikuyu: Why Aucklanders Are Rethinking The Backyard Lawn This Summer",
+     "summary_en": [
+      "Auckland households are seeking alternative landscaping to cope with dry summer weather and water limits.",
+      "Due to difficult clay soil and grass maintenance, residents are shifting towards drought-resistant plants.",
+      "This gardening trend helps reduce water usage and promotes sustainable residential environments."
+     ],
+     "why_it_matters_en": "It provides practical insights into seasonal home maintenance and living costs in Auckland housing."
+    }
+   ],
+   "briefing_en": "Aucklanders are rethinking backyard lawn management as the summer season arrives."
   },
   "akl_property": {
    "label": "부동산",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 시의회는 장기 계획안을 공개했으며 주택 시장은 하락세를 이어가고 있습니다.",
    "items": [
     {
-     "id": "e4d5c9931674",
-     "title_ko": "Signs the rental market is heating up",
+     "id": "027ac7aa0a75",
+     "title_ko": "오클랜드 시의회, 일반 요율 인상안 포함한 장기 계획 토론",
      "summary_ko": [
-      "Signs the rental market is heating up"
+      "오클랜드 시의회는 향후 10년간의 일반 세율 인상안을 담은 장기 계획 제안서에 대해 공론화 절차를 진행했습니다.",
+      "위원회는 향후 10년간 매년 3.5% 인상안과 초기 인상 후 4%로 올리는 두 가지 옵션을 두고 토론을 벌였습니다.",
+      "시민들은 내년 2월에 구체적인 세부 사항과 지역 서비스 요율에 대해 의견을 제시할 수 있습니다."
      ],
-     "tags": [],
-     "importance": 4,
+     "tags": [
+      "부동산",
+      "경제",
+      "정치"
+     ],
+     "importance": 8,
      "sources": [
       {
        "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONlB3b3g1RDJvc1g2cEQxeUhzOWVCczE5dHBxX0hVdGdkZDVVVktPRnplS08tNHctMXh1VzdRd1BlWGdRZ1Y0OWw2d1pnSF9TUl9OWWFmR1lKbVRBT09HN0k2WUFSVHpZMlg3eTdpeHhHWFBrbGwyLXpnOHZkQ0YyLWZtOUpwZkhZcE1LMmRMX2dybVRZZko5VzBfODdMMHU0Rk1TNmlJa3hLNWc?oc=5"
+       "url": "https://www.rnz.co.nz/news/regions_auckland/3149065/aucklanders-get-say-on-general-rates-as-mayor-s-long-term-plan-proposal-passes-through-debate"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/nz/auckland-councillors-agree-on-long-term-plan-with-135-job-cuts-and-higher-fees/ZFHHEDHBSZBEXKK7UXGTO3VVZ4/"
+      },
+      {
+       "name": "www.howickpost.co.nz",
+       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQOWF1YVpsdUl2SFUtSFBINUlkVVN5X2RBZjRVZmNzMGMzN0t2UUU3S1NRNEMyNW42ZGRkMkFMWEx2Zl92RmVoSkVVQ1JlYTM3c3FFb1dDbXJfR1gxd3JQZ3RBbUEzRkRlNllHYUdMbkdmeW5keGRleGo1b09TRXNYbTRSTENYRTR3OGE0d0lJcHpMU0JMLUZkc1E3T0w?oc=5"
+      },
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNS1JTa3ZGNzExV1RScTdxLXJPOEpqYzRQSkdUc3UzZEVhTmlsMk1PY0syMlMyMjdnRWpqeElieERDb2JzZHl5Qjd0bmJDT3pYNTlINURHZG5LWXdBbzhIVzYweTNYT1JfT2wwQnkyT0UtOU5PQ3MwRHZ4Q004R25YRHFqcjByaUI1US02MndqZ0o2aHk2TTN5Ukl4azhVYnBGbEhGcmp5T0t6TWs?oc=5"
       }
      ],
-     "original_title": "Signs the rental market is heating up",
-     "published_at": "2026-12-09T20:49+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "Aucklanders get say on general rates as mayor's long-term plan proposal passes through debate",
+     "published_at": "2026-12-10T07:13+00:00",
+     "why_it_matters": "시티 코어 및 로컬 보드 요율 인상은 오클랜드 주거 비용과 렌트비에 직접 영향을 미칩니다.",
+     "figure": {
+      "v": "3.5%",
+      "l": "요율 인상 옵션",
+      "l_en": "Rates rise option"
+     },
      "tone": "neutral",
-     "title_en": "Signs the rental market is heating up"
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Aucklanders get say on general rates as mayor's long-term plan proposal passes through debate",
+     "summary_en": [
+      "Auckland Council debated the proposed long-term plan featuring two options for general rates rises over the next decade.",
+      "The committee discussed an option of a 3.5 percent rise followed by 4 percent increases, versus a flat 3.5 percent rise.",
+      "The public will have the opportunity to provide feedback on the details and targeted local rates in February."
+     ],
+     "why_it_matters_en": "Council rates increases directly impact housing costs and rental expenses across Auckland."
+    },
+    {
+     "id": "a8a2d48e0b89",
+     "title_ko": "오클랜드 도시 계획과 국가 생산성 향상의 상관관계 분석",
+     "summary_ko": [
+      "오클랜드의 도시 계획과 외곽 확산이 뉴질랜드 전체의 국가 생산성을 저해하고 있다는 분석이 제기되었습니다.",
+      "수십 년간 이어진 교외 확산과 자동차 중심의 도시 구조가 원활한 경제적 교류를 가로막고 있다는 지적입니다.",
+      "시티레일링크(CRL) 개통과 대중교통 품질 개선 등 컴팩트한 도시 형태로의 전환이 생산성 회복의 열쇠로 꼽힙니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제",
+      "정치"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/business/economy/gdp/inside-economics-never-mind-the-rate-hike-reserve-bank-to-reveal-new-forecasts-will-it-bet-on-a-recovery-2027/premium/MWIVR2XRNFF35J2JMDCO6BTT6Q/"
+      }
+     ],
+     "original_title": "Inside Economics: Is Auckland’s urban planning underrated as a productivity fix for NZ?",
+     "published_at": "2026-12-10T02:00+00:00",
+     "why_it_matters": "오클랜드의 도시 개발과 경제 생산성 변화는 장기적인 일자리와 노동시장 환경에 영향을 줍니다.",
+     "tone": "neutral",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Inside Economics: Is Auckland’s urban planning underrated as a productivity fix for NZ?",
+     "summary_en": [
+      "Analysis suggests that Auckland's urban sprawl and planning have hindered New Zealand's national productivity.",
+      "Decades of car-dependency and suburban expansion are cited as barriers to efficient economic and social exchanges.",
+      "Transitioning to a compact urban form through projects like the CRL is seen as a key productivity fix."
+     ],
+     "why_it_matters_en": "Auckland's urban development and economic productivity shape the broader job market conditions."
+    },
+    {
+     "id": "4d50ba9246ed",
+     "title_ko": "지역 위원회, 상가 및 주택 대상 목적세 도입 추진",
+     "summary_ko": [
+      "오클랜드의 한 지역 위원회가 부족한 예산을 충당하기 위해 주택과 상업용 부동산을 대상으로 목적세를 추진합니다.",
+      "이번 목적세 도입안은 지역 서비스 유지와 인프라 자금 부족 문제를 해결하기 위한 방안으로 논의되고 있습니다.",
+      "해당 지역 주민들과 상인들은 향후 예산 협의 과정에서 추가적인 재정 부담에 대한 의견을 개진할 예정입니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "Rangitoto Observer",
+       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOYUVWWDF3dXdNOEg0cGVPejVoaUJSMjhRSlhTNXhvOVB6TXE0ck1ZODNMdWhZT1pfRFRCRGNXb0ZoR3g2RGNNdWYyZzU0ZnRTS0JaNzdlbk01R0M2NmdlcTg3UDRoQUQ2Mzh2Wk1oMG5kZEE5UnlwLTJUOUtjcnZGNWw2UDdPZy1XTHpKR05n?oc=5"
+      }
+     ],
+     "original_title": "Board to float targeted rate for business and homes",
+     "published_at": "2026-12-10T00:05+00:00",
+     "why_it_matters": "부동산 목적세 도입은 해당 지역 주택 소유자 및 상가 세입자의 재정 부담을 증가시킵니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Board to float targeted rate for business and homes",
+     "summary_en": [
+      "A local board in Auckland is proposing targeted rates for businesses and homes to cover funding gaps.",
+      "This proposal is being discussed as a measure to maintain local services and address infrastructure shortfalls.",
+      "Residents and business owners in the area will voice their opinions on the added financial burden."
+     ],
+     "why_it_matters_en": "Targeted property rates increase financial obligations for local homeowners and commercial tenants."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland Council released its long-term plan proposal while the housing market continues its downturn."
   },
   "akl_health": {
    "label": "의료",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오늘은 이 섹션에 새 소식이 없습니다.",
+   "items": [
+    {
+     "id": "451ffa5d5530",
+     "title_ko": "오클랜드 부촌 주민들, 1억5천만 달러 병원 계획 합의",
+     "summary_ko": [
+      "오클랜드의 손꼽히는 부유층 지역 주민들이 1억 5천만 달러 규모 병원 건립 계획에 합의했다.",
+      "지역 주민들과 병원 추진 측이 대규모 의료 시설 계획을 둘러싼 협의를 타결한 것으로 전해졌다.",
+      "이번 합의로 오클랜드 내 대규모 민간 또는 지역 의료 인프라 확충 사업이 진전을 보일 전망이다."
+     ],
+     "tags": [
+      "의료",
+      "사회"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOMWE2bXhwTDk5QjdwM0c2OVo1RjRPTVl6V0lmMGZlZkpZN3dudTZqYlhSWTFJVVlnTVFqT0E3V01adkZJeDhFZGs5b0RiMmk3R2t2M0tFXzFNakNxM21tbVNwVXd6dUxsU09xODBBekZ3VkxVRmNpMTh4ZFZxeUZRQ3cya3BSTTRDMW1CRW44SEFXSHdjYVBlZ0o2RWx6YXhfMDZQYVExTmZtTGd6M2VzbzJ1RHFJYkt4Xzd1Rk1HemRhVG1USEhiX3VsYmRZX0dBQkJ0a3pOOXB0MkJGTi1TNjVFNlNscXN6QVZubXJ3VlJTRVo0SVRwRTdSU0EtanpkaHh6azVqVU1Cdw?oc=5"
+      }
+     ],
+     "original_title": "Residents in one of Auckland's wealthiest areas strike deal on $150m hospital plan",
+     "published_at": "2026-12-07T20:35+00:00",
+     "why_it_matters": "오클랜드 내 신규 대형 병원 추진 소식으로 의료 인프라와 보건 분야 고용 확대 가능성을 볼 수 있습니다.",
+     "figure": {
+      "v": "1억 5천만 달러",
+      "l": "병원 건립 규모",
+      "l_en": "Hospital plan value"
+     },
+     "title_en": "Residents in wealthy Auckland area strike deal on $150m hospital plan",
+     "summary_en": [
+      "Residents in one of Auckland's wealthiest neighbourhoods have reached an agreement on a $150 million hospital plan.",
+      "The deal resolves local discussions surrounding the proposed major healthcare facility development.",
+      "The agreement clears a hurdle for expanding large-scale healthcare infrastructure in Auckland."
+     ],
+     "why_it_matters_en": "Progress on a $150m hospital project signals future healthcare capacity and potential jobs in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 부촌의 대규모 병원 건립 합의 소식으로 향후 의료 인프라 확충과 관련 보건 분야 고용 기회를 엿볼 수 있습니다.",
+      "actions": [
+       "오클랜드 지역 민간 의료 시설 건립 진행 상황을 관심 있게 지켜보세요."
+      ],
+      "watch": "병원 건립 프로젝트의 인허가 및 착공 일정",
+      "reason_en": "A large hospital plan agreement in Auckland indicates potential expansion of healthcare infrastructure and future job opportunities.",
+      "actions_en": [
+       "Monitor the progress of private healthcare facility construction projects in Auckland."
+      ],
+      "watch_en": "Permitting and construction schedules for the hospital project"
+     },
+     "carried_from": "2026-12-10"
+    },
+    {
+     "id": "adbf61c6a0eb",
+     "title_ko": "위급했던 유아, 응급 헬기 이송으로 위기 넘겨",
+     "summary_ko": [
+      "상태가 급격히 악화되던 유아가 항공 앰뷸런스 이송 지원을 받아 생명을 구했다.",
+      "위급한 상황에서 어머니가 겪은 공포는 무사히 치료가 이뤄지며 안도와 기쁨으로 바뀌었다.",
+      "긴급 의료 이송 체계가 중증 유아 환자의 골든타임 확보에 핵심 역할을 한 사례로 소개됐다."
+     ],
+     "tags": [
+      "의료",
+      "사회"
+     ],
+     "importance": 4,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQTVlpaGNhV2xwM3hSMnNYbWtHY1V1d2FjTUZYaHRQOHlFXzdORllHUTdZWDZOX3Q0a0Jqb0lnQk9TcExtTjlvRTc0d19KelBFbFV1R2VwS21hNkNrNEJUSEZxS0wwMV9OMjNYbUExX0FJR1dpZndfOEVFbXNVdjYyTWtuYUcwdElwSWI1djA3TmlseUx1N19UaU8tZjRoUkdjYWlMUTBvYVJVZEhrNFJITGRlV3I0RjN4c0JIWDZtekw3SmQtcjRMNFU2Y3FQR05HS0loYU1RU1dtZkZGLV9tQ1AyWmhRSThuVU1WdXo0MlZJVk0?oc=5"
+      }
+     ],
+     "original_title": "Mum's terror turns to joy as air ambulance flight helps save deteriorating toddler",
+     "published_at": "2026-12-08T17:12+00:00",
+     "why_it_matters": "뉴질랜드 내 위급 상황 시 항공 응급 이송 시스템이 가동되는 의료 환경을 보여주는 사례입니다.",
+     "title_en": "Air ambulance flight helps save deteriorating toddler",
+     "summary_en": [
+      "A deteriorating toddler was saved after receiving an emergency air ambulance flight.",
+      "A mother's terror during the critical situation turned to relief as the child received urgent care.",
+      "The case highlights the vital role of air ambulance services in emergency paediatric medical responses."
+     ],
+     "why_it_matters_en": "This story illustrates how New Zealand's air ambulance network supports emergency medical responses.",
+     "impact": {
+      "level": "low",
+      "reason": "위급 상황 시 항공 응급 이송 시스템이 작동하는 뉴질랜드의 응급 의료 환경을 미리 파악해 두는 데 도움이 됩니다.",
+      "actions": [
+       "응급 상황 발생 시 연락할 수 있는 111 서비스 이용 방법을 숙지하세요."
+      ],
+      "watch": "응급 의료 서비스 관련 정부 지원 및 예산 개편안",
+      "reason_en": "Knowing New Zealand's emergency air ambulance system helps understand the local emergency medical environment.",
+      "actions_en": [
+       "Familiarize yourself with how to use the 111 emergency service."
+      ],
+      "watch_en": "Government support and budget updates for emergency medical services"
+     },
+     "carried_from": "2026-12-10"
+    }
+   ]
+  },
+  "akl_education": {
+   "label": "교육",
+   "briefing": "오클랜드대학교 약학과와 역대 최다 박사 과정 학생들이 올해 졸업했습니다.",
    "items": [
     {
      "id": "b96a244d6219",
-     "title_ko": "Auckland pharmacy class of 2026, plus record number of PhD students, graduate",
+     "title_ko": "오클랜드대학교 약학과 2026년 졸업생 및 역대 최다 박사 배출",
      "summary_ko": [
-      "Auckland pharmacy class of 2026, plus record number of PhD students, graduate"
+      "오클랜드대학교 약학과 2026년 졸업생들과 함께 역대 최다 인원의 박사 과정 학생들이 학위를 받았습니다.",
+      "이번 졸업식은 보건 의료 및 제약 분야의 전문 인력 양성 측면에서 중요한 이정표가 되고 있습니다.",
+      "배출된 전문 인력들은 향후 뉴질랜드 국내외 보건 의료 산업과 연구 분야에서 활발히 활동할 예정입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "고용",
+      "의료"
      ],
-     "importance": 7,
+     "importance": 5,
      "sources": [
       {
        "name": "PharmacyToday.co.nz",
@@ -1689,63 +2066,26 @@
      ],
      "original_title": "Auckland pharmacy class of 2026, plus record number of PhD students, graduate",
      "published_at": "2026-12-09T16:13+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Auckland pharmacy class of 2026, plus record number of PhD students, graduate"
+     "why_it_matters": "졸업 후 비자 및 취업비자 취득을 앞둔 유학생들에게 보건·제약 분야의 고용 시장 동향을 보여줍니다.",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      1,
+      0
+     ],
+     "pick": "생활과 관련",
+     "pick_en": "Relevant to you",
+     "title_en": "Auckland pharmacy class of 2026, plus record number of PhD students, graduate",
+     "summary_en": [
+      "The University of Auckland celebrated the graduation of the pharmacy class of 2026 alongside a record number of PhD students.",
+      "This graduation marks a significant milestone in supplying professional talent to the health and pharmaceutical sectors.",
+      "The new graduates are expected to pursue careers in healthcare industries and research both locally and globally."
+     ],
+     "why_it_matters_en": "It highlights employment market trends in the healthcare and pharmaceutical sectors for graduating students."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "akl_education": {
-   "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "b8686395f717",
-     "title_ko": "Thames High School appoints new principal amid ministry intervention",
-     "summary_ko": [
-      "Thames High School appoints new principal amid ministry intervention"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOazNoeklsc0loekdmeXh1M01tU3RRN0locWRpUEIxQlgxeUZMdnZNV3ViSVlLUHJLbGFEZkFvc1hZcEI1ZDJyTnJCUEhMSnJNX3ZHTTBpMFFOQVMwU3l6QXZxZl9qZGJZUmdNci1pNmczWHE3TE04YktnMmt2U0V4SV9tSkViWGdMelctZ2c2aXBpM0QzQmFxMXlZQ2JrU01EdXowZ1ZySExWVE1idi13R3NVeGhLRjBsT21vZlYxYVZpR1c3VDV5NUhqSzFoa2toaTlwSHU1a0JnT2Y3STdkQXZHUVZma19MZDRja2hVbGs?oc=5"
-      }
-     ],
-     "original_title": "Thames High School appoints new principal amid ministry intervention",
-     "published_at": "2026-12-10T04:30+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Thames High School appoints new principal amid ministry intervention"
-    },
-    {
-     "id": "037c8a956918",
-     "title_ko": "Are optional school fees really optional?",
-     "summary_ko": [
-      "Are optional school fees really optional?"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "B2B News",
-       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBzcGNrUVRJZF9qbkRJbkFuNDBIZnoybG1aajVOMmtuWHRJNUdRZEUxamJsWnlSOUxUUTFRYkpFQlVWakFrMWxGZERfZkxxOFJoMDY2Q2hKVHQyQUhqLWZlWDNXb0ZhbXZiZ0J5US1oOERrZw?oc=5"
-      }
-     ],
-     "original_title": "Are optional school fees really optional?",
-     "published_at": "2026-12-05T00:58+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Are optional school fees really optional?"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "The University of Auckland pharmacy class of 2026 and a record number of PhD students graduated."
   },
   "nz_immigration": {
    "label": "이민 레이더",
@@ -2555,12 +2895,12 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_health, akl_education, nz_immigration",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
   "rank_fallback": true,
-  "retries": 1,
+  "retries": 2,
   "quality": {
-   "items": 68,
-   "bad": 61,
+   "items": 67,
+   "bad": 46,
    "redone": [],
    "bad_ids": [
     "8a31e9bc07f2",
@@ -2595,11 +2935,33 @@
     "db82207190db"
    ]
   },
-  "rank_retries": 1,
+  "rank_retries": 2,
   "repaired": {
    "summary": [],
    "insight": false,
    "requests": 0
+  },
+  "reranked": {
+   "at": "2026-12-10T15:07:02+00:00",
+   "rescored": [
+    "nz"
+   ],
+   "sections": [
+    "akl_safety",
+    "akl_local",
+    "akl_life",
+    "akl_property",
+    "akl_health",
+    "akl_education"
+   ],
+   "pending": [
+    "nz_economy",
+    "nz_education",
+    "nz_immigration",
+    "nz_politics",
+    "nz_society"
+   ],
+   "requests": 2
   }
  }
 }
