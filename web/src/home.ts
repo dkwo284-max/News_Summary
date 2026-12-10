@@ -186,7 +186,7 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
   // 1) 오늘 핵심 3
   const score = (x: { it: Item }) => x.it.importance * 10 + (x.it.impact?.level === "high" ? 18 : x.it.impact?.level === "medium" ? 6 : 0) + (ctx.fresh(x.it) ? 4 : 0);
   const top = [...all].filter((x) => !x.it.carried_from).sort((a, b) => score(b) - score(a)).slice(0, 3);
-  if (canListen()) {
+  if (!pod.length && canListen()) {   // 위 '5분 듣기'와 겹치므로, 그 대본이 없는 날(옛 브리핑)에만
     const lb = h("button", { type: "button", class: "quick-btn listen-btn", title: "오늘 핵심 → 내게 영향 큰 소식 → 탭별 브리핑 순서로 읽어 줘요" }, "🎧 듣기");
     lb.addEventListener("click", () => startListening(listenTracks(ctx, all, top)));
     qbar.insertBefore(lb, qbar.children[1] ?? null);
