@@ -67,13 +67,16 @@ export function threadsCard(h: H, brief: Brief, rows: Row[], week: WeekThread[] 
 // ── 주간 날씨 ──
 const WICON = (c: number) => (c <= 1 ? "☀️" : c === 2 ? "🌤" : c === 3 ? "☁️" : c <= 48 ? "🌫" : c <= 67 ? "🌧" : c <= 77 ? "❄️" : c <= 82 ? "🌦" : "⛈");
 export const UV = (u: number) => (u < 3 ? "낮음" : u < 6 ? "보통" : u < 8 ? "높음" : u < 11 ? "매우 높음" : "위험");
-const uvCls = (u: number) => (u < 3 ? "" : u < 6 ? " mid" : u < 8 ? " hi" : " vhi");
-/** 상단 날씨 알약용: ' · UV 9' (6 이상이면 강조) */
+/** 자외선 색: 러닝·야외 활동 좋음(초록, UV 1 이하) → 노랑(4~5) → 주황(7) → 외출 자제(빨강, 9 이상), 값에 따라 이어지는 그라데이션 (색상환 각도) */
+export const uvHue = (u: number) => Math.max(0, Math.min(135, 135 - (Math.round(u) - 1) * 17));
+/** 야외 활동 한마디 */
+export const uvAdvice = (u: number) => (u < 3 ? "러닝·야외 활동 좋음" : u < 6 ? "선크림 바르면 야외 활동 괜찮음" : u < 8 ? "한낮 러닝은 피하세요" : "한낮 외출 자제");
+/** 상단 날씨 알약용: ' · UV 9' (값에 따라 초록→빨강) */
 export function uvPill(h: H, u: number | null | undefined): HTMLElement | null {
   if (u == null) return null;
-  return h("span", { class: `uvp${uvCls(u)}` }, ` · UV ${Math.round(u)}`);
+  return h("span", { class: "uvp", style: `--uvh:${uvHue(u)}` }, " · ", h("b", {}, `UV ${Math.round(u)}`));
 }
-export const uvTitle = (u: number | null | undefined) => (u == null ? "" : ` · 자외선 ${Math.round(u)} (${UV(u)})`);
+export const uvTitle = (u: number | null | undefined) => (u == null ? "" : ` · 자외선 ${Math.round(u)} (${UV(u)}) · ${uvAdvice(u)}`);
 /** [13,14,15,19] → "13~16시, 19~20시" */
 export function hourRanges(hs: number[]): string {
   const out: string[] = [];
@@ -85,7 +88,7 @@ export function hourRanges(hs: number[]): string {
   return out.join(", ");
 }
 export interface LiveWx { uvNow?: number; uvHours?: Record<string, (number | null)[]> }
-const UV_COLOR = (u: number) => (u < 3 ? "#4d9a2f" : u < 6 ? "#d9a400" : u < 8 ? "#ea6c00" : u < 11 ? "#d1222f" : "#7448c2");
+const UV_COLOR = (u: number) => `hsl(${uvHue(u)} 72% 46%)`;
 /** 오클랜드 현재 날짜(YYYY-MM-DD)·시(0~23) */
 function nzNow(): { date: string; hour: number } {
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
@@ -140,14 +143,15 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
     const today = days.find((d) => d.date === now.date);
     if (v == null) { // 지난 브리핑: 실시간 대신 그날 최고치
       const u = days[0].uv;
-      panel.replaceChildren(u == null ? "" : h("p", { class: "uvx-now" }, h("span", { class: "uvx-lbl" }, "🕶 자외선 최고"), h("b", { class: "uvx-v", style: `--uv:${UV_COLOR(u)}` }, String(Math.round(u))), h("span", { class: "uvx-g" }, UV(u))),
+      panel.replaceChildren(u == null ? "" : h("p", { class: "uvx-now" }, h("span", { class: "uvx-lbl" }, "🕶 자외선 최고"), h("b", { class: "uvx-v", style: `--uv:${UV_COLOR(u)}` }, String(Math.round(u))), h("span", { class: "uvx-g" }, UV(u)),
+        h("span", { class: "uvx-adv", style: `--uvh:${uvHue(u)}` }, uvAdvice(u))),
         h("p", { class: "uvx-hint" }, "요일을 누르면 시간대별 자외선을 볼 수 있어요"));
       return;
     }
     const sum = todayHrs ? summary(todayHrs) : null;
     panel.replaceChildren(
       h("p", { class: "uvx-now" }, h("span", { class: "uvx-lbl" }, "🕶 지금 자외선"), h("b", { class: "uvx-v", style: `--uv:${UV_COLOR(v)}` }, String(Math.round(v))),
-        h("span", { class: "uvx-g" }, UV(v)), h("small", { class: "uvx-src" }, `${src} · ${now.hour}시`)),
+        h("span", { class: "uvx-g" }, UV(v)), h("span", { class: "uvx-adv", style: `--uvh:${uvHue(v)}` }, uvAdvice(v)), h("small", { class: "uvx-src" }, `${src} · ${now.hour}시`)),
       h("p", { class: "uvx-sub" }, sum ? `오늘 ${sum.txt}` : today?.uv != null ? `오늘 최고 ${Math.round(today.uv)}` : "", v >= 6 ? h("b", {}, " · 지금 선크림 필수") : null),
       h("p", { class: "uvx-hint" }, "요일을 누르면 시간대별 자외선을 볼 수 있어요"));
   }
@@ -169,7 +173,7 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
         h("i", { style: `height:${pct(v)}%;background:${UV_COLOR(v)}` }),
         hr === sum.at || isNow ? h("span", { class: "uvx-n", style: `bottom:calc(${pct(v)}% + 2px)` }, String(Math.round(v))) : null,
         h("span", { class: "uvx-h" }, hr % 3 === 0 ? `${hr}` : isNow ? "지금" : ""));
-      col.addEventListener("click", () => { cap.textContent = `${hr}시 자외선 ${v} (${UV(v)})${v >= 6 ? " · 선크림 필수" : ""}`; });
+      col.addEventListener("click", () => { cap.textContent = `${hr}시 자외선 ${v} (${UV(v)}) · ${uvAdvice(v)}`; });
       plot.append(col);
     }
     panel.replaceChildren(head, plot, h("p", { class: "uvx-sub" }, sum.txt), cap);
@@ -187,7 +191,7 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
       h("span", { class: "wx-w" }, i === 0 ? "오늘" : dow(d.date)), h("span", { class: "wx-i", "aria-hidden": "true" }, WICON(d.code)),
       h("span", { class: "wx-bar", "aria-hidden": "true" }, h("i", { style: `top:${((hi - d.max) / span * 100).toFixed(1)}%;bottom:${((d.min - lo) / span * 100).toFixed(1)}%` })),
       h("span", { class: "wx-t" }, h("b", {}, `${d.max}°`), ` ${d.min}°`), h("span", { class: `wx-r${(d.rain_chance ?? 0) >= 50 ? " wet" : ""}` }, d.rain_chance != null ? `${d.rain_chance}%` : ""),
-      h("span", { class: `wx-uv${d.uv != null ? uvCls(d.uv) : ""}` }, d.uv != null ? `UV ${Math.round(d.uv)}` : ""));
+      h("span", { class: `wx-uv${d.uv != null ? " uvc" : ""}`, style: d.uv != null ? `--uvh:${uvHue(d.uv)}` : "" }, d.uv != null ? `UV ${Math.round(d.uv)}` : ""));
     const go = () => pick(sel === d.date ? null : d.date);
     c.addEventListener("click", go);
     c.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
