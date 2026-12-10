@@ -55,7 +55,7 @@ def rerank(brief: dict, cfg: dict, llm, data_dir, now: datetime | None = None, f
 
     day = brief["date"]
     m = brief.setdefault("meta", {})
-    res = {"rescored": [], "sections": [], "reordered": [], "pending": [], "requests": 0}
+    res = {"rescored": [], "sections": [], "reordered": [], "pending": [], "dropped": {}, "requests": 0}
     snap = snapshot.load(data_dir, day)
     if not snap or not snap.get("candidates"):
         log.warning("rerank: no selection snapshot for %s", day)
@@ -158,12 +158,26 @@ def rerank(brief: dict, cfg: dict, llm, data_dir, now: datetime | None = None, f
         old = {i for k in kept for i in old_ids.get(k, [])}
         for k in res["sections"]:
             cur[k]["items"] = [it for it in cur[k]["items"] if it["id"] not in old]
+    # 요약 몫이 모자라 옛 구성을 둔 탭이라도, AI 가 다시 채점해 '싣지 않음'(해외 기사·광고 등 junk, 0점)으로 본 기사는
+    # AI 없이 뺀다 (12/11: 규칙 선별로 들어온 엔비디아·캐나다 기사가 재채점 뒤에도 뉴질랜드 탭에 남던 문제). 탭이 비지는 않게 한다.
+    res["dropped"] = {}
+    if kept and res["rescored"]:
+        by_id = {a.id: a for a in arts}
+        for k in sorted(kept):
+            items = cur[k].get("items", [])
+            bad = [it["id"] for it in items if not it.get("carried_from") and (a := by_id.get(it["id"])) is not None
+                   and a.scored_by == "ai" and (a.junk or not a.score)]
+            if bad and len(bad) < len(items):
+                cur[k]["items"] = [it for it in items if it["id"] not in bad]
+                res["dropped"][k] = bad
+        if res["dropped"]:
+            log.info("rerank: dropped %s from kept sections (AI marked not for print)", res["dropped"])
     res["pending"] = sorted(kept)
     res["requests"] = llm.requests - before
     still_failed = [r for r, v in stats.items() if v.get("failed")]
     m["rank_fallback"] = bool(still_failed or kept)
     m["reranked"] = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "rescored": res["rescored"],
-                     "sections": res["sections"], "pending": res["pending"], "requests": res["requests"]}
+                     "sections": res["sections"], "pending": res["pending"], "dropped": res["dropped"], "requests": res["requests"]}
     # 스냅샷 갱신: 다시 채점한 점수·새 구성 (다음 시도는 채점을 되풀이하지 않는다)
     snap.update({"candidates": rows, "rank": stats, "rank_failed": bool(still_failed),
                  "chosen": rank.STATS.get("chosen", {}), "covered": rank.STATS.get("covered", []),

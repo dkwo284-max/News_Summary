@@ -152,9 +152,9 @@ class AI:
     """선별(압축 응답)·요약을 흉내내는 가짜 AI. requests 는 성공한 호출만 센다(실제와 같게)."""
     provider = "fake"
 
-    def __init__(self, max_requests=9, fail_rank=False, boost=()):
+    def __init__(self, max_requests=9, fail_rank=False, boost=(), junk=()):
         self.max_requests, self.requests, self.calls = max_requests, 0, []
-        self.fail_rank, self.boost = fail_rank, set(boost)
+        self.fail_rank, self.boost, self.junk = fail_rank, set(boost), set(junk)
 
     def json_call(self, *, task, system, user, schema, max_tokens=16000):
         if self.requests >= self.max_requests:
@@ -168,7 +168,7 @@ class AI:
                 if " | " in line:
                     i = line.split(" | ", 1)[0]
                     hot = i in self.boost
-                    rows.append({"i": i, "s": 9 if hot else 5, "a": [3, 3, 2, 2] if hot else [1, 1, 1, 1], "d": "", "f": "",
+                    rows.append({"i": i, "s": 9 if hot else 5, "a": [3, 3, 2, 2] if hot else [1, 1, 1, 1], "d": "", "f": "j" if i in self.junk else "",
                                  "c": "society", "k": "other", "o": "neutral", "t": "none", "x": 0})
             self.requests += 1
             return {"r": rows}
@@ -299,6 +299,23 @@ def test_rerank_within_budget_then_finishes_without_rescoring(cfg, tmp_path):
     assert not res2["pending"] and brief["meta"]["rank_fallback"] is False
     ids = _all_ids(brief)
     assert len(ids) == len(set(ids))
+
+
+def test_rerank_drops_ai_junk_from_sections_it_could_not_resummarize(cfg, tmp_path):
+    """예산이 모자라 옛 구성을 둔 탭에서도, 재채점에서 AI 가 '싣지 않음'(해외·무관)으로 본 기사는 뺀다."""
+    brief = _brief_from_rules(cfg, tmp_path)
+    firsts = {k: [it["id"] for it in s.get("items", []) if not it.get("carried_from")] for k, s in brief["sections"].items()}
+    junk = {ids[0] for ids in firsts.values() if len(ids) >= 2}
+    llm = AI(max_requests=3, junk=junk)
+    res = rerank.rerank(brief, cfg, llm, tmp_path, now=T, fetch_bodies=False)
+    assert res["pending"] and res["dropped"]
+    for k in res["pending"]:
+        ids = [it["id"] for it in brief["sections"][k]["items"]]
+        assert ids and not (set(ids) & junk)                        # 옛 구성은 두되 '싣지 않음' 기사는 빠진다
+        if len(firsts.get(k, [])) >= 2:
+            assert res["dropped"][k] == [firsts[k][0]]
+    assert brief["meta"]["reranked"]["dropped"] == res["dropped"]
+    assert not (set(_all_ids(brief)) & junk)
 
 
 def test_rerank_waits_when_budget_is_too_small(cfg, tmp_path):
