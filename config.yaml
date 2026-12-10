@@ -315,6 +315,54 @@ profile:
     - 惠灵顿
     - 基督城
     - 纽国
+    - Tongariro
+    - Ruapehu
+    - Coromandel
+    - Wairarapa
+    - Kāpiti
+    - Kapiti
+    - Whakatāne
+    - Whakatane
+    - Ōamaru
+    - Oamaru
+    - Wānaka
+    - Wanaka
+    - Pukekohe
+    - Porirua
+    - "Lower Hutt"
+    - "Upper Hutt"
+    - Masterton
+    - Westport
+    - Greymouth
+    - Hokitika
+    - Kaikōura
+    - Kaikoura
+    - Fiordland
+    - Matamata
+    - Whanganui
+    - Timaru
+    - Blenheim
+    - Taupō
+    - Taupo
+    - Māori
+    - Maori
+    - Pasifika
+    - iwi
+    - marae
+    - KiwiSaver
+    - NZQA
+    - "Reserve Bank"
+    - OCR
+    - NZX
+    - Fonterra
+    - "Air New Zealand"
+    - Kiwibank
+    - "Te Whatu Ora"
+    - "Health NZ"
+    - NZTA
+    - "Waka Kotahi"
+    - ACC
+    - IRD
   radar_foreign_markers:
     - Germany
     - German
@@ -481,7 +529,7 @@ akl_topics:
 other_region_keywords: [Wellington, Christchurch, Hamilton, Tauranga, Dunedin, Rotorua, Nelson, Napier, Hastings, "Whangārei", Whangarei, Queenstown, "Palmerston North", "New Plymouth", Invercargill, Gisborne, Whanganui, "Taupō", Taupo, Timaru, Blenheim, Waikato, Canterbury, Otago, Northland, "Bay of Plenty", "Hawke's Bay", Taranaki, Southland, "West Coast", Marlborough]
 # 뉴질랜드·오클랜드 탭에서 뺄 해외 기사: 제목에 아래 해외 지명이 있고 제목·설명 어디에도 뉴질랜드 단서가 없으면 싣지 않습니다.
 # (국적 낱말 Australian·British 등은 넣지 않습니다 — 'Australian charged … in Auckland' 같은 뉴질랜드 소식이 빠지지 않게)
-foreign_places: [Australia, Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, Hobart, Darwin, Queensland, "New South Wales", NSW, Tasmania, "Gold Coast", "Sunshine Coast", Cairns, London, England, Scotland, Wales, Ireland, Britain, UK, "New York", California, Texas, Florida, Chicago, "Los Angeles", Washington, US, USA, Canada, Toronto, Vancouver, Tokyo, Japan, Beijing, Shanghai, "Hong Kong", Singapore, India, Indonesia, Bali, Thailand, Bangkok, Philippines, Europe, France, Paris, Germany, Italy, Spain, Ukraine, Russia, Israel, Gaza, Iran]
+foreign_places: [Australia, Sydney, Melbourne, Brisbane, Perth, Adelaide, Canberra, Hobart, Darwin, Queensland, "New South Wales", NSW, Tasmania, "Gold Coast", "Sunshine Coast", Cairns, London, England, Scotland, Wales, Ireland, Britain, UK, "New York", California, Texas, Florida, Chicago, "Los Angeles", Washington, US, USA, Canada, Toronto, Vancouver, Tokyo, Japan, Beijing, Shanghai, "Hong Kong", Singapore, India, Indonesia, Bali, Thailand, Bangkok, Philippines, Europe, France, Paris, Germany, Italy, Spain, Ukraine, Russia, Israel, Gaza, Iran, Congo, DRC, Kenya, Nigeria, "South Africa", Egypt, Ethiopia, Sudan, Uganda, Ghana, Zimbabwe, Africa, Mexico, Brazil, Argentina, Chile, Peru, Colombia, Venezuela, Cuba, Haiti, Pakistan, Bangladesh, "Sri Lanka", Nepal, Vietnam, Malaysia, Taiwan, "North Korea", "South Korea", Seoul, Myanmar, Afghanistan, Iraq, Syria, Lebanon, Yemen, "Saudi Arabia", Qatar, Dubai, UAE, Türkiye, Istanbul, Greece, Netherlands, Belgium, Sweden, Norway, Denmark, Finland, Poland, Switzerland, Austria, Portugal, Hungary, "Middle East", "Latin America", "South America", "European Union", NATO, Pentagon, "White House", Kremlin, "Wall Street", "Silicon Valley", Trump, Putin, Netanyahu, "Xi Jinping", Albanese, Starmer, Nvidia, Tesla, Microsoft, OpenAI, "Elon Musk", "Jensen Huang", Canadian, Canadians, American, Americans, Mexican, Brazilian, Russian, Ukrainian, Israeli, Palestinian, Iranian, Iraqi, Syrian, Saudi, German, French, Italian, Spanish, European, Tonga, Samoa, Fiji, Vanuatu, "Solomon Islands", "Papua New Guinea", PNG, "West Papua", Bougainville, Tuvalu, Kiribati, Nauru, "New Caledonia", Tahiti, "Cook Islands"]
 auckland_keywords: [Auckland, "Tāmaki Makaurau", "North Shore", Manukau, "Waitematā", Waitakere, Henderson, Papakura, Ōtāhuhu, Otahuhu, Mangere, "Māngere", Albany, Takapuna, Howick, Pakuranga, Piha, "Waiheke", "Starship", "Auckland Transport", "Auckland Council", "Eden Park", "CRL", "City Rail Link"]
 
 # ── AI 요약 ─────────────────────────────────────────────────

@@ -263,6 +263,8 @@ def _marker_hits(text: str, words: list[str]) -> bool:
 
 
 WORLD_PATH = re.compile(r"/(world|world-news|international)(/|-)", re.I)
+# 뉴질랜드·오클랜드 탭에서는 RNZ 태평양 데스크(/news/pacific/) 기사도 해외로 본다 (통가·피지 소식). 뉴질랜드 단서가 있으면 유지.
+NZ_TAB_FOREIGN_PATH = re.compile(r"/(world|world-news|international|pacific)(/|-)", re.I)
 
 
 def foreign_story(a: Article, cfg: dict) -> bool:
@@ -286,7 +288,9 @@ def foreign_story(a: Article, cfg: dict) -> bool:
 
 
 def foreign_news(a: Article, cfg: dict) -> bool:
-    """뉴질랜드·오클랜드 탭용 해외 기사 판별 (예: 'Sydney man charged…', 'Melbourne school bus driver dies…').
+    """뉴질랜드·오클랜드 탭용 해외 기사 판별 (예: 'Sydney man charged…', 'Congo schools run Ebola checks…', 'Nvidia cuts…').
+    AI 선별이 실패한 날(규칙 선별)에도 걸러지도록 채점 전에 적용한다. foreign_places 에는 나라·도시, 일부 국적 낱말
+    (Canadian·American 등), 해외 정치인·글로벌 기업 이름이 들어 있다.
     제목에 해외 지명(foreign_places)이 있거나 언론사 세계면 주소(/world/)인데, 제목·설명 어디에도 뉴질랜드 단서
     (profile.radar_nz_markers + 지역·오클랜드 지명)가 없으면 True. 'Australian'·'British' 같은 국적 낱말은 보지 않는다
     ('Australian charged after … seized in Auckland', 'British backpacker missing in Tongariro' 는 뉴질랜드 소식)."""
@@ -297,7 +301,7 @@ def foreign_news(a: Article, cfg: dict) -> bool:
     title, desc = a.title or "", a.description or ""
     if _marker_hits(title, nz) or (desc and _marker_hits(desc, nz)):
         return False
-    return _marker_hits(title, places) or bool(WORLD_PATH.search(a.url or ""))
+    return _marker_hits(title, places) or bool(NZ_TAB_FOREIGN_PATH.search(a.url or ""))
 
 
 def heuristic_radar(a: Article, cfg: dict) -> int:

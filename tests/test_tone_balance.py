@@ -112,6 +112,18 @@ def test_foreign_news(cfg):
     assert not foreign_news(art(5, "British backpacker missing in Tongariro National Park"), cfg)
     assert not foreign_news(art(6, "Sydney flights cancelled", desc="Air New Zealand passengers face delays"), cfg)
     assert not foreign_news(art(7, "Kiwi family stranded in Bali after volcano eruption"), cfg)
+    # 12/10·12/11 규칙 선별 때 섞여 들어온 해외 기사
+    assert foreign_news(art(8, "Congo schools run Ebola checks and awareness programmes to protect children"), cfg)
+    assert foreign_news(art(9, "Canadian Communities Prepare Rallies To Defend Rainbow School Resources"), cfg)
+    assert foreign_news(art(10, "Nvidia cuts Jensen Huang's salary to $1 a year"), cfg)
+    assert foreign_news(art(11, "Tonga declares state of emergency as drought worsens"), cfg)
+    assert foreign_news(art(12, "Cyclone to bring damaging winds", url="https://www.rnz.co.nz/news/pacific/1/cyclone"), cfg)
+    # 뉴질랜드 단서가 있으면 유지
+    assert not foreign_news(art(13, "Chinese migrant worker in Auckland denied job over English skills"), cfg)
+    assert not foreign_news(art(14, "NZ commits more than $20 million as Pacific nations battle drought", url="https://www.rnz.co.nz/news/pacific/2/nz-commits"), cfg)
+    assert not foreign_news(art(15, "Major banks move to lift mortgage rates after OCR hike"), cfg)
+    assert not foreign_news(art(16, "Turkey prices soar ahead of Christmas"), cfg)
+    assert not foreign_news(art(17, "Samoan church leaders call for calm", desc="Members of the Pasifika community gathered on Sunday"), cfg)
 
 
 def test_curly_apostrophe_region_is_not_auckland(cfg):
