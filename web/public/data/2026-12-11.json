@@ -3549,7 +3549,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 4,
+  "retries": 5,
   "quality": {
    "items": 67,
    "bad": 0,
@@ -3558,18 +3558,9 @@
   },
   "rank_retries": 2,
   "repaired": {
-   "summary": [
-    "nz_society",
-    "nz_education",
-    "nz_economy",
-    "nz_politics",
-    "kr_economy",
-    "kr_entertainment",
-    "kr_world",
-    "kr_tech"
-   ],
+   "summary": [],
    "insight": false,
-   "requests": 2
+   "requests": 0
   },
   "reranked": {
    "at": "2026-12-10T15:07:02+00:00",
