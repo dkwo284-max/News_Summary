@@ -1,6 +1,6 @@
 {
  "date": "2026-12-11",
- "generated_at": "2026-12-11T04:36:57+13:00",
+ "generated_at": "2026-12-11T05:11:47+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -146,15 +146,21 @@
   },
   "kr_economy": {
    "label": "경제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "정부의 대출 규제와 자본시장 정상화 추진 속에서 아세안+3가 내년 한국 성장률을 4%로 상향했습니다.",
    "items": [
     {
      "id": "8abf1f6d0248",
-     "title_ko": "‘주담대 4억·25억 집 담보’ 넘으면 내년부터 대출 더 조인다",
+     "title_ko": "내년부터 주담대 등 가계대출 규제 강화",
      "summary_ko": [
-      "‘주담대 4억·25억 집 담보’ 넘으면 내년부터 대출 더 조인다"
+      "정부가 내년부터 주택담보대출 등 가계부채 관리를 더욱 강화할 예정입니다.",
+      "고액 주택과 대출 한도를 넘는 차주들을 대상으로 심사 기준이 엄격해집니다.",
+      "가계부채 증가세를 억제하고 부동산 시장의 과열을 막기 위한 조치입니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "경제",
+      "금리"
+     ],
      "importance": 9,
      "sources": [
       {
@@ -172,17 +178,27 @@
       3
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Stricter Household Loan Regulations Including Mortgage Limits Starting Next Year",
+     "summary_en": [
+      "The government plans to further strengthen household debt management, including mortgage loans, starting next year.",
+      "Screening criteria will become stricter for high-priced homes and borrowers exceeding loan limits.",
+      "This is a measure to curb the growth of household debt and prevent overheating in the real estate market."
+     ]
     },
     {
      "id": "b32522ea055b",
-     "title_ko": "코스피 급등에 불안했다는 李대통령…“한국 증시 여전히 저평가”",
+     "title_ko": "이재명 대통령 “한국 증시 여전히 저평가”",
      "summary_ko": [
-      "이재명 대통령은 10일 주식시장과 관련해 “갑자기 저도 가슴이 콱 막힌다”고 했다.",
-      "이 대통령은 이날 저녁 KTV이매진과 이재명TV를 통해 공개된 대담 프로그램 ‘대통령의 Y’ 2회에서 진행자인 손정은 아나운서가 주식 이야기를…",
-      "이 대통령은 최근 증시 변동성에 대해 “원래 취임하면서 코스피 3000선은 가뿐"
+      "이재명 대통령은 유튜브 대담에서 한국 주식시장이 여전히 저평가되어 있다고 진단했습니다.",
+      "취임 후 코스피가 급등하며 한때 5000선을 돌파하는 등 변동성을 겪은 바 있습니다.",
+      "지배주주 남용 등 구조적 문제를 해소하여 선진시장을 만드는 것을 목표로 제시했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "증시",
+      "경제",
+      "정치"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -200,6 +216,11 @@
      ],
      "original_title": "코스피 급등에 불안했다는 李대통령…“한국 증시 여전히 저평가”",
      "published_at": "2026-12-10T12:28+00:00",
+     "figure": {
+      "v": "5000선",
+      "l": "코스피 지수",
+      "l_en": "Kospi Index"
+     },
      "tone": "positive",
      "axes": [
       3,
@@ -208,16 +229,26 @@
       2
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "President Lee Jae-myung Says South Korean Stock Market Remains Undervalued",
+     "summary_en": [
+      "President Lee Jae-myung diagnosed in a YouTube interview that South Korea's stock market remains undervalued.",
+      "After his inauguration, the Kospi surged and experienced volatility, breaking the 5,000 mark at one point.",
+      "He set a goal to create an advanced market by resolving structural issues such as the abuse of controlling shareholders."
+     ]
     },
     {
      "id": "fb26d529eb82",
-     "title_ko": "AMRO, 내년 한국 성장률 4%로 상향‥반도체 수출 급증 영향",
+     "title_ko": "AMRO, 내년 한국 경제성장률 4%로 상향",
      "summary_ko": [
-      "아세안+3 거시경제조사기구(AMRO)가 내년 한국 경제성장률을 4%로 상향 조정했다.",
-      "주요 국제기구 가운데 내년 한국 성장률을 4%대로 제시한 곳은 AMRO가 처음이다."
+      "아세안+3 거시경제조사기구(AMRO)가 내년 한국 경제성장률 전망치를 4%로 상향 조정했습니다.",
+      "주요 국제기구 중 내년 한국 성장률을 4%대로 제시한 것은 이번이 처음입니다.",
+      "반도체 수출의 급증세가 성장을 견인할 주요 영향으로 분석되었습니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "기술"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -231,6 +262,11 @@
      ],
      "original_title": "AMRO, 내년 한국 성장률 4%로 상향‥반도체 수출 급증 영향",
      "published_at": "2026-12-10T09:58+00:00",
+     "figure": {
+      "v": "4%",
+      "l": "내년 성장률 전망",
+      "l_en": "Next Year Growth Forecast"
+     },
      "tone": "positive",
      "axes": [
       3,
@@ -239,16 +275,26 @@
       2
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "AMRO Raises South Korea's Next Year Economic Growth Forecast to 4%",
+     "summary_en": [
+      "The ASEAN+3 Macroeconomic Research Office (AMRO) has revised up South Korea's economic growth forecast for next year to 4%.",
+      "This is the first time a major international organization has projected South Korea's growth rate in the 4% range for next year.",
+      "A surge in semiconductor exports was analyzed as the main factor driving growth."
+     ]
     },
     {
      "id": "e028b51b0e34",
-     "title_ko": "LNG값 뛰자 … 수은, 가스公에 2조 금융지원",
+     "title_ko": "수출입은행, 가스공사에 LNG 구매 2조원 지원",
      "summary_ko": [
-      "한국수출입은행이 액화천연가스(LNG)의 원활한 확보를 위해 한국가스공사에 15억달러(약 2조원)를 금융 지원한다.",
-      "10일 산업계에 따르면 수출입은행과 가스공사는 오는 23일 이 같.."
+      "한국수출입은행이 액화천연가스(LNG)의 안정적 확보를 위해 한국가스공사에 15억달러를 금융 지원합니다.",
+      "중동 전쟁 장기화로 글로벌 LNG 가격이 상승하면서 기존 지원 규모가 두 배로 확대되었습니다.",
+      "겨울철 난방 수요와 맞물려 원활한 에너지 공급에 기여할 것으로 전망됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "물가"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -258,6 +304,11 @@
      ],
      "original_title": "LNG값 뛰자 … 수은, 가스公에 2조 금융지원",
      "published_at": "2026-12-10T08:38+00:00",
+     "figure": {
+      "v": "15억달러",
+      "l": "금융 지원 규모",
+      "l_en": "Financial Support Scale"
+     },
      "tone": "positive",
      "axes": [
       3,
@@ -266,15 +317,27 @@
       2
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Eximbank Provides 2 Trillion Won Financial Support to Kogas for LNG Purchases",
+     "summary_en": [
+      "The Export-Import Bank of Korea will provide 1.5 billion dollars in financial support to Korea Gas Corporation to secure stable liquefied natural gas (LNG).",
+      "As global LNG prices rise due to the prolonged Middle East war, the existing support scale has been doubled.",
+      "It is expected to contribute to a smooth energy supply in line with winter heating demand."
+     ]
     },
     {
      "id": "c578e0bb376a",
-     "title_ko": "[2보] 美 11월 소비자물가 전월 대비 0.1%↓…예상치 부합",
+     "title_ko": "미국 11월 소비자물가 전월비 0.1% 하락",
      "summary_ko": [
-      "김연숙 특파원 = 미국 노동부는 11월 미 소비자물가지수(CPI)가 전월 대비 0.1% 하락했다고 10일(현지시간) 밝혔다."
+      "미국 노동부는 11월 소비자물가지수(CPI)가 전월 대비 0.1% 하락했다고 발표했습니다.",
+      "전년 동월 대비로는 3.7% 상승하며 전문가들의 예상치에 부합했습니다.",
+      "물가 상승세가 안정세를 보이며 향후 통화정책에 긍정적 영향을 미칠 것으로 보입니다."
      ],
-     "tags": [],
+     "tags": [
+      "물가",
+      "경제",
+      "금리"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -284,6 +347,11 @@
      ],
      "original_title": "[2보] 美 11월 소비자물가 전월 대비 0.1%↓…예상치 부합",
      "published_at": "2026-12-10T13:44+00:00",
+     "figure": {
+      "v": "0.1%↓",
+      "l": "전월 대비 CPI",
+      "l_en": "CPI MoM"
+     },
      "tone": "positive",
      "axes": [
       3,
@@ -292,15 +360,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "US November Consumer Prices Drop 0.1% From Previous Month",
+     "summary_en": [
+      "The U.S. Department of Labor announced that the Consumer Price Index (CPI) for November fell 0.1% from the previous month.",
+      "Compared to the same month last year, it rose 3.7%, meeting experts' expectations.",
+      "Inflation shows stability, which is expected to have a positive impact on future monetary policy."
+     ]
     },
     {
      "id": "16014a219f45",
-     "title_ko": "“옷 안 사고 여행 줄이고”…닫힌 지갑에 자영업 ‘위기’",
+     "title_ko": "소비 심리 위축에 자영업자 위기 심화",
      "summary_ko": [
-      "“옷 안 사고 여행 줄이고”…닫힌 지갑에 자영업 ‘위기’"
+      "최근 소비자들이 지갑을 닫으면서 의류 구매와 여행 등 지출이 줄어들고 있습니다.",
+      "내수 부진이 이어지며 영세 자영업자들의 경영난이 가중되는 상황입니다.",
+      "경기 침체 장기화로 자영업계 전반의 위기 극복 대책이 요구됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "고용",
+      "경제"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -318,15 +397,27 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Sinking Consumer Sentiment Deepens Crisis for Small Business Owners",
+     "summary_en": [
+      "As consumers close their wallets recently, spending on clothing purchases and travel is decreasing.",
+      "The sluggish domestic demand continues, increasing management difficulties for small business owners.",
+      "Measures to overcome the crisis across the small business sector are needed due to the prolonged economic recession."
+     ]
     },
     {
      "id": "fcd130bf277e",
-     "title_ko": "美 반도체 훈풍에…삼성전자 4%·SK하이닉스 6%↑[특징주]",
+     "title_ko": "미국 반도체 호조에 삼성전자·SK하이닉스 상승",
      "summary_ko": [
-      "美 반도체 훈풍에…삼성전자 4%·SK하이닉스 6%↑[특징주]"
+      "미국 반도체 시장의 훈풍에 힘입어 국내 반도체 대형주들이 강세를 보였습니다.",
+      "삼성전자와 SK하이닉스 주가가 각각 크게 상승하며 증시를 이끌었습니다.",
+      "글로벌 반도체 업황 개선 기대감이 투자 심리에 긍정적으로 작용했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "증시",
+      "기술",
+      "경제"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -336,6 +427,11 @@
      ],
      "original_title": "美 반도체 훈풍에…삼성전자 4%·SK하이닉스 6%↑[특징주]",
      "published_at": "2026-12-10T00:13+00:00",
+     "figure": {
+      "v": "6%",
+      "l": "SK하이닉스 상승률",
+      "l_en": "SK Hynix Rise Rate"
+     },
      "tone": "positive",
      "axes": [
       3,
@@ -344,22 +440,33 @@
       2
      ],
      "pick": "내 생활과 직결 · 여러 사람에게 영향",
-     "pick_en": "Directly affects you · Affects a fair number of people"
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Samsung Electronics and SK Hynix Rise on US Semiconductor Boom",
+     "summary_en": [
+      "Driven by a favorable breeze in the U.S. semiconductor market, major domestic semiconductor stocks showed strength.",
+      "The stock prices of Samsung Electronics and SK Hynix rose significantly, leading the stock market.",
+      "Expectations for improved global semiconductor industry conditions positively affected investment sentiment."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Amid government loan regulations and efforts to normalize the capital market, AMRO raised South Korea's growth forecast for next year to 4%."
   },
   "kr_entertainment": {
    "label": "연예",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "K팝 그룹들이 빌보드 올해의 노래에 대거 선정되었고 넷플릭스는 오징어 게임 리얼리티 쇼 소식을 전했습니다.",
    "items": [
     {
      "id": "31bfdf651025",
-     "title_ko": "BTS·제니·엔믹스, 미국 빌보드 '2026 최고의 노래 100선'",
+     "title_ko": "방탄소년단·제니·엔믹스, 빌보드 올해의 노래 선정",
      "summary_ko": [
-      "그룹 방탄소년단(BTS), 블랙핑크 제니, 엔믹스가 빌보드가 꼽은 '2026 최고의 노래 100선'에 이름을 ..."
+      "그룹 방탄소년단, 블랙핑크 제니, 엔믹스가 미국 빌보드가 발표한 올해 최고의 노래 100선에 올랐습니다.",
+      "방탄소년단의 '스윔'이 K팝 중 가장 높은 40위를 기록하며 성공적인 컴백을 입증했습니다.",
+      "글로벌 음악 시장에서 K팝 아티스트들의 지속적인 영향력과 음악성이 재확인되었습니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -369,6 +476,11 @@
      ],
      "original_title": "BTS·제니·엔믹스, 미국 빌보드 '2026 최고의 노래 100선'",
      "published_at": "2026-12-10T05:37+00:00",
+     "figure": {
+      "v": "40위",
+      "l": "BTS '스윔' 순위",
+      "l_en": "BTS 'Swim' Rank"
+     },
      "tone": "positive",
      "axes": [
       1,
@@ -377,15 +489,26 @@
       1
      ],
      "pick": "많은 사람에게 영향 · 새로운 전개",
-     "pick_en": "Affects many people · New development"
+     "pick_en": "Affects many people · New development",
+     "title_en": "BTS, Jennie, and Nmixx Selected for Billboard's Best Songs of the Year",
+     "summary_en": [
+      "Group BTS, BLACKPINK's Jennie, and Nmixx made it to Billboard's 100 Best Songs of the Year.",
+      "BTS's 'Swim' recorded 40th place, the highest among K-pop songs, proving a successful comeback.",
+      "The continuous influence and musicality of K-pop artists in the global music market were reaffirmed."
+     ]
     },
     {
      "id": "7154ccbc1ddb",
-     "title_ko": "'오겜' 이번엔 VIP 더한 리얼리티 쇼로…스파이스 걸스 등 출연",
+     "title_ko": "넷플릭스, VIP 참여하는 '오징어 게임' 리얼리티 공개",
      "summary_ko": [
-      "김경윤 특파원 = 넷플릭스 대표 한국 시리즈인 '오징어 게임'이 새 리얼리티 쇼로 다시 돌아온다."
+      "넷플릭스가 히트작 '오징어 게임'의 설정을 차용한 새로운 리얼리티 쇼를 다음 달 공개합니다.",
+      "스파이스 걸스의 멜 B 등 유명 인사들이 VIP로 출연해 참가자들의 운명을 좌우할 예정입니다.",
+      "원작의 대립 구도를 재현하며 시청자들에게 새로운 재미를 선사할 것으로 기대됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -395,6 +518,11 @@
      ],
      "original_title": "'오겜' 이번엔 VIP 더한 리얼리티 쇼로…스파이스 걸스 등 출연",
      "published_at": "2026-12-10T03:13+00:00",
+     "figure": {
+      "v": "8명",
+      "l": "출연 VIP 인원",
+      "l_en": "Participating VIPs"
+     },
      "tone": "positive",
      "axes": [
       1,
@@ -403,10 +531,16 @@
       1
      ],
      "pick": "많은 사람에게 영향 · 새로운 전개",
-     "pick_en": "Affects many people · New development"
+     "pick_en": "Affects many people · New development",
+     "title_en": "Netflix to Release 'Squid Game' Reality Show Featuring VIPs",
+     "summary_en": [
+      "Netflix will release a new reality show adopting the setting of the hit series 'Squid Game' next month.",
+      "Celebrities such as Spice Girls' Mel B are scheduled to appear as VIPs to influence the fate of the participants.",
+      "It is expected to provide new entertainment to viewers by recreating the confrontational structure of the original work."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "K-pop groups were widely selected for Billboard's songs of the year, and Netflix announced a new Squid Game reality show."
   },
   "kr_politics": {
    "label": "정치",
@@ -686,15 +820,20 @@
   },
   "kr_world": {
    "label": "국제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "북한이 G20을 앞두고 탄도미사일을 발사한 가운데 EU는 디지털 유로 도입 법적 틀에 합의했습니다.",
    "items": [
     {
      "id": "923ffb40771a",
-     "title_ko": "北, G20 목전 탄도미사일 도발에 담화까지…\"비핵화 운운, 뻔뻔\"(종합3보)",
+     "title_ko": "북한, G20 앞두고 이틀 연속 탄도미사일 발사",
      "summary_ko": [
-      "이도연 특파원 = 일본 방위성은 10일 북한이 탄도미사일을 최소 2발 발사해 동해에 낙하했다고 발표했다."
+      "북한이 G20 정상회의 개최를 앞두고 이틀 연속 동해상으로 단거리 탄도미사일을 발사했습니다.",
+      "발사된 미사일은 900km 이상 비행한 것으로 파악되었으며 한미 당국이 분석 중입니다.",
+      "북한은 한미의 비핵화 목표 설정을 비난하며 무력 도발과 함께 거세게 반발했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사건사고"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -708,6 +847,11 @@
      ],
      "original_title": "北, G20 목전 탄도미사일 도발에 담화까지…\"비핵화 운운, 뻔뻔\"(종합3보)",
      "published_at": "2026-12-10T12:29+00:00",
+     "figure": {
+      "v": "900㎞",
+      "l": "미사일 비행거리",
+      "l_en": "Missile Flight Distance"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -716,17 +860,25 @@
       2
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "North Korea Fires Ballistic Missiles for Second Straight Day Ahead of G20",
+     "summary_en": [
+      "North Korea launched short-range ballistic missiles into the East Sea for two consecutive days ahead of the G20 summit.",
+      "The launched missiles were found to have flown more than 900 km, and South Korea-U.S. authorities are analyzing them.",
+      "North Korea strongly protested with armed provocation, criticizing the South Korea-U.S. denuclearization goal."
+     ]
     },
     {
      "id": "a139235f6ebb",
-     "title_ko": "한미 비핵화 목표 재확인에… 김여정 “北 핵보유국 지위는 절대불가침”",
+     "title_ko": "김여정 “한미 비핵화 목표, 북한 핵보유국 불변”",
      "summary_ko": [
-      "김여정 북한 노동당 중앙위원회 부장이 한미 핵협의그룹(NCG) 회의에서 양국이 한반도의 완전한 비핵화 목표를 재확인한 데 대해 반발했다.",
-      "10일 조선중앙통신에 따르면 김여정은 이날 담화를 통해 한미의 비핵화 목표에 대해 “일방적이고 비현실적인 입장”이라며 “대조선 정책이 현실에…",
-      "김여정은 “NCG의 정기적 가"
+      "김여정 북한 노동당 부장이 한미 핵협의그룹의 비핵화 목표 재확인에 대해 강하게 반발했습니다.",
+      "김 부장은 담화를 통해 북한의 핵보유국 지위는 절대 불가침하다고 주장했습니다.",
+      "한미의 대북 정책을 비현실적이라 비난하며 긴장감이 고조되고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -756,15 +908,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Kim Yo-jong Says US-ROK Denuclearization Goal Fails to Shake North Korea's Nuclear Status",
+     "summary_en": [
+      "North Korean Workers' Party Vice Director Kim Yo-jong strongly protested the U.S.-South Korea Nuclear Consultative Group's reaffirmation of denuclearization goals.",
+      "In a statement, Vice Director Kim claimed that North Korea's status as a nuclear weapons state is absolutely inviolable.",
+      "Tension is mounting as she criticized U.S.-South Korea policies toward North Korea as unrealistic."
+     ]
     },
     {
      "id": "bb5861bc4b7b",
-     "title_ko": "한-체코 \"두코바니 원전 차질 없이 추진\"…파트너십 공동선언",
+     "title_ko": "한국-체코, 두코바니 원전 협력 파트너십 선언",
      "summary_ko": [
-      "한-체코 \"두코바니 원전 차질 없이 추진\"…파트너십 공동선언"
+      "한국과 체코가 두코바니 원자력발전소 건설 사업의 차질 없는 추진을 약속했습니다.",
+      "양국은 원전 협력을 바탕으로 포괄적인 파트너십 공동선언을 채택했습니다.",
+      "향후 에너지 및 산업 전반에서 협력 관계가 더욱 돈독해질 것으로 전망됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "정치"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -782,15 +945,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "South Korea and Czech Republic Declare Partnership for Dukovany Nuclear Plant Project",
+     "summary_en": [
+      "South Korea and the Czech Republic promised to proceed without a hitch with the Dukovany nuclear power plant construction project.",
+      "The two countries adopted a joint declaration of comprehensive partnership based on nuclear power cooperation.",
+      "Cooperation in energy and industry as a whole is expected to become stronger in the future."
+     ]
     },
     {
      "id": "60cd7b50250c",
-     "title_ko": "합참 “북, 동해상으로 단거리 탄도미사일 발사”",
+     "title_ko": "합참 “북한, 동해상으로 단거리 탄도미사일 발사”",
      "summary_ko": [
-      "합참 “북, 동해상으로 단거리 탄도미사일 발사”"
+      "합동참모본부는 북한이 동해상으로 단거리 탄도미사일을 발사했다고 공식 밝혔습니다.",
+      "군 당국은 미사일의 구체적인 제원을 한미 간에 정밀 분석 중입니다.",
+      "확고한 연합방위태세를 유지하며 북한의 추가 도발 동향을 예의주시하고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사건사고"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -808,15 +982,26 @@
       1
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "JCS: North Korea Fires Short-Range Ballistic Missiles Toward East Sea",
+     "summary_en": [
+      "The Joint Chiefs of Staff officially announced that North Korea fired short-range ballistic missiles toward the East Sea.",
+      "Military authorities are closely analyzing the specific specifications of the missile between South Korea and the United States.",
+      "They are maintaining a firm combined defense posture and closely monitoring North Korea's additional provocation trends."
+     ]
     },
     {
      "id": "2f84ac1469f3",
-     "title_ko": "EU, 디지털 유로 도입 합의…美결제시스템 의존 줄인다",
+     "title_ko": "EU, '디지털 유로' 도입 합의…미국 의존 탈피",
      "summary_ko": [
-      "현윤경 특파원 = 유럽연합(EU)이 '디지털 유로' 도입을 위한 법적 틀에 합의하면서 미국 결제 시스템 의존을 탈피하기 위한..."
+      "유럽연합(EU)이 미국 결제 시스템 의존도를 줄이기 위해 '디지털 유로' 도입 법적 틀에 합의했습니다.",
+      "유럽중앙은행(ECB)은 내년 하반기 시범 사업을 거쳐 2029년 출시를 목표로 하고 있습니다.",
+      "유로존 전역에서 수수료 없이 통용되며 자체적인 디지털 결제망 구축에 기여할 것입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "기술"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -826,6 +1011,11 @@
      ],
      "original_title": "EU, 디지털 유로 도입 합의…美결제시스템 의존 줄인다",
      "published_at": "2026-12-10T11:40+00:00",
+     "figure": {
+      "v": "2029년",
+      "l": "디지털 유로 출시",
+      "l_en": "Digital Euro Launch"
+     },
      "tone": "positive",
      "axes": [
       2,
@@ -834,22 +1024,33 @@
       2
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
-     "pick_en": "Affects many people · Relevant to you"
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "EU Agrees to Introduce 'Digital Euro' to Reduce Reliance on US Systems",
+     "summary_en": [
+      "The European Union has agreed on a legal framework to introduce the 'digital euro' to reduce dependence on U.S. payment systems.",
+      "The European Central Bank aims to launch it in 2029 after a pilot project in the second half of next year.",
+      "It will be circulated without fees throughout the eurozone and contribute to building its own digital payment network."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "While North Korea launched ballistic missiles ahead of the G20, the EU agreed on a legal framework to introduce the digital euro."
   },
   "kr_tech": {
    "label": "기술·과학",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "연이은 대규모 개인정보 유출과 해킹 사고에 대응하여 금융당국이 보안 강화 조치에 나섰습니다.",
    "items": [
     {
      "id": "5ad43b7e5d32",
-     "title_ko": "714만명 ‘공동비번·통관부호’ 유출…롯데온도 뚫렸다",
+     "title_ko": "롯데온 등에서 714만 명 개인정보·통관부호 유출",
      "summary_ko": [
-      "714만명 ‘공동비번·통관부호’ 유출…롯데온도 뚫렸다"
+      "롯데온을 비롯한 플랫폼에서 700만이 넘는 대규모 개인정보와 통관부호가 유출되었습니다.",
+      "최근 연이어 발생하는 보안 사고로 인해 온·오프라인 쇼핑 이용자들의 불안이 커지고 있습니다.",
+      "정부와 관련 기업들은 추가 피해 방지를 위한 보안 점검과 대책 마련에 나섰습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사건사고",
+      "기술"
+     ],
      "importance": 9,
      "sources": [
       {
@@ -863,6 +1064,11 @@
      ],
      "original_title": "714만명 ‘공동비번·통관부호’ 유출…롯데온도 뚫렸다",
      "published_at": "2026-12-10T11:32+00:00",
+     "figure": {
+      "v": "714만명",
+      "l": "개인정보 유출 규모",
+      "l_en": "Data Leak Scale"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -871,15 +1077,27 @@
       3
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Personal Info and Customs Codes for 7.14 Million People Leaked, Including Lotte ON",
+     "summary_en": [
+      "A massive amount of personal information and customs clearance codes exceeding 7 million were leaked on platforms including Lotte ON.",
+      "Anxiety among online and offline shopping users is growing due to security accidents occurring successively recently.",
+      "The government and related companies have started security inspections and preparing measures to prevent additional damage."
+     ]
     },
     {
      "id": "f775c4ae3ae3",
-     "title_ko": "전자금융·온투업 해킹 47건에 60억 탈취…즉시 계좌동결 추진(종합)",
+     "title_ko": "금융당국, 해킹 사고 잇따라 계좌 즉시 동결 추진",
      "summary_ko": [
-      "지난 9월 말 이후 석 달도 안 돼 전자금융업체와 온라인투자연계금융업체에서 47건의 침해사고가 발생하고..."
+      "석 달도 안 되어 전자금융 및 온투업체에서 47건의 해킹과 60억 원 규모의 자금 탈취가 발생했습니다.",
+      "금융당국은 관리자 계정 이중인증 의무화와 함께 신고 전이라도 은행이 계좌를 즉시 동결하도록 제도를 정비합니다.",
+      "중소 금융회사에 대한 보안 지원을 확대하여 사이버 위협에 대응할 방침입니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "경제",
+      "사건사고"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -889,6 +1107,11 @@
      ],
      "original_title": "전자금융·온투업 해킹 47건에 60억 탈취…즉시 계좌동결 추진(종합)",
      "published_at": "2026-12-10T08:20+00:00",
+     "figure": {
+      "v": "60억원",
+      "l": "탈취된 자금 규모",
+      "l_en": "Stolen Funds Scale"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -897,15 +1120,26 @@
       2
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Financial Authorities Push for Immediate Account Freezing Following Hacking Incidents",
+     "summary_en": [
+      "In less than three months, 47 hacking incidents and 6 billion won in fund theft occurred in electronic finance and online investment-linked financial companies.",
+      "Financial authorities are overhauling the system so that banks can immediately freeze accounts even before reporting, along with mandatory two-factor authentication for…",
+      "They plan to respond to cyber threats by expanding security support for small and medium-sized financial companies."
+     ]
     },
     {
      "id": "3bdfb3292541",
-     "title_ko": "브로드컴, AI 칩 매출 245% 급증...엔비디아 사태에도 낙관 전망 제시[마켓무버]",
+     "title_ko": "브로드컴, AI 칩 매출 245% 급증…낙관적 전망",
      "summary_ko": [
-      "브로드컴, AI 칩 매출 245% 급증...엔비디아 사태에도 낙관 전망 제시[마켓무버]"
+      "브로드컴의 인공지능(AI) 반도체 매출이 전년 대비 245% 급증하며 높은 성장세를 보였습니다.",
+      "엔비디아 관련 우려 등 시장의 불안감 속에서도 AI 부문에 대한 낙관적인 전망을 제시했습니다.",
+      "반도체 시장 내 AI 관련 수요가 여전히 견고함을 입증하는 계기가 되었습니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "경제"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -915,6 +1149,11 @@
      ],
      "original_title": "브로드컴, AI 칩 매출 245% 급증...엔비디아 사태에도 낙관 전망 제시[마켓무버]",
      "published_at": "2026-12-09T21:56+00:00",
+     "figure": {
+      "v": "245%",
+      "l": "AI 칩 매출 증가율",
+      "l_en": "AI Chip Sales Growth"
+     },
      "tone": "positive",
      "axes": [
       3,
@@ -923,15 +1162,26 @@
       2
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
-     "pick_en": "Directly affects you · Affects many people"
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Broadcom's AI Chip Sales Surge 245%, Presenting Optimistic Outlook",
+     "summary_en": [
+      "Broadcom's artificial intelligence semiconductor sales surged 245% year-on-year, showing high growth.",
+      "Despite market anxieties such as concerns related to Nvidia, it presented an optimistic outlook for the AI sector.",
+      "It served as an opportunity to prove that AI-related demand in the semiconductor market remains solid."
+     ]
     },
     {
      "id": "63528e6b3dd9",
-     "title_ko": "AI發 암호 붕괴 우려…美 금융업계도 암호 교체 나섰는데 한국은 꼴찌",
+     "title_ko": "AI 발 암호 붕괴 우려…한국 금융업계 대응 시급",
      "summary_ko": [
-      "AI發 암호 붕괴 우려…美 금융업계도 암호 교체 나섰는데 한국은 꼴찌"
+      "인공지능(AI) 기술 발전에 따라 기존 암호 체계가 붕괴할 수 있다는 우려가 커지고 있습니다.",
+      "미국 금융업계는 이에 대응해 양자 암호 등 새로운 암호 교체 작업에 나서고 있습니다.",
+      "반면 한국 금융업계의 대응은 상대적으로 뒤처져 있어 신속한 대책 마련이 시급합니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "경제"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -949,23 +1199,33 @@
       1
      ],
      "pick": "내 생활과 직결 · 여러 사람에게 영향",
-     "pick_en": "Directly affects you · Affects a fair number of people"
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Concerns Over AI-Induced Cryptographic Collapse Prompt US Financial Sector Changes, While Korea Lags",
+     "summary_en": [
+      "Concerns are growing that existing cryptographic systems could collapse due to the development of artificial intelligence technology.",
+      "In response, the U.S. financial industry is beginning to replace old encryption with new ones such as quantum cryptography.",
+      "On the other hand, the South Korean financial industry's response is relatively lagging, making prompt preparation urgent."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "In response to successive large-scale personal data leaks and hacking incidents, financial authorities have stepped up security measures."
   },
   "nz_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "기숙사 식중독 사태와 부동산 가격 변동 등 사회 각계의 주요 소식이 전해졌습니다.",
    "items": [
     {
      "id": "2dec16ca02af",
-     "title_ko": "'Seriously unwell': Fine over food poisoning at student hall",
+     "title_ko": "대학생 기숙사 집단 식중독 발생으로 학생회 6만 달러 이상 벌금",
      "summary_ko": [
-      "The University of Canterbury Students' Association has been fined more than $60…"
+      "캔터베리대학교 학생회가 제공한 닭고기를 먹은 학생 164명이 집단 식중독에 걸렸습니다.",
+      "조리 과정의 부실한 냉각과 재가열로 인해 클로스트리디움 퍼프린젠스 균이 증식했습니다.",
+      "식품 안전 규정 위반으로 학생회는 6만 달러가 넘는 벌금을 부과받았습니다."
      ],
      "tags": [
-      "교육"
+      "사회",
+      "사건사고",
+      "의료"
      ],
      "importance": 9,
      "sources": [
@@ -976,21 +1236,32 @@
      ],
      "original_title": "'Seriously unwell': Fine over food poisoning at student hall",
      "published_at": "2026-12-10T13:03+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "식품 안전 및 위생 규정 준수와 학생 복지 관리의 중요성을 보여주는 사례입니다.",
+     "figure": {
+      "v": "6만 달러 이상",
+      "l": "학생회 벌금",
+      "l_en": "Association fine"
+     },
      "tone": "neutral",
-     "title_en": "'Seriously unwell': Fine over food poisoning at student hall",
+     "title_en": "Student association fined over mass food poisoning at hall",
      "summary_en": [
-      "The University of Canterbury Students' Association has been fined more than $60,000 for serving chicken deemed \"unsafe for human consumption\", leaving 164 students with…"
-     ]
+      "164 students suffered from food poisoning after eating chicken provided by the University of Canterbury Students' Association.",
+      "Improper cooling and reheating during food preparation led to Clostridium perfringens bacterial contamination.",
+      "The student association was fined more than $60,000 for breaching food safety regulations."
+     ],
+     "why_it_matters_en": "This case highlights the importance of strict adherence to food safety regulations and student welfare."
     },
     {
      "id": "9e0658a70b4d",
-     "title_ko": "Nvidia cuts Jensen Huang’s salary to $1 a year",
+     "title_ko": "엔비디아, 젠슨 황 CEO 연봉 1달러로 삭감",
      "summary_ko": [
-      "Nvidia said Wednesday that it is likely to face large fines and penalties as la…"
+      "엔비디아가 수요일 젠슨 황 CEO의 연봉을 연간 1달러로 삭감한다고 밝혔습니다.",
+      "회사는 향후 거액의 벌금과 제재에 직면할 가능성이 있다고 설명했습니다.",
+      "이번 조치는 경영 환경의 불확실성과 규제 리스크에 대응하기 위한 것으로 보입니다."
      ],
      "tags": [
-      "고용"
+      "경제",
+      "기술"
      ],
      "importance": 8,
      "sources": [
@@ -1005,21 +1276,33 @@
      ],
      "original_title": "Nvidia cuts Jensen Huang’s salary to $1 a year",
      "published_at": "2026-12-10T12:25+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "글로벌 기술 기업의 리더십 보상 변화와 규제 대응 동향을 보여줍니다.",
+     "figure": {
+      "v": "1달러",
+      "l": "연봉",
+      "l_en": "Annual salary"
+     },
      "tone": "negative",
-     "title_en": "Nvidia cuts Jensen Huang’s salary to $1 a year",
+     "title_en": "Nvidia cuts Jensen Huang's salary to $1 a year",
      "summary_en": [
-      "Nvidia said Wednesday that it is likely to face large fines and penalties as lawsuits and investigations into possible Chinese smuggling of its chips proceed, including…"
-     ]
+      "Nvidia announced on Wednesday that it is cutting CEO Jensen Huang's salary to $1 a year.",
+      "The company stated that it is likely to face large fines and penalties moving forward.",
+      "This move reflects responses to regulatory risks and uncertainties in the business environment."
+     ],
+     "why_it_matters_en": "It shows shifts in executive compensation and regulatory compliance among global tech giants."
     },
     {
      "id": "b523dbe11396",
-     "title_ko": "Man jailed for three years and 10 months for stabbing partner to death",
+     "title_ko": "파트너 흉기로 살해한 남성 징역 3년 10개월 선고",
      "summary_ko": [
-      "Anthony Dean McKegg was sentenced for the manslaughter of Juan Turner after a j…"
+      "앤서니 딘 매케그가 파트너를 살해한 혐의로 징역 3년 10개월을 선고받았습니다.",
+      "배심원단 재판을 거쳐 과실치사 혐의가 유죄로 인정되었습니다.",
+      "법원의 이번 판결은 가정폭력 범죄에 대한 사법적 판단의 일환으로 내려졌습니다."
      ],
      "tags": [
-      "의료"
+      "사회",
+      "사건사고",
+      "치안"
      ],
      "importance": 8,
      "sources": [
@@ -1030,21 +1313,33 @@
      ],
      "original_title": "Man jailed for three years and 10 months for stabbing partner to death",
      "published_at": "2026-12-10T03:50+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 사회의 강력 범죄와 가정 내 안전 문제에 대한 경각심을 일깨웁니다.",
+     "figure": {
+      "v": "3년 10개월",
+      "l": "징역 기간",
+      "l_en": "Prison term"
+     },
      "tone": "negative",
-     "title_en": "Man jailed for three years and 10 months for stabbing partner to death",
+     "title_en": "Man jailed for three years and 10 months for partner's manslaughter",
      "summary_en": [
-      "Anthony Dean McKegg was sentenced for the manslaughter of Juan Turner after a judge found his mental health conditions reduced his culpability."
-     ]
+      "Anthony Dean McKegg was sentenced to three years and 10 months in prison for killing his partner.",
+      "He was convicted of manslaughter following a jury trial.",
+      "The court's sentencing reflects legal consequences for domestic violence offences."
+     ],
+     "why_it_matters_en": "It serves as a reminder of violent crime issues and domestic safety within the community."
     },
     {
      "id": "2fcd97dd96f0",
-     "title_ko": "Housing downturn prompts rising complaints against real estate agents",
+     "title_ko": "주택 시장 침체 속 부동산 중개인 불만 제기 증가",
      "summary_ko": [
-      "There's also been a lift in the number of complaints upheld."
+      "주택 시장 침체기가 길어지면서 부동산 중개인에 대한 불만 접수가 늘고 있습니다.",
+      "이와 함께 불만이 실제로 인용되는 건수도 증가세를 보였습니다.",
+      "시장 둔화가 거래 전반의 갈등과 민원으로 이어지고 있는 것으로 분석됩니다."
      ],
      "tags": [
-      "주거"
+      "사회",
+      "부동산",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1059,21 +1354,28 @@
      ],
      "original_title": "Housing downturn prompts rising complaints against real estate agents",
      "published_at": "2026-12-10T01:02+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "부동산 시장 침체기에 유학생이나 졸업생들이 주거 거래 시 겪을 수 있는 분쟁 위험을 시사합니다.",
      "tone": "neutral",
      "title_en": "Housing downturn prompts rising complaints against real estate agents",
      "summary_en": [
-      "There's also been a lift in the number of complaints upheld."
-     ]
+      "Complaints against real estate agents have risen amid the prolonged housing market downturn.",
+      "There has also been an increase in the number of complaints upheld by authorities.",
+      "The market slowdown is driving heightened friction and disputes in property transactions."
+     ],
+     "why_it_matters_en": "It highlights potential transaction disputes in the property market during a prolonged downturn."
     },
     {
      "id": "961f313427a4",
-     "title_ko": "How buying in the country’s most expensive suburb has become cheaper",
+     "title_ko": "뉴질랜드 최고가 주거 지역 집값 하락세 기록",
      "summary_ko": [
-      "Houses in Herne Bay have fallen from a median $3.32 million per property in 202…"
+      "오클랜드 포인트잉글랜드 등 일부 지역의 주택 가격이 크게 하락했습니다.",
+      "헤른베이의 경우 지난 5년간 중간가격이 80만 달러 이상 떨어졌습니다.",
+      "전문가들은 이러한 시장 침체가 자산을 갈아타려는 이들에게 기회가 될 수 있다고 분석했습니다."
      ],
      "tags": [
-      "주거"
+      "사회",
+      "부동산",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1084,21 +1386,33 @@
      ],
      "original_title": "How buying in the country’s most expensive suburb has become cheaper",
      "published_at": "2026-12-09T19:42+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 내 주택 가격 조정을 보여주며 향후 주거지 마련이나 부동산 시장 진입에 참고가 됩니다.",
+     "figure": {
+      "v": "25% 미만",
+      "l": "헤른베이 5년 하락률",
+      "l_en": "Herne Bay 5-yr drop"
+     },
      "tone": "positive",
-     "title_en": "How buying in the country’s most expensive suburb has become cheaper",
+     "title_en": "How buying in the country's most expensive suburb has become cheaper",
      "summary_en": [
-      "Houses in Herne Bay have fallen from a median $3.32 million per property in 2021 to $2.5m now."
-     ]
+      "Property values in suburbs like Point England in Auckland have seen significant declines.",
+      "Herne Bay's median property value dropped by over $800,000 over the past five years.",
+      "Experts suggest the housing downturn could present upgrading opportunities for buyers."
+     ],
+     "why_it_matters_en": "It illustrates Auckland property market adjustments, offering context for future housing decisions."
     },
     {
      "id": "592c1827dec5",
-     "title_ko": "Erica Stanford defends amplifying ‘unsubstantiated allegations’ against education researchers",
+     "title_ko": "에리카 스탠퍼드 장관, 교육 연구원 관련 발언 논란 해명",
      "summary_ko": [
-      "Erica Stanford defends amplifying ‘unsubstantiated allegations’ against educati…"
+      "에리카 스탠퍼드 장관이 교육 연구원들을 향한 근거 없는 주장 확산에 대해 입장을 밝혔습니다.",
+      "야권 등의 비판 속에서 장관은 자신의 행동을 적극적으로 방어했습니다.",
+      "이번 논란은 교육계 정책 및 연구 신뢰성을 둘러싼 공방으로 이어지고 있습니다."
      ],
      "tags": [
-      "교육"
+      "정치",
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1109,17 +1423,26 @@
      ],
      "original_title": "Erica Stanford defends amplifying ‘unsubstantiated allegations’ against education researchers",
      "published_at": "2026-12-08T15:04+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "정부의 교육 정책 방향과 학계 간의 갈등 양상을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "Erica Stanford defends amplifying ‘unsubstantiated allegations’ against education researchers"
+     "title_en": "Erica Stanford defends amplifying unsubstantiated allegations against education researchers",
+     "summary_en": [
+      "Minister Erica Stanford defended her actions regarding the amplification of allegations against education researchers.",
+      "She maintained her stance amid criticism from political opponents.",
+      "The controversy highlights ongoing debates over the credibility of education policies and research."
+     ],
+     "why_it_matters_en": "It reflects current tensions and debates surrounding government education policy directions."
     },
     {
      "id": "a9cf2decf471",
-     "title_ko": "\"We are competitive\": International interest in a New Zealand education continues to grow",
+     "title_ko": "뉴질랜드 교육에 대한 국제적 관심 지속 증가",
      "summary_ko": [
-      "\"We are competitive\": International interest in a New Zealand education continu…"
+      "뉴질랜드 교육 부문에 대한 해외 유학생 및 기관들의 관심이 계속 커지고 있습니다.",
+      "관계자들은 뉴질랜드 교육 시장의 국제적 경쟁력이 유지되고 있다고 평가했습니다.",
+      "향후 유학생 유치 및 교육 산업 회복에 긍정적인 영향을 미칠 것으로 전망됩니다."
      ],
      "tags": [
+      "사회",
       "교육"
      ],
      "importance": 7,
@@ -1131,25 +1454,34 @@
      ],
      "original_title": "\"We are competitive\": International interest in a New Zealand education continues to grow",
      "published_at": "2026-12-07T19:06+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 교육 산업의 대외적 위상과 시장 분위기를 파악하는 데 도움을 줍니다.",
      "tone": "neutral",
-     "title_en": "\"We are competitive\": International interest in a New Zealand education continues to grow"
+     "title_en": "International interest in a New Zealand education continues to grow",
+     "summary_en": [
+      "International interest in New Zealand's education sector continues to grow steadily.",
+      "Officials noted that the country's education market maintains strong international competitiveness.",
+      "This trend is expected to positively impact student recruitment and the broader education industry."
+     ],
+     "why_it_matters_en": "It provides insight into the international standing and outlook of New Zealand's education sector."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Key social updates, including a dormitory food poisoning incident and property price shifts, were reported."
   },
   "nz_education": {
    "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "태평양계 학생들의 고등 교육 참여율 감소와 학교 관련 사건사고 소식이 보도되었습니다.",
    "items": [
     {
      "id": "3c228b749045",
-     "title_ko": "More than half of Pacific school leavers now missing tertiary study, new data reveals",
+     "title_ko": "태평양계 고교 졸업생 절반 이상 고등교육 진학 누락",
      "summary_ko": [
-      "More than half of Pacific school leavers now missing tertiary study, new data r…"
+      "새로운 데이터에 따르면 태평양계 고등학교 졸업생의 절반 이상이 고등교육을 받지 못하고 있습니다.",
+      "고등교육 진학률 격차가 여전히 해소되지 않고 있는 것으로 나타났습니다.",
+      "향후 교육 소외 계층을 위한 정책적 지원 강화가 요구될 것으로 보입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -1160,18 +1492,32 @@
      ],
      "original_title": "More than half of Pacific school leavers now missing tertiary study, new data reveals",
      "published_at": "2026-12-10T02:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 교육계의 형평성 문제와 주요 인구 집단의 학업 성취 격차를 보여줍니다.",
+     "figure": {
+      "v": "50% 이상",
+      "l": "진학 누락 비율",
+      "l_en": "Missing tertiary rate"
+     },
      "tone": "negative",
-     "title_en": "More than half of Pacific school leavers now missing tertiary study, new data reveals"
+     "title_en": "More than half of Pacific school leavers now missing tertiary study",
+     "summary_en": [
+      "New data reveals that more than half of Pacific high school leavers are missing out on tertiary study.",
+      "Educational attainment gaps among different demographic groups remain persistent.",
+      "Stronger policy support may be needed to address educational disparities for minority groups."
+     ],
+     "why_it_matters_en": "It highlights educational equity issues and achievement gaps among demographics in New Zealand."
     },
     {
      "id": "d5af505187f6",
-     "title_ko": "Canadian Communities Prepare Rallies To Defend Rainbow School Resources",
+     "title_ko": "캐나다 지역사회, 성소수자 학교 자료 수호 집회 준비",
      "summary_ko": [
-      "Canadian Communities Prepare Rallies To Defend Rainbow School Resources"
+      "캐나다의 여러 지역사회가 성소수자 관련 학교 교육 자료를 지키기 위한 집회를 준비하고 있습니다.",
+      "관련 교육 자료와 권리를 둘러싸고 지역 사회 내 논쟁이 이어지고 있습니다.",
+      "이번 집회가 향후 학교 교육 과정 논의에 어떤 영향을 미칠지 주목됩니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1182,18 +1528,28 @@
      ],
      "original_title": "Canadian Communities Prepare Rallies To Defend Rainbow School Resources",
      "published_at": "2026-12-09T22:22+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "해외 교육 현장의 다양성 및 포용성 관련 사회적 논쟁을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "Canadian Communities Prepare Rallies To Defend Rainbow School Resources"
+     "title_en": "Canadian Communities Prepare Rallies To Defend Rainbow School Resources",
+     "summary_en": [
+      "Communities across Canada are organizing rallies to defend LGBTQ+ inclusive school educational resources.",
+      "Debates surrounding inclusive curriculum materials and student rights continue to unfold locally.",
+      "These community demonstrations may influence ongoing discussions about school curricula."
+     ],
+     "why_it_matters_en": "It illustrates international social debates concerning diversity and inclusion in education."
     },
     {
      "id": "db82207190db",
-     "title_ko": "Primary school camp cut short after parent allegedly caught watching girls shower",
+     "title_ko": "초등학교 캠프, 학부모의 여학생 샤워장 훔쳐보기 의혹으로 조기 종료",
      "summary_ko": [
-      "Primary school camp cut short after parent allegedly caught watching girls show…"
+      "한 초등학교 캠프가 학부모가 여학생들의 샤워장을 훔쳐보다 적발되었다는 의혹으로 중단되었습니다.",
+      "사건 발생 직후 학교 측은 캠프를 조기 종료하고 학생들을 귀가시켰습니다.",
+      "학교 행사 안전 및 학생 보호 조치에 대한 철저한 점검이 요구되고 있습니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회",
+      "사건사고"
      ],
      "importance": 7,
      "sources": [
@@ -1204,18 +1560,27 @@
      ],
      "original_title": "Primary school camp cut short after parent allegedly caught watching girls shower",
      "published_at": "2026-12-09T21:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "학교 외부 활동 시 학생들의 안전과 아동 보호 대책의 중요성을 환기합니다.",
      "tone": "neutral",
-     "title_en": "Primary school camp cut short after parent allegedly caught watching girls shower"
+     "title_en": "Primary school camp cut short after parent allegedly caught watching girls shower",
+     "summary_en": [
+      "A primary school camp was cut short following allegations that a parent was caught watching girls shower.",
+      "School authorities immediately terminated the camp and returned students home.",
+      "The incident underscores the urgent need for stringent student safety measures during school trips."
+     ],
+     "why_it_matters_en": "It highlights the critical importance of student safety and child protection during school events."
     },
     {
      "id": "10b629660da9",
-     "title_ko": "“New Zealand’s number one primary school” principal man of mana",
+     "title_ko": "뉴질랜드 최고 초등학교 교장, 리더십으로 주목",
      "summary_ko": [
-      "“New Zealand’s number one primary school” principal man of mana"
+      "뉴질랜드 최고 초등학교로 꼽히는 학교의 교장이 탁월한 리더십으로 조명을 받고 있습니다.",
+      "학교 운영과 학생 지도 방식이 지역 사회에서 높은 평가를 얻고 있습니다.",
+      "우수 교육 기관의 모범 사례로 향후 교육계에 긍정적인 영감을 줄 것으로 보입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1226,17 +1591,29 @@
      ],
      "original_title": "“New Zealand’s number one primary school” principal man of mana",
      "published_at": "2026-12-09T19:24+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "초등 교육 현장의 우수 리더십 사례를 통해 교육 품질 향상 방안을 엿볼 수 있습니다.",
      "tone": "neutral",
-     "title_en": "“New Zealand’s number one primary school” principal man of mana"
+     "title_en": "New Zealand's number one primary school principal recognized for leadership",
+     "summary_en": [
+      "The principal of a top-ranked New Zealand primary school is gaining recognition for strong leadership.",
+      "The school's administrative practices and student guidance methods have received high praise locally.",
+      "This case serves as a model of educational excellence for other institutions."
+     ],
+     "why_it_matters_en": "It offers insight into effective educational leadership models within primary schooling."
     },
     {
      "id": "c503bc45d07f",
-     "title_ko": "'Parents deserve to know': Piano teacher who exposed himself loses secrecy fight",
+     "title_ko": "신체 노출 피아노 교사, 신원 비공개 소송 패소",
      "summary_ko": [
-      "The 8-year-old pupil's mother walked in when Andrew Portman was buttoning up hi…"
+      "수업 중 신체를 노출했던 피아노 교사가 신원 비공개를 유지하기 위한 법적 싸움에서 패소했습니다.",
+      "8세 제자의 어머니가 우연히 현장을 목격하면서 사건이 세상에 드러났습니다.",
+      "법원의 판결로 학부모들의 알 권리가 우선시되며 교사의 신원이 공개될 예정입니다."
      ],
-     "tags": [],
+     "tags": [
+      "교육",
+      "사회",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1246,28 +1623,39 @@
      ],
      "original_title": "'Parents deserve to know': Piano teacher who exposed himself loses secrecy fight",
      "published_at": "2026-12-10T05:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "교육 및 방과 후 지도 환경에서의 아동 안전과 학부모의 알 권리 중요성을 보여줍니다.",
+     "figure": {
+      "v": "8세",
+      "l": "피해 학생 연령",
+      "l_en": "Victim age"
+     },
      "tone": "neutral",
-     "title_en": "'Parents deserve to know': Piano teacher who exposed himself loses secrecy fight",
+     "title_en": "Piano teacher who exposed himself loses anonymity fight",
      "summary_en": [
-      "The 8-year-old pupil's mother walked in when Andrew Portman was buttoning up his trousers."
-     ]
+      "A piano teacher who exposed himself during a lesson has lost his legal fight to maintain name suppression.",
+      "The incident came to light when the 8-year-old pupil's mother walked in on the act.",
+      "The court ruling prioritizes parents' right to know over the offender's anonymity."
+     ],
+     "why_it_matters_en": "It emphasizes child safety in educational settings and parents' right to be informed."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Reports covered the declining tertiary participation of Pacific students and school-related incidents."
   },
   "nz_economy": {
    "label": "경제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "주택 시장 하락세가 이어지는 가운데 내년 소폭의 반등 전망이 제기되었습니다.",
    "items": [
     {
      "id": "9ee7cd5af996",
-     "title_ko": "Buyers’ market: why 2027 could be best in years for first-home buyers – The Economy of Everything",
+     "title_ko": "2027년, 첫 주택 매수자에게 유리한 시장 전망",
      "summary_ko": [
-      "Auckland home values are about 36% below their end-2021 peak after inflation."
+      "뉴질랜드 평균 주택 가격이 연초 대비 2.2% 하락하며 5년 중 4번째 연간 하락세를 기록 중입니다.",
+      "오클랜드는 인플레이션을 반영하면 최고점 대비 약 36% 하락한 상태입니다.",
+      "전문가들은 2027년 주택 시장이 완만한 반등세를 보이며 매수자 우위 시장이 될 것으로 내다봤습니다."
      ],
      "tags": [
-      "생활비"
+      "경제",
+      "부동산"
      ],
      "importance": 8,
      "sources": [
@@ -1278,20 +1666,33 @@
      ],
      "original_title": "Buyers’ market: why 2027 could be best in years for first-home buyers – The Economy of Everything",
      "published_at": "2026-12-10T02:30+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 주택 시장의 가격 조정이 졸업 후 취업과 정착을 준비하는 유학생들의 내집 마련 기회에 긍정적입니다.",
+     "figure": {
+      "v": "2.2%",
+      "l": "연초 대비 평균 하락",
+      "l_en": "Year-to-date drop"
+     },
      "tone": "neutral",
-     "title_en": "Buyers’ market: why 2027 could be best in years for first-home buyers – The Economy of Everything",
+     "title_en": "Why 2027 could be best in years for first-home buyers",
      "summary_en": [
-      "Auckland home values are about 36% below their end-2021 peak after inflation."
-     ]
+      "New Zealand's average home value fell 2.2% from the start of the year, heading for its fourth annual decline.",
+      "Auckland home values are roughly 36% below their 2021 peak when adjusted for inflation.",
+      "Economists forecast a tepid 2% gain in 2027, potentially offering favorable conditions for buyers."
+     ],
+     "why_it_matters_en": "Auckland's housing market correction creates accessible entry points for graduates seeking long-term settlement."
     },
     {
      "id": "1fd5fc64358b",
-     "title_ko": "Continuing economic growth welcomed",
+     "title_ko": "국민당, 지속적인 경제 성장세 환영 입장 표명",
      "summary_ko": [
-      "Continuing economic growth welcomed"
+      "국민당이 최근 발표된 경제 지표와 관련해 지속적인 경제 성장세를 환영했습니다.",
+      "정부의 경제 정책이 효과를 거두며 회복 신호를 보이고 있다고 강조했습니다.",
+      "향후 일자리 창출과 경기 활성화를 위한 추가 조치가 이어질 것으로 예상됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1301,24 +1702,33 @@
      ],
      "original_title": "Continuing economic growth welcomed",
      "published_at": "2026-12-10T03:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "국가 경제 건전성과 고용 시장 회복 가능성을 가늠하는 지표가 됩니다.",
      "tone": "positive",
-     "title_en": "Continuing economic growth welcomed"
+     "title_en": "Continuing economic growth welcomed",
+     "summary_en": [
+      "The National Party has welcomed the continued economic growth reflected in recent data.",
+      "Officials emphasized that government economic policies are showing positive recovery signals.",
+      "Further measures for job creation and economic stimulation are expected to follow."
+     ],
+     "why_it_matters_en": "It serves as an indicator of overall economic health and potential job market recovery."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Amid the ongoing housing market downturn, a modest rebound is projected for next year."
   },
   "nz_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "연립정부 협상과 국지적인 산불 대응 등 정치 및 사회안전 뉴스가 이어졌습니다.",
    "items": [
     {
      "id": "3a4d7b3b4b4a",
-     "title_ko": "Media release: Five potential commitments for coalition negotiations to improve health",
+     "title_ko": "보건 향상을 위한 연립정부 협상 5대 공약 제안",
      "summary_ko": [
-      "Media release: Five potential commitments for coalition negotiations to improve…"
+      "보건 부문 개선을 위한 연립정부 협상용 5대 잠재 공약이 발표되었습니다.",
+      "의료 서비스 질 향상과 자원 배분을 주요 내용으로 담고 있습니다.",
+      "향후 보건 정책 수립과 예산 편성 방향에 적잖은 영향을 줄 것으로 보입니다."
      ],
      "tags": [
+      "정치",
       "의료"
      ],
      "importance": 9,
@@ -1338,18 +1748,31 @@
      ],
      "original_title": "Media release: Five potential commitments for coalition negotiations to improve health",
      "published_at": "2026-12-10T09:09+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 거주민의 의료 혜택과 공공 보건 시스템 변화를 가늠하게 합니다.",
+     "figure": {
+      "v": "5개",
+      "l": "잠재 공약 수",
+      "l_en": "Potential commitments"
+     },
      "tone": "neutral",
-     "title_en": "Media release: Five potential commitments for coalition negotiations to improve health"
+     "title_en": "Five potential commitments for coalition negotiations to improve health",
+     "summary_en": [
+      "Five potential commitments for coalition negotiations have been proposed to improve public health.",
+      "The proposals focus on enhancing healthcare service quality and resource allocation.",
+      "These recommendations are expected to shape future health policy and budget planning."
+     ],
+     "why_it_matters_en": "It provides insight into potential changes to healthcare services and public health systems."
     },
     {
      "id": "dc6f7d33b16a",
-     "title_ko": "Hipkins had letter ready – conceding all of Opportunity's bottom lines",
+     "title_ko": "노동당 힙킨스, 오퍼튜니티당 핵심 요구 수용 서한 공개",
      "summary_ko": [
-      "The Labour leader revealed the unsent offer as the main parties lined up at a V…"
+      "특별투표 결과 좌파 진영이 과반에 미치지 못한 가운데 노동당 크리스 힙킨스 대표가 미발송 서한을 공개했습니다.",
+      "해당 서한에는 오퍼튜니티당의 모든 핵심 공약과 요구 사항을 수용하겠다는 내용이 담겼습니다.",
+      "정부 구성 협상이 난항을 겪는 상황에서 정치권의 비하인드 스토리가 주목받고 있습니다."
      ],
      "tags": [
-      "교육"
+      "정치"
      ],
      "importance": 8,
      "sources": [
@@ -1360,21 +1783,33 @@
      ],
      "original_title": "Hipkins had letter ready – conceding all of Opportunity's bottom lines",
      "published_at": "2026-12-10T13:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "총선 후 정국 구도와 향후 이민 정책에 영향을 미칠 연립정부 협상 동향을 보여줍니다.",
+     "figure": {
+      "v": "65석",
+      "l": "우파 블록 의석 수",
+      "l_en": "Right bloc seats"
+     },
      "tone": "neutral",
-     "title_en": "Hipkins had letter ready – conceding all of Opportunity's bottom lines",
+     "title_en": "Hipkins had letter ready conceding Opportunity's bottom lines",
      "summary_en": [
-      "The Labour leader revealed the unsent offer as the main parties lined up at a Victoria University post-election conference at Parliament today to pick over their campaig…"
-     ]
+      "Labour leader Chris Hipkins revealed an unsent letter conceding all of Opportunity Party's bottom lines.",
+      "The disclosure came after special votes left the left bloc one seat short of a majority.",
+      "The revelation sheds light on behind-the-scenes political maneuvering following the election."
+     ],
+     "why_it_matters_en": "It reflects post-election political dynamics and coalition talks that shape future government policies."
     },
     {
      "id": "ff9303c488f4",
-     "title_ko": "Reserve Bank’s Monetary Policy Committee could again be a member down for some months, as election delays slow appointment process",
+     "title_ko": "중앙은행 통화정책위원회, 선거 지연으로 위원 공석 지속 우려",
      "summary_ko": [
-      "Situation, held up by election, could give Governor more power."
+      "중앙은행 통화정책위원회의 위원 공석 사태가 향후 수개월간 이어질 전망입니다.",
+      "선거 지연으로 임명 절차가 늦어지면서 오는 2월 기준금리(OCR) 검토 회의에도 영향을 미칠 수 있습니다.",
+      "위원 부족으로 총재의 캐스팅 투표권 의존도가 높아지는 등 정책 결정 과정의 변수가 되고 있습니다."
      ],
      "tags": [
-      "주거"
+      "정치",
+      "경제",
+      "금리"
      ],
      "importance": 8,
      "sources": [
@@ -1385,20 +1820,34 @@
      ],
      "original_title": "Reserve Bank’s Monetary Policy Committee could again be a member down for some months, as election delays slow appointment process",
      "published_at": "2026-12-10T05:44+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "기준금리(OCR) 결정 과정에 변수로 작용해 향후 주택담보대출 금리와 경제 전반에 영향을 미칩니다.",
+     "figure": {
+      "v": "3~6개월",
+      "l": "임시 공석 지속 기간",
+      "l_en": "Temporary vacancy duration"
+     },
      "tone": "neutral",
-     "title_en": "Reserve Bank’s Monetary Policy Committee could again be a member down for some months, as election delays slo…",
+     "title_en": "Reserve Bank MPC could be a member down due to election delays",
      "summary_en": [
-      "Situation, held up by election, could give Governor more power."
-     ]
+      "The Reserve Bank expects a temporary MPC member vacancy to last for three to six months.",
+      "Election delays have slowed down the appointment process, potentially impacting the February OCR review.",
+      "The shortfall increases reliance on the Governor's casting vote during tied committee decisions."
+     ],
+     "why_it_matters_en": "Changes in the OCR review process directly impact mortgage interest rates and general economic costs."
     },
     {
      "id": "09aeaad681ce",
-     "title_ko": "Fire and Emergency launches national response to fires across the country",
+     "title_ko": "전국 각지 산불 확산에 소방당국 국가 비상 대응 태세 돌입",
      "summary_ko": [
-      "Homes have been destroyed near Christchurch and Hawke’s Bay, as challenging wea…"
+      "크라이스트처치 북부와 혹스베이 등 전국 여러 지역에서 동시다발적인 산불이 발생했습니다.",
+      "강풍 등 악천후로 진화 작업이 난항을 겪는 가운데 주택과 상업 시설이 파괴되었습니다.",
+      "소방당국은 국가조정센터를 가동하고 인명과 재산 보호를 위한 총력전에 나섰습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회",
+      "재난"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1408,20 +1857,32 @@
      ],
      "original_title": "Fire and Emergency launches national response to fires across the country",
      "published_at": "2026-12-10T10:15+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "여름철 건조기 날씨와 산불 위험에 따른 지역 사회 안전 및 재난 대비의 중요성을 보여줍니다.",
+     "figure": {
+      "v": "80명 이상",
+      "l": "주민 대피 인원",
+      "l_en": "Evacuated residents"
+     },
      "tone": "neutral",
-     "title_en": "Fire and Emergency launches national response to fires across the country",
+     "title_en": "FENZ launches national response to vegetation fires across New Zealand",
      "summary_en": [
-      "Homes have been destroyed near Christchurch and Hawke’s Bay, as challenging weather conditions hamper firefighting efforts across the country."
-     ]
+      "Multiple vegetation fires broke out near Christchurch, Hawke's Bay, and Wairarapa.",
+      "Challenging weather and strong winds destroyed several homes and businesses, prompting evacuations.",
+      "Fire and Emergency NZ established a National Coordination Centre to manage the nationwide response."
+     ],
+     "why_it_matters_en": "It emphasizes public safety and disaster preparedness regarding seasonal bushfire risks."
     },
     {
      "id": "ba2f765b29fb",
-     "title_ko": "Luxon's rule-out caused biggest spike in Opportunity memberships all year",
+     "title_ko": "룩슨 총리의 발언 계기로 오퍼튜니티당 당원 가입 급증",
      "summary_ko": [
-      "Opportunity leader said PM's remarks sparked 'a whole lot' of new members for t…"
+      "크리스토퍼 룩슨 총리의 발언 이후 오퍼튜니티당의 당원 가입이 연중 최고치를 기록했습니다.",
+      "총리의 발언이 오히려 당에 대한 대중적 관심과 지지를 결집시키는 계기가 되었습니다.",
+      "소수 정당의 정치적 입지와 유권자 동향에 미치는 파장이 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1435,20 +1896,28 @@
      ],
      "original_title": "Luxon's rule-out caused biggest spike in Opportunity memberships all year",
      "published_at": "2026-12-10T06:32+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "정치권 발언이 군소 정당의 성장에 미치는 영향과 정국 흐름을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "Luxon's rule-out caused biggest spike in Opportunity memberships all year",
+     "title_en": "Luxon's remarks spark surge in Opportunity party memberships",
      "summary_en": [
-      "Opportunity leader said PM's remarks sparked 'a whole lot' of new members for the party."
-     ]
+      "Opportunity leader noted a significant spike in party memberships following PM Luxon's remarks.",
+      "The Prime Minister's comments inadvertently triggered heightened public interest and new sign-ups.",
+      "This trend highlights the fluctuating political leverage of minor parties in parliament."
+     ],
+     "why_it_matters_en": "It shows how political rhetoric can influence the momentum and support base of minor parties."
     },
     {
      "id": "a834089ea87d",
-     "title_ko": "NZ First MP Michael Laws criticises government funding supported by ministers in his own party",
+     "title_ko": "뉴질랜드 제일당 마이클 로스 의원, 자당 장관 참여 정부 지원금 비판",
      "summary_ko": [
-      "The politician has questioned the consistency of government investments and bai…"
+      "뉴질랜드 제일당 마이클 로스 의원이 자당 장관들이 지지한 정부 지역 개발 지원금을 공개 비판했습니다.",
+      "오포티키 홍합 산업 등에 투입된 막대한 자금과 재정 건전성 문제를 제기했습니다.",
+      "연립정부 내부 정책 일관성과 예산 집행을 둘러싼 마찰 가능성이 제기됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1458,15 +1927,23 @@
      ],
      "original_title": "NZ First MP Michael Laws criticises government funding supported by ministers in his own party",
      "published_at": "2026-12-10T04:56+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "연립정부 내 정당 간 정책 조율 과정과 정부 예산 집행 방향에 대한 논란을 보여줍니다.",
+     "figure": {
+      "v": "5,200만 달러",
+      "l": "홍합 산업 지원금",
+      "l_en": "Mussel industry funding"
+     },
      "tone": "neutral",
-     "title_en": "NZ First MP Michael Laws criticises government funding supported by ministers in his own party",
+     "title_en": "NZ First MP Michael Laws criticises government funding supported by own party ministers",
      "summary_en": [
-      "The politician has questioned the consistency of government investments and bailouts."
-     ]
+      "NZ First MP Michael Laws criticized government regional development funding backed by ministers in his own party.",
+      "He questioned the financial sustainability and consistency of investments in projects like Whakatōhea Mussels.",
+      "The criticism points to potential policy friction and debates over public fund allocation within the coalition."
+     ],
+     "why_it_matters_en": "It reflects policy alignment challenges and debates over public spending within the coalition government."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Political and public safety news continued, covering coalition negotiations and regional bushfires."
   },
   "akl_safety": {
    "label": "치안",
@@ -3070,52 +3547,26 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_economy, kr_entertainment, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics",
+  "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 3,
+  "retries": 4,
   "quality": {
    "items": 67,
-   "bad": 34,
+   "bad": 0,
    "redone": [],
-   "bad_ids": [
-    "8abf1f6d0248",
-    "c578e0bb376a",
-    "16014a219f45",
-    "fcd130bf277e",
-    "31bfdf651025",
-    "7154ccbc1ddb",
-    "923ffb40771a",
-    "bb5861bc4b7b",
-    "60cd7b50250c",
-    "2f84ac1469f3",
-    "5ad43b7e5d32",
-    "f775c4ae3ae3",
-    "3bdfb3292541",
-    "63528e6b3dd9",
-    "2dec16ca02af",
-    "9e0658a70b4d",
-    "b523dbe11396",
-    "2fcd97dd96f0",
-    "961f313427a4",
-    "592c1827dec5",
-    "a9cf2decf471",
-    "3c228b749045",
-    "d5af505187f6",
-    "db82207190db",
-    "10b629660da9",
-    "c503bc45d07f",
-    "9ee7cd5af996",
-    "1fd5fc64358b",
-    "3a4d7b3b4b4a",
-    "dc6f7d33b16a"
-   ]
+   "bad_ids": []
   },
   "rank_retries": 2,
   "repaired": {
    "summary": [
-    "nz_immigration",
-    "kr_society",
-    "kr_politics"
+    "nz_society",
+    "nz_education",
+    "nz_economy",
+    "nz_politics",
+    "kr_economy",
+    "kr_entertainment",
+    "kr_world",
+    "kr_tech"
    ],
    "insight": false,
    "requests": 2
