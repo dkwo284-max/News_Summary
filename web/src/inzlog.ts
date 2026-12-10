@@ -5,7 +5,9 @@ type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, 
 interface Fact { key: string; name: string; before: string; after: string }
 interface Pair { before: string; after: string; ops: [string, string][]; numeric: boolean }
 interface Text { pairs: Pair[]; added: string[]; removed: string[]; counts: { pairs: number; added: number; removed: number } }
-interface Entry { id: string; date: string; page: string; topic: string; label: string; url: string; facts?: Fact[]; text?: Text; ai?: { summary: string; changes?: { what: string; before: string; after: string }[]; points?: string[]; model?: string }; key?: string[]; reverted?: string; revert_of?: string }
+interface Entry { id: string; date: string; page: string; topic: string; label: string; url: string; facts?: Fact[]; text?: Text; ai?: { summary: string; changes?: { what: string; before: string; after: string }[]; points?: string[]; model?: string; impact?: Impact }; key?: string[]; reverted?: string; revert_of?: string }
+interface Who { who: string; why: string }
+interface Impact { gains: Who[]; losses: Who[]; unchanged: string; verify: string[]; confidence: string }
 interface PageMeta { topic: string; label: string; url: string; status: string; checked: string; since?: string; ok_at?: string }
 export interface InzLog { updated: string; checked_at: string; topics: Record<string, string>; pages: Record<string, PageMeta>; baseline?: boolean; entries: Entry[] }
 
@@ -35,11 +37,24 @@ export function inzLogCard(h: H, d: InzLog): HTMLElement {
     p.numeric ? h("span", { class: "il-tag" }, "숫자 변경") : null,
     ...p.ops.flatMap(([t, s], i) => [i ? " " : "", t === "=" ? s : t === "-" ? h("del", {}, s) : h("ins", {}, s)]));
   // 핵심 요약: AI 요약(요점 포함)이 있으면 그것, 없으면 원문에서 자동으로 뽑은 핵심
+  const whoList = (cls: string, label: string, xs: Who[]) => xs.length ? h("div", { class: `il-who ${cls}` },
+    h("b", {}, label), h("ul", {}, ...xs.map((r) => h("li", {}, h("strong", {}, r.who), ` — ${r.why}`)))) : null;
+  const impactBox = (m?: Impact) => {
+    if (!m || !(m.gains.length || m.losses.length || m.unchanged)) return null;
+    return h("div", { class: "il-impact" },
+      h("p", { class: "il-imp-head" }, "🧭 누구에게 유리·불리한가 ", h("small", {}, `(해석 · 확실성 ${m.confidence})`)),
+      whoList("gain", "👍 유리해질 수 있는 사람", m.gains),
+      whoList("loss", "👎 불리해질 수 있는 사람", m.losses),
+      m.unchanged ? h("p", { class: "il-unch" }, `➖ ${m.unchanged}`) : null,
+      m.verify.length ? h("div", { class: "il-verify" }, h("b", {}, "🔎 확인할 것"), h("ul", {}, ...m.verify.map((v) => h("li", {}, v)))) : null,
+      h("p", { class: "il-imp-note" }, "원문 변화에 근거한 추정이며 이민 자문이 아니에요. 본인 상황은 INZ 원문이나 공인 이민 어드바이저(IAA)에게 확인하세요."));
+  };
   const keyBox = (e: Entry) => {
     const ai = e.ai?.summary ? e.ai : null;
     if (ai?.changes?.length) {
-      // 한눈에: 무엇이 · 이전 상태 → 바뀐 상태
+      // 한눈에: 누가 유리·불리한지(해석) → 무엇이 · 이전 상태 → 바뀐 상태
       return h("div", { class: "il-key" },
+        impactBox(ai.impact),
         h("p", { class: "il-ai" }, h("span", { class: "il-aitag" }, "AI 요약"), " ", h("b", {}, ai.summary)),
         h("ul", { class: "il-ba-list" }, ...ai.changes.map((c) => h("li", {},
           h("span", { class: "il-what" }, c.what),

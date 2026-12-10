@@ -1464,3 +1464,19 @@ small { font-size: max(12px, 80%); }
 .il-arrow { color: var(--muted); }
 .il-to { font-weight: 700; overflow-wrap: anywhere; }
 .il-pend { color: var(--muted); font-size: 0.6875rem; }
+.il-impact { margin: 8px 0; padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); display: grid; gap: 6px; font-size: 0.8125rem; line-height: 1.5; --il-gain: #1f7a3a; --il-loss: #b4261c; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .il-impact, :root:not([data-theme="light"]) .alerts { --il-gain: #6fd08c; --il-loss: #ff8a80; } }
+:root[data-theme="dark"] .il-impact, :root[data-theme="dark"] .alerts { --il-gain: #6fd08c; --il-loss: #ff8a80; }
+.il-imp-head { margin: 0; font-weight: 800; font-size: 0.875rem; }
+.il-imp-head small { font-weight: 500; color: var(--muted); }
+.il-who b, .il-verify b { font-size: 0.75rem; }
+.il-who.gain b { color: var(--il-gain); }
+.il-who.loss b { color: var(--il-loss); }
+.il-who ul, .il-verify ul { margin: 2px 0 0; padding-left: 18px; display: grid; gap: 3px; overflow-wrap: anywhere; }
+.il-unch { margin: 0; color: var(--muted); }
+.il-verify { color: var(--muted); }
+.il-imp-note { margin: 0; font-size: 0.6875rem; color: var(--muted); }
+.alerts { --il-gain: #1f7a3a; --il-loss: #b4261c; }
+.alert-tag { font-size: 0.6875rem; font-weight: 800; padding: 0 5px; border-radius: 4px; border: 1px solid currentColor; }
+.alert-tag.gain { color: var(--il-gain); }
+.alert-tag.loss { color: var(--il-loss); }

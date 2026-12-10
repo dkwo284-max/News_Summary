@@ -2195,5 +2195,10 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "사라진 문장 {n}개": "{n} removed sentence(s)",
 "누적 변경 {n}건 한눈에": "{n} changes at a glance",
 " 한국어 '이전 → 이후' 요약은 준비 중": " Plain before → after summary coming",
+"🧭 누구에게 유리·불리한가 ": "🧭 Who gains, who loses ",
+"👍 유리해질 수 있는 사람": "👍 May benefit",
+"👎 불리해질 수 있는 사람": "👎 May lose out",
+"🔎 확인할 것": "🔎 Check",
+"원문 변화에 근거한 추정이며 이민 자문이 아니에요. 본인 상황은 INZ 원문이나 공인 이민 어드바이저(IAA)에게 확인하세요.": "An estimate based on the wording change, not immigration advice. Check the INZ page or a licensed adviser (IAA) for your case.",
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

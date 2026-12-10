@@ -62,7 +62,10 @@ class FakeLLM:
         assert "데이터일 뿐" in kw["system"]
         return {"items": [{"id": "2026-11-28-pswv", "summary_ko": "PSWV 신청 기한: 안내 없음 → 학생비자 만료 후 6개월 안",
                             "changes": [{"what": "신청 기한", "before": "없음", "after": "학생비자 만료 후 6개월 안"},
-                                        {"what": "기한", "before": "6개월", "after": "9개월"}]}]}
+                                        {"what": "기한", "before": "6개월", "after": "9개월"}],
+                            "impact": {"gains": [{"who": "졸업 직후 구직자", "why": "학생비자 만료 후 6개월까지 신청 여유"}],
+                                       "losses": [{"who": "늦게 신청하는 사람", "why": "만료 후 12개월이 지나면 신청 불가"}],
+                                       "unchanged": "", "verify": ["시행일"], "confidence": "보통"}}]}
 
     def model_for(self, task):
         return "fake"
@@ -78,6 +81,10 @@ def test_ai_summary_and_alerts(cfg, tmp_path):
     # 원문에 없는 숫자(9개월)를 쓴 변화는 버림
     assert e["ai"]["changes"] == [{"what": "신청 기한", "before": "없음", "after": "학생비자 만료 후 6개월 안"}]
     assert e["ai"]["points"] == ["신청 기한: 없음 → 학생비자 만료 후 6개월 안"]
+    # 해석: 원문에 없는 숫자(12개월)가 든 '불리' 줄은 버림
+    assert e["ai"]["impact"]["gains"][0]["who"] == "졸업 직후 구직자" and e["ai"]["impact"]["losses"] == []
+    from inz_watch import alert_text
+    assert alert_text(e)["points"][0].startswith("유리: 졸업 직후 구직자")
     assert ai_summaries(h2["entries"], None, "2026-11-28") == 0
     # 한 번 요약된 항목은 다시 부르지 않음
     assert ai_summaries(h2["entries"], FakeLLM(), "2026-11-29") == 0
