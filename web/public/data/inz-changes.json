@@ -154,7 +154,37 @@
    },
    "key": [
     "단어 2곳만 다듬음 (표현 정리로 보임 — 원문 확인)"
-   ]
+   ],
+   "ai": {
+    "summary": "PSWV 처리 기간: 3 weeks → 2 weeks로 단축",
+    "changes": [
+     {
+      "what": "처리 기간",
+      "before": "3 weeks",
+      "after": "2 weeks"
+     }
+    ],
+    "points": [
+     "처리 기간: 3 weeks → 2 weeks"
+    ],
+    "impact": {
+     "gains": [
+      {
+       "who": "PSWV 신청 예정자",
+       "why": "안내 기간이 3 weeks에서 2 weeks로 줄어 빠른 결과 확인이 가능할 수 있음"
+      }
+     ],
+     "losses": [],
+     "unchanged": "",
+     "verify": [
+      "해당 수치가 평균 처리 기간인지 목표 기준인지 확인 필요",
+      "서류 완비 여부나 신청 시기에 따른 실제 심사 기간 변동 여부 확인"
+     ],
+     "confidence": "보통"
+    },
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-12"
+   }
   },
   {
    "id": "2026-12-12-proc",
@@ -264,7 +294,37 @@
    },
    "key": [
     "단어 2곳만 다듬음 (표현 정리로 보임 — 원문 확인)"
-   ]
+   ],
+   "ai": {
+    "summary": "AEWV 처리 기간: 5 weeks → 5.5 weeks로 연장",
+    "changes": [
+     {
+      "what": "처리 기간",
+      "before": "5 weeks",
+      "after": "5.5 weeks"
+     }
+    ],
+    "points": [
+     "처리 기간: 5 weeks → 5.5 weeks"
+    ],
+    "impact": {
+     "gains": [],
+     "losses": [
+      {
+       "who": "AEWV 신청자 및 고용주",
+       "why": "안내 기간이 5 weeks에서 5.5 weeks로 늘어 근무 시작이 지연될 수 있음"
+      }
+     ],
+     "unchanged": "",
+     "verify": [
+      "해당 수치가 평균 처리 기간인지 목표 기준인지 확인 필요",
+      "기존 비자 만료 임박자의 체류 공백 방지 및 신청 시점 확인"
+     ],
+     "confidence": "보통"
+    },
+    "model": "gemini-4-hydrogen",
+    "date": "2026-12-12"
+   }
   },
   {
    "id": "2026-12-10-pswv",

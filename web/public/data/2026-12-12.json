@@ -3043,9 +3043,11 @@
     {
      "label": "졸업 후 취업비자 (PSWV)",
      "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
-     "text": "단어 2곳만 다듬음 (표현 정리로 보임 — 원문 확인)",
-     "points": [],
-     "ai": false
+     "text": "PSWV 처리 기간: 3 weeks → 2 weeks로 단축",
+     "points": [
+      "유리: PSWV 신청 예정자 — 안내 기간이 3 weeks에서 2 weeks로 줄어 빠른 결과 확인이 가능할 수 있음"
+     ],
+     "ai": true
     },
     {
      "label": "비자 처리 기간 (INZ 대기 시간 표)",
@@ -3057,9 +3059,11 @@
     {
      "label": "고용주 인증 취업비자 (AEWV)",
      "url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
-     "text": "단어 2곳만 다듬음 (표현 정리로 보임 — 원문 확인)",
-     "points": [],
-     "ai": false
+     "text": "AEWV 처리 기간: 5 weeks → 5.5 weeks로 연장",
+     "points": [
+      "불리: AEWV 신청자 및 고용주 — 안내 기간이 5 weeks에서 5.5 weeks로 늘어 근무 시작이 지연될 수 있음"
+     ],
+     "ai": true
     }
    ]
   },
@@ -3325,10 +3329,12 @@
    },
    {
     "kind": "inz",
-    "text": "졸업 후 취업비자 (PSWV): 단어 2곳만 다듬음 (표현 정리로 보임 — 원문 확인)",
+    "text": "졸업 후 취업비자 (PSWV): PSWV 처리 기간: 3 weeks → 2 weeks로 단축",
     "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
-    "points": [],
-    "ai": false
+    "points": [
+     "유리: PSWV 신청 예정자 — 안내 기간이 3 weeks에서 2 weeks로 줄어 빠른 결과 확인이 가능할 수 있음"
+    ],
+    "ai": true
    },
    {
     "kind": "inz",
@@ -3339,10 +3345,12 @@
    },
    {
     "kind": "inz",
-    "text": "고용주 인증 취업비자 (AEWV): 단어 2곳만 다듬음 (표현 정리로 보임 — 원문 확인)",
+    "text": "고용주 인증 취업비자 (AEWV): AEWV 처리 기간: 5 weeks → 5.5 weeks로 연장",
     "url": "https://www.immigration.govt.nz/visas/accredited-employer-work-visa/",
-    "points": [],
-    "ai": false
+    "points": [
+     "불리: AEWV 신청자 및 고용주 — 안내 기간이 5 weeks에서 5.5 weeks로 늘어 근무 시작이 지연될 수 있음"
+    ],
+    "ai": true
    }
   ],
   "degraded": true,
