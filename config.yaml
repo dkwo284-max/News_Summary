@@ -546,10 +546,9 @@ auckland_keywords: [Auckland, "Tāmaki Makaurau", "North Shore", Manukau, "Waite
 llm:
   provider: "gemini"
   max_requests_per_run: 10     # 한 번 실행에서 보낼 수 있는 최대 AI 요청 수. 선별을 지역별 2회로 나누며 9 → 10 (모자라면 뒤쪽의 팟캐스트·규정 변경 요약부터 빠짐)
-  # 세 앱(Daily Brief·웨일 레이더·로보틱스 레이더)이 같은 키의 하루 몫을 My Hub 의 budget.json 으로 나눠 씁니다.
-  # 하루 = 오클랜드 00시 리셋. 내 보장량은 다른 앱이 못 뺏고, 남은 보장량·공유 예비분은 필요한 앱이 가져갑니다.
-  # 아래 값은 My Hub 를 읽지 못할 때 쓰는 안전값이고, 실제 배분은 https://dkwo284-max.github.io/budget.json 에서 바꿉니다.
-  guaranteed: 7                # 내 보장량 (평소 4회 + 처리기간 추출·치안 지도 채우기·수동 재실행 여유). 실제 배분은 My Hub budget.json
+  # 하루 한도 없음(2026-12-11~): 앱마다 자기 Google 프로젝트 키·할당량을 쓰므로 앱끼리 나누는 공용 예산(budget.json)은 없앴습니다.
+  # 실제 상한은 Google 프로젝트 할당량이고, 닿으면(429) 다음 모델로 넘어가거나 AI 없이 진행합니다. 위의 실행당 상한은 그대로.
+  guaranteed: 7                # (참고용) 평소 하루 사용량 눈높이 — 사용량 장부(ai-usage.json)의 cap 에만 기록, 실행을 막지 않음
   expected_per_run: 4          # 재실행 여부를 판단할 때 쓰는 한 번 실행의 예상 요청 수
   # 요약은 탭(섹션 묶음)별로 따로 요청: 한 탭이 AI 오류로 실패해도 다른 탭은 완성되고, 복구도 실패한 탭만 다시 한다 (요청 수 = 묶음 수)
   summary_groups:   # 이 순서대로 요약·복구·영향 분석한다(앞에서부터 완성). 메뉴 순서와 같게: 오클랜드 → 뉴질랜드 → 이민 → 한국 (레저·안보 탭은 AI 없음)
