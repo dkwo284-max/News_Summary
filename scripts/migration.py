@@ -2,7 +2,7 @@
 
 - 이민자: Stats NZ 'International migration' 월간 발표(잠정 추정치, 12/16 규칙)의 CSV.
   발표 페이지를 찾아 CSV(또는 ZIP 속 CSV)를 받고, 월별 도착·출국·순유입과 비자 종류별 도착,
-  뉴질랜드 시민/외국인, 한국 국적을 뽑는다. 연도별 합계, 최근 12개월 누적(실시간 추세), 전년 대비를 계산.
+  뉴질랜드 시민/외국인, 한국(마지막 거주국 기준)을 뽑는다. 연도별 합계, 최근 12개월 누적(실시간 추세), 전년 대비를 계산.
 - 유학생: 교육기관 등록 유학생 수(ENZ·교육부 연간 발표). 1년에 한 번 나오는 숫자라 출처와 함께 아래 표에 적어 두고,
   새 발표가 나오면 사람이(또는 주간 점검 작업이) 고친다. 같은 기준의 숫자를 못 찾은 해는 None.
 - 실행: GitHub Actions(migration.yml)에서 매달. `--raw DIR` 로 받아 둔 파일로 다시 계산할 수 있다.
@@ -191,7 +191,7 @@ def describe(text: str, limit: int = 25) -> str:
 def parse_csv(text: str) -> dict | None:
     """Stats NZ 이민 CSV → {'months': {YYYY-MM: {...}}, 'provisional_from': YYYY-MM|None}. 맞는 열이 없으면 None.
 
-    값: arr/dep/net(전체), nz_arr/nz_dep(뉴질랜드 시민), kr_arr/kr_dep(한국 국적), v_<비자>(외국인 포함 전체 도착의 비자별)."""
+    값: arr/dep/net(전체), nz_arr/nz_dep(뉴질랜드 시민), kr_arr/kr_dep(마지막 거주국이 한국), v_<비자>(전체 도착의 비자별)."""
     rd = csv.DictReader(io.StringIO(text))
     cols0 = rd.fieldnames or []
     low = {c: c.strip().lower().replace(" ", "_") for c in cols0}
@@ -221,21 +221,22 @@ def parse_csv(text: str) -> dict | None:
         # 나이·성별 같은 다른 범주는 '전체' 행만
         if any(r.get(c) and not _is_total(r[c]) and "long-term" not in r[c].lower() and "migrant" not in r[c].lower() for c in others):
             continue
-        cty_tot = not c_cty or _is_total(r.get(c_cty, ""))
-        if not cty_tot:
-            continue
+        cty = r.get(c_cty, "") if c_cty else "TOTAL"
         cit = r.get(c_cit, "") if c_cit else "TOTAL"
         visa = r.get(c_visa, "") if c_visa else "TOTAL"
-        cit_tot, visa_tot = _is_total(cit), _is_total(visa)
+        cty_tot, cit_tot, visa_tot = _is_total(cty), _is_total(cit), _is_total(visa)
         slot = months[m]
         if c_status and "prov" in r.get(c_status, "").lower():
             prov.add(m)
+        if not cty_tot:
+            # 한국: 국적이 아니라 '마지막 거주국'(도착은 한국에서 온 사람, 출국은 한국으로 간 사람)
+            if cit_tot and visa_tot and re.search(r"korea", cty, re.I) and not re.search(r"north|democratic", cty, re.I):
+                slot["kr_" + d] = v
+            continue
         if cit_tot and visa_tot:
             slot[d] = v
-        elif visa_tot and re.fullmatch(r"\s*new zealand( citizens?)?\s*", cit, re.I):
+        elif visa_tot and re.fullmatch(r"\s*(nz|new zealand)( citizens?)?\s*", cit, re.I):
             slot["nz_" + d] = v
-        elif visa_tot and re.search(r"korea", cit, re.I) and not re.search(r"north|democratic", cit, re.I):
-            slot["kr_" + d] = v
         elif cit_tot and not visa_tot and d == "arr":
             k = "v_" + visa_key(visa)
             slot[k] = slot.get(k, 0) + v
@@ -374,6 +375,7 @@ def build(parsed: dict, release: dict) -> dict:
         "notes": [
             "이민자 = 12/16 규칙의 장기 이주자(16개월 중 12개월 이상 머물거나 떠난 사람). 최근 16개월은 잠정치라 다음 발표에서 고쳐질 수 있어요.",
             "비자별 도착은 입국 당시 비자 기준이에요. '유학 비자 도착'은 장기 체류 유학생만 세고, 교육기관 등록 유학생 수(아래)와는 기준이 달라요.",
+            "'한국'은 국적이 아니라 마지막 거주국 기준이에요(한국에서 온 사람·한국으로 간 사람, 한국 국적 뉴질랜드 시민 포함).",
             "등록 유학생 수는 학교·대학·폴리텍·사립 교육기관·어학원을 합친 연간 숫자예요(ENZ·교육부 발표).",
         ],
         "sources": [
@@ -452,7 +454,7 @@ def from_raw(raw_dir: Path) -> tuple[dict | None, dict]:
         for n, text in csv_texts(name, (raw_dir / name).read_bytes()):
             p = parse_csv(text)
             print(f"{n}: {'ok ' + str(len(p['months'])) + ' months' if p else 'no match'}", file=sys.stderr)
-            if p is None or not any("arr" in v for v in p["months"].values()) or not any("nz_arr" in v for v in p["months"].values()):
+            if p is None or not any("arr" in v for v in p["months"].values()):
                 print(describe(text, 60)[:6000], file=sys.stderr)
             parts.append(p)
     release = {"month": meta["month"], "url": meta["url"], "title": meta.get("title", "")}

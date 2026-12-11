@@ -22,11 +22,9 @@ def _csv(months, extra_cols=True):
             ("Arrivals", "TOTAL ALL CITIZENSHIPS", "TOTAL ALL VISAS", arr),
             ("Departures", "TOTAL ALL CITIZENSHIPS", "TOTAL ALL VISAS", dep),
             ("Net", "TOTAL ALL CITIZENSHIPS", "TOTAL ALL VISAS", arr - dep),
-            ("Arrivals", "New Zealand", "TOTAL ALL VISAS", nz_arr),
-            ("Departures", "New Zealand", "TOTAL ALL VISAS", nz_dep),
-            ("Arrivals", "Korea, Republic of", "TOTAL ALL VISAS", 150),
-            ("Departures", "Korea, Republic of", "TOTAL ALL VISAS", 90),
-            ("Arrivals", "Korea, Democratic People's Republic of", "TOTAL ALL VISAS", 1),
+            ("Arrivals", "NZ", "TOTAL ALL VISAS", nz_arr),
+            ("Departures", "NZ", "TOTAL ALL VISAS", nz_dep),
+            ("Arrivals", "non-NZ", "TOTAL ALL VISAS", arr - nz_arr),
             ("Arrivals", "TOTAL ALL CITIZENSHIPS", "Student", 1500 + i * 20),
             ("Arrivals", "TOTAL ALL CITIZENSHIPS", "Work", 4000),
             ("Arrivals", "TOTAL ALL CITIZENSHIPS", "Residence", 1000),
@@ -36,8 +34,10 @@ def _csv(months, extra_cols=True):
         ]
         for d, cit, visa, v in rows:
             w.writerow([m, "2026-09", "Long-term migrant", d, cit, visa, "TOTAL ALL COUNTRIES", v, 10, st])
-        # 나라별 행은 무시돼야 함
-        w.writerow([m, "2026-09", "Long-term migrant", "Arrivals", "TOTAL ALL CITIZENSHIPS", "TOTAL ALL VISAS", "India", 999999, 1, st])
+        # 나라별 행: 한국만 따로, 나머지는 무시
+        for d, cty, v in (("Arrivals", "India", 999999), ("Arrivals", "Korea, Republic of", 150), ("Departures", "Korea, Republic of", 90),
+                          ("Arrivals", "Korea, Democratic People's Republic of", 1), ("Arrivals", "Asia", 888888)):
+            w.writerow([m, "2026-09", "Long-term migrant", d, "TOTAL", "TOTAL", cty, v, 1, st])
     return buf.getvalue()
 
 
