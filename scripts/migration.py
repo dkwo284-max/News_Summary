@@ -452,8 +452,8 @@ def from_raw(raw_dir: Path) -> tuple[dict | None, dict]:
         for n, text in csv_texts(name, (raw_dir / name).read_bytes()):
             p = parse_csv(text)
             print(f"{n}: {'ok ' + str(len(p['months'])) + ' months' if p else 'no match'}", file=sys.stderr)
-            if p is None or not any("arr" in v for v in p["months"].values()):
-                print(describe(text)[:3000], file=sys.stderr)
+            if p is None or not any("arr" in v for v in p["months"].values()) or not any("nz_arr" in v for v in p["months"].values()):
+                print(describe(text, 60)[:6000], file=sys.stderr)
             parts.append(p)
     release = {"month": meta["month"], "url": meta["url"], "title": meta.get("title", "")}
     return merge_parsed(parts), release
