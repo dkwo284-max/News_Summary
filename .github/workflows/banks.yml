@@ -1,0 +1,28 @@
+name: Bank branches and ATMs (Auckland, OpenStreetMap)
+
+# 수동 실행만: OpenStreetMap 에서 오클랜드 은행 지점·ATM 위치를 받아 web/public/data/banks.json 으로 저장 (AI 없음·키 없음).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  banks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q httpx
+      - run: python scripts/banks.py
+      - name: Commit
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/banks.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: Auckland bank branches and ATMs"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
