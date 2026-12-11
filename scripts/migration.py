@@ -418,6 +418,9 @@ def fetch(raw_dir: Path) -> dict:
                 links = find_data_links(r.text, url)
                 print(f"{url}: {len(links)} files", *links, sep="\n  ", file=sys.stderr)
                 if not links:
+                    hrefs = re.findall(r'href=["\']([^"\']+)["\']', r.text)
+                    cand = [x for x in hrefs if re.search(r"asset|download|csv|xls|zip|explore|data", x, re.I)]
+                    print("  no csv/zip; candidate links:", *cand[:40], sep="\n    ", file=sys.stderr)
                     continue
                 files = []
                 for i, lk in enumerate(links[:6]):
