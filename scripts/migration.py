@@ -188,23 +188,6 @@ def describe(text: str, limit: int = 25) -> str:
     return "columns=" + json.dumps(cols) + "\n" + "\n".join(f"  {c}: {sorted(v)[:limit]}" for c, v in vals.items())
 
 
-def combos(text: str) -> str:
-    """진단: 범주 열 조합별 행 수(나라 열은 '전체/한국/기타'로 묶음)."""
-    from collections import Counter
-    rd = csv.DictReader(io.StringIO(text))
-    cols = [c for c in (rd.fieldnames or []) if c.lower() in ("direction", "citizenship", "visa", "country_of_residence", "sex")]
-    cnt: Counter = Counter()
-    for r in rd:
-        key = []
-        for c in cols:
-            v = r.get(c) or ""
-            if "country" in c.lower():
-                v = "TOTAL" if _is_total(v) else ("KOREA" if re.search("korea, rep", v, re.I) else "other")
-            key.append(v)
-        cnt[tuple(key)] += 1
-    return f"{cols}\n" + "\n".join(f"  {k}: {n}" for k, n in sorted(cnt.items()))
-
-
 def parse_csv(text: str) -> dict | None:
     """Stats NZ 이민 CSV → {'months': {YYYY-MM: {...}}, 'provisional_from': YYYY-MM|None}. 맞는 열이 없으면 None.
 
@@ -247,8 +230,12 @@ def parse_csv(text: str) -> dict | None:
             prov.add(m)
         if not cty_tot:
             # 한국: 국적이 아니라 '마지막 거주국'(도착은 한국에서 온 사람, 출국은 한국으로 간 사람)
-            if cit_tot and visa_tot and re.search(r"korea", cty, re.I) and not re.search(r"north|democratic", cty, re.I):
-                slot["kr_" + d] = v
+            if cit_tot and re.search(r"korea", cty, re.I) and not re.search(r"north|democratic", cty, re.I):
+                if visa_tot:
+                    slot["kr_" + d] = v
+                elif d == "arr":
+                    k = "kv_" + visa_key(visa)
+                    slot[k] = slot.get(k, 0) + v
             continue
         if cit_tot and visa_tot:
             slot[d] = v
@@ -285,7 +272,7 @@ def merge_parsed(parts: list[dict]) -> dict | None:
 # ── 집계 ─────────────────────────────────────────────────────
 
 def _sum(rows: list[dict], k: str) -> float | None:
-    vals = [r.get(k) for r in rows]
+    vals = [r.get(k, 0 if r and k in VISA_KEYS else None) for r in rows]
     if not vals or any(v is None for v in vals):
         return None
     return float(sum(vals))
@@ -322,6 +309,9 @@ def build(parsed: dict, release: dict) -> dict:
         vis = {k[2:]: _i(x) for k, x in v.items() if k.startswith("v_")}
         if vis:
             r["visa"] = vis
+        kv = {k[3:]: _i(x) for k, x in v.items() if k.startswith("kv_")}
+        if kv:
+            r["kr_visa"] = kv
         return r
 
     rows = [row(m) for m in keys]
@@ -332,8 +322,9 @@ def build(parsed: dict, release: dict) -> dict:
         out: dict = {}
         for f in fields:
             out[f] = _i(_sum(sel, f))
-        vs = {k: _i(_sum([r.get("visa", {}) for r in sel], k)) for k in VISA_KEYS}
-        out["visa"] = {k: v for k, v in vs.items() if v is not None}
+        for key in ("visa", "kr_visa"):
+            vs = {k: _i(_sum([r.get(key, {}) for r in sel], k)) for k in VISA_KEYS}
+            out[key] = {k: v for k, v in vs.items() if v}
         return {k: v for k, v in out.items() if v not in (None, {})}
 
     # 연도별(1~12월). 올해처럼 덜 찬 해는 months 로 표시하고 전년 같은 기간도 함께.
@@ -392,7 +383,7 @@ def build(parsed: dict, release: dict) -> dict:
         "notes": [
             "이민자 = 12/16 규칙의 장기 이주자(16개월 중 12개월 이상 머물거나 떠난 사람). 최근 16개월은 잠정치라 다음 발표에서 고쳐질 수 있어요.",
             "비자별 도착은 입국 당시 비자 기준이에요. '유학 비자 도착'은 장기 체류 유학생만 세고, 교육기관 등록 유학생 수(아래)와는 기준이 달라요.",
-            "'한국'은 국적이 아니라 마지막 거주국 기준이에요(한국에서 온 사람·한국으로 간 사람, 한국 국적 뉴질랜드 시민 포함).",
+            "'한국에서 온 이주자'는 국적이 아니라 마지막 거주국이 한국인 장기 도착자예요(나라별 자료는 도착만 있어요).",
             "등록 유학생 수는 학교·대학·폴리텍·사립 교육기관·어학원을 합친 연간 숫자예요(ENZ·교육부 발표).",
         ],
         "sources": [
@@ -471,8 +462,6 @@ def from_raw(raw_dir: Path) -> tuple[dict | None, dict]:
         for n, text in csv_texts(name, (raw_dir / name).read_bytes()):
             p = parse_csv(text)
             print(f"{n}: {'ok ' + str(len(p['months'])) + ' months' if p else 'no match'}", file=sys.stderr)
-            if "citizenship" in text[:300].lower():
-                print(combos(text)[:5000], file=sys.stderr)
             if p is None or not any("arr" in v for v in p["months"].values()):
                 print(describe(text, 60)[:6000], file=sys.stderr)
             parts.append(p)

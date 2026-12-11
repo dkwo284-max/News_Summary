@@ -819,6 +819,12 @@ function renderMain(): void {
         const wc = weeklyCard(h, "imm", w as never, pol[1] as never);
         if (wc && wslot.isConnected) wslot.replaceWith(wc);
       }).catch(() => undefined);
+      // 이민자·유학생 추이: 연도별 비교 + 매달 최근 12개월 누적 (Stats NZ·ENZ, AI 없음)
+      const mslot = h("div", {});
+      main.append(mslot);
+      void getJSON<import("./migration").MigData>("./data/migration.json").then((d) => import("./migration").then((m) => {
+        if (mslot.isConnected && brief === cur3) mslot.replaceChildren(m.migrationCard(h, d));
+      })).catch(() => undefined);
       // 정당 이민 정책 추적 (큐레이션 JSON + 자동 모은 기사, AI 없음)
       const pslot = h("div", {});
       main.append(pslot);

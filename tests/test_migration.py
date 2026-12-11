@@ -38,6 +38,8 @@ def _csv(months, extra_cols=True):
         for d, cty, v in (("Arrivals", "India", 999999), ("Arrivals", "Korea, Republic of", 150), ("Departures", "Korea, Republic of", 90),
                           ("Arrivals", "Korea, Democratic People's Republic of", 1), ("Arrivals", "Asia", 888888)):
             w.writerow([m, "2026-09", "Long-term migrant", d, "TOTAL", "TOTAL", cty, v, 1, st])
+        for visa, v in (("Student", 60), ("Work", 50), ("Resident", 40)):
+            w.writerow([m, "2026-09", "Long-term migrant", "Arrivals", "TOTAL", visa, "Korea, Republic of", v, 1, st])
     return buf.getvalue()
 
 
@@ -56,6 +58,7 @@ def test_parse_csv_picks_totals_and_breakdowns():
     m = p["months"]["2024-02"]
     assert m["arr"] == 10100 and m["dep"] == 8000 and m["net"] == 2100
     assert m["nz_arr"] == 2000 and m["kr_arr"] == 150 and m["kr_dep"] == 90
+    assert m["kv_student"] == 60 and m["kv_residence"] == 40
     assert m["v_student"] == 1520 and m["v_citizen"] == 2500 and m["v_other"] == 500
     assert p["provisional_from"] == "2024-02"
 
@@ -78,6 +81,7 @@ def test_build_annual_roll_and_trend():
     assert t["state"] == "up" and t["yoy"] > 0
     assert data["trend"]["student"]["state"] == "up"
     assert last["nz_net"] < 0 and last["oth_net"] > 0 and last["kr_net"] == 12 * 60
+    assert data["annual"][1]["kr_visa"] == {"work": 600, "student": 720, "residence": 480}
     assert not mg.validate(data)
 
 

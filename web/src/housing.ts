@@ -52,9 +52,9 @@ const money = (v: number | null | undefined) => (v == null ? "–" : v >= 1e6 ? 
 const qLabel = (q: string) => q.replace(/^(\d{4})-Q(\d)$/, "$1년 $2분기");
 const ext = (h: H, href: string, label: string) => h("a", { href, target: "_blank", rel: "noopener noreferrer" }, label);
 
-interface Line { key: string; name: string; cls: string; pts: (number | null)[] }
+export interface Line { key: string; name: string; cls: string; pts: (number | null)[] }
 /** 같은 단위의 선 1~2개 (축 하나). 가로축 라벨은 연도, 0 또는 기준선, 끝 라벨, 마우스를 올리면 그 시점 값. */
-function lineChart(h: H, x: string[], lines: Line[], o: { label: string; unit: string; ref?: number; refLabel?: string; fmt?: (v: number) => string; minY?: number; maxY?: number;
+export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; unit: string; ref?: number; refLabel?: string; fmt?: (v: number) => string; minY?: number; maxY?: number;
   xTick?: (x: string, i: number) => string | null; xLabel?: (x: string) => string }): HTMLElement {
   // 화면 폭에 맞춰 그려서 휴대폰에서도 글자가 줄어들지 않게
   const W = Math.round(Math.min(640, Math.max(300, (document.querySelector("main")?.clientWidth ?? innerWidth) - 40)));
