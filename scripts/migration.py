@@ -94,7 +94,7 @@ def find_data_links(src: str, page_url: str) -> list[str]:
     found += re.findall(r'((?:https://www\.stats\.govt\.nz)?/assets/[^"\'\s<>]+?\.(?:csv|zip))\b', src, re.I)
     for href in found:
         u = urljoin(page_url, html.unescape(href))
-        if u not in links:
+        if not any(x.split("?")[0] == u.split("?")[0] for x in links):
             links.append(u)
     return sorted(links, key=lambda u: (not u.lower().split("?")[0].endswith(".csv"), u))
 
