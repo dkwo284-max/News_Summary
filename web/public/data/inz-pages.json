@@ -963,7 +963,7 @@
 "NZD $1670",
 "Processing time",
 "80% within",
-"3 weeks",
+"2 weeks",
 "Residence option",
 "Can lead to a resident visa",
 "Yes",
@@ -1201,7 +1201,7 @@
 "NZD $1540",
 "Processing time",
 "80% within",
-"5 weeks",
+"5.5 weeks",
 "Residence option",
 "Can lead to a resident visa",
 "Yes",
@@ -2081,17 +2081,17 @@
 "proc.pswv.p90": {
 "page": "proc",
 "name": "졸업 후 취업비자 (PSWV) — 80% 결정까지",
-"value": "3주"
+"value": "2주"
 },
 "proc.aewv.p90": {
 "page": "proc",
 "name": "고용주 인증 취업비자 (AEWV) — 80% 결정까지",
-"value": "5주"
+"value": "5.5주"
 },
 "proc.aewv.p50": {
 "page": "proc",
 "name": "고용주 인증 취업비자 (AEWV) — 절반 결정까지",
-"value": "2주"
+"value": "3주"
 },
 "proc.smc.p90": {
 "page": "proc",
@@ -2101,7 +2101,7 @@
 "proc.smc.p50": {
 "page": "proc",
 "name": "숙련 이민 영주권 (SMC) — 절반 결정까지",
-"value": "3.5개월"
+"value": "4개월"
 },
 "proc.gl_str.p90": {
 "page": "proc",
@@ -2111,17 +2111,17 @@
 "proc.gl_str.p50": {
 "page": "proc",
 "name": "Green List 즉시 영주권 (Straight to Residence) — 절반 결정까지",
-"value": "10주"
+"value": "9.5주"
 },
 "proc.wtr.p90": {
 "page": "proc",
 "name": "취업 후 영주권 (Work to Residence) — 80% 결정까지",
-"value": "3개월"
+"value": "4개월"
 },
 "proc.wtr.p50": {
 "page": "proc",
 "name": "취업 후 영주권 (Work to Residence) — 절반 결정까지",
-"value": "10주"
+"value": "11주"
 },
 "proc.pr.p90": {
 "page": "proc",
@@ -2131,7 +2131,7 @@
 "proc.pr.p50": {
 "page": "proc",
 "name": "영구 영주권 (Permanent Resident Visa) — 절반 결정까지",
-"value": "1.5주"
+"value": "2주"
 },
 "proc.citizenship.p90": {
 "page": "proc",

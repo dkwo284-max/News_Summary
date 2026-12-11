@@ -1,38 +1,38 @@
 {
- "updated": "2026-12-11",
- "checked_at": "2026-12-10T14:19:42+00:00",
+ "updated": "2026-12-12",
+ "checked_at": "2026-12-11T14:20:28+00:00",
  "since": "2026-11-29",
  "proc": {
   "smc": {
    "name": "SMC 점수제 (6점)",
-   "p50": "3.5개월",
+   "p50": "4개월",
    "p90": "5개월",
    "pct": 80,
-   "d50": 106.39999999999999,
+   "d50": 121.6,
    "d90": 152.0,
-   "as_of": "2026-12-10"
+   "as_of": "2026-12-11"
   },
   "gl_str": {
    "name": "그린리스트 1단계 (Straight to Residence)",
-   "p50": "10주",
+   "p50": "9.5주",
    "p90": "4개월",
    "pct": 80,
-   "d50": 70.0,
+   "d50": 66.5,
    "d90": 121.6,
-   "as_of": "2026-12-10"
+   "as_of": "2026-12-11"
   },
   "wtr": {
    "name": "그린리스트 2단계 (Work to Residence)",
-   "p50": "10주",
-   "p90": "3개월",
+   "p50": "11주",
+   "p90": "4개월",
    "pct": 80,
-   "d50": 70.0,
-   "d90": 91.19999999999999,
-   "as_of": "2026-12-10"
+   "d50": 77.0,
+   "d90": 121.6,
+   "as_of": "2026-12-11"
   }
  },
  "gap": {
-  "d50": 36,
+  "d50": 55,
   "d90": 30
  },
  "gap_base": {
@@ -371,7 +371,7 @@
   "Welder"
  ],
  "roles_status": "ok",
- "roles_ok_at": "2026-12-11",
+ "roles_ok_at": "2026-12-12",
  "ict_roles": [
   "Analyst Programmer",
   "Chief Information Officer",
@@ -390,8 +390,100 @@
   "Telecommunications Technician"
  ],
  "watch_roles": [],
- "today": [],
- "log": [],
+ "today": [
+  {
+   "kind": "proc",
+   "key": "smc",
+   "name": "SMC 점수제 (6점)",
+   "before": {
+    "p50": "3.5개월",
+    "p90": "5개월"
+   },
+   "after": {
+    "p50": "4개월",
+    "p90": "5개월"
+   },
+   "delta90": 0,
+   "date": "2026-12-12"
+  },
+  {
+   "kind": "proc",
+   "key": "gl_str",
+   "name": "그린리스트 1단계 (Straight to Residence)",
+   "before": {
+    "p50": "10주",
+    "p90": "4개월"
+   },
+   "after": {
+    "p50": "9.5주",
+    "p90": "4개월"
+   },
+   "delta90": 0,
+   "date": "2026-12-12"
+  },
+  {
+   "kind": "proc",
+   "key": "wtr",
+   "name": "그린리스트 2단계 (Work to Residence)",
+   "before": {
+    "p50": "10주",
+    "p90": "3개월"
+   },
+   "after": {
+    "p50": "11주",
+    "p90": "4개월"
+   },
+   "delta90": 30,
+   "date": "2026-12-12"
+  }
+ ],
+ "log": [
+  {
+   "kind": "proc",
+   "key": "wtr",
+   "name": "그린리스트 2단계 (Work to Residence)",
+   "before": {
+    "p50": "10주",
+    "p90": "3개월"
+   },
+   "after": {
+    "p50": "11주",
+    "p90": "4개월"
+   },
+   "delta90": 30,
+   "date": "2026-12-12"
+  },
+  {
+   "kind": "proc",
+   "key": "gl_str",
+   "name": "그린리스트 1단계 (Straight to Residence)",
+   "before": {
+    "p50": "10주",
+    "p90": "4개월"
+   },
+   "after": {
+    "p50": "9.5주",
+    "p90": "4개월"
+   },
+   "delta90": 0,
+   "date": "2026-12-12"
+  },
+  {
+   "kind": "proc",
+   "key": "smc",
+   "name": "SMC 점수제 (6점)",
+   "before": {
+    "p50": "3.5개월",
+    "p90": "5개월"
+   },
+   "after": {
+    "p50": "4개월",
+    "p90": "5개월"
+   },
+   "delta90": 0,
+   "date": "2026-12-12"
+  }
+ ],
  "links": {
   "wait": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
   "greenlist": "https://www.immigration.govt.nz/work/requirements-for-work-visas/green-list-occupations-qualifications-and-skills/green-list-roles-jobs-we-need-people-for-in-new-zealand/",
