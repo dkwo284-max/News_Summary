@@ -115,3 +115,9 @@ def test_guess_releases_goes_back_month_by_month():
 def test_students_table_is_sourced():
     for s in mg.STUDENTS:
         assert s["n"] is None or s["url"].startswith("https://")
+
+
+def test_wealth_table_is_sourced():
+    for r in mg.WEALTH["net"]:
+        assert r["n"] is None or (r["url"].startswith("https://") and r["kind"])
+    assert mg.WEALTH["aip"]["url"].startswith("https://www.immigration.govt.nz/")

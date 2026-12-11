@@ -14,7 +14,14 @@ export interface MigData {
   release: { month: string; url: string; title: string };
   annual: Annual[]; roll: Roll[]; trend: Record<string, Trend>; peak_net: { m: string; net: number } | null;
   students: { enrol: Enrol[]; ytd: { y: number; label: string; label_en: string; n: number; yoy: number; src: string; url: string } };
+  wealth?: Wealth;
   sources: { label: string; url: string }[];
+}
+interface Wealth {
+  net: { y: number; n: number | null; kind: string; kind_en: string; src: string; url: string }[];
+  score: { y: number; rank: number; score: number; first: string; first_en: string; src: string; url: string };
+  aip: { since: string; asof: string; apps: number; people: number; src: string; url: string; invest_bn: number; invest_asof: string; invest_src: string; invest_url: string };
+  caveat_url: string;
 }
 
 const EN = (): boolean => !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
@@ -280,17 +287,57 @@ function studentsView(h: H, d: MigData): HTMLElement {
   return box;
 }
 
+// ── 부자(백만장자) 이동 ──────────────────────────────────────
+const ymd = (s: string) => (EN() ? s : s.replace(/^(\d{4})-(\d{2})(?:-(\d{2}))?$/, (_, y, m, d) => `${y}.${+m}${d ? `.${+d}` : ""}`));
+function wealthView(h: H, w: Wealth): HTMLElement {
+  const box = h("div", { class: "mg-view" });
+  const known = w.net.filter((x) => x.n != null);
+  const first = known[0], last = known[known.length - 1];
+  const a = w.aip, sc = w.score;
+  const kindOf = (x: Wealth["net"][number]) => T(x.kind, x.kind_en);
+  box.append(h("p", { class: "mg-verdict" },
+    T("결론: 아직 ", "Bottom line: still "), h("b", {}, T("들어오는 부자가 나가는 부자보다 많아요", "more millionaires arrive than leave")),
+    T(`. 하지만 순유입 폭은 ${first.y}년 ${sgn(first.n)}명 → ${last.y}년 ${sgn(last.n)}명(${kindOf(last)})으로 크게 줄어 민간 추정 기준 기록상 최저예요. `,
+      `, but the net gain fell from ${sgn(first.n)} (${first.y}) to ${sgn(last.n)} (${last.y}, ${kindOf(last)}) — the lowest on record by private estimates. `),
+    T(`반대로 공식 투자이민(Active Investor Plus) 신청은 ${ymd(a.since)} 규정 완화 뒤 ${ymd(a.asof)}까지 `, `Meanwhile official investor-visa (Active Investor Plus) applications since the ${ymd(a.since)} reset reached `),
+    h("b", {}, T(`${num(a.apps)}건·${num(a.people)}명`, `${num(a.apps)} (${num(a.people)} people)`)),
+    T(`으로 늘었고, 투자 약속액은 약 NZ$${a.invest_bn}bn(${ymd(a.invest_asof)})이에요. `, ` by ${ymd(a.asof)}, with about NZ$${a.invest_bn}bn committed (${ymd(a.invest_asof)}). `),
+    T(`${sc.y}년 보고서는 숫자 전망 대신 부자 유치 경쟁력 점수에서 뉴질랜드를 ${sc.rank}위(${sc.score}점)로 꼽았어요.`,
+      `The ${sc.y} report dropped number forecasts and ranked NZ #${sc.rank} (${sc.score}) for wealth-mobility competitiveness.`)));
+  box.append(h("div", { class: "hz-tiles hz-4" },
+    tile(h, T(`부자 순유입 · ${last.y}`, `Net millionaires · ${last.y}`), sgn(last.n), T(`${kindOf(last)} · ${first.y}년 ${sgn(first.n)}`, `${kindOf(last)} · ${first.y}: ${sgn(first.n)}`)),
+    tile(h, T("투자이민 신청", "Investor visa applications"), num(a.apps), T(`${num(a.people)}명 · ${ymd(a.since)}~${ymd(a.asof)}`, `${num(a.people)} people · ${ymd(a.since)}–${ymd(a.asof)}`)),
+    tile(h, T("투자 약속액", "Investment committed"), `NZ$${a.invest_bn}bn`, T(`${ymd(a.invest_asof)} 장관 발표`, `Minister, ${ymd(a.invest_asof)}`)),
+    tile(h, T(`부자 유치 경쟁력 · ${sc.y}`, `Wealth competitiveness · ${sc.y}`), T(`${sc.rank}위`, `#${sc.rank}`), T(`${sc.score}점 · 1위 ${sc.first}`, `${sc.score} · #1 ${sc.first_en}`))));
+  box.append(h("h3", { class: "hz-h3" }, T("💰 연도별 백만장자 순유입 (들어온 수 − 나간 수)", "💰 Net millionaire migration by year (in − out)")),
+    h("p", { class: "mg-sub" }, T("0보다 위면 들어온 부자가 더 많다는 뜻이에요. 유동 투자자산 100만 달러(USD) 이상, 1년에 6개월 이상 머문 사람 기준.", "Above zero = more arrive than leave. USD 1m+ liquid investable wealth, staying 6+ months a year.")),
+    barChart(h, w.net.map((x) => String(x.y)), [{ name: T("순유입", "Net"), cls: "c1", vals: w.net.map((x) => x.n) }],
+      { label: T("연도별 백만장자 순유입", "Net millionaire migration by year"), labelLast: true, catText: (i) => `${w.net[i].y}${w.net[i].kind ? ` (${kindOf(w.net[i])})` : ""}`,
+        tipExtra: (i) => [w.net[i].src] }),
+    h("p", { class: "mg-note" }, T("? = 뉴질랜드 수치를 확인하지 못한 해. 2026년 보고서는 나라별 숫자 전망을 내지 않았어요.", "? = no NZ figure found. The 2026 report published no country forecasts.")));
+  box.append(h("div", { class: "mg-caveat" }, h("b", {}, T("⚠️ 읽을 때 주의", "⚠️ Read with care")),
+    h("ul", {},
+      h("li", {}, T("백만장자 숫자는 공식 통계가 아니라 민간 업체(New World Wealth, Henley & Partners의 협력사)의 추정·전망치예요. 방법론에 대한 비판도 있어요. ", "Millionaire figures are private estimates/forecasts (New World Wealth for Henley & Partners), not official statistics, and the method is disputed. "),
+        h("a", { href: safe(w.caveat_url), ...ext }, T("비판 보고서 ↗", "Critique ↗"))),
+      h("li", {}, T("순유입만 공개돼서 '나간 부자 수'를 따로 볼 수는 없어요.", "Only net figures are published, so departures can't be shown separately.")),
+      h("li", {}, T("투자이민 숫자는 INZ 공식 수치지만, 승인 수가 아니라 신청 수예요.", "Investor-visa numbers are official INZ figures, but they are applications, not approvals.")))));
+  const srcs: [string, string][] = [...known.map((x) => [x.url, `${x.y} · ${x.src}`] as [string, string]), [sc.url, sc.src], [a.url, a.src], [a.invest_url, a.invest_src]];
+  box.append(h("details", { class: "mg-more" }, h("summary", {}, T("출처 보기", "Sources")),
+    h("ul", { class: "hz-notes" }, ...srcs.map(([u, t]) => h("li", {}, h("a", { href: safe(u), ...ext }, `${t} ↗`))))));
+  return box;
+}
+
 const KEY = "mg-view";
 export function migrationCard(h: H, d: MigData): HTMLElement {
   let view = "mig";
-  try { view = sessionStorage.getItem(KEY) === "stu" ? "stu" : "mig"; } catch { /* 무시 */ }
+  try { const v = sessionStorage.getItem(KEY); view = v === "stu" || (v === "rich" && d.wealth) ? v : "mig"; } catch { /* 무시 */ }
   const body = h("div", {});
   const tabs = h("div", { class: "mg-tabs", role: "group", "aria-label": T("보기 선택", "View") });
   const draw = () => {
-    body.replaceChildren(view === "stu" ? studentsView(h, d) : migrantsView(h, d));
+    body.replaceChildren(view === "stu" ? studentsView(h, d) : view === "rich" && d.wealth ? wealthView(h, d.wealth) : migrantsView(h, d));
     tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
   };
-  for (const [v, ko, en] of [["mig", "🧳 이민자", "🧳 Migrants"], ["stu", "🎓 유학생", "🎓 Students"]]) {
+  for (const [v, ko, en] of [["mig", "🧳 이민자", "🧳 Migrants"], ["stu", "🎓 유학생", "🎓 Students"], ...(d.wealth ? [["rich", "💰 부자 이동", "💰 Millionaires"]] : [])]) {
     const b = h("button", { type: "button", class: "chip", "data-v": v, "aria-pressed": "false" }, T(ko, en));
     b.onclick = () => { view = v; try { sessionStorage.setItem(KEY, v); } catch { /* 무시 */ } draw(); };
     tabs.append(b);
@@ -298,7 +345,7 @@ export function migrationCard(h: H, d: MigData): HTMLElement {
   draw();
   const net = d.trend.net;
   return h("section", { class: "pw mg", id: "migration", "aria-labelledby": "mg-title" },
-    h("div", { class: "pw-head" }, h("h2", { id: "mg-title" }, T("📈 이민자·유학생 추이", "📈 Migrants & students")),
+    h("div", { class: "pw-head" }, h("h2", { id: "mg-title" }, T("📈 이민자·유학생·부자 이동", "📈 Migrants, students & millionaires")),
       net ? h("span", { class: `mg-pill ${net.state}` }, `${STATE[net.state][0]} ${T("순유입 " + STATE[net.state][1], "Net " + STATE[net.state][2].toLowerCase())}`) : null,
       h("span", { class: "pw-meta" }, T(`Stats NZ ${mLabel(d.latest)}까지 · 매달 갱신`, `Stats NZ to ${mLabel(d.latest)} · monthly`))),
     tabs, body,

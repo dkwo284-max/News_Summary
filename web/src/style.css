@@ -1562,3 +1562,6 @@ small { font-size: max(12px, 80%); }
 .mg-legend { flex-wrap: wrap; gap: 4px 12px; }
 .mg-tip-total { font-weight: 700; } .mg-tip-note { color: var(--muted); font-size: .75rem; }
 .mg-more { margin-top: 10px; } .mg-more summary { cursor: pointer; font-size: .85rem; font-weight: 600; min-height: 32px; display: flex; align-items: center; }
+.mg-caveat { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .8125rem; line-height: 1.55; }
+.mg-caveat ul { margin: 4px 0 0; padding-left: 18px; }
+.mg-tabs { flex-wrap: wrap; }

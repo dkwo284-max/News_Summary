@@ -47,6 +47,28 @@ STUDENTS = [
 STUDENTS_YTD = {"y": 2026, "label": "2026년 1~4월", "label_en": "Jan–Apr 2026", "n": 68780, "yoy": 8.0,
                 "src": "ENZ (2026.5)", "url": "https://www.enz.govt.nz/news-and-research/ed-news/latest-data-shows-continued-growth-in-international-enrolments"}
 
+# 부자(백만장자) 이동: 공식 통계가 없어 민간 추정(New World Wealth·Henley & Partners)과 INZ 투자이민(AIP) 공식 수치를 함께 둔다.
+# 순유입 = 들어온 백만장자 − 나간 백만장자(1년에 6개월 이상 머문 사람, 유동 투자자산 100만 달러 이상). 나라별 '나간 사람' 수는 따로 공개되지 않는다.
+# 뉴질랜드 숫자를 확인한 해만 넣고, 확인 못 한 해는 None.
+WEALTH = {
+    "net": [
+        {"y": 2019, "n": 1400, "kind": "추정", "kind_en": "estimate", "src": "New World Wealth·AfrAsia Bank, Global Wealth Migration Review 2020", "url": "https://issuu.com/newworldwealth/docs/gwmr_2020"},
+        {"y": 2020, "n": None, "kind": "", "kind_en": "", "src": "뉴질랜드 수치 미확인", "url": ""},
+        {"y": 2021, "n": None, "kind": "", "kind_en": "", "src": "뉴질랜드 수치 미확인", "url": ""},
+        {"y": 2022, "n": 800, "kind": "전망", "kind_en": "forecast", "src": "Henley Global Citizens Report 2022", "url": "https://www.henleyglobal.com/newsroom/press-releases/henley-global-citizens-report-june-2022-millionaires-on-the-move"},
+        {"y": 2023, "n": 700, "kind": "전망", "kind_en": "forecast", "src": "Henley Private Wealth Migration Report 2023", "url": "https://www.henleyglobal.com/newsroom/press-releases/henley-private-wealth-migration-report-2023"},
+        {"y": 2024, "n": None, "kind": "", "kind_en": "", "src": "뉴질랜드 수치 미확인", "url": ""},
+        {"y": 2025, "n": 150, "kind": "잠정", "kind_en": "provisional", "src": "Henley Private Wealth Migration Report 2025", "url": "https://www.henleyglobal.com/newsroom/press-releases/henley-private-wealth-migration-report-2025"},
+    ],
+    "score": {"y": 2026, "rank": 2, "score": 75.8, "first": "싱가포르 79.5", "first_en": "Singapore 79.5",
+              "src": "Henley Private Wealth Migration Report 2026", "url": "https://www.henleyglobal.com/newsroom/press-releases/henley-private-wealth-migration-report-2026"},
+    "aip": {"since": "2025-04-01", "asof": "2026-03-16", "apps": 609, "people": 1948,
+            "src": "INZ 투자자 비자(Active Investor Plus) 현황", "url": "https://www.immigration.govt.nz/about-us/media-centre/common-topics/investor-category",
+            "invest_bn": 3.39, "invest_asof": "2026-02", "invest_src": "이민부 장관 발표 (2026.2)",
+            "invest_url": "https://www.national.org.nz/news/20260216-hon-erica-stanford-active-investor-plus-delivers-3-billion"},
+    "caveat_url": "https://taxjustice.net/wp-content/uploads/2025/06/The-millionaire-exodus-myth-A-critical-reconsideration-of-the-Henley-Partners-Private-Wealth-Migration-report-June2025.pdf",
+}
+
 VISA_KEYS = ["work", "student", "residence", "visitor", "citizen", "other"]
 
 
@@ -380,6 +402,7 @@ def build(parsed: dict, release: dict) -> dict:
         "trend": trends,
         "peak_net": {"m": peak["m"], "net": peak.get("net")} if peak else None,
         "students": {"enrol": STUDENTS, "ytd": STUDENTS_YTD},
+        "wealth": WEALTH,
         "notes": [
             "이민자 = 12/16 규칙의 장기 이주자(16개월 중 12개월 이상 머물거나 떠난 사람). 최근 16개월은 잠정치라 다음 발표에서 고쳐질 수 있어요.",
             "비자별 도착은 입국 당시 비자 기준이에요. '유학 비자 도착'은 장기 체류 유학생만 세고, 교육기관 등록 유학생 수(아래)와는 기준이 달라요.",
