@@ -89,7 +89,10 @@ def guess_releases(now: datetime, n: int = 5) -> list[tuple[str, str]]:
 def find_data_links(src: str, page_url: str) -> list[str]:
     """발표 페이지 → CSV/ZIP 내려받기 링크(중복 제거, CSV 먼저)."""
     links = []
-    for href in re.findall(r'href="([^"]+\.(?:csv|zip)(?:\?[^"]*)?)"', src, re.I):
+    src = src.replace("\\/", "/")  # JSON 안에 들어 있는 주소("\/assets\/…")도 찾기
+    found = re.findall(r'href="([^"]+\.(?:csv|zip)(?:\?[^"]*)?)"', src, re.I)
+    found += re.findall(r'((?:https://www\.stats\.govt\.nz)?/assets/[^"\'\s<>]+?\.(?:csv|zip))\b', src, re.I)
+    for href in found:
         u = urljoin(page_url, html.unescape(href))
         if u not in links:
             links.append(u)
@@ -421,6 +424,11 @@ def fetch(raw_dir: Path) -> dict:
                     hrefs = re.findall(r'href=["\']([^"\']+)["\']', r.text)
                     cand = [x for x in hrefs if re.search(r"asset|download|csv|xls|zip|explore|data", x, re.I)]
                     print("  no csv/zip; candidate links:", *cand[:40], sep="\n    ", file=sys.stderr)
+                    print(f"  page {len(r.text)} chars, title={page_title(r.text)!r}, csv-mentions={len(re.findall('csv', r.text, re.I))}", file=sys.stderr)
+                    for mm in list(re.finditer(r"(?i)csv|download", r.text))[:6]:
+                        print("   …" + r.text[max(0, mm.start() - 160):mm.start() + 80].replace("\n", " ") + "…", file=sys.stderr)
+                    if len(r.text) < 3000:
+                        print(r.text[:1500], file=sys.stderr)
                     continue
                 files = []
                 for i, lk in enumerate(links[:6]):
