@@ -188,6 +188,23 @@ def describe(text: str, limit: int = 25) -> str:
     return "columns=" + json.dumps(cols) + "\n" + "\n".join(f"  {c}: {sorted(v)[:limit]}" for c, v in vals.items())
 
 
+def combos(text: str) -> str:
+    """진단: 범주 열 조합별 행 수(나라 열은 '전체/한국/기타'로 묶음)."""
+    from collections import Counter
+    rd = csv.DictReader(io.StringIO(text))
+    cols = [c for c in (rd.fieldnames or []) if c.lower() in ("direction", "citizenship", "visa", "country_of_residence", "sex")]
+    cnt: Counter = Counter()
+    for r in rd:
+        key = []
+        for c in cols:
+            v = r.get(c) or ""
+            if "country" in c.lower():
+                v = "TOTAL" if _is_total(v) else ("KOREA" if re.search("korea, rep", v, re.I) else "other")
+            key.append(v)
+        cnt[tuple(key)] += 1
+    return f"{cols}\n" + "\n".join(f"  {k}: {n}" for k, n in sorted(cnt.items()))
+
+
 def parse_csv(text: str) -> dict | None:
     """Stats NZ 이민 CSV → {'months': {YYYY-MM: {...}}, 'provisional_from': YYYY-MM|None}. 맞는 열이 없으면 None.
 
@@ -454,6 +471,8 @@ def from_raw(raw_dir: Path) -> tuple[dict | None, dict]:
         for n, text in csv_texts(name, (raw_dir / name).read_bytes()):
             p = parse_csv(text)
             print(f"{n}: {'ok ' + str(len(p['months'])) + ' months' if p else 'no match'}", file=sys.stderr)
+            if "citizenship" in text[:300].lower():
+                print(combos(text)[:5000], file=sys.stderr)
             if p is None or not any("arr" in v for v in p["months"].values()):
                 print(describe(text, 60)[:6000], file=sys.stderr)
             parts.append(p)
