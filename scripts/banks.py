@@ -29,7 +29,7 @@ BRANDS = [
     ("ASB", r"\basb\b"),
     ("BNZ", r"\bbnz\b|bank of new zealand"),
     ("Westpac", r"westpac"),
-    ("Kiwibank", r"kiwibank"),
+    ("Kiwibank", r"kiwi ?bank"),
     ("TSB", r"\btsb\b"),
     ("Heartland", r"heartland"),
     ("SBS Bank", r"\bsbs\b|southland building"),

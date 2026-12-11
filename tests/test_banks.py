@@ -4,7 +4,7 @@ from banks import classify, convert
 def test_classify_brands():
     assert classify({"brand": "ANZ"}) == "ANZ"
     assert classify({"name": "Bank of New Zealand"}) == "BNZ"
-    assert classify({"operator": "Kiwibank"}) == "Kiwibank"
+    assert classify({"operator": "Kiwibank"}) == classify({"name": "Kiwi Bank"}) == "Kiwibank"
     assert classify({"name": "The Co-operative Bank"}) == "Co-operative Bank"
     assert classify({"name": "Cash machine"}) == "기타"
 
