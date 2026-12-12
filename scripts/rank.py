@@ -76,9 +76,11 @@ KR_CRITERIA = """한국 독자 기준으로 중요도를 매기세요.
 - 해외(국제) 기사: 전쟁·외교·주요국 선거·무역·세계 금리처럼 한국·뉴질랜드에도 파급이 큰 것은 6~9점, 해외 단순 사건사고·가십은 1~3점.
 - 기술·과학 기사: AI·반도체·빅테크·우주·의학 연구의 큰 진전, 기술 규제·정책은 6~9점, 신제품 홍보·게임·단순 리뷰·코인 시세는 1~3점."""
 
-KR_CATEGORY_RULE = """- category: [KR] 기사 분류 — "politics"(정치: 국회·정당·대통령실·선거·한국 정부의 외교·안보), "economy"(경제: 금리·물가·증시·부동산·기업·고용),
+KR_CATEGORY_RULE = """- category: [KR] 기사 분류 — "politics"(정치: 국회·정당·대통령실·선거·한국 정부의 외교·안보), "economy"(경제: 금리·물가·증시·기업·고용),
+  "realestate"(부동산: 집값·아파트값·전월세·분양·청약·부동산 대책·주택담보대출 규제·주택 공급·재건축·부동산 세금),
   "society"(사회: 사건사고·법원·교육·복지·날씨·노동), "entertainment"(연예·방송·스포츠 스타), "world"(국제: 외국 정부·전쟁·해외 경제·해외 사건),
-  "tech"(기술·과학: AI·반도체·IT 기업·통신·우주·의학 연구). 실린 피드와 상관없이 내용으로 정하세요."""
+  "tech"(기술·과학: AI·반도체·IT 기업·통신·우주·의학 연구). 실린 피드와 상관없이 내용으로 정하세요.
+  한국 주택·부동산 시장이 기사의 중심이면 금리·세금 이야기가 섞여도 "realestate"."""
 
 KIND_RULE = """- kind: 기사 성격 — "incident"(범죄·사고·화재·실종·재난 피해 같은 사건사고 단건), "weather"(날씨·기상 특보·폭염·호우 예보), 그 외 "other".
   치안 대책·범죄 통계 추세·재난 대응 정책은 "other".
@@ -394,7 +396,7 @@ def heuristic_category(a: Article, cfg: dict) -> str:
     return "society"
 
 
-KR_CATEGORIES = ("politics", "economy", "society", "entertainment", "world", "tech")
+KR_CATEGORIES = ("politics", "economy", "realestate", "society", "entertainment", "world", "tech")
 KINDS = ("incident", "weather", "other")
 INCIDENT_KW = ["crash", "killed", "dies", "died", "dead", "death", "police", "arrested", "charged", "stabbing", "shooting", "fire",
                "missing", "assault", "robbery", "burglary", "homicide", "murder", "ram raid", "injured", "collision",
@@ -1337,6 +1339,18 @@ def assemble(by_section: dict[str, list[Article]], cfg: dict, llm=None, now: dat
     return chosen
 
 
+def must_topics(sec: dict) -> list[tuple[str, list[str]]]:
+    """섹션 설정 must: [{topic, keywords}] → [(주제, 키워드)]."""
+    return [(str(t.get("topic", "")), [str(x) for x in t.get("keywords", [])]) for t in sec.get("must") or [] if t.get("keywords")]
+
+
+def _must_hit(a: Article, topic: tuple[str, list[str]]) -> bool:
+    """제목·설명에 필수 주제 키워드가 들어 있는지 (한국어는 부분 문자열, 영어는 단어 단위)."""
+    text = f"{a.title} {a.description}"
+    kws = topic[1]
+    return _kw_hits(text, [k for k in kws if k.isascii()]) or any(k in text for k in kws if not k.isascii())
+
+
 def _min_n(cfg: dict, key: str, default: int) -> int:
     return int(cfg["sections"].get(key, {}).get("min_n", default))
 
@@ -1428,6 +1442,18 @@ def assemble_group(keys: list[str], pools: dict[str, list[Article]], total: int,
         if seen_titles is not None:
             seen_titles.append(a.title)
 
+    # 0) 필수 주제 (섹션 설정 must: [{topic, keywords}]) — 예: 한국 부동산은 '정책 변화'·'가격 동향'을 한 건씩 먼저 싣는다.
+    #    해당 주제 기사가 있으면(중요도 min_score 이상) 주제마다 한 칸을 보장하고, 이미 고른 기사가 그 주제를 다루면 건너뛴다.
+    for k in keys:
+        floor = float(sections[k].get("min_score", floors[0]))
+        for topic in must_topics(sections[k]):
+            if any(_must_hit(a, topic) for a in chosen[k]):
+                continue
+            for relax in (False, True):
+                pool = [a for a in cands[k] if a.score >= floor and _must_hit(a, topic) and ok(a, k, relax)]
+                if pool:
+                    take(max(pool, key=lambda a: (utility(a), a.published or _EPOCH)), k)
+                    break
     # 1) 섹션 최소 칸 (약한 기사로 억지로 채우지 않음)
     for i in range(max(_min_n(cfg, k, min_default) for k in keys)):
         for k in keys:

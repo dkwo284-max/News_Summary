@@ -46,6 +46,7 @@ export interface Section {
 export type SectionKey =
   | "kr_society"
   | "kr_economy"
+  | "kr_realestate" // 한국 부동산: 정책 변화·가격 동향 (2026-12-13~)
   | "kr_entertainment"
   | "kr_politics"
   | "kr_world" // 세계 탭: 국제 (2026-12-08~)

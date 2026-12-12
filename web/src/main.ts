@@ -32,13 +32,14 @@ const TABS: TabDef[] = [
   { id: "leisure", icon: "🏌️", label: "레저", sections: [] },
   { id: "imm", icon: "🛂", label: "이민", sections: ["nz_immigration"] },
   { id: "world", icon: "🌐", label: "세계", sections: ["kr_world", "kr_tech"] },
-  { id: "kr", icon: "🇰🇷", label: "한국", sections: ["kr_society", "kr_economy", "kr_entertainment", "kr_politics"] },
+  { id: "kr", icon: "🇰🇷", label: "한국", sections: ["kr_society", "kr_economy", "kr_realestate", "kr_entertainment", "kr_politics"] },
   { id: "trend", icon: "🔥", label: "트렌드", sections: [] },
 ];
 const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
   { key: "all", label: "전체" },
   { key: "kr_society", label: "사회" },
   { key: "kr_economy", label: "경제" },
+  { key: "kr_realestate", label: "부동산" },
   { key: "kr_entertainment", label: "연예" },
   { key: "kr_politics", label: "정치" },
 ];
@@ -441,7 +442,7 @@ function sectionBlock(key: SectionKey, showHeading: boolean): HTMLElement | null
 function renderChips(tabId: string): HTMLElement | null {
   let chips: Chip[];
   if (tabId === "kr") {
-    chips = KR_CHIPS.filter((c) => c.key !== "kr_politics" || settings.showPolitics);
+    chips = KR_CHIPS.filter((c) => (c.key !== "kr_politics" || settings.showPolitics) && (c.key === "all" || !!brief?.sections[c.key])); // 예전 브리핑엔 부동산 칸 없음
   } else if (tabId === "akl") {
     if (!brief?.sections.akl_life) return null; // 예전 브리핑(오클랜드 단일 섹션)
     chips = AKL_CHIPS;
