@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-12",
- "checked_at": "2026-12-11T14:20:28+00:00",
+ "updated": "2026-12-13",
+ "checked_at": "2026-12-12T14:19:06+00:00",
  "since": "2026-11-29",
  "proc": {
   "smc": {
@@ -10,7 +10,7 @@
    "pct": 80,
    "d50": 121.6,
    "d90": 152.0,
-   "as_of": "2026-12-11"
+   "as_of": "2026-12-12"
   },
   "gl_str": {
    "name": "그린리스트 1단계 (Straight to Residence)",
@@ -19,7 +19,7 @@
    "pct": 80,
    "d50": 66.5,
    "d90": 121.6,
-   "as_of": "2026-12-11"
+   "as_of": "2026-12-12"
   },
   "wtr": {
    "name": "그린리스트 2단계 (Work to Residence)",
@@ -28,7 +28,7 @@
    "pct": 80,
    "d50": 77.0,
    "d90": 121.6,
-   "as_of": "2026-12-11"
+   "as_of": "2026-12-12"
   }
  },
  "gap": {
@@ -371,7 +371,7 @@
   "Welder"
  ],
  "roles_status": "ok",
- "roles_ok_at": "2026-12-12",
+ "roles_ok_at": "2026-12-13",
  "ict_roles": [
   "Analyst Programmer",
   "Chief Information Officer",
@@ -390,53 +390,7 @@
   "Telecommunications Technician"
  ],
  "watch_roles": [],
- "today": [
-  {
-   "kind": "proc",
-   "key": "smc",
-   "name": "SMC 점수제 (6점)",
-   "before": {
-    "p50": "3.5개월",
-    "p90": "5개월"
-   },
-   "after": {
-    "p50": "4개월",
-    "p90": "5개월"
-   },
-   "delta90": 0,
-   "date": "2026-12-12"
-  },
-  {
-   "kind": "proc",
-   "key": "gl_str",
-   "name": "그린리스트 1단계 (Straight to Residence)",
-   "before": {
-    "p50": "10주",
-    "p90": "4개월"
-   },
-   "after": {
-    "p50": "9.5주",
-    "p90": "4개월"
-   },
-   "delta90": 0,
-   "date": "2026-12-12"
-  },
-  {
-   "kind": "proc",
-   "key": "wtr",
-   "name": "그린리스트 2단계 (Work to Residence)",
-   "before": {
-    "p50": "10주",
-    "p90": "3개월"
-   },
-   "after": {
-    "p50": "11주",
-    "p90": "4개월"
-   },
-   "delta90": 30,
-   "date": "2026-12-12"
-  }
- ],
+ "today": [],
  "log": [
   {
    "kind": "proc",
