@@ -7,6 +7,7 @@ import { headerPill, importFromHash, renderEditor, visaCard } from "./visa";
 import { gpSection, loadGP } from "./gpmap";
 import { loadIncidents, safetyAlert, safetySection, placeLabel, vaguePlace } from "./crimemap";
 import { loadTension, worldView } from "./tension";
+import { loadGuides, loadPrepNews, prepGuidesCard } from "./prep";
 import { loadTrends, trendView } from "./trend";
 import { findHits, importWatchFromHash, loadAreas, loadWatch, mentions, neighbourhoodView, renderWatchEditor, type Hit } from "./areas";
 import { isSavedNow, toggleSavedByCode } from "./saved";
@@ -637,7 +638,8 @@ function renderMain(): void {
     if (al) main.append(al);
     main.append(homeView(h, { brief, recent, tabs: TABS, sections: visibleSections, fresh: (it) => !isOld(it, seenIdx), hidden: eduHidden, goTab: selectTab, rerender: renderMain, suburbs: watch.suburbs,
       liveWx: () => (viewingLatest && live?.weather ? live.weather : null),
-      goSafety: () => { chipState.akl = "akl_safety"; selectTab("akl"); } }));
+      goSafety: () => { chipState.akl = "akl_safety"; selectTab("akl"); },
+      goSecurity: () => { chipState.world = "tension"; selectTab("world"); } }));
     const fs = followSection();
     if (fs) main.append(fs);
     if (!recent) { const cur = brief; void recentBriefs().then(() => { if (brief === cur && settings.tab === "home" && !query) renderMain(); }).catch(() => undefined); }
@@ -660,12 +662,7 @@ function renderMain(): void {
     // 안보(세계 군사 긴장도): 예전 브리핑은 이것만, 새 브리핑은 '🛡 안보' 칩에서
     const wchips = renderChips("world");
     if (wchips) main.append(wchips);
-    const slot = h("div", {}, h("p", { class: "muted" }, "세계 군사 긴장도를 불러오는 중…"));
-    main.append(slot);
-    void loadTension().then((t) => {
-      if (!slot.isConnected) return;
-      slot.replaceChildren(t ? worldView(h, t, briefItemsForTension()) : h("p", { class: "muted" }, "아직 긴장도 자료가 없어요. 매일 새벽에 GDELT 뉴스 데이터로 갱신됩니다."));
-    });
+    main.append(...securityBlocks());
     return;
   }
   if (tab.id === "kr" || tab.id === "nz" || tab.id === "akl" || tab.id === "world") {
@@ -772,6 +769,10 @@ function renderMain(): void {
     for (const k of keys) {
       const block = sectionBlock(k, !!chips);
       if (block) main.append(block);
+    }
+    if (tab.id === "world" && sel === "all") {
+      // '전체'에는 국제·기술 기사 아래에 안보(긴장도·각국 대비 지침)도 함께
+      main.append(h("h2", { class: "sec-title world-sec-title" }, "🛡 안보"), ...securityBlocks());
     }
   } else {
     if (tab.id === "imm") {
@@ -1063,6 +1064,18 @@ async function recentBriefs(): Promise<Brief[]> {
 }
 
 const extLink = (url: string, label: string) => h("a", { href: safeUrl(url), target: "_blank", rel: "noopener noreferrer" }, label);
+
+/** 안보 화면: 세계 군사 긴장도(지도·원인·체크리스트) + 각국 비상 대비 지침·뉴스 (따로 받는 파일이라 늦게 채움) */
+function securityBlocks(): HTMLElement[] {
+  const slot = h("div", {}, h("p", { class: "muted" }, "세계 군사 긴장도를 불러오는 중…"));
+  void loadTension().then((t) => {
+    if (!slot.isConnected) return;
+    slot.replaceChildren(t ? worldView(h, t, briefItemsForTension()) : h("p", { class: "muted" }, "아직 긴장도 자료가 없어요. 매일 새벽에 GDELT 뉴스 데이터로 갱신됩니다."));
+  });
+  const pslot = h("div", {});
+  void Promise.all([loadGuides(), loadPrepNews()]).then(([g, n]) => { if (g && pslot.isConnected) pslot.replaceChildren(prepGuidesCard(h, g, n)); });
+  return [slot, pslot];
+}
 
 /** 안보 탭에서 지역과 관련된 오늘 브리핑 기사를 찾을 때 쓸 목록 (한국어 제목·요약·원제목을 한 덩어리 글로) */
 function briefItemsForTension(): { label: string; title: string; text: string; url: string }[] {

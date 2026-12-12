@@ -4,6 +4,7 @@ import { closeSavedView, localSaved, moveLocalToCode, openSavedByCode, removeSav
 import { calendarCard, loadCalendar, seasonGuides } from "./calendar";
 import { canListen, loadPodAudio, startAudio, startListening, type PodAudio, type Track } from "./listen";
 import { loadTension, tensionHomeCard } from "./tension";
+import { loadGuides } from "./prep";
 import { procDays } from "./tracker";
 import type { Brief, Item, SectionKey } from "./types";
 
@@ -17,6 +18,7 @@ export interface HomeCtx {
   fresh: (it: Item) => boolean;
   hidden: (it: Item, key: SectionKey) => boolean;
   goTab: (id: string) => void;
+  goSecurity?: () => void;   // 세계 탭 › 🛡 안보 칩으로
   goSafety: () => void;
   suburbs: string[];
   rerender: () => void;
@@ -246,7 +248,13 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
     const mc = monthlyCard(h, w.monthly);
     if (mc) monSlot.replaceChildren(mc);
   };
-  for (const c of [weatherCard(h, brief, ctx.liveWx), costsCard(h, brief, ctx.recent), pairsCard(h, all)]) if (c) root.append(c);
+  for (const c of [weatherCard(h, brief, ctx.liveWx), costsCard(h, brief, ctx.recent)]) if (c) root.append(c);
+  // 같은 주제, 두 나라: 기사 짝(부동산·안보 먼저) + 각국 비상 대비 지침(한국 vs 뉴질랜드, 따로 받는 파일이라 늦게 채움)
+  const pairSlot = h("div", { class: "home-slot" });
+  const p0 = pairsCard(h, all);
+  if (p0) pairSlot.append(p0);
+  root.append(pairSlot);
+  void loadGuides().then((g) => { const c = g && pairsCard(h, all, g, ctx.goSecurity); if (c && pairSlot.isConnected) pairSlot.replaceChildren(c); });
   const safeSlot = h("div", { class: "home-slot" });
   root.append(monSlot, safeSlot);
   void safetyCard(h, brief, ctx.suburbs, ctx.goSafety).then((c) => { if (c) safeSlot.append(c); }).catch(() => undefined);

@@ -3,6 +3,7 @@
 import { loadIncidents, pinned, placeLabel } from "./crimemap";
 import { km, loadGP } from "./gpmap";
 import type { Brief, Item, SectionKey, WeatherAlert } from "./types";
+import { prepPair, type Guide, type Guides } from "./prep";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 export interface Row { it: Item; key: SectionKey; tab: string }
@@ -241,26 +242,46 @@ export function costsCard(h: H, brief: Brief, recent: Brief[] | null): HTMLEleme
 }
 
 // ── 한국 ↔ 뉴질랜드 같은 주제 ──
-const PAIR_TOPICS = ["금리", "부동산", "주거", "렌트", "물가", "환율", "고용", "임금", "교육", "의료", "이민", "비자", "증시", "기술", "교통", "재난", "날씨", "치안"];
+const PAIR_TOPICS = ["금리", "부동산", "주거", "렌트", "물가", "환율", "고용", "임금", "교육", "의료", "이민", "비자", "증시", "기술", "교통", "재난", "날씨", "치안", "안보"];
+// 태그 말고 섹션·같은 뜻 태그로도 짝을 찾는 주제 (한국 부동산 칸 ↔ 오클랜드 부동산 칸 등)
+const PAIR_EXTRA: Record<string, { tags: string[]; kr?: SectionKey[]; nz?: SectionKey[] }> = {
+  부동산: { tags: ["집값", "주택", "아파트", "전세", "주거"], kr: ["kr_realestate"], nz: ["akl_property"] },
+  안보: { tags: ["국방", "군사", "북한", "전쟁", "안보", "비상 대비", "사이버 공격", "해킹"] },
+};
+const PINNED = ["부동산", "안보"];   // 짝이 있으면 점수와 상관없이 먼저 보여 주는 주제
 export function pairs(rows: Row[]): { topic: string; kr: Item; nz: Item }[] {
   const out: { topic: string; kr: Item; nz: Item }[] = [];
   const used = new Set<string>();
   for (const topic of PAIR_TOPICS) {
-    const has = (x: Row) => x.it.tags.includes(topic) && !x.it.carried_from && !used.has(x.it.id);
-    const best = (pre: (k: string) => boolean) => rows.filter((x) => pre(x.key) && has(x)).sort((x, y) => y.it.importance - x.it.importance)[0];
-    const kr = best((k) => k.startsWith("kr_")), nz = best((k) => !k.startsWith("kr_"));
+    const ex = PAIR_EXTRA[topic];
+    const fit = (x: Row, side: "kr" | "nz") => x.it.tags.includes(topic) || !!ex?.tags.some((t) => x.it.tags.includes(t)) || !!ex?.[side]?.includes(x.key);
+    const has = (x: Row, side: "kr" | "nz") => fit(x, side) && !x.it.carried_from && !used.has(x.it.id);
+    const best = (side: "kr" | "nz") => rows.filter((x) => (side === "kr") === x.key.startsWith("kr_") && x.key !== "kr_world" && x.key !== "kr_tech" && has(x, side))
+      .sort((x, y) => y.it.importance - x.it.importance)[0];
+    const kr = best("kr"), nz = best("nz");
     if (kr && nz) {
       out.push({ topic, kr: kr.it, nz: nz.it });
       used.add(kr.it.id).add(nz.it.id);
     }
   }
-  return out.sort((x, y) => (y.kr.importance + y.nz.importance) - (x.kr.importance + x.nz.importance)).slice(0, 3);
+  const score = (p: { topic: string; kr: Item; nz: Item }) => (PINNED.includes(p.topic) ? 100 : 0) + p.kr.importance + p.nz.importance;
+  return out.sort((x, y) => score(y) - score(x)).slice(0, 4);
 }
-export function pairsCard(h: H, rows: Row[]): HTMLElement | null {
+export function pairsCard(h: H, rows: Row[], guides: Guides | null = null, goSecurity?: () => void): HTMLElement | null {
   const ps = pairs(rows);
-  if (!ps.length) return null;
+  const pg = guides ? prepPair(guides) : null;
+  if (!ps.length && !pg) return null;
   const side = (flag: string, it: Item) => h("div", { class: "pair-side" }, h("span", { class: "pair-flag" }, flag), h("div", {}, h("strong", {}, it.sources[0] ? a(h, it.sources[0].url, it.title_ko) : it.title_ko), h("p", {}, it.summary_ko[0] ?? "")));
-  return card(h, "hm-pair", "🇰🇷↔🇳🇿 같은 주제, 두 나라", ...ps.map((p) => h("div", { class: "pair" }, h("span", { class: "pair-topic" }, p.topic), side("🇰🇷", p.kr), side("🇳🇿", p.nz))));
+  const gSide = (g: Guide) => h("div", { class: "pair-side" }, h("span", { class: "pair-flag" }, g.flag),
+    h("div", {}, h("strong", {}, g.days == null ? "며칠분인지 명시 없음" : `${g.days}일분${g.days_ideal ? ` (가능하면 ${g.days_ideal}일)` : ""} 자급 권고`), h("p", {}, `${g.agency} · 물 ${g.water} · 현금 ${g.cash}`)));
+  const rowsEl = ps.map((p) => h("div", { class: "pair" }, h("span", { class: "pair-topic" }, p.topic), side("🇰🇷", p.kr), side("🇳🇿", p.nz)));
+  if (pg) {
+    const more = goSecurity ? h("button", { type: "button", class: "link-btn" }, `${guides!.countries.length}개국 비교 보기 ›`) : null;
+    if (more && goSecurity) more.addEventListener("click", goSecurity);
+    rowsEl.push(h("div", { class: "pair" }, h("span", { class: "pair-topic" }, "비상 대비"), gSide(pg.kr), gSide(pg.nz)));
+    if (more) rowsEl.push(h("p", { class: "muted" }, "식량·물·현금을 며칠치 준비하라고 하나 — 세계 › 안보 ", more));
+  }
+  return card(h, "hm-pair", "🇰🇷↔🇳🇿 같은 주제, 두 나라", ...rowsEl);
 }
 
 // ── 오늘 치안: 내 동네에서 얼마나 떨어져 있나 ──

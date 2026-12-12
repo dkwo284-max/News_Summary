@@ -1565,3 +1565,31 @@ small { font-size: max(12px, 80%); }
 .mg-caveat { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .8125rem; line-height: 1.55; }
 .mg-caveat ul { margin: 4px 0 0; padding-left: 18px; }
 .mg-tabs { flex-wrap: wrap; }
+
+/* 🧺 각국 비상 대비 지침 (prep.ts) */
+.pg-list { list-style: none; margin: 4px 0 0; padding: 0; }
+.pg-row, .pg-axis { display: grid; grid-template-columns: 5.6em minmax(48px, 1fr) 3.4em 1.3em 2.1em; align-items: center; gap: 5px; width: 100%; }
+.pg-row { padding: 6px 4px; background: none; border: 0; border-bottom: 1px solid var(--line); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-height: 36px; }
+.pg-row:hover, .pg-row[aria-expanded="true"] { background: var(--accent-soft); }
+.pg-row.pg-home .pg-name { font-weight: 700; }
+.pg-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pg-bar { position: relative; display: flex; height: 10px; background: var(--line); border-radius: 0 4px 4px 0; }
+.pg-bar i { display: block; height: 100%; }
+.pg-solid { background: var(--accent); border-radius: 0 4px 4px 0; }
+.pg-bar .pg-ideal { background: var(--accent); opacity: .35; border-left: 2px solid var(--surface); border-radius: 0 4px 4px 0; }
+.pg-bar .pg-solid:has(+ .pg-ideal) { border-radius: 0; }
+.pg-none { font-size: .85em; color: var(--muted); }
+.pg-val { font-size: .85em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pg-n { white-space: nowrap; }
+.pg-cash, .pg-n { font-size: .85em; text-align: center; color: var(--muted); }
+.pg-axis { font-size: .75em; color: var(--muted); height: 1.2em; }
+.pg-ticks { position: relative; grid-column: 2; height: 100%; }
+.pg-ticks i { position: absolute; transform: translateX(-50%); font-style: normal; white-space: nowrap; }
+.pg-ticks i:last-child { transform: translateX(-100%); }
+.pg-detail { padding: 8px 6px 10px; border-bottom: 1px solid var(--line); }
+.pg-facts { margin: 4px 0; padding-left: 1.1em; }
+.pg-legend { font-size: .85em; }
+.pg-key { display: inline-block; width: 14px; height: 8px; border-radius: 2px; vertical-align: middle; }
+.pg-key.pg-ideal { background: var(--accent); opacity: .35; }
+.pg-cashref { font-size: .9em; background: var(--warn-bg); color: var(--warn-text); padding: 8px 10px; border-radius: 10px; }
+.world-sec-title { margin: 18px 0 6px; }
