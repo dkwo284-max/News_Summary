@@ -53,10 +53,10 @@ COUNTRY = [
     ("se", r"스웨덴|Swed(?:en|ish)|\bMSB\b|\bMCF\b|Riksbank"), ("no", r"노르웨이|Norw(?:ay|egian)|\bDSB\b|Norges Bank"),
     ("fi", r"핀란드|Fin(?:land|nish)"), ("dk", r"덴마크|Den(?:mark|ish)|Danes"), ("de", r"독일|German|\bBBK\b|Bundesbank"),
     ("nl", r"네덜란드|Netherlands|Dutch|\bDNB\b"), ("fr", r"프랑스|Fran(?:ce|ç|c)|French|SGDSN"), ("ch", r"스위스|Swi(?:ss|tzerland)"),
-    ("pl", r"폴란드|Pol(?:and|ish)"), ("uk", r"영국|\bUK\b|Brit(?:ain|ish|ons)|\bEngland\b|Be Ready"),
-    ("eu", r"\bEU\b|유럽연합|European (?:Union|Commission)|유럽중앙은행|\bECB\b|Brussels"),
+    ("pl", r"폴란드|Pol(?:and|ish)"), ("uk", r"영국|\bUK\b|Brit(?:ain|ish|ons|s)\b|\bEngland\b|Be Ready|Nationwide|Bank of England"),
+    ("eu", r"\bEU\b|유럽연합|유럽|European (?:Union|Commission|Central Bank)|central banks in Europe|유럽중앙은행|\bECB\b|Brussels"),
     ("jp", r"일본|Japan(?:ese)?"), ("tw", r"대만|타이완|Taiwan(?:ese)?"), ("kr", r"한국|국내|행안부|행정안전부|South Korea|Korean"),
-    ("us", r"미국|\bUS\b|\bU\.S\.|America(?:n|ns)?|FEMA"), ("au", r"호주|Austral(?:ia|ian)"),
+    ("us", r"미국|\bUS\b|\bU\.S\.|America(?:n|ns)?|FEMA"), ("au", r"호주|Austral(?:ia|ian)|Aussies?\b"),
     ("nz", r"뉴질랜드|New Zealand|\bNZ\b|Kiwis|Civil Defence|Get Ready|NEMA"),
 ]
 COUNTRY_RE = [(cid, re.compile(rx)) for cid, rx in COUNTRY]
@@ -100,6 +100,7 @@ def merge(prev: list[dict], new: list[dict], now: datetime) -> list[dict]:
         seen.add(k)
         if x["id"] in old and old[x["id"]].get("title_ko") and not x.get("title_ko"):
             x = {**x, "title_ko": old[x["id"]]["title_ko"]}
+        x = {**x, "c": countries_of(x["title"])}   # 나라 규칙을 고치면 쌓아 둔 기사에도 다시 적용
         out.append(x)
     return out[:MAX_ITEMS]
 
