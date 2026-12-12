@@ -180,6 +180,7 @@ async function loadBrief(date?: string): Promise<void> {
   if (cur) void recentBriefs().then((r) => {
     if (brief !== cur) return;
     seenIdx = buildSeen(cur, r);
+    renderTabs(); // 이민 탭 숫자(새 소식 수)
     if (!query) renderMain();
   }).catch(() => undefined);
 }
@@ -274,8 +275,15 @@ function renderTabs(): void {
       }, h("span", { class: "tab-icon", "aria-hidden": "true" }, t.icon));
       const label = h("span", { class: "tab-label" }, t.label);
       if (t.id === "imm" && brief) {
-        const n = brief.sections.nz_immigration?.items.length ?? 0;
-        if (n) label.append(h("span", { class: "badge", "aria-label": `${n}건` }, String(n)));
+        // 탭 숫자 = 이 탭의 '새 소식' 수 (탭 안 '오늘 한눈에'와 같은 기준: 지난 3일 브리핑·반복 보도·지난 소식 제외).
+        // 지난 브리핑을 받기 전에는 표시하지 않고, 받은 뒤 다시 그린다.
+        if (seenIdx) {
+          const ids = new Set<string>();
+          const n = t.sections.flatMap((k) => (brief!.sections[k]?.items ?? []).filter((it) => !eduHidden(it, k)))
+            .filter((it) => (ids.has(it.id) ? false : (ids.add(it.id), true)))
+            .filter((it) => !isOld(it, seenIdx)).length;
+          if (n) label.append(h("span", { class: "badge", title: `새 소식 ${n}건`, "aria-label": `새 소식 ${n}건` }, String(n)));
+        }
       }
       btn.append(label);
       btn.addEventListener("click", () => selectTab(t.id));
