@@ -2,10 +2,13 @@ name: Trends (search, Netflix, YouTube, box office)
 
 # 트렌드 탭: Google Trends 지금 뜨는 검색어(한국·뉴질랜드), Netflix 국가별 주간 Top 10,
 # (Secrets 에 키가 있으면) YouTube 인기 차트·KOBIS 일별 박스오피스를 받아 web/public/data/trends.json 저장.
-# 하루 두 번(뉴질랜드 오전 6시·오후 6시쯤). AI 는 처음 보는 검색어의 '왜 뜨나' 한 줄에만 1요청(공용 예산 안에서).
+# 하루 두 번(뉴질랜드 오전 6시·오후 6시쯤). AI 는 처음 보는 검색어의 '왜 뜨나' 한 줄에만 1요청.
+# GitHub 예약은 몇 시간 늦거나 빠지는 날이 있어 1시간 반 뒤 예비 예약을 두고(5시간 안에 갱신됐으면 건너뜀),
+# 매일 브리핑(daily.yml, 외부 cron 으로 확실히 실행)이 끝나면 이 작업을 한 번 더 호출한다.
 on:
   schedule:
     - cron: "11 17,5 * * *"
+    - cron: "41 18,6 * * *"   # 예비: 위 예약이 빠졌을 때만 실제로 돎
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,11 +31,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - name: Fresh? (예약 실행만 — 5시간 안에 갱신됐으면 건너뜀)
+        id: fresh
+        if: github.event_name == 'schedule'
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'EOF'
+          import json, datetime as dt
+          try:
+              u = json.load(open('web/public/data/trends.json')).get('updated') or ''
+              age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(u)).total_seconds() / 3600
+          except Exception:
+              age = 99
+          print(f"skip={'true' if age < 5 else 'false'}")
+          EOF
+          cat "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
+        if: steps.fresh.outputs.skip != 'true'
         with: { python-version: "3.12" }
-      - run: pip install -q -r requirements-dev.txt
-      - run: python -m pytest -q tests/test_trends.py
+      - if: steps.fresh.outputs.skip != 'true'
+        run: pip install -q -r requirements-dev.txt
+      - if: steps.fresh.outputs.skip != 'true'
+        run: python -m pytest -q tests/test_trends.py
       - name: Collect
+        if: steps.fresh.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'push' && secrets.GEMINI_API_KEY || '' }}
           AI_PROFILE: test   # Flash-Lite 우선 — 기사 제목에 없는 숫자는 버림
@@ -40,6 +61,7 @@ jobs:
           KOBIS_API_KEY: ${{ secrets.KOBIS_API_KEY }}
         run: python scripts/trends.py
       - name: Commit
+        if: steps.fresh.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -48,5 +70,8 @@ jobs:
           git add web/public/data/trends.json web/public/data/trends-history.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "data: trends"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; git rebase --abort 2>/dev/null; sleep 5; done
+          # AI 사용량 장부(ai-usage.json) 등 커밋하지 않는 변경이 남아 있어도 pull 이 멈추지 않게 --autostash
+          ok=0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep 5; done
+          [ "$ok" = 1 ] || { echo "::error::push failed"; exit 1; }
           gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref=main || echo "deploy dispatch failed (다음 배포 때 반영)"

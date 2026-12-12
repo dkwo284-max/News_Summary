@@ -209,6 +209,18 @@ jobs:
             gh issue create --title "$title" --body "$body"
           fi
 
+  trends-kick:
+    # 트렌드 탭: GitHub 예약이 빠지는 날에도 하루 한 번은 갱신되게, 브리핑이 만들어지면 트렌드 수집을 호출
+    needs: brief
+    if: needs.brief.outputs.generated == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/trends.yml/dispatches" -f ref=main || echo "trends dispatch failed (예약 실행이 갱신함)"
+
   deploy:
     needs: brief
     if: needs.brief.outputs.generated == 'true'
