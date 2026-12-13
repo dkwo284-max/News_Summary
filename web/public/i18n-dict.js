@@ -2340,4 +2340,22 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "🗓 출입국 타임라인": "🗓 Travel timeline",
 "12개월 거주 전": "Before 12 months"
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"💵 전액 현금": "💵 All cash",
+"🏦 대출 받기": "🏦 With a mortgage",
+"예시 $2,000,000": "Example $2,000,000",
+"예금 금리 % (비교용)": "Deposit rate % (for comparison)",
+"예시 — 현금을 예금에 둘 때": "Example — if the cash stayed on deposit",
+"내 돈 매매대금": "Own cash for price",
+"월 상환 없음": "No repayments",
+"매년 드는 돈": "Yearly costs",
+"rates·유지보수(+입력한 보험·관리단비)": "Rates + maintenance (+ insurance/body corp if entered)",
+"💵 전액 현금으로 살 때": "💵 Buying with all cash",
+"⚖️ 같은 집, 전액 현금 vs 대출": "⚖️ Same home: all cash vs mortgage",
+"처음 필요한 현금": "Cash needed up front",
+"첫해 대출 이자": "First-year interest",
+"매년 드는 돈 (첫해)": "Yearly costs (first year)",
+"부대비용에서 대출 등록·은행 수수료는 빠져요.": "Mortgage registration and bank fees drop out of the fees.",
+"대출 쪽은 위 보증금·금리(대출 모드에서 바꿀 수 있음)로 계산한 원리금 균등 상환 대략치예요. 예금 이자는 세금 전이고, 집값 상승·환율은 넣지 않았어요.": "The mortgage column is an approximate equal-instalment calculation using the deposit and rate above (editable in mortgage mode). Deposit interest is before tax; house price growth and FX are not included."
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

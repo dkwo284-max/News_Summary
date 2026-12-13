@@ -21,7 +21,7 @@ const ext = (h: H, url: string, text: string) => h("a", { href: safe(url), targe
 const srcLine = (h: H, src: Src, lead = "출처: ") => h("p", { class: "board-note" }, lead, ...src.flatMap(([u, t], i) => [i ? " · " : "", ext(h, u, t)]));
 const nzd = (n: number) => `$${Math.round(n).toLocaleString("en-NZ")}`;
 const KEY = "daily-brief:buyhome";
-type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput };
+type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput; mode?: "cash" | "loan"; td?: number };
 const load = (): Saved => { try { return { done: {}, doc: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { done: {}, doc: {} }; } };
 const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 무시 */ } };
 
@@ -103,36 +103,80 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
   }
 
   function draw() {
-    const price = st.price ?? 1_000_000, depPct = st.dep ?? 20, ks = st.ks ?? 0, rate = st.rate ?? 5, years = 30;
-    const dep = price * depPct / 100, loan = Math.max(0, price - dep);
-    const lo = allCosts.reduce((a, c) => a + c[1], 0), hi = allCosts.reduce((a, c) => a + c[2], 0), mid = (lo + hi) / 2;
-    const r = rate / 100 / 12, n = years * 12, monthly = loan && r ? (loan * r) / (1 - Math.pow(1 + r, -n)) : loan / n;
-    const cashOwn = Math.max(0, dep - ks) + mid;
-    const fhl = depPct < 20 ? (depPct >= 5 ? "보증금 20% 미만: 은행 예외 한도나 First Home Loan(5%) 대상인지 확인" : "보증금 5% 미만은 일반적으로 어려워요") : "";
+    const DEF_PRICE = 2_000_000;
+    const mode = st.mode ?? "cash", isCash = mode === "cash";
+    const price = st.price ?? DEF_PRICE, depPct = st.dep ?? 20, ks = st.ks ?? 0, rate = st.rate ?? 5, td = st.td ?? 4, years = 30;
+    // 대출 시나리오(비교용으로 항상 계산)
+    const lDep = price * depPct / 100, lLoan = Math.max(0, price - lDep);
+    const r = rate / 100 / 12, n = years * 12, lMonthly = lLoan && r ? (lLoan * r) / (1 - Math.pow(1 + r, -n)) : lLoan / n;
+    const costsFor = (cash: boolean) => allCosts.filter((c) => !(cash && /대출|은행/.test(c[0])));
+    const feeOf = (cash: boolean) => { const cs = costsFor(cash), lo = cs.reduce((a, c) => a + c[1], 0), hi = cs.reduce((a, c) => a + c[2], 0); return { lo, hi, mid: (lo + hi) / 2 }; };
+    const fCash = feeOf(true), fLoan = feeOf(false), fee = isCash ? fCash : fLoan;
+    const dep = isCash ? price : lDep, loan = isCash ? 0 : lLoan, monthly = isCash ? 0 : lMonthly, mid = fee.mid;
+    const total = dep + mid, cashOwn = Math.max(0, dep - ks) + mid;
+    const fhl = !isCash && depPct < 20 ? (depPct >= 5 ? "보증금 20% 미만: 은행 예외 한도나 First Home Loan(5%) 대상인지 확인" : "보증금 5% 미만은 일반적으로 어려워요") : "";
 
-    // ③ 처음에 필요한 현금
-    const inPrice = numInput(h, "bh-price", st.price ?? 1_000_000, "1,000,000", (v) => set({ price: v }));
+    // ③ 처음에 필요한 현금 — 전액 현금 / 대출 전환
+    const seg = h("div", { class: "bh-seg", role: "group", "aria-label": "구매 방식" }, ...(["cash", "loan"] as const).map((k) => {
+      const b = h("button", { type: "button", "aria-pressed": String(mode === k) }, k === "cash" ? "💵 전액 현금" : "🏦 대출 받기");
+      b.addEventListener("click", () => set({ mode: k }));
+      return b;
+    }));
+    const inPrice = numInput(h, "bh-price", price, "2,000,000", (v) => set({ price: v }));
     const inDep = numInput(h, "bh-dep", depPct, "20", (v) => set({ dep: v }));
     const inKs = numInput(h, "bh-ks", st.ks, "0", (v) => set({ ks: v }));
     const inRate = numInput(h, "bh-rate", rate, "5", (v) => set({ rate: v }));
-    const total = dep + mid, segs = [{ k: "KiwiSaver", v: Math.min(ks, dep), c: "ks" }, { k: "내 돈 보증금", v: Math.max(0, dep - ks), c: "dep" }, { k: "부대비용", v: mid, c: "fee" }].filter((x) => x.v > 0);
+    const inTd = numInput(h, "bh-td", td, "4", (v) => set({ td: v }));
+    const segs = [{ k: "KiwiSaver", v: Math.min(ks, dep), c: "ks" }, { k: isCash ? "내 돈 매매대금" : "내 돈 보증금", v: Math.max(0, dep - ks), c: "dep" }, { k: "부대비용", v: mid, c: "fee" }].filter((x) => x.v > 0);
+    const kpi = (label: string, val: string, sub: string) => h("div", {}, h("small", {}, label), h("strong", {}, val), h("small", { class: "muted" }, sub));
+
+    // 현금 vs 대출 비교 (같은 매매가)
+    const y = g.yearly, rates = y.rates_avg * price / y.rates_avg_value, maint = price * y.maint_pct / 100;
+    const base = rates + maint + (st.ins ?? 0) + (st.bc ?? 0);
+    const lInt1 = lLoan * rate / 100, lTotInt = Math.max(0, lMonthly * n - lLoan);
+    const extraCash = price - lDep + (fCash.mid - fLoan.mid); // 현금 매수 때 더 묶이는 돈
+    const cmpRows: [string, string, string][] = [
+      ["처음 필요한 현금", nzd(price + fCash.mid), nzd(lDep + fLoan.mid)],
+      ["대출", "$0", nzd(lLoan)],
+      [`월 상환 (${years}년 원리금)`, "$0", nzd(lMonthly)],
+      ["첫해 대출 이자", "$0", nzd(lInt1)],
+      ["매년 드는 돈 (첫해)", nzd(base), nzd(base + lInt1)],
+      [`${years}년 총 이자`, "$0", nzd(lTotInt)],
+      [`더 묶이는 돈의 예금 이자 (${td}% 예시, 세전)`, `연 ${nzd(extraCash * td / 100)}`, "—"],
+    ];
+    const cmp = h("table", { class: "bh-table bh-cmp" },
+      h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", { class: isCash ? "on" : "" }, "💵 전액 현금"), h("th", { class: isCash ? "" : "on" }, `🏦 대출 (보증금 ${depPct}%, ${rate}%)`))),
+      h("tbody", {}, ...cmpRows.map(([a, c1, c2]) => h("tr", {}, h("th", {}, a), h("td", { class: isCash ? "on" : "" }, c1), h("td", { class: isCash ? "" : "on" }, c2)))));
+    const cashTips = h("ul", { class: "bh-notes" },
+      h("li", {}, "대출 조건(finance) 없이 오퍼할 수 있어 협상·경쟁에서 유리해요. 대신 실사(LIM·건물 검사)는 꼭 조건으로 넣거나 계약 전에 끝내세요."),
+      h("li", {}, "변호사가 자금세탁방지(AML) 확인으로 자금 출처를 자세히 물어요 — 한국에서 보낸 송금 내역·예금·매각 대금 등 돈이 만들어진 경로를 준비."),
+      h("li", {}, "큰돈을 한국에서 보낼 때는 환율 시점과 한국 쪽 해외송금·해외부동산 신고(체크리스트 '구매 후' 단계)를 함께 확인."),
+      h("li", {}, "은행 감정평가는 필수가 아니지만 가격 확인용으로 받아 볼 만해요. 주택 보험도 은행 요구가 없어도 정산일부터 들어 두세요."),
+      h("li", {}, "부대비용에서 대출 등록·은행 수수료는 빠져요."));
+
     calcCard.replaceChildren(
       h("h2", { id: "bh-c" }, "💰 처음에 필요한 현금"),
-      h("div", { class: "bh-form" }, field(h, "bh-price", "매매가 (NZ$)", inPrice), field(h, "bh-dep", "보증금 %", inDep, "보통 20"),
-        field(h, "bh-ks", "KiwiSaver 인출 (NZ$)", inKs, "첫 집이면"), field(h, "bh-rate", "대출 금리 %", inRate, "예시 — 실제 금리로")),
+      seg,
+      h("div", { class: "bh-form" }, field(h, "bh-price", "매매가 (NZ$)", inPrice, "예시 $2,000,000"),
+        ...(isCash ? [field(h, "bh-ks", "KiwiSaver 인출 (NZ$)", inKs, "첫 집이면"), field(h, "bh-td", "예금 금리 % (비교용)", inTd, "예시 — 현금을 예금에 둘 때")]
+          : [field(h, "bh-dep", "보증금 %", inDep, "보통 20"), field(h, "bh-ks", "KiwiSaver 인출 (NZ$)", inKs, "첫 집이면"), field(h, "bh-rate", "대출 금리 %", inRate, "예시 — 실제 금리로")])),
       h("div", { class: "bh-stack", role: "img", "aria-label": segs.map((x) => `${x.k} ${nzd(x.v)}`).join(", ") },
         ...segs.map((x) => h("i", { class: `bh-${x.c}`, style: `flex:${x.v}`, title: `${x.k} ${nzd(x.v)}` }))),
       h("p", { class: "bh-legend" }, ...segs.flatMap((x) => [h("span", {}, h("i", { class: `bh-key bh-${x.c}` }), ` ${x.k} ${nzd(x.v)} `)])),
       h("div", { class: "bh-kpis" },
-        h("div", {}, h("small", {}, "필요한 현금 합계"), h("strong", {}, nzd(total)), h("small", { class: "muted" }, `부대비용 ${nzd(lo)}~${nzd(hi)} 가운데값`)),
-        h("div", {}, h("small", {}, "그중 내 통장에서"), h("strong", {}, nzd(cashOwn)), h("small", { class: "muted" }, "KiwiSaver 제외")),
-        h("div", {}, h("small", {}, "대출"), h("strong", {}, nzd(loan)), h("small", { class: "muted" }, `가계 소득 ${nzd(loan / 6)} 이상이면 DTI 6배 안`)),
-        h("div", {}, h("small", {}, `월 상환 (${years}년 원리금)`), h("strong", {}, nzd(monthly)), h("small", { class: "muted" }, `주당 ${nzd(monthly * 12 / 52)}`))),
+        kpi("필요한 현금 합계", nzd(total), `부대비용 ${nzd(fee.lo)}~${nzd(fee.hi)} 가운데값`),
+        kpi("그중 내 통장에서", nzd(cashOwn), "KiwiSaver 제외"),
+        ...(isCash
+          ? [kpi("대출", "$0", "월 상환 없음"), kpi("매년 드는 돈", nzd(base), "rates·유지보수(+입력한 보험·관리단비)")]
+          : [kpi("대출", nzd(loan), `가계 소득 ${nzd(loan / 6)} 이상이면 DTI 6배 안`), kpi(`월 상환 (${years}년 원리금)`, nzd(monthly), `주당 ${nzd(monthly * 12 / 52)}`)])),
       fhl ? h("p", { class: "bh-warn" }, "⚠️ ", fhl) : "",
+      isCash ? h("div", {}, h("h4", {}, "💵 전액 현금으로 살 때"), cashTips) : "",
+      h("h4", {}, "⚖️ 같은 집, 전액 현금 vs 대출"), cmp,
+      h("p", { class: "board-note" }, "대출 쪽은 위 보증금·금리(대출 모드에서 바꿀 수 있음)로 계산한 원리금 균등 상환 대략치예요. 예금 이자는 세금 전이고, 집값 상승·환율은 넣지 않았어요."),
       srcLine(h, g.costs_src, "부대비용(변호사·LIM·건물 검사·감정평가·은행·이사) 범위: "));
 
     // ④ 매년 드는 돈
-    const y = g.yearly, rates = y.rates_avg * price / y.rates_avg_value, maint = price * y.maint_pct / 100, interest = loan * rate / 100;
+    const interest = loan * rate / 100;
     const inIns = numInput(h, "bh-ins", st.ins, "견적 받아 입력", (v) => set({ ins: v }));
     const inBc = numInput(h, "bh-bc", st.bc, "아파트·타운하우스만", (v) => set({ bc: v }));
     const rows = [
