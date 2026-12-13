@@ -2386,4 +2386,14 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "거주비자 받은 날을 넣어야 가능일을 계산해요": "Enter your residence visa date to calculate the eligible date",
 "출국 기록 기간이 서로 겹쳐요 — 날짜를 확인하세요": "Trip periods overlap — check the dates"
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"📝 OIO 사전 승인 유효기간": "📝 OIO pre-approval validity",
+"사전 승인 받은 날": "Pre-approval date",
+"만료일(마지막 날)": "Expiry (last day)",
+"상태": "Status",
+"✓ OIO 불필요": "✓ No OIO needed",
+"1년": "1 year",
+"1년 안에 집을 사야 해요. 만료 기준이 계약일인지 정산일인지는 승인서 조건을 따르고, 승인서에 적힌 만료일이 있으면 그 날짜가 우선이에요.": "You need to buy within one year. Whether expiry applies to the agreement or settlement date follows your approval's conditions; an expiry date written on the approval takes precedence.",
+"⚠️ 승인일이 거주비자 받은 날보다 빨라요 — 날짜를 확인하세요.": "⚠️ The approval date is before your residence visa date — check the dates."
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

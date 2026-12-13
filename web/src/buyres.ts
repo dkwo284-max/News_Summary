@@ -6,7 +6,7 @@ type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, 
 type Src = [string, string][];
 export interface Residency { rule: string; count_note: string; consent_note: string; visa_note: string; long_days: number; src: Src }
 export interface Trip { out: string; back?: string; move?: boolean }
-export interface ResInput { visa?: string; entry?: string; target?: string; trips: Trip[] }
+export interface ResInput { visa?: string; entry?: string; target?: string; trips: Trip[]; pre?: string }
 
 const DAY = 86400000;
 /** 'YYYY-MM-DD' → UTC 일 번호 */
@@ -154,14 +154,41 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       commit();
     });
     const clr = h("button", { type: "button", class: "br-btn ghost" }, "지우기");
-    clr.addEventListener("click", () => { Object.assign(inp, { visa: undefined, entry: undefined, target: undefined, trips: [] }); commit(); });
+    clr.addEventListener("click", () => { Object.assign(inp, { visa: undefined, entry: undefined, target: undefined, trips: [], pre: undefined }); commit(); });
 
     const head = [h("h2", { id: "bh-r" }, "🛂 OIO 없이 언제 살 수 있나 — 출입국 계산기"), h("p", { class: "muted" }, r.rule)];
     const inputs = [form, h("h4", {}, "✈️ 뉴질랜드 밖에 있던 기간"), trips, h("p", { class: "br-btns" }, add, ex, clr),
       h("p", { class: "board-note" }, "입력한 날짜는 이 기기에만 저장돼요.")];
 
+    /** 📝 OIO 사전 승인 유효기간: 승인일부터 1년 (LINZ 안내) */
+    const preBox = (eFree: number | null): HTMLElement => {
+      const box = h("div", { class: "br-pre" }, h("h4", {}, "📝 OIO 사전 승인 유효기간"),
+        h("div", { class: "bh-form" }, fld("br-pre", "사전 승인 받은 날", dateIn("br-pre", inp.pre, (v) => (inp.pre = v)))));
+      if (!inp.pre) { box.append(h("p", { class: "muted" }, "승인서를 받으면 날짜를 넣어 보세요 — 만료일과 남은 날을 보여 드려요. LINZ 안내: 사전 승인은 1년 유효, 특정 집에 묶이지 않아요.")); return box; }
+      const p0 = dn(inp.pre), exp = yearAfter(p0), last = exp - 1, left = last - todayN, span = exp - p0;
+      const pc = (n: number) => `${Math.max(0, Math.min(100, ((n - p0) / span) * 100)).toFixed(2)}%`;
+      const state = todayN < p0 ? `승인일 전 — ${p0 - todayN}일 뒤부터 유효` : left >= 0 ? `유효 — ${left}일 남음` : `만료됨 (${-left}일 지남) — 다시 신청해야 해요`;
+      const edge = (n: number) => ((n - p0) / span < .1 ? " start" : (n - p0) / span > .9 ? " end" : "");
+      box.append(
+        h("div", { class: "br-pre-kpi" },
+          h("div", {}, h("small", {}, "만료일(마지막 날)"), h("strong", {}, fmtK(last))),
+          h("div", { class: left >= 0 && todayN >= p0 ? "ok" : "no" }, h("small", {}, "상태"), h("strong", {}, state))),
+        h("div", { class: "br-pre-bar", role: "img", "aria-label": `사전 승인 ${fmtK(p0)}부터 ${fmtK(last)}까지, ${state}` },
+          h("i", { style: `width:${pc(Math.min(Math.max(todayN, p0), exp))}` }),
+          todayN >= p0 && todayN <= exp ? h("b", { class: `br-mk${edge(todayN)}`, style: `left:${pc(todayN)}` }, "오늘") : null,
+          eFree != null && eFree > p0 && eFree < exp ? h("b", { class: `br-mk ok${edge(eFree)}`, style: `left:${pc(eFree)}` }, "✓ OIO 불필요") : null),
+        h("div", { class: "bh-tl-lab" }, h("span", {}, fmtK(p0)), h("span", {}, "1년"), h("span", {}, fmtK(last))),
+        h("ul", { class: "bh-notes" },
+          h("li", {}, "1년 안에 집을 사야 해요. 만료 기준이 계약일인지 정산일인지는 승인서 조건을 따르고, 승인서에 적힌 만료일이 있으면 그 날짜가 우선이에요."),
+          eFree != null ? h("li", {}, eFree < exp
+            ? `${fmtK(eFree)}부터는 OIO 동의 없이도 살 수 있는 날이에요(만료 ${exp - eFree}일 전). 그 뒤 계약이면 사전 승인이 필요 없을 수 있으니 변호사와 확인하세요.`
+            : `OIO 없이 살 수 있는 날(${fmtK(eFree)})은 만료 ${eFree - last}일 뒤예요 — 그 사이에 사려면 유효기간 안에 계약해야 해요.`) : "",
+          visaN != null && p0 < visaN ? h("li", {}, "⚠️ 승인일이 거주비자 받은 날보다 빨라요 — 날짜를 확인하세요.") : ""));
+      return box;
+    };
+
     if (!m) {
-      card.replaceChildren(...head, ...inputs, flow(null), srcs());
+      card.replaceChildren(...head, ...inputs, preBox(null), flow(null), srcs());
       return;
     }
     // 입력 점검: 잘못 넣은 날짜는 조용히 무시하지 말고 알려 준다
@@ -282,6 +309,7 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
     card.replaceChildren(...head, ...inputs,
       bad.length ? h("ul", { class: "bh-warn br-bad" }, ...bad.map((b) => h("li", {}, "⚠️ ", b))) : "",
       headline,
+      preBox(eAfter),
       h("p", { class: "bh-big" }, big),
       reasonEl, kpis, why,
       h("h4", {}, "📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족"), chart, both,

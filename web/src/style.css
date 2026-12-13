@@ -1720,3 +1720,11 @@ small { font-size: max(12px, 80%); }
 .bh-route { display: grid; gap: 4px; margin: 4px 0 8px; }
 .bh-route .bh-seg { margin-bottom: 0; justify-self: start; }
 .bh-seq { padding-left: 1.3em; margin: 0; display: grid; gap: 3px; font-size: .9rem; }
+.br-pre { border: 1px solid var(--line); border-radius: 12px; padding: 4px 12px 8px; margin: 8px 0; }
+.br-pre-kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 4px 0 6px; }
+.br-pre-kpi > div { border: 1px solid var(--line); border-radius: 10px; padding: 6px 8px; display: grid; }
+.br-pre-kpi > div.ok { border-color: var(--accent); } .br-pre-kpi > div.no strong { color: var(--warn-text); }
+.br-pre-bar { position: relative; height: 12px; background: var(--line); border-radius: 4px; margin: 24px 0 22px; }
+.br-pre-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.br-pre-bar .br-mk { top: -18px; } .br-pre-bar .br-mk::after { top: 16px; height: 14px; }
+.br-pre-bar .br-mk.ok { top: 18px; } .br-pre-bar .br-mk.ok::after { top: -8px; height: 8px; }
