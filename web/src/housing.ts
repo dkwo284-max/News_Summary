@@ -48,13 +48,18 @@ const svgEl = (tag: string, attrs: Record<string, string | number>) => {
 };
 const sign = (v: number | null | undefined, d = 1) => (v == null ? "–" : `${v > 0 ? "+" : v < 0 ? "−" : ""}${Math.abs(v).toFixed(d)}%`);
 const arrow = (v: number | null | undefined) => (v == null || Math.abs(v) < 0.05 ? "" : v > 0 ? "▲ " : "▼ ");
+/** 상승(+)·하락(−)을 색으로: 빨강 ▲ / 파랑 ▼ (한국 시세표 관례), 0 근처는 회색 */
+const dirCls = (v: number | null | undefined) => (v == null ? "" : Math.abs(v) < 0.05 ? "flat" : v > 0 ? "up" : "dn");
+type Kid = string | Node | null | undefined;
+const chg = (h: H, v: number | null | undefined, d = 1, unit = "%"): HTMLElement =>
+  h("span", { class: `hz-chg ${dirCls(v)}` }, v == null ? "–" : `${arrow(v)}${sign(v, d).replace(/%$/, unit)}`);
 const money = (v: number | null | undefined) => (v == null ? "–" : v >= 1e6 ? `$${(v / 1e6).toFixed(2)}M` : `$${Math.round(v / 1000)}k`);
 const qLabel = (q: string) => q.replace(/^(\d{4})-Q(\d)$/, "$1년 $2분기");
 const ext = (h: H, href: string, label: string) => h("a", { href, target: "_blank", rel: "noopener noreferrer" }, label);
 
 export interface Line { key: string; name: string; cls: string; pts: (number | null)[] }
 /** 같은 단위의 선 1~2개 (축 하나). 가로축 라벨은 연도, 0 또는 기준선, 끝 라벨, 마우스를 올리면 그 시점 값. */
-export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; unit: string; ref?: number; refLabel?: string; fmt?: (v: number) => string; minY?: number; maxY?: number;
+export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; unit: string; ref?: number; refLabel?: string; fmt?: (v: number) => string; minY?: number; maxY?: number; bands?: boolean;
   xTick?: (x: string, i: number) => string | null; xLabel?: (x: string) => string }): HTMLElement {
   // 화면 폭에 맞춰 그려서 휴대폰에서도 글자가 줄어들지 않게
   const W = Math.round(Math.min(640, Math.max(300, (document.querySelector("main")?.clientWidth ?? innerWidth) - 40)));
@@ -71,6 +76,15 @@ export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; 
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
     svg.append(svgEl("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "hz-grid" }));
     const t = svgEl("text", { x: L - 6, y: Y(v) + 4, class: "hz-tick", "text-anchor": "end" }); const av = Math.abs(v); t.textContent = av >= 1e6 ? `${+(v / 1e6).toFixed(1)}M` : av >= 1e4 ? `${Math.round(v / 1000)}k` : `${+v.toFixed(2)}`; svg.append(t);
+  }
+  // 기준선 위(상승)·아래(하락) 배경 구분
+  if (o.bands && o.ref != null) {
+    const yr = Math.max(T, Math.min(Hh - B, Y(o.ref)));
+    svg.append(svgEl("rect", { x: L, y: T, width: W - L - R, height: yr - T, class: "hz-band up" }),
+      svgEl("rect", { x: L, y: yr, width: W - L - R, height: Hh - B - yr, class: "hz-band dn" }));
+    const tu = svgEl("text", { x: L + 4, y: T + 11, class: "hz-band-t up" }); tu.textContent = "▲ 상승";
+    const td = svgEl("text", { x: L + 4, y: Hh - B - 4, class: "hz-band-t dn" }); td.textContent = "▼ 하락";
+    svg.append(tu, td);
   }
   if (o.ref != null) {
     svg.append(svgEl("line", { x1: L, x2: W - R, y1: Y(o.ref), y2: Y(o.ref), class: "hz-ref" }));
@@ -92,13 +106,13 @@ export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; 
     const li = l.pts.map((v, i) => [v, i] as const).filter(([v]) => v != null).pop();
     if (li) {
       svg.append(svgEl("circle", { cx: X(li[1]), cy: Y(li[0]!), r: 4, class: `hz-dot ${l.cls}` }));
-      ends.push({ y: Y(li[0]!), text: fmt(li[0]!), cls: l.cls });   // 이름은 범례에, 끝에는 값만
+      ends.push({ y: Y(li[0]!), text: fmt(li[0]!), cls: o.bands ? dirCls(li[0]) : "" });   // 이름은 범례에, 끝에는 값만
     }
   }
   // 끝 라벨 겹치지 않게
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
-  for (const e of ends) { const t = svgEl("text", { x: W - R + 8, y: e.y + 4, class: "hz-end" }); t.textContent = e.text; svg.append(t); }
+  for (const e of ends) { const t = svgEl("text", { x: W - R + 8, y: e.y + 4, class: `hz-end ${e.cls}` }); t.textContent = e.text; svg.append(t); }
   // 마우스 올리면 세로선 + 값
   const cross = svgEl("line", { y1: T, y2: Hh - B, class: "hz-cross", visibility: "hidden" });
   const hit = svgEl("rect", { x: L, y: T, width: W - L - R, height: Hh - T - B, fill: "transparent" });
@@ -110,7 +124,8 @@ export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; 
     const px = ((ev.clientX - r.left) / r.width) * W;
     const i = Math.max(0, Math.min(x.length - 1, Math.round(((px - L) / (W - L - R)) * (x.length - 1))));
     cross.setAttribute("x1", String(X(i))); cross.setAttribute("x2", String(X(i))); cross.setAttribute("visibility", "visible");
-    tip.replaceChildren(h("b", {}, (o.xLabel ?? qLabel)(x[i])), ...lines.map((l) => h("span", {}, h("i", { class: `hz-key ${l.cls}` }), l.name, ` ${l.pts[i] == null ? "–" : fmt(l.pts[i]!)}`)));
+    tip.replaceChildren(h("b", {}, (o.xLabel ?? qLabel)(x[i])), ...lines.map((l) => h("span", {}, h("i", { class: `hz-key ${l.cls}` }), l.name, " ",
+      o.bands ? h("span", { class: `hz-chg ${dirCls(l.pts[i])}` }, l.pts[i] == null ? "–" : fmt(l.pts[i]!)) : l.pts[i] == null ? "–" : fmt(l.pts[i]!))));
     tip.hidden = false;
     const left = (X(i) / W) * r.width;
     tip.style.left = `${Math.min(Math.max(left + 10, 0), r.width - 150)}px`;
@@ -128,8 +143,10 @@ function niceStep(raw: number): number {
   return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10) * p;
 }
 
-function tile(h: H, label: string, value: string, sub: string, note?: string): HTMLElement {
-  return h("div", { class: "hz-tile" }, h("span", { class: "hz-tl" }, label), h("b", { class: "hz-tv" }, value), h("span", { class: "hz-ts" }, sub), note ? h("span", { class: "hz-tn" }, note) : null);
+function tile(h: H, label: string, value: Kid | Kid[], sub: Kid | Kid[], note?: Kid | Kid[]): HTMLElement {
+  const kids = (x: Kid | Kid[]) => (Array.isArray(x) ? x : [x]).filter((k) => k != null && k !== "") as (string | Node)[];
+  return h("div", { class: "hz-tile" }, h("span", { class: "hz-tl" }, label), h("b", { class: "hz-tv" }, ...kids(value)), h("span", { class: "hz-ts" }, ...kids(sub)),
+    note != null && note !== "" ? h("span", { class: "hz-tn" }, ...kids(note)) : null);
 }
 
 function lagText(s: Housing["sync"]): string {
@@ -149,9 +166,9 @@ function valText(v?: Val): string {
 export function housingSummary(h: H, d: Housing, onMore: () => void): HTMLElement {
   const qv = d.nz?.qv, akl = qv?.auckland, rentA = d.rent?.regions.find((r) => r.name === "Auckland Region");
   const tiles = [
-    akl?.avg ? tile(h, "오클랜드 평균 집값 (QV)", money(akl.avg), `${akl.period ? "최근 3개월" : "분기"} ${arrow(akl.chg_q)}${sign(akl.chg_q)}`, akl.from_peak != null ? `2021년 고점보다 약 ${Math.abs(akl.from_peak)}% 낮음` : undefined) : null,
-    rentA ? tile(h, `오클랜드 주간 렌트 (${+rentA.month.slice(5)}월 신규)`, `$${rentA.median}`, `1년 전보다 ${arrow(rentA.yoy)}${sign(rentA.yoy)}`) : null,
-    d.sync.latest ? tile(h, "호주와 동조 (최근 5년)", d.sync.label, `지금은 뉴질랜드 ${sign(d.sync.latest.nz)} · 호주 ${sign(d.sync.latest.au)}`, `1년 변화율 기준, ${qLabel(d.sync.latest.q)}`) : null,
+    akl?.avg ? tile(h, "오클랜드 평균 집값 (QV)", money(akl.avg), [`${akl.period ? "최근 3개월" : "분기"} `, chg(h, akl.chg_q)], akl.from_peak != null ? `2021년 고점보다 약 ${Math.abs(akl.from_peak)}% 낮음` : undefined) : null,
+    rentA ? tile(h, `오클랜드 주간 렌트 (${+rentA.month.slice(5)}월 신규)`, `$${rentA.median}`, ["1년 전보다 ", chg(h, rentA.yoy)]) : null,
+    d.sync.latest ? tile(h, "호주와 동조 (최근 5년)", d.sync.label, ["지금은 뉴질랜드 ", chg(h, d.sync.latest.nz), " · 호주 ", chg(h, d.sync.latest.au)], `1년 변화율 기준, ${qLabel(d.sync.latest.q)}`) : null,
   ].filter(Boolean) as HTMLElement[];
   const more = h("button", { type: "button", class: "hz-more" }, "집값·전망·신호등·계산기 전체 보기 →");
   more.addEventListener("click", onMore);
@@ -171,12 +188,12 @@ export function housingView(h: H, d: Housing): HTMLElement {
 
   // ① 시장 온도
   const tiles = [
-    qv?.avg != null ? tile(h, `뉴질랜드 평균 집값 (QV ${qv.month ?? ""})`, money(qv.avg), `3개월 ${arrow(qv.chg3m)}${sign(qv.chg3m)}`,
-      nzI ? `지수 고점(${qLabel(nzI.peak_quarter)})보다 ${sign(nzI.from_peak)}, 물가 반영 ${sign(nzI.real_from_peak)}` : undefined) : null,
-    akl?.avg != null ? tile(h, "오클랜드 평균 집값 (QV)", money(akl.avg), `최근 3개월 ${arrow(akl.chg_q)}${sign(akl.chg_q)}${akl.ytd != null ? ` · 올해 ${sign(akl.ytd)}` : ""}`,
+    qv?.avg != null ? tile(h, `뉴질랜드 평균 집값 (QV ${qv.month ?? ""})`, money(qv.avg), ["3개월 ", chg(h, qv.chg3m)],
+      nzI ? [`지수 고점(${qLabel(nzI.peak_quarter)})보다 `, chg(h, nzI.from_peak), ", 물가 반영 ", chg(h, nzI.real_from_peak)] : undefined) : null,
+    akl?.avg != null ? tile(h, "오클랜드 평균 집값 (QV)", money(akl.avg), ["최근 3개월 ", chg(h, akl.chg_q), akl.ytd != null ? " · 올해 " : null, akl.ytd != null ? chg(h, akl.ytd) : null],
       akl.from_peak != null ? `2021년 고점보다 약 ${Math.abs(akl.from_peak)}% 낮음 (QV 감정평가사)` : undefined) : null,
-    rentA ? tile(h, `오클랜드 주간 렌트 (${+rentA.month.slice(5)}월 신규 계약)`, `$${rentA.median}`, `1년 전보다 ${arrow(rentA.yoy)}${sign(rentA.yoy)}`,
-      rentA.lodged_yoy != null ? `새 임대차 건수 ${sign(rentA.lodged_yoy)} (최근 3개월, 1년 전 대비)` : undefined) : null,
+    rentA ? tile(h, `오클랜드 주간 렌트 (${+rentA.month.slice(5)}월 신규 계약)`, `$${rentA.median}`, ["1년 전보다 ", chg(h, rentA.yoy)],
+      rentA.lodged_yoy != null ? ["새 임대차 건수 ", chg(h, rentA.lodged_yoy), " (최근 3개월, 1년 전 대비)"] : undefined) : null,
     ocr ? tile(h, "기준금리 OCR", `${ocr.value.toFixed(2)}%`, ocr.previous != null && ocr.changed ? `${+ocr.changed.slice(5)}월 ${ocr.value > ocr.previous ? "인상" : "인하"} · 이전 ${ocr.previous.toFixed(2)}%` : "",
       rba ? `호주 ${rba.value.toFixed(2)}% · 차이 ${(rba.value - ocr.value).toFixed(2)}%p` : undefined) : null,
   ].filter(Boolean) as HTMLElement[];
@@ -196,11 +213,11 @@ export function housingView(h: H, d: Housing): HTMLElement {
       tile(h, "최근 5년 동조", s.corr_5y != null ? s.corr_5y.toFixed(2) : "–", s.label, "1 = 완전히 같이, 0 = 무관, −1 = 반대"),
       tile(h, "최근 10년 동조", s.corr_10y != null ? s.corr_10y.toFixed(2) : "–", s.corr_10y_real != null ? `물가 반영 기준 ${s.corr_10y_real.toFixed(2)}` : ""),
       tile(h, "앞뒤 관계 (10년)", s.lag_q === 0 ? "동시" : s.lag_q > 0 ? `호주 ${s.lag_q}분기 앞` : `뉴질랜드 ${-s.lag_q}분기 앞`, lagText(s)),
-      s.latest ? tile(h, `지금 (${qLabel(s.latest.q)})`, `${s.latest.gap > 0 ? "+" : ""}${s.latest.gap.toFixed(1)}%p`, `뉴질랜드 ${sign(s.latest.nz)} vs 호주 ${sign(s.latest.au)}`,
+      s.latest ? tile(h, `지금 (${qLabel(s.latest.q)})`, `${s.latest.gap > 0 ? "+" : s.latest.gap < 0 ? "−" : ""}${Math.abs(s.latest.gap).toFixed(1)}%p`, ["뉴질랜드 ", chg(h, s.latest.nz), " vs 호주 ", chg(h, s.latest.au)],
         Math.abs(s.latest.gap) >= 5 ? "평소보다 크게 벌어짐" : "비슷한 흐름") : tile(h, "지금", "–", ""));
     const ab3 = d.au?.abs;
     const newer = s.latest && ab3?.quarter && ab3.mean_change_pct != null && ab3.quarter > s.latest.q
-      ? h("p", { class: "hz-p" }, `더 최근 자료: ${qLabel(ab3.quarter)} 호주 평균 집값 직전 분기보다 ${sign(ab3.mean_change_pct)} (ABS)`) : null;
+      ? h("p", { class: "hz-p" }, `더 최근 자료: ${qLabel(ab3.quarter)} 호주 평균 집값 직전 분기보다 `, chg(h, ab3.mean_change_pct), " (ABS)") : null;
     let mode: "yoy" | "idx" = "yoy";
     const slot = h("div", {});
     const seg = h("div", { class: "chips", role: "group", "aria-label": "그래프 종류" });
@@ -209,7 +226,7 @@ export function housingView(h: H, d: Housing): HTMLElement {
         slot.replaceChildren(lineChart(h, s.series.map((p) => p.q), [
           { key: "nz", name: "뉴질랜드", cls: "s-nz", pts: s.series.map((p) => p.nz) },
           { key: "au", name: "호주", cls: "s-au", pts: s.series.map((p) => p.au) }],
-        { label: "뉴질랜드와 호주 집값 1년 변화율", unit: "%", ref: 0, fmt: (v) => sign(v) }));
+        { label: "뉴질랜드와 호주 집값 1년 변화율", unit: "%", ref: 0, fmt: (v) => sign(v), bands: true }));
       } else if (nzI && auI) {
         const au = new Map(auI.hist);
         const qs = nzI.hist.map(([q]) => q);
@@ -255,8 +272,8 @@ export function housingView(h: H, d: Housing): HTMLElement {
     const rows = d.rent.regions.map((r) => h("tr", {},
       h("th", { scope: "row" }, r.ko),
       h("td", { class: "num" }, `$${r.median}`),
-      h("td", { class: "num" }, `${arrow(r.yoy)}${sign(r.yoy)}`),
-      h("td", { class: "num hz-hide-s" }, sign(r.lodged_yoy, 0)),
+      h("td", { class: "num" }, chg(h, r.yoy)),
+      h("td", { class: "num hz-hide-s" }, chg(h, r.lodged_yoy, 0)),
       h("td", { class: "hz-spark" }, sparkline(r.hist, { w: 96, h: 26, label: `${r.ko} 최근 2년 렌트` }) as unknown as Node)));
     root.append(h("section", { class: "costs" },
       h("div", { class: "board-head" }, h("h2", {}, "🏘 지역별 주간 렌트"), h("span", { class: "board-meta" }, `${d.rent.month} 신규 계약, Tenancy Services`)),
@@ -285,12 +302,13 @@ export function housingView(h: H, d: Housing): HTMLElement {
   if (ab?.cities?.length) {
     root.append(h("section", { class: "costs" },
       h("div", { class: "board-head" }, h("h2", {}, "🏙 호주 주요 도시 집값"), h("span", { class: "board-meta" }, `${ab.quarter ? qLabel(ab.quarter) : ""} ABS`)),
-      ab.mean_price ? h("p", { class: "hz-p" }, `호주 전체 주택 평균 ${money(ab.mean_price)} (직전 분기보다 ${ab.mean_change! > 0 ? "+" : "−"}$${Math.abs(Math.round(ab.mean_change! / 1000))}k)`) : null,
+      ab.mean_price ? h("p", { class: "hz-p" }, `호주 전체 주택 평균 ${money(ab.mean_price)} (직전 분기보다 `,
+        h("span", { class: `hz-chg ${dirCls(ab.mean_change)}` }, `${arrow(ab.mean_change)}${ab.mean_change! > 0 ? "+" : "−"}$${Math.abs(Math.round(ab.mean_change! / 1000))}k`), ")") : null,
       h("div", { class: "hz-tablewrap" }, h("table", { class: "hz-table" },
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "도시"), h("th", { scope: "col", class: "num" }, "단독주택 중간값"), h("th", { scope: "col", class: "num" }, "분기"),
           h("th", { scope: "col", class: "num" }, "1년"), h("th", { scope: "col", class: "num hz-hide-s" }, "아파트 등 1년"))),
         h("tbody", {}, ...ab.cities.map((c) => h("tr", {}, h("th", { scope: "row" }, c.ko), h("td", { class: "num" }, money(c.house)),
-          h("td", { class: "num" }, sign(c.house_qoq)), h("td", { class: "num" }, `${arrow(c.house_yoy)}${sign(c.house_yoy)}`), h("td", { class: "num hz-hide-s" }, sign(c.unit_yoy))))))),
+          h("td", { class: "num" }, chg(h, c.house_qoq)), h("td", { class: "num" }, chg(h, c.house_yoy)), h("td", { class: "num hz-hide-s" }, chg(h, c.unit_yoy))))))),
       h("p", { class: "board-note" }, "거래된 집의 중간값이라 분기마다 어떤 집이 팔렸는지에 따라 흔들려요. 흐름은 1년 변화로 보세요. ", ext(h, ab.url, "ABS ↗"))));
   }
 
@@ -381,8 +399,8 @@ function outlookSection(h: H, d: Housing): HTMLElement | null {
   const f = o.official;
   if (f?.house?.length) {
     const kindLabel: Record<string, string> = { actual: "실적", past: "지난 전망", forecast: "전망" };
-    const rows: [string, Nums | undefined, (v: number) => string][] = [
-      ["집값 1년 변화", f.house, (v) => sign(v)], ["90일 은행 금리", f.bill90, (v) => pct(v)], ["실업률", f.unemp, (v) => pct(v)], ["물가 상승률", f.cpi, (v) => pct(v)]];
+    const rows: [string, Nums | undefined, (v: number) => string | Node][] = [
+      ["집값 1년 변화", f.house, (v) => chg(h, v)], ["90일 은행 금리", f.bill90, (v) => pct(v)], ["실업률", f.unemp, (v) => pct(v)], ["물가 상승률", f.cpi, (v) => pct(v)]];
     box.append(h("h3", { class: "hz-h3" }, "재무부 공식 전망 (6월 말까지 1년)"),
       h("div", { class: "hz-tablewrap" }, h("table", { class: "hz-table hz-fct" },
         h("thead", {}, h("tr", {}, h("th", { scope: "col" }, ""), ...f.years.map((y, i) => h("th", { scope: "col", class: `num k-${f.kinds[i]}` }, `${y}`, h("small", {}, kindLabel[f.kinds[i]] ?? ""))))),

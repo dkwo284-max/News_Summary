@@ -2410,4 +2410,20 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "✓ OIO 없이": "✓ No OIO",
 "불가": "Not yet"
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"지수 고점({n})보다": "From the index peak ({n})",
+", 물가 반영": ", after inflation",
+"물가 반영": "after inflation",
+"· 올해": "· this year",
+"올해": "this year",
+"새 임대차 건수": "New tenancies",
+"(최근 3개월, 1년 전 대비)": "(last 3 months vs a year earlier)",
+"더 최근 자료: {n} 호주 평균 집값 직전 분기보다": "More recent ({n}): Australia's mean dwelling price vs the previous quarter",
+"호주 전체 주택 평균 {n} (직전 분기보다": "Australia mean dwelling price {n} (vs last quarter",
+"지금은 뉴질랜드": "Now NZ",
+"· 호주": "· Australia",
+"vs 호주": "vs Australia",
+"▲ 상승": "▲ Rising",
+"▼ 하락": "▼ Falling"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});
