@@ -110,6 +110,14 @@ def test_parse_qv_cities():
     assert hz.parse_qv_cities("<html>nothing</html>") == []
 
 
+def test_build_keeps_previous_qv_when_blocked():
+    prev = {"nz": {"qv": {"month": "November 2026", "avg": 889796.0, "chg3m": -0.6, "url": "u"}}}
+    d = hz.build({}, prev)
+    assert d["nz"]["qv"]["avg"] == 889796.0 and d["nz"]["qv"]["stale"] is True
+    assert "QV 접속 실패 — 지난 값 유지" in d["warnings"]
+    assert "qv" not in hz.build({}).get("nz", {})
+
+
 def test_validate_requires_core():
     assert hz.validate({}) and not hz.validate({
         "sync": {"series": [1], "corr_5y": 0.5, "corr_10y": 0.4},

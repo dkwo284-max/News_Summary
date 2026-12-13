@@ -398,8 +398,10 @@ def valuation(oecd: dict, c: str) -> dict:
     return out
 
 
-def build(raw: dict) -> dict:
-    """raw: 이름 → 원문(문자열·바이트). 일부가 없어도 나머지로 만든다(warnings 에 기록)."""
+def build(raw: dict, prev: dict | None = None) -> dict:
+    """raw: 이름 → 원문(문자열·바이트). 일부가 없어도 나머지로 만든다(warnings 에 기록).
+    prev: 지난 housing.json — 사이트가 막혀 못 받은 항목은 지난 값을 그대로 둔다(stale 표시)."""
+    prev = prev or {}
     warn: list[str] = []
     out: dict = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
 
@@ -457,6 +459,9 @@ def build(raw: dict) -> dict:
             out.setdefault("nz", {})["qv"] = qv
         else:
             warn.append("QV 페이지 형식이 바뀜 (평균 집값 없음)")
+    if not out.get("nz", {}).get("qv") and prev.get("nz", {}).get("qv"):
+        out.setdefault("nz", {})["qv"] = {**prev["nz"]["qv"], "stale": True}
+        warn.append("QV 접속 실패 — 지난 값 유지")
 
     if raw.get("abs_page"):
         ab = parse_abs_page(raw["abs_page"])
@@ -646,7 +651,11 @@ def add_ai(data: dict, no_ai: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     raw = load_raw(Path(argv[argv.index("--raw") + 1])) if "--raw" in argv else fetch_all()
-    data = build(raw)
+    try:
+        prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
+    except ValueError:
+        prev = None
+    data = build(raw, prev)
     add_ai(data, "--no-ai" in argv or "--raw" in argv)
     errs = validate(data)
     for w in data["warnings"]:

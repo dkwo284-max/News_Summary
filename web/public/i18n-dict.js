@@ -2446,4 +2446,7 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "황가레이": "Whangārei",
 "인버카길": "Invercargill"
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"QV 접속 실패 — 지난 값 유지": "QV unreachable — keeping the previous figures"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});
