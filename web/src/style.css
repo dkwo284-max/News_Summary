@@ -1713,3 +1713,4 @@ small { font-size: max(12px, 80%); }
 .bh-cmp td, .bh-cmp thead th { text-align: right; font-variant-numeric: tabular-nums; }
 .bh-cmp .on { background: var(--accent-soft); font-weight: 700; }
 .bh-cmp td { white-space: nowrap; } .bh-cmp tbody th { font-weight: 600; }
+.br-reason { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; font-size: .9rem; margin: 6px 0; }

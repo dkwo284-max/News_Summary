@@ -233,6 +233,20 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       tile("183일 넘기려면", lack ? `${lack}일 부족` : "✓ 충족", lack && presOn != null ? `계속 머물면 ${presOn - targetN}일 뒤 (${fmtK(presOn)})` : "사려는 날 기준", !lack),
       tile("12개월 거주", c.lived ? "✓ 충족" : livedOn != null ? `${livedOn - targetN}일 더` : "—", c.lived ? "이사로 표시한 기간 없음" : livedOn != null ? `${fmtK(livedOn)}부터` : "", c.lived),
       tile("OIO 없이 사려면", c.ok ? "✓ 지금 가능" : e != null ? `${e - targetN}일 더` : "—", c.ok ? "" : e != null ? `${fmtK(e)}부터 · 앞으로 출국 없다고 가정` : visaN == null ? "거주비자 날짜를 넣어 주세요" : "", c.ok));
+    // 이 날짜가 나온 이유(가장 늦게 풀리는 조건)
+    const reasons: string[] = [];
+    if (!c.ok && e != null) {
+      if (visaN != null && visaN === e) reasons.push(`거주비자 시작일(${fmtK(visaN)})`);
+      if (livedOn === e) {
+        if (yearAfter(m.entry) === e) reasons.push(`처음 입국 ${fmtK(m.entry)} + 12개월`);
+        const mv = inp.trips.find((t) => t.move && t.back && yearAfter(dn(t.back)) === e);
+        if (mv?.back) reasons.push(`재입국 ${fmtK(dn(mv.back))} + 12개월 — '이사' 기간이 12개월 창에서 완전히 빠지는 날`);
+        if (!reasons.length || (reasons.length === 1 && visaN === e)) reasons.push("12개월 동안 '이사'·해외 체류 없이 지낸 첫날");
+      }
+      if (presOn === e) reasons.push(`직전 12개월 체류가 184일이 되는 날`);
+    }
+    const reasonEl = reasons.length ? h("p", { class: "br-reason" }, "📌 이 날짜가 나온 이유: ", h("strong", {}, reasons.join(" · ")),
+      h("span", { class: "muted" }, " — 그날 계약해도 직전 12개월(그 전날까지)이 조건을 채워요. 비행 지연·날짜 착오에 대비해 며칠 여유를 두세요.")) : "";
     const why = lack && presOn != null && presOn - targetN > lack
       ? h("p", { class: "board-note" }, `왜 ${lack}일이 아니라 ${presOn - targetN}일? 하루 더 머물 때마다 12개월 창의 가장 오래된 날도 하나씩 빠져요. 빠지는 날이 뉴질랜드에 있던 날이면 체류일이 늘지 않아요 — 아래 그래프에서 선이 183을 넘는 날이 기준이에요.`)
       : "";
@@ -243,7 +257,7 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
 
     card.replaceChildren(...head, ...inputs,
       h("p", { class: "bh-big" }, big),
-      kpis, why,
+      reasonEl, kpis, why,
       h("h4", {}, "📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족"), chart, both,
       h("h4", {}, "🗓 출입국 타임라인"),
       tl, legend, checks, ...warn, consent,

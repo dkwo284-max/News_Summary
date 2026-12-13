@@ -4,13 +4,16 @@
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 type Src = [string, string][];
 import { residencyCard, type Residency, type ResInput } from "./buyres";
+type PType = "apt" | "town" | "house";
 interface Step { id: string; t: string; when: string; dur: string; what: string; docs: string[]; cost: [string, number, number][]; warn?: string; tips?: string[]; kr?: string[]; src: Src }
 export interface BuyGuide {
   checked: string; note: string;
   glance: { ic: string; t: string; v: string; d: string }[];
   steps: Step[];
   tax: { bright_line_years: number; bl_note: string; intent_note: string; kr_note: string; rental_note: string; src: Src };
-  yearly: { rates_avg: number; rates_avg_value: number; rates_year: string; rates_note: string; rates_src: Src; maint_pct: number; maint_note: string };
+  yearly: { rates_avg: number; rates_avg_value: number; rates_year: string; rates_note: string; rates_src: Src; maint_pct: number; maint_note: string;
+    types?: Record<PType, { label: string; bc: number; bc_range: [number, number]; ins: number; ins_label: string; maint_pct: number; ins_note: string; bc_note: string; maint_note: string }>;
+    types_src?: Src; water_note?: string };
   compare: [string, string, string][];
   costs_src: Src;
   residency?: Residency;
@@ -21,7 +24,7 @@ const ext = (h: H, url: string, text: string) => h("a", { href: safe(url), targe
 const srcLine = (h: H, src: Src, lead = "출처: ") => h("p", { class: "board-note" }, lead, ...src.flatMap(([u, t], i) => [i ? " · " : "", ext(h, u, t)]));
 const nzd = (n: number) => `$${Math.round(n).toLocaleString("en-NZ")}`;
 const KEY = "daily-brief:buyhome";
-type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput; mode?: "cash" | "loan"; td?: number };
+type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput; mode?: "cash" | "loan"; td?: number; ptype?: PType };
 const load = (): Saved => { try { return { done: {}, doc: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { done: {}, doc: {} }; } };
 const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 무시 */ } };
 
@@ -131,8 +134,15 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
     const kpi = (label: string, val: string, sub: string) => h("div", {}, h("small", {}, label), h("strong", {}, val), h("small", { class: "muted" }, sub));
 
     // 현금 vs 대출 비교 (같은 매매가)
-    const y = g.yearly, rates = y.rates_avg * price / y.rates_avg_value, maint = price * y.maint_pct / 100;
-    const base = rates + maint + (st.ins ?? 0) + (st.bc ?? 0);
+    const y = g.yearly, rates = y.rates_avg * price / y.rates_avg_value;
+    // 주택 유형(기본 아파트)별 관리단비·보험·유지보수 — 직접 입력하면 그 값
+    const ptype: PType = st.ptype ?? "apt", TY = y.types?.[ptype];
+    const typeCost = (k: PType, own: boolean) => {
+      const t = y.types?.[k], mp = t?.maint_pct ?? y.maint_pct;
+      return { rates, maint: price * mp / 100, mp, ins: own && st.ins != null ? st.ins : t?.ins ?? 0, bc: own && st.bc != null ? st.bc : t?.bc ?? 0 };
+    };
+    const cur = typeCost(ptype, true);
+    const base = cur.rates + cur.maint + cur.ins + cur.bc;
     const lInt1 = lLoan * rate / 100, lTotInt = Math.max(0, lMonthly * n - lLoan);
     const extraCash = price - lDep + (fCash.mid - fLoan.mid); // 현금 매수 때 더 묶이는 돈
     const cmpRows: [string, string, string][] = [
@@ -167,7 +177,7 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
         kpi("필요한 현금 합계", nzd(total), `부대비용 ${nzd(fee.lo)}~${nzd(fee.hi)} 가운데값`),
         kpi("그중 내 통장에서", nzd(cashOwn), "KiwiSaver 제외"),
         ...(isCash
-          ? [kpi("대출", "$0", "월 상환 없음"), kpi("매년 드는 돈", nzd(base), "rates·유지보수(+입력한 보험·관리단비)")]
+          ? [kpi("대출", "$0", "월 상환 없음"), kpi("매년 드는 돈", nzd(base), `${TY?.label ?? ""} 기준 rates·관리단비·보험·유지보수`)]
           : [kpi("대출", nzd(loan), `가계 소득 ${nzd(loan / 6)} 이상이면 DTI 6배 안`), kpi(`월 상환 (${years}년 원리금)`, nzd(monthly), `주당 ${nzd(monthly * 12 / 52)}`)])),
       fhl ? h("p", { class: "bh-warn" }, "⚠️ ", fhl) : "",
       isCash ? h("div", {}, h("h4", {}, "💵 전액 현금으로 살 때"), cashTips) : "",
@@ -175,26 +185,44 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
       h("p", { class: "board-note" }, "대출 쪽은 위 보증금·금리(대출 모드에서 바꿀 수 있음)로 계산한 원리금 균등 상환 대략치예요. 예금 이자는 세금 전이고, 집값 상승·환율은 넣지 않았어요."),
       srcLine(h, g.costs_src, "부대비용(변호사·LIM·건물 검사·감정평가·은행·이사) 범위: "));
 
-    // ④ 매년 드는 돈
+    // ④ 매년 드는 돈 — 아파트 / 타운하우스 / 단독주택
     const interest = loan * rate / 100;
-    const inIns = numInput(h, "bh-ins", st.ins, "견적 받아 입력", (v) => set({ ins: v }));
-    const inBc = numInput(h, "bh-bc", st.bc, "아파트·타운하우스만", (v) => set({ bc: v }));
+    const tseg = h("div", { class: "bh-seg", role: "group", "aria-label": "주택 유형" }, ...(["apt", "town", "house"] as const).map((k) => {
+      const b = h("button", { type: "button", "aria-pressed": String(ptype === k) }, y.types?.[k]?.label ?? k);
+      b.addEventListener("click", () => set({ ptype: k, ins: undefined, bc: undefined }));
+      return b;
+    }));
+    const inIns = numInput(h, "bh-ins", st.ins, TY ? `${nzd(TY.ins)} (평균)` : "견적 받아 입력", (v) => set({ ins: v }));
+    const inBc = numInput(h, "bh-bc", st.bc, TY ? (TY.bc ? `${nzd(TY.bc)} (어림값)` : "0 (없음)") : "", (v) => set({ bc: v }));
     const rows = [
-      { label: "대출 이자(첫해 대략)", v: interest },
-      { label: `시의회 rates (${y.rates_year} 추정)`, v: rates, note: y.rates_note },
-      { label: "유지보수 (어림셈 1%)", v: maint, note: y.maint_note, dim: true },
-      ...(st.ins ? [{ label: "주택 보험", v: st.ins }] : []),
-      ...(st.bc ? [{ label: "관리단비 (body corp)", v: st.bc }] : []),
+      { label: "대출 이자(첫해)", v: interest },
+      { label: `rates (${y.rates_year})`, v: cur.rates, note: y.rates_note },
+      { label: "관리단비", v: cur.bc, dim: st.bc == null, note: TY?.bc_note },
+      { label: TY?.ins_label ?? "주택 보험", v: cur.ins, dim: st.ins == null, note: TY?.ins_note },
+      { label: `유지보수 ${cur.mp}%`, v: cur.maint, note: TY?.maint_note ?? y.maint_note, dim: true },
     ].filter((x) => x.v > 0);
     const sum = rows.reduce((a, x) => a + x.v, 0);
+    // 같은 매매가로 세 유형 나란히 (기본값 기준)
+    const tkeys = (["apt", "town", "house"] as const).filter((k) => y.types?.[k]);
+    const tc = Object.fromEntries(tkeys.map((k) => [k, typeCost(k, k === ptype)])) as Record<PType, ReturnType<typeof typeCost>>;
+    const trow = (label: string, f: (x: ReturnType<typeof typeCost>) => number) =>
+      h("tr", {}, h("th", {}, label), ...tkeys.map((k) => h("td", { class: k === ptype ? "on" : "" }, nzd(f(tc[k])))));
+    const ttable = tkeys.length ? h("table", { class: "bh-table bh-cmp" },
+      h("thead", {}, h("tr", {}, h("th", {}, ""), ...tkeys.map((k) => h("th", { class: k === ptype ? "on" : "" }, y.types![k].label)))),
+      h("tbody", {}, trow("rates", (x) => x.rates), trow("관리단비", (x) => x.bc), trow("보험", (x) => x.ins), trow("유지보수", (x) => x.maint),
+        trow("합계/년", (x) => x.rates + x.bc + x.ins + x.maint), trow("월", (x) => (x.rates + x.bc + x.ins + x.maint) / 12))) : "";
     yearCard.replaceChildren(
       h("h2", { id: "bh-y" }, "📅 매년 드는 돈 — 세금은 rates 하나"),
-      h("div", { class: "bh-form" }, field(h, "bh-ins", "주택 보험 (NZ$/년)", inIns), field(h, "bh-bc", "관리단비 (NZ$/년)", inBc)),
+      tseg,
+      h("div", { class: "bh-form" }, field(h, "bh-bc", "관리단비 (NZ$/년)", inBc, TY && TY.bc_range[1] ? `보통 ${nzd(TY.bc_range[0])}~${nzd(TY.bc_range[1])}` : "단독주택은 보통 없음"),
+        field(h, "bh-ins", `${TY?.ins_label ?? "주택 보험"} (NZ$/년)`, inIns, "견적 받으면 바꿔 넣기")),
       bars(h, rows),
-      h("p", {}, h("strong", {}, `합계 약 ${nzd(sum)}/년`), h("span", { class: "muted" }, ` · 월 ${nzd(sum / 12)} · 주 ${nzd(sum / 52)}${st.ins ? "" : " · 보험료는 입력하면 더해져요"}`)),
+      h("p", {}, h("strong", {}, `합계 약 ${nzd(sum)}/년`), h("span", { class: "muted" }, ` · 월 ${nzd(sum / 12)} · 주 ${nzd(sum / 52)}`)),
+      TY ? h("ul", { class: "bh-notes" }, h("li", {}, TY.bc_note), h("li", {}, TY.ins_note), h("li", {}, TY.maint_note), y.water_note ? h("li", {}, y.water_note) : "") : "",
+      ttable ? h("h4", {}, `🏠 같은 ${nzd(price)} 집, 유형별 매년 비용 (대출 이자 제외)`) : "", ttable,
       h("div", { class: "bh-none" }, h("small", { class: "muted" }, "뉴질랜드에 없는 세금 "), ...["취득세", "인지세", "중앙정부 재산세", "종부세", "일반 양도세"].map((t) => h("s", {}, t))),
-      h("p", { class: "board-note" }, `rates는 오클랜드 평균 주택(${nzd(y.rates_avg_value)}) ${nzd(y.rates_avg)}/년을 집값에 비례해 늘리고 줄인 대략치예요. ${y.rates_note}`),
-      srcLine(h, y.rates_src));
+      h("p", { class: "board-note" }, `rates(보유세 역할)는 유형과 상관없이 감정가(CV)에 따라 매겨져서, 오클랜드 평균 주택(${nzd(y.rates_avg_value)}) ${nzd(y.rates_avg)}/년을 집값에 비례해 늘리고 줄인 대략치예요. 관리단비·보험·유지보수 기본값은 평균·어림값이라 매물마다 달라요. ${y.rates_note}`),
+      srcLine(h, [...y.rates_src, ...(y.types_src ?? [])]));
 
     // ⑤ 양도세(bright-line) 0원 되는 날
     const startStr = st.start ?? new Date().toISOString().slice(0, 10);

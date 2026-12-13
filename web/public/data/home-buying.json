@@ -384,7 +384,70 @@
    ]
   ],
   "maint_pct": 1,
-  "maint_note": "유지보수는 흔히 쓰는 어림셈(집값의 약 1%/년)이에요 — 공식 수치 아님."
+  "maint_note": "유지보수는 흔히 쓰는 어림셈(집값의 약 1%/년)이에요 — 공식 수치 아님.",
+  "types": {
+   "apt": {
+    "label": "🏢 아파트",
+    "bc": 6000,
+    "bc_range": [
+     4000,
+     8000
+    ],
+    "ins": 727,
+    "ins_label": "내용물 보험",
+    "maint_pct": 0.5,
+    "ins_note": "아파트(유닛 타이틀)는 관리단이 건물 전체를 보험에 들고 그 보험료가 관리단비에 들어가요 — 본인은 내용물(가재도구) 보험. 오클랜드 평균 약 $727/년.",
+    "bc_note": "관리단비는 건물마다 크게 달라요: 보통 $4,000~8,000/년, 수영장·헬스장·엘리베이터가 많으면 $10,000+. 장기 유지보수 계획(LTMP)·특별 부담금(special levy) 이력·관리단 회의록을 꼭 확인.",
+    "maint_note": "외벽·지붕·공용부는 관리단 몫이라 집 안 유지보수만 어림셈 0.5%/년."
+   },
+   "town": {
+    "label": "🏘 타운하우스",
+    "bc": 3000,
+    "bc_range": [
+     0,
+     6000
+    ],
+    "ins": 2773,
+    "ins_label": "주택+내용물 보험",
+    "maint_pct": 1,
+    "ins_note": "프리홀드(단독 소유권)면 건물+내용물 보험을 직접(오클랜드 평균 주택 $2,046 + 내용물 $727). 유닛 타이틀이면 건물 보험은 관리단 몫이라 내용물 보험만.",
+    "bc_note": "관리단비는 소유 형태에 따라 0(프리홀드)~$6,000/년 정도. 기본값 $3,000은 그 사이 어림값 — 매물 정보의 BC levy로 바꿔 넣으세요.",
+    "maint_note": "유지보수 어림셈 1%/년(외벽 일부를 관리단이 맡으면 더 적음)."
+   },
+   "house": {
+    "label": "🏡 단독주택",
+    "bc": 0,
+    "bc_range": [
+     0,
+     0
+    ],
+    "ins": 2773,
+    "ins_label": "주택+내용물 보험",
+    "maint_pct": 1,
+    "ins_note": "건물+내용물 보험 모두 직접(오클랜드 평균 주택 $2,046 + 내용물 $727, 2026 3분기). 집 크기·건축 연도·자연재해 위험에 따라 크게 달라요.",
+    "bc_note": "관리단이 없어 관리단비 0. 대신 지붕·외벽·배수·울타리 수리를 모두 직접.",
+    "maint_note": "유지보수 어림셈 1%/년 — 오래된 집·목조 외벽이면 더 들 수 있어요."
+   }
+  },
+  "types_src": [
+   [
+    "https://www.trademe.co.nz/c/property/article/how-much-are-body-corp-fees",
+    "Trade Me: 관리단비는 얼마?"
+   ],
+   [
+    "https://quashed.co.nz/insurance-index/",
+    "Quashed 보험료 지수(2026 3분기)"
+   ],
+   [
+    "https://www.icnz.org.nz/wp-content/uploads/2026/01/ICNZ-Consumer-Guide-2025-–-Purchasing-home-insurance-in-a-multi-unit-building.pdf",
+    "ICNZ: 공동주택 보험 안내"
+   ],
+   [
+    "https://www.legislation.govt.nz/act/public/2010/22/en/latest/",
+    "Unit Titles Act 2010(s135 건물 보험)"
+   ]
+  ],
+  "water_note": "물·하수 요금은 rates와 별도로 Watercare가 사용량 따라 청구해요."
  },
  "compare": [
   [

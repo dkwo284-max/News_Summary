@@ -2358,4 +2358,22 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "부대비용에서 대출 등록·은행 수수료는 빠져요.": "Mortgage registration and bank fees drop out of the fees.",
 "대출 쪽은 위 보증금·금리(대출 모드에서 바꿀 수 있음)로 계산한 원리금 균등 상환 대략치예요. 예금 이자는 세금 전이고, 집값 상승·환율은 넣지 않았어요.": "The mortgage column is an approximate equal-instalment calculation using the deposit and rate above (editable in mortgage mode). Deposit interest is before tax; house price growth and FX are not included."
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"🏢 아파트": "🏢 Apartment",
+"🏘 타운하우스": "🏘 Townhouse",
+"🏡 단독주택": "🏡 House",
+"관리단비": "Body corp levy",
+"내용물 보험": "Contents insurance",
+"주택+내용물 보험": "House + contents insurance",
+"견적 받으면 바꿔 넣기": "Replace with your quote",
+"단독주택은 보통 없음": "Houses usually have none",
+"관리단비 (NZ$/년)": "Body corp levy (NZ$/yr)",
+"대출 이자(첫해)": "Mortgage interest (first year)",
+"보험": "Insurance",
+"유지보수": "Maintenance",
+"합계/년": "Total/yr",
+"월": "Month",
+"📌 이 날짜가 나온 이유: ": "📌 Why this date: ",
+" — 그날 계약해도 직전 12개월(그 전날까지)이 조건을 채워요. 비행 지연·날짜 착오에 대비해 며칠 여유를 두세요.": " — on that day the previous 12 months (up to the day before) meet the test. Leave a few days' buffer for flight delays or date mix-ups."
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});
