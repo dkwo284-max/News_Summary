@@ -68,9 +68,21 @@ export function firstDay(from: number, pred: (d: number) => boolean): number | n
 }
 
 /** '직전 12개월 체류일'이 날짜에 따라 어떻게 바뀌는지 — 183일 선과 만나는 날이 보이게 */
-function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | null, livedOn: number | null, endLabel = ""): HTMLElement {
-  const x0 = Math.max(m.entry, yearBefore(targetN)), x1 = Math.min(Math.max(endN, targetN + 1), x0 + 366 * 4);
-  const W = 360, H0 = 150, L = 34, R = 10, T = 12, B = 24, iw = W - L - R, ih = H0 - T - B;
+/** 구매 상태: 0 불가 · 1 OIO 승인으로 가능 · 2 OIO 없이 가능 */
+type St = 0 | 1 | 2;
+const ST_LABEL = ["구매 불가", "OIO 승인으로 구매 가능", "OIO 없이 구매 가능"] as const;
+function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | null, livedOn: number | null, endLabel: string,
+  st: (d: number) => St, pre: { a: number; b: number } | null): HTMLElement {
+  const x0 = Math.max(m.entry, yearBefore(targetN)), xe = Math.min(Math.max(endN, targetN + 1), x0 + 366 * 4);
+  // 끝 날짜 뒤로 조금 더 그려서 'OIO 없이 가능' 구간이 보이게 (축 날짜는 끝 날짜에만)
+  const x1 = xe + Math.max(20, Math.round((xe - x0) * 0.14));
+  const W = 360, SH = 14, H0 = 150 + SH + 8, L = 34, R = 10, T = 12, B = 24 + SH + 8, iw = W - L - R, ih = H0 - T - B;
+  // 상태 띠: 날마다 판정해서 같은 상태끼리 묶음
+  const runs: { a: number; b: number; s: St }[] = [];
+  for (let d = x0; d <= x1; d++) {
+    const s = st(d), r = runs[runs.length - 1];
+    if (r && r.s === s) r.b = d; else runs.push({ a: d, b: d, s });
+  }
   const step = Math.max(1, Math.floor((x1 - x0) / 300));
   const pts: [number, number][] = [];
   for (let d = x0; d <= x1; d += step) pts.push([d, presentDays(m, yearBefore(d), d)]);
@@ -80,17 +92,30 @@ function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | 
   const vline = (d: number, cls: string, label: string, anchor: string) =>
     `<line class="${cls}" x1="${X(d).toFixed(1)}" x2="${X(d).toFixed(1)}" y1="${T}" y2="${T + ih}"/><text class="${cls}" x="${X(d).toFixed(1)}" y="${T - 2}" text-anchor="${anchor}">${label}</text>`;
   const anc = (d: number) => (X(d) < L + 30 ? "start" : X(d) > W - R - 30 ? "end" : "middle");
-  const box = h("div", { class: "br-roll" });
-  box.innerHTML = `<svg viewBox="0 0 ${W} ${H0}" role="img" aria-label="날짜별 직전 12개월 체류일 그래프, 183일 선을 넘는 날이 조건 충족">
+  const sy = T + ih + 6, CLS = ["s0", "s1", "s2"], SHORT = ["불가", "OIO 승인으로 가능", "OIO 없이 가능"];
+  const strip = runs.map((r) => {
+    const xa = X(r.a), xb = X(Math.min(r.b + 1, x1)), w = Math.max(1, xb - xa - 1);
+    const lab = w > SHORT[r.s].length * 9 + 6 ? `<text class="st-t ${CLS[r.s]}" x="${(xa + w / 2).toFixed(1)}" y="${sy + SH - 4}" text-anchor="middle">${SHORT[r.s]}</text>` : "";
+    return `<rect class="st ${CLS[r.s]}" x="${xa.toFixed(1)}" y="${sy}" width="${w.toFixed(1)}" height="${SH}" rx="3"><title>${ST_LABEL[r.s]} ${fmtK(r.a)}~${fmtK(r.b)}</title></rect>${lab}`;
+  }).join("");
+  const pa = pre ? Math.max(pre.a, x0) : 0, pb = pre ? Math.min(pre.b + 1, x1, okN != null && okN > pre.a ? okN : Infinity) : 0;
+  const band = pre && pb > pa
+    ? `<rect class="oioband" x="${X(pa).toFixed(1)}" y="${T}" width="${(X(pb) - X(pa)).toFixed(1)}" height="${ih}"/>` +
+      (X(pb) - X(pa) > 70 ? `<text class="oioband-t" x="${((X(pa) + X(pb)) / 2).toFixed(1)}" y="${T + 12}" text-anchor="middle">📝 OIO 승인 기간</text>` : "")
+    : "";
+  const box = h("div", { class: `br-roll${band ? " dim" : ""}` });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H0}" role="img" aria-label="날짜별 구매 가능 상태와 직전 12개월 체류일 그래프. ${runs.map((r) => `${fmtK(r.a)}~${fmtK(r.b)} ${ST_LABEL[r.s]}`).join(", ")}">
     <line class="g" x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}"/><line class="g" x1="${L}" x2="${W - R}" y1="${Y(365)}" y2="${Y(365)}"/>
+    ${band}
     ${livedOn != null && livedOn > targetN ? `<rect class="nolive" x="${X(targetN).toFixed(1)}" y="${T}" width="${(X(Math.min(livedOn, x1)) - X(targetN)).toFixed(1)}" height="${ih}"/><text class="nolive-t" x="${((X(targetN) + X(Math.min(livedOn, x1))) / 2).toFixed(1)}" y="${T + ih - 4}" text-anchor="middle">12개월 거주 전</text>` : ""}
     <line class="thr" x1="${L}" x2="${W - R}" y1="${Y(183)}" y2="${Y(183)}"/>
     <text class="ax" x="${L - 4}" y="${Y(0) + 4}" text-anchor="end">0</text><text class="ax" x="${L - 4}" y="${Y(365) + 4}" text-anchor="end">365</text>
     <text class="thr-t" x="${L - 4}" y="${Y(183) + 4}" text-anchor="end">183</text>
     ${vline(targetN, "tg", "사려는 날", anc(targetN))}
-    ${okN != null && okN !== targetN && okN <= x1 ? vline(okN, "okl", "✓ 가능", anc(okN)) : ""}
+    ${okN != null && okN !== targetN && okN <= x1 ? vline(okN, "okl", pre ? "✓ OIO 없이" : "✓ 가능", anc(okN)) : ""}
     <path class="ln" d="${path}"/>
-    <text class="ax" x="${L}" y="${H0 - 6}">${fmtK(x0)}</text><text class="ax" x="${W - R}" y="${H0 - 6}" text-anchor="end">${fmtK(x1)}${endLabel}</text>
+    ${strip}
+    <text class="ax" x="${L}" y="${H0 - 6}">${fmtK(x0)}</text><text class="ax" x="${X(xe).toFixed(1)}" y="${H0 - 6}" text-anchor="${X(xe) > W - R - 50 ? "end" : "middle"}">${fmtK(xe)}${endLabel}</text>
     <line class="cross" x1="0" x2="0" y1="${T}" y2="${T + ih}" style="display:none"/><circle class="dot" r="4" cx="0" cy="0" style="display:none"/>
     <rect class="hit" x="${L}" y="${T}" width="${iw}" height="${ih}"/></svg><div class="br-tip" hidden></div>`;
   const svg = box.querySelector("svg")!, tip = box.querySelector(".br-tip") as HTMLElement;
@@ -101,7 +126,7 @@ function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | 
     for (const el of [cross]) { el.setAttribute("x1", String(X(d))); el.setAttribute("x2", String(X(d))); el.style.display = ""; }
     dot.setAttribute("cx", String(X(d))); dot.setAttribute("cy", String(Y(v))); dot.style.display = "";
     tip.hidden = false;
-    tip.textContent = `${fmtK(d)} · 직전 12개월 ${v}일${v > 183 ? " ✓" : ` (${184 - v}일 부족)`}`;
+    tip.textContent = `${fmtK(d)} · ${ST_LABEL[st(d)]} · 직전 12개월 ${v}일${v > 183 ? "" : ` (${184 - v}일 부족)`}`;
     const px = (X(d) / W) * r.width;
     tip.style.left = `${Math.min(Math.max(px, 70), r.width - 70)}px`;
   };
@@ -222,13 +247,25 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       return out.length ? out : ["모든 조건이 처음 함께 채워지는 날"];
     };
     const path: "ok" | "oio" | "novisa" = c.ok ? "ok" : c.visa ? "oio" : "novisa";
+    // OIO 사전 승인 구간: 승인일(거주비자 전이면 비자일)부터 만료 전날까지
+    const pre = inp.pre && visaN != null ? { a: Math.max(dn(inp.pre), visaN), b: yearAfter(dn(inp.pre)) - 1 } : null;
+    const preOk = (d: number) => pre != null && d >= pre.a && d <= pre.b;
+    const st = (d: number): St => (check(m, visaN, d, r.long_days).ok ? 2 : preOk(d) ? 1 : 0);
+    const preFrom = pre && pre.b >= pre.a ? pre.a : null;
+    // OIO 없이 가능해지기 전까지만 '승인으로 가능' 구간 (같은 날 이후는 승인 불필요)
+    const preTo = pre ? (eAfter != null ? Math.min(pre.b, eAfter - 1) : pre.b) : null;
 
     // 결과 한 줄
     const big = c.ok
       ? `✅ ${fmtK(targetN)}에는 OIO 동의 없이 살 수 있어요 (직전 12개월 체류 ${c.present}일)`
+      : preOk(targetN)
+        ? `📝 ${fmtK(targetN)}에는 OIO 사전 승인으로 살 수 있어요 (승인 만료 ${fmtK(pre!.b)})${e != null ? ` — OIO 없이는 ${fmtK(e)}부터` : ""}`
       : e != null
         ? `${fmtK(targetN)}에는 아직 — OIO 동의 없이는 ${fmtK(e)}부터 (${e - targetN}일 뒤)`
         : `${fmtK(targetN)}에는 아직 — 지금 입력으로는 8년 안에 조건을 채우는 날이 없어요`;
+    const preMiss = pre && !c.ok && !preOk(targetN)
+      ? targetN < pre.a ? `사전 승인은 ${fmtK(pre.a)}부터라 사려는 날에는 아직 못 써요.` : `사전 승인이 ${fmtK(pre.b)}에 만료돼 사려는 날에는 못 써요.`
+      : "";
 
     // 타임라인: 처음 입국 ~ max(목표, 가능일, 마지막 귀국)+60일
     const lastBack = Math.max(0, ...m.away.filter((x) => x.b !== OPEN).map((x) => x.b + 1));
@@ -243,12 +280,14 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
     const tl = h("div", { class: "br-tl", role: "img", "aria-label": `처음 입국 ${iso(t0)}부터 타임라인. ${big}` },
       h("span", { class: "br-win", style: `left:${pct(w0)};width:calc(${pct(targetN)} - ${pct(w0)})`, title: `직전 12개월 ${iso(w0)} ~ ${iso(targetN - 1)}` }),
       h("i", { class: "br-base" }), ...segs,
+      pre && pre.b >= t0 && pre.a <= t1 ? h("i", { class: "br-oio", style: `left:${pct(pre.a)};width:calc(${pct(Math.min(pre.b, t1) + 1)} - ${pct(pre.a)})`, title: `OIO 사전 승인 ${iso(pre.a)} ~ ${iso(pre.b)}` }) : null,
       visaN != null && visaN >= t0 && visaN <= t1 ? mark(visaN, "visa", "비자") : null,
       mark(targetN, "tgt", "사려는 날"),
       e != null && e !== targetN ? mark(e, "ok", "✓ 가능") : null);
     const legend = h("p", { class: "bh-legend" },
       h("span", {}, h("i", { class: "bh-key br-k-nz" }), " 뉴질랜드 "), h("span", {}, h("i", { class: "bh-key br-k-away" }), " 여행·출장 "),
-      h("span", {}, h("i", { class: "bh-key br-k-move" }), " 이사(거주지 옮김) "), h("span", {}, h("i", { class: "bh-key br-k-win" }), " 사려는 날 직전 12개월"));
+      h("span", {}, h("i", { class: "bh-key br-k-move" }), " 이사(거주지 옮김) "), h("span", {}, h("i", { class: "bh-key br-k-win" }), " 사려는 날 직전 12개월"),
+      pre ? h("span", {}, h("i", { class: "bh-key br-k-oio" }), " OIO 사전 승인 기간") : "");
 
     // 183일 게이지
     const gauge = h("div", { class: "br-gauge", role: "img", "aria-label": `직전 12개월 체류 ${c.present}일, 기준 183일 초과` },
@@ -300,9 +339,19 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
     // 그래프 끝 = 직전 12개월이 전부 뉴질랜드 체류(365일)가 되는 날 (없으면 가능일)
     const full = firstDay(Math.max(targetN, e ?? targetN), (d) => presentDays(m, yearBefore(d), d) >= d - yearBefore(d));
     const endN = Math.max(e ?? targetN, presOn ?? targetN, livedOn ?? targetN, full ?? 0);
-    const chart = rollChart(h, m, targetN, endN, e, livedOn, full != null && full === endN ? " (365일)" : "");
+    const chart = rollChart(h, m, targetN, endN, e, livedOn, full != null && full === endN ? " (365일)" : "", st, pre);
+    const stLegend = h("p", { class: "bh-legend br-st-leg" },
+      h("span", {}, h("i", { class: "bh-key br-k-s0" }), " 구매 불가 "),
+      pre ? h("span", {}, h("i", { class: "bh-key br-k-s1" }), " OIO 승인으로 구매 가능 ") : "",
+      h("span", {}, h("i", { class: "bh-key br-k-s2" }), " OIO 없이 구매 가능 "),
+      pre ? h("span", { class: "muted" }, " · 점선 = 직전 12개월 체류일(OIO 없이 사는 조건)") : "");
 
     const headline = h("div", { class: "br-head" },
+      preFrom != null && preTo != null && preTo >= preFrom
+        ? h("div", { class: "br-head-pre" }, h("small", {}, "📝 OIO 사전 승인으로 구매 가능"),
+          h("strong", {}, `${fmtK(preFrom)} ~ ${fmtK(preTo)}`),
+          h("small", { class: "muted" }, preTo < pre!.b ? `${fmtK(preTo + 1)}부터는 승인 없이도 가능 (승인 만료 ${fmtK(pre!.b)})` : `승인 만료일까지${eAfter != null ? ` — 그 뒤 OIO 없이 가능한 날은 ${fmtK(eAfter)}` : ""}`))
+        : "",
       h("small", {}, `🗓 OIO 없이 살 수 있는 날 — 마지막 재입국(${fmtK(lastRet)}) 이후 가장 빠른 날`),
       h("strong", {}, eAfter != null ? fmtK(eAfter) : visaN == null ? "거주비자 날짜 필요" : "8년 안에 없음"),
       eAfter != null ? h("small", { class: "muted" }, explain(eAfter).join(" · ")) : "");
@@ -310,9 +359,10 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       bad.length ? h("ul", { class: "bh-warn br-bad" }, ...bad.map((b) => h("li", {}, "⚠️ ", b))) : "",
       headline,
       preBox(eAfter),
-      h("p", { class: "bh-big" }, big),
+      h("p", { class: `bh-big${!c.ok && preOk(targetN) ? " pre" : ""}` }, big),
+      preMiss ? h("p", { class: "bh-warn" }, "⚠️ ", preMiss) : "",
       reasonEl, kpis, why,
-      h("h4", {}, "📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족"), chart, both,
+      h("h4", {}, pre ? "📈 날짜별 구매 가능 — 아래 띠: 불가 · OIO 승인으로 가능 · OIO 없이 가능" : "📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족"), chart, stLegend, both,
       h("h4", {}, "🗓 출입국 타임라인"),
       tl, legend, checks, ...warn, consent,
       flow(path),

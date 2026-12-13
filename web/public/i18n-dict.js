@@ -2396,4 +2396,18 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "1년 안에 집을 사야 해요. 만료 기준이 계약일인지 정산일인지는 승인서 조건을 따르고, 승인서에 적힌 만료일이 있으면 그 날짜가 우선이에요.": "You need to buy within one year. Whether expiry applies to the agreement or settlement date follows your approval's conditions; an expiry date written on the approval takes precedence.",
 "⚠️ 승인일이 거주비자 받은 날보다 빨라요 — 날짜를 확인하세요.": "⚠️ The approval date is before your residence visa date — check the dates."
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"📝 OIO 사전 승인으로 구매 가능": "📝 Can buy with OIO pre-approval",
+"📈 날짜별 구매 가능 — 아래 띠: 불가 · OIO 승인으로 가능 · OIO 없이 가능": "📈 Buying status by date — bottom strip: not yet · with OIO approval · without OIO",
+"구매 불가": "Can't buy yet",
+"OIO 승인으로 구매 가능": "Can buy with OIO approval",
+"OIO 없이 구매 가능": "Can buy without OIO",
+"· 점선 = 직전 12개월 체류일(OIO 없이 사는 조건)": "· dashed = days in NZ over the previous 12 months (the no-OIO test)",
+"OIO 사전 승인 기간": "OIO pre-approval period",
+"OIO 승인으로 가능": "With OIO approval",
+"OIO 없이 가능": "Without OIO",
+"📝 OIO 승인 기간": "📝 OIO approval period",
+"✓ OIO 없이": "✓ No OIO",
+"불가": "Not yet"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

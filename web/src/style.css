@@ -1728,3 +1728,21 @@ small { font-size: max(12px, 80%); }
 .br-pre-bar > i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .br-pre-bar .br-mk { top: -18px; } .br-pre-bar .br-mk::after { top: 16px; height: 14px; }
 .br-pre-bar .br-mk.ok { top: 18px; } .br-pre-bar .br-mk.ok::after { top: -8px; height: 8px; }
+/* OIO 사전 승인 반영: 상태 띠 · 승인 구간 · 예전 조건은 흐리게 */
+.br-roll .st.s0 { fill: var(--line); }
+.br-roll .st.s1 { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.br-roll .st.s2 { fill: var(--accent); }
+.br-roll .st-t { font-size: 9px; font-weight: 700; fill: var(--text); pointer-events: none; }
+.br-roll .st-t.s2 { fill: var(--surface); }
+.br-roll .oioband { fill: var(--accent-soft); opacity: .85; }
+.br-roll .oioband-t { fill: var(--accent); font-size: 10px; font-weight: 700; }
+.br-roll.dim .ln { stroke-width: 1.5; stroke-dasharray: 4 3; opacity: .4; }
+.br-roll.dim .thr, .br-roll.dim .thr-t, .br-roll.dim .nolive-t { opacity: .4; }
+.br-roll.dim .nolive { opacity: .07; }
+.br-roll.dim .dot { opacity: .5; }
+.br-k-s0 { background: var(--line); } .br-k-s1 { background: var(--accent-soft); border: 1px solid var(--accent); box-sizing: border-box; } .br-k-s2 { background: var(--accent); }
+.br-oio { position: absolute; top: 26px; height: 7px; background: var(--accent-soft); border: 1px solid var(--accent); border-radius: 3px; box-sizing: border-box; }
+.br-k-oio { background: var(--accent-soft); border: 1px solid var(--accent); box-sizing: border-box; }
+.br-head-pre { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--line); display: flex; flex-direction: column; gap: 2px; }
+.br-head-pre strong { color: var(--accent); }
+.bh-big.pre { color: var(--accent); }
