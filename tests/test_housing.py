@@ -90,6 +90,26 @@ def test_parse_qv_auckland_rise_and_missing():
     assert hz.parse_qv_auckland("<h2>Wellington</h2><p>nothing</p>") is None
 
 
+def _qv_city(name, verb, pct, val, tail=" . This represents"):
+    return (f'"{name.upper()}": {{"name": "{name}", "description": "<p data-block-key=\\"a\\"> {name} has '
+            f'{verb} by {pct}% over the past three month period with the average value now sitting at ${val}{tail}</p>", "overwrite": false, "code": "1"}}')
+
+
+def test_parse_qv_cities():
+    src = "{" + ", ".join([
+        _qv_city("Wellington City", "decreased", "-2.40", "868,123"),
+        _qv_city("Christchurch City", "increased", "1.10", "781,500", " . This represents a 3.2% increase in value from the same time last year."),
+        _qv_city("Dunedin City", "decreased", "0.5", "612,000"),
+        _qv_city("North Shore City", "decreased", "-1.0", "1,427,311"),
+        _qv_city("Hamilton City", "increased", "0.3", "760,000")]) + "}"
+    rows = hz.parse_qv_cities(src)
+    assert [r["ko"] for r in rows] == ["웰링턴", "크라이스트처치", "해밀턴", "더니든"]   # 정해 둔 순서, 오클랜드 옛 구역은 뺌
+    w, c, h_, d = rows
+    assert w["avg"] == 868123 and w["chg3m"] == -2.4 and w["yoy"] is None
+    assert c["chg3m"] == 1.1 and c["yoy"] == 3.2 and d["chg3m"] == -0.5 and h_["chg3m"] == 0.3
+    assert hz.parse_qv_cities("<html>nothing</html>") == []
+
+
 def test_validate_requires_core():
     assert hz.validate({}) and not hz.validate({
         "sync": {"series": [1], "corr_5y": 0.5, "corr_10y": 0.4},

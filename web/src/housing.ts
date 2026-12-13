@@ -17,7 +17,8 @@ export interface Housing {
   updated: string;
   nz?: { index?: Index; valuation?: { income?: Val; rent?: Val };
     qv?: { month?: string; avg?: number; chg3m?: number; summary?: string; report_url?: string; url: string;
-      auckland?: { chg_q?: number; avg?: number; period?: string; ytd?: number; y12?: number; from_peak?: number } } };
+      auckland?: { chg_q?: number; avg?: number; period?: string; ytd?: number; y12?: number; from_peak?: number };
+      cities?: { name: string; ko: string; avg: number; chg3m: number | null; yoy: number | null }[] } };
   au?: { index?: Index; valuation?: { income?: Val; rent?: Val };
     abs?: { period?: string; quarter?: string; mean_price?: number; mean_change?: number; mean_change_pct?: number; cities?: City[]; url: string } };
   sync: { basis: string; corr_5y: number | null; corr_10y: number | null; corr_all: number | null; corr_10y_real: number | null;
@@ -297,21 +298,42 @@ export function housingView(h: H, d: Housing): HTMLElement {
       h("p", { class: "board-note" }, "렌트 대비 집값이 높을수록 사는 것보다 빌리는 쪽이 상대적으로 싸다는 뜻이에요. 나라 사이 수준 비교보다 각 나라의 과거 대비로 보세요.")));
   }
 
-  // ⑥ 호주 도시
+  // ⑥ 주요 도시 집값: 뉴질랜드(QV 월간) · 호주(ABS 분기)
   const ab = d.au?.abs;
-  if (ab?.cities?.length) {
-    root.append(h("section", { class: "costs" },
-      h("div", { class: "board-head" }, h("h2", {}, "🏙 호주 주요 도시 집값"), h("span", { class: "board-meta" }, `${ab.quarter ? qLabel(ab.quarter) : ""} ABS`)),
-      ab.mean_price ? h("p", { class: "hz-p" }, `호주 전체 주택 평균 ${money(ab.mean_price)} (직전 분기보다 `,
-        h("span", { class: `hz-chg ${dirCls(ab.mean_change)}` }, `${arrow(ab.mean_change)}${ab.mean_change! > 0 ? "+" : "−"}$${Math.abs(Math.round(ab.mean_change! / 1000))}k`), ")") : null,
-      h("div", { class: "hz-tablewrap" }, h("table", { class: "hz-table" },
-        h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "도시"), h("th", { scope: "col", class: "num" }, "단독주택 중간값"), h("th", { scope: "col", class: "num" }, "분기"),
-          h("th", { scope: "col", class: "num" }, "1년"), h("th", { scope: "col", class: "num hz-hide-s" }, "아파트 등 1년"))),
-        h("tbody", {}, ...ab.cities.map((c) => h("tr", {}, h("th", { scope: "row" }, c.ko), h("td", { class: "num" }, money(c.house)),
-          h("td", { class: "num" }, chg(h, c.house_qoq)), h("td", { class: "num" }, chg(h, c.house_yoy)), h("td", { class: "num hz-hide-s" }, chg(h, c.unit_yoy))))))),
-      h("p", { class: "board-note" }, "거래된 집의 중간값이라 분기마다 어떤 집이 팔렸는지에 따라 흔들려요. 흐름은 1년 변화로 보세요. ", ext(h, ab.url, "ABS ↗"))));
+  const nzRows: { ko: string; avg: number; c3: number | null; y: number | null; all?: boolean }[] = [];
+  if (qv?.avg != null) nzRows.push({ ko: "뉴질랜드 전체", avg: qv.avg, c3: qv.chg3m ?? null, y: null, all: true });
+  if (akl?.avg != null) nzRows.push({ ko: "오클랜드", avg: akl.avg, c3: akl.chg_q ?? null, y: akl.y12 ?? null });
+  for (const c of qv?.cities ?? []) nzRows.push({ ko: c.ko, avg: c.avg, c3: c.chg3m, y: c.yoy });
+  const bar = (v: number, max: number, cls: string) => ({ class: `num hz-pbar ${cls}`, style: `--w:${Math.round((v / max) * 100)}%` });
+  if (nzRows.length || ab?.cities?.length) {
+    const sec = h("section", { class: "costs" },
+      h("div", { class: "board-head" }, h("h2", {}, "🏙 주요 도시 집값 — 뉴질랜드 · 호주"), h("span", { class: "board-meta" }, [qv?.month ? `QV ${qv.month}` : "", ab?.quarter ? `ABS ${qLabel(ab.quarter)}` : ""].filter(Boolean).join(" · "))));
+    if (nzRows.length) {
+      const maxN = Math.max(...nzRows.map((r) => r.avg)), showY = nzRows.filter((r) => r.y != null).length >= 3;
+      sec.append(h("h3", { class: "hz-h3" }, "🇳🇿 뉴질랜드 (QV 평균 가치, NZ$)"),
+        h("div", { class: "hz-tablewrap" }, h("table", { class: "hz-table" },
+          h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "도시"), h("th", { scope: "col", class: "num" }, "평균 집값"), h("th", { scope: "col", class: "num" }, "3개월"),
+            showY ? h("th", { scope: "col", class: "num" }, "1년") : null)),
+          h("tbody", {}, ...nzRows.map((r) => h("tr", { class: r.all ? "hz-med" : "" }, h("th", { scope: "row" }, r.ko), h("td", bar(r.avg, maxN, "nz"), money(r.avg)),
+            h("td", { class: "num" }, chg(h, r.c3)), showY ? h("td", { class: "num" }, chg(h, r.y)) : null))))),
+        !qv?.cities?.length ? h("p", { class: "board-note" }, "다른 도시 숫자는 다음 QV 갱신 때 함께 들어와요.") : "");
+    }
+    if (ab?.cities?.length) {
+      const maxA = Math.max(...ab.cities.map((c) => c.house));
+      sec.append(h("h3", { class: "hz-h3" }, "🇦🇺 호주 (ABS 거래 중간값, A$)"),
+        ab.mean_price ? h("p", { class: "hz-p" }, `호주 전체 주택 평균 ${money(ab.mean_price)} (직전 분기보다 `,
+          h("span", { class: `hz-chg ${dirCls(ab.mean_change)}` }, `${arrow(ab.mean_change)}${ab.mean_change! > 0 ? "+" : "−"}$${Math.abs(Math.round(ab.mean_change! / 1000))}k`), ")") : "",
+        h("div", { class: "hz-tablewrap" }, h("table", { class: "hz-table" },
+          h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "도시"), h("th", { scope: "col", class: "num" }, "단독주택 중간값"), h("th", { scope: "col", class: "num" }, "분기"),
+            h("th", { scope: "col", class: "num" }, "1년"), h("th", { scope: "col", class: "num hz-hide-s" }, "아파트 등 1년"))),
+          h("tbody", {}, ...ab.cities.map((c) => h("tr", {}, h("th", { scope: "row" }, c.ko), h("td", bar(c.house, maxA, "au"), money(c.house)),
+            h("td", { class: "num" }, chg(h, c.house_qoq)), h("td", { class: "num" }, chg(h, c.house_yoy)), h("td", { class: "num hz-hide-s" }, chg(h, c.unit_yoy))))))));
+    }
+    sec.append(h("p", { class: "board-note" },
+      "뉴질랜드는 모든 집의 감정 평균 가치(QV, 매월), 호주는 그 분기에 팔린 단독주택 중간값(ABS)이라 재는 방식과 통화(NZ$·A$)가 달라요. 나라 사이 금액 비교보다 각 도시의 변화 방향을 보세요. 호주 숫자는 분기마다 어떤 집이 팔렸는지에 따라 흔들리니 1년 변화로 보세요. 막대는 같은 나라 안에서 가장 비싼 도시 대비 길이예요. ",
+      qv?.url ? ext(h, qv.url, "QV ↗") : null, ab?.url ? " · " : "", ab?.url ? ext(h, ab.url, "ABS ↗") : null));
+    root.append(sec);
   }
-
   root.append(h("section", { class: "costs" },
     h("h2", { class: "hz-h3" }, "읽는 법과 출처"),
     h("ul", { class: "hz-notes" }, ...d.notes.map((n) => h("li", {}, n))),

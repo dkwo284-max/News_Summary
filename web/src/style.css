@@ -1757,3 +1757,6 @@ small { font-size: max(12px, 80%); }
 .hz-end.up { fill: var(--hz-up); font-weight: 700; } .hz-end.dn { fill: var(--hz-dn); font-weight: 700; }
 .hz-dir.hzd-up { color: var(--hz-up); font-weight: 700; } .hz-dir.hzd-down { color: var(--hz-dn); font-weight: 700; }
 .hz-table td .hz-chg { font-weight: 600; }
+/* 도시 집값: 같은 나라 안 최고가 대비 막대 */
+.hz-pbar { background-image: linear-gradient(to right, var(--hz-bar) var(--w), transparent var(--w)); background-repeat: no-repeat; background-size: 100% 6px; background-position: left bottom 3px; }
+.hz-pbar.nz { --hz-bar: color-mix(in srgb, var(--hz-nz) 45%, transparent); } .hz-pbar.au { --hz-bar: color-mix(in srgb, var(--hz-au) 45%, transparent); }

@@ -2426,4 +2426,24 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "▲ 상승": "▲ Rising",
 "▼ 하락": "▼ Falling"
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"🏙 주요 도시 집값 — 뉴질랜드 · 호주": "🏙 Major city house prices — NZ · Australia",
+"🇳🇿 뉴질랜드 (QV 평균 가치, NZ$)": "🇳🇿 New Zealand (QV average value, NZ$)",
+"🇦🇺 호주 (ABS 거래 중간값, A$)": "🇦🇺 Australia (ABS median sale price, A$)",
+"뉴질랜드 전체": "All NZ",
+"3개월": "3 months",
+"다른 도시 숫자는 다음 QV 갱신 때 함께 들어와요.": "Other cities arrive with the next QV update.",
+"뉴질랜드는 모든 집의 감정 평균 가치(QV, 매월), 호주는 그 분기에 팔린 단독주택 중간값(ABS)이라 재는 방식과 통화(NZ$·A$)가 달라요. 나라 사이 금액 비교보다 각 도시의 변화 방향을 보세요. 호주 숫자는 분기마다 어떤 집이 팔렸는지에 따라 흔들리니 1년 변화로 보세요. 막대는 같은 나라 안에서 가장 비싼 도시 대비 길이예요.": "NZ figures are QV's average assessed value of all homes (monthly); Australia's are ABS median prices of houses sold that quarter — different methods and currencies (NZ$ vs A$). Compare each city's direction rather than amounts across countries. Australian quarterly figures swing with which homes sold, so watch the 1-year change. Bars show length relative to the priciest city in the same country.",
+"QV 페이지에서 도시별 집값을 찾지 못함": "City prices not found on the QV page",
+"크라이스트처치": "Christchurch",
+"해밀턴": "Hamilton",
+"타우랑가": "Tauranga",
+"더니든": "Dunedin",
+"퀸스타운": "Queenstown",
+"로어헛": "Lower Hutt",
+"파머스턴노스": "Palmerston North",
+"네이피어": "Napier",
+"황가레이": "Whangārei",
+"인버카길": "Invercargill"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

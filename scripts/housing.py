@@ -180,6 +180,44 @@ def parse_qv_page(src: str) -> dict:
 VERB_DOWN = r"(?:reduced|decreased|fell|dropped|declined|eased|slipped)"
 VERB_UP = r"(?:increased|rose|grew|lifted|climbed)"
 
+# QV 가격지수 페이지에 들어 있는 지역별 설명(JSON)에서 주요 도시만 — (QV 이름, 한국어)
+QV_CITIES = [
+    ("Wellington City", "웰링턴"), ("Christchurch City", "크라이스트처치"), ("Hamilton City", "해밀턴"),
+    ("Tauranga City", "타우랑가"), ("Dunedin City", "더니든"), ("Queenstown-Lakes District", "퀸스타운"),
+    ("Lower Hutt City", "로어헛"), ("Palmerston North City", "파머스턴노스"), ("Napier City", "네이피어"),
+    ("Nelson City", "넬슨"), ("Whangarei District", "황가레이"), ("Invercargill City", "인버카길"),
+]
+_norm = lambda x: re.sub(r"[^a-z]", "", x.lower())  # noqa: E731
+
+
+def parse_qv_cities(src: str) -> list[dict]:
+    """QV 페이지의 지역 설명 문장에서 주요 도시 평균 가치·3개월 변화(·1년 변화)를 뽑는다.
+    설명은 'X has decreased by -2.40% over the past three month period with the average value now sitting at $…' 꼴."""
+    t = src.encode().decode("unicode_escape", "ignore")
+    found: dict[str, dict] = {}
+    for m in re.finditer(r'"[A-Z][A-Z .\'-]+": \{"name": "([^"]+)", "description": "(.*?)", "overwrite"', t, re.S):
+        desc = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", m.group(2)))
+        v = re.search(r"average value now sitting at \$\s?([\d,]+)", desc)
+        if not v:
+            continue
+        row: dict = {"name": m.group(1), "avg": int(v.group(1).replace(",", "")), "chg3m": None, "yoy": None}
+        c = re.search(rf"({VERB_DOWN}|{VERB_UP}|changed|moved) by (-|−)?\s?([\d.]+)% over the (?:past|last) (?:three|3)[- ]month", desc)
+        if c:
+            neg = bool(c.group(2)) or bool(re.fullmatch(VERB_DOWN, c.group(1)))
+            row["chg3m"] = round(-float(c.group(3)) if neg else float(c.group(3)), 1)
+        y = re.search(rf"(-|−)?([\d.]+)% ({VERB_DOWN}|{VERB_UP}|decrease|increase|change)[^.]{{0,60}}(?:same time last year|past year|12 months|annual)", desc)
+        if y:
+            neg = bool(y.group(1)) or y.group(3) == "decrease" or bool(re.fullmatch(VERB_DOWN, y.group(3)))
+            row["yoy"] = round(-float(y.group(2)) if neg else float(y.group(2)), 1)
+        found[_norm(m.group(1))] = row
+    out = []
+    for name, ko in QV_CITIES:
+        r = found.get(_norm(name))
+        if r:
+            out.append({**r, "ko": ko})
+    return out
+
+
 
 def parse_qv_auckland(src: str) -> dict | None:
     """QV 월간 보고서의 오클랜드 단락에서 평균 집값·분기 변화·올해 들어 변화만 뽑는다 (못 찾으면 None)."""
@@ -409,6 +447,11 @@ def build(raw: dict) -> dict:
                 qv["auckland"] = akl
             else:
                 warn.append("QV 보고서에서 오클랜드 숫자를 찾지 못함")
+        cities = parse_qv_cities(raw["qv"])
+        if len(cities) >= 3:
+            qv["cities"] = cities
+        else:
+            warn.append("QV 페이지에서 도시별 집값을 찾지 못함")
         qv["url"] = URL["qv"]
         if qv.get("avg"):
             out.setdefault("nz", {})["qv"] = qv
