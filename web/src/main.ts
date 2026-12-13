@@ -48,7 +48,7 @@ const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
 // ── 상태 ──────────────────────────────────────────────────
 const settings: Settings = loadSettings();
 let brief: Brief | null = null;
-type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing";
+type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy";
 type Chip = { key: ChipKey; label: string };
 const NZ_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -57,6 +57,7 @@ const NZ_CHIPS: Chip[] = [
   { key: "nz_economy", label: "경제" },
   { key: "nz_politics", label: "정치" },
   { key: "housing", label: "🏠 집값·호주" },
+  { key: "buy", label: "🔑 집 사기" },
 ];
 const AKL_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -669,6 +670,16 @@ function renderMain(): void {
     const chips = renderChips(tab.id);
     if (chips) main.append(chips);
     const sel = chipState[tab.id];
+    if (tab.id === "nz" && sel === "buy") {
+      // 집 사기 가이드: 단계별 체크리스트·처음 현금·매년 비용·bright-line (home-buying.json, 손으로 확인해 갱신)
+      const slot = h("div", {}, h("p", { class: "muted" }, "집 사기 가이드를 불러오는 중…"));
+      main.append(slot);
+      void import("./buyhome").then(async (m) => {
+        const g = await m.loadBuyGuide();
+        if (slot.isConnected) slot.replaceChildren(g ? m.buyGuideView(h, g) : h("p", { class: "muted" }, "집 사기 가이드를 불러오지 못했어요."));
+      });
+      return;
+    }
     if (tab.id === "nz" && sel === "housing") {
       // 부동산 시장판: 집값·렌트·호주 동조 (housing.json, 월 2회 갱신)
       const slot = h("div", {}, h("p", { class: "muted" }, "부동산 자료를 불러오는 중…"));
@@ -728,6 +739,10 @@ function renderMain(): void {
           const d = await m.loadHousing();
           if (d && hslot.isConnected) hslot.replaceWith(m.housingSummary(h, d, () => { chipState.nz = "housing"; selectTab("nz"); }));
         });
+        const go = h("button", { type: "button", class: "link-btn" }, "단계별 체크리스트·비용·세금 보기 ›");
+        go.addEventListener("click", () => { chipState.nz = "buy"; selectTab("nz"); });
+        main.append(h("section", { class: "home-card bh-link" }, h("h2", {}, "🔑 오클랜드에서 집 사기 가이드"),
+          h("p", { class: "muted" }, "자격 확인 → 대출 → 실사 → 계약 → 정산까지 서류·비용과 rates·양도세(bright-line)를 한 화면에"), go));
         const costs = costBoard();
         if (costs) main.append(costs);
       }
@@ -1043,7 +1058,7 @@ const GUIDES: Partial<Record<SectionKey, Guide>> = {
 };
 
 function topicGuide(sel: ChipKey): HTMLElement | null {
-  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" ? undefined : GUIDES[sel];
+  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" || sel === "buy" ? undefined : GUIDES[sel];
   if (!g) return null;
   const empty = !(brief?.sections[sel as SectionKey]?.items.length);
   return h("details", { class: "guide", ...(empty ? { open: "" } : {}) },

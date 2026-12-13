@@ -1,0 +1,190 @@
+// 🔑 뉴질랜드 집 사기 가이드 — 뉴질랜드 탭 '🔑 집 사기' 칩 (data/home-buying.json, 손으로 확인해 갱신 · 화면은 AI 없음)
+//  ① 한눈에(살 때·매년·팔 때 세금, 구매 자격)  ② 단계별 체크리스트(서류·비용·주의, 체크는 이 기기에 저장)
+//  ③ 처음에 필요한 현금 계산 막대  ④ 매년 드는 돈 막대  ⑤ 양도세(bright-line) 0원 되는 날 타임라인  ⑥ 한국과 비교
+type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
+type Src = [string, string][];
+interface Step { id: string; t: string; when: string; dur: string; what: string; docs: string[]; cost: [string, number, number][]; warn?: string; tips?: string[]; kr?: string[]; src: Src }
+export interface BuyGuide {
+  checked: string; note: string;
+  glance: { ic: string; t: string; v: string; d: string }[];
+  steps: Step[];
+  tax: { bright_line_years: number; bl_note: string; intent_note: string; kr_note: string; rental_note: string; src: Src };
+  yearly: { rates_avg: number; rates_avg_value: number; rates_year: string; rates_note: string; rates_src: Src; maint_pct: number; maint_note: string };
+  compare: [string, string, string][];
+  costs_src: Src;
+}
+
+const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
+const ext = (h: H, url: string, text: string) => h("a", { href: safe(url), target: "_blank", rel: "noopener noreferrer" }, text);
+const srcLine = (h: H, src: Src, lead = "출처: ") => h("p", { class: "board-note" }, lead, ...src.flatMap(([u, t], i) => [i ? " · " : "", ext(h, u, t)]));
+const nzd = (n: number) => `$${Math.round(n).toLocaleString("en-NZ")}`;
+const KEY = "daily-brief:buyhome";
+type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean };
+const load = (): Saved => { try { return { done: {}, doc: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { done: {}, doc: {} }; } };
+const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 무시 */ } };
+
+let cache: Promise<BuyGuide | null> | null = null;
+export const loadBuyGuide = () => (cache ??= fetch("./data/home-buying.json", { cache: "no-cache" }).then((r) => (r.ok ? (r.json() as Promise<BuyGuide>) : null)).catch(() => null));
+
+const numInput = (h: H, id: string, val: number | undefined, ph: string, onChange: (v: number | undefined) => void) => {
+  const el = h("input", { id, type: "text", inputmode: "decimal", placeholder: ph, autocomplete: "off" }) as HTMLInputElement;
+  const fmt = (v: number | undefined) => (v == null ? "" : v >= 1000 ? Math.round(v).toLocaleString("en-NZ") : String(v));
+  el.value = fmt(val);
+  el.addEventListener("change", () => { const t = el.value.replace(/[^\d.]/g, ""); const v = t ? Number(t) : undefined; el.value = fmt(v); onChange(v != null && isFinite(v) ? v : undefined); });
+  return el;
+};
+const field = (h: H, id: string, label: string, input: HTMLElement, hint?: string) =>
+  h("label", { class: "bh-field", for: id }, h("span", {}, label), input, hint ? h("small", { class: "muted" }, hint) : null);
+
+/** 가로 막대 목록 (하나의 측정값: 같은 색, 값은 글자로 옆에) */
+function bars(h: H, rows: { label: string; v: number; note?: string; dim?: boolean }[], unit = (v: number) => nzd(v)): HTMLElement {
+  const max = Math.max(1, ...rows.map((r) => r.v));
+  return h("ul", { class: "bh-bars" }, ...rows.map((r) => h("li", { title: `${r.label} ${unit(r.v)}${r.note ? ` — ${r.note}` : ""}` },
+    h("span", { class: "bh-bl" }, r.label), h("span", { class: "bh-track", "aria-hidden": "true" }, h("i", { class: r.dim ? "dim" : "", style: `width:${Math.max(1, (r.v / max) * 100)}%` })),
+    h("span", { class: "bh-bv" }, unit(r.v)))));
+}
+
+export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
+  const st = load();
+  const root = h("div", { class: "bh-view" });
+  const set = (p: Partial<Saved>) => { Object.assign(st, p); save(st); draw(); };
+
+  // ① 한눈에
+  const glance = h("section", { class: "home-card", "aria-labelledby": "bh-g" }, h("h2", { id: "bh-g" }, "🔑 뉴질랜드 집 사기 — 세금 한눈에"),
+    h("div", { class: "bh-glance" }, ...g.glance.map((x) => h("div", { class: "bh-tile" }, h("small", {}, `${x.ic} ${x.t}`), h("strong", {}, x.v), h("p", {}, x.d)))));
+
+  // ② 단계별 체크리스트
+  let open: string | null = g.steps.find((s) => !st.done[s.id])?.id ?? null;
+  const stepsCard = h("section", { class: "home-card", "aria-labelledby": "bh-s" });
+  // ③ 현금 계산 · ④ 매년 · ⑤ 양도세 — 입력이 바뀌면 다시 그린다
+  const calcCard = h("section", { class: "home-card", "aria-labelledby": "bh-c" });
+  const yearCard = h("section", { class: "home-card", "aria-labelledby": "bh-y" });
+  const blCard = h("section", { class: "home-card", "aria-labelledby": "bh-b" });
+
+  const costRange = (s: Step) => s.cost.reduce((a, c) => [a[0] + c[1], a[1] + c[2]], [0, 0]);
+  const allCosts = g.steps.flatMap((s) => s.cost);
+
+  function drawSteps() {
+    const doneN = g.steps.filter((s) => st.done[s.id]).length;
+    stepsCard.replaceChildren(
+      h("h2", { id: "bh-s" }, "🧭 단계별 체크리스트 — 순서대로 따라가기"),
+      h("p", {}, h("strong", {}, `${doneN}/${g.steps.length} 단계 완료`), h("span", { class: "muted" }, " · 단계를 눌러 서류·비용·주의할 점 보기 · 체크는 이 기기에만 저장돼요")),
+      h("div", { class: "bh-prog", role: "img", "aria-label": `${g.steps.length}단계 중 ${doneN}단계 완료` }, ...g.steps.map((s) => h("i", { class: st.done[s.id] ? "on" : s.id === open ? "cur" : "", title: s.t }))),
+      h("ol", { class: "bh-steps" }, ...g.steps.map((s, i) => {
+        const [lo, hi] = costRange(s), docN = s.docs.filter((_, j) => st.doc[`${s.id}:${j}`]).length;
+        const head = h("button", { type: "button", class: `bh-sh${st.done[s.id] ? " done" : ""}`, "aria-expanded": String(open === s.id) },
+          h("span", { class: "bh-num" }, st.done[s.id] ? "✓" : String(i + 1)),
+          h("span", { class: "bh-st" }, h("strong", {}, s.t), h("small", { class: "muted" }, `${s.when} · ${s.dur}${s.docs.length ? ` · 서류 ${docN}/${s.docs.length}` : ""}${hi ? ` · ${lo === hi ? nzd(lo) : `${nzd(lo)}~${nzd(hi)}`}` : ""}`)));
+        head.addEventListener("click", () => { open = open === s.id ? null : s.id; drawSteps(); });
+        const li = h("li", { class: open === s.id ? "open" : "" }, head);
+        if (open === s.id) {
+          const doneCb = h("input", { type: "checkbox", id: `bh-done-${s.id}` }) as HTMLInputElement;
+          doneCb.checked = !!st.done[s.id];
+          doneCb.addEventListener("change", () => { st.done[s.id] = doneCb.checked; save(st); if (doneCb.checked) open = g.steps.find((x) => !st.done[x.id])?.id ?? null; drawSteps(); });
+          li.append(h("div", { class: "bh-body" },
+            h("p", {}, s.what),
+            s.docs.length ? h("div", {}, h("h4", {}, "📄 필요한 서류"), h("ul", { class: "tz-check" }, ...s.docs.map((d, j) => {
+              const k = `${s.id}:${j}`, cb = h("input", { type: "checkbox", id: `bh-${k}` }) as HTMLInputElement;
+              cb.checked = !!st.doc[k];
+              cb.addEventListener("change", () => { st.doc[k] = cb.checked; save(st); drawSteps(); });
+              return h("li", { class: st.doc[k] ? "tz-done" : "" }, cb, h("label", { for: `bh-${k}` }, d));
+            }))) : null,
+            s.cost.length ? h("div", {}, h("h4", {}, "💸 비용 (대략)"), h("ul", { class: "bh-costs" }, ...s.cost.map(([n, a, b]) => h("li", {}, n, h("b", {}, b ? (a === b ? nzd(a) : `${nzd(a)}~${nzd(b)}`) : "무료"))))) : null,
+            s.tips?.length ? h("div", {}, h("h4", {}, "💡 도움 되는 제도"), h("ul", {}, ...s.tips.map((t) => h("li", {}, t)))) : null,
+            s.kr?.length ? h("div", {}, h("h4", {}, "🇰🇷 한국 쪽 신고 (해당되는 경우)"), h("ul", {}, ...s.kr.map((t) => h("li", {}, t)))) : null,
+            s.warn ? h("p", { class: "bh-warn" }, "⚠️ ", s.warn) : null,
+            h("p", { class: "bh-donechk" }, doneCb, h("label", { for: `bh-done-${s.id}` }, " 이 단계 끝냈어요")),
+            srcLine(h, s.src)));
+        }
+        return li;
+      })));
+  }
+
+  function draw() {
+    const price = st.price ?? 1_000_000, depPct = st.dep ?? 20, ks = st.ks ?? 0, rate = st.rate ?? 5, years = 30;
+    const dep = price * depPct / 100, loan = Math.max(0, price - dep);
+    const lo = allCosts.reduce((a, c) => a + c[1], 0), hi = allCosts.reduce((a, c) => a + c[2], 0), mid = (lo + hi) / 2;
+    const r = rate / 100 / 12, n = years * 12, monthly = loan && r ? (loan * r) / (1 - Math.pow(1 + r, -n)) : loan / n;
+    const cashOwn = Math.max(0, dep - ks) + mid;
+    const fhl = depPct < 20 ? (depPct >= 5 ? "보증금 20% 미만: 은행 예외 한도나 First Home Loan(5%) 대상인지 확인" : "보증금 5% 미만은 일반적으로 어려워요") : "";
+
+    // ③ 처음에 필요한 현금
+    const inPrice = numInput(h, "bh-price", st.price ?? 1_000_000, "1,000,000", (v) => set({ price: v }));
+    const inDep = numInput(h, "bh-dep", depPct, "20", (v) => set({ dep: v }));
+    const inKs = numInput(h, "bh-ks", st.ks, "0", (v) => set({ ks: v }));
+    const inRate = numInput(h, "bh-rate", rate, "5", (v) => set({ rate: v }));
+    const total = dep + mid, segs = [{ k: "KiwiSaver", v: Math.min(ks, dep), c: "ks" }, { k: "내 돈 보증금", v: Math.max(0, dep - ks), c: "dep" }, { k: "부대비용", v: mid, c: "fee" }].filter((x) => x.v > 0);
+    calcCard.replaceChildren(
+      h("h2", { id: "bh-c" }, "💰 처음에 필요한 현금"),
+      h("div", { class: "bh-form" }, field(h, "bh-price", "매매가 (NZ$)", inPrice), field(h, "bh-dep", "보증금 %", inDep, "보통 20"),
+        field(h, "bh-ks", "KiwiSaver 인출 (NZ$)", inKs, "첫 집이면"), field(h, "bh-rate", "대출 금리 %", inRate, "예시 — 실제 금리로")),
+      h("div", { class: "bh-stack", role: "img", "aria-label": segs.map((x) => `${x.k} ${nzd(x.v)}`).join(", ") },
+        ...segs.map((x) => h("i", { class: `bh-${x.c}`, style: `flex:${x.v}`, title: `${x.k} ${nzd(x.v)}` }))),
+      h("p", { class: "bh-legend" }, ...segs.flatMap((x) => [h("span", {}, h("i", { class: `bh-key bh-${x.c}` }), ` ${x.k} ${nzd(x.v)} `)])),
+      h("div", { class: "bh-kpis" },
+        h("div", {}, h("small", {}, "필요한 현금 합계"), h("strong", {}, nzd(total)), h("small", { class: "muted" }, `부대비용 ${nzd(lo)}~${nzd(hi)} 가운데값`)),
+        h("div", {}, h("small", {}, "그중 내 통장에서"), h("strong", {}, nzd(cashOwn)), h("small", { class: "muted" }, "KiwiSaver 제외")),
+        h("div", {}, h("small", {}, "대출"), h("strong", {}, nzd(loan)), h("small", { class: "muted" }, `가계 소득 ${nzd(loan / 6)} 이상이면 DTI 6배 안`)),
+        h("div", {}, h("small", {}, `월 상환 (${years}년 원리금)`), h("strong", {}, nzd(monthly)), h("small", { class: "muted" }, `주당 ${nzd(monthly * 12 / 52)}`))),
+      fhl ? h("p", { class: "bh-warn" }, "⚠️ ", fhl) : "",
+      srcLine(h, g.costs_src, "부대비용(변호사·LIM·건물 검사·감정평가·은행·이사) 범위: "));
+
+    // ④ 매년 드는 돈
+    const y = g.yearly, rates = y.rates_avg * price / y.rates_avg_value, maint = price * y.maint_pct / 100, interest = loan * rate / 100;
+    const inIns = numInput(h, "bh-ins", st.ins, "견적 받아 입력", (v) => set({ ins: v }));
+    const inBc = numInput(h, "bh-bc", st.bc, "아파트·타운하우스만", (v) => set({ bc: v }));
+    const rows = [
+      { label: "대출 이자(첫해 대략)", v: interest },
+      { label: `시의회 rates (${y.rates_year} 추정)`, v: rates, note: y.rates_note },
+      { label: "유지보수 (어림셈 1%)", v: maint, note: y.maint_note, dim: true },
+      ...(st.ins ? [{ label: "주택 보험", v: st.ins }] : []),
+      ...(st.bc ? [{ label: "관리단비 (body corp)", v: st.bc }] : []),
+    ].filter((x) => x.v > 0);
+    const sum = rows.reduce((a, x) => a + x.v, 0);
+    yearCard.replaceChildren(
+      h("h2", { id: "bh-y" }, "📅 매년 드는 돈 — 세금은 rates 하나"),
+      h("div", { class: "bh-form" }, field(h, "bh-ins", "주택 보험 (NZ$/년)", inIns), field(h, "bh-bc", "관리단비 (NZ$/년)", inBc)),
+      bars(h, rows),
+      h("p", {}, h("strong", {}, `합계 약 ${nzd(sum)}/년`), h("span", { class: "muted" }, ` · 월 ${nzd(sum / 12)} · 주 ${nzd(sum / 52)}${st.ins ? "" : " · 보험료는 입력하면 더해져요"}`)),
+      h("div", { class: "bh-none" }, h("small", { class: "muted" }, "뉴질랜드에 없는 세금 "), ...["취득세", "인지세", "중앙정부 재산세", "종부세", "일반 양도세"].map((t) => h("s", {}, t))),
+      h("p", { class: "board-note" }, `rates는 오클랜드 평균 주택(${nzd(y.rates_avg_value)}) ${nzd(y.rates_avg)}/년을 집값에 비례해 늘리고 줄인 대략치예요. ${y.rates_note}`),
+      srcLine(h, y.rates_src));
+
+    // ⑤ 양도세(bright-line) 0원 되는 날
+    const startStr = st.start ?? new Date().toISOString().slice(0, 10);
+    const inStart = h("input", { id: "bh-start", type: "date", value: startStr }) as HTMLInputElement;
+    inStart.addEventListener("change", () => set({ start: inStart.value || undefined }));
+    const mainCb = h("input", { id: "bh-main", type: "checkbox" }) as HTMLInputElement;
+    mainCb.checked = st.main ?? true;
+    mainCb.addEventListener("change", () => set({ main: mainCb.checked }));
+    const s0 = new Date(`${startStr}T00:00:00`), yrs = g.tax.bright_line_years;
+    const end = new Date(s0); end.setFullYear(end.getFullYear() + yrs);
+    const today = new Date(), span = end.getTime() - s0.getTime();
+    const pct = Math.max(0, Math.min(100, ((today.getTime() - s0.getTime()) / span) * 100));
+    const left = Math.ceil((end.getTime() - today.getTime()) / 86400000);
+    const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    const isMain = mainCb.checked;
+    blCard.replaceChildren(
+      h("h2", { id: "bh-b" }, "📉 팔 때 세금(bright-line) — 언제부터 0원?"),
+      h("div", { class: "bh-form" }, field(h, "bh-start", "소유권 이전일(보통 정산일)", inStart), h("p", { class: "bh-check" }, mainCb, h("label", { for: "bh-main" }, " 내가 살 집(본인 거주)"))),
+      h("div", { class: "bh-tl", role: "img", "aria-label": `${iso(s0)}부터 ${iso(end)}까지 과세 기간` },
+        h("i", { class: `bh-tl-bar${isMain ? " main" : ""}` }), today >= s0 ? h("b", { class: `bh-tl-now${pct < 8 ? " start" : pct > 92 ? " end" : ""}`, style: `left:${pct}%` }, "오늘") : null),
+      h("div", { class: "bh-tl-lab" }, h("span", {}, iso(s0)), h("span", {}, `${yrs}년`), h("span", {}, iso(end))),
+      h("p", { class: "bh-big" }, left > 0
+        ? (isMain ? `본인이 살던 집이면 보통 처음부터 과세 제외 — 투자용이라면 ${iso(end)} 이후 매도 계약부터 0원 (${left}일 남음)` : `${iso(end)} 이후 매도 계약부터 bright-line 세금 0원 (${left}일 남음)`)
+        : `2년이 지났어요 — bright-line 세금 0원`),
+      h("ul", { class: "bh-notes" }, h("li", {}, g.tax.bl_note), h("li", {}, g.tax.intent_note), h("li", {}, g.tax.rental_note), h("li", {}, "🇰🇷 ", g.tax.kr_note)),
+      srcLine(h, g.tax.src));
+  }
+
+  const compare = h("section", { class: "home-card", "aria-labelledby": "bh-k" }, h("h2", { id: "bh-k" }, "🇰🇷↔🇳🇿 집 세금 비교"),
+    h("table", { class: "bh-table" }, h("thead", {}, h("tr", {}, h("th", {}, ""), h("th", {}, "🇰🇷 한국"), h("th", {}, "🇳🇿 뉴질랜드"))),
+      h("tbody", {}, ...g.compare.map(([a, b, c]) => h("tr", {}, h("th", {}, a), h("td", {}, b), h("td", {}, c))))),
+    h("p", { class: "board-note" }, "한국 쪽은 큰 틀만 적었어요(세율·감면은 조건마다 다름)."));
+
+  drawSteps();
+  draw();
+  root.append(glance, stepsCard, calcCard, yearCard, blCard, compare,
+    h("p", { class: "board-note" }, `확인 ${g.checked} · 법률·세무·금융 자문이 아니에요. 계약 전 변호사, 대출은 은행·어드바이저, 세금은 IRD·세무사에게 확인하세요. 비용은 업체마다 다른 대략 범위예요.`));
+  return root;
+}
