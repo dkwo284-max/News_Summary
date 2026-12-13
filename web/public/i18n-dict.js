@@ -2376,4 +2376,14 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "📌 이 날짜가 나온 이유: ": "📌 Why this date: ",
 " — 그날 계약해도 직전 12개월(그 전날까지)이 조건을 채워요. 비행 지연·날짜 착오에 대비해 며칠 여유를 두세요.": " — on that day the previous 12 months (up to the day before) meet the test. Leave a few days' buffer for flight delays or date mix-ups."
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"📝 사전 승인 (기본)": "📝 Pre-approval (default)",
+"🏠 집 찾은 뒤 신청": "🏠 Apply after finding a home",
+"OIO 동의가 필요하면 경로 선택 (필요 없으면 그 단계는 건너뛰기)": "If you need OIO consent, pick a route (skip that step if you don't)",
+"🔢 순서": "🔢 Order",
+"OIO 사전 승인 받기 (집 찾기 전 · 기본)": "Get OIO pre-approval (before house hunting · default)",
+"OIO 동의 신청 (집 찾은 뒤 · 조건부 계약)": "Apply for OIO consent (after finding a home · conditional agreement)",
+"거주비자 받은 날을 넣어야 가능일을 계산해요": "Enter your residence visa date to calculate the eligible date",
+"출국 기록 기간이 서로 겹쳐요 — 날짜를 확인하세요": "Trip periods overlap — check the dates"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

@@ -45,13 +45,12 @@ export function check(m: Model, visa: number | null, d: number, longDays = 90): 
   const v = visa != null && visa <= d;
   const inWin = m.away.filter((x) => x.a < d && x.b >= w0);
   const moved = inWin.some((x) => x.move);
-  const abroadNow = m.away.some((x) => x.a <= d && x.b >= d);
-  const lived = m.entry <= w0 && !moved && !abroadNow;
+  // 사려는 날 하루 해외에 있는 건 요건이 아님(직전 12개월만 봄)
+  const lived = m.entry <= w0 && !moved;
   const longTrip = inWin.some((x) => !x.move && Math.min(x.b, d - 1) - Math.max(x.a, w0) + 1 >= longDays);
   if (!v) why.push(visa == null ? "거주비자 날짜 없음" : "거주비자 전");
   if (m.entry > w0) why.push("처음 들어온 지 12개월 안 됨");
   if (moved) why.push("12개월 안에 '이사' 기간 있음");
-  if (abroadNow) why.push("그날 해외에 있음");
   if (present <= 183) why.push(`체류 ${present}일 (183일 초과 필요)`);
   return { visa: v, lived, present, ok: v && lived && present > 183, why, longTrip };
 }
@@ -127,7 +126,7 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
   const fld = (id: string, label: string, input: HTMLElement) => h("label", { class: "bh-field", for: id }, h("span", {}, label), input);
 
   function draw() {
-    const todayN = dn(new Date().toISOString().slice(0, 10));
+    const now = new Date(), todayN = dn(`${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`);
     const m = model(inp), visaN = inp.visa ? dn(inp.visa) : null;
     const targetN = inp.target ? dn(inp.target) : todayN;
 
@@ -165,8 +164,36 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       card.replaceChildren(...head, ...inputs, flow(null), srcs());
       return;
     }
+    // 입력 점검: 잘못 넣은 날짜는 조용히 무시하지 말고 알려 준다
+    const bad: string[] = [];
+    inp.trips.forEach((t, i) => {
+      const k = `${i + 1}번째 기록`;
+      if (!t.out && t.back) bad.push(`${k}: 출국일이 비어 있어 계산에서 빠졌어요`);
+      if (t.out && t.back && dn(t.back) < dn(t.out)) bad.push(`${k}: 재입국(${t.back})이 출국(${t.out})보다 빨라요`);
+      if (t.out && dn(t.out) < m.entry) bad.push(`${k}: 출국일이 처음 입국일보다 빨라요`);
+      if (t.out && !t.back) bad.push(`${k}: 재입국일이 비어 있어 '아직 해외'로 계산해요`);
+    });
+    const sorted = m.away.slice().sort((x, y) => x.a - y.a);
+    for (let i = 1; i < sorted.length; i++) if (sorted[i].a <= sorted[i - 1].b) bad.push("출국 기록 기간이 서로 겹쳐요 — 날짜를 확인하세요");
+    if (visaN == null) bad.push("거주비자 받은 날을 넣어야 가능일을 계산해요");
+
     const c = check(m, visaN, targetN, r.long_days);
     const e = earliest(m, visaN, targetN, r.long_days);
+    // 사려는 날과 상관없이: 마지막 재입국(없으면 처음 입국) 이후 가장 빠른 날
+    const lastRet = Math.max(m.entry, ...m.away.filter((x) => x.b !== OPEN).map((x) => x.b + 1));
+    const eAfter = earliest(m, visaN, lastRet, r.long_days);
+    /** d가 가능일이 된 이유 — 그날 처음 풀린 조건 */
+    const explain = (d: number): string[] => {
+      const out: string[] = [], prev = check(m, visaN, d - 1, r.long_days);
+      if (visaN === d) out.push(`거주비자 시작일(${fmtK(d)})`);
+      if (!prev.lived) {
+        if (yearAfter(m.entry) === d || yearBefore(d) === m.entry) out.push(`처음 입국 ${fmtK(m.entry)} + 12개월`);
+        const mv = m.away.filter((x) => x.move && x.b !== OPEN && yearBefore(d) === x.b + 1);
+        if (mv.length) out.push(`재입국 ${fmtK(mv[0].b + 1)} + 12개월 — '이사' 기간이 12개월 창에서 완전히 빠지는 날`);
+      }
+      if (prev.present <= 183) out.push("직전 12개월 체류가 184일이 되는 날");
+      return out.length ? out : ["모든 조건이 처음 함께 채워지는 날"];
+    };
     const path: "ok" | "oio" | "novisa" = c.ok ? "ok" : c.visa ? "oio" : "novisa";
 
     // 결과 한 줄
@@ -234,17 +261,7 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       tile("12개월 거주", c.lived ? "✓ 충족" : livedOn != null ? `${livedOn - targetN}일 더` : "—", c.lived ? "이사로 표시한 기간 없음" : livedOn != null ? `${fmtK(livedOn)}부터` : "", c.lived),
       tile("OIO 없이 사려면", c.ok ? "✓ 지금 가능" : e != null ? `${e - targetN}일 더` : "—", c.ok ? "" : e != null ? `${fmtK(e)}부터 · 앞으로 출국 없다고 가정` : visaN == null ? "거주비자 날짜를 넣어 주세요" : "", c.ok));
     // 이 날짜가 나온 이유(가장 늦게 풀리는 조건)
-    const reasons: string[] = [];
-    if (!c.ok && e != null) {
-      if (visaN != null && visaN === e) reasons.push(`거주비자 시작일(${fmtK(visaN)})`);
-      if (livedOn === e) {
-        if (yearAfter(m.entry) === e) reasons.push(`처음 입국 ${fmtK(m.entry)} + 12개월`);
-        const mv = inp.trips.find((t) => t.move && t.back && yearAfter(dn(t.back)) === e);
-        if (mv?.back) reasons.push(`재입국 ${fmtK(dn(mv.back))} + 12개월 — '이사' 기간이 12개월 창에서 완전히 빠지는 날`);
-        if (!reasons.length || (reasons.length === 1 && visaN === e)) reasons.push("12개월 동안 '이사'·해외 체류 없이 지낸 첫날");
-      }
-      if (presOn === e) reasons.push(`직전 12개월 체류가 184일이 되는 날`);
-    }
+    const reasons: string[] = !c.ok && e != null ? explain(e) : [];
     const reasonEl = reasons.length ? h("p", { class: "br-reason" }, "📌 이 날짜가 나온 이유: ", h("strong", {}, reasons.join(" · ")),
       h("span", { class: "muted" }, " — 그날 계약해도 직전 12개월(그 전날까지)이 조건을 채워요. 비행 지연·날짜 착오에 대비해 며칠 여유를 두세요.")) : "";
     const why = lack && presOn != null && presOn - targetN > lack
@@ -255,7 +272,13 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
       : "";
     const chart = rollChart(h, m, targetN, Math.max(e ?? targetN, presOn ?? targetN, livedOn ?? targetN) + 30, e, livedOn);
 
+    const headline = h("div", { class: "br-head" },
+      h("small", {}, `🗓 OIO 없이 살 수 있는 날 — 마지막 재입국(${fmtK(lastRet)}) 이후 가장 빠른 날`),
+      h("strong", {}, eAfter != null ? fmtK(eAfter) : visaN == null ? "거주비자 날짜 필요" : "8년 안에 없음"),
+      eAfter != null ? h("small", { class: "muted" }, explain(eAfter).join(" · ")) : "");
     card.replaceChildren(...head, ...inputs,
+      bad.length ? h("ul", { class: "bh-warn br-bad" }, ...bad.map((b) => h("li", {}, "⚠️ ", b))) : "",
+      headline,
       h("p", { class: "bh-big" }, big),
       reasonEl, kpis, why,
       h("h4", {}, "📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족"), chart, both,
@@ -274,7 +297,7 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
         h("span", { class: `br-no${on("novisa")}` }, "아니오 → 기존 주택 구매 불가 (호주·싱가포르 국적 등 예외, 투자자 비자는 $500만+ 별도 경로)")),
       h("li", { class: `q${path === "ok" || path === "oio" ? " on" : ""}` }, "직전 12개월 뉴질랜드에서 살았고 183일 넘게 있었나요?",
         h("span", { class: `br-yes${on("ok")}` }, "예 → ✅ OIO 동의 없이 구매")),
-      h("li", { class: `a${on("oio")}` }, "아니오 → 📝 OIO '살 집 1채' 동의 신청 → 조건 지키며 살기 → 평소 거주가 되면 조건 끝"));
+      h("li", { class: `a${on("oio")}` }, "아니오 → 📝 OIO '살 집 1채' 동의 — 기본: 집 찾기 전 사전 승인(1년 유효, 경매 가능) / 또는 집 찾은 뒤 조건부 계약으로 신청 → 조건 지키며 살기 → 평소 거주가 되면 조건 끝"));
   }
   const srcs = () => h("p", { class: "board-note" }, "출처: ", ...r.src.flatMap(([u, t], i) => [i ? " · " : "", ext(u, t)]));
 

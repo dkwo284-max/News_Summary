@@ -5,7 +5,9 @@ type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, 
 type Src = [string, string][];
 import { residencyCard, type Residency, type ResInput } from "./buyres";
 type PType = "apt" | "town" | "house";
-interface Step { id: string; t: string; when: string; dur: string; what: string; docs: string[]; cost: [string, number, number][]; warn?: string; tips?: string[]; kr?: string[]; src: Src }
+type Route = "pre" | "post";
+interface RouteInfo { t: string; when: string; dur: string; what: string; seq: string[]; docs: string[]; offer_note?: string }
+interface Step { id: string; t: string; when: string; dur: string; what: string; docs: string[]; cost: [string, number, number][]; warn?: string; tips?: string[]; kr?: string[]; src: Src; seq?: string[]; routes?: Record<Route, RouteInfo> }
 export interface BuyGuide {
   checked: string; note: string;
   glance: { ic: string; t: string; v: string; d: string }[];
@@ -24,7 +26,7 @@ const ext = (h: H, url: string, text: string) => h("a", { href: safe(url), targe
 const srcLine = (h: H, src: Src, lead = "출처: ") => h("p", { class: "board-note" }, lead, ...src.flatMap(([u, t], i) => [i ? " · " : "", ext(h, u, t)]));
 const nzd = (n: number) => `$${Math.round(n).toLocaleString("en-NZ")}`;
 const KEY = "daily-brief:buyhome";
-type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput; mode?: "cash" | "loan"; td?: number; ptype?: PType };
+type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput; mode?: "cash" | "loan"; td?: number; ptype?: PType; oio?: Route };
 const load = (): Saved => { try { return { done: {}, doc: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { done: {}, doc: {} }; } };
 const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 무시 */ } };
 
@@ -59,7 +61,18 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
     h("div", { class: "bh-glance" }, ...g.glance.map((x) => h("div", { class: "bh-tile" }, h("small", {}, `${x.ic} ${x.t}`), h("strong", {}, x.v), h("p", {}, x.d)))));
 
   // ② 단계별 체크리스트
-  let open: string | null = g.steps.find((s) => !st.done[s.id])?.id ?? null;
+  /** OIO 경로(기본 사전 승인)에 맞춘 단계 목록: 사전 승인은 자격 확인 바로 뒤, 집 찾은 뒤 신청은 오퍼 바로 뒤 */
+  const steps = (): Step[] => {
+    const route: Route = st.oio ?? "pre", oio = g.steps.find((x) => x.id === "oio");
+    const rest = g.steps.filter((x) => x.id !== "oio").map((x) =>
+      x.id === "offer" && route === "post" && oio?.routes?.post.offer_note ? { ...x, warn: [oio.routes.post.offer_note, x.warn].filter(Boolean).join(" ") } : x);
+    if (!oio) return rest;
+    const ri = oio.routes?.[route], merged: Step = ri ? { ...oio, t: ri.t, when: ri.when, dur: ri.dur, what: ri.what, seq: ri.seq, docs: ri.docs } : oio;
+    const at = rest.findIndex((x) => x.id === (route === "pre" ? "elig" : "offer"));
+    rest.splice(at < 0 ? 1 : at + 1, 0, merged);
+    return rest;
+  };
+  let open: string | null = steps().find((s) => !st.done[s.id])?.id ?? null;
   const stepsCard = h("section", { class: "home-card", "aria-labelledby": "bh-s" });
   // ③ 현금 계산 · ④ 매년 · ⑤ 양도세 — 입력이 바뀌면 다시 그린다
   const calcCard = h("section", { class: "home-card", "aria-labelledby": "bh-c" });
@@ -70,12 +83,19 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
   const allCosts = g.steps.flatMap((s) => s.cost);
 
   function drawSteps() {
-    const doneN = g.steps.filter((s) => st.done[s.id]).length;
+    const S = steps(), route: Route = st.oio ?? "pre";
+    const doneN = S.filter((s) => st.done[s.id]).length;
+    const rseg = h("div", { class: "bh-seg", role: "group", "aria-label": "OIO 동의 경로" }, ...(["pre", "post"] as const).map((k) => {
+      const b = h("button", { type: "button", "aria-pressed": String(route === k) }, k === "pre" ? "📝 사전 승인 (기본)" : "🏠 집 찾은 뒤 신청");
+      b.addEventListener("click", () => { st.oio = k; save(st); open = "oio"; drawSteps(); });
+      return b;
+    }));
     stepsCard.replaceChildren(
       h("h2", { id: "bh-s" }, "🧭 단계별 체크리스트 — 순서대로 따라가기"),
-      h("p", {}, h("strong", {}, `${doneN}/${g.steps.length} 단계 완료`), h("span", { class: "muted" }, " · 단계를 눌러 서류·비용·주의할 점 보기 · 체크는 이 기기에만 저장돼요")),
-      h("div", { class: "bh-prog", role: "img", "aria-label": `${g.steps.length}단계 중 ${doneN}단계 완료` }, ...g.steps.map((s) => h("i", { class: st.done[s.id] ? "on" : s.id === open ? "cur" : "", title: s.t }))),
-      h("ol", { class: "bh-steps" }, ...g.steps.map((s, i) => {
+      h("div", { class: "bh-route" }, h("small", { class: "muted" }, "OIO 동의가 필요하면 경로 선택 (필요 없으면 그 단계는 건너뛰기)"), rseg),
+      h("p", {}, h("strong", {}, `${doneN}/${S.length} 단계 완료`), h("span", { class: "muted" }, " · 단계를 눌러 서류·비용·주의할 점 보기 · 체크는 이 기기에만 저장돼요")),
+      h("div", { class: "bh-prog", role: "img", "aria-label": `${S.length}단계 중 ${doneN}단계 완료` }, ...S.map((s) => h("i", { class: st.done[s.id] ? "on" : s.id === open ? "cur" : "", title: s.t }))),
+      h("ol", { class: "bh-steps" }, ...S.map((s, i) => {
         const [lo, hi] = costRange(s), docN = s.docs.filter((_, j) => st.doc[`${s.id}:${j}`]).length;
         const head = h("button", { type: "button", class: `bh-sh${st.done[s.id] ? " done" : ""}`, "aria-expanded": String(open === s.id) },
           h("span", { class: "bh-num" }, st.done[s.id] ? "✓" : String(i + 1)),
@@ -85,9 +105,10 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
         if (open === s.id) {
           const doneCb = h("input", { type: "checkbox", id: `bh-done-${s.id}` }) as HTMLInputElement;
           doneCb.checked = !!st.done[s.id];
-          doneCb.addEventListener("change", () => { st.done[s.id] = doneCb.checked; save(st); if (doneCb.checked) open = g.steps.find((x) => !st.done[x.id])?.id ?? null; drawSteps(); });
+          doneCb.addEventListener("change", () => { st.done[s.id] = doneCb.checked; save(st); if (doneCb.checked) open = steps().find((x) => !st.done[x.id])?.id ?? null; drawSteps(); });
           li.append(h("div", { class: "bh-body" },
             h("p", {}, s.what),
+            s.seq?.length ? h("div", {}, h("h4", {}, "🔢 순서"), h("ol", { class: "bh-seq" }, ...s.seq.map((t) => h("li", {}, t)))) : null,
             s.docs.length ? h("div", {}, h("h4", {}, "📄 필요한 서류"), h("ul", { class: "tz-check" }, ...s.docs.map((d, j) => {
               const k = `${s.id}:${j}`, cb = h("input", { type: "checkbox", id: `bh-${k}` }) as HTMLInputElement;
               cb.checked = !!st.doc[k];
