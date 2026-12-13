@@ -1690,3 +1690,20 @@ small { font-size: max(12px, 80%); }
 .br-flow li.on { border-color: var(--accent); color: var(--text); }
 .br-flow li span { display: block; margin-top: 4px; font-size: .84rem; }
 .br-flow span.on, .br-flow li.a.on { font-weight: 700; color: var(--accent); }
+.br-kpis > div.ok { border-color: var(--accent); }
+.br-kpis > div.no strong { color: var(--warn-text); }
+.br-roll { position: relative; margin: 4px 0 8px; }
+.br-roll svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.br-roll .g { stroke: var(--line); stroke-width: 1; }
+.br-roll .thr { stroke: var(--warn-line); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.br-roll .thr-t { fill: var(--warn-text); font-size: 10px; font-weight: 700; }
+.br-roll .ax { fill: var(--muted); font-size: 10px; }
+.br-roll .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.br-roll line.tg { stroke: var(--text); stroke-width: 1.5; } .br-roll text.tg { fill: var(--text); font-size: 10px; }
+.br-roll line.okl { stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 2 2; } .br-roll text.okl { fill: var(--accent); font-size: 10px; font-weight: 700; }
+.br-roll .cross { stroke: var(--muted); stroke-width: 1; }
+.br-roll .dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.br-roll .hit { fill: transparent; cursor: crosshair; }
+.br-tip { position: absolute; top: -6px; transform: translate(-50%, -100%); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 3px 8px; font-size: .78rem; white-space: nowrap; pointer-events: none; box-shadow: 0 2px 6px rgba(0,0,0,.12); }
+.br-roll .nolive { fill: var(--muted); opacity: .14; }
+.br-roll .nolive-t { fill: var(--muted); font-size: 10px; }

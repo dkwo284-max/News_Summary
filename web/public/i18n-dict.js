@@ -2326,4 +2326,18 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "아니오 → 📝 OIO '살 집 1채' 동의 신청 → 조건 지키며 살기 → 평소 거주가 되면 조건 끝": "No → 📝 apply for OIO 'one home to live in' consent → live by the conditions → conditions end once ordinarily resident",
 " (입력 안 한 앞으로의 출국은 없다고 가정)": " (assumes no future trips beyond those entered)"
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"직전 12개월 거주": "Days in NZ, last 12 months",
+"183일 넘기려면": "To pass 183 days",
+"12개월 거주": "12 months living in NZ",
+"OIO 없이 사려면": "To buy without OIO",
+"✓ 충족": "✓ Met",
+"✓ 지금 가능": "✓ Eligible now",
+"사려는 날 기준": "As of purchase date",
+"이사로 표시한 기간 없음": "No 'moved away' period",
+"거주비자 날짜를 넣어 주세요": "Enter your residence visa date",
+"📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족": "📈 Days in NZ over the previous 12 months — met when above 183 and outside the shading",
+"🗓 출입국 타임라인": "🗓 Travel timeline",
+"12개월 거주 전": "Before 12 months"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

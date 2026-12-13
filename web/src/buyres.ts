@@ -62,6 +62,56 @@ export function earliest(m: Model, visa: number | null, from: number, longDays =
   return null;
 }
 
+/** from 이후 pred를 처음 만족하는 날 (최대 8년) */
+export function firstDay(from: number, pred: (d: number) => boolean): number | null {
+  for (let d = from; d < from + 366 * 8; d++) if (pred(d)) return d;
+  return null;
+}
+
+/** '직전 12개월 체류일'이 날짜에 따라 어떻게 바뀌는지 — 183일 선과 만나는 날이 보이게 */
+function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | null, livedOn: number | null): HTMLElement {
+  const x0 = Math.max(m.entry, yearBefore(targetN)), x1 = Math.min(Math.max(endN, targetN + 30), x0 + 366 * 4);
+  const W = 360, H0 = 150, L = 34, R = 10, T = 12, B = 24, iw = W - L - R, ih = H0 - T - B;
+  const step = Math.max(1, Math.floor((x1 - x0) / 300));
+  const pts: [number, number][] = [];
+  for (let d = x0; d <= x1; d += step) pts.push([d, presentDays(m, yearBefore(d), d)]);
+  if (pts[pts.length - 1][0] !== x1) pts.push([x1, presentDays(m, yearBefore(x1), x1)]);
+  const X = (d: number) => L + ((d - x0) / Math.max(1, x1 - x0)) * iw, Y = (v: number) => T + ih - (v / 366) * ih;
+  const path = pts.map(([d, v], i) => `${i ? "L" : "M"}${X(d).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const vline = (d: number, cls: string, label: string, anchor: string) =>
+    `<line class="${cls}" x1="${X(d).toFixed(1)}" x2="${X(d).toFixed(1)}" y1="${T}" y2="${T + ih}"/><text class="${cls}" x="${X(d).toFixed(1)}" y="${T - 2}" text-anchor="${anchor}">${label}</text>`;
+  const anc = (d: number) => (X(d) < L + 30 ? "start" : X(d) > W - R - 30 ? "end" : "middle");
+  const box = h("div", { class: "br-roll" });
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H0}" role="img" aria-label="날짜별 직전 12개월 체류일 그래프, 183일 선을 넘는 날이 조건 충족">
+    <line class="g" x1="${L}" x2="${W - R}" y1="${Y(0)}" y2="${Y(0)}"/><line class="g" x1="${L}" x2="${W - R}" y1="${Y(365)}" y2="${Y(365)}"/>
+    ${livedOn != null && livedOn > targetN ? `<rect class="nolive" x="${X(targetN).toFixed(1)}" y="${T}" width="${(X(Math.min(livedOn, x1)) - X(targetN)).toFixed(1)}" height="${ih}"/><text class="nolive-t" x="${((X(targetN) + X(Math.min(livedOn, x1))) / 2).toFixed(1)}" y="${T + ih - 4}" text-anchor="middle">12개월 거주 전</text>` : ""}
+    <line class="thr" x1="${L}" x2="${W - R}" y1="${Y(183)}" y2="${Y(183)}"/>
+    <text class="ax" x="${L - 4}" y="${Y(0) + 4}" text-anchor="end">0</text><text class="ax" x="${L - 4}" y="${Y(365) + 4}" text-anchor="end">365</text>
+    <text class="thr-t" x="${L - 4}" y="${Y(183) + 4}" text-anchor="end">183</text>
+    ${vline(targetN, "tg", "사려는 날", anc(targetN))}
+    ${okN != null && okN !== targetN && okN <= x1 ? vline(okN, "okl", "✓ 가능", anc(okN)) : ""}
+    <path class="ln" d="${path}"/>
+    <text class="ax" x="${L}" y="${H0 - 6}">${fmtK(x0)}</text><text class="ax" x="${W - R}" y="${H0 - 6}" text-anchor="end">${fmtK(x1)}</text>
+    <line class="cross" x1="0" x2="0" y1="${T}" y2="${T + ih}" style="display:none"/><circle class="dot" r="4" cx="0" cy="0" style="display:none"/>
+    <rect class="hit" x="${L}" y="${T}" width="${iw}" height="${ih}"/></svg><div class="br-tip" hidden></div>`;
+  const svg = box.querySelector("svg")!, tip = box.querySelector(".br-tip") as HTMLElement;
+  const cross = svg.querySelector(".cross") as SVGLineElement, dot = svg.querySelector(".dot") as SVGCircleElement;
+  const move = (ev: PointerEvent) => {
+    const r = svg.getBoundingClientRect(), sx = ((ev.clientX - r.left) / r.width) * W;
+    const d = Math.round(x0 + ((Math.min(Math.max(sx, L), W - R) - L) / iw) * (x1 - x0)), v = presentDays(m, yearBefore(d), d);
+    for (const el of [cross]) { el.setAttribute("x1", String(X(d))); el.setAttribute("x2", String(X(d))); el.style.display = ""; }
+    dot.setAttribute("cx", String(X(d))); dot.setAttribute("cy", String(Y(v))); dot.style.display = "";
+    tip.hidden = false;
+    tip.textContent = `${fmtK(d)} · 직전 12개월 ${v}일${v > 183 ? " ✓" : ` (${184 - v}일 부족)`}`;
+    const px = (X(d) / W) * r.width;
+    tip.style.left = `${Math.min(Math.max(px, 70), r.width - 70)}px`;
+  };
+  svg.addEventListener("pointermove", move);
+  svg.addEventListener("pointerdown", move);
+  svg.addEventListener("pointerleave", () => { tip.hidden = true; cross.style.display = "none"; dot.style.display = "none"; });
+  return box;
+}
+
 const iso = (n: number) => ds(n);
 const fmtK = (n: number) => { const s = ds(n); return `${s.slice(0, 4)}.${Number(s.slice(5, 7))}.${Number(s.slice(8))}`; };
 
@@ -172,8 +222,30 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
     if (c.longTrip) warn.push(h("p", { class: "bh-warn" }, `⚠️ 직전 12개월에 ${r.long_days}일 넘는 해외 체류가 있어요. 거주지를 옮긴 게 아니어도 '살았다'로 볼지 판단이 갈릴 수 있어요 — 보수적으로 보려면 '이사'로 체크해 보세요. (${r.long_days}일은 이 계산기의 주의 기준이지 법 조항이 아니에요)`));
     if (m.away.some((x) => x.move || x.days >= r.long_days)) warn.push(h("p", { class: "bh-warn" }, "⚠️ ", r.visa_note));
 
+    // 숫자 타일: 지금 며칠, 183일까지 며칠 부족, 12개월 거주까지 며칠, 가능일까지 며칠
+    const livedOn = c.lived ? targetN : firstDay(targetN, (d) => check(m, visaN, d, r.long_days).lived);
+    const presOn = c.present > 183 ? targetN : firstDay(targetN, (d) => presentDays(m, yearBefore(d), d) > 183);
+    const lack = Math.max(0, 184 - c.present);
+    const tile = (label: string, val: string, sub: string, ok: boolean) =>
+      h("div", { class: ok ? "ok" : "no" }, h("small", {}, label), h("strong", {}, val), h("small", { class: "muted" }, sub));
+    const kpis = h("div", { class: "bh-kpis br-kpis" },
+      tile("직전 12개월 거주", `${c.present}일`, `${fmtK(w0)}~${fmtK(targetN - 1)}`, c.present > 183),
+      tile("183일 넘기려면", lack ? `${lack}일 부족` : "✓ 충족", lack && presOn != null ? `계속 머물면 ${presOn - targetN}일 뒤 (${fmtK(presOn)})` : "사려는 날 기준", !lack),
+      tile("12개월 거주", c.lived ? "✓ 충족" : livedOn != null ? `${livedOn - targetN}일 더` : "—", c.lived ? "이사로 표시한 기간 없음" : livedOn != null ? `${fmtK(livedOn)}부터` : "", c.lived),
+      tile("OIO 없이 사려면", c.ok ? "✓ 지금 가능" : e != null ? `${e - targetN}일 더` : "—", c.ok ? "" : e != null ? `${fmtK(e)}부터 · 앞으로 출국 없다고 가정` : visaN == null ? "거주비자 날짜를 넣어 주세요" : "", c.ok));
+    const why = lack && presOn != null && presOn - targetN > lack
+      ? h("p", { class: "board-note" }, `왜 ${lack}일이 아니라 ${presOn - targetN}일? 하루 더 머물 때마다 12개월 창의 가장 오래된 날도 하나씩 빠져요. 빠지는 날이 뉴질랜드에 있던 날이면 체류일이 늘지 않아요 — 아래 그래프에서 선이 183을 넘는 날이 기준이에요.`)
+      : "";
+    const both = !c.ok && livedOn != null && presOn != null && livedOn > presOn
+      ? h("p", { class: "board-note" }, `183일은 ${fmtK(presOn)}에 넘지만, 이사 기간 때문에 '12개월 거주'는 ${fmtK(livedOn)}부터예요 — 둘 다 채우는 날이 기준(음영이 끝나고 선이 183 위에 있는 날).`)
+      : "";
+    const chart = rollChart(h, m, targetN, Math.max(e ?? targetN, presOn ?? targetN, livedOn ?? targetN) + 30, e, livedOn);
+
     card.replaceChildren(...head, ...inputs,
       h("p", { class: "bh-big" }, big),
+      kpis, why,
+      h("h4", {}, "📈 날짜별 '직전 12개월 체류일' — 183 선 위 + 음영 밖이면 충족"), chart, both,
+      h("h4", {}, "🗓 출입국 타임라인"),
       tl, legend, checks, ...warn, consent,
       flow(path),
       h("ul", { class: "bh-notes" }, h("li", {}, r.count_note), h("li", {}, r.consent_note)),
