@@ -2296,4 +2296,34 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 " · 단계를 눌러 서류·비용·주의할 점 보기 · 체크는 이 기기에만 저장돼요": " · Tap a step for documents, costs and warnings · Checks are saved on this device only",
 "한국 쪽은 큰 틀만 적었어요(세율·감면은 조건마다 다름).": "Korean side is a broad outline only (rates and reliefs vary by case)."
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"🛂 OIO 없이 언제 살 수 있나 — 출입국 계산기": "🛂 When can I buy without OIO consent? — travel calculator",
+"거주비자(Resident·PRV) 받은 날": "Residence visa (Resident/PRV) granted",
+"처음 뉴질랜드에 살러 온 날": "First arrived to live in NZ",
+"집 사려는 날(계약일)": "Planned purchase date (agreement)",
+"✈️ 뉴질랜드 밖에 있던 기간": "✈️ Time spent outside NZ",
+"출국": "Departed",
+"재입국 (비우면 아직 밖)": "Returned (blank = still away)",
+" 한국으로 이사(거주지 옮김)": " Moved back to Korea (changed residence)",
+"+ 출국 기록 추가": "+ Add a trip",
+"예시 넣기: 1년 살다 한국 갔다 다시 온 경우": "Example: lived 1 year, went back to Korea, returned",
+"지우기": "Clear",
+"입력한 날짜는 이 기기에만 저장돼요.": "Dates you enter are saved on this device only.",
+"사려는 날": "Purchase date",
+"✓ 가능": "✓ Eligible",
+"비자": "Visa",
+" 뉴질랜드 ": " In NZ ",
+" 여행·출장 ": " Trip ",
+" 이사(거주지 옮김) ": " Moved away ",
+" 사려는 날 직전 12개월": " 12 months before purchase",
+" 거주비자": " Residence visa",
+" 직전 12개월 뉴질랜드에서 살았음": " Lived in NZ for the previous 12 months",
+"📝 OIO 동의로 사면 — 동의 조건 미리 보기": "📝 Buying with OIO consent — preview the conditions",
+"거주비자(Resident·PRV)가 있나요?": "Do you hold a residence visa (Resident/PRV)?",
+"아니오 → 기존 주택 구매 불가 (호주·싱가포르 국적 등 예외, 투자자 비자는 $500만+ 별도 경로)": "No → can't buy an existing home (exceptions: Australian/Singaporean citizens etc.; investor visas have a separate $5m+ pathway)",
+"직전 12개월 뉴질랜드에서 살았고 183일 넘게 있었나요?": "Lived in NZ for the previous 12 months and present more than 183 days?",
+"예 → ✅ OIO 동의 없이 구매": "Yes → ✅ buy without OIO consent",
+"아니오 → 📝 OIO '살 집 1채' 동의 신청 → 조건 지키며 살기 → 평소 거주가 되면 조건 끝": "No → 📝 apply for OIO 'one home to live in' consent → live by the conditions → conditions end once ordinarily resident",
+" (입력 안 한 앞으로의 출국은 없다고 가정)": " (assumes no future trips beyond those entered)"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

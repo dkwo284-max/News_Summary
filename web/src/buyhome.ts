@@ -1,8 +1,9 @@
 // 🔑 뉴질랜드 집 사기 가이드 — 뉴질랜드 탭 '🔑 집 사기' 칩 (data/home-buying.json, 손으로 확인해 갱신 · 화면은 AI 없음)
 //  ① 한눈에(살 때·매년·팔 때 세금, 구매 자격)  ② 단계별 체크리스트(서류·비용·주의, 체크는 이 기기에 저장)
-//  ③ 처음에 필요한 현금 계산 막대  ④ 매년 드는 돈 막대  ⑤ 양도세(bright-line) 0원 되는 날 타임라인  ⑥ 한국과 비교
+//  ①-2 출입국 계산기(buyres.ts: OIO 동의 없이 살 수 있는 날)  ③ 처음에 필요한 현금 계산 막대  ④ 매년 드는 돈 막대  ⑤ 양도세(bright-line) 0원 되는 날 타임라인  ⑥ 한국과 비교
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 type Src = [string, string][];
+import { residencyCard, type Residency, type ResInput } from "./buyres";
 interface Step { id: string; t: string; when: string; dur: string; what: string; docs: string[]; cost: [string, number, number][]; warn?: string; tips?: string[]; kr?: string[]; src: Src }
 export interface BuyGuide {
   checked: string; note: string;
@@ -12,6 +13,7 @@ export interface BuyGuide {
   yearly: { rates_avg: number; rates_avg_value: number; rates_year: string; rates_note: string; rates_src: Src; maint_pct: number; maint_note: string };
   compare: [string, string, string][];
   costs_src: Src;
+  residency?: Residency;
 }
 
 const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
@@ -19,7 +21,7 @@ const ext = (h: H, url: string, text: string) => h("a", { href: safe(url), targe
 const srcLine = (h: H, src: Src, lead = "출처: ") => h("p", { class: "board-note" }, lead, ...src.flatMap(([u, t], i) => [i ? " · " : "", ext(h, u, t)]));
 const nzd = (n: number) => `$${Math.round(n).toLocaleString("en-NZ")}`;
 const KEY = "daily-brief:buyhome";
-type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean };
+type Saved = { done: Record<string, boolean>; doc: Record<string, boolean>; price?: number; dep?: number; ks?: number; rate?: number; ins?: number; bc?: number; start?: string; main?: boolean; res?: ResInput };
 const load = (): Saved => { try { return { done: {}, doc: {}, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return { done: {}, doc: {} }; } };
 const save = (s: Saved) => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch { /* 무시 */ } };
 
@@ -184,7 +186,9 @@ export function buyGuideView(h: H, g: BuyGuide): HTMLElement {
 
   drawSteps();
   draw();
-  root.append(glance, stepsCard, calcCard, yearCard, blCard, compare,
+  const resInp: ResInput = { trips: [], ...st.res };
+  const resCard = g.residency ? residencyCard(h, g.residency, resInp, (x) => { st.res = x; save(st); }) : "";
+  root.append(glance, resCard, stepsCard, calcCard, yearCard, blCard, compare,
     h("p", { class: "board-note" }, `확인 ${g.checked} · 법률·세무·금융 자문이 아니에요. 계약 전 변호사, 대출은 은행·어드바이저, 세금은 IRD·세무사에게 확인하세요. 비용은 업체마다 다른 대략 범위예요.`));
   return root;
 }
