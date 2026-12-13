@@ -18,7 +18,7 @@ export interface Housing {
   nz?: { index?: Index; valuation?: { income?: Val; rent?: Val };
     qv?: { month?: string; avg?: number; chg3m?: number; summary?: string; report_url?: string; url: string;
       auckland?: { chg_q?: number; avg?: number; period?: string; ytd?: number; y12?: number; from_peak?: number };
-      cities?: { name: string; ko: string; avg: number; chg3m: number | null; yoy: number | null }[] } };
+      cities?: { name: string; ko: string; avg: number; chg3m: number | null; yoy: number | null }[]; stale?: boolean } };
   au?: { index?: Index; valuation?: { income?: Val; rent?: Val };
     abs?: { period?: string; quarter?: string; mean_price?: number; mean_change?: number; mean_change_pct?: number; cities?: City[]; url: string } };
   sync: { basis: string; corr_5y: number | null; corr_10y: number | null; corr_all: number | null; corr_10y_real: number | null;
@@ -316,7 +316,9 @@ export function housingView(h: H, d: Housing): HTMLElement {
             showY ? h("th", { scope: "col", class: "num" }, "1년") : null)),
           h("tbody", {}, ...nzRows.map((r) => h("tr", { class: r.all ? "hz-med" : "" }, h("th", { scope: "row" }, r.ko), h("td", bar(r.avg, maxN, "nz"), money(r.avg)),
             h("td", { class: "num" }, chg(h, r.c3)), showY ? h("td", { class: "num" }, chg(h, r.y)) : null))))),
-        !qv?.cities?.length ? h("p", { class: "board-note" }, "다른 도시 숫자는 다음 QV 갱신 때 함께 들어와요.") : "");
+        !qv?.cities?.length ? h("p", { class: "board-note" }, qv?.stale
+          ? "이번 갱신에서 QV 사이트 접속이 막혀 지난 값을 보여 드려요. 다른 도시 숫자는 QV 접속이 되는 다음 갱신(매달 6·20일) 때 들어와요."
+          : "다른 도시 숫자는 다음 QV 갱신 때 함께 들어와요.") : "");
     }
     if (ab?.cities?.length) {
       const maxA = Math.max(...ab.cities.map((c) => c.house));
