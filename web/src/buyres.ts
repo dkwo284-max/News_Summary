@@ -68,8 +68,8 @@ export function firstDay(from: number, pred: (d: number) => boolean): number | n
 }
 
 /** '직전 12개월 체류일'이 날짜에 따라 어떻게 바뀌는지 — 183일 선과 만나는 날이 보이게 */
-function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | null, livedOn: number | null): HTMLElement {
-  const x0 = Math.max(m.entry, yearBefore(targetN)), x1 = Math.min(Math.max(endN, targetN + 30), x0 + 366 * 4);
+function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | null, livedOn: number | null, endLabel = ""): HTMLElement {
+  const x0 = Math.max(m.entry, yearBefore(targetN)), x1 = Math.min(Math.max(endN, targetN + 1), x0 + 366 * 4);
   const W = 360, H0 = 150, L = 34, R = 10, T = 12, B = 24, iw = W - L - R, ih = H0 - T - B;
   const step = Math.max(1, Math.floor((x1 - x0) / 300));
   const pts: [number, number][] = [];
@@ -90,7 +90,7 @@ function rollChart(h: H, m: Model, targetN: number, endN: number, okN: number | 
     ${vline(targetN, "tg", "사려는 날", anc(targetN))}
     ${okN != null && okN !== targetN && okN <= x1 ? vline(okN, "okl", "✓ 가능", anc(okN)) : ""}
     <path class="ln" d="${path}"/>
-    <text class="ax" x="${L}" y="${H0 - 6}">${fmtK(x0)}</text><text class="ax" x="${W - R}" y="${H0 - 6}" text-anchor="end">${fmtK(x1)}</text>
+    <text class="ax" x="${L}" y="${H0 - 6}">${fmtK(x0)}</text><text class="ax" x="${W - R}" y="${H0 - 6}" text-anchor="end">${fmtK(x1)}${endLabel}</text>
     <line class="cross" x1="0" x2="0" y1="${T}" y2="${T + ih}" style="display:none"/><circle class="dot" r="4" cx="0" cy="0" style="display:none"/>
     <rect class="hit" x="${L}" y="${T}" width="${iw}" height="${ih}"/></svg><div class="br-tip" hidden></div>`;
   const svg = box.querySelector("svg")!, tip = box.querySelector(".br-tip") as HTMLElement;
@@ -270,7 +270,10 @@ export function residencyCard(h: H, r: Residency, inp: ResInput, saveInp: (x: Re
     const both = !c.ok && livedOn != null && presOn != null && livedOn > presOn
       ? h("p", { class: "board-note" }, `183일은 ${fmtK(presOn)}에 넘지만, 이사 기간 때문에 '12개월 거주'는 ${fmtK(livedOn)}부터예요 — 둘 다 채우는 날이 기준(음영이 끝나고 선이 183 위에 있는 날).`)
       : "";
-    const chart = rollChart(h, m, targetN, Math.max(e ?? targetN, presOn ?? targetN, livedOn ?? targetN) + 30, e, livedOn);
+    // 그래프 끝 = 직전 12개월이 전부 뉴질랜드 체류(365일)가 되는 날 (없으면 가능일)
+    const full = firstDay(Math.max(targetN, e ?? targetN), (d) => presentDays(m, yearBefore(d), d) >= d - yearBefore(d));
+    const endN = Math.max(e ?? targetN, presOn ?? targetN, livedOn ?? targetN, full ?? 0);
+    const chart = rollChart(h, m, targetN, endN, e, livedOn, full != null && full === endN ? " (365일)" : "");
 
     const headline = h("div", { class: "br-head" },
       h("small", {}, `🗓 OIO 없이 살 수 있는 날 — 마지막 재입국(${fmtK(lastRet)}) 이후 가장 빠른 날`),
