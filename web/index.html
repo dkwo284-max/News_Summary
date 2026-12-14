@@ -26,6 +26,15 @@
         if (s.fontScale) document.documentElement.style.setProperty("--font-scale", s.fontScale);
       } catch (e) {}
     </script>
+    <script>
+      // 로딩이 멈출 때 원인을 화면에 보여 주려고 첫 오류들을 모아 둔다 (기기에만, 밖으로 보내지 않음)
+      window.__dbErr = [];
+      addEventListener("error", function (e) {
+        var t = e.target, src = t && t !== window && (t.src || t.href);
+        window.__dbErr.push(src ? "파일 못 받음: " + String(src).split("/").pop() : (e.message || "오류") + (e.filename ? " @" + String(e.filename).split("/").pop() + ":" + e.lineno : ""));
+      }, true);
+      addEventListener("unhandledrejection", function (e) { var r = e.reason; window.__dbErr.push("Promise: " + (r && (r.message || r)) ); });
+    </script>
     <script>window.I18N_CFG = { key: "daily-brief:lang", title: "Daily Brief" };</script>
     <script src="./i18n-dict.js?v=12"></script>
     <script src="./i18n.js?v=6"></script>
@@ -105,7 +114,7 @@
     </dialog>
     <script>
       // 12초가 지나도 '불러오는 중…'이면: 이 기기의 오래된 캐시·서비스워커를 지우고 다시 불러오는 버튼을 보여 준다 (저장한 설정·입력값은 그대로)
-      setTimeout(function () {
+      function dbStuck() {
         var w = document.getElementById("when");
         if (!w || w.textContent.indexOf("불러오는 중") < 0) return;
         w.textContent = "불러오기가 멈췄어요. ";
@@ -119,7 +128,15 @@
           Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
         };
         w.appendChild(b);
-      }, 12000);
+        var m = (navigator.userAgent.match(/(SamsungBrowser|Chrome|Firefox|Version)\/[\d.]+/) || [""])[0];
+        var d = document.createElement("small");
+        d.className = "muted"; d.style.display = "block"; d.setAttribute("data-noi18n", "");
+        d.textContent = "원인: " + (window.__dbErr.slice(0, 3).join(" / ") || "오류 없이 응답 대기 중") + (m ? " · " + m : "");
+        w.appendChild(d);
+      }
+      // 오류가 이미 났으면 5초, 아니면 12초 뒤에 확인
+      setTimeout(function () { if (window.__dbErr.length) dbStuck(); }, 5000);
+      setTimeout(dbStuck, 12000);
     </script>
     <script type="module" src="./src/main.ts"></script>
   </body>
