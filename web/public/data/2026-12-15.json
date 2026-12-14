@@ -3323,7 +3323,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 4,
+  "retries": 5,
   "quality": {
    "items": 68,
    "bad": 0,
@@ -3332,22 +3332,9 @@
   },
   "rank_retries": 2,
   "repaired": {
-   "summary": [
-    "nz_society",
-    "nz_education",
-    "nz_economy",
-    "nz_politics",
-    "nz_immigration",
-    "kr_society",
-    "kr_politics",
-    "kr_economy",
-    "kr_entertainment",
-    "kr_realestate",
-    "kr_world",
-    "kr_tech"
-   ],
+   "summary": [],
    "insight": false,
-   "requests": 4
+   "requests": 0
   }
  },
  "podcast": {
