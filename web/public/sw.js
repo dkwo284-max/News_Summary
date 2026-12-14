@@ -1,5 +1,5 @@
 /* Daily Brief service worker — 오프라인에서도 마지막 브리핑을 볼 수 있게 한다. */
-const VERSION = "v1";
+const VERSION = "v2";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const DATA = "data"; // 버전과 무관하게 유지: 업데이트 후에도 마지막 브리핑 보존
@@ -33,12 +33,21 @@ self.addEventListener("activate", (event) => {
 
 async function networkFirst(request, cacheName, fallbackUrl) {
   const cache = await caches.open(cacheName);
-  try {
-    const res = await fetch(request, { cache: "no-cache" });
+  const net = fetch(request, { cache: "no-cache" }).then((res) => {
     if (res.ok) cache.put(request, res.clone());
     return res;
+  });
+  net.catch(() => undefined);
+  const cached = async () => (await cache.match(request, { ignoreSearch: true })) || (fallbackUrl && (await caches.match(fallbackUrl)));
+  // 네트워크가 8초 넘게 응답이 없으면 저장해 둔 것부터 보여 준다 (응답이 오면 캐시는 갱신됨)
+  const timeout = new Promise((r) => setTimeout(() => r("timeout"), 8000));
+  try {
+    const first = await Promise.race([net, timeout]);
+    if (first !== "timeout") return first;
+    const hit = await cached();
+    return hit || (await net);
   } catch (err) {
-    const hit = (await cache.match(request, { ignoreSearch: true })) || (fallbackUrl && (await caches.match(fallbackUrl)));
+    const hit = await cached();
     if (hit) return hit;
     throw err;
   }

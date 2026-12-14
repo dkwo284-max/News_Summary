@@ -27,7 +27,7 @@
       } catch (e) {}
     </script>
     <script>window.I18N_CFG = { key: "daily-brief:lang", title: "Daily Brief" };</script>
-    <script src="./i18n-dict.js?v=11"></script>
+    <script src="./i18n-dict.js?v=12"></script>
     <script src="./i18n.js?v=6"></script>
   </head>
   <body>
@@ -103,6 +103,24 @@
         <button class="primary" value="close">닫기</button>
       </form>
     </dialog>
+    <script>
+      // 12초가 지나도 '불러오는 중…'이면: 이 기기의 오래된 캐시·서비스워커를 지우고 다시 불러오는 버튼을 보여 준다 (저장한 설정·입력값은 그대로)
+      setTimeout(function () {
+        var w = document.getElementById("when");
+        if (!w || w.textContent.indexOf("불러오는 중") < 0) return;
+        w.textContent = "불러오기가 멈췄어요. ";
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "chip"; b.textContent = "🔄 캐시 비우고 다시 불러오기";
+        b.onclick = function () {
+          b.disabled = true;
+          var jobs = [];
+          if (navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+          if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+          Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+        };
+        w.appendChild(b);
+      }, 12000);
+    </script>
     <script type="module" src="./src/main.ts"></script>
   </body>
 </html>

@@ -2452,4 +2452,8 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "이번 갱신에서 QV 사이트 접속이 막혀 지난 값을 보여 드려요. 다른 도시 숫자는 QV 접속이 되는 다음 갱신(매달 6·20일) 때 들어와요.": "QV blocked access during this update, so these are the previous figures. Other cities will appear at the next update QV allows (the 6th and 20th of each month)."
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"불러오기가 멈췄어요.": "Loading got stuck.",
+"🔄 캐시 비우고 다시 불러오기": "🔄 Clear cache and reload"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});
