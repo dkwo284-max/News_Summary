@@ -1,6 +1,6 @@
 {
  "date": "2026-12-15",
- "generated_at": "2026-12-15T03:20:37+13:00",
+ "generated_at": "2026-12-15T03:40:55+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -1368,15 +1368,20 @@
   },
   "akl_safety": {
    "label": "치안",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 공항 필로폰 대규모 적발과 야간 거리 안전 소식이 전해졌습니다.",
    "items": [
     {
      "id": "a9a608aef3f6",
-     "title_ko": "Local eyes on the streets after dark",
+     "title_ko": "해 진 뒤 거리 살피는 지역 주민들의 눈길",
      "summary_ko": [
-      "Local eyes on the streets after dark"
+      "해가 진 뒤 거리를 살피는 지역 주민 활동이 소개됐습니다.",
+      "오클랜드 시 소식지 아우어오클랜드가 야간 거리 안전을 조명했습니다.",
+      "일상 속 지역사회의 관심으로 안전한 밤거리 조성이 기대됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1386,7 +1391,7 @@
      ],
      "original_title": "Local eyes on the streets after dark",
      "published_at": "2026-12-13T23:38+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "야간 이동 시 오클랜드 동네 안전 분위기를 살피는 데 참고됩니다.",
      "tone": "positive",
      "axes": [
       2,
@@ -1396,15 +1401,26 @@
      ],
      "pick": "생활과 관련 · 새로운 전개",
      "pick_en": "Relevant to you · New development",
-     "title_en": "Local eyes on the streets after dark"
+     "title_en": "Local eyes on the streets after dark",
+     "summary_en": [
+      "Community efforts watching streets after dark in Auckland were highlighted.",
+      "OurAuckland featured local residents keeping an eye on night-time street safety.",
+      "Everyday community vigilance is expected to support safer evenings across neighbourhoods."
+     ],
+     "why_it_matters_en": "This provides context on local community safety awareness when travelling at night."
     },
     {
      "id": "b6d141d93e0f",
-     "title_ko": "Customs officers uncover $6.5m meth haul in young woman’s suitcase",
+     "title_ko": "세관, 여행 가방서 650만 달러 상당 필로폰 적발",
      "summary_ko": [
-      "Customs officers uncover $6.5m meth haul in young woman’s suitcase"
+      "뉴질랜드 세관이 한 젊은 여성의 여행 가방에서 마약을 적발했습니다.",
+      "발견된 필로폰 규모는 시가 650만 달러 상당으로 집계됐습니다.",
+      "세관 당국의 국경 마약 단속이 엄정하게 이뤄지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1414,7 +1430,12 @@
      ],
      "original_title": "Customs officers uncover $6.5m meth haul in young woman’s suitcase",
      "published_at": "2026-12-14T06:54+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "공항 반입 규정이 엄격하므로 귀국·여행 시 수하물 관리에 유의해야 합니다.",
+     "figure": {
+      "v": "650만 달러",
+      "l": "적발 필로폰 규모",
+      "l_en": "Seized meth value"
+     },
      "tone": "negative",
      "axes": [
       1,
@@ -1424,15 +1445,26 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Customs officers uncover $6.5m meth haul in young woman’s suitcase"
+     "title_en": "Customs uncover $6.5m meth haul in young woman's suitcase",
+     "summary_en": [
+      "New Zealand Customs officers discovered illicit drugs inside a young woman's suitcase.",
+      "The seized methamphetamine haul was valued at $6.5 million.",
+      "Border authorities continue to enforce strict controls against drug smuggling."
+     ],
+     "why_it_matters_en": "Strict border checks highlight the need for careful luggage management during travel."
     },
     {
      "id": "cb447ecf269e",
-     "title_ko": "Almost 22kg of methamphetamine found in British woman’s luggage at Auckland Airport",
+     "title_ko": "오클랜드 공항 수하물서 필로폰 약 22kg 적발",
      "summary_ko": [
-      "Officers searched the 23-year-old early on Sunday and found 20 vacuum-sealed pa…"
+      "오클랜드 공항에서 23세 여성의 수하물 속 필로폰 약 22kg이 적발됐습니다.",
+      "진공 포장된 20개 꾸러미가 발견돼 마누카우 지방법원에 기소됐습니다.",
+      "세관은 여름 성수기를 노린 밀수 시도에 위험 분석과 단속을 강화합니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1454,7 +1486,12 @@
      ],
      "original_title": "Almost 22kg of methamphetamine found in British woman’s luggage at Auckland Airport",
      "published_at": "2026-12-14T05:35+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "여름 여행 성수기 공항 세관 검색이 강화돼 출입국 시 주의가 필요합니다.",
+     "figure": {
+      "v": "약 22kg",
+      "l": "공항 적발 필로폰",
+      "l_en": "Meth found at airport"
+     },
      "tone": "negative",
      "axes": [
       1,
@@ -1464,25 +1501,33 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Almost 22kg of methamphetamine found in British woman’s luggage at Auckland Airport",
+     "title_en": "Almost 22kg of meth found in luggage at Auckland Airport",
      "summary_en": [
-      "Officers searched the 23-year-old early on Sunday and found 20 vacuum-sealed packages of a white crystalline substance covered in brown liquid."
-     ]
+      "Nearly 22kg of methamphetamine was found in a 23-year-old woman's luggage at Auckland Airport.",
+      "Officers seized 20 vacuum-sealed packages, leading to charges in Manukau District Court.",
+      "Customs is stepping up risk analysis and inspections during the busy summer travel season."
+     ],
+     "why_it_matters_en": "Heightened summer customs scrutiny at Auckland Airport calls for care when travelling."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Large meth seizures at Auckland Airport and local night street safety feature in today's safety news."
   },
   "akl_local": {
    "label": "동네",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "공항 공사와 철도 계획, 시의회 재산세·소송 비용 논란이 주요 현안입니다.",
    "items": [
     {
      "id": "522a2247d326",
-     "title_ko": "Auckland Airport construction: What you need to know before you go",
+     "title_ko": "오클랜드 공항 공사, 출발 전 확인해야 할 사항",
      "summary_ko": [
-      "Auckland Airport construction: What you need to know before you go"
+      "오클랜드 공항 내 공사가 진행되면서 이용객의 사전 확인이 안내됐습니다.",
+      "공항 방문 전 이동 동선과 공사 영향을 미리 살필 필요가 있습니다.",
+      "연말 여행객 증가와 맞물려 공항 이용 시 여유 있는 출발이 요구됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "교통",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1492,7 +1537,7 @@
      ],
      "original_title": "Auckland Airport construction: What you need to know before you go",
      "published_at": "2026-12-08T00:41+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "방학·연말 항공편 이용 시 공항 공사 여파를 미리 점검하면 좋습니다.",
      "tone": "neutral",
      "axes": [
       2,
@@ -1502,15 +1547,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Auckland Airport construction: What you need to know before you go"
+     "title_en": "Auckland Airport construction: What to know before you go",
+     "summary_en": [
+      "Travellers have been advised to check updates amid ongoing construction at Auckland Airport.",
+      "Passengers need to review access routes and construction impacts before heading to the airport.",
+      "With busy holiday travel, allowing extra time before flights is important."
+     ],
+     "why_it_matters_en": "Checking construction impacts ahead of time helps avoid delays on upcoming flights."
     },
     {
      "id": "7d5dd41d14ee",
-     "title_ko": "Breaking down the rail proposal from the Long Term Plan",
+     "title_ko": "오클랜드 장기계획 내 철도 제안 상세 분석",
      "summary_ko": [
-      "Breaking down the rail proposal from the Long Term Plan"
+      "교통 매체 그레이터 오클랜드가 장기계획의 철도 제안을 분석했습니다.",
+      "오클랜드 시의 장기 투자 계획에 담긴 철도 노선 구상이 다뤄졌습니다.",
+      "향후 대중교통 인프라 확충 방향이 지역 이동 편의에 영향을 줄 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "교통",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1520,7 +1576,7 @@
      ],
      "original_title": "Breaking down the rail proposal from the Long Term Plan",
      "published_at": "2026-12-14T00:25+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "졸업 후 취업과 거주지 선택 시 철도 노선 확충 계획을 참고할 수 있습니다.",
      "tone": "neutral",
      "axes": [
       2,
@@ -1530,15 +1586,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Breaking down the rail proposal from the Long Term Plan"
+     "title_en": "Breaking down the rail proposal from the Long Term Plan",
+     "summary_en": [
+      "Transport publication Greater Auckland analysed the rail proposal in the Long Term Plan.",
+      "The review examined rail network plans included in Auckland's long-term investment framework.",
+      "Future public transport expansion plans could shape commuting convenience across the city."
+     ],
+     "why_it_matters_en": "Long-term rail plans can inform future job commute and housing decisions after graduation."
     },
     {
      "id": "7207d0c405f8",
-     "title_ko": "Auckland Council warns rates cap could hurt services and democracy",
+     "title_ko": "오클랜드 시의회, 재산세 상한제가 공공서비스 해칠 것 경고",
      "summary_ko": [
-      "Auckland Council warns rates cap could hurt services and democracy"
+      "오클랜드 시의회가 재산세 상한제 도입 가능성에 우려를 표명했습니다.",
+      "시의회는 상한제가 지역 공공서비스와 민주주의를 훼손할 수 있다고 경고했습니다.",
+      "지방세 정책을 둘러싼 시의회와 정부 간 논의가 이어질 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1548,7 +1615,7 @@
      ],
      "original_title": "Auckland Council warns rates cap could hurt services and democracy",
      "published_at": "2026-12-13T16:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지방세 변동은 오클랜드 공공서비스 수준과 향후 렌트비에 영향을 줄 수 있습니다.",
      "tone": "negative",
      "axes": [
       2,
@@ -1558,15 +1625,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Auckland Council warns rates cap could hurt services and democracy"
+     "title_en": "Auckland Council warns rates cap could hurt services and democracy",
+     "summary_en": [
+      "Auckland Council has raised concerns over a potential cap on local rates.",
+      "Council warned that a rates cap could harm public services and local democracy.",
+      "Debate over local government funding and rates policy is set to continue."
+     ],
+     "why_it_matters_en": "Changes to local rates policy can affect Auckland council services and future rental costs."
     },
     {
      "id": "b73101c71178",
-     "title_ko": "Revealed: Auckland Council spent over $200,000 on Western Springs court battles",
+     "title_ko": "오클랜드 시의회, 웨스턴 스프링스 소송에 20만 달러 넘게 지출",
      "summary_ko": [
-      "Revealed: Auckland Council spent over $200,000 on Western Springs court battles"
+      "오클랜드 시의회가 웨스턴 스프링스 관련 법정 다툼에 거액을 지출했습니다.",
+      "소송 비용으로 투입된 예산은 20만 달러를 넘어선 것으로 드러났습니다.",
+      "시의회 예산 집행의 효율성과 적절성에 대한 지역사회의 관심이 높아집니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1576,7 +1654,12 @@
      ],
      "original_title": "Revealed: Auckland Council spent over $200,000 on Western Springs court battles",
      "published_at": "2026-12-14T07:55+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "시의회 예산 지출 내역은 지역 행정 효율성과 지방세 운용을 가늠하게 합니다.",
+     "figure": {
+      "v": "20만 달러 초과",
+      "l": "시의회 소송 비용",
+      "l_en": "Council legal spend"
+     },
      "tone": "negative",
      "axes": [
       1,
@@ -1586,15 +1669,26 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Revealed: Auckland Council spent over $200,000 on Western Springs court battles"
+     "title_en": "Auckland Council spent over $200,000 on Western Springs court battles",
+     "summary_en": [
+      "Auckland Council spent a substantial sum on legal battles over Western Springs.",
+      "Revealed figures show the council's court battle spending exceeded $200,000.",
+      "Public scrutiny over how council manages legal and operational spending is growing."
+     ],
+     "why_it_matters_en": "Council legal spending offers insight into local governance and rates management."
     },
     {
      "id": "18240179248c",
-     "title_ko": "Auckland peace talks, Michael Wood’s emails and a supermarket breakup warning",
+     "title_ko": "오클랜드 화해 논의·마이클 우드 이메일·슈퍼마켓 분할 경고",
      "summary_ko": [
-      "Auckland peace talks, Michael Wood’s emails and a supermarket breakup warning"
+      "더 스핀오프가 오클랜드 화해 논의 등 주요 지역 현안을 묶어 전했습니다.",
+      "마이클 우드의 이메일과 슈퍼마켓 분할 경고 소식이 함께 다뤄졌습니다.",
+      "지역 정치와 유통 시장 경쟁 관련 이슈들이 주목받고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1604,7 +1698,7 @@
      ],
      "original_title": "Auckland peace talks, Michael Wood’s emails and a supermarket breakup warning",
      "published_at": "2026-12-13T18:28+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "슈퍼마켓 시장 경쟁 관련 논의는 향후 오클랜드 식료품 물가와 연결됩니다.",
      "tone": "neutral",
      "axes": [
       1,
@@ -1614,22 +1708,33 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Auckland peace talks, Michael Wood’s emails and a supermarket breakup warning"
+     "title_en": "Auckland peace talks, Michael Wood's emails and supermarket breakup warning",
+     "summary_en": [
+      "The Spinoff covered Auckland peace talks alongside major political and economic news.",
+      "Reports on Michael Wood's emails and a supermarket breakup warning were included.",
+      "Local political developments and grocery sector competition issues remain in focus."
+     ],
+     "why_it_matters_en": "Discussions on supermarket competition are relevant to future grocery costs in Auckland."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Airport works, rail plans, and council debates on rates caps and legal costs lead local news."
   },
   "akl_life": {
    "label": "생활",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "여름철 해변 수질 정보 확대와 물놀이 안전, 말벌 주의가 안내됐습니다.",
    "items": [
     {
      "id": "be8169624d7b",
-     "title_ko": "More beaches, more confidence: Safeswim expands to 173 locations in time for summer",
+     "title_ko": "여름 맞아 세이프스윔 수질 정보 제공 해변 173곳으로 확대",
      "summary_ko": [
-      "More beaches, more confidence: Safeswim expands to 173 locations in time for su…"
+      "오클랜드 해변 수질 안내 서비스 세이프스윔이 여름을 맞아 확대됐습니다.",
+      "수질과 안전 정보를 제공하는 지점이 총 173곳으로 늘었습니다.",
+      "여름철 야외 물놀이를 즐기는 시민들이 더 안심하고 해변을 찾을 수 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "날씨"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1639,7 +1744,12 @@
      ],
      "original_title": "More beaches, more confidence: Safeswim expands to 173 locations in time for summer",
      "published_at": "2026-12-14T08:08+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "방학·여름철 오클랜드 해변 방문 전 실시간 수질 확인에 유용합니다.",
+     "figure": {
+      "v": "173곳",
+      "l": "세이프스윔 지점",
+      "l_en": "Safeswim locations"
+     },
      "tone": "positive",
      "axes": [
       2,
@@ -1649,15 +1759,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "More beaches, more confidence: Safeswim expands to 173 locations in time for summer"
+     "title_en": "Safeswim expands to 173 locations in time for summer",
+     "summary_en": [
+      "Auckland's beach water quality service Safeswim has expanded ahead of summer.",
+      "The network now provides water quality and safety updates across 173 locations.",
+      "Residents can check conditions with greater confidence before visiting local beaches."
+     ],
+     "why_it_matters_en": "The expanded tool is useful for checking safe water conditions at Auckland beaches in summer."
     },
     {
      "id": "cc339f26a6d2",
-     "title_ko": "Cool pools, calm heads: Auckland Council’s summer reminder to stay water-wise",
+     "title_ko": "오클랜드 시의회, 여름철 수영장·물놀이 안전 수칙 당부",
      "summary_ko": [
-      "Cool pools, calm heads: Auckland Council’s summer reminder to stay water-wise"
+      "오클랜드 시의회가 여름철을 맞아 안전한 물놀이 수칙 준수를 당부했습니다.",
+      "수영장과 해변 이용 시 침착한 대처와 물 안전 인식이 강조됐습니다.",
+      "무더운 여름 휴가철 지역 내 물놀이 안전사고 예방이 중요해졌습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "날씨"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1667,7 +1788,7 @@
      ],
      "original_title": "Cool pools, calm heads: Auckland Council’s summer reminder to stay water-wise",
      "published_at": "2026-12-14T08:08+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "여름철 수영장이나 해변을 이용할 때 안전 수칙을 다시 챙기는 계기가 됩니다.",
      "tone": "neutral",
      "axes": [
       2,
@@ -1677,15 +1798,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Cool pools, calm heads: Auckland Council’s summer reminder to stay water-wise"
+     "title_en": "Auckland Council's summer reminder to stay water-wise",
+     "summary_en": [
+      "Auckland Council issued a summer reminder encouraging residents to stay water-wise.",
+      "Calm behaviour and water safety awareness at pools and beaches were emphasised.",
+      "Preventing water-related incidents remains a priority through the summer break."
+     ],
+     "why_it_matters_en": "It serves as a timely reminder to follow safety guidelines at pools and beaches this summer."
     },
     {
      "id": "01b1fb4f7cad",
-     "title_ko": "Yellow-legged hornets in Auckland",
+     "title_ko": "오클랜드 내 노란다리말벌 관련 당국 안내",
      "summary_ko": [
-      "Yellow-legged hornets in Auckland"
+      "뉴질랜드 1차산업부가 오클랜드의 노란다리말벌 관련 안내를 올렸습니다.",
+      "오클랜드 지역에서 노란다리말벌 관련 동향과 주의 사항을 다뤘습니다.",
+      "야외 활동 시 말벌류에 대한 시민들의 관심과 주의가 요구됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "재난"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1695,7 +1827,7 @@
      ],
      "original_title": "Yellow-legged hornets in Auckland",
      "published_at": "2026-12-11T08:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 야외 활동이나 정원·공원 이용 시 외래 말벌 안전에 유의해야 합니다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1705,10 +1837,16 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Yellow-legged hornets in Auckland"
+     "title_en": "Yellow-legged hornets in Auckland",
+     "summary_en": [
+      "The Ministry for Primary Industries published an update on yellow-legged hornets in Auckland.",
+      "The notice covers the presence and guidance regarding yellow-legged hornets in the region.",
+      "Residents spending time outdoors are urged to stay alert around hornets."
+     ],
+     "why_it_matters_en": "It highlights the need to stay watchful for hornets during outdoor activities in Auckland."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland expanded beach water checks for summer alongside water safety and hornet alerts."
   },
   "akl_property": {
    "label": "부동산",
@@ -1766,16 +1904,19 @@
   },
   "akl_health": {
    "label": "의료",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오페라 가수가 미들모어 병원을 찾아 연말 캐럴 공연을 선보였습니다.",
    "items": [
     {
      "id": "d680f5187e59",
-     "title_ko": "Opera singer brings carols and cheer to Middlemore Hospital",
+     "title_ko": "오페라 가수, 미들모어 병원에 캐럴과 온기 전해",
      "summary_ko": [
-      "Opera singer brings carols and cheer to Middlemore Hospital"
+      "한 오페라 가수가 오클랜드 미들모어 병원을 찾아 캐럴 공연을 선보였습니다.",
+      "연말을 맞아 미들모어 병원에 따뜻한 분위기와 활기를 전했습니다.",
+      "지역 공공병원 내 연말 문화 나눔 활동이 따뜻한 인상을 남겼습니다."
      ],
      "tags": [
-      "의료"
+      "의료",
+      "사회"
      ],
      "importance": 4,
      "sources": [
@@ -1786,7 +1927,7 @@
      ],
      "original_title": "Opera singer brings carols and cheer to Middlemore Hospital",
      "published_at": "2026-12-13T20:52+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "남부 오클랜드 주요 공공병원인 미들모어 병원의 연말 지역사회 소식입니다.",
      "tone": "positive",
      "axes": [
       1,
@@ -1796,24 +1937,32 @@
      ],
      "pick": "새로운 전개",
      "pick_en": "New development",
-     "title_en": "Opera singer brings carols and cheer to Middlemore Hospital"
+     "title_en": "Opera singer brings carols and cheer to Middlemore Hospital",
+     "summary_en": [
+      "An opera singer visited Auckland's Middlemore Hospital to perform Christmas carols.",
+      "The performance brought festive cheer and warmth to the hospital for the holidays.",
+      "Community festive initiatives added a positive atmosphere at the local public hospital."
+     ],
+     "why_it_matters_en": "It shares positive community news from Middlemore Hospital, a key South Auckland facility."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "An opera singer brought Christmas carols and holiday cheer to Middlemore Hospital."
   },
   "akl_education": {
    "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "남부 학교 교실 부족과 이사회 사임, 방학 도서관 프로그램이 주목받았습니다.",
    "items": [
     {
      "id": "cf0769e62a83",
-     "title_ko": "South Auckland schools using libraries, wharekai, as classrooms amid growing rolls",
+     "title_ko": "학생 수 급증한 남부 오클랜드 학교들, 도서관까지 교실로 전환",
      "summary_ko": [
-      "\"It’s very cramped for the teachers teaching in here,\" says principal Simon Cra…",
-      "\"With 25-plus students in here, it’s very hot, very sweaty.\""
+      "파파쿠라와 파파토에토에 등 남부 오클랜드 학교들이 교실 부족을 겪고 있습니다.",
+      "아오레레 칼리지는 학생이 1,700명으로 늘어 도서관까지 교실로 바꿀 예정입니다.",
+      "올해 예산에서 신규 교실 지원이 빠져 당분간 과밀 학급 운영이 불가피합니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -1824,7 +1973,12 @@
      ],
      "original_title": "South Auckland schools using libraries, wharekai, as classrooms amid growing rolls",
      "published_at": "2026-12-14T00:05+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "남부 오클랜드 주거 개발에 따른 지역 인프라와 교육 여건 변화를 보여줍니다.",
+     "figure": {
+      "v": "1,700명",
+      "l": "아오레레고 학생수",
+      "l_en": "Aorere College roll"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -1834,20 +1988,25 @@
      ],
      "pick": "내 생활과 직결 · 여러 사람에게 영향",
      "pick_en": "Directly affects you · Affects a fair number of people",
-     "title_en": "South Auckland schools using libraries, wharekai, as classrooms amid growing rolls",
+     "title_en": "South Auckland schools use libraries as classrooms amid growing rolls",
      "summary_en": [
-      "\"It’s very cramped for the teachers teaching in here,\" says principal Simon Craggs.",
-      "\"With 25-plus students in here, it’s very hot, very sweaty.\""
-     ]
+      "Schools in fast-growing South Auckland areas like Papakura and Papatoetoe face classroom shortages.",
+      "Aorere College's roll has grown to 1,700 students, forcing its library into two classrooms.",
+      "Having missed out on new classrooms in this year's budget, cramped spaces will persist."
+     ],
+     "why_it_matters_en": "It illustrates how South Auckland housing growth is straining local education infrastructure."
     },
     {
      "id": "db2ef2a0d5cf",
-     "title_ko": "Auckland school board raised finance concerns weeks before members quit en masse",
+     "title_ko": "오클랜드 한 학교 이사회, 재정 우려 제기 몇 주 뒤 전원 사임",
      "summary_ko": [
-      "The board resigned in October and the principal resigned last week."
+      "오클랜드의 한 학교 이사회가 재정 우려를 제기한 뒤 전원 사임했습니다.",
+      "이사회는 지난 10월 물러났고 교장도 지난주 사임한 것으로 전해졌습니다.",
+      "학교 운영진 공백과 재정 건전성 확보를 위한 후속 조치가 주목됩니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1858,7 +2017,7 @@
      ],
      "original_title": "Auckland school board raised finance concerns weeks before members quit en masse",
      "published_at": "2026-12-13T16:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 내 일부 학교의 재정 압박과 운영상 어려움을 보여주는 사례입니다.",
      "tone": "negative",
      "axes": [
       2,
@@ -1868,19 +2027,25 @@
      ],
      "pick": "생활과 관련 · 새로운 전개",
      "pick_en": "Relevant to you · New development",
-     "title_en": "Auckland school board raised finance concerns weeks before members quit en masse",
+     "title_en": "Auckland school board raised finance concerns before members quit en masse",
      "summary_en": [
-      "The board resigned in October and the principal resigned last week."
-     ]
+      "An Auckland school board resigned en masse weeks after raising financial concerns.",
+      "The board members stepped down in October, and the principal resigned last week.",
+      "Attention now turns to leadership transition and addressing the school's finances."
+     ],
+     "why_it_matters_en": "It reflects financial and governance pressures affecting some schools in Auckland."
     },
     {
      "id": "421692232aa5",
-     "title_ko": "Raumati Reads school holiday programme - Botany Library",
+     "title_ko": "보타니 도서관, 여름방학 독서 프로그램 운영",
      "summary_ko": [
-      "Raumati Reads school holiday programme - Botany Library"
+      "오클랜드 보타니 도서관이 라마티 리즈 방학 독서 프로그램을 진행합니다.",
+      "여름 학교 방학 기간에 맞춰 지역 이용자를 위해 마련된 행사입니다.",
+      "동부 오클랜드 지역 주민과 가족들이 도서관 문화 프로그램에 참여할 수 있습니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 5,
      "sources": [
@@ -1891,7 +2056,7 @@
      ],
      "original_title": "Raumati Reads school holiday programme - Botany Library",
      "published_at": "2026-12-14T07:50+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "동부 오클랜드 거주 시 무료 도서관 방학·문화 프로그램을 이용할 수 있습니다.",
      "tone": "positive",
      "axes": [
       2,
@@ -1901,10 +2066,16 @@
      ],
      "pick": "생활과 관련 · 새로운 전개",
      "pick_en": "Relevant to you · New development",
-     "title_en": "Raumati Reads school holiday programme - Botany Library"
+     "title_en": "Raumati Reads school holiday programme at Botany Library",
+     "summary_en": [
+      "Botany Library in Auckland is hosting the Raumati Reads school holiday programme.",
+      "The initiative is scheduled to run during the summer school holiday period.",
+      "Local residents in East Auckland can engage in community library activities."
+     ],
+     "why_it_matters_en": "Residents in East Auckland can take advantage of free local library events over summer."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "South Auckland classroom shortages, a school board resignation, and holiday library events stand out."
   },
   "nz_immigration": {
    "label": "이민 레이더",
@@ -2534,12 +2705,12 @@
    }
   ],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_health, akl_education, nz_immigration",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
    "items": 68,
-   "bad": 63,
+   "bad": 48,
    "redone": [],
    "bad_ids": [
     "3aaf95234048",
@@ -2573,6 +2744,62 @@
     "febb7f7d8927",
     "86aff94badb1"
    ]
+  },
+  "rank_retries": 1,
+  "repaired": {
+   "summary": [
+    "akl_safety",
+    "akl_local",
+    "akl_life",
+    "akl_health",
+    "akl_education"
+   ],
+   "insight": false,
+   "requests": 1
   }
+ },
+ "podcast": {
+  "date": "2026-12-15",
+  "title": "12월 15일 오클랜드·뉴질랜드 브리핑",
+  "title_en": "Auckland & NZ briefing, December 15",
+  "intro": "12월 15일 화요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "segments": [
+   {
+    "id": "cf0769e62a83",
+    "region": "akl",
+    "title": "학생 수 급증한 남부 오클랜드 학교들, 도서관까지 교실로 전환",
+    "text": "먼저 오클랜드 소식입니다. 학생 수 급증한 남부 오클랜드 학교들, 도서관까지 교실로 전환. 파파쿠라와 파파토에토에 등 남부 오클랜드 학교들이 교실 부족을 겪고 있습니다. 아오레레 칼리지는 학생이 1,700명으로 늘어 도서관까지 교실로 바꿀 예정입니다.",
+    "title_en": "South Auckland schools use libraries as classrooms amid grow",
+    "text_en": "First, news from Auckland. South Auckland schools use libraries as classrooms amid growing rolls. Schools in fast-growing South Auckland areas like Papakura and Papatoetoe face classroom shortages. Aorere College's roll has grown to 1,700 students, forcing its library into two classrooms."
+   },
+   {
+    "id": "db2ef2a0d5cf",
+    "region": "akl",
+    "title": "오클랜드 한 학교 이사회, 재정 우려 제기 몇 주 뒤 전원 사임",
+    "text": "오클랜드 한 학교 이사회, 재정 우려 제기 몇 주 뒤 전원 사임. 오클랜드의 한 학교 이사회가 재정 우려를 제기한 뒤 전원 사임했습니다. 이사회는 지난 10월 물러났고 교장도 지난주 사임한 것으로 전해졌습니다.",
+    "title_en": "Auckland school board raised finance concerns before members",
+    "text_en": "Auckland school board raised finance concerns before members quit en masse. An Auckland school board resigned en masse weeks after raising financial concerns. The board members stepped down in October, and the principal resigned last week."
+   },
+   {
+    "id": "522a2247d326",
+    "region": "akl",
+    "title": "오클랜드 공항 공사, 출발 전 확인해야 할 사항",
+    "text": "오클랜드 공항 공사, 출발 전 확인해야 할 사항. 오클랜드 공항 내 공사가 진행되면서 이용객의 사전 확인이 안내됐습니다. 공항 방문 전 이동 동선과 공사 영향을 미리 살필 필요가 있습니다.",
+    "title_en": "Auckland Airport construction: What to know before you go",
+    "text_en": "Auckland Airport construction: What to know before you go. Travellers have been advised to check updates amid ongoing construction at Auckland Airport. Passengers need to review access routes and construction impacts before heading to the airport."
+   },
+   {
+    "id": "7d5dd41d14ee",
+    "region": "akl",
+    "title": "오클랜드 장기계획 내 철도 제안 상세 분석",
+    "text": "오클랜드 장기계획 내 철도 제안 상세 분석. 교통 매체 그레이터 오클랜드가 장기계획의 철도 제안을 분석했습니다. 오클랜드 시의 장기 투자 계획에 담긴 철도 노선 구상이 다뤄졌습니다.",
+    "title_en": "Breaking down the rail proposal from the Long Term Plan",
+    "text_en": "Breaking down the rail proposal from the Long Term Plan. Transport publication Greater Auckland analysed the rail proposal in the Long Term Plan. The review examined rail network plans included in Auckland's long-term investment framework."
+   }
+  ],
+  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
+  "source": "template",
+  "intro_en": "It's Tuesday, December 15. Here's today's top news from Auckland and New Zealand.",
+  "outro_en": "That's all for today's briefing. Have a great day."
  }
 }
