@@ -2726,7 +2726,7 @@
   "degraded": true,
   "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
   "rank_fallback": true,
-  "retries": 1,
+  "retries": 2,
   "quality": {
    "items": 74,
    "bad": 47,
@@ -2764,20 +2764,11 @@
     "014e8b043f46"
    ]
   },
-  "rank_retries": 1,
+  "rank_retries": 2,
   "reranked": {
-   "at": "2026-12-15T14:41:22+00:00",
-   "rescored": [
-    "nz"
-   ],
-   "sections": [
-    "akl_safety",
-    "akl_local",
-    "akl_life",
-    "akl_property",
-    "akl_health",
-    "akl_education"
-   ],
+   "at": "2026-12-15T15:06:22+00:00",
+   "rescored": [],
+   "sections": [],
    "pending": [
     "nz_economy",
     "nz_education",
@@ -2785,12 +2776,8 @@
     "nz_politics",
     "nz_society"
    ],
-   "dropped": {
-    "nz_immigration": [
-     "6a918aa27fba"
-    ]
-   },
-   "requests": 2
+   "dropped": {},
+   "requests": 0
   },
   "repaired": {
    "summary": [],
