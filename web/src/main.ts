@@ -690,6 +690,15 @@ function renderMain(): void {
       });
       return;
     }
+    if (tab.id === "kr" && sel === "kr_realestate") {
+      // 서울 25개 구 아파트 매매·전세·월세 흐름 (seoul-housing.json, 국토부 실거래가, 주 2회) — 기사 위에
+      const slot = h("div", {});
+      main.append(slot);
+      void import("./seoul").then(async (m) => {
+        const d = await m.loadSeoul();
+        if (slot.isConnected) slot.replaceChildren(d ? m.seoulView(h, d) : h("p", { class: "muted" }, "서울 구별 실거래 시세는 준비 중이에요."));
+      });
+    }
     if (sel !== "hood" && sel !== "leisure" && sel !== "car" && sel !== "tension") {
       const ov = overview((sel === "all" ? visibleSections(tab) : [sel as SectionKey]).filter((k) => brief!.sections[k]));
       if (ov) main.append(ov);
