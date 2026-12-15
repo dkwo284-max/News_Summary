@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T03:41:25+13:00",
+ "generated_at": "2026-12-16T04:38:14+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -946,17 +946,19 @@
   },
   "nz_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "의료 기부 증가와 사건사고 등 뉴질랜드 사회의 주요 소식을 전합니다.",
    "items": [
     {
      "id": "bb4348bf37b6",
-     "title_ko": "Thief stole nurses' Christmas gifts, so locals are raffling a ham",
+     "title_ko": "간호사 크리스마스 선물 도난 사건에 지역사회 온정",
      "summary_ko": [
-      "The Wairarapa Hospital nurses won't keep the replacement gifts, and are passing…"
+      "와이라라파 병원 응급실 직원 휴게실에서 간호사들의 크리스마스 선물이 도난당하는 사건이 발생했다.",
+      "이 소식을 접한 지역 주민 루이자 포트먼이 햄과 에어비앤비 숙박권 등을 상품으로 건 기부 경품 행사를 시작했다.",
+      "모인 선물은 크리스마스를 병원에서 보내는 어린이들에게 전달되어 따뜻한 감동을 주고 있다."
      ],
      "tags": [
-      "환율",
-      "의료"
+      "사회",
+      "사건사고"
      ],
      "importance": 10,
      "sources": [
@@ -967,21 +969,28 @@
      ],
      "original_title": "Thief stole nurses' Christmas gifts, so locals are raffling a ham",
      "published_at": "2026-12-15T04:40+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 지역사회의 강한 연대와 온정을 보여주는 미담입니다.",
      "tone": "neutral",
-     "title_en": "Thief stole nurses' Christmas gifts, so locals are raffling a ham",
+     "title_en": "Community raises support after nurses' Christmas gifts stolen",
      "summary_en": [
-      "The Wairarapa Hospital nurses won't keep the replacement gifts, and are passing them on to children in hospital on Christmas Day."
-     ]
+      "Christmas gifts for nurses were stolen from the emergency department staff room at Wairarapa Hospital.",
+      "Local resident Louisa Portman organized a fundraising raffle featuring a ham and an Airbnb stay.",
+      "The donated gifts will be given to children spending Christmas Day in the hospital."
+     ],
+     "why_it_matters_en": "It highlights the strong community solidarity and support in New Zealand."
     },
     {
      "id": "6b9cf6dff50d",
-     "title_ko": "Fatal Brynderwyn Hills crash: Person dies in hospital day after collision on notorious SH1 strip",
+     "title_ko": "브린더윈힐스 국도 1호선 충돌 사고로 1명 사망",
      "summary_ko": [
-      "Emergency services were called to the scene on State Highway 1 south of Whangār…"
+      "와이푸 인근 브린더윈힐스의 국도 1호선에서 차량 3대가 충돌하는 심각한 사고가 발생했다.",
+      "병원으로 이송되어 치료를 받던 부상자 1명이 전날 밤 끝내 사망했다고 경찰이 밝혔다.",
+      "경찰은 여름 휴가철 교통량 증가를 앞두고 해당 구간 운전자들에게 각별한 주의를 당부했다."
      ],
      "tags": [
-      "의료"
+      "치안",
+      "교통",
+      "사건사고"
      ],
      "importance": 8,
      "sources": [
@@ -996,21 +1005,32 @@
      ],
      "original_title": "Fatal Brynderwyn Hills crash: Person dies in hospital day after collision on notorious SH1 strip",
      "published_at": "2026-12-15T13:11+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 북부로 이동할 때 자주 지나는 도로인 만큼 안전 운전에 유의해야 합니다.",
+     "figure": {
+      "v": "3대",
+      "l": "충돌 차량",
+      "l_en": "Colliding vehicles"
+     },
      "tone": "negative",
-     "title_en": "Fatal Brynderwyn Hills crash: Person dies in hospital day after collision on notorious SH1 strip",
+     "title_en": "Person dies in hospital following serious Brynderwyn Hills crash on SH1",
      "summary_en": [
-      "Emergency services were called to the scene on State Highway 1 south of Whangārei on Sunday afternoon."
-     ]
+      "A three-vehicle collision occurred on State Highway 1 near the Brynderwyn Hills in Waipū.",
+      "Police confirmed that one person transported to the hospital in serious condition died last night.",
+      "Authorities urged motorists to exercise extreme caution with traffic volumes rising over summer."
+     ],
+     "why_it_matters_en": "Drivers should exercise caution on this frequently used route north of Auckland."
     },
     {
      "id": "bbad30eab45c",
-     "title_ko": "'I'm still here': Lance Wiggs plans to keep working after health diagnosis",
+     "title_ko": "랜스 윅스, 건강 진단 이후에도 업무 지속 의지",
      "summary_ko": [
-      "Wiggs will progressively relinquish company directorships as his health require…"
+      "기업인 랜스 윅스가 최근 건강 진단을 받은 이후 점진적으로 기업 이사직에서 물러날 계획이다.",
+      "그럼에도 불구하고 그는 여전히 일선에서 계속해서 일하겠다는 의지를 밝혔다.",
+      "향후 건강 상태에 따라 기업 경영 참여 폭을 줄여나갈 것으로 전망된다."
      ],
      "tags": [
-      "의료"
+      "사회",
+      "경제"
      ],
      "importance": 8,
      "sources": [
@@ -1021,20 +1041,26 @@
      ],
      "original_title": "'I'm still here': Lance Wiggs plans to keep working after health diagnosis",
      "published_at": "2026-12-15T09:39+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 비즈니스 리더의 건강 관련 행보는 경제 및 고용 시장 전반에 관심사가 됩니다.",
      "tone": "neutral",
-     "title_en": "'I'm still here': Lance Wiggs plans to keep working after health diagnosis",
+     "title_en": "Lance Wiggs plans to keep working after health diagnosis",
      "summary_en": [
-      "Wiggs will progressively relinquish company directorships as his health requires."
-     ]
+      "Business figure Lance Wiggs plans to progressively step down from company directorships following a health diagnosis.",
+      "Despite the diagnosis, he has expressed his intention to keep working.",
+      "His involvement in corporate governance is expected to adjust based on his health needs."
+     ],
+     "why_it_matters_en": "Health updates of prominent business leaders draw attention in the local market."
     },
     {
      "id": "051c5a924139",
-     "title_ko": "Inside the floating factory: Undercover workers film aboard an NZ fishing trawler",
+     "title_ko": "어선 위 잠입 취재로 드러난 뉴질랜드 어업 현장",
      "summary_ko": [
-      "Two investigators with no commercial fishing experience got jobs on a vessel an…"
+      "상업용 어업 경력이 없는 두 명의 조사관이 뉴질랜드 어선에 위장 취업하여 내부를 촬영했다.",
+      "이들은 떠다니는 공장과 같은 어선 내부의 실제 작업 환경을 카메라에 담았다.",
+      "이번 잠입 취재 영상은 향후 수산업계의 노동 및 운영 환경에 대한 논의를 촉발할 것으로 보인다."
      ],
      "tags": [
+      "사회",
       "고용"
      ],
      "importance": 8,
@@ -1050,21 +1076,33 @@
      ],
      "original_title": "Inside the floating factory: Undercover workers film aboard an NZ fishing trawler",
      "published_at": "2026-12-15T06:06+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "수산업계의 고용 환경과 노동 실태를 가늠해 볼 수 있는 사례입니다.",
+     "figure": {
+      "v": "2명",
+      "l": "잠입 조사관",
+      "l_en": "Undercover investigators"
+     },
      "tone": "neutral",
-     "title_en": "Inside the floating factory: Undercover workers film aboard an NZ fishing trawler",
+     "title_en": "Undercover workers film aboard New Zealand fishing trawler",
      "summary_en": [
-      "Two investigators with no commercial fishing experience got jobs on a vessel and filmed below deck on their phones."
-     ]
+      "Two investigators without commercial fishing experience secured jobs on a local vessel to film undercover.",
+      "They captured footage inside the floating factory-style fishing trawler.",
+      "The footage is expected to spark discussions on working conditions within the fishing industry."
+     ],
+     "why_it_matters_en": "It provides a glimpse into employment conditions within the commercial fishing sector."
     },
     {
      "id": "38a90cb4a7ce",
-     "title_ko": "New Zealanders increasingly relying on donations to fund medical care, report shows",
+     "title_ko": "의료비 모금에 기부 의존도 높아지는 뉴질랜드",
      "summary_ko": [
-      "A report from online platform Givealittle shows people donated over $13 million…"
+      "기부 플랫폼 기브알리트에 따르면 뉴질랜드 전역에서 의료비를 타인의 기부금으로 충당하는 사례가 늘고 있다.",
+      "올해 모금된 총액 중 43퍼센트가 건강 관련 사유에 쓰여 2024년 대비 비중이 두 배로 증가했다.",
+      "고물가 속에서도 기부 총액은 유지되었으나 1인당 평균 기부금액은 감소하고 기부자 수는 증가했다."
      ],
      "tags": [
-      "의료"
+      "사회",
+      "의료",
+      "물가"
      ],
      "importance": 8,
      "sources": [
@@ -1075,20 +1113,31 @@
      ],
      "original_title": "New Zealanders increasingly relying on donations to fund medical care, report shows",
      "published_at": "2026-12-15T05:33+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "공공 의료 시스템의 한계로 인해 개인의 의료비 부담이 커지고 있음을 시사합니다.",
+     "figure": {
+      "v": "43%",
+      "l": "건강 관련 기부 비중",
+      "l_en": "Health donation share"
+     },
      "tone": "neutral",
-     "title_en": "New Zealanders increasingly relying on donations to fund medical care, report shows",
+     "title_en": "New Zealanders increasingly relying on donations for medical care",
      "summary_en": [
-      "A report from online platform Givealittle shows people donated over $13 million to health-related causes this year."
-     ]
+      "A Givealittle report shows New Zealanders increasingly rely on stranger generosity to fund medical care.",
+      "Health-related causes accounted for 43 percent of total donations, doubling since 2024.",
+      "While total donations remained steady, the median donation amount dropped while total donors increased."
+     ],
+     "why_it_matters_en": "It reflects growing financial pressures and reliance on community support for healthcare."
     },
     {
      "id": "e020ca22fdcb",
-     "title_ko": "Crown ordered to pay more than $480k in costs to mother who cares for disabled son",
+     "title_ko": "장애 아들 돌보는 어머니에게 소송 비용 48만 달러 명령",
      "summary_ko": [
-      "The Employment Court has ordered the Chief Executive of the Ministry of Social…"
+      "고용법원은 사회개발부 최고경영자에게 장애 아들을 돌보는 어머니에게 소송 비용을 지급하라고 명령했다.",
+      "지급해야 할 비용은 48만 달러를 초과하는 금액으로 결정되었다.",
+      "이번 판결은 정부 기관을 상대로 한 돌봄 노동 관련 소송에 중요한 선례가 될 전망이다."
      ],
      "tags": [
+      "사회",
       "고용"
      ],
      "importance": 7,
@@ -1100,21 +1149,33 @@
      ],
      "original_title": "Crown ordered to pay more than $480k in costs to mother who cares for disabled son",
      "published_at": "2026-12-15T01:35+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "돌봄 노동자의 권익과 정부 책임에 대한 법적 기준을 보여주는 사례입니다.",
+     "figure": {
+      "v": "48만 달러",
+      "l": "소송 비용",
+      "l_en": "Legal costs"
+     },
      "tone": "neutral",
-     "title_en": "Crown ordered to pay more than $480k in costs to mother who cares for disabled son",
+     "title_en": "Crown ordered to pay costs to mother caring for disabled son",
      "summary_en": [
-      "The Employment Court has ordered the Chief Executive of the Ministry of Social Development to pay $478,652.50 plus GST, along with $5000 in application costs, to family…"
-     ]
+      "The Employment Court ordered the Ministry of Social Development Chief Executive to pay legal costs.",
+      "The total amount ordered exceeds $480,000 to the mother who cares for her disabled son.",
+      "This ruling sets a significant precedent regarding caregiver rights and government liability."
+     ],
+     "why_it_matters_en": "It highlights legal precedents surrounding caregiver compensation and government accountability."
     },
     {
      "id": "953ce81851f9",
-     "title_ko": "Paddling pools, red carpet stains and a hole hidden by a towel: Hamilton tenant ordered to pay Kāinga Ora",
+     "title_ko": "해밀턴 세입자, 카이인가 오라에 배상 판결 받아",
      "summary_ko": [
-      "Paddling pools, red carpet stains and a hole hidden by a towel: Hamilton tenant…"
+      "해밀턴의 한 임차인이 수영장 설치, 붉은 카펫 오염, 수건으로 가린 구멍 등으로 주택을 훼손했다.",
+      "이에 따라 주택 공사 카이인가 오라는 세입자에게 배상금을 지급하라는 판결을 받았다.",
+      "렌트 주택 관리 및 세입자의 책임 범위에 대한 경각심을 높이는 계기가 될 것이다."
      ],
      "tags": [
-      "주거"
+      "사회",
+      "부동산",
+      "렌트"
      ],
      "importance": 7,
      "sources": [
@@ -1125,18 +1186,27 @@
      ],
      "original_title": "Paddling pools, red carpet stains and a hole hidden by a towel: Hamilton tenant ordered to pay Kāinga Ora",
      "published_at": "2026-12-14T23:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 등에서 렌트로 거주하는 유학생들이 주택 관리 의무를 환기하는 데 참고할 만합니다.",
      "tone": "neutral",
-     "title_en": "Paddling pools, red carpet stains and a hole hidden by a towel: Hamilton tenant ordered to pay Kāinga Ora"
+     "title_en": "Hamilton tenant ordered to pay Kāinga Ora for property damage",
+     "summary_en": [
+      "A Hamilton tenant caused property damage including paddling pools, stained carpets, and hidden holes.",
+      "Kāinga Ora successfully secured an order requiring the tenant to pay compensation.",
+      "The case emphasizes tenant responsibilities and property upkeep in rental housing."
+     ],
+     "why_it_matters_en": "It serves as a reminder of rental property maintenance obligations for tenants."
     },
     {
      "id": "014e8b043f46",
-     "title_ko": "Homes take 43 days to sell, longest since 2008 as prices fall",
+     "title_ko": "주택 가격 하락 속 매매 기간 2008년 이후 최장",
      "summary_ko": [
-      "Homes take 43 days to sell, longest since 2008 as prices fall"
+      "뉴질랜드 주택 가격이 하락세를 보이는 가운데 매물로 나와 팔리기까지 평균 43일이 소요되는 것으로 나타났다.",
+      "이는 2008년 이후 가장 긴 매매 소요 기간을 기록한 수치이다.",
+      "부동산 시장 침체와 구매자 우위 시장 분위기가 당분간 지속될 것으로 예상된다."
      ],
      "tags": [
-      "생활비"
+      "경제",
+      "부동산"
      ],
      "importance": 7,
      "sources": [
@@ -1147,26 +1217,39 @@
      ],
      "original_title": "Homes take 43 days to sell, longest since 2008 as prices fall",
      "published_at": "2026-12-14T21:29+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "졸업 후 취업과 정착을 준비하며 주택 구입을 고려할 때 시장 흐름을 파악하는 지표가 됩니다.",
+     "figure": {
+      "v": "43일",
+      "l": "주택 평균 매매 기간",
+      "l_en": "Average days to sell"
+     },
      "tone": "positive",
-     "title_en": "Homes take 43 days to sell, longest since 2008 as prices fall"
+     "title_en": "Homes take 43 days to sell as prices fall",
+     "summary_en": [
+      "New Zealand house prices are falling while the average time to sell has stretched to 43 days.",
+      "This marks the longest selling period recorded since 2008 amid market conditions.",
+      "The trend points to a cooling housing market and favorable conditions for buyers."
+     ],
+     "why_it_matters_en": "It offers insight into property market trends for those planning to settle long-term."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Key social news in New Zealand includes rising medical donations and local incidents."
   },
   "nz_education": {
    "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "초중고 학생들의 다양한 교육 활동과 교내 소식을 전합니다.",
    "items": [
     {
      "id": "8014af9d5ffb",
-     "title_ko": "A cabin in the woods has won an art school dropout a top NZ building award",
+     "title_ko": "미술학교 중퇴생, 숲속 오두막으로 건축상 수상",
      "summary_ko": [
-      "A cabin in the woods has won an art school dropout a top NZ building award"
+      "미술학교를 중퇴한 인물이 직접 지은 숲속 오두막으로 뉴질랜드 주요 건축상을 수상했다.",
+      "독창적인 디자인과 자연친화적인 건축 방식으로 심사위원들의 호평을 받았다.",
+      "정규 건축 교육을 받지 않은 이의 이색적인 수상으로 주목을 받고 있다."
      ],
      "tags": [
-      "환율",
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 10,
      "sources": [
@@ -1177,19 +1260,27 @@
      ],
      "original_title": "A cabin in the woods has won an art school dropout a top NZ building award",
      "published_at": "2026-12-15T05:03+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "예술 및 건축 분야에서 학위 외에 실무 역량과 창의성이 어떻게 평가받는지 보여줍니다.",
      "tone": "positive",
-     "title_en": "A cabin in the woods has won an art school dropout a top NZ building award"
+     "title_en": "Art school dropout wins top NZ building award with forest cabin",
+     "summary_en": [
+      "An art school dropout has won a major New Zealand building award for a cabin in the woods.",
+      "The design earned praise from judges for its creativity and integration with nature.",
+      "The achievement highlights alternative pathways to recognition in the design sector."
+     ],
+     "why_it_matters_en": "It illustrates how practical skills and creativity are valued in New Zealand industries."
     },
     {
      "id": "9dee7167db13",
-     "title_ko": "‘I definitely want to get rich’: The Kiwi primary school kids playing the sharemarket",
+     "title_ko": "주식시장 체험에 나선 캔터베리 초등학생들",
      "summary_ko": [
-      "While many adults are grappling with the cost of living, a group of Canterbury…"
+      "캔터베리의 한 초등학교 학생들이 생활고를 겪는 어른들과 달리 주식시장을 모의 체험하고 있다.",
+      "학생들은 투자와 경제 활동에 관심을 가지며 조기에 금융 지식을 쌓는 중이다.",
+      "어린 시절부터의 경제 교육이 향후 금융 이해력 향상에 긍정적인 영향을 미칠 것으로 보인다."
      ],
      "tags": [
-      "생활비",
-      "교육"
+      "교육",
+      "경제"
      ],
      "importance": 10,
      "sources": [
@@ -1200,21 +1291,27 @@
      ],
      "original_title": "‘I definitely want to get rich’: The Kiwi primary school kids playing the sharemarket",
      "published_at": "2026-12-15T02:57+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드의 조기 금융 교육 트렌드와 학생들의 실생활 경제 학습 방식을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "‘I definitely want to get rich’: The Kiwi primary school kids playing the sharemarket",
+     "title_en": "Canterbury primary school kids learning through sharemarket simulation",
      "summary_en": [
-      "While many adults are grappling with the cost of living, a group of Canterbury schoolchildren are getting a head start on some of life's most expensive lessons."
-     ]
+      "A group of primary school students in Canterbury is engaging with sharemarket simulations.",
+      "The children are exploring investments and financial concepts at an early age.",
+      "Early financial literacy education is expected to benefit students' future economic understanding."
+     ],
+     "why_it_matters_en": "It highlights practical financial education initiatives in local schools."
     },
     {
      "id": "9820cd55ed99",
-     "title_ko": "Primary school students show off kapa haka skills",
+     "title_ko": "초등학교 학생들이 선보이는 전통 카파 하카 실력",
      "summary_ko": [
-      "Primary school students show off kapa haka skills"
+      "초등학교 학생들이 마오리 전통 공연인 카파 하카 실력을 무대에서 뽐냈다.",
+      "학생들은 그동안 갈고닦은 노래와 춤을 통해 마오리 문화를 생생하게 표현했다.",
+      "지역사회와 학부모들의 큰 호응을 얻으며 문화 다양성 이해에 기여하고 있다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -1225,18 +1322,27 @@
      ],
      "original_title": "Primary school students show off kapa haka skills",
      "published_at": "2026-12-14T21:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 사회에서 마오리 문화가 교육 현장에 깊이 뿌리내리고 있음을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "Primary school students show off kapa haka skills"
+     "title_en": "Primary school students show off kapa haka skills",
+     "summary_en": [
+      "Primary school students showcased their traditional kapa haka performance skills.",
+      "The children demonstrated Māori culture through songs and dances practiced at school.",
+      "The event received strong support from the community and promoted cultural awareness."
+     ],
+     "why_it_matters_en": "It reflects the integration of Māori culture within the New Zealand education system."
     },
     {
      "id": "6f7f36823639",
-     "title_ko": "New Maitai School base blessed after 12-year wait",
+     "title_ko": "12년 만에 축복받은 마이타이 학교 새 분교",
      "summary_ko": [
-      "New Maitai School base blessed after 12-year wait"
+      "마이타이 학교의 새로운 분교가 12년의 기다림 끝에 공식적으로 문을 열고 축복식을 가졌다.",
+      "오랫동안 준비해 온 시설인 만큼 지역 교육계의 기대를 한 몸에 받고 있다.",
+      "학생들에게 더 나은 교육 환경을 제공하며 지역 특수교육 역량이 강화될 것으로 기대된다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1247,15 +1353,28 @@
      ],
      "original_title": "New Maitai School base blessed after 12-year wait",
      "published_at": "2026-12-14T23:25+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 교육 인프라 확충이 어떻게 이루어지는지 살펴볼 수 있는 소식입니다.",
+     "figure": {
+      "v": "12년",
+      "l": "준비 기간",
+      "l_en": "Wait time"
+     },
      "tone": "neutral",
-     "title_en": "New Maitai School base blessed after 12-year wait"
+     "title_en": "New Maitai School base blessed after 12-year wait",
+     "summary_en": [
+      "A new base for Maitai School was officially blessed after a 12-year wait.",
+      "The long-awaited facility is expected to serve students and the local community well.",
+      "It enhances special education infrastructure and resources in the region."
+     ],
+     "why_it_matters_en": "It shows improvements in regional educational facilities and support services."
     },
     {
      "id": "7c34291df779",
-     "title_ko": "Principal in Person with Gill Hedley, Rosehill School",
+     "title_ko": "로즈힐 학교 길 헐리와의 인터뷰",
      "summary_ko": [
-      "Principal in Person with Gill Hedley, Rosehill School"
+      "로즈힐 학교의 교장 길 헐리가 교육 철학과 학교 운영 방향에 대해 이야기를 나누었다.",
+      "학교 커뮤니티와 학생들이 직면한 과제들을 조명하며 교육 현장의 목소리를 전했다.",
+      "지역 교육 리더의 인터뷰를 통해 학교의 비전과 향후 계획을 엿볼 수 있다."
      ],
      "tags": [
       "교육"
@@ -1269,17 +1388,27 @@
      ],
      "original_title": "Principal in Person with Gill Hedley, Rosehill School",
      "published_at": "2026-12-14T21:38+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 학교의 리더십 방향성을 통해 교육계 분위기를 파악할 수 있습니다.",
      "tone": "neutral",
-     "title_en": "Principal in Person with Gill Hedley, Rosehill School"
+     "title_en": "Principal in Person with Gill Hedley from Rosehill School",
+     "summary_en": [
+      "Rosehill School Principal Gill Hedley discussed educational philosophies and school management.",
+      "The interview highlighted challenges and perspectives from within the local school community.",
+      "It provides insight into the leadership vision and future plans of the institution."
+     ],
+     "why_it_matters_en": "It offers a perspective on educational leadership in local institutions."
     },
     {
      "id": "7519f92d445a",
-     "title_ko": "Young girl says man followed, filmed and tried to grab her on way to school",
+     "title_ko": "등굣길 여학생 미행·촬영·접촉 시도 사건 발생",
      "summary_ko": [
-      "Young girl says man followed, filmed and tried to grab her on way to school"
+      "등교하던 어린 여학생이 남성으로부터 미행과 촬영을 당하고 붙잡힐 뻔한 사건이 발생했다.",
+      "피해 아동이 위험한 상황에서 가까스로 벗어난 가운데 경찰이 수사에 착수했다.",
+      "학부모와 학교 주변의 아동 안전 및 치안 경각심이 한층 높아질 것으로 보인다."
      ],
      "tags": [
+      "치안",
+      "사건사고",
       "교육"
      ],
      "importance": 7,
@@ -1291,18 +1420,28 @@
      ],
      "original_title": "Young girl says man followed, filmed and tried to grab her on way to school",
      "published_at": "2026-12-14T19:04+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "등굣길 아동 대상 범죄로 인해 거주 지역의 치안과 안전 대책 점검이 요구됩니다.",
      "tone": "neutral",
-     "title_en": "Young girl says man followed, filmed and tried to grab her on way to school"
+     "title_en": "Young girl followed, filmed and grabbed on way to school",
+     "summary_en": [
+      "A young girl was followed, filmed, and had a man try to grab her on her way to school.",
+      "The child managed to escape the alarming situation as police launched an investigation.",
+      "The incident raises concerns regarding child safety and security around school routes."
+     ],
+     "why_it_matters_en": "It highlights local safety and security issues around school routes."
     },
     {
      "id": "8693b4b123c2",
-     "title_ko": "Gastro outbreak: At least 14 teachers unwell at Hamilton school",
+     "title_ko": "해밀턴 학교 교사 최소 14명 식중독 증세 확진",
      "summary_ko": [
-      "Gastro outbreak: At least 14 teachers unwell at Hamilton school"
+      "해밀턴의 한 학교에서 최소 14명의 교사가 위장염 증세로 결근하거나 보건에 비상이 걸렸다.",
+      "보건 당국과 학교 측은 확산 방지를 위해 역학 조사와 위생 관리를 강화하고 있다.",
+      "학기말 교사들의 집단 감염으로 인해 학사 운영 차질이 우려된다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "의료",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1321,24 +1460,41 @@
      ],
      "original_title": "Gastro outbreak: At least 14 teachers unwell at Hamilton school",
      "published_at": "2026-12-14T07:37+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "학교 내 감염병 확산 상황은 교직원과 학생들의 건강 및 학교 운영에 직접적인 영향을 줍니다.",
+     "figure": {
+      "v": "14명",
+      "l": "식중독 교사",
+      "l_en": "Affected teachers"
+     },
      "tone": "negative",
-     "title_en": "Gastro outbreak: At least 14 teachers unwell at Hamilton school"
+     "title_en": "Gastro outbreak affects at least 14 teachers at Hamilton school",
+     "summary_en": [
+      "At least 14 teachers at a Hamilton school have fallen unwell due to a gastrointestinal outbreak.",
+      "Health authorities and school management are monitoring the situation to prevent further spread.",
+      "The cluster of infections among staff raises concerns for school operations near term."
+     ],
+     "why_it_matters_en": "School health outbreaks can impact local educational routines and staff availability."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Various educational activities and school news for students are reported."
   },
   "nz_economy": {
    "label": "경제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "내년 경제 성장 전망과 유제품 관련 환경 규제 등 경제 소식입니다.",
    "items": [
     {
      "id": "c87209343d9f",
-     "title_ko": "NZ economy set to outpace Australia in 2027 as fortunes reverse",
+     "title_ko": "2027년 뉴질랜드 경제 성장률 호주 추월 전망",
      "summary_ko": [
-      "Westpac senior economist Satish Ranchod said New Zealand's economy was benefiti…"
+      "웨스트팩의 새로운 경제 보고서에 따르면 뉴질랜드 경제 성장이 2027년에 호주를 앞지를 것으로 예상된다.",
+      "내년 뉴질랜드 경제는 2.8퍼센트 성장하여 호주의 1.2퍼센트를 상회할 것으로 전망되었다.",
+      "수출 호조와 통화 정책 차이로 인해 양국의 경제 판도가 역전되는 추세가 나타나고 있다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "금리",
+      "환율"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -1356,21 +1512,33 @@
      ],
      "original_title": "NZ economy set to outpace Australia in 2027 as fortunes reverse",
      "published_at": "2026-12-15T02:13+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "향후 고용 시장 회복과 영주권 취득을 위한 경제적 기반 개선에 청신호가 될 수 있습니다.",
+     "figure": {
+      "v": "2.8%",
+      "l": "내년 경제 성장률",
+      "l_en": "Next year's growth"
+     },
      "tone": "neutral",
      "title_en": "NZ economy set to outpace Australia in 2027 as fortunes reverse",
      "summary_en": [
-      "Westpac senior economist Satish Ranchod said New Zealand's economy was benefiting from stronger export activity, while Australia's was slowing."
-     ]
+      "Westpac research forecasts New Zealand's economic growth will outpace Australia's in 2027.",
+      "New Zealand is projected to grow by 2.8% next year compared to Australia's 1.2%.",
+      "Stronger export activity and differing monetary policies are driving this reversal of fortunes."
+     ],
+     "why_it_matters_en": "An improving economy can boost job opportunities and immigration prospects post-graduation."
     },
     {
      "id": "c95aa4434450",
-     "title_ko": "Westpac NZ thinks the RBNZ should leave the NZ dollar alone",
+     "title_ko": "웨스트팩 뉴질랜드, 중앙은행의 환율 개입 자제 권고",
      "summary_ko": [
-      "Westpac NZ thinks the RBNZ should leave the NZ dollar alone"
+      "웨스트팩 뉴질랜드는 중앙은행(RBNZ)이 뉴질랜드 달러 환율에 인위적으로 개입하지 말아야 한다는 의견을 제시했다.",
+      "시장 메커니즘에 따라 환율이 자연스럽게 변동하도록 두는 것이 바람직하다는 분석이다.",
+      "환율 변동성이 국가 경제와 수출입에 미치는 영향에 대한 논의가 이어지고 있다."
      ],
      "tags": [
-      "주거"
+      "경제",
+      "환율",
+      "금리"
      ],
      "importance": 7,
      "sources": [
@@ -1381,17 +1549,28 @@
      ],
      "original_title": "Westpac NZ thinks the RBNZ should leave the NZ dollar alone",
      "published_at": "2026-12-15T01:36+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "환율 변동은 물가와 유학생들의 생활비 및 송금 비용에 직접적인 영향을 미칩니다.",
      "tone": "neutral",
-     "title_en": "Westpac NZ thinks the RBNZ should leave the NZ dollar alone"
+     "title_en": "Westpac NZ thinks the RBNZ should leave the NZ dollar alone",
+     "summary_en": [
+      "Westpac New Zealand suggested that the Reserve Bank should not intervene in the NZ dollar exchange rate.",
+      "The analysis indicates that letting currency markets operate naturally is preferable.",
+      "Discussions continue on how currency fluctuations affect the broader economy and trade."
+     ],
+     "why_it_matters_en": "Exchange rate trends directly impact living costs and international remittances."
     },
     {
      "id": "3cbee532a991",
-     "title_ko": "Fonterra says raw milk dumping direct to land in Canterbury 'a last resort'",
+     "title_ko": "폰테라, 캔터베리 원유 토지 배출은 최후 수단",
      "summary_ko": [
-      "The dairy giant is not proposing to do any extra monitoring of the impact of po…"
+      "낙농 대기업 폰테라가 캔터베리 지역에 최대 2천2백만 리터의 원유를 토지에 배출할 수 있는 허가 조건을 신청했다.",
+      "환경단체들의 우려 속에 회사 측은 자연재해나 정전 등 비상시의 최후 수단이라고 밝혔다.",
+      "지역 의회는 환경 모니터링 강화 여부를 두고 폰테라 측의 답변을 요구하고 있다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1401,28 +1580,40 @@
      ],
      "original_title": "Fonterra says raw milk dumping direct to land in Canterbury 'a last resort'",
      "published_at": "2026-12-15T05:47+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 핵심 산업인 낙농업의 환경 규제와 지속 가능성 이슈를 보여줍니다.",
+     "figure": {
+      "v": "2,200만L",
+      "l": "최대 원유 배출량",
+      "l_en": "Max milk volume"
+     },
      "tone": "neutral",
      "title_en": "Fonterra says raw milk dumping direct to land in Canterbury 'a last resort'",
      "summary_en": [
-      "The dairy giant is not proposing to do any extra monitoring of the impact of potentially dumping up to 22 million litres of raw milk in Canterbury."
-     ]
+      "Fonterra applied to vary consent conditions allowing potential raw milk dumping in Canterbury.",
+      "Environmentalists raised concerns, while Fonterra stated it would only occur as a last resort in emergencies.",
+      "The regional council has asked the dairy giant to address monitoring concerns regarding the plan."
+     ],
+     "why_it_matters_en": "It reflects environmental and regulatory standards in New Zealand's primary dairy sector."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Economic news includes growth forecasts for next year and dairy environmental regulations."
   },
   "nz_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "주택 시장 동향과 대형 유통업체 사이버 공격 등 정치경제 현안입니다.",
    "items": [
     {
      "id": "ea6baafb0384",
-     "title_ko": "House sales fall nearly 20% as buyers and sellers hold off around general election",
+     "title_ko": "총선 앞두고 주택 매매 건수 약 20퍼센트 감소",
      "summary_ko": [
-      "New data from the Real Estate Institute of New Zealand shows national house sal…"
+      "뉴질랜드 부동산연구소의 새로운 데이터에 따르면 총선을 전후로 주택 매매 건수가 약 20퍼센트 감소했다.",
+      "선거 불확실성으로 인해 구매자와 판매자 모두 관망세를 유지한 것이 주원인으로 분석된다.",
+      "정치적 이벤트가 부동산 시장의 단기 거래량에 미치는 영향이 뚜렷하게 나타났다."
      ],
      "tags": [
-      "생활비"
+      "정치",
+      "부동산",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1433,20 +1624,34 @@
      ],
      "original_title": "House sales fall nearly 20% as buyers and sellers hold off around general election",
      "published_at": "2026-12-14T23:03+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "정치적 변화와 선거가 부동산 시장 및 경제 심리에 미치는 영향을 보여줍니다.",
+     "figure": {
+      "v": "20%",
+      "l": "주택 매매 감소율",
+      "l_en": "Sales decline"
+     },
      "tone": "neutral",
-     "title_en": "House sales fall nearly 20% as buyers and sellers hold off around general election",
+     "title_en": "House sales fall nearly 20% around general election",
      "summary_en": [
-      "New data from the Real Estate Institute of New Zealand shows national house sales fell 19.2% and median prices dropped 3.4% in November as buyers and sellers held off ar…"
-     ]
+      "New data from the Real Estate Institute shows national house sales dropped nearly 20%.",
+      "Buyers and sellers held off transactions amid uncertainty surrounding the general election.",
+      "The figures demonstrate how political events temporarily influence housing market activity."
+     ],
+     "why_it_matters_en": "It highlights how political cycles impact property market dynamics and buyer behavior."
     },
     {
      "id": "1c01f5418a91",
-     "title_ko": "Woolworths told by Australian MP to keep less data after cyber attack",
+     "title_ko": "사이버 공격 피해 울워스, 과도한 개인정보 수집 지적",
      "summary_ko": [
-      "\"I don't understand why they need a person's date of birth, so they need to loo…"
+      "호주와 뉴질랜드에서 발생한 대규모 해킹 사태로 울워스의 고객 개인정보가 유출되어 다크웹에 경매로 올랐다.",
+      "호주 의원들은 슈퍼마켓 등 유통업체가 생년월일 등 불필요하게 과도한 개인정보를 수집하는 관행을 비판했다.",
+      "이번 사이버 공격으로 인해 공급망 차질과 함께 기업들의 데이터 보안 및 수집 관행에 대한 대수술이 요구되고 있다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회",
+      "기술"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1460,15 +1665,23 @@
      ],
      "original_title": "Woolworths told by Australian MP to keep less data after cyber attack",
      "published_at": "2026-12-15T11:29+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "소비자 개인정보 보호와 대형 유통업체의 데이터 보안 수준을 점검하게 만드는 사건입니다.",
+     "figure": {
+      "v": "1,400만 건",
+      "l": "유출된 고객 기록",
+      "l_en": "Exposed customer records"
+     },
      "tone": "neutral",
-     "title_en": "Woolworths told by Australian MP to keep less data after cyber attack",
+     "title_en": "Woolworths told to keep less data after cyber attack",
      "summary_en": [
-      "\"I don't understand why they need a person's date of birth, so they need to look at their practices and whether or not they need to capture all of that data,\" said Labor…"
-     ]
+      "Customer personal data stolen in a cyber attack on Woolworths is being auctioned on the dark web.",
+      "An Australian MP criticized retailers for collecting excessive personal data like dates of birth.",
+      "The cyber outage disrupted supply chains and sparked calls for stricter data retention practices."
+     ],
+     "why_it_matters_en": "It raises important considerations regarding consumer data privacy and retail security practices."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Political and economic issues include housing market trends and major retailer cyber attacks."
   },
   "akl_safety": {
    "label": "치안",
@@ -2724,12 +2937,12 @@
    }
   ],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_immigration",
   "rank_fallback": true,
-  "retries": 2,
+  "retries": 3,
   "quality": {
    "items": 74,
-   "bad": 47,
+   "bad": 27,
    "redone": [],
    "bad_ids": [
     "0bf9b20fd29a",
@@ -2754,14 +2967,11 @@
     "8d3bed27fd1a",
     "293cf6fab8e6",
     "bb973c8c20c0",
-    "bb4348bf37b6",
-    "6b9cf6dff50d",
-    "bbad30eab45c",
-    "051c5a924139",
-    "38a90cb4a7ce",
-    "e020ca22fdcb",
-    "953ce81851f9",
-    "014e8b043f46"
+    "2342dfbaf069",
+    "847ff6ea755f",
+    "49239690227b",
+    "a7094df2d513",
+    "3b464889c522"
    ]
   },
   "rank_retries": 2,
@@ -2780,9 +2990,14 @@
    "requests": 0
   },
   "repaired": {
-   "summary": [],
+   "summary": [
+    "nz_society",
+    "nz_education",
+    "nz_economy",
+    "nz_politics"
+   ],
    "insight": false,
-   "requests": 0
+   "requests": 1
   }
  },
  "podcast": {
@@ -2822,6 +3037,38 @@
     "text": "오클랜드 중대 강도 사건 용의자 공개 수배. 경찰이 오클랜드 광역권에서 발생한 가중 처벌 대상 강도 사건과 관련해 남성 두 명을 추적 중입니다. 용의자들의 인상착의가 공개되었으며 경찰은 발견 시 직접 접근하지 말고 신고할 것을 당부했습니다.",
     "title_en": "'Do not approach': Pair wanted in Auckland over aggravated r",
     "text_en": "'Do not approach': Pair wanted in Auckland over aggravated robbery. Police are searching for two men in connection with an aggravated robbery in the wider Auckland area. The suspects have been identified, and police have urged the public not to approach them if spotted."
+   },
+   {
+    "id": "bb4348bf37b6",
+    "region": "nz",
+    "title": "간호사 크리스마스 선물 도난 사건에 지역사회 온정",
+    "text": "이어서 뉴질랜드 전국 소식입니다. 간호사 크리스마스 선물 도난 사건에 지역사회 온정. 와이라라파 병원 응급실 직원 휴게실에서 간호사들의 크리스마스 선물이 도난당하는 사건이 발생했다. 이 소식을 접한 지역 주민 루이자 포트먼이 햄과 에어비앤비 숙박권 등을 상품으로 건 기부 경품 행사를 시작했다.",
+    "title_en": "Community raises support after nurses' Christmas gifts stole",
+    "text_en": "Now to news from around New Zealand. Community raises support after nurses' Christmas gifts stolen. Christmas gifts for nurses were stolen from the emergency department staff room at Wairarapa Hospital. Local resident Louisa Portman organized a fundraising raffle featuring a ham and an Airbnb stay."
+   },
+   {
+    "id": "8014af9d5ffb",
+    "region": "nz",
+    "title": "미술학교 중퇴생, 숲속 오두막으로 건축상 수상",
+    "text": "미술학교 중퇴생, 숲속 오두막으로 건축상 수상. 미술학교를 중퇴한 인물이 직접 지은 숲속 오두막으로 뉴질랜드 주요 건축상을 수상했다. 독창적인 디자인과 자연친화적인 건축 방식으로 심사위원들의 호평을 받았다.",
+    "title_en": "Art school dropout wins top NZ building award with forest ca",
+    "text_en": "Art school dropout wins top NZ building award with forest cabin. An art school dropout has won a major New Zealand building award for a cabin in the woods. The design earned praise from judges for its creativity and integration with nature."
+   },
+   {
+    "id": "9dee7167db13",
+    "region": "nz",
+    "title": "주식시장 체험에 나선 캔터베리 초등학생들",
+    "text": "주식시장 체험에 나선 캔터베리 초등학생들. 캔터베리의 한 초등학교 학생들이 생활고를 겪는 어른들과 달리 주식시장을 모의 체험하고 있다. 학생들은 투자와 경제 활동에 관심을 가지며 조기에 금융 지식을 쌓는 중이다.",
+    "title_en": "Canterbury primary school kids learning through sharemarket ",
+    "text_en": "Canterbury primary school kids learning through sharemarket simulation. A group of primary school students in Canterbury is engaging with sharemarket simulations. The children are exploring investments and financial concepts at an early age."
+   },
+   {
+    "id": "6b9cf6dff50d",
+    "region": "nz",
+    "title": "브린더윈힐스 국도 1호선 충돌 사고로 1명 사망",
+    "text": "브린더윈힐스 국도 1호선 충돌 사고로 1명 사망. 와이푸 인근 브린더윈힐스의 국도 1호선에서 차량 3대가 충돌하는 심각한 사고가 발생했다. 병원으로 이송되어 치료를 받던 부상자 1명이 전날 밤 끝내 사망했다고 경찰이 밝혔다.",
+    "title_en": "Person dies in hospital following serious Brynderwyn Hills c",
+    "text_en": "Person dies in hospital following serious Brynderwyn Hills crash on SH1. A three-vehicle collision occurred on State Highway 1 near the Brynderwyn Hills in Waipū. Police confirmed that one person transported to the hospital in serious condition died last night."
    }
   ],
   "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
