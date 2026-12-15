@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T03:20:34+13:00",
+ "generated_at": "2026-12-16T03:41:25+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -1472,41 +1472,75 @@
   },
   "akl_safety": {
    "label": "치안",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 남부 지역에서 열차 고장과 공원 내 음란행위 용의자 체포 등 사건이 발생했습니다.",
    "items": [
     {
-     "id": "56cad2336d89",
-     "title_ko": "Police probe into South Auckland school referred to Serious Fraud Office",
+     "id": "94044ff0d20c",
+     "title_ko": "오클랜드 남부 열차 고장으로 전 노선 운행 차질",
      "summary_ko": [
-      "Police probe into South Auckland school referred to Serious Fraud Office"
+      "타카니니와 파파쿠라 사이에서 남부선 열차가 고장 나 승객들이 선로를 걸어 대피했습니다.",
+      "일부 객차가 분리되고 연기가 발생하는 등 사고로 인해 오클랜드 철도망 전반에 지연과 결항이 속출했습니다.",
+      "대체 버스가 투입되었으나 출퇴근길 시민들이 큰 불편을 겪으며 대중교통 시스템에 대한 비판이 커지고 있습니다."
      ],
      "tags": [
-      "교육",
+      "교통",
+      "사건사고",
       "치안"
      ],
      "importance": 7,
      "sources": [
       {
        "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOU1FBVHBxcVRET0lid3dPMzFZdEVWeFplV3VKS2hqYm11dUlBWFEzLXVYS2daVlRhRXF3NElkbmZUVGt5MEo1aHlPQzZLVTM1MThDcXRfREVGY1NJM3c4elZQRWlGYVRTYlJCR0loUFMwWFJrSTNBUlllMWlSbHhGaVdNYVlpWWVaWkdWckhvZ3lrWHoyaFZ1LUtkaFZFZUQwZm5iQWxIZmI1eEhDUjRaSC1BVllob0ZrSGk3dDVOQmFOUTQwSTEzdURPdEl0M19Pazg0VGZIWXg0TXQyTldCSFR1WE8?oc=5"
+       "url": "https://www.nzherald.co.nz/nz/auckland-transport-southern-line-train-passengers-forced-to-walk-along-tracks-after-breakdown/TCZLXEY6IZDEPHFN35HIYK57AQ/"
+      },
+      {
+       "name": "1News",
+       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONmdxYlAtT2dKdHd1T3hsZUR3aXpqRC1sZU5IMnBUTkRfQTVUYWFaZWtVMlNzUHJFb2NfUlROdVdhX3daMUVXNzVkZ3ZDaXdFdWR6OGJQWTlISUdBLWdzYS1tcjl1TDZrLXN6QVUtM0U1ejJXaVRRTXNhMkwyMjI2S0U0SUlPcjUxQU5oTm5mRWo4UVphVTVhSHNnMFp2ZjVHb0Vz?oc=5"
+      },
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOYU4zLTU5MW5WT3Y2Y3ZFcHpwcHNhVTk4ZHMxZVk1YnhIRjh2eHNZakVUN2R0NktRUGdBZ01MSmp2c1NXYUZ2eFNUQkpqaVlCeFM5b0RzaVNKelhEUm1JTk1wdXJ6S0UzLVlvQ2ZsaFBaVDZHOHcxLWI5V0Vob3BmX2dyZmtSdmFmVUp4d29hVVJ2Ui1KWlp2UkFfanpUa1VXR3RUX2RvRlJVbDBmaldLejlTRG82d1Q1MUUzQXo0R0hUWmF3Z0xpWnlVZGpBenRP?oc=5"
       }
      ],
-     "original_title": "Police probe into South Auckland school referred to Serious Fraud Office",
-     "published_at": "2026-12-11T04:33+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "Auckland Transport Southern Line train breakdown causes delays, cancellations across network",
+     "published_at": "2026-12-15T13:04+00:00",
+     "why_it_matters": "대중교통 지연은 졸업 후 출퇴근과 구직 활동 이동에 직접적인 차질을 줄 수 있습니다.",
+     "figure": {
+      "v": "40분",
+      "l": "대피 대기 시간",
+      "l_en": "Wait time for evacuation"
+     },
      "tone": "negative",
-     "title_en": "Police probe into South Auckland school referred to Serious Fraud Office"
+     "axes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Auckland Transport Southern Line train breakdown causes delays, cancellations across network",
+     "summary_en": [
+      "Southern Line passengers had to walk along tracks after a train breakdown between Takanini and Papakura.",
+      "The incident involving partial carriage separation and delays caused widespread disruption across Auckland's rail network.",
+      "Replacement buses were deployed as commuters faced major disruptions, prompting criticism of the public transport system."
+     ],
+     "why_it_matters_en": "Public transport delays can directly impact your commute and travel for job hunting after graduation."
     },
     {
      "id": "f95c34b80a45",
-     "title_ko": "'Do not approach': Pair wanted in Auckland over aggravated robbery",
+     "title_ko": "오클랜드 중대 강도 사건 용의자 공개 수배",
      "summary_ko": [
-      "Police believe the men are in the wider Auckland area."
+      "경찰이 오클랜드 광역권에서 발생한 가중 처벌 대상 강도 사건과 관련해 남성 두 명을 추적 중입니다.",
+      "용의자들의 인상착의가 공개되었으며 경찰은 발견 시 직접 접근하지 말고 신고할 것을 당부했습니다.",
+      "주민들의 안전을 위협하는 강력 사건에 대한 수사가 진행 중이며 추가 피해 주의가 요구됩니다."
      ],
      "tags": [
-      "치안"
+      "치안",
+      "사건사고",
+      "사회"
      ],
-     "importance": 5,
+     "importance": 6,
      "sources": [
       {
        "name": "1News",
@@ -1519,21 +1553,36 @@
      ],
      "original_title": "'Do not approach': Pair wanted in Auckland over aggravated robbery",
      "published_at": "2026-12-15T13:35+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 내 강력 범죄 수배 소식은 주거지 주변 치안 안전을 점검하는 계기가 됩니다.",
      "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
      "title_en": "'Do not approach': Pair wanted in Auckland over aggravated robbery",
      "summary_en": [
-      "Police believe the men are in the wider Auckland area."
-     ]
+      "Police are searching for two men in connection with an aggravated robbery in the wider Auckland area.",
+      "The suspects have been identified, and police have urged the public not to approach them if spotted.",
+      "Investigations are ongoing into the violent crime, with residents advised to remain vigilant."
+     ],
+     "why_it_matters_en": "News of wanted suspects for violent crimes in Auckland serves as a reminder to check local safety."
     },
     {
      "id": "9f78065d07ed",
-     "title_ko": "Man arrested over 'indecent act' at South Auckland park",
+     "title_ko": "오클랜드 남부 공원 음란행위 남성 체포",
      "summary_ko": [
-      "Police urged members of the community to not take matters into their own hands."
+      "오클랜드 남부 타카니니의 브루스 풀먼 공원에서 음란행위를 한 혐의로 남성이 경찰에 체포되었습니다.",
+      "경찰은 사건 발생 후 소셜미디어를 중심으로 확산된 사적 제재 움직임에 대해 강력히 경고했습니다.",
+      "체포된 용의자는 파파쿠라 지방법원에 출두할 예정이며 경찰은 치안 유지 협조를 당부했습니다."
      ],
      "tags": [
-      "치안"
+      "치안",
+      "사건사고",
+      "사회"
      ],
      "importance": 5,
      "sources": [
@@ -1548,28 +1597,85 @@
      ],
      "original_title": "Man arrested over 'indecent act' at South Auckland park",
      "published_at": "2026-12-15T12:56+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 사회 내 공원 관련 사건은 거주지 주변 일상 안전과 치안 수준을 파악하는 데 중요합니다.",
      "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
      "title_en": "Man arrested over 'indecent act' at South Auckland park",
      "summary_en": [
-      "Police urged members of the community to not take matters into their own hands."
-     ]
+      "A man has been arrested following reports of an indecent act at Bruce Pullman Park in Takanini, South Auckland.",
+      "Police strongly discouraged members of the public from engaging in vigilante behaviour circulating on social media.",
+      "The suspect is scheduled to appear in the Papakura District Court as authorities urge community vigilance."
+     ],
+     "why_it_matters_en": "Incidents in local parks are important for assessing everyday neighborhood safety and security levels."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Incidents including a train breakdown in South Auckland and an arrest for an indecent act at a park occurred in the area."
   },
   "akl_local": {
    "label": "동네",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 시의회는 정부의 요율 상한제 법안에 반대하며 시정 현안을 논의했습니다.",
    "items": [
     {
-     "id": "bc1edfcd4d5f",
-     "title_ko": "How Auckland Council's final governing body meeting for 2026 went down",
+     "id": "181c83dd3a06",
+     "title_ko": "오클랜드 시의회, 정부의 요율 상한제 법안 거부",
      "summary_ko": [
-      "Councillors responded to a law change affecting voting rights, the rates cappin…"
+      "오클랜드 시의회가 정부가 제안한 요율 상한제 법안에 대해 반대 투표를 가결했습니다.",
+      "웨인 브라운 오클랜드 시장은 해당 제안을 맹비난하며 중앙정부의 개입에 반대 목소리를 높였습니다.",
+      "지방정부 예산 편성과 자치권을 둘러싼 중앙정부와의 갈등이 지속될 것으로 전망됩니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치",
+      "주거",
+      "경제"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361071418/wellington-playing-parent-aucklands-budget-council-votes-no-governments-proposed-rates-cap"
+      }
+     ],
+     "original_title": "‘This is Wellington playing parent to Auckland’s budget’: Council votes no to government’s proposed rates cap",
+     "published_at": "2026-12-15T06:19+00:00",
+     "why_it_matters": "시의회의 예산 정책과 요율 결정은 향후 오클랜드의 렌트비와 생활비 부담에 직접적인 영향을 미칩니다.",
+     "tone": "negative",
+     "axes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Council votes no to government's proposed rates cap",
+     "summary_en": [
+      "Auckland Council has voted to oppose the government's proposed rates capping bill.",
+      "Mayor Wayne Brown previously criticized the proposal, and the council has formally rejected the legislation.",
+      "Tensions between local and central government regarding council budgets and autonomy are expected to continue."
+     ],
+     "why_it_matters_en": "Council budget policies and rates directly affect future rental and living costs in Auckland."
+    },
+    {
+     "id": "bc1edfcd4d5f",
+     "title_ko": "오클랜드 시의회, 2026년 마지막 본회의 개최",
+     "summary_ko": [
+      "오클랜드 시의회가 투표권 개정안과 요율 상한제, 투표 방식 변경 등을 논의하며 올해 마지막 본회의를 마쳤습니다.",
+      "시행을 앞둔 지방정부 개선법에 따라 위원회 비선출직 위원의 투표권 제한 문제가 주요 쟁점으로 다뤄졌습니다.",
+      "정부의 권한 행사를 두고 시의원들 간의 열띤 토론이 이어지며 자치권 논쟁이 심화되었습니다."
+     ],
+     "tags": [
+      "정치",
+      "사회",
+      "경제"
+     ],
+     "importance": 6,
      "sources": [
       {
        "name": "RNZ",
@@ -1578,423 +1684,170 @@
      ],
      "original_title": "How Auckland Council's final governing body meeting for 2026 went down",
      "published_at": "2026-12-15T09:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 자치 규정 변화는 오클랜드 거주 환경과 밀접한 지방 행정 서비스에 영향을 미칩니다.",
+     "figure": {
+      "v": "2027년",
+      "l": "법안 시행 시기",
+      "l_en": "Law implementation year"
+     },
      "tone": "neutral",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
      "title_en": "How Auckland Council's final governing body meeting for 2026 went down",
      "summary_en": [
-      "Councillors responded to a law change affecting voting rights, the rates capping bill, and plans to move voting at the next local election to polling booths rather than…"
-     ]
+      "Auckland Council concluded its final governing body meeting discussing voting rights, rates capping, and election formats.",
+      "The restriction of voting rights for non-appointed members under upcoming legislation was a major point of debate.",
+      "Heated discussions among councillors over government intervention highlighted ongoing debates on local autonomy."
+     ],
+     "why_it_matters_en": "Changes in local governance rules affect municipal services relevant to living in Auckland."
     },
     {
-     "id": "94044ff0d20c",
-     "title_ko": "Auckland Transport Southern Line train breakdown causes delays, cancellations across network",
+     "id": "16c35bed1bf8",
+     "title_ko": "웨인 브라운 시장, 마오리 위원회 투표권 금지 비판",
      "summary_ko": [
-      "'There was a real shuddering, rattling - you could tell something was not right…"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/auckland-transport-southern-line-train-passengers-forced-to-walk-along-tracks-after-breakdown/TCZLXEY6IZDEPHFN35HIYK57AQ/"
-      },
-      {
-       "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNeWo4NnpHdlJZZnA3Wk9sbjV1ckRLYVBkTnR2cTdzV1RaWXl1Qkg0OW1kYjNpWHVjWW9ITG5BWk9ZYW95ZUVvcFFSWnl5R0owY3NKQmZCVE9LZGhCREt5ZzhmR015dEFmdm1sTGswQ1ZKeWR3YUdERjJjWGhVejh2Sms1c2hZZUVtSVdjOEdHa3YyTVR0bHd1MURDelJHLWlHVkJiWGdlYWxJZw?oc=5"
-      }
-     ],
-     "original_title": "Auckland Transport Southern Line train breakdown causes delays, cancellations across network",
-     "published_at": "2026-12-15T07:29+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Auckland Transport Southern Line train breakdown causes delays, cancellations across network",
-     "summary_en": [
-      "'There was a real shuddering, rattling - you could tell something was not right.'"
-     ]
-    },
-    {
-     "id": "507a78ab0bad",
-     "title_ko": "Auckland Council approves $20m election budget despite 22% turnout forecast",
-     "summary_ko": [
-      "There are plans to replace postal voting with in-person, even if it means a low…"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/auckland-council-approves-20m-election-budget-despite-22-turnout-forecast/XZFNKBUJZNEDRFJPVFJ5X5C5SM/"
-      }
-     ],
-     "original_title": "Auckland Council approves $20m election budget despite 22% turnout forecast",
-     "published_at": "2026-12-15T03:06+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Auckland Council approves $20m election budget despite 22% turnout forecast",
-     "summary_en": [
-      "There are plans to replace postal voting with in-person, even if it means a lower turnout."
-     ]
-    },
-    {
-     "id": "a4e672f95569",
-     "title_ko": "Annie Crummer pulls out of Christmas concert as she recovers from serious fall",
-     "summary_ko": [
-      "Annie Crummer pulls out of Christmas concert as she recovers from serious fall"
-     ],
-     "tags": [],
-     "importance": 4,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQSGZZNVUzenh0Qm5yVEVGUlk1ZlQ2QUtiQ1ZSVWlEMlFXdkJncG5oUDFEd014OUVmREpyQXpCTk5lSWlZLTJEaTRkSE1YbEF1NE1ReGpyLTh5WGRWOGdhNEI0NFM5LVdLbGktblNLYzhuM2RiT250YXpMU3VuTU5CWEQ1cEg3NlBQREtxeWJ1TTNxbUdSRDI3NTYyZ3FTS3RtY0NIbnNvU3VhMnNkaHc4cnFFTEpqLS1ZRzdLNXZWNndPbWprSjBjYlFSMVdxcnhoY1c4TmM3LVg?oc=5"
-      }
-     ],
-     "original_title": "Annie Crummer pulls out of Christmas concert as she recovers from serious fall",
-     "published_at": "2026-12-14T20:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "positive",
-     "title_en": "Annie Crummer pulls out of Christmas concert as she recovers from serious fall"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "akl_life": {
-   "label": "생활",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "54a305f2cf0b",
-     "title_ko": "Auckland Blues boss running 651km for youth mental health education",
-     "summary_ko": [
-      "Auckland Blues boss running 651km for youth mental health education"
+      "웨인 브라운 오클랜드 시장이 마오리 위원회 투표권 금지 조치와 관련해 위선적이라고 지적했습니다.",
+      "중앙정부의 법안 개정으로 인해 시의회 내 자치 권한과 위원회 운영에 제동이 걸린 상태입니다.",
+      "이번 논란은 향후 지방 정부와 중앙 정부 간의 권한 배분 문제에 지속적인 영향을 미칠 것으로 보입니다."
      ],
      "tags": [
-      "교육",
-      "의료"
+      "정치",
+      "사회"
      ],
-     "importance": 10,
-     "sources": [
-      {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOWFBuMEQ0c2k0a1FpNDdyOWV0ODVjQ1d2Wjk5NkhPOFlvd1dqV0xtbGMwWjBoa1dDUy0xamhXRlhmUmdxT1ozeGtxbmZnWkJJNVFsNVB3RXM0MGxULVBCcE13NVljakw5ZmR4eC1uLUxmaWxFVUdfV3RqaWtWZjRPalJMazVxTTlVR3p6eVVnNE1ycjdCMkp1MFR6SlJtcGV6LXdlU3ZoeG1yNC1aaGdQOQ?oc=5"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxNWnNzbjQ1OENPeHMwbWFoVy1ONG5nRUhxRlJZS00xcHgzWElVRnRybFNQU0hsWmFRTWZyVnRUcFJ5TThCRmFLQ05MT1FIbE4tTG04aUxIR21mYmNTbWpPXzFHOXVmYkpDaEE2NklnQnE5WS1JTDZabVVwOFlmNlIyRXowRmNMekJpd3JlOFY4VDRubnhsNHFueDMwanlFbzBrdFI3S3YtU2RiUmpscXdhTTFDY2dIZTdmY3cyaE9mUmhIMV9NYXhzYnlSX2ZUNEtIczRLWVExRkFfMmktMlRR?oc=5"
-      }
-     ],
-     "original_title": "Auckland Blues boss running 651km for youth mental health education",
-     "published_at": "2026-12-13T20:31+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Auckland Blues boss running 651km for youth mental health education"
-    },
-    {
-     "id": "e75394522376",
-     "title_ko": "Firefighters called to blaze in roof space at Auckland University of Technology, bus routes impacted",
-     "summary_ko": [
-      "Firefighters had blocked Wakefield St in the CBD."
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/auckland/firefighters-called-to-blaze-in-roof-space-at-auckland-university-of-technology-bus-routes-impacted/QQXWZ2JNQNEX5OBCTKMASSUENE/"
-      }
-     ],
-     "original_title": "Firefighters called to blaze in roof space at Auckland University of Technology, bus routes impacted",
-     "published_at": "2026-12-14T20:23+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Firefighters called to blaze in roof space at Auckland University of Technology, bus routes impacted",
-     "summary_en": [
-      "Firefighters had blocked Wakefield St in the CBD."
-     ]
-    },
-    {
-     "id": "b02bded29d5f",
-     "title_ko": "Former Air New Zealand CFO Rob McDonald named University of Auckland chancellor",
-     "summary_ko": [
-      "Former Air New Zealand CFO Rob McDonald named University of Auckland chancellor"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Stuff",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLVExTVc3dnNMTmlsRkJLOUhmTmlzZVpDbEc4N3lJMGtsT0QxLUp3Z081LWJnQXVsYVVSZ3JESzhGV3B4RkFMcW1tcnN1U0g0dDh5cVJGVC02dktObkJCZ1Byc0l0R2Z0alFYUlZzdEM1YW91YS1wLWVNVjJ1MnpmUlY5QzZhbG94TW56ejFzelNRZEc4YVN5Vzg3OV9xSEMxLW1TM1FBd2hkRWFPMTVNZFJ4WE5PeXRWTEE?oc=5"
-      }
-     ],
-     "original_title": "Former Air New Zealand CFO Rob McDonald named University of Auckland chancellor",
-     "published_at": "2026-12-13T23:28+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Former Air New Zealand CFO Rob McDonald named University of Auckland chancellor"
-    },
-    {
-     "id": "486b086cbacf",
-     "title_ko": "Auckland trains 'chaos' after passenger carriages partially decouple on trip",
-     "summary_ko": [
-      "Sharon Lang heard loud banging before the train stopped near Papakura, and pass…"
-     ],
-     "tags": [],
      "importance": 6,
      "sources": [
       {
        "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNd2dxUE00UXZVVm0tcy1XRmZkenB1TUhuc0VjMkE5M2FvMUtvRUNaSk1qem9Obm5McV9CdDhXa0FJcDRBc0F4cDR1a2lmT2FYQmhTVF82LVRHN0hLbWNwSGFKZmRtcTN3b1FEU2RMZjFYWm9YRk5oQnZkYUhyTXZ6TmlYRGFrWXV1RUFJd2w2RldmcnR5SnE2LVNzYWtrbXJuR0tHeERJdF9DTlVJRTFKc2xGTHVnVUJ0dG5Mem9pdlYtWFNGVnotZk5QcDJpay10OW55S21fS0xMV05QbjRxN3dZRGZ1UQ?oc=5"
-      },
+       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOczdNbHRDMllGWFdheXF0NW81YXNQaGVQcEU1YVhmX0F4Rk5qdi02UEpHZkZhajNmZ0daU084TzFsaENhNGlHS0dfLWlTZGRyWGswVFB3blY3ZXNSNjBFdDkzN1p2WkRSV3hwclZOQXc1bkxyR0xJR3hSSnFSRFYxNXN5amhGNWp2R3g3bjRWMmxIdzNUT05uYV9lcUo0d3NkWTl2REFLdFl4OExyekp1MXJld0t3TFVFT055cmd0WGhZczVGNVZBbGx6azBBRnVWR0FvRHhja2o?oc=5"
+      }
+     ],
+     "original_title": "'There's a lot of hypocrisy': Brown hits back over Māori board voting ban",
+     "published_at": "2026-12-15T04:13+00:00",
+     "why_it_matters": "지방 자치 이슈는 오클랜드 시정 운영 방향과 거주민 삶의 질에 간접적인 영향을 줍니다.",
+     "tone": "negative",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "'There's a lot of hypocrisy': Brown hits back over Māori board voting ban",
+     "summary_en": [
+      "Auckland Mayor Wayne Brown criticized the voting ban on the Māori board, citing significant hypocrisy.",
+      "Central government law changes have placed restrictions on local authority committee operations.",
+      "This controversy is expected to continuously impact power distributions between local and central governments."
+     ],
+     "why_it_matters_en": "Local governance issues indirectly affect Auckland's administrative direction and residents' quality of life."
+    },
+    {
+     "id": "3720d048e252",
+     "title_ko": "오클랜드 도심 17년 전통 가족 식당 폐업",
+     "summary_ko": [
+      "오클랜드 도심(CBD)에서 17년 동안 영업해 온 사랑받는 가족 운영 식당이 문을 닫게 되었습니다.",
+      "오랫동안 지역 주민들의 사랑을 받아온 곳이나 최근 경영 환경의 변화로 영업을 종료합니다.",
+      "도심 상권의 변화와 자영업 환경에 대한 아쉬움이 커지고 있습니다."
+     ],
+     "tags": [
+      "경제",
+      "사회"
+     ],
+     "importance": 6,
+     "sources": [
       {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOYU4zLTU5MW5WT3Y2Y3ZFcHpwcHNhVTk4ZHMxZVk1YnhIRjh2eHNZakVUN2R0NktRUGdBZ01MSmp2c1NXYUZ2eFNUQkpqaVlCeFM5b0RzaVNKelhEUm1JTk1wdXJ6S0UzLVlvQ2ZsaFBaVDZHOHcxLWI5V0Vob3BmX2dyZmtSdmFmVUp4d29hVVJ2Ui1KWlp2UkFfanpUa1VXR3RUX2RvRlJVbDBmaldLejlTRG82d1Q1MUUzQXo0R0hUWmF3Z0xpWnlVZGpBenRP?oc=5"
-      },
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNSEFONlBzNmxTUVNXOGlRWWhnLWo3WmZ5NUtITE5keHZmcENDVEk4ZEFyOFhwaXdJdmxJNzRjbkRSZ19lT0RyaU9Fdzk5QS1EU2tBSU90YU1iOXJubjcyXzA2U2MwX3gyWjVZX1BqY2FmLXYzYUQ0OXRhbnJ0N0dZaFprMG5odTBXclU5LS0ycVR3ZWhsMGd3WmVzOUtuV0hTVjBfNHVPSFpSMHBTTHkyX3hsUkt6V2RDNTkwZVlrc21rUWl3RFBQZEFranQzLTFHOERCZVJzYk5RTUJSYkE?oc=5"
+      }
+     ],
+     "original_title": "Beloved family restaurant to close after 17 years in Auckland CBD",
+     "published_at": "2026-12-10T02:30+00:00",
+     "why_it_matters": "도심 상권 변화는 유학생들이 졸업 후 접할 수 있는 로컬 경제와 외식 물가 분위기를 보여줍니다.",
+     "figure": {
+      "v": "17년",
+      "l": "영업 기간",
+      "l_en": "Years of operation"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Beloved family restaurant to close after 17 years in Auckland CBD",
+     "summary_en": [
+      "A beloved family-run restaurant operating in Auckland CBD for 17 years is closing its doors.",
+      "Despite long-standing popularity among locals, changing business conditions led to the closure.",
+      "The shutdown reflects ongoing shifts in the central business district's commercial environment."
+     ],
+     "why_it_matters_en": "CBD commercial shifts reflect the local economic and dining cost environment graduates may encounter."
+    },
+    {
+     "id": "8e92256f55c8",
+     "title_ko": "오클랜드 잘못된 도로 표지판으로 과속 벌금 환불",
+     "summary_ko": [
+      "오클랜드 코츠빌-리버헤드 하이웨이 인근의 잘못된 과속 표지판으로 인해 약 1천 명의 운전자가 벌금을 취소받았습니다.",
+      "시의회의 표지판 설치 오류로 인해 뉴질랜드 교통안전국(NZTA)은 이미 납부된 금액을 포함해 약 3만 달러를 환불합니다.",
+      "운전자의 이의 제기로 오류가 발견되었으며 시의회는 즉각적인 표지판 수정 조치를 완료했습니다."
+     ],
+     "tags": [
+      "교통",
+      "경제",
+      "사회"
+     ],
+     "importance": 5,
+     "sources": [
       {
        "name": "1News",
-       "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxONmdxYlAtT2dKdHd1T3hsZUR3aXpqRC1sZU5IMnBUTkRfQTVUYWFaZWtVMlNzUHJFb2NfUlROdVdhX3daMUVXNzVkZ3ZDaXdFdWR6OGJQWTlISUdBLWdzYS1tcjl1TDZrLXN6QVUtM0U1ejJXaVRRTXNhMkwyMjI2S0U0SUlPcjUxQU5oTm5mRWo4UVphVTVhSHNnMFp2ZjVHb0Vz?oc=5"
+       "url": "https://www.1news.co.nz/2026/12/15/how-a-council-sign-wiped-out-hundreds-of-auckland-speeding-tickets/"
       }
      ],
-     "original_title": "Auckland trains 'chaos' after passenger carriages partially decouple on trip",
-     "published_at": "2026-12-15T13:04+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Auckland trains 'chaos' after passenger carriages partially decouple on trip",
-     "summary_en": [
-      "Sharon Lang heard loud banging before the train stopped near Papakura, and passengers had to walk along the tracks to reach the front carriages."
-     ]
-    },
-    {
-     "id": "212b58001d9b",
-     "title_ko": "Ripple",
-     "summary_ko": [
-      "Ripple"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "OurAuckland",
-       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPc0poemlxVVViTWtDQnhWMjA3cHFSNHk1TGYzV3Nwb2t0QmRPZW9RSkJSaXNic0NUS1NPb0RGcHBURE1iTjZjaXdjNDNVdFdONlFBRFVQYTRIcDVtQ2hLSlU2eFBXeDhLdUJpTVlEZUtwUTBKTDVoYU5sOC1vaEFReGFTVklaUlBxVXo4?oc=5"
-      }
-     ],
-     "original_title": "Ripple",
-     "published_at": "2026-12-15T11:33+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Ripple"
-    },
-    {
-     "id": "b38517ac0893",
-     "title_ko": "Wai",
-     "summary_ko": [
-      "Wai"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "OurAuckland",
-       "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbUtrVGJkTlV0N3BubDhIekd5MVB3MUN3bWdfaVBnUF9uUF81UFdXNk9LQVhXSWtUa3JVSnhmM19wNHRTVVBUcFA3RlctWXEtY1hJN0xuaXZZQVoyb3l0MXk2cHNLelJqVFd6MlAzbU9kN29rR0o1ZmJsblhvWG1EZHRYclVwZ3M?oc=5"
-      }
-     ],
-     "original_title": "Wai",
-     "published_at": "2026-12-15T11:33+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Wai"
-    },
-    {
-     "id": "d5f8955f6bb2",
-     "title_ko": "Rodney swimming spots added to Safeswim",
-     "summary_ko": [
-      "Rodney swimming spots added to Safeswim"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "www.localmatters.co.nz",
-       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOcEcwb19OTGJKY1B4S20zTHY5OU80alRpQ1NjajBvcVg0MVNjTHNTUG5fZ0lmTVFKQktBOWo4NFdCMGExRjNEWlZtNl8wX2Jmc2d3UTlsQWFqTUN4Wld2YkUtT1Ewd25MXzN1OGxFYUxkQl9RTVBLS3FUQ0M3NTRxaGVfUmVJRkg3ZVZuc0Jidw?oc=5"
-      }
-     ],
-     "original_title": "Rodney swimming spots added to Safeswim",
-     "published_at": "2026-12-15T11:23+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Rodney swimming spots added to Safeswim"
-    },
-    {
-     "id": "c9735e08d25f",
-     "title_ko": "NZ author turned global success Meg Mason on loneliness",
-     "summary_ko": [
-      "NZ author turned global success Meg Mason on loneliness"
-     ],
-     "tags": [],
-     "importance": 4,
-     "sources": [
-      {
-       "name": "The Spinoff",
-       "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPc3BLdHFYZkxvWnFOWXZRRldWaWRfSUdGY2thcGllbkZfa3ZKcE5OekRva2dJaERlNXVlLW9ORk1rVU4xSkpUb1hmN0VOc2hzVmhSQzl3bUxFdmJfMnQzODJZVGJXTHpsXzlkY1NxV0dKV0cyUkNhdi02a0dzY1J1LW1XT3pHSHRXbmo4dXlxYmtSMUVac2RkNEhfcGF4VnVp?oc=5"
-      }
-     ],
-     "original_title": "NZ author turned global success Meg Mason on loneliness",
-     "published_at": "2026-12-14T22:43+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "How a council sign wiped out hundreds of Auckland speeding tickets",
+     "published_at": "2026-12-15T02:30+00:00",
+     "why_it_matters": "도로 교통 규정과 과속 단속 관련 정보는 오클랜드 운전 생활 및 비용 관리에 유용합니다.",
+     "figure": {
+      "v": "$29,980",
+      "l": "총 환불 금액",
+      "l_en": "Total refunded amount"
+     },
      "tone": "positive",
-     "title_en": "NZ author turned global success Meg Mason on loneliness"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "akl_property": {
-   "label": "부동산",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "174fafbd28ed",
-     "title_ko": "Housing market slumped in November, sales particularly poor in Auckland - REINZ",
-     "summary_ko": [
-      "Housing market slumped in November, sales particularly poor in Auckland - REINZ"
+     "axes": [
+      2,
+      1,
+      2,
+      2
      ],
-     "tags": [
-      "주거"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Interest.co.nz",
-       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNenlSWjNkZjZ0clY1WmxFbWd2TTAyQWsxVmFPbHl6cG94VXFRSXlMQkp0T01CblFRN2lNMGk4TVdxRWFKZG9EZnk3bnFIZHlrbDFtbE9rbEhHOVBUai1fTDRVSFFRYmt6bFJtYXQzYVVEMTVXUWFrWG14enQ3X0htLUo2d2k3NGpEcEgxb090MXdVWlRrc2Fab1U3bGNEVTBXUU8tVmtUaFJLQVcwYkVHRWI0aW5zYUkxQUwzYUlxMVRVdw?oc=5"
-      }
-     ],
-     "original_title": "Housing market slumped in November, sales particularly poor in Auckland - REINZ",
-     "published_at": "2026-12-14T18:30+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Housing market slumped in November, sales particularly poor in Auckland - REINZ"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "akl_health": {
-   "label": "의료",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "f9b7ad81a6e0",
-     "title_ko": "\"Toxic\": ACT MP hits out at Health NZ's pledge to increase diversity of new hires",
-     "summary_ko": [
-      "\"Toxic\": ACT MP hits out at Health NZ's pledge to increase diversity of new hir…"
-     ],
-     "tags": [
-      "의료"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxPT0o5QnpCNzFPT3NwRnBueGRzaDUweURqbE01Yjl2ck5kdHdNTzF0NWRWYS1WQkNNWXRsLVlYdUlHRkt6UGJzNTE5RGU2MWhDd1o0YTZFNmZaRTJaUVdJUHlpT2hBMGlZRTZzS2dtTndXVWRtSlpJOGRsaUpvRmp6OGFPTnRraXgtNGpXOXpPWXZBbXFSRldCcjBmYzlmWTBLM1Mtdzl2U2Y0UV9yeU1NdWg2bXBqdHRDdXBiNFp3TGtfdkItSWRnWDlDRUZhZGFfaW5xbjFLd0hCa3FLT2VmYXdQYUlyMlQ2RVhCN09ITGI4T0xoSEh0b2w2cGxKOHNy?oc=5"
-      }
-     ],
-     "original_title": "\"Toxic\": ACT MP hits out at Health NZ's pledge to increase diversity of new hires",
-     "published_at": "2026-12-14T19:17+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "\"Toxic\": ACT MP hits out at Health NZ's pledge to increase diversity of new hires"
-    },
-    {
-     "id": "7859d754e8ff",
-     "title_ko": "Vulnerable patients face reduced GP access as Porirua practice struggles to replace doctors",
-     "summary_ko": [
-      "The practice is the only Pacific-owned, governed and operated primary healthcar…"
-     ],
-     "tags": [
-      "의료"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "The Post NZ",
-       "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWFB1RTR3c003bDFfYWplSWNPN3QxSzRQcFEzN0ZaSFJKN1dIYmE3QzFTNDY4d1Fmc2pCeUFKYlV5VWdhLXYxTmp2S2JTYW9CTV9Sd3FsNlNjY0tSUDRkbHA4M2JRQVgtYlZ1SGFoUW5aTTVuTTdQODJsMVNSSjltRW5IcUNoeW8zclJwVlFfUmZOazlSeWpLMVVzamhjQ1RmU3JCZFpxWG54ZFhEdHFkWmV6X1VRY1YyY2F6ZjZpMVlDM1psUFIxNg?oc=5"
-      },
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/health/3223008/pacific-practice-in-porirua-struggles-to-recruit-gps"
-      }
-     ],
-     "original_title": "Vulnerable patients face reduced GP access as Porirua practice struggles to replace doctors",
-     "published_at": "2026-12-15T01:21+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Vulnerable patients face reduced GP access as Porirua practice struggles to replace doctors",
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "How a council sign wiped out hundreds of Auckland speeding tickets",
      "summary_en": [
-      "The practice is the only Pacific-owned, governed and operated primary healthcare provider in the Wellington region."
-     ]
-    },
-    {
-     "id": "3fe4040fa8c0",
-     "title_ko": "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debunks ideas of easy marks for Maori and Pasifika students",
-     "summary_ko": [
-      "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debu…"
+      "Nearly a thousand drivers had speeding tickets cancelled due to an incorrect speed limit sign near Coatesville-Riverhead Highway.",
+      "Following a driver's dispute, NZTA is refunding nearly $30,000 in paid fines caused by Auckland Council's signage error.",
+      "The council promptly corrected the sign error after it was brought to light by the public."
      ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Newstalk ZB",
-       "url": "https://news.google.com/rss/articles/CBMingJBVV95cUxNQjg2ZXlrV1Q1dWpEYXFwYnRCR0tvVG9nR3BQbzMwT2h5aVpvNENnUmtzQktIbERpaU5zd01pUjh0NlU3T1oyUmN4TEtKZVZnMTdoUjFaZ25YV0FKbTFCSDQzX3hiZHBhVHkxNzctTkd6Wk1JcFg2SHhVQnZJTS04ZXhrd21zLWtKYUtndWI0Q0JZWjc2TTlZSjd5NWxMaVZRUzd5SE1FMWVpQnc4TllPa2VTQ3JScXZGdUh5bHd1ZUlEUmNyQzJ3U1lvR3dvS0ZPQkstNHNXVl9uR3JLOWtFQl8zaG5oVTFkWEdQU3dYSXlZOTVnNkhtTms5QTMyclExVnpROUlPT21VVGZwbXI3cWJiQ2xpRmVfZVJRTTZR?oc=5"
-      }
-     ],
-     "original_title": "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debunks ideas of easy marks for Maori and Pasifika students",
-     "published_at": "2026-12-14T23:50+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debunks ideas of easy marks for Ma…"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "akl_education": {
-   "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "28e603bd7ddc",
-     "title_ko": "Young Guns Skate School",
-     "summary_ko": [
-      "Young Guns Skate School"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "OurAuckland",
-       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQMDFuWnpfMjZDZzdpMHRQT0Q0Q2hVWEk2YlVQS0VEcHROb1E5SEdSNGhsMmNmZWdLUWU1TEFQdm9yUTNxVGRSTk9kVEgwRTdFMWh2LTdRZFgwTjc0dVlsbHR6Q3FwNzhsSGxDQ0hfYV9jRTZ4MHZfdkhjdWVFY1VCY2c5YWNTU2lFNWxn?oc=5"
-      }
-     ],
-     "original_title": "Young Guns Skate School",
-     "published_at": "2026-12-15T07:09+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Young Guns Skate School"
+     "why_it_matters_en": "Road traffic regulations and fine details are useful for managing driving life and expenses in Auckland."
     },
     {
      "id": "17ba831ad8ee",
-     "title_ko": "School pools open for free in West Auckland to help tackle queues this summer",
+     "title_ko": "오클랜드 서부 학교 수영장 여름철 무료 개방",
      "summary_ko": [
-      "School pools open for free in West Auckland to help tackle queues this summer"
+      "여름철 무더위를 맞아 오클랜드 서부 지역의 학교 수영장들이 무료로 개방됩니다.",
+      "공공 수영장 이용 대기 줄을 해소하고 지역 주민들에게 여가 공간을 제공하기 위한 조치입니다.",
+      "방학을 맞은 지역 사회 주민들과 아이들에게 큰 호응을 얻을 것으로 기대됩니다."
      ],
      "tags": [
+      "사회",
       "교육"
      ],
-     "importance": 7,
+     "importance": 5,
      "sources": [
       {
        "name": "The Post NZ",
@@ -2003,18 +1856,330 @@
      ],
      "original_title": "School pools open for free in West Auckland to help tackle queues this summer",
      "published_at": "2026-12-14T22:21+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "School pools open for free in West Auckland to help tackle queues this summer"
-    },
+     "why_it_matters": "여름철 지역 사회의 공공 편의 시설 이용 정보는 오클랜드 생활 비용 절감에 도움이 됩니다.",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "School pools open for free in West Auckland to help tackle queues this summer",
+     "summary_en": [
+      "School pools in West Auckland are opening for free this summer to help ease public queue congestion.",
+      "The initiative aims to provide accessible recreational spaces for local residents during the warm season.",
+      "It is expected to be well-received by families and community members seeking summer cooling options."
+     ],
+     "why_it_matters_en": "Information on public amenities helps reduce living expenses during the summer in Auckland."
+    }
+   ],
+   "briefing_en": "Auckland Council voted against the government's proposed rates capping bill and discussed key local governance issues."
+  },
+  "akl_life": {
+   "label": "생활",
+   "briefing": "오클랜드에서 보조금과 세금 관련 사기 행위로 실형이 선고된 사례가 나왔습니다.",
+   "items": [
     {
-     "id": "7f2749612e1a",
-     "title_ko": "School zone change could split siblings and send children across highway",
+     "id": "401b9c040947",
+     "title_ko": "오클랜드 혼잡 통행료, 노스랜드 운전자에게도 영향",
      "summary_ko": [
-      "School zone change could split siblings and send children across highway"
+      "오클랜드에 도입이 논의되는 혼잡 통행료가 인근 노스랜드 지역에서 출퇴근하는 운전자들에게도 영향을 미칠 수 있습니다.",
+      "지역 간 통행 비용 증가에 대한 우려가 제기되면서 광역 교통 정책 조율의 필요성이 커지고 있습니다.",
+      "향후 교통 체계 개편과 통행료 부과 방식에 따라 통근자들의 경제적 부담이 달라질 전망입니다."
      ],
      "tags": [
-      "교육"
+      "교통",
+      "경제",
+      "주거"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNLVlqWFhtUy0xUGExQndkNnBzZlVyTjdhQnlKNnM1TkpOWFNnNlBzcHRFbEl3Q2NCVC12MmoyelFVM3ZpMkx0SHdnUE5ucFhvQU1Ub0NOX3ZqNHdWa2h0cklNZzBjN0NFcDFyV2xyYTBDZ0dYYUtCLVZiOXZfeWpISXllY3E3VlRVZ04waFY1cmQwSTFqenR6M2hYMU9iX19WUEEtUEhRdHBiM3hrdGRrZXFMQVQ3N244X2YwUFdpV1Zjb2ZOb3NOWWpNZHl4a3RwcTQ4OFlnb0NUbGs?oc=5"
+      }
+     ],
+     "original_title": "John Williamson: Auckland congestion charges could hit Northland drivers",
+     "published_at": "2026-12-10T00:06+00:00",
+     "why_it_matters": "광역 통행료 도입은 졸업 후 오클랜드 주변 지역 거주 시 출퇴근 교통비 부담에 영향을 줍니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "John Williamson: Auckland congestion charges could hit Northland drivers",
+     "summary_en": [
+      "Proposed Auckland congestion charges could potentially impact drivers commuting from the wider Northland region.",
+      "Concerns have been raised regarding increased inter-regional travel costs and broader transport coordination.",
+      "Commuters' financial burdens are expected to shift depending on future transport policy implementations."
+     ],
+     "why_it_matters_en": "Congestion charges affect commuting transportation costs if living around the wider Auckland area after graduation."
+    },
+    {
+     "id": "2a39b6016645",
+     "title_ko": "코로나19 및 세금 사기 오클랜드 여성 실형 선고",
+     "summary_ko": [
+      "정부의 코로나19 지원금과 세금을 부정 수급한 오클랜드 여성이 징역형을 선고받았습니다.",
+      "피고인은 허위 서류와 위조된 은행 명예서 등을 제출해 총 1만 5천 달러 이상의 지원금을 가로챘습니다.",
+      "국세청의 엄격한 조사로 범행이 드러났으며 정부 보조금 사기에 대한 처벌이 강화될 것으로 보입니다."
+     ],
+     "tags": [
+      "사회",
+      "경제",
+      "법률"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/15/auckland-woman-jailed-after-committing-tax-and-covid-19-fraud/"
+      }
+     ],
+     "original_title": "Auckland woman jailed after committing tax and Covid-19 fraud",
+     "published_at": "2026-12-15T03:00+00:00",
+     "why_it_matters": "정부 지원금 및 세금 관련 법규 준수의 중요성을 보여주는 사례로 비자 및 세무 관리에 시사점을 줍니다.",
+     "figure": {
+      "v": "$15,200",
+      "l": "부정 수급 지원금",
+      "l_en": "Fraudulent payment"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Auckland woman jailed after committing tax and Covid-19 fraud",
+     "summary_en": [
+      "An Auckland woman has been sentenced to prison for committing tax and COVID-19 support payment fraud.",
+      "The offender submitted forged bank statements and false applications to fraudulently obtain over $15,000.",
+      "The crimes were uncovered by Inland Revenue, highlighting strict enforcement against government subsidy fraud."
+     ],
+     "why_it_matters_en": "This case highlights the strict enforcement of tax and government regulations relevant to legal compliance."
+    }
+   ],
+   "briefing_en": "An Auckland woman was sentenced to prison for committing tax and COVID-19 relief fraud."
+  },
+  "akl_property": {
+   "label": "부동산",
+   "briefing": "오클랜드 주택가 리노베이션과 아파트 및 유닛토리 계획 관련 동향이 이어지고 있습니다.",
+   "items": [
+    {
+     "id": "230103883045",
+     "title_ko": "오클랜드 유닛토리 계획 10년, 성과와 과제",
+     "summary_ko": [
+      "오클랜드의 도시 성장을 규정해 온 유닛토리 계획(Unitary Plan)이 시행 10주년을 맞이했습니다.",
+      "그동안 고밀도 주거 개발을 촉진하며 주택 공급 확대에 기여했으나 인프라 부족 등의 과제도 남겼습니다.",
+      "향후 오클랜드의 주거용 부동산 시장과 도시 계획 방향을 가늠하는 주요 지표로 평가받고 있습니다."
+     ],
+     "tags": [
+      "부동산",
+      "주거",
+      "경제"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQWng5OVZwTUd3YTIyWF8wX25ESmFXYjF1MUFWWk9jYVkxQnVQS18zN1pIN1JpRWVvbEp3ZHF6MmpMSDlBM196b0g4SVkzdy1iVnZEWmt3aV9yRkZtczFReDFiQ01NNGlPa2ROXzEwbnNWZjVZcHozVWlFb0pLdVVNWGhJUExKaHFRRy1GbDNjdHJXVVVDWjRVek9NdWlSVmtpLVlqbUFNZGhtY003SHJrZ3FjMURScl9p?oc=5"
+      }
+     ],
+     "original_title": "Ten years on - Is Auckland's Unitary Plan working?",
+     "published_at": "2026-12-14T00:54+00:00",
+     "why_it_matters": "유닛토리 계획의 변화는 장기적인 오클랜드 주택 공급과 렌트·부동산 시장 안정에 직접적 영향을 줍니다.",
+     "figure": {
+      "v": "10년",
+      "l": "계획 시행 기간",
+      "l_en": "Years of implementation"
+     },
+     "tone": "neutral",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Ten years on - Is Auckland's Unitary Plan working?",
+     "summary_en": [
+      "Auckland's Unitary Plan, which has shaped the city's urban growth, has reached its 10-year milestone.",
+      "While it promoted high-density housing and boosted supply, challenges regarding infrastructure remain.",
+      "It serves as a key indicator for evaluating future housing markets and urban planning directions in Auckland."
+     ],
+     "why_it_matters_en": "The plan's trajectory directly influences long-term housing supply and stability in Auckland's property market."
+    },
+    {
+     "id": "1a5ab6a49c6b",
+     "title_ko": "레무에라 은퇴촌 라우쿠라 건물 철거 계획 축소",
+     "summary_ko": [
+      "메트리페케어가 상승하는 건축 비용을 이유로 레무에라 은퇴촌 내 라우쿠라 건물의 철거 계획을 대폭 축소했습니다.",
+      "건물 전체를 철거하는 대신 일부 철거 후 리모델링 및 증축을 진행하여 2028년 6월 완공할 예정입니다.",
+      "완공 후에는 새로운 커뮤니티 시설과 독립 생활 아파트 26가구가 들어설 계획입니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제",
+      "주거"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/property/metlifecare-scales-back-demolition-plans-for-raukura-block-in-remuera-retirement-village/premium/GKJO4PH3Z5GZVJZMD76KI4FS4U/"
+      }
+     ],
+     "original_title": "Metlifecare scales back demolition plans for Raukura block in Remuera retirement village",
+     "published_at": "2026-12-15T02:00+00:00",
+     "why_it_matters": "치솟는 건축 비용과 은퇴촌 개발 트렌드는 오클랜드 전체 건설 및 부동산 시장의 흐름을 보여줍니다.",
+     "figure": {
+      "v": "2028년 6월",
+      "l": "공사 완료 예정일",
+      "l_en": "Expected completion"
+     },
+     "tone": "neutral",
+     "axes": [
+      1,
+      1,
+      2,
+      1
+     ],
+     "pick": "새로운 전개",
+     "pick_en": "New development",
+     "title_en": "Metlifecare scales back demolition plans for Raukura block in Remuera retirement village",
+     "summary_en": [
+      "Metlifecare has scaled back demolition plans for the Raukura block in its Remuera retirement village due to rising construction costs.",
+      "Instead of full demolition, part of the building will be refurbished and extended, with completion due in June 2028.",
+      "The project will eventually provide new amenities and 26 independent living apartments upon completion."
+     ],
+     "why_it_matters_en": "Rising construction costs and retirement village trends reflect the broader Auckland property market conditions."
+    },
+    {
+     "id": "0e3fb005e628",
+     "title_ko": "폰손비 헤리티지 프로젝트 완공, 펜트하우스 고가 매각",
+     "summary_ko": [
+      "오클랜드 폰손비 지역의 헤리티지 건축 재생 프로젝트가 최종 완료되었습니다.",
+      "건물 내 최고급 펜트하우스가 1,395만 달러에 성공적으로 매각되며 높은 관심을 끌었습니다.",
+      "오클랜드 고급 주거 시장에서 역사적 가치를 보존한 부동산의 인기가 여전함을 보여줍니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제",
+      "주거"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOcGtyMFdLZDl0NUxvLWhzQkItTDU0UGp0T2FoOFM4MnZmb3N3M3JpdFdzN08xQUozanZOS2ZfY3Fzb3I5SW9YWmlBNWYtSncxRDVkaXh3ZEFaUklFWjRuam04QlUtc2hyYTBLWjVKYU1aUGlqUzJrdlJzQVRBcF9vWi1lX3lpb2YyQ0hOM3NyYUYxQ1g1SjU3MElHT3ZEM2ZzMnJWNEl6Y1RKQzRfckEtb3U5Y3h0S0tXd2hrcEFuYnN1TnNwTXFyY25iUFA?oc=5"
+      }
+     ],
+     "original_title": "Ponsonby heritage project complete, penthouse sells for $13.95m",
+     "published_at": "2026-12-14T16:01+00:00",
+     "why_it_matters": "고급 주거 시장의 거래 동향은 오클랜드 부동산 시장의 최상위 수요 흐름을 파악하는 지표가 됩니다.",
+     "figure": {
+      "v": "$1,395만",
+      "l": "펜트하우스 매각가",
+      "l_en": "Penthouse sale price"
+     },
+     "tone": "positive",
+     "axes": [
+      1,
+      1,
+      2,
+      1
+     ],
+     "pick": "새로운 전개",
+     "pick_en": "New development",
+     "title_en": "Ponsonby heritage project complete, penthouse sells for $13.95m",
+     "summary_en": [
+      "A heritage building restoration project in Auckland's Ponsonby has been officially completed.",
+      "The development's premier penthouse successfully sold for $13.95 million amid strong market interest.",
+      "The sale highlights the sustained demand and high value placed on restored heritage properties in Auckland."
+     ],
+     "why_it_matters_en": "Luxury property trends indicate the high-end demand dynamics within the Auckland real estate market."
+    }
+   ],
+   "briefing_en": "Developments continue in Auckland's property sector regarding retirement village renovations and the Unitary Plan."
+  },
+  "akl_health": {
+   "label": "의료",
+   "briefing": "오늘은 이 섹션에 새 소식이 없습니다.",
+   "items": [
+    {
+     "id": "d680f5187e59",
+     "title_ko": "오페라 가수, 미들모어 병원에 캐럴과 온기 전해",
+     "summary_ko": [
+      "한 오페라 가수가 오클랜드 미들모어 병원을 찾아 캐럴 공연을 선보였습니다.",
+      "연말을 맞아 미들모어 병원에 따뜻한 분위기와 활기를 전했습니다.",
+      "지역 공공병원 내 연말 문화 나눔 활동이 따뜻한 인상을 남겼습니다."
+     ],
+     "tags": [
+      "의료",
+      "사회"
+     ],
+     "importance": 4,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOWmFSd00wMkp0NjdTai11bFBsbkoxU0RhY2FoWGZiWXk3UWZEV3JMVFhxWWVpVnQtM0pGWUVlcl9NRHNtY1JxVUNzRVJVaGRXZFFCRkJFbEVpY3Z4bkRiZkJiLXMzdnFDZ0g0bENEV3VOM0x5dlBHR1AzQVlqLWwzZDlLdzhUN0h6Zll4d3lhdjlvVGJxMFdWLWRMTQ?oc=5"
+      }
+     ],
+     "original_title": "Opera singer brings carols and cheer to Middlemore Hospital",
+     "published_at": "2026-12-13T20:52+00:00",
+     "why_it_matters": "남부 오클랜드 주요 공공병원인 미들모어 병원의 연말 지역사회 소식입니다.",
+     "tone": "positive",
+     "axes": [
+      1,
+      1,
+      2,
+      0
+     ],
+     "pick": "새로운 전개",
+     "pick_en": "New development",
+     "title_en": "Opera singer brings carols and cheer to Middlemore Hospital",
+     "summary_en": [
+      "An opera singer visited Auckland's Middlemore Hospital to perform Christmas carols.",
+      "The performance brought festive cheer and warmth to the hospital for the holidays.",
+      "Community festive initiatives added a positive atmosphere at the local public hospital."
+     ],
+     "why_it_matters_en": "It shares positive community news from Middlemore Hospital, a key South Auckland facility.",
+     "impact": {
+      "level": "low",
+      "reason": "남부 오클랜드 미들모어 병원의 연말 소식은 거주 지역 내 주요 공공 의료기관의 분위기를 살피는 데 참고됩니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Year-end news from Middlemore Hospital in South Auckland offers background insight into the local public healthcare facility."
+     },
+     "carried_from": "2026-12-15"
+    }
+   ]
+  },
+  "akl_education": {
+   "label": "교육",
+   "briefing": "오클랜드대학교 신임 총장 선임 및 연구진 임명 등 교육계 소식이 전해졌습니다.",
+   "items": [
+    {
+     "id": "7f2749612e1a",
+     "title_ko": "학교 학군 변경으로 형제 분리 및 고속도로 횡단 우려",
+     "summary_ko": [
+      "새로운 학교 학군 변경안으로 인해 형제자매가 다른 학교로 갈라지거나 학생들이 고속도로를 건너야 할 처지에 놓였습니다.",
+      "학부모들과 지역 사회는 안전 문제와 가족 유대 분할에 대한 우려를 제기하며 반발하고 있습니다.",
+      "교육부와 학교 당국이 학군 조정안을 두고 학부모들과 협의를 이어갈 것으로 보입니다."
+     ],
+     "tags": [
+      "교육",
+      "사회",
+      "주거"
      ],
      "importance": 7,
      "sources": [
@@ -2025,12 +2190,150 @@
      ],
      "original_title": "School zone change could split siblings and send children across highway",
      "published_at": "2026-12-10T21:37+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "학군 및 교육 환경 변화는 자녀를 둔 이민 가정의 거주지 선택과 생활에 직접적인 영향을 미칩니다.",
+     "tone": "negative",
+     "axes": [
+      3,
+      1,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 새로운 전개",
+     "pick_en": "Directly affects you · New development",
+     "title_en": "School zone change could split siblings and send children across highway",
+     "summary_en": [
+      "Proposed school zone changes could potentially separate siblings and require children to cross a major highway.",
+      "Parents and local communities have raised strong concerns regarding student safety and family separation.",
+      "Education authorities and schools are expected to review feedback as community discussions continue."
+     ],
+     "why_it_matters_en": "School zone changes directly impact residential choices and daily family life for immigrant households with children."
+    },
+    {
+     "id": "56cad2336d89",
+     "title_ko": "오클랜드 남부 학교 경찰 조사 중대사기조사국으로 이관",
+     "summary_ko": [
+      "오클랜드 남부의 한 학교와 관련해 진행되던 경찰의 자금 관련 조사가 중대사기조사국(SFO)으로 이관되었습니다.",
+      "학교 운영 및 재정 집행 과정에서의 부정 의혹을 규명하기 위한 전문적인 조사가 본격화될 전망입니다.",
+      "교육계의 재정 투명성과 관리 감독 강화에 대한 사회적 요구가 커지고 있습니다."
+     ],
+     "tags": [
+      "교육",
+      "사회",
+      "경제"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOU1FBVHBxcVRET0lid3dPMzFZdEVWeFplV3VKS2hqYm11dUlBWFEzLXVYS2daVlRhRXF3NElkbmZUVGt5MEo1aHlPQzZLVTM1MThDcXRfREVGY1NJM3c4elZQRWlGYVRTYlJCR0loUFMwWFJrSTNBUlllMWlSbHhGaVdNYVlpWWVaWkdWckhvZ3lrWHoyaFZ1LUtkaFZFZUQwZm5iQWxIZmI1eEhDUjRaSC1BVllob0ZrSGk3dDVOQmFOUTQwSTEzdURPdEl0M19Pazg0VGZIWXg0TXQyTldCSFR1WE8?oc=5"
+      }
+     ],
+     "original_title": "Police probe into South Auckland school referred to Serious Fraud Office",
+     "published_at": "2026-12-11T04:33+00:00",
+     "why_it_matters": "교육 기관의 재정 비리 및 조사 소식은 뉴질랜드 공공 기관의 투명성과 신뢰도 수준을 보여줍니다.",
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Police probe into South Auckland school referred to Serious Fraud Office",
+     "summary_en": [
+      "A police investigation into a South Auckland school has been officially referred to the Serious Fraud Office.",
+      "Specialized inquiries will now examine financial management and potential irregularities within the institution.",
+      "The case underscores growing calls for financial transparency and strict oversight across educational bodies."
+     ],
+     "why_it_matters_en": "Financial investigations into educational bodies reflect the transparency and governance standards of public institutions."
+    },
+    {
+     "id": "b02bded29d5f",
+     "title_ko": "에어 뉴질랜드 전 CFO 롭 맥도널드, 오클랜드대 총장 선임",
+     "summary_ko": [
+      "에어 뉴질랜드의 전 최고재무책임자(CFO)인 롭 맥도널드가 오클랜드대학교의 새로운 총장(Chancellor)으로 임명되었습니다.",
+      "기업 재무 및 경영 분야에서의 풍부한 경력을 가진 인물이 대학 최고 지위로 자리를 옮기게 되었습니다.",
+      "대학의 재정 건전성 강화와 경영 효율성 제고에 기여할 것으로 기대를 모으고 있습니다."
+     ],
+     "tags": [
+      "교육",
+      "고용",
+      "경제"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOLVExTVc3dnNMTmlsRkJLOUhmTmlzZVpDbEc4N3lJMGtsT0QxLUp3Z081LWJnQXVsYVVSZ3JESzhGV3B4RkFMcW1tcnN1U0g0dDh5cVJGVC02dktObkJCZ1Byc0l0R2Z0alFYUlZzdEM1YW91YS1wLWVNVjJ1MnpmUlY5QzZhbG94TW56ejFzelNRZEc4YVN5Vzg3OV9xSEMxLW1TM1FBd2hkRWFPMTVNZFJ4WE5PeXRWTEE?oc=5"
+      }
+     ],
+     "original_title": "Former Air New Zealand CFO Rob McDonald named University of Auckland chancellor",
+     "published_at": "2026-12-13T23:28+00:00",
+     "why_it_matters": "모교의 최고 수뇌부 변경은 대학의 운영 방향과 학위 가치, 교육 환경에 간접적인 영향을 미칩니다.",
+     "tone": "positive",
+     "axes": [
+      1,
+      2,
+      2,
+      1
+     ],
+     "pick": "여러 사람에게 영향 · 새로운 전개",
+     "pick_en": "Affects a fair number of people · New development",
+     "title_en": "Former Air New Zealand CFO Rob McDonald named University of Auckland chancellor",
+     "summary_en": [
+      "Former Air New Zealand Chief Financial Officer Rob McDonald has been appointed as the new University of Auckland chancellor.",
+      "He brings extensive corporate finance and governance experience to the university's leadership board.",
+      "His appointment is expected to contribute to the institution's financial resilience and administrative efficiency."
+     ],
+     "why_it_matters_en": "Leadership changes at your alma mater can influence university administration, degree value, and campus direction."
+    },
+    {
+     "id": "3dc2f0798ea4",
+     "title_ko": "오클랜드대 연구진, 감염병 연구 플랫폼에 임명",
+     "summary_ko": [
+      "오클랜드대학교의 학자들이 뉴질랜드를 감염병 위협으로부터 보호하기 위한 국가 연구 플랫폼에 임명되었습니다.",
+      "국가 보건 안보를 강화하고 신종 감염병 대응 역량을 높이기 위한 공동 연구가 진행될 예정입니다.",
+      "학계의 전문성이 공중보건 정책 수립과 방역 체계 구축에 기여할 것으로 기대됩니다."
+     ],
+     "tags": [
+      "교육",
+      "의료",
+      "기술"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "Inside Government NZ",
+       "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPa3NIX3ZNOHFpbEoxZ0U0ZDkyZ0tUQ3U5dWVTVllZdEJxcS04QjFZZXg0S2ZLb1NYdXB1TjA2NVFIX1FRZW9xWTlIT1B0bDJ5WEpyTTU0WGRiZWhhd21DWWMxVzFRcFJ4TXRDVEhqVkJTYUl0SU42S1BoVEFBSGJ6WXB6S2VSRmdJNTZINW44cFg2RjhEbjVjeUZGZWJ5WF9reFN5UGN1VGw?oc=5"
+      },
+      {
+       "name": "University of Auckland",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQeUlFeU5mY0dZYjI1anlkaU93WnAtNEg0UDg4bGhna3NKdF9QRVpEcTZjME8wMHl2X2hjemZSR01sUzBJQ1R4dEtoNklKd1pIdzVFeXk4T2JmYWwxaTN3S0Y5cndDaG9FQ2FhWjJET3kzZndHZlp5akw5WEthcE5LUktxeHpsVXdBVFF3bUttdUdLTHFDUEd0WU1Za2xsUm53QzRGWTRXU0RCbEFkamdpOWZSWkk1RllSTlE?oc=5"
+      }
+     ],
+     "original_title": "Auckland Uni academics appointed to infectious diseases research platform",
+     "published_at": "2026-12-14T04:32+00:00",
+     "why_it_matters": "오클랜드대학교 연구진의 국가적 보건 연구 참여는 학교의 학문적 위상과 연구 경쟁력을 높여줍니다.",
      "tone": "neutral",
-     "title_en": "School zone change could split siblings and send children across highway"
+     "axes": [
+      1,
+      1,
+      2,
+      1
+     ],
+     "pick": "새로운 전개",
+     "pick_en": "New development",
+     "title_en": "Auckland Uni academics appointed to infectious diseases research platform",
+     "summary_en": [
+      "University of Auckland academics have been appointed to a national research platform to protect NZ from infectious diseases.",
+      "Collaborative research will focus on strengthening national health security and responses to disease threats.",
+      "Academic expertise is expected to significantly contribute to public health policy and defense frameworks."
+     ],
+     "why_it_matters_en": "UoA researchers' involvement in national health projects enhances the university's academic prestige and research standing."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Education sector news includes the appointment of the new University of Auckland chancellor and researchers."
   },
   "nz_immigration": {
    "label": "이민 레이더",
@@ -2085,31 +2388,6 @@
      "pick": "이민 관련도 8/10",
      "pick_en": "Immigration relevance 8/10",
      "title_en": "Park-Based Residency for Artists"
-    },
-    {
-     "id": "6a918aa27fba",
-     "title_ko": "Nearly two decades on, overseas Tongans continue to reclaim citizenship lost under former law",
-     "summary_ko": [
-      "Nearly two decades on, overseas Tongans continue to reclaim citizenship lost un…"
-     ],
-     "tags": [
-      "이민"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Kaniva Tonga News",
-       "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOelRfQ0hSblBZeklpN2NfejhaZ2NrUFRyZVBQRkVUUTZuaTlTaldtVFJiLWZhSmRBY3F4cXFVMlduV0hmNTVJcVRSNWpjZUMtOThJLVdRR0ZfdnVBMnY4LXdxTTdmbWpib1g0dUdXU01XVW5kZEgwM0tyUE5rRkUySW1QMjNNS2EzZDBqUUx4UEVBbnlWZnJCcXFLUGxKVXNsZlA3Wkd0STdLT1Y5c0ZYWV9BSWtnOERRTGRUS3Ryd0tkQUpkWXc?oc=5"
-      }
-     ],
-     "original_title": "Nearly two decades on, overseas Tongans continue to reclaim citizenship lost under former law",
-     "published_at": "2026-12-13T15:20+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 8,
-     "tone": "neutral",
-     "pick": "이민 관련도 8/10",
-     "pick_en": "Immigration relevance 8/10",
-     "title_en": "Nearly two decades on, overseas Tongans continue to reclaim citizenship lost under former law"
     },
     {
      "id": "49239690227b",
@@ -2446,12 +2724,12 @@
    }
   ],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_health, akl_education, nz_immigration",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
-   "items": 79,
-   "bad": 70,
+   "items": 74,
+   "bad": 47,
    "redone": [],
    "bad_ids": [
     "0bf9b20fd29a",
@@ -2485,6 +2763,83 @@
     "953ce81851f9",
     "014e8b043f46"
    ]
+  },
+  "rank_retries": 1,
+  "reranked": {
+   "at": "2026-12-15T14:41:22+00:00",
+   "rescored": [
+    "nz"
+   ],
+   "sections": [
+    "akl_safety",
+    "akl_local",
+    "akl_life",
+    "akl_property",
+    "akl_health",
+    "akl_education"
+   ],
+   "pending": [
+    "nz_economy",
+    "nz_education",
+    "nz_immigration",
+    "nz_politics",
+    "nz_society"
+   ],
+   "dropped": {
+    "nz_immigration": [
+     "6a918aa27fba"
+    ]
+   },
+   "requests": 2
+  },
+  "repaired": {
+   "summary": [],
+   "insight": false,
+   "requests": 0
   }
+ },
+ "podcast": {
+  "date": "2026-12-16",
+  "title": "12월 16일 오클랜드·뉴질랜드 브리핑",
+  "title_en": "Auckland & NZ briefing, December 16",
+  "intro": "12월 16일 수요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "segments": [
+   {
+    "id": "94044ff0d20c",
+    "region": "akl",
+    "title": "오클랜드 남부 열차 고장으로 전 노선 운행 차질",
+    "text": "먼저 오클랜드 소식입니다. 오클랜드 남부 열차 고장으로 전 노선 운행 차질. 타카니니와 파파쿠라 사이에서 남부선 열차가 고장 나 승객들이 선로를 걸어 대피했습니다. 일부 객차가 분리되고 연기가 발생하는 등 사고로 인해 오클랜드 철도망 전반에 지연과 결항이 속출했습니다.",
+    "title_en": "Auckland Transport Southern Line train breakdown causes dela",
+    "text_en": "First, news from Auckland. Auckland Transport Southern Line train breakdown causes delays, cancellations across network. Southern Line passengers had to walk along tracks after a train breakdown between Takanini and Papakura. The incident involving partial carriage separation and delays caused widespread disruption across Auckland's rail network."
+   },
+   {
+    "id": "181c83dd3a06",
+    "region": "akl",
+    "title": "오클랜드 시의회, 정부의 요율 상한제 법안 거부",
+    "text": "오클랜드 시의회, 정부의 요율 상한제 법안 거부. 오클랜드 시의회가 정부가 제안한 요율 상한제 법안에 대해 반대 투표를 가결했습니다. 웨인 브라운 오클랜드 시장은 해당 제안을 맹비난하며 중앙정부의 개입에 반대 목소리를 높였습니다.",
+    "title_en": "Council votes no to government's proposed rates cap",
+    "text_en": "Council votes no to government's proposed rates cap. Auckland Council has voted to oppose the government's proposed rates capping bill. Mayor Wayne Brown previously criticized the proposal, and the council has formally rejected the legislation."
+   },
+   {
+    "id": "7f2749612e1a",
+    "region": "akl",
+    "title": "학교 학군 변경으로 형제 분리 및 고속도로 횡단 우려",
+    "text": "학교 학군 변경으로 형제 분리 및 고속도로 횡단 우려. 새로운 학교 학군 변경안으로 인해 형제자매가 다른 학교로 갈라지거나 학생들이 고속도로를 건너야 할 처지에 놓였습니다. 학부모들과 지역 사회는 안전 문제와 가족 유대 분할에 대한 우려를 제기하며 반발하고 있습니다.",
+    "title_en": "School zone change could split siblings and send children ac",
+    "text_en": "School zone change could split siblings and send children across highway. Proposed school zone changes could potentially separate siblings and require children to cross a major highway. Parents and local communities have raised strong concerns regarding student safety and family separation."
+   },
+   {
+    "id": "f95c34b80a45",
+    "region": "akl",
+    "title": "오클랜드 중대 강도 사건 용의자 공개 수배",
+    "text": "오클랜드 중대 강도 사건 용의자 공개 수배. 경찰이 오클랜드 광역권에서 발생한 가중 처벌 대상 강도 사건과 관련해 남성 두 명을 추적 중입니다. 용의자들의 인상착의가 공개되었으며 경찰은 발견 시 직접 접근하지 말고 신고할 것을 당부했습니다.",
+    "title_en": "'Do not approach': Pair wanted in Auckland over aggravated r",
+    "text_en": "'Do not approach': Pair wanted in Auckland over aggravated robbery. Police are searching for two men in connection with an aggravated robbery in the wider Auckland area. The suspects have been identified, and police have urged the public not to approach them if spotted."
+   }
+  ],
+  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
+  "source": "template",
+  "intro_en": "It's Wednesday, December 16. Here's today's top news from Auckland and New Zealand.",
+  "outro_en": "That's all for today's briefing. Have a great day."
  }
 }
