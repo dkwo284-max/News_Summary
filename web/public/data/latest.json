@@ -1,6 +1,6 @@
 {
  "date": "2026-12-16",
- "generated_at": "2026-12-16T05:13:21+13:00",
+ "generated_at": "2026-12-16T05:53:33+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -2690,16 +2690,19 @@
   },
   "nz_immigration": {
    "label": "이민 레이더",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "이민 및 비자 관련 판결과 영주권 승인 소식이 이어지고 있습니다.",
    "items": [
     {
      "id": "2342dfbaf069",
-     "title_ko": "Overstayer grandmother who keeps her daughter's family going wins New Zealand residence",
+     "title_ko": "불법체류 할머니, 가족 지원 공로로 뉴질랜드 영주권 획득",
      "summary_ko": [
-      "Overstayer grandmother who keeps her daughter's family going wins New Zealand r…"
+      "오랫동안 불법체류 신분이었던 할머니가 딸 가족을 돌보며 생계를 지탱해 온 공로로 뉴질랜드 영주권을 획득했습니다.",
+      "해당 가족은 할머니의 헌신적인 육아와 지원 덕분에 일상생활과 경제활동을 유지할 수 있었습니다.",
+      "이번 사례는 인도적 사유와 가족 결합 측면이 비자 및 영주권 심사에 긍정적으로 작용할 수 있음을 보여줍니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "영주권"
      ],
      "importance": 7,
      "sources": [
@@ -2710,18 +2713,26 @@
      ],
      "original_title": "Overstayer grandmother who keeps her daughter's family going wins New Zealand residence",
      "published_at": "2026-12-14T21:55+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "독자의 직접적인 졸업 후 비자나 취업 이민 경로와는 거리가 있는 사례입니다.",
      "radar": 8,
      "tone": "positive",
      "pick": "이민 관련도 8/10",
      "pick_en": "Immigration relevance 8/10",
-     "title_en": "Overstayer grandmother who keeps her daughter's family going wins New Zealand residence"
+     "title_en": "Overstayer grandmother who keeps her daughter's family going wins New Zealand residence",
+     "summary_en": [
+      "An overstayer grandmother has won New Zealand residency after supporting her daughter's family.",
+      "The family relied heavily on her dedication to maintain their daily life and activities.",
+      "This case highlights how humanitarian grounds can influence visa and residency decisions."
+     ],
+     "why_it_matters_en": "This case has limited direct relevance to your post-study work visa path."
     },
     {
      "id": "847ff6ea755f",
-     "title_ko": "Park-Based Residency for Artists",
+     "title_ko": "예술가를 위한 공원 기반 레지던시 프로그램",
      "summary_ko": [
-      "Park-Based Residency for Artists"
+      "예술가들을 위한 특별한 공원 기반 레지던시 프로그램이 새롭게 주목받고 있습니다.",
+      "이 프로그램은 예술가들에게 창작 공간을 제공하며 지역 사회와의 교류를 지원합니다.",
+      "문화 예술 분야의 비자 및 체류 조건에 관심이 있는 이들에게 새로운 기회를 제공할 전망입니다."
      ],
      "tags": [
       "이민"
@@ -2735,21 +2746,30 @@
      ],
      "original_title": "Park-Based Residency for Artists",
      "published_at": "2026-12-13T22:28+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "예술 분야 이민이나 특별 비자 경로에 관심 있는 이들에게 참고가 될 수 있습니다.",
      "radar": 8,
      "tone": "neutral",
      "pick": "이민 관련도 8/10",
      "pick_en": "Immigration relevance 8/10",
-     "title_en": "Park-Based Residency for Artists"
+     "title_en": "Park-Based Residency for Artists",
+     "summary_en": [
+      "A park-based residency program for artists has drawn fresh attention.",
+      "The program provides creative spaces and supports community engagement for artists.",
+      "It offers potential new opportunities for those interested in cultural and artistic visas."
+     ],
+     "why_it_matters_en": "It offers limited relevance unless you are pursuing arts-related visa categories."
     },
     {
      "id": "49239690227b",
-     "title_ko": "Refugee on temporary visa not eligible to vote, High Court rules",
+     "title_ko": "임시 비자 소지 난민, 투표권 없다 판결",
      "summary_ko": [
-      "Refugee on temporary visa not eligible to vote, High Court rules"
+      "고등법원은 임시 비자로 체류 중인 난민에게 투표권이 없다고 최종 판결했습니다.",
+      "이번 판결은 뉴질랜드 선거법상 투표 자격이 영주권자 또는 시민권자 등 특정 체류 자격에 국한됨을 재확인했습니다.",
+      "임시 비자 소지자의 권리 범위와 법적 지위에 대한 논의가 지속될 것으로 보입니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "정치"
      ],
      "importance": 7,
      "sources": [
@@ -2760,19 +2780,28 @@
      ],
      "original_title": "Refugee on temporary visa not eligible to vote, High Court rules",
      "published_at": "2026-12-15T01:18+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "현재 학생비자 신분인 독자가 뉴질랜드 내 정치적 권리와 비자별 법적 지위를 이해하는 데 참고가 됩니다.",
      "radar": 5,
      "tone": "neutral",
-     "title_en": "Refugee on temporary visa not eligible to vote, High Court rules"
+     "title_en": "Refugee on temporary visa not eligible to vote, High Court rules",
+     "summary_en": [
+      "The High Court has ruled that refugees on temporary visas are not eligible to vote.",
+      "This decision reaffirms that voting rights under electoral law are restricted to certain residents.",
+      "Discussions surrounding the legal rights of temporary visa holders are expected to continue."
+     ],
+     "why_it_matters_en": "It helps you understand the legal rights and limits tied to temporary visa statuses."
     },
     {
      "id": "a7094df2d513",
-     "title_ko": "Golden visa heavyweight Aotea pulls private credit fund",
+     "title_ko": "투자이민 주요 업체 아오테아, 사모신용펀드 철수",
      "summary_ko": [
-      "Golden visa heavyweight Aotea pulls private credit fund"
+      "투자이민 분야의 주요 기업인 아오테아가 사모신용펀드를 철수하기로 결정했습니다.",
+      "이번 결정은 최근 투자 환경의 변화와 규제 요인들이 복합적으로 작용한 결과로 분석됩니다.",
+      "고액 투자자 비자 프로그램 및 관련 금융 시장 전반에 적지 않은 파장을 미칠 것으로 보입니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -2783,18 +2812,27 @@
      ],
      "original_title": "Golden visa heavyweight Aotea pulls private credit fund",
      "published_at": "2026-12-14T22:56+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "일반 취업 및 기술이민을 준비하는 독자의 직접적인 경로와는 거리가 먼 투자이민 관련 소식입니다.",
      "radar": 5,
      "tone": "neutral",
-     "title_en": "Golden visa heavyweight Aotea pulls private credit fund"
+     "title_en": "Golden visa heavyweight Aotea pulls private credit fund",
+     "summary_en": [
+      "Golden visa heavyweight Aotea has decided to pull its private credit fund.",
+      "The decision reflects shifting investment conditions and regulatory factors.",
+      "It is expected to have notable implications for investor visa programs and financial markets."
+     ],
+     "why_it_matters_en": "This investor visa news has little direct impact on standard skilled migrant pathways."
     },
     {
      "id": "3b464889c522",
-     "title_ko": "She has an Emmy-nominated husband in LA, but was refused a visa to enter New Zealand",
+     "title_ko": "LA 에미상 후보 남편 두었지만 뉴질랜드 비자 거부",
      "summary_ko": [
-      "She has an Emmy-nominated husband in LA, but was refused a visa to enter New Ze…"
+      "LA에서 에미상 후보에 오른 남편을 둔 여성이 뉴질랜드 입국 비자를 거부당했습니다.",
+      "개인의 화려한 가족 배경에도 불구하고 엄격한 이민 심사 기준이 적용되어 입국이 좌절되었습니다.",
+      "뉴질랜드의 비자 발급 기준이 얼마나 까다롭게 운영되는지 보여주는 사례로 주목받고 있습니다."
      ],
      "tags": [
+      "비자",
       "이민"
      ],
      "importance": 7,
@@ -2806,13 +2844,19 @@
      ],
      "original_title": "She has an Emmy-nominated husband in LA, but was refused a visa to enter New Zealand",
      "published_at": "2026-12-14T15:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 비자 심사가 예외 없이 엄격하게 진행됨을 보여주어 비자 서류 준비의 중요성을 일깨웁니다.",
      "radar": 5,
      "tone": "neutral",
-     "title_en": "She has an Emmy-nominated husband in LA, but was refused a visa to enter New Zealand"
+     "title_en": "She has an Emmy-nominated husband in LA, but was refused a visa to enter New Zealand",
+     "summary_en": [
+      "A woman with an Emmy-nominated husband in LA has been refused a New Zealand visa.",
+      "Despite her notable family background, strict immigration criteria led to the visa denial.",
+      "This case highlights how rigorous New Zealand's visa application assessments remain."
+     ],
+     "why_it_matters_en": "It emphasizes the strictness of visa assessments, reminding you to prepare thorough documentation."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Recent updates cover immigration rulings, residency approvals, and visa policy changes."
   }
  },
  "extras": {
@@ -3077,12 +3121,12 @@
    }
   ],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_economy, kr_entertainment, kr_realestate, kr_world, kr_tech, nz_immigration",
+  "degraded_reason": "요약 실패: kr_economy, kr_entertainment, kr_realestate, kr_world, kr_tech",
   "rank_fallback": true,
-  "retries": 4,
+  "retries": 5,
   "quality": {
    "items": 74,
-   "bad": 21,
+   "bad": 16,
    "redone": [],
    "bad_ids": [
     "29dded385baf",
@@ -3100,12 +3144,7 @@
     "c9ca0665fff5",
     "8d3bed27fd1a",
     "293cf6fab8e6",
-    "bb973c8c20c0",
-    "2342dfbaf069",
-    "847ff6ea755f",
-    "49239690227b",
-    "a7094df2d513",
-    "3b464889c522"
+    "bb973c8c20c0"
    ]
   },
   "rank_retries": 2,
@@ -3125,8 +3164,7 @@
   },
   "repaired": {
    "summary": [
-    "kr_society",
-    "kr_politics"
+    "nz_immigration"
    ],
    "insight": false,
    "requests": 1
