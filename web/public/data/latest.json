@@ -3472,7 +3472,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 5,
+  "retries": 6,
   "quality": {
    "items": 70,
    "bad": 0,
@@ -3482,8 +3482,8 @@
   "rank_retries": 2,
   "repaired": {
    "summary": [],
-   "insight": true,
-   "requests": 1
+   "insight": false,
+   "requests": 0
   }
  },
  "podcast": {
