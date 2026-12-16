@@ -60,6 +60,25 @@ def test_parse_bond_regions_yoy():
     assert d["month"] == "2026-10" and akl["ko"] == "오클랜드" and akl["median"] == 630 and akl["yoy"] == 5.0
     assert akl["lodged_yoy"] == 0.0 and len(akl["hist60"]) == 20
     assert all(r["name"] != "ALL" for r in d["regions"])
+    # 지역 지도: 2026-08~10 (630×3) vs 2025-08~10 (600×3) → +5%, 직전 3개월(5~7월)과는 같음
+    t = akl["trend"]
+    assert akl["code"] == "AKL" and d["recent"] == ["2026-08", "2026-09", "2026-10"] and d["prev"] == ["2026-05", "2026-06", "2026-07"]
+    assert t["rent"]["yoy"] == 5.0 and t["rent"]["chg3"] == 0.0 and t["rent"]["now"] == 630 and t["rent"]["n3"] == 3000
+    assert t["lodged"]["yoy"] == 0.0 and t["lodged"]["now"] == 1000
+    assert len(t["rent"]["series"]) == 24 and t["rent"]["series"][-1] == ["2026-10", 630, 1000] and t["rent"]["series"][0][1] is None
+
+
+def test_bond_trend_weighting_and_gaps():
+    by = {m: (m, med, n) for m, med, n in [("2026-01", 500, 100), ("2026-02", 520, 300), ("2026-03", 540, 100),
+                                           ("2025-10", 480, 100), ("2025-11", 480, 100), ("2025-12", 480, 100)]}
+    t = hz.bond_trend(by, "2026-03", "rent")
+    assert t["n3"] == 500 and t["chg3"] == round((520 / 480 - 1) * 100, 1)   # (500·100+520·300+540·100)/500 = 520
+    assert t["yoy"] is None   # 1년 전 달이 없음
+    lo = hz.bond_trend(by, "2026-03", "lodged")
+    assert lo["chg3"] == round((500 / 300 - 1) * 100, 1)
+    few = {m: (m, 500, 5) for m in ("2026-01", "2026-02", "2026-03", "2025-10", "2025-11", "2025-12")}
+    assert hz.bond_trend(few, "2026-03", "rent")["chg3"] is None   # 3개월 15건 < 30
+    assert hz.ym_back("2026-01", 1) == "2025-12" and hz.ym_back("2026-10", 12) == "2025-10"
 
 
 QV_PAGE = """<h2 class="t">November 2026</h2>

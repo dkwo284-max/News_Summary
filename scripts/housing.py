@@ -117,6 +117,45 @@ def parse_oecd(text: str) -> dict[str, dict[str, list[tuple[str, float]]]]:
             c[k].sort()
     return out
 
+# 지역 타일 지도용 코드 (웹 화면의 배치표와 같은 키)
+REGION_CODE = {"Northland Region": "NTL", "Auckland Region": "AKL", "Waikato Region": "WKO", "Bay of Plenty Region": "BOP",
+               "Gisborne Region": "GIS", "Hawke's Bay Region": "HKB", "Taranaki Region": "TKI", "Manawatu-Wanganui Region": "MWT",
+               "Wellington Region": "WGN", "Tasman Region": "TAS", "Nelson Region": "NSN", "Marlborough Region": "MBH",
+               "West Coast Region": "WTC", "Canterbury Region": "CAN", "Otago Region": "OTA", "Southland Region": "STL"}
+BOND_MONTHS = 24     # 지도·작은 그래프에 싣는 달 수
+BOND_MIN_N = 30      # 3개월 새 계약이 이보다 적으면 변화율을 내지 않음
+
+
+def ym_back(m: str, k: int) -> str:
+    """'2026-10' 에서 k 달 전."""
+    t = int(m[:4]) * 12 + int(m[5:7]) - 1 - k
+    return f"{t // 12:04d}-{t % 12 + 1:02d}"
+
+
+def bond_trend(by: dict[str, tuple[str, float, float | None]], last: str, kind: str) -> dict:
+    """최근 3개월 vs 직전 3개월 / 1년 전 같은 3개월. rent 는 새 계약 수로 가중한 중간값 평균, lodged 는 3개월 합."""
+    def win(end: str) -> tuple[float | None, int]:
+        pts = [by.get(ym_back(end, i)) for i in (2, 1, 0)]
+        if any(p is None for p in pts):
+            return None, 0
+        n = int(sum(p[2] or 0 for p in pts))
+        if kind == "lodged":
+            return (float(n) if n else None), n
+        return (sum(p[1] * (p[2] or 0) for p in pts) / n if n else None), n
+
+    cur, n3 = win(last)
+    prv, _ = win(ym_back(last, 3))
+    ago, _ = win(ym_back(last, 12))
+
+    def pct(b: float | None) -> float | None:
+        return _r((cur / b - 1) * 100) if cur and b and n3 >= BOND_MIN_N else None
+
+    p = by.get(last)
+    now = (p[2] if kind == "lodged" else p[1]) if p else None
+    months = [ym_back(last, i) for i in range(BOND_MONTHS - 1, -1, -1)]
+    series = [[m, (by[m][2] if kind == "lodged" else by[m][1]) if m in by else None, int(by[m][2] or 0) if m in by else 0] for m in months]
+    return {"now": now, "n3": n3, "chg3": pct(prv), "yoy": pct(ago), "series": series}
+
 
 def parse_bond_regions(text: str) -> dict:
     """Tenancy Services 지역별 월간 CSV → 지역마다 최근 값·1년 변화·최근 24개월, 오클랜드는 60개월."""
@@ -144,9 +183,18 @@ def parse_bond_regions(text: str) -> dict:
             "lodged_yoy": _r((lodged3 / lodged3_prev - 1) * 100) if lodged3_prev else None,
             "hist": [p[1] for p in pts[-24:]],
             **({"hist60": [[p[0], p[1]] for p in pts[-60:]]} if loc == "Auckland Region" else {}),
+            **({"code": REGION_CODE[loc]} if loc in REGION_CODE else {}),
         })
     regions.sort(key=lambda x: -x["median"])
-    return {"month": month, "regions": regions}
+    # 지역 타일 지도: 모든 지역을 같은 최근 달 기준으로
+    for r in regions:
+        by = {p[0]: p for p in rows[r["name"]]}
+        r["trend"] = {k: bond_trend(by, month, k) for k in ("rent", "lodged")} if month else {}
+    out = {"month": month, "regions": regions}
+    if month:
+        out |= {"months": [ym_back(month, i) for i in range(BOND_MONTHS - 1, -1, -1)],
+                "recent": [ym_back(month, i) for i in (2, 1, 0)], "prev": [ym_back(month, i) for i in (5, 4, 3)], "min_n": BOND_MIN_N}
+    return out
 
 
 def _text(html_src: str) -> str:

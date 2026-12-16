@@ -1,12 +1,13 @@
 // 부동산 시장판: 뉴질랜드·오클랜드 집값·렌트, 호주와의 동조 (자료: housing.json, scripts/housing.py)
 import { sparkline } from "./home";
+import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
 interface Rate { value: number; month: string; year_ago?: number | null; changed?: string; previous?: number }
 interface Index { quarter: string; peak_quarter: string; from_peak: number | null; yoy: number | null; yoy_real: number | null; real_from_peak: number | null; hist: [string, number][] }
 interface Val { q: string; v: number; hist: [string, number][] }
-interface Region { name: string; ko: string; month: string; median: number; yoy: number | null; lodged_yoy: number | null; hist: number[]; hist60?: [string, number][] }
+interface Region { name: string; ko: string; month: string; median: number; yoy: number | null; lodged_yoy: number | null; hist: number[]; hist60?: [string, number][]; code?: string; trend?: Record<"rent" | "lodged", Trend> }
 interface City { name: string; ko: string; house: number; house_qoq: number | null; house_yoy: number | null; unit: number | null; unit_yoy: number | null; hist: number[] }
 interface Mortgage { banks: { bank: string; special?: Record<string, number>; standard?: Record<string, number> }[]; median: Record<string, number>; url: string }
 type Nums = (number | null)[];
@@ -25,7 +26,7 @@ export interface Housing {
     lag_q: number; lag_corr: number | null; label: string; series: { q: string; nz: number; au: number }[];
     rolling_5y: { q: string; c: number }[]; latest?: { q: string; nz: number; au: number; gap: number } };
   rates?: { nz: Rate | null; au: Rate | null; series: { m: string; nz: number; au: number | null }[] };
-  rent?: { month: string; regions: Region[]; url: string };
+  rent?: { month: string; regions: Region[]; url: string; months?: string[]; recent?: string[]; prev?: string[]; min_n?: number };
   mortgage?: Mortgage; outlook?: { official?: Official; nz?: Fc[]; au?: Fc[] }; signals?: Signal[];
   commentary?: { rule: { ko: string[]; en: string[] }; ai?: { ko: string[]; en: string[]; model?: string | null } };
   notes: string[]; sources: { label: string; url: string }[]; warnings: string[];
@@ -268,8 +269,10 @@ export function housingView(h: H, d: Housing): HTMLElement {
       d.mortgage ? mortgageTable(h, d.mortgage) : null));
   }
 
-  // ④ 지역 렌트
-  if (d.rent?.regions?.length) {
+  // ④ 지역 렌트: 지도 (새 자료) → 없으면 표
+  const rmap = d.rent ? nzRentMap(h, d.rent, d.updated) : null;
+  if (rmap) root.append(rmap);
+  else if (d.rent?.regions?.length) {
     const rows = d.rent.regions.map((r) => h("tr", {},
       h("th", { scope: "row" }, r.ko),
       h("td", { class: "num" }, `$${r.median}`),
@@ -568,4 +571,42 @@ function calcSection(h: H, d: Housing): HTMLElement | null {
     h("p", { class: "hz-p" }, "같은 돈을 쓴다고 보고, 덜 내는 쪽이 아낀 돈을 투자한다고 계산해요. 가로축은 지금부터 지난 햇수예요."),
     grid, out,
     h("p", { class: "board-note" }, "단순화한 계산이에요: 금리는 기간 내내 같고, 세금(투자 수익 세금 등)·큰 수리비·이사 비용은 넣지 않았어요. 기본값 중 '가정'은 바꿔 보세요. 입력값은 이 기기에만 저장돼요. 투자 조언이 아니에요."));
+}
+
+// ── 뉴질랜드 16개 지역 렌트 지도 (Tenancy Services 신규 계약, 화면은 regionmap.ts) ─────────────
+// 지도 모양 타일 [열, 행] — 북섬 0~4행, 쿡 해협 아래 남섬 5~7행. 키는 scripts/housing.py REGION_CODE 와 같음
+const NZ_POS: Record<string, [number, number]> = {
+  NTL: [2, 0], AKL: [2, 1], WKO: [2, 2], BOP: [3, 2], GIS: [4, 2], TKI: [1, 3], MWT: [2, 3], HKB: [3, 3], WGN: [2, 4],
+  TAS: [0, 5], NSN: [1, 5], MBH: [2, 5], WTC: [0, 6], CAN: [1, 6], STL: [0, 7], OTA: [1, 7],
+};
+const NZ_SHORT: Record<string, string> = { BOP: "베이오브\n플렌티", MWT: "마나와투", WTC: "웨스트\n코스트" };
+const NZ_CITY: Record<string, string> = {
+  NTL: "왕가레이", WKO: "해밀턴·타우포", BOP: "타우랑가·로토루아", TKI: "뉴플리머스", MWT: "파머스턴노스·왕가누이", HKB: "네이피어·헤이스팅스",
+  WGN: "웰링턴·로어헛", TAS: "리치먼드·모투에카", MBH: "블레넘", WTC: "그레이마우스·호키티카", CAN: "크라이스트처치·티마루", OTA: "더니든·퀸스타운", STL: "인버카길",
+};
+const NZ_KINDS: KindCfg[] = [
+  { key: "rent", label: "렌트", chip: "💵 주간 렌트", unit: "주간 렌트 중간값", tileUnit: "주간 중간값", fmt: (v) => (v == null ? "–" : `$${Math.round(v)}`),
+    band: 1, steps: [3, 6], nText: (n) => `최근 3개월 신규 계약 ${n.toLocaleString("en-NZ")}건` },
+  { key: "lodged", label: "신규 계약", chip: "📝 신규 계약 수", unit: "한 달 신규 계약", tileUnit: "한 달",
+    fmt: (v) => (v == null ? "–" : `${Math.round(v).toLocaleString("en-NZ")}건`), band: 3, steps: [10, 20] },
+];
+
+function nzRentMap(h: H, r: NonNullable<Housing["rent"]>, updated?: string): HTMLElement | null {
+  const areas = r.regions.filter((x) => x.code && x.trend && NZ_POS[x.code]).map((x) => ({ code: x.code!, ko: x.ko, t: x.trend! }));
+  if (!r.recent || !r.prev || areas.length < 10) return null;
+  return regionMap(h, {
+    title: "🗺 뉴질랜드 16개 지역 렌트 — 오르나 내리나", meta: `신규 계약 ${ymFull(r.recent[0])}~${ymFull(r.recent[2])} · Tenancy Services`,
+    place: "뉴질랜드", noun: "지역", deal: "신규 계약", cmp: "yoy", kinds: NZ_KINDS, areas,
+    pos: NZ_POS, cols: 5, side: true, nameW: "6.6em", divider: { row: 5, cls: "strait" },
+    short: (a) => NZ_SHORT[a.code] ?? a.ko, sub: (a) => NZ_CITY[a.code] ?? "",
+    recent: r.recent, prev: r.prev, span: "2년",
+    hint: "👆 지역을 누르면 렌트·신규 계약 2년 흐름이 나와요.",
+    na: ["자료 부족", "자료 부족"],
+    notes: [
+      "렌트는 그 달 새로 맡겨진 렌트 보증금(신규 임대 계약)의 주간 렌트 중간값이에요. 이미 살고 있는 세입자의 렌트는 들어 있지 않아요.",
+      "렌트와 계약 수는 계절을 타서(연초 이사철 등) 직전 3개월 비교에는 계절 영향이 섞여요. 그래서 기본은 1년 전 같은 3개월과 비교해요.",
+      `렌트는 ±1%, 신규 계약 수는 ±3% 안을 보합으로 봐요. 3개월 신규 계약이 ${r.min_n ?? 30}건 미만이면 판정하지 않아요.`,
+      "새 계약 수가 줄면 이사가 줄거나 임대 매물이 늘어난 신호일 수 있어요."],
+    updated: updated?.slice(0, 10), sources: [{ label: "Tenancy Services 렌트 보증금", url: r.url }],
+  });
 }
