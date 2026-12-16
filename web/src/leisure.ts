@@ -3,7 +3,7 @@
 // 요금은 "확인일"과 공식 링크를 함께 보여주고, 평점은 직접 적은 값(data) 또는 이 기기에서 입력한 값(localStorage)만 씁니다.
 import { getOrigin, setOrigin, WAITEMATA } from "./origin";
 import { km, type GPData } from "./gpmap";
-import { dayStats, verdict, type Activity, type Hourly, type Level } from "./leisure-score";
+import { dayStats, hourStats, verdict, type Activity, type HourStats, type Hourly, type Level } from "./leisure-score";
 import { bookingDue, holidayPrograms, loadVisits, nzDate, saveVisit, schoolHoliday, STAR_OPTS, visitAdjust, type CalEvent } from "./leisure-life";
 import { familyCost, openStatus, todayHours, visitBits, weekendDays, type Details, type OsmInfo, type WeekDay } from "./leisure-plus";
 
@@ -1011,6 +1011,47 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
 }
 
 const lvIcon: Record<Level, string> = { good: "🟢", ok: "🟡", bad: "🔴" };
+const isEN = (): boolean => !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
+const LV_NAME: Record<Level, [string, string]> = { good: ["좋음", "good"], ok: ["보통", "OK"], bad: ["나쁨", "poor"] };
+const hrTxt = (a: number, b: number) => (isEN() ? (a === b ? `${a}:00` : `${a}–${b}h`) : a === b ? `${a}시` : `${a}~${b}시`);
+
+/** 뉴질랜드 현지 날짜·시각 (지난 시간을 흐리게) */
+function nzNow(): { date: string; hour: number } {
+  try {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Pacific/Auckland", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" })
+      .formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { date: `${p.year}-${p.month}-${p.day}`, hour: +p.hour };
+  } catch {
+    return { date: "", hour: -1 };
+  }
+}
+
+/** 활동 하나·하루의 8~18시 띠: 한 칸 = 1시간, 색과 높이로 좋음(높음)·보통·나쁨(낮음). 아직 안 지난 시간 중 가장 긴 '좋음' 구간을 추천 */
+function hourStrip(h: H, act: Activity, hs: HourStats[] | undefined, now: { date: string; hour: number }): HTMLElement[] {
+  if (!hs?.length) return [];
+  const en = isEN();
+  const cells = hs.map((s) => ({ hr: s.hour, v: verdict(act, s), past: s.date === now.date && s.hour < now.hour }));
+  let best: [number, number] | null = null, run: [number, number] | null = null;
+  for (const c of cells) {
+    if (!c.past && c.v.level === "good") {
+      run = run && run[1] === c.hr - 1 ? [run[0], c.hr] : [c.hr, c.hr];
+      if (!best || run[1] - run[0] > best[1] - best[0]) best = [run[0], run[1]];
+    } else run = null;
+  }
+  // 화면 읽기용 요약: '8~11시 좋음, 12~15시 보통 …'
+  const runs: string[] = [];
+  for (let i = 0; i < cells.length; ) {
+    let j = i;
+    while (j + 1 < cells.length && cells[j + 1].v.level === cells[i].v.level && cells[j + 1].hr === cells[j].hr + 1) j++;
+    runs.push(`${hrTxt(cells[i].hr, cells[j].hr)} ${LV_NAME[cells[i].v.level][en ? 1 : 0]}`);
+    i = j + 1;
+  }
+  const strip = h("span", { class: "lw-strip", role: "img", "aria-label": runs.join(", ") },
+    ...cells.map((c) => h("i", { class: `lw-h lv-${c.v.level}${c.past ? " lv-past" : ""}`, title: `${hrTxt(c.hr, c.hr)} ${lvIcon[c.v.level]} ${c.v.text}` })));
+  const allDay = best && best[0] === cells[0].hr && best[1] === cells[cells.length - 1].hr;
+  const tip = best ? h("small", { class: "lw-best" }, `👍 ${allDay ? (en ? "all day" : "종일") : hrTxt(best[0], best[1])}`) : null;
+  return tip ? [strip, tip] : [strip];
+}
 
 type WxPair = { fc: { hourly: Hourly }; mr: { hourly: Hourly } | null };
 /** 예보는 30분 동안 이 기기에 저장해 두고 다시 쓴다(같은 좌표) — 칩을 오가며 불필요하게 다시 부르지 않는다 */
@@ -1044,16 +1085,21 @@ async function forecast(h: H, slot: HTMLElement, at: [number, number], onDays?: 
     if (!days.length) throw new Error("no data");
     onDays?.(days);
     const label = ["오늘", "내일"];
+    const hrs = hourStats(fc.hourly, mr?.hourly ?? null), now = nzNow();
     const rows = KINDS.filter((k) => !["gym", "climb", "studio"].includes(k.key)).map((k) => h("tr", {}, h("th", { scope: "row" }, `${k.icon} ${k.label}`),
       ...days.slice(0, 2).map((d) => {
         const v = verdict(k.activity, d);
-        return h("td", { title: v.text }, `${lvIcon[v.level]} `, h("small", {}, v.text.split(" — ")[0]));
+        return h("td", { title: v.text }, `${lvIcon[v.level]} `, h("small", {}, v.text.split(" — ")[0]), ...hourStrip(h, k.activity, hrs[d.date], now));
       })));
+    // 띠 읽는 법
+    const key = (lv: Level) => h("span", {}, h("i", { class: `lw-h lv-${lv}` }), lv === "good" ? "좋음" : lv === "ok" ? "보통" : "나쁨");
+    const legend = h("p", { class: "lw-legend" }, h("span", {}, "띠: 8시 → 18시, 한 칸 = 1시간"), key("good"), key("ok"), key("bad"),
+      h("span", {}, h("i", { class: "lw-h lv-good lv-past" }), "지난 시간"), h("span", {}, "👍 추천 시간"));
     const d0 = days[0];
     const facts = `오늘 8~18시: 💨 ${Math.round(d0.wind)}(${Math.round(d0.gust)})kn · ☔ ${Math.round(d0.rain)}% · ${Math.round(d0.temp)}°C${d0.wave != null ? ` · 🌊 ${d0.wave.toFixed(1)}m` : ""}`;
     slot.replaceChildren(title, h("p", { class: "lw-facts" }, facts), h("div", { class: "table-wrap" }, h("table", { class: "hood-table leisure-weather lw-compact" },
       h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "활동"), ...days.slice(0, 2).map((d, i) => h("th", { scope: "col" }, `${label[i]} ${d.date.slice(5).replace("-", "/")}`)))),
-      h("tbody", {}, ...rows))), note);
+      h("tbody", {}, ...rows))), legend, note);
   } catch {
     slot.replaceChildren(title, h("p", { class: "muted" }, "예보를 불러오지 못했어요 (오프라인이거나 일시 오류)."), note);
   }

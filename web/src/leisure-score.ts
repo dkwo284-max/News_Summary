@@ -86,3 +86,22 @@ export function verdict(activity: Activity, d: DayStats): Verdict {
   if (d.wind <= 12 && wave <= 0.8) return { level: "good", text: `좋음 — ${facts}` };
   return { level: "ok", text: `보통 — ${facts}` };
 }
+
+/** 시간별 값(현지 시각 fromHour~toHour) — 날짜별 목록. 그 시각의 강수확률·돌풍·파고로 verdict 를 그대로 쓸 수 있게 DayStats 모양 */
+export interface HourStats extends DayStats { hour: number }
+export function hourStats(forecast: Hourly, marine: Hourly | null, fromHour = 8, toHour = 18): Record<string, HourStats[]> {
+  const out: Record<string, HourStats[]> = {};
+  const num = (x: number | null | undefined): number | null => (typeof x === "number" && Number.isFinite(x) ? x : null);
+  const waves = new Map<string, number>();
+  marine?.time.forEach((t, i) => { const w = num(marine.wave_height?.[i]); if (w != null) waves.set(t.slice(0, 13), w); });
+  forecast.time.forEach((t, i) => {
+    const hour = +t.slice(11, 13);
+    if (hour < fromHour || hour > toHour) return;
+    const temp = num(forecast.temperature_2m?.[i]), wind = num(forecast.wind_speed_10m?.[i]);
+    if (temp == null || wind == null) return;   // 값이 빠진 시각은 건너뜀(빈 칸)
+    const date = t.slice(0, 10);
+    (out[date] = out[date] ?? []).push({ date, hour, temp, wind, rain: num(forecast.precipitation_probability?.[i]) ?? 0,
+      gust: num(forecast.wind_gusts_10m?.[i]) ?? wind, wave: marine ? waves.get(t.slice(0, 13)) ?? null : null });
+  });
+  return out;
+}

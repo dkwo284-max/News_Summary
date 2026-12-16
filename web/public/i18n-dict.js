@@ -2599,7 +2599,13 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "SMC 개편 시행 (신규 경로 2개 포함)": "SMC overhaul takes effect (incl. two new pathways)",
 "INZ, 인도 아이코닉 취업비자 발표": "INZ announces 'India Iconic' work visa",
 "INZ, 2027-03-08 적용 Green List 변경 공지": "INZ notifies Green List changes effective 2027-03-08",
-"총선 투표일": "General election day"
+"총선 투표일": "General election day",
+"띠: 8시 → 18시, 한 칸 = 1시간": "Strip: 8am → 6pm, one cell = 1 hour",
+"지난 시간": "Past hours",
+"👍 추천 시간": "👍 Best window",
+"나쁨": "Poor",
+"다소 거침": "A bit rough",
+"바람 약함": "Light wind"
 });
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"매매": 1, "전세": 1, "월세": 1, "종로": 1, "중구": 1, "용산": 1, "성동": 1, "광진": 1, "동대문": 1, "중랑": 1, "성북": 1, "강북": 1, "도봉": 1, "노원": 1, "은평": 1, "서대문": 1, "마포": 1, "양천": 1, "강서": 1, "구로": 1, "금천": 1, "영등포": 1, "동작": 1, "관악": 1, "서초": 1, "강남": 1, "송파": 1, "강동": 1});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});

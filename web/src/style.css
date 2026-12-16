@@ -745,6 +745,22 @@ legend { font-weight: 700; margin-bottom: 6px; }
 .lw-compact th, .lw-compact td { padding: 5px 4px; }
 .lw-compact th:first-child { white-space: nowrap; }
 .lw-compact td small { font-size: .78rem; }
+/* 시간대 띠 (leisure.ts hourStrip): 색 + 높이(좋음 높음 · 보통 중간 · 나쁨 낮음)로 구분 — 색만으로 읽지 않게 */
+:root { --lw-good: #16a34a; --lw-ok: #d4a106; --lw-bad: #dc2626; }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --lw-good: #22c55e; --lw-ok: #facc15; --lw-bad: #f87171; } }
+:root[data-theme="dark"] { --lw-good: #22c55e; --lw-ok: #facc15; --lw-bad: #f87171; }
+.lw-strip { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(3px, 10px); gap: 1px; align-items: end; height: 14px; margin: 4px 0 0; }
+.lw-h { display: block; border-radius: 2px 2px 0 0; }
+.lw-h.lv-good { height: 100%; background: var(--lw-good); }
+.lw-h.lv-ok { height: 60%; background: var(--lw-ok); }
+.lw-h.lv-bad { height: 32%; background: var(--lw-bad); }
+.lw-h.lv-past { opacity: .3; }
+@media (max-width: 480px) { .lw-compact th:first-child { white-space: normal; width: 32%; } }   /* 휴대폰: 활동 이름을 두 줄로 — 오늘·내일 칸(띠)에 자리 */
+.lw-compact td small.lw-best { display: block; margin-top: 2px; font-size: .74rem; font-weight: 700; }
+.lw-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; margin: 6px 0 0; font-size: .75rem; color: var(--muted); }
+.lw-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.lw-legend .lw-h { width: 7px; flex: none; height: 12px; }
+.lw-legend .lw-h.lv-ok { height: 7px; } .lw-legend .lw-h.lv-bad { height: 4px; }
 .cmp-table th:first-child { white-space: nowrap; min-width: 5.5em; max-width: none; }
 .cmp-table td, .cmp-table thead th { min-width: 108px; white-space: normal; text-align: left; vertical-align: top; }
 .lc-badges { align-items: flex-start; }
