@@ -1,21 +1,24 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-17T03:24:11+13:00",
+ "generated_at": "2026-12-17T04:39:22+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "고려대 총장 후보 압축과 대전중수청 첫 마약 구속, 목포 실종 수색 등이 이어졌습니다.",
    "items": [
     {
      "id": "a10239694a06",
-     "title_ko": "고려대 차기 총장 최종 후보에 김재욱·박종훈·유병현 교수",
+     "title_ko": "고려대 차기 총장 최종 후보 3인 선정",
      "summary_ko": [
-      "김동원 전 총장은 연임 실패고려대학교 차기 총장 선거 후보자가 3명으로 압축됐다.",
-      "연임을 시도했던 김동원 전 총장은 고배를 마셨다.",
-      "16일 대학가에 따르면 고려대 총장후보자추천위원.."
+      "매일경제와 조선일보에 따르면 고려대 총추위는 김재욱·박종훈·유병현 교수를 차기 총장 최종 후보로 선정했습니다.",
+      "30인으로 구성된 총추위 심사에서 학생 투표 1위였던 김동원 전 총장 등 3명은 탈락했습니다.",
+      "고려중앙학원은 오는 22일 최종 1인을 선임하며, 차기 총장 임기는 내년 3월 1일부터 4년간입니다."
      ],
-     "tags": [],
+     "tags": [
+      "교육",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -29,15 +32,31 @@
      ],
      "original_title": "고려대 차기 총장 최종 후보에 김재욱·박종훈·유병현 교수",
      "published_at": "2026-12-16T09:11+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "3명",
+      "l": "총장 최종 후보자",
+      "l_en": "Presidential finalists"
+     },
+     "tone": "neutral",
+     "title_en": "Korea University selects 3 finalists for next president",
+     "summary_en": [
+      "Maeil Business and Chosun Ilbo report Korea University's committee selected Professors Kim Jae-wook, Park Jong-hoon, and Yoo Byung-hyun as finalists.",
+      "In the 30-member committee's review, three contenders including former President Kim Dong-won, who topped the student vote, were eliminated.",
+      "The university foundation will appoint one winner on Dec. 22 for a four-year term starting March 1 next year."
+     ]
     },
     {
      "id": "1513644b5d74",
-     "title_ko": "말라붙은 오이, 못 심은 수박…하우스 ‘비상’",
+     "title_ko": "말라붙은 오이와 수박…하우스 농가 비상",
      "summary_ko": [
-      "말라붙은 오이, 못 심은 수박…하우스 ‘비상’"
+      "KBS 뉴스는 오이가 말라붙고 수박을 심지 못해 하우스에 비상이 걸렸다고 보도했습니다.",
+      "보도는 하우스 내 오이와 수박 작물 재배가 어려움을 겪고 있는 현장 상황을 다뤘습니다.",
+      "구체적인 피해 원인과 규모, 대응 방안 등은 제공된 본문이 없어 확인되지 않았습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -47,15 +66,26 @@
      ],
      "original_title": "말라붙은 오이, 못 심은 수박…하우스 ‘비상’",
      "published_at": "2026-12-16T12:23+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "KBS reports greenhouse crisis over dried cucumbers and unplanted watermelons",
+     "summary_en": [
+      "KBS News reported that greenhouses face an emergency as cucumbers dried up and watermelons could not be planted.",
+      "The report covered difficulties in cultivating cucumber and watermelon crops inside greenhouses.",
+      "Specific causes, damage scale, and response measures cannot be verified as no article body was provided."
+     ]
     },
     {
      "id": "01362a9a7f85",
-     "title_ko": "목포서 10대 여학생 실종…해경, 해상 수색",
+     "title_ko": "목포서 10대 여학생 실종…해경 해상 수색",
      "summary_ko": [
-      "전남광주 목포에서 10대 여학생이 실종됐다는 신고가 접수돼 해경이 수색에 나섰다."
+      "연합뉴스에 따르면 16일 전남 목포에서 10대 여학생 A양이 실종돼 해경이 수색에 나섰습니다.",
+      "오전 10시 16분께 교사 신고로 파악된 A양은 평화광장 인근 해안가에서 포착됐고 집에서 유서가 발견됐습니다.",
+      "목포해경은 경비함정과 민간 어선 등을 동원해 해안가 주변 수색 작업을 이어가고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사건사고",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -65,16 +95,27 @@
      ],
      "original_title": "목포서 10대 여학생 실종…해경, 해상 수색",
      "published_at": "2026-12-16T12:06+00:00",
-     "tone": "negative"
+     "tone": "negative",
+     "title_en": "Coast Guard searches sea after teen girl goes missing in Mokpo",
+     "summary_en": [
+      "Yonhap reports the Coast Guard launched a search on Dec. 16 after a teenage girl went missing in Mokpo, South Jeolla Province.",
+      "Reported missing by her teacher around 10:16 a.m., she was last seen near Peace Plaza's coast, and a note was found at home.",
+      "The Mokpo Coast Guard has mobilized patrol vessels and civilian fishing boats to search the coastal area."
+     ]
     },
     {
      "id": "f4eb52873801",
-     "title_ko": "“40억원 채무 알고 싶다”는 이상민에 이혜영 “상처 없이 마무리하자”",
+     "title_ko": "이혜영 측, 이상민과 40억원 채무 논란 마무리",
      "summary_ko": [
-      "“더 이상 이 일로 서로에게 상처가 되는 일이 없었으면 한다”.",
-      "방송인 이혜영(54) 측이 전남편 이상민(53)과의 40억원 채무 논란과 관련해 이같이 마지막 입장을 전했다."
+      "매일경제에 따르면 이혜영 측은 전남편 이상민과의 40억원 채무 논란에 대해 서로 상처 없이 마무리하길 바란다고 밝혔습니다.",
+      "이혜영의 30억~40억원 대위변제 발언에 이상민은 총채무 70억원 변제 사실을 반박하면서도 사과의 뜻을 전했습니다.",
+      "이혜영 측은 이상민의 사과를 감사히 받아들이며 금전적 보상을 바란 것은 아니었다고 강조했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -84,15 +125,32 @@
      ],
      "original_title": "“40억원 채무 알고 싶다”는 이상민에 이혜영 “상처 없이 마무리하자”",
      "published_at": "2026-12-16T11:53+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "40억원",
+      "l": "논란 된 대위변제액",
+      "l_en": "Disputed debt payment"
+     },
+     "tone": "neutral",
+     "title_en": "Lee Hye-young's side seeks closure in KRW 4 billion debt dispute with Lee Sang-min",
+     "summary_en": [
+      "Maeil Business reports Lee Hye-young's agency said it hopes to end the KRW 4 billion debt dispute with ex-husband Lee Sang-min without hurt.",
+      "After she claimed paying KRW 3-4 billion of his debt, Lee Sang-min countered he paid off KRW 7 billion himself while offering an apology.",
+      "Her agency accepted his apology gratefully and stressed she was not seeking any financial compensation."
+     ]
     },
     {
      "id": "e6f341cb2e67",
-     "title_ko": "대전중수청, 마약 밀수·투약 외국인 불법체류자 2명 구속",
+     "title_ko": "대전중수청, 마약 밀수·투약 불법체류자 2명 구속",
      "summary_ko": [
-      "대전지방중대범죄수사청 마약수사과는 마약을 밀수해 국내에 유통하려 하거나 투약한 외국인 불법체류자 2명을 구속했..."
+      "연합뉴스에 따르면 대전중수청 마약수사과는 마약을 밀수·투약한 외국인 불법체류자 2명을 16일 구속했습니다.",
+      "A씨는 국제우편으로 시가 1천700만원 상당의 야바 850정을 밀수하려 했고, 현장에서 투약자 B씨도 적발됐습니다.",
+      "이번 사건은 대전중수청 출범 후 첫 구속 사례로, 중수청은 마약 범죄 엄단 의지를 밝혔습니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "사건사고",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -102,22 +160,38 @@
      ],
      "original_title": "대전중수청, 마약 밀수·투약 외국인 불법체류자 2명 구속",
      "published_at": "2026-12-16T11:51+00:00",
-     "tone": "negative"
+     "figure": {
+      "v": "850정",
+      "l": "밀수 적발 야바 수량",
+      "l_en": "Seized Yaba pills"
+     },
+     "tone": "negative",
+     "title_en": "Daejeon agency arrests 2 undocumented foreigners for drug smuggling and use",
+     "summary_en": [
+      "Yonhap reports the Daejeon Serious Crimes Investigation Agency arrested two undocumented foreign nationals on Dec. 16 for drug offenses.",
+      "One suspect tried to smuggle 850 Yaba pills worth KRW 17 million via mail, while the other was caught using methamphetamine at the scene.",
+      "Marking the agency's first arrest since launch, officials vowed strict crackdowns on drug smuggling."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Korea Univ. narrowed presidential finalists while police searched for a missing teen and made drug arrests."
   },
   "kr_economy": {
    "label": "경제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "아시아나항공의 38년 마감, 기업 투자와 정치·수사 이슈가 맞물렸습니다.",
    "items": [
     {
      "id": "01bade891979",
-     "title_ko": "“굿바이, 아시아나”…38년간의 여정 속 항공역사에 남긴 기록들",
+     "title_ko": "아시아나항공, 38년 여정과 항공 역사 속 기록들",
      "summary_ko": [
-      "“굿바이, 아시아나”…38년간의 여정 속 항공역사에 남긴 기록들"
+      "아시아나항공이 38년간 이어온 여정을 마무리하며 역사 속으로 남게 됐습니다.",
+      "한겨레는 아시아나항공이 38년 동안 국내 항공 역사에 남긴 주요 기록들을 짚었습니다.",
+      "오랜 시간 항공 시장을 함께해 온 브랜드의 퇴장과 발자취에 관심이 모이고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "교통"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -127,15 +201,31 @@
      ],
      "original_title": "“굿바이, 아시아나”…38년간의 여정 속 항공역사에 남긴 기록들",
      "published_at": "2026-12-16T12:55+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "38년",
+      "l": "아시아나항공 역사",
+      "l_en": "Asiana's history"
+     },
+     "tone": "neutral",
+     "title_en": "Asiana Airlines ends 38-year journey, leaving records in aviation history",
+     "summary_en": [
+      "Asiana Airlines is concluding its 38-year journey in aviation history.",
+      "The Hankyoreh reviewed key milestones Asiana left over 38 years.",
+      "Attention is turning to the legacy of the long-standing airline brand."
+     ]
     },
     {
      "id": "4729c418e8c6",
-     "title_ko": "금양그린파워 \"강동그린에너지 주식 108억원에 취득\"",
+     "title_ko": "금양그린파워, 강동그린에너지 주식 108억원 취득",
      "summary_ko": [
-      "코스닥 상장사 금양그린파워[282720]는 수소연료전지 관련 사업 업체 강동그린에너지의 주식 16만주를 108억원에 취득한다고..."
+      "코스닥 상장사 금양그린파워가 강동그린에너지 주식 16만 주를 108억 원에 취득합니다.",
+      "공시 당일 취득이 예정됐으며, 취득 후 지분율은 5.4%가 됩니다.",
+      "수소연료전지 발전사업 참여로 신재생에너지 포트폴리오를 확대할 계획입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "증시"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -145,15 +235,32 @@
      ],
      "original_title": "금양그린파워 \"강동그린에너지 주식 108억원에 취득\"",
      "published_at": "2026-12-16T12:00+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "108억원",
+      "l": "주식 취득 금액",
+      "l_en": "Stock purchase"
+     },
+     "tone": "neutral",
+     "title_en": "Kumyang Green Power to acquire KRW 10.8B stake in Kangdong Green Energy",
+     "summary_en": [
+      "KOSDAQ-listed Kumyang Green Power will buy 160,000 shares of Kangdong Green Energy for KRW 10.8 billion.",
+      "Scheduled on the disclosure date, the deal gives Kumyang a 5.4% stake.",
+      "It aims to join hydrogen fuel cell power generation and expand renewables."
+     ]
     },
     {
      "id": "3bf8da587bb1",
-     "title_ko": "뉴욕주 검찰도 엔비디아 조사…젠슨황 불륜·칩 밀반출 수사",
+     "title_ko": "뉴욕주 검찰, 엔비디아 젠슨 황 및 칩 밀반출 수사",
      "summary_ko": [
-      "뉴욕주 검찰도 엔비디아 조사…젠슨황 불륜·칩 밀반출 수사"
+      "미국 뉴욕주 검찰도 엔비디아에 대한 조사에 나섰습니다.",
+      "이번 수사는 젠슨 황의 불륜 의혹과 칩 밀반출 사안을 다루고 있습니다.",
+      "엔비디아를 둘러싼 사법 당국의 수사 향방에 이목이 쏠리고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "기술",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -163,15 +270,26 @@
      ],
      "original_title": "뉴욕주 검찰도 엔비디아 조사…젠슨황 불륜·칩 밀반출 수사",
      "published_at": "2026-12-16T11:54+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "New York prosecutors investigate Nvidia over Jensen Huang and chip smuggling",
+     "summary_en": [
+      "New York state prosecutors have launched an investigation into Nvidia.",
+      "The probe covers allegations involving Jensen Huang's affair and chip smuggling.",
+      "Attention is focused on the direction of legal scrutiny surrounding Nvidia."
+     ]
     },
     {
      "id": "098fbbe029d1",
-     "title_ko": "박홍근 \"당 분열 매우 우려…국민 삶 개선 관점서 평가 받아야\"",
+     "title_ko": "박홍근 '당 분열 우려…국민 삶 개선 기준으로 평가해야'",
      "summary_ko": [
-      "박홍근 기획예산처 장관은 16일 최근 더불어민주당 내부 갈등 상황과 관련해 \"문재인 대통령도 노무현 대통령도,..."
+      "박홍근 기획예산처 장관이 최근 더불어민주당 내부 갈등과 분열에 우려를 표했습니다.",
+      "계파 갈등 속 분당론을 일축하며, 당은 국민 삶 개선 관점에서 평가받아야 한다고 밝혔습니다.",
+      "국민 배당 구상에는 민생 아이디어 중 하나라며, 내년 예산의 신속한 집행이 우선이라고 말했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -181,24 +299,33 @@
      ],
      "original_title": "박홍근 \"당 분열 매우 우려…국민 삶 개선 관점서 평가 받아야\"",
      "published_at": "2026-12-16T11:51+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Park Hong-geun voices concern over party rift, urges focus on people's lives",
+     "summary_en": [
+      "Planning and Budget Minister Park Hong-geun expressed concern over internal rifts in the Democratic Party.",
+      "Rejecting talk of a party split, he said the party must be judged on improving citizens' lives.",
+      "On basic dividends, he called it one idea and prioritized swift execution of next year's budget."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Asiana's 38-year mark, corporate investments, and Nvidia probes topped economic news."
   },
   "kr_entertainment": {
    "label": "연예",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "박보검의 2년 연속 갤럽 1위와 크리스 에반스·류현진의 방송 토크가 화제입니다.",
    "items": [
     {
      "id": "bfaf3139b440",
-     "title_ko": "크리스 에반스, 캡틴 아메리카 은퇴 번복 이유 \"로다주 복귀+또 다른 이야기 기대\"('유퀴즈')",
+     "title_ko": "크리스 에반스, '유퀴즈'서 캡틴 아메리카 복귀 이유 밝혀",
      "summary_ko": [
-      "‘유퀴즈 온 더 블럭’ 크리스 에반스가 '어벤져스 엔드게임' 이후 캡틴 아메리카 역에서 물러났으나 마블 복귀의 비하인드를 전했다.",
-      "16일 방영된 tvN ‘유퀴즈 온 더 블럭’(이하 ‘유퀴즈’)에서는 어벤져스 7년 만의 이야기, '둠스데이'로 크리스 에반스와 크리스 헴스워스…",
-      "이 중 크리스 에반스와 로버트 다우니 주니어는 마"
+      "배우 크리스 에반스가 tvN '유퀴즈 온 더 블럭'에 출연해 캡틴 아메리카 복귀 비하인드를 전했습니다.",
+      "'어벤져스 엔드게임' 이후 은퇴를 번복한 이유로 로버트 다우니 주니어의 복귀와 새 이야기 기대감을 꼽았습니다.",
+      "7년 만의 어벤져스 신작 '둠스데이'를 통해 크리스 헴스워스 등과 다시 호흡을 맞출 예정입니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -212,15 +339,30 @@
      ],
      "original_title": "크리스 에반스, 캡틴 아메리카 은퇴 번복 이유 \"로다주 복귀+또 다른 이야기 기대\"('유퀴즈')",
      "published_at": "2026-12-16T13:31+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "7년",
+      "l": "어벤져스 신작 간격",
+      "l_en": "Years between films"
+     },
+     "tone": "neutral",
+     "title_en": "Chris Evans explains Captain America return on 'You Quiz on the Block'",
+     "summary_en": [
+      "Actor Chris Evans shared behind-the-scenes reasons for his Captain America return on tvN's 'You Quiz.'",
+      "He cited Robert Downey Jr.'s return and anticipation for another story after 'Avengers: Endgame.'",
+      "He will reunite with co-stars including Chris Hemsworth in the new 'Avengers: Doomsday' after seven years."
+     ]
     },
     {
      "id": "dd8340918036",
-     "title_ko": "박보검, 2년 연속 올해를 빛낸 탤런트…한국갤럽 조사",
+     "title_ko": "박보검, 한국갤럽 '올해를 빛낸 탤런트' 2년 연속 1위",
      "summary_ko": [
-      "배우 박보검이 2026년을 빛낸 탤런트로 선정되며 2년 연속 1위를 차지했다."
+      "배우 박보검이 한국갤럽 조사에서 11.6%의 지지를 얻어 2년 연속 '올해를 빛낸 탤런트' 1위에 올랐습니다.",
+      "올해 연기 출연작이 없었음에도 정상을 지키며 최근 20년간 해당 조사 최다 1위 기록을 세웠습니다.",
+      "2위는 김지원(10.1%)이 차지했고 김유정, 변우석, 아이유가 뒤를 이었습니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -234,17 +376,32 @@
      ],
      "original_title": "박보검, 2년 연속 올해를 빛낸 탤런트…한국갤럽 조사",
      "published_at": "2026-12-16T08:11+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "11.6%",
+      "l": "박보검 1위 지지율",
+      "l_en": "Park's poll share"
+     },
+     "tone": "neutral",
+     "title_en": "Park Bo-gum tops Gallup Korea's Actor of the Year poll for second straight year",
+     "summary_en": [
+      "Actor Park Bo-gum ranked first in Gallup Korea's Actor of the Year poll for the second straight year with 11.6%.",
+      "Despite having no acting releases this year, he set the record for most first-place wins in 20 years.",
+      "Kim Ji-won placed second at 10.1%, followed by Kim Yoo-jung, Byeon Woo-seok, and IU."
+     ]
     },
     {
      "id": "21876cb3d51d",
-     "title_ko": "류현진, '라스' 섭외 거절 이력에 진땀 사과 연발…\"죄송하게 생각하고요\" 폭소",
+     "title_ko": "류현진, '라디오스타' 출연해 과거 섭외 거절 사과",
      "summary_ko": [
-      "'라디오스타’ 야구선수 류현진이 과거 섭외를 거절했던 일을 언급하며 연신 사과해 웃음을 안겼다.",
-      "16일 오후 방송된 MBC 예능 프로그램 '라디오스타'는 현전직 야구 선수 류현진, 윤석민, 황재균, 양현종이 출연하는 '코리안 야구 몬스터'…",
-      "이날 류현진은 '라디오스타' 출연을 결심한 이유에 대해 \"미국에 있을 때"
+      "야구선수 류현진이 MBC '라디오스타'에 출연해 과거 섭외를 거절했던 일에 대해 연신 사과하며 웃음을 안겼습니다.",
+      "이날 방송은 류현진과 윤석민, 황재균, 양현종 등 전·현직 야구 선수들이 참여한 특집으로 꾸며졌습니다.",
+      "류현진은 방송에서 과거 미국 체류 당시 '라디오스타' 출연을 결심한 이유도 함께 전했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "연예",
+      "방송",
+      "스포츠"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -254,22 +411,32 @@
      ],
      "original_title": "류현진, '라스' 섭외 거절 이력에 진땀 사과 연발…\"죄송하게 생각하고요\" 폭소",
      "published_at": "2026-12-16T13:58+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Ryu Hyun-jin apologizes on 'Radio Star' for past appearance rejections",
+     "summary_en": [
+      "Baseball player Ryu Hyun-jin drew laughs on MBC's 'Radio Star' by repeatedly apologizing for past rejections.",
+      "The episode featured current and former baseball stars including Yun Suk-min, Hwang Jae-gyun, and Yang Hyeon-jong.",
+      "Ryu also shared why he decided to appear on the talk show during the broadcast."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Park Bo-gum's Gallup poll win and TV talks by Chris Evans and Ryu Hyun-jin drew buzz."
   },
   "kr_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "여야가 대법원장 탄핵 공방을 벌이는 가운데 여당 내 자제 촉구와 정치권 비평이 이어졌습니다.",
    "items": [
     {
      "id": "eb27979514bc",
-     "title_ko": "與, 탄핵 설명회… 외신기자 “들을수록 정치 보복” “한국인 아니라 다행”",
+     "title_ko": "與 탄핵 설명회에 외신기자 '정치 보복' 반응 보도",
      "summary_ko": [
-      "與, 탄핵 설명회… 외신기자 “들을수록 정치 보복” “한국인 아니라 다행”"
+      "조선일보와 YTN은 여당의 탄핵 설명회에서 외신기자들이 비판적 반응을 보였다고 보도했습니다.",
+      "보도에 따르면 외신기자들은 들을수록 정치 보복으로 느껴진다거나 한국인이 아니라 다행이라는 등의 발언을 했습니다.",
+      "설명회의 구체적인 발표 내용과 여당의 입장 등은 제공된 본문이 없어 확인되지 않았습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -283,15 +450,25 @@
      ],
      "original_title": "與, 탄핵 설명회… 외신기자 “들을수록 정치 보복” “한국인 아니라 다행”",
      "published_at": "2026-12-16T11:56+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Chosun, YTN report foreign reporters' criticism at ruling party impeachment briefing",
+     "summary_en": [
+      "Chosun Ilbo and YTN reported that foreign journalists made critical remarks at the ruling party's impeachment briefing.",
+      "According to the reports, reporters said it sounded like political retaliation and expressed relief at not being Korean.",
+      "Specific briefing details and the ruling party's response cannot be verified as no article body was provided."
+     ]
     },
     {
      "id": "1fbba8d79d1e",
-     "title_ko": "국힘, '曺탄핵 규탄' 보고대회·빗속서 장외 의총…여론전 박차(종합2보)",
+     "title_ko": "국민의힘, 조희대 탄핵 규탄 보고대회·장외 의총",
      "summary_ko": [
-      "국민의힘은 16일 국회 대국민 보고대회와 여의도역 현장 의원총회를 연달아 열며 조희대 대법원장 ..."
+      "연합뉴스에 따르면 국민의힘은 16일 대국민 보고대회와 여의도역 장외 의총을 열어 조희대 대법원장 탄핵을 규탄했습니다.",
+      "국민의힘은 여당의 탄핵 사유 6가지를 반박하는 87쪽 보고서를 내고 법정 기한 내 선고 등 정당성을 강조했습니다.",
+      "지도부는 한준호 행안부 장관 관련 보고서도 작성 중이라고 밝혀 대여 여론전을 이어갈 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -301,15 +478,30 @@
      ],
      "original_title": "국힘, '曺탄핵 규탄' 보고대회·빗속서 장외 의총…여론전 박차(종합2보)",
      "published_at": "2026-12-16T13:13+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "87쪽",
+      "l": "탄핵 반박 보고서 분량",
+      "l_en": "Rebuttal report pages"
+     },
+     "tone": "neutral",
+     "title_en": "PPP holds rally and releases report condemning Chief Justice impeachment",
+     "summary_en": [
+      "Yonhap reports the People Power Party held a briefing and outdoor assembly on Dec. 16 to condemn Chief Justice Cho Hee-dae's impeachment.",
+      "The party issued an 87-page report refuting six impeachment grounds, arguing rulings followed statutory deadlines.",
+      "Party leaders said they are also preparing a report on Interior Minister Han Jun-ho to sustain public outreach."
+     ]
     },
     {
      "id": "fe9d3a7302c5",
-     "title_ko": "“조국 땐 분노, 한준호에겐 조롱…韓, 35일 못 버틸 수도”[정치를 부탁해]",
+     "title_ko": "동아일보 '한준호에 조롱…35일 못 버틸 수도'",
      "summary_ko": [
-      "“조국 땐 분노, 한준호에겐 조롱…韓, 35일 못 버틸 수도”[정치를 부탁해]"
+      "동아일보는 '정치를 부탁해' 보도를 통해 조국과 한준호 사례를 향한 여론 반응을 비교했습니다.",
+      "보도는 조국 사례 때의 분노와 달리 한준호에게는 조롱이 나타나며 35일을 버티지 못할 수 있다고 전했습니다.",
+      "이 같은 전망의 세부 근거와 당사자 반론 등은 제공된 기사 본문이 없어 확인되지 않았습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -319,15 +511,25 @@
      ],
      "original_title": "“조국 땐 분노, 한준호에겐 조롱…韓, 35일 못 버틸 수도”[정치를 부탁해]",
      "published_at": "2026-12-16T12:55+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Dong-A Ilbo reports commentary comparing backlash against Cho Kuk and Han Jun-ho",
+     "summary_en": [
+      "Dong-A Ilbo compared public reactions toward Cho Kuk and Han Jun-ho in its 'Please Politics' feature.",
+      "The report stated Han faces mockery unlike the anger seen in Cho's case and suggested he might not last 35 days.",
+      "Specific grounds for the outlook and responses from those involved cannot be verified without the article body."
+     ]
     },
     {
      "id": "89420e96cd73",
-     "title_ko": "“尹 때보다 낮은 李대통령 지지율…민주지지자 충격” 정치평론가 분석",
+     "title_ko": "문화일보 '윤 전 대통령 때보다 낮은 이 대통령 지지율' 분석",
      "summary_ko": [
-      "“尹 때보다 낮은 李대통령 지지율…민주지지자 충격” 정치평론가 분석"
+      "문화일보는 이재명 대통령 지지율이 윤석열 전 대통령 때보다 낮다는 정치평론가의 분석을 전했습니다.",
+      "보도에 따르면 해당 평론가는 이 같은 지지율 흐름에 더불어민주당 지지자들이 충격을 받았다고 평가했습니다.",
+      "구체적인 여론조사 수치와 조사 기관, 여권 입장 등은 제공된 본문이 없어 확인되지 않았습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -337,15 +539,25 @@
      ],
      "original_title": "“尹 때보다 낮은 李대통령 지지율…민주지지자 충격” 정치평론가 분석",
      "published_at": "2026-12-16T12:32+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Munhwa Ilbo cites analyst saying Lee's approval is lower than Yoon's",
+     "summary_en": [
+      "Munhwa Ilbo reported a political analyst's view that President Lee Jae-myung's approval rating is lower than former President Yoon's.",
+      "According to the report, the analyst said the rating trend shocked Democratic Party supporters.",
+      "Exact poll figures, survey agencies, and the ruling bloc's stance cannot be verified without the article body."
+     ]
     },
     {
      "id": "412ce6a86ef2",
-     "title_ko": "김민석 \"무거운 국면…지도적 위치 원로·중진, 극도 절제해야\"",
+     "title_ko": "김민석 대표 '무거운 국면…원로·중진 극도 절제해야'",
      "summary_ko": [
-      "\"어려울 때 가장 나쁜 게 남일처럼 이야기하는 것…가벼움 버려야\""
+      "연합뉴스에 따르면 더불어민주당 김민석 대표는 16일 SNS에서 원로·중진과 초선 모두 극도로 절제해 달라고 당부했습니다.",
+      "이는 조희대 대법원장 탄핵소추와 한준호 장관 임명을 둘러싼 당내 일각의 불만과 비판을 겨냥한 것으로 해석됩니다.",
+      "앞서 정청래 전 대표는 대법원장 탄핵 추진이 당 분위기 일신에 도움이 된다는 입장을 밝힌 바 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -355,22 +567,33 @@
      ],
      "original_title": "김민석 \"무거운 국면…지도적 위치 원로·중진, 극도 절제해야\"",
      "published_at": "2026-12-16T12:20+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "DP chief Kim Min-seok urges extreme restraint from party elders and lawmakers",
+     "summary_en": [
+      "Yonhap reports Democratic Party chief Kim Min-seok urged extreme restraint from senior and junior lawmakers on social media on Dec. 16.",
+      "The remarks are seen as addressing internal discontent over Chief Justice Cho's impeachment and Minister Han's appointment.",
+      "Earlier, former leader Chung Cheong-rae said pursuing the impeachment could help refresh the party's atmosphere."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Rival parties clashed over the Chief Justice impeachment while DP's Kim urged restraint amid political commentary."
   },
   "kr_realestate": {
    "label": "부동산",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "서울 집값·전셋값 상승 속 부동산업 부실 급증과 청년 주거 대책이 주목받았습니다.",
    "items": [
     {
      "id": "cf31276c408a",
-     "title_ko": "한국부동산원, 데이터 산업진흥 유공 국무총리 표창 수상… 공공데이터 혁신 성과 인정",
+     "title_ko": "한국부동산원, 데이터 산업진흥 유공 국무총리 표창 수상",
      "summary_ko": [
-      "한국부동산원, 데이터 산업진흥 유공 국무총리 표창 수상… 공공데이터 혁신 성과 인정"
+      "한국부동산원이 데이터 산업진흥 유공 국무총리 표창을 받았습니다.",
+      "이번 수상은 공공데이터 혁신 성과를 인정받은 결과입니다.",
+      "부동산 데이터 분야의 활용과 공공 서비스 개선에 대한 평가로 이어지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "기술"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -400,15 +623,26 @@
      ],
      "original_title": "한국부동산원, 데이터 산업진흥 유공 국무총리 표창 수상… 공공데이터 혁신 성과 인정",
      "published_at": "2026-12-16T11:08+00:00",
-     "tone": "positive"
+     "tone": "positive",
+     "title_en": "Korea Real Estate Board wins Prime Minister's citation for data innovation",
+     "summary_en": [
+      "The Korea Real Estate Board received a Prime Minister's citation for data industry promotion.",
+      "The award recognizes the agency's achievements in public data innovation.",
+      "It highlights ongoing efforts in advancing public real estate data services."
+     ]
     },
     {
      "id": "3678ebfb590b",
-     "title_ko": "부실징후기업 308곳…부동산업 부실 급증",
+     "title_ko": "부실징후기업 308곳 집계…부동산업 부실 급증",
      "summary_ko": [
-      "부실징후기업 308곳…부동산업 부실 급증"
+      "부실징후기업이 총 308곳으로 집계됐습니다.",
+      "특히 부동산업 분야에서 부실 징후가 급증한 것으로 나타났습니다.",
+      "부동산 경기 침체 속 업권 내 재무 건전성에 대한 경계감이 커지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "경제"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -422,15 +656,32 @@
      ],
      "original_title": "부실징후기업 308곳…부동산업 부실 급증",
      "published_at": "2026-12-16T05:17+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "308곳",
+      "l": "부실징후기업 수",
+      "l_en": "Distressed firms"
+     },
+     "tone": "neutral",
+     "title_en": "308 firms flagged as distressed as real estate defaults surge",
+     "summary_en": [
+      "A total of 308 companies have been identified as showing signs of distress.",
+      "Distress signs surged notably within the real estate sector.",
+      "Concerns over financial soundness in the property industry are growing."
+     ]
     },
     {
      "id": "393fe8afa1d7",
-     "title_ko": "서울 아파트값 상승률 지난해 추월…전셋값 9.79% 올라",
+     "title_ko": "서울 아파트값 상승률 작년 추월…전셋값 9.79% 상승",
      "summary_ko": [
-      "서울 아파트값 상승률 지난해 추월…전셋값 9.79% 올라"
+      "올해 서울 아파트값 상승률이 지난해 수준을 추월했습니다.",
+      "같은 흐름 속에서 서울 아파트 전셋값도 9.79% 오른 것으로 나타났습니다.",
+      "매매와 전세 동반 상승세가 이어지며 주거비 부담에 대한 관심이 높아지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "주거",
+      "물가"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -440,15 +691,31 @@
      ],
      "original_title": "서울 아파트값 상승률 지난해 추월…전셋값 9.79% 올라",
      "published_at": "2026-12-16T13:15+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "9.79%",
+      "l": "서울 전셋값 상승률",
+      "l_en": "Seoul jeonse rise"
+     },
+     "tone": "neutral",
+     "title_en": "Seoul apartment price growth tops last year's pace; jeonse rises 9.79%",
+     "summary_en": [
+      "Seoul apartment price growth has surpassed last year's rate.",
+      "Meanwhile, Seoul jeonse rental prices rose by 9.79%.",
+      "Rising sales and rental prices are heightening attention on housing costs."
+     ]
     },
     {
      "id": "7d199b68f23c",
-     "title_ko": "강남·압구정 아파트값 하락 이야기에 부동산 갤러리 들썩",
+     "title_ko": "강남·압구정 아파트값 하락 소식에 온라인 부동산 커뮤니티 관심",
      "summary_ko": [
-      "강남·압구정 아파트값 하락 이야기에 부동산 갤러리 들썩"
+      "강남과 압구정 지역 아파트값 하락 이야기가 전해지며 온라인 부동산 커뮤니티가 들썩이고 있습니다.",
+      "주요 선호 지역으로 꼽히는 강남권 가격 변동 여부에 수요자들의 시선이 집중되는 모습입니다.",
+      "향후 서울 핵심지 집값 흐름에 어떤 변화가 나타날지 시장의 관심이 쏠립니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "주거"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -458,15 +725,27 @@
      ],
      "original_title": "강남·압구정 아파트값 하락 이야기에 부동산 갤러리 들썩",
      "published_at": "2026-12-16T12:43+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Talk of Gangnam and Apgujeong home price drops stirs online property forums",
+     "summary_en": [
+      "Online real estate forums are abuzz over talk of falling apartment prices in Gangnam and Apgujeong.",
+      "Market watchers are closely tracking potential price shifts in Seoul's key districts.",
+      "Attention centers on how housing prices in prime areas will move ahead."
+     ]
     },
     {
      "id": "f12f82c81984",
-     "title_ko": "\"예산 두배 늘리고 추가 대책까지\"… 청년 주거정책 '올인'한 홍지선호",
+     "title_ko": "홍지선호, 예산 두 배 늘리고 추가 대책 등 청년 주거정책 집중",
      "summary_ko": [
-      "\"예산 두배 늘리고 추가 대책까지\"… 청년 주거정책 '올인'한 홍지선호"
+      "홍지선호가 예산을 두 배로 늘리고 추가 대책을 마련하는 등 청년 주거정책에 집중하고 있습니다.",
+      "예산 확대와 후속 대책 추진을 통해 청년층 주거 지원 강화를 전면으로 내세웠습니다.",
+      "확대된 예산과 대책이 청년 주거 안정으로 이어질지 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "주거",
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -476,22 +755,38 @@
      ],
      "original_title": "\"예산 두배 늘리고 추가 대책까지\"… 청년 주거정책 '올인'한 홍지선호",
      "published_at": "2026-12-16T07:46+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "2배",
+      "l": "청년 주거 예산 증액",
+      "l_en": "Youth housing budget"
+     },
+     "tone": "neutral",
+     "title_en": "Hong Ji-sun leadership doubles budget and plans extra steps for youth housing",
+     "summary_en": [
+      "Leadership under Hong Ji-sun is going all-in on youth housing by doubling the budget and adding measures.",
+      "Expanding funds and follow-up policies underscores a push to bolster youth housing support.",
+      "Attention is on whether the expanded budget will improve housing stability for young people."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Rising Seoul housing prices contrasted with surging property firm distress and youth housing steps."
   },
   "kr_world": {
    "label": "국제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "러·우크라 대규모 포로 교환과 호르무즈 해협·유조선 피격 등 긴장이 이어졌습니다.",
    "items": [
     {
      "id": "73af0911006e",
-     "title_ko": "쿠슈너·윗코프, 벨라루스 첫 방문…러·우크라 포로 교환 참관",
+     "title_ko": "미 특사 쿠슈너·윗코프, 벨라루스 방문해 러·우크라 포로 교환 참관",
      "summary_ko": [
-      "류미나 특파원 = 러시아·우크라이나 종전 협상을 중재하는 미국 특사 스티브 윗코프와 재러드 쿠슈너가 16일(현지시간) 벨라..."
+      "미국 중재 특사 스티브 윗코프와 재러드 쿠슈너가 처음으로 벨라루스를 방문해 러·우크라 포로 교환을 참관했습니다.",
+      "양측은 이틀간 각 1천2명씩 총 2천4명의 포로를 맞바꾸며 개전 이후 최대 규모 교환을 진행했습니다.",
+      "연말 전 1천400명 추가 교환이 예정된 가운데 쿠슈너 특사는 이번 교환을 큰 돌파구로 평가했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -501,15 +796,31 @@
      ],
      "original_title": "쿠슈너·윗코프, 벨라루스 첫 방문…러·우크라 포로 교환 참관",
      "published_at": "2026-12-16T13:55+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "2,004명",
+      "l": "이틀간 포로 교환",
+      "l_en": "Prisoners swapped"
+     },
+     "tone": "neutral",
+     "title_en": "US envoys Kushner, Witkoff visit Belarus to observe Russia-Ukraine prisoner swap",
+     "summary_en": [
+      "US envoys Steve Witkoff and Jared Kushner made their first visit to Belarus to observe a Russia-Ukraine prisoner swap.",
+      "Both sides exchanged 1,002 prisoners each over two days, totaling 2,004 in the largest swap since the war began.",
+      "With 1,400 more slated before year-end, Kushner hailed the exchange as a major breakthrough."
+     ]
     },
     {
      "id": "e730af599076",
-     "title_ko": "이라크 항구·사우디 해상에서 유조선 잇따라 피격",
+     "title_ko": "이라크 항구·사우디 해상서 유조선 잇따라 피격",
      "summary_ko": [
-      "김상훈 특파원 = 이라크와 사우디아라비아 영해에서 유조선들이 잇따라 드론과 발사체의 표적이 됐다."
+      "이라크와 사우디아라비아 영해에서 유조선들이 잇따라 드론과 발사체 공격을 받았습니다.",
+      "이라크 바스라 항구 인근에서 외국 유조선 2척이 표적이 됐고, 사우디 해상의 유조선 1척은 피격으로 화재가 났습니다.",
+      "바스라 항구 일대 연이은 공격과 사우디 해상 피격에 대해 관계 당국이 정확한 경위를 조사하고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사건사고",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -519,15 +830,30 @@
      ],
      "original_title": "이라크 항구·사우디 해상에서 유조선 잇따라 피격",
      "published_at": "2026-12-16T13:30+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "3척",
+      "l": "피격 유조선 수",
+      "l_en": "Tankers targeted"
+     },
+     "tone": "neutral",
+     "title_en": "Oil tankers hit in separate attacks off Iraq and Saudi Arabia",
+     "summary_en": [
+      "Oil tankers in Iraqi and Saudi waters came under consecutive drone and projectile attacks.",
+      "Two foreign tankers were targeted near Iraq's Basra port, while one off Saudi Arabia caught fire after a strike.",
+      "Authorities are investigating the exact circumstances behind the latest maritime incidents."
+     ]
     },
     {
      "id": "7093869f80cb",
-     "title_ko": "이 대통령, 시진핑과 16분 회동 “한반도 평화에 중국 역할 당부”",
+     "title_ko": "이 대통령, 시진핑 주석과 16분 회동…한반도 평화 역할 당부",
      "summary_ko": [
-      "이 대통령, 시진핑과 16분 회동 “한반도 평화에 중국 역할 당부”"
+      "이재명 대통령이 시진핑 중국 국가주석과 16분간 회동을 가졌습니다.",
+      "이 대통령은 이번 회동에서 한반도 평화를 위한 중국의 역할을 당부했습니다.",
+      "짧은 만남 속에서도 한반도 안보와 한중 외교 현안이 논의된 것으로 전해졌습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -537,15 +863,31 @@
      ],
      "original_title": "이 대통령, 시진핑과 16분 회동 “한반도 평화에 중국 역할 당부”",
      "published_at": "2026-12-16T12:14+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "16분",
+      "l": "한중 정상 회동 시간",
+      "l_en": "Meeting duration"
+     },
+     "tone": "neutral",
+     "title_en": "President Lee holds 16-minute meeting with Xi, asks China to aid Korean Peninsula peace",
+     "summary_en": [
+      "President Lee Jae-myung held a 16-minute meeting with Chinese President Xi Jinping.",
+      "During the talks, Lee urged China to play a constructive role for peace on the Korean Peninsula.",
+      "The brief encounter underscored Seoul's diplomatic push regarding regional security."
+     ]
     },
     {
      "id": "af5064922647",
-     "title_ko": "이란, 해상 봉쇄 뚫으려 \"곧 미 함정 선제 공격\" 위협... 호르무즈 해협 일촉즉발",
+     "title_ko": "이란 '곧 미 함정 선제 공격' 위협…호르무즈 해협 긴장 고조",
      "summary_ko": [
-      "이란, 해상 봉쇄 뚫으려 \"곧 미 함정 선제 공격\" 위협... 호르무즈 해협 일촉즉발"
+      "이란이 해상 봉쇄를 뚫기 위해 곧 미국 함정을 선제 공격하겠다고 위협했습니다.",
+      "이란의 강경 발언으로 호르무즈 해협 일대가 일촉즉발의 긴장 상태에 놓였습니다.",
+      "중동 핵심 원유 수송로의 군사적 충돌 우려가 커지며 국제 사회의 시선이 집중되고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -555,15 +897,26 @@
      ],
      "original_title": "이란, 해상 봉쇄 뚫으려 \"곧 미 함정 선제 공격\" 위협... 호르무즈 해협 일촉즉발",
      "published_at": "2026-12-16T11:50+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Iran threatens preemptive strike on US warships amid Strait of Hormuz tensions",
+     "summary_en": [
+      "Iran threatened to soon launch a preemptive strike on US warships to break a maritime blockade.",
+      "The warning has pushed tensions in the Strait of Hormuz to a flashpoint.",
+      "Rising risks of military confrontation in the strategic waterway are drawing global concern."
+     ]
     },
     {
      "id": "e0d03c9a41c7",
-     "title_ko": "앤트로픽, 클로드로 러시아군 병력 모은 조직 적발…최소 52명 가담",
+     "title_ko": "앤트로픽, 클로드 악용해 러시아군 모병한 조직 적발",
      "summary_ko": [
-      "앤트로픽, 클로드로 러시아군 병력 모은 조직 적발…최소 52명 가담"
+      "AI 기업 앤트로픽이 자사 모델 클로드를 활용해 러시아군 병력을 모집한 조직을 적발했습니다.",
+      "적발된 조직에는 최소 52명이 가담한 것으로 파악됐습니다.",
+      "생성형 AI의 군사적·불법적 악용을 차단하기 위한 보안 대응 필요성이 다시 부각됐습니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -573,15 +926,32 @@
      ],
      "original_title": "앤트로픽, 클로드로 러시아군 병력 모은 조직 적발…최소 52명 가담",
      "published_at": "2026-12-16T11:47+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "최소 52명",
+      "l": "모병 조직 가담자",
+      "l_en": "Network members"
+     },
+     "tone": "neutral",
+     "title_en": "Anthropic uncovers network of at least 52 using Claude to recruit Russian troops",
+     "summary_en": [
+      "AI firm Anthropic uncovered a network that used its Claude model to recruit troops for the Russian military.",
+      "At least 52 people were found to be involved in the operation.",
+      "The case underscores ongoing challenges in preventing malicious and military misuse of generative AI."
+     ]
     },
     {
      "id": "30d8a0db6255",
-     "title_ko": "이스라엘 우파 반정부 시위 폭동으로 격화…아이젠코트, 엄단 경고",
+     "title_ko": "이스라엘 우파 반정부 시위 폭동 격화…아이젠코트 엄단 경고",
      "summary_ko": [
-      "이스라엘 우파 반정부 시위 폭동으로 격화…아이젠코트, 엄단 경고"
+      "이스라엘에서 우파 반정부 시위가 폭동 양상으로 격화하고 있습니다.",
+      "이에 대해 아이젠코트는 폭력 시위에 대한 엄단 방침을 경고했습니다.",
+      "이스라엘 내 정치적 갈등과 사회 불안이 한층 심화하는 모습입니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사건사고",
+      "치안"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -591,15 +961,26 @@
      ],
      "original_title": "이스라엘 우파 반정부 시위 폭동으로 격화…아이젠코트, 엄단 경고",
      "published_at": "2026-12-16T10:57+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Israel right-wing anti-government protests turn violent; Eisenkot warns crackdown",
+     "summary_en": [
+      "Right-wing anti-government protests in Israel have escalated into riots.",
+      "In response, Eisenkot issued a warning vowing a strict crackdown on the unrest.",
+      "The clashes highlight deepening political tensions and domestic instability in Israel."
+     ]
     },
     {
      "id": "9d12c30e1583",
-     "title_ko": "[사설]다자주의 위기와 국제질서 균열 드러낸 G20 정상회의",
+     "title_ko": "[사설] 다자주의 위기와 국제질서 균열 드러낸 G20 정상회의",
      "summary_ko": [
-      "[사설]다자주의 위기와 국제질서 균열 드러낸 G20 정상회의"
+      "경향신문 사설은 이번 G20 정상회의가 다자주의의 위기와 국제질서 균열을 드러냈다고 평가했습니다.",
+      "글로벌 현안에 대한 국가 간 공조가 약화하며 기존 국제 협력 틀이 흔들리고 있다는 진단입니다.",
+      "사설은 분열되는 국제질서 속에서 다자 협력 복원의 필요성을 짚었습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -609,22 +990,34 @@
      ],
      "original_title": "[사설]다자주의 위기와 국제질서 균열 드러낸 G20 정상회의",
      "published_at": "2026-12-16T10:02+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "Editorial: G20 summit exposes crisis of multilateralism and global order rifts",
+     "summary_en": [
+      "A Kyunghyang Shinmun editorial noted the G20 summit exposed a crisis in multilateralism and global order rifts.",
+      "It assessed that weakening international cooperation is straining existing global governance frameworks.",
+      "The editorial highlighted the challenges facing multilateral coordination amid growing global divisions."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "A major Russia-Ukraine prisoner swap unfolded amid Middle East tanker strikes and Hormuz tensions."
   },
   "kr_tech": {
    "label": "기술·과학",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "BYD 화면 고장 대응 논란과 AI 해킹 우려 속 비트코인 급락이 주목받았습니다.",
    "items": [
     {
      "id": "ca531bc8f0f2",
-     "title_ko": "[단독] 화면 고장에 \"휴대전화 내비 쓰세요\"…‘가성비’ BYD의 민낯",
+     "title_ko": "BYD 차량 화면 고장에 '휴대전화 내비 쓰라' 안내 논란",
      "summary_ko": [
-      "[단독] 화면 고장에 \"휴대전화 내비 쓰세요\"…‘가성비’ BYD의 민낯"
+      "중국 전기차 업체 BYD 차량에서 화면 고장이 발생한 뒤 휴대전화 내비게이션을 쓰라는 안내가 나와 논란입니다.",
+      "JTBC 단독 보도는 '가성비'를 앞세운 BYD의 사후 대응과 품질 관리 문제를 지적했습니다.",
+      "저가 공세로 주목받던 브랜드의 서비스 신뢰도에 대한 소비자들의 우려가 커지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "경제",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -634,15 +1027,34 @@
      ],
      "original_title": "[단독] 화면 고장에 \"휴대전화 내비 쓰세요\"…‘가성비’ BYD의 민낯",
      "published_at": "2026-12-16T11:22+00:00",
-     "tone": "neutral"
+     "tone": "neutral",
+     "title_en": "BYD faces criticism after telling driver with broken screen to use phone GPS",
+     "summary_en": [
+      "Chinese EV maker BYD drew criticism after advising a driver with a screen failure to use a mobile phone GPS.",
+      "A JTBC exclusive highlighted service and quality shortcomings behind BYD's cost-effective image.",
+      "The incident raises consumer questions over after-sales support for budget EV brands."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "중국 전기차 업체의 품질 논란으로 뉴질랜드 유학생 가족의 취업 및 영주권 준비와 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "It is unrelated to the user's immigration and employment plans in New Zealand."
+     }
     },
     {
      "id": "ab5b02a0ea34",
-     "title_ko": "AI에 해킹될라, 비트코인 급락... 주목 받는 건 ‘金&보안’",
+     "title_ko": "AI 해킹 우려에 비트코인 급락…금과 보안 관련주 주목",
      "summary_ko": [
-      "AI에 해킹될라, 비트코인 급락... 주목 받는 건 ‘金&보안’"
+      "인공지능(AI)에 의한 해킹 우려가 제기되면서 비트코인 가격이 급락했습니다.",
+      "가상자산 시장이 흔들리는 반면 안전자산인 금과 보안 분야가 대안으로 주목받고 있습니다.",
+      "AI 기술 발전이 금융 시장의 보안 리스크와 투자 흐름에도 영향을 미치는 모습입니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "경제",
+      "증시"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -652,23 +1064,50 @@
      ],
      "original_title": "AI에 해킹될라, 비트코인 급락... 주목 받는 건 ‘金&보안’",
      "published_at": "2026-12-16T08:55+00:00",
-     "tone": "negative"
+     "tone": "negative",
+     "title_en": "Bitcoin plunges on AI hacking fears as gold and cybersecurity draw attention",
+     "summary_en": [
+      "Bitcoin prices plunged amid growing concerns over potential hacking powered by artificial intelligence.",
+      "As crypto markets stumbled, safe-haven gold and cybersecurity drew investor attention.",
+      "Rapid AI advances are increasingly shaping risk perceptions across financial and digital asset markets."
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "가상자산 및 AI 해킹 관련 이슈로 뉴질랜드 정착 과정에 직접적인 영향을 주지 않습니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Global cryptocurrency market fluctuations have no direct impact on the user's New Zealand settlement."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-13",
+       "title_ko": "젠슨 황 돌발 선언 여파로 AI 관련주 일제히 급락",
+       "title_en": "AI stocks plunge following Nvidia CEO Jensen Huang's sudden remark",
+       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0wQU84dnZOY1dJdEF3OVgtMnJwWVNDbmFUSkRsV3h1eE1KYjZ1Z2RMWHlIbi1LdVh3MEhwcEpjTHBZcTNNaHBzcDlzQkpFbXZmVjI0bUVIM2hSVTM3VzV5aQ?oc=5",
+       "id": "6c76277209a5"
+      }
+     ],
+     "changed": "인공지능 해킹 우려로 인해 비트코인이 급락하고 안전자산이 주목받는 점이 새롭습니다.",
+     "changed_en": "Bitcoin plummeted due to AI hacking concerns while safe assets gained attention."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "BYD's service controversy and Bitcoin's drop on AI hacking fears highlighted tech news."
   },
   "nz_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "개인정보 유출 사고가 잇따른 가운데 병원 응급실 대기와 의료 접근성 문제가 부각됐습니다.",
    "items": [
     {
      "id": "b14497d2edf0",
-     "title_ko": "More patients spend over six hours waiting in hospital emergency departments",
+     "title_ko": "병원 응급실 6시간 초과 대기 환자 증가",
      "summary_ko": [
-      "More patients spend over six hours waiting in hospital emergency departments"
+      "병원 응급실에서 6시간 넘게 대기하는 환자가 늘어났습니다.",
+      "상세 규모나 원인은 전해지지 않았으나 응급실 체류 시간이 길어지는 추세입니다.",
+      "응급 진료 지연에 따른 환자 불편과 의료 현장 부담이 우려됩니다."
      ],
      "tags": [
-      "의료"
+      "의료",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -679,7 +1118,12 @@
      ],
      "original_title": "More patients spend over six hours waiting in hospital emergency departments",
      "published_at": "2026-12-15T17:31+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "응급 상황 시 오클랜드 병원 대기 시간도 길어질 수 있어 건강 관리가 중요합니다.",
+     "figure": {
+      "v": "6시간 초과",
+      "l": "응급실 대기 기준",
+      "l_en": "ED wait threshold"
+     },
      "tone": "negative",
      "axes": [
       3,
@@ -689,15 +1133,26 @@
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
      "pick_en": "Directly affects you · Affects many people",
-     "title_en": "More patients spend over six hours waiting in hospital emergency departments"
+     "title_en": "More patients waiting over six hours in hospital emergency departments",
+     "summary_en": [
+      "More patients are spending over six hours waiting in hospital emergency departments.",
+      "Specific figures and causes were not detailed, though emergency wait times are lengthening.",
+      "Extended delays raise concerns over patient discomfort and strain on hospital staff."
+     ],
+     "why_it_matters_en": "Longer emergency wait times mean staying healthy and knowing local clinic options in Auckland is vital."
     },
     {
      "id": "2c7bb1f1abf5",
-     "title_ko": "SkyCity, Decjuba latest companies to be hit by data breach",
+     "title_ko": "스카이시티·데쿠바, 고객 개인정보 유출 피해",
      "summary_ko": [
-      "Names, addresses, phone numbers and order details may have been stolen in the l…"
+      "스카이시티와 데쿠바가 최근 개인정보 유출 피해를 입은 기업에 추가됐습니다.",
+      "스카이시티는 온라인 상품권 업체 해킹으로 이름·연락처·주소 등이 유출됐다고 밝혔습니다.",
+      "결제·금융 정보는 빠졌으나 사칭 문자 등 피싱 사기에 각별한 주의가 필요합니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "사건사고"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -715,7 +1170,7 @@
      ],
      "original_title": "SkyCity, Decjuba latest companies to be hit by data breach",
      "published_at": "2026-12-16T11:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "스카이시티 등 이용 시 사칭 문자나 왓츠앱 피싱에 주의해야 합니다.",
      "tone": "negative",
      "axes": [
       2,
@@ -725,19 +1180,25 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "SkyCity, Decjuba latest companies to be hit by data breach",
+     "title_en": "SkyCity and Decjuba hit by latest customer data breaches",
      "summary_en": [
-      "Names, addresses, phone numbers and order details may have been stolen in the latest cybersecurity breach to hit a major retailer just nine days before Christmas."
-     ]
+      "SkyCity and Decjuba are the latest companies to report customer data breaches.",
+      "SkyCity confirmed a gift voucher provider hack exposed names, emails, and addresses.",
+      "No payment or financial data was taken, but customers are warned against text and WhatsApp scams."
+     ],
+     "why_it_matters_en": "Stay alert for scam texts or WhatsApp messages impersonating SkyCity or other retailers."
     },
     {
      "id": "7859d754e8ff",
-     "title_ko": "Vulnerable patients face reduced GP access as Porirua practice struggles to replace doctors",
+     "title_ko": "포리루아 병원 의사 부족으로 취약 환자 진료 축소",
      "summary_ko": [
-      "Vulnerable patients face reduced GP access as Porirua practice struggles to rep…"
+      "포리루아의 한 병원이 의사 충원에 난항을 겪으며 취약계층 진료가 축소됐습니다.",
+      "의사 인력 공백을 메우지 못해 일반의(GP) 진료 접근성이 낮아진 상황입니다.",
+      "지역 내 취약 환자들이 제때 치료받기가 한층 어려워질 전망입니다."
      ],
      "tags": [
-      "의료"
+      "의료",
+      "사회"
      ],
      "importance": 6,
      "sources": [
@@ -748,7 +1209,7 @@
      ],
      "original_title": "Vulnerable patients face reduced GP access as Porirua practice struggles to replace doctors",
      "published_at": "2026-12-14T15:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "의료진 부족으로 GP 예약이 어려워질 수 있어 미리 동네 병원을 등록해 두세요.",
      "tone": "negative",
      "axes": [
       2,
@@ -758,15 +1219,26 @@
      ],
      "pick": "생활과 관련 · 새로운 전개",
      "pick_en": "Relevant to you · New development",
-     "title_en": "Vulnerable patients face reduced GP access as Porirua practice struggles to replace doctors"
+     "title_en": "Porirua medical practice reduces GP access amid doctor shortage",
+     "summary_en": [
+      "Vulnerable patients face reduced GP access as a Porirua practice struggles to replace doctors.",
+      "Staffing gaps have made it harder for the clinic to maintain regular primary care services.",
+      "Local patients needing timely medical attention are expected to face greater difficulties."
+     ],
+     "why_it_matters_en": "GP shortages can delay appointments, so registering early with a local Auckland clinic helps."
     },
     {
      "id": "d6030f6aa858",
-     "title_ko": "What if you don't want shops holding your data?",
+     "title_ko": "연이은 소매점 해킹에 개인정보 보호법 주목",
      "summary_ko": [
-      "It seems that almost every day, shoppers are being told there may have been \"un…"
+      "최근 대형 소매점 해킹이 잇따르며 고객 개인정보 보호 방법이 주목받고 있습니다.",
+      "버닝스와 플라이트센터 유출 등에 이어 멤버십이 결제·생체정보까지 모으는 실정입니다.",
+      "전문가들은 종이 영수증을 선택하고 멤버십 가입을 거절해 정보 수집을 줄이라 조언합니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "기술"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -776,7 +1248,7 @@
      ],
      "original_title": "What if you don't want shops holding your data?",
      "published_at": "2026-12-15T21:13+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 마트나 상점 이용 시 불필요한 멤버십 가입을 피하면 유출 위험을 줄입니다.",
      "tone": "neutral",
      "axes": [
       2,
@@ -786,19 +1258,25 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "What if you don't want shops holding your data?",
+     "title_en": "How shoppers can limit personal data held by retailers after breaches",
      "summary_en": [
-      "It seems that almost every day, shoppers are being told there may have been \"unauthorised access\" to their data."
-     ]
+      "Repeated retail data breaches are prompting shoppers to rethink sharing personal details.",
+      "Breaches at Bunnings and Flight Centre highlight loyalty schemes collecting payment and biometric data.",
+      "Consumer NZ advises requesting paper receipts and declining loyalty sign-ups to limit exposure."
+     ],
+     "why_it_matters_en": "Skipping unnecessary loyalty sign-ups at Auckland stores helps reduce your data breach exposure."
     },
     {
      "id": "0a0ac1fbef65",
-     "title_ko": "Cleaners mopped up soaked towels daily as foul-smelling sewer leak hit Nelson Hospital foyer",
+     "title_ko": "넬슨 병원 로비 하수 누수…최대 두 달 방치 주장",
      "summary_ko": [
-      "A staff member alleges the leak went unresolved for up to two months near a ven…"
+      "넬슨 병원 로비에서 악취가 나는 하수 누수가 발생해 청소 인력이 매일 수습했습니다.",
+      "병원 직원은 이 누수 문제가 최대 두 달 동안 해결되지 않았다고 주장했습니다.",
+      "공공 의료 시설의 노후화와 위생 관리 부실에 대한 우려가 제기되고 있습니다."
      ],
      "tags": [
-      "의료"
+      "의료",
+      "사회"
      ],
      "importance": 5,
      "sources": [
@@ -809,7 +1287,12 @@
      ],
      "original_title": "Cleaners mopped up soaked towels daily as foul-smelling sewer leak hit Nelson Hospital foyer",
      "published_at": "2026-12-16T04:16+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지방 공립병원의 시설 관리 문제로 직접적인 오클랜드 생활 영향은 적습니다.",
+     "figure": {
+      "v": "최대 2개월",
+      "l": "하수 누수 방치 기간",
+      "l_en": "Sewer leak duration"
+     },
      "tone": "negative",
      "axes": [
       1,
@@ -819,25 +1302,33 @@
      ],
      "pick": "새로운 전개",
      "pick_en": "New development",
-     "title_en": "Cleaners mopped up soaked towels daily as foul-smelling sewer leak hit Nelson Hospital foyer",
+     "title_en": "Nelson Hospital foyer hit by sewer leak allegedly unresolved for up to two months",
      "summary_en": [
-      "A staff member alleges the leak went unresolved for up to two months near a vending machine, though Health NZ says it only learned of it last week."
-     ]
+      "Cleaners mopped up soaked towels daily after a foul-smelling sewer leak hit Nelson Hospital foyer.",
+      "A staff member alleged the leak went unresolved for up to two months.",
+      "The incident highlights concerns over ageing public hospital infrastructure and hygiene."
+     ],
+     "why_it_matters_en": "This regional hospital maintenance issue has minimal direct impact on Auckland life."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Data breaches have prompted privacy warnings while hospital wait times and GP shortages strain healthcare."
   },
   "nz_education": {
    "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "NZQA 시스템 장애와 학사 관리 논란 속에 지역별 교육 인프라와 입학 기준 논의가 이어졌습니다.",
    "items": [
     {
      "id": "a0bd6eb692d2",
-     "title_ko": "Tech problems stop NZQA from using new $7m database",
+     "title_ko": "NZQA, 기술 결함으로 700만 달러 새 DB 가동 중단",
      "summary_ko": [
-      "Tech problems stop NZQA from using new $7m database"
+      "뉴질랜드 학력평가청(NZQA)이 기술적 문제로 새 데이터베이스를 쓰지 못하고 있습니다.",
+      "700만 달러를 들여 구축한 시스템이 결함으로 인해 가동이 중단된 상태입니다.",
+      "학력 인증과 자격 관리 업무에 차질이 빚어질 수 있다는 우려가 나옵니다."
      ],
-     "tags": [],
+     "tags": [
+      "교육",
+      "기술"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -847,7 +1338,12 @@
      ],
      "original_title": "Tech problems stop NZQA from using new $7m database",
      "published_at": "2026-12-14T19:59+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "NZQA 학력·자격 인증 시스템 장애 시 비자용 서류 처리가 지연될 수 있습니다.",
+     "figure": {
+      "v": "700만 달러",
+      "l": "NZQA DB 예산",
+      "l_en": "NZQA database cost"
+     },
      "radar": 1,
      "tone": "negative",
      "axes": [
@@ -858,16 +1354,25 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "Tech problems stop NZQA from using new $7m database"
+     "title_en": "Tech problems block NZQA from using new $7m database",
+     "summary_en": [
+      "Technical problems are preventing NZQA from using its newly built database.",
+      "The $7 million system cannot be operated as intended due to ongoing tech issues.",
+      "The setback raises concerns over potential disruptions to qualification and record management."
+     ],
+     "why_it_matters_en": "NZQA database disruptions could affect qualification verification needed for visa applications."
     },
     {
      "id": "71c1b1795efe",
-     "title_ko": "Polytech staff gave business students qualifications they didn't deserve",
+     "title_ko": "폴리테크닉 교직원, 경영학 학생에 부당 자격 수여",
      "summary_ko": [
-      "Polytech staff gave business students qualifications they didn't deserve"
+      "폴리테크닉 교직원이 경영학 학생들에게 부당한 자격을 수여한 사실이 드러났습니다.",
+      "학업 기준을 충족하지 못한 학생들에게 자격증이 발급된 것으로 나타났습니다.",
+      "직업교육 기관의 학사 관리 신뢰도와 자격 가치 하락에 대한 우려가 큽니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 6,
      "sources": [
@@ -882,7 +1387,7 @@
      ],
      "original_title": "Polytech staff gave business students qualifications they didn't deserve",
      "published_at": "2026-12-15T19:32+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "일부 대학의 자격 심사 논란은 졸업생 학위·자격에 대한 기업 신뢰도에 영향을 줍니다.",
      "radar": 2,
      "tone": "negative",
      "axes": [
@@ -893,16 +1398,25 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Polytech staff gave business students qualifications they didn't deserve"
+     "title_en": "Polytech staff awarded undeserved qualifications to business students",
+     "summary_en": [
+      "Polytech staff gave business students qualifications they did not deserve.",
+      "Certificates were reportedly issued to students who failed to meet academic requirements.",
+      "The revelation raises concerns about academic standards and employer trust in polytech credentials."
+     ],
+     "why_it_matters_en": "Qualification integrity issues can influence how employers view graduate credentials in the job market."
     },
     {
      "id": "6cfe5fce76c3",
-     "title_ko": "Selwyn mayor warns fast-track homes could be approved with no plan for schools",
+     "title_ko": "셀윈 시장, 학교 계획 없는 신속 주택 개발 경고",
      "summary_ko": [
-      "Selwyn mayor warns fast-track homes could be approved with no plan for schools"
+      "셀윈 시장이 학교 계획 없이 신속 주택 개발이 승인될 수 있다고 경고했습니다.",
+      "패스트트랙 제도로 주택만 빠르게 늘고 교육 인프라는 빠질 위험이 있다는 지적입니다.",
+      "인구가 급증하는 지역에서 향후 학교 부족 사태가 벌어질 수 있다는 전망입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "주거"
      ],
      "importance": 6,
      "sources": [
@@ -913,7 +1427,7 @@
      ],
      "original_title": "Selwyn mayor warns fast-track homes could be approved with no plan for schools",
      "published_at": "2026-12-14T21:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "남섬 셀윈 지역 개발 이슈로 오클랜드 유학생의 취업·비자와 직접 관련은 적습니다.",
      "tone": "negative",
      "axes": [
       2,
@@ -923,16 +1437,25 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Selwyn mayor warns fast-track homes could be approved with no plan for schools"
+     "title_en": "Selwyn mayor warns fast-track housing lacks school planning",
+     "summary_en": [
+      "Selwyn's mayor warned that fast-track housing developments could be approved without school plans.",
+      "Approving homes rapidly without matching educational infrastructure risks straining local services.",
+      "Rapidly growing areas could face school capacity shortages as new housing arrives."
+     ],
+     "why_it_matters_en": "This South Island planning issue has little direct impact on Auckland graduates or visas."
     },
     {
      "id": "f6a0ca604054",
-     "title_ko": "NZ Society of Gastroenterology calls for ethnicity to be priority for Waikato Uni med school",
+     "title_ko": "소화기학회, 와이카토대 의대 입학 민족 우선 촉구",
      "summary_ko": [
-      "NZ Society of Gastroenterology calls for ethnicity to be priority for Waikato U…"
+      "뉴질랜드 소화기학회가 와이카토대 의대 선발 시 민족 우선 고려를 촉구했습니다.",
+      "의과대학 입학 정책에서 특정 민족 배경을 우선시해야 한다는 주장이 나온 것입니다.",
+      "의대 입학 기준의 공정성과 의료 인력 다양성을 둘러싼 논쟁이 이어질 전망입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "의료"
      ],
      "importance": 5,
      "sources": [
@@ -943,7 +1466,7 @@
      ],
      "original_title": "NZ Society of Gastroenterology calls for ethnicity to be priority for Waikato Uni med school",
      "published_at": "2026-12-14T03:59+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "와이카토대 의대 입학 기준 관련 논의로 오클랜드대 졸업 예정자와는 거리가 있습니다.",
      "radar": 1,
      "tone": "neutral",
      "axes": [
@@ -954,16 +1477,25 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "NZ Society of Gastroenterology calls for ethnicity to be priority for Waikato Uni med school"
+     "title_en": "Gastroenterology group calls for ethnicity priority at Waikato medical school",
+     "summary_en": [
+      "The NZ Society of Gastroenterology called for ethnicity to be a priority at Waikato's medical school.",
+      "The proposal urges factoring ethnic background into admissions for the planned medical programme.",
+      "Debate over admission fairness and healthcare workforce diversity is expected to continue."
+     ],
+     "why_it_matters_en": "Admissions policy debates at Waikato medical school have little direct link to UoA graduates."
     },
     {
      "id": "71037dba4528",
-     "title_ko": "School building projects pop up over North Canterbury",
+     "title_ko": "노스 캔터베리 전역서 학교 신·증축 공사 잇따라",
      "summary_ko": [
-      "School building projects pop up over North Canterbury"
+      "노스 캔터베리 전역에서 학교 신축 및 증축 공사가 잇따라 진행되고 있습니다.",
+      "지역 내 교육 시설 확충을 위한 학교 건물 프로젝트가 늘어난 데 따른 것입니다.",
+      "향후 지역 학생 수용 여력이 개선되고 교육 환경이 확충될 것으로 보입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 5,
      "sources": [
@@ -974,7 +1506,7 @@
      ],
      "original_title": "School building projects pop up over North Canterbury",
      "published_at": "2026-12-16T09:02+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "캔터베리 지역 학교 시설 확충 소식으로 오클랜드 취업·비자 일정엔 영향이 없습니다.",
      "tone": "positive",
      "axes": [
       1,
@@ -984,16 +1516,25 @@
      ],
      "pick": "새로운 전개",
      "pick_en": "New development",
-     "title_en": "School building projects pop up over North Canterbury"
+     "title_en": "School construction projects expand across North Canterbury",
+     "summary_en": [
+      "School building projects are springing up across North Canterbury.",
+      "Construction activity has increased to expand educational facilities for the local community.",
+      "The upgrades are expected to boost classroom capacity and improve learning environments."
+     ],
+     "why_it_matters_en": "Regional school construction in Canterbury has no direct bearing on Auckland jobs or visas."
     },
     {
      "id": "3fe4040fa8c0",
-     "title_ko": "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debunks ideas of easy marks for Maori and Pasifika students",
+     "title_ko": "간호사노조, 마오리·태평양계 학생 학업 편견 반박",
      "summary_ko": [
-      "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debu…"
+      "간호사노조 대표가 마오리·태평양계 간호학생의 쉬운 학점 취득설을 반박했습니다.",
+      "해당 학생들도 다른 학생들과 똑같이 열심히 공부한다는 입장을 분명히 밝혔습니다.",
+      "소수 민족 간호학생에 대한 학업 편견을 해소하려는 논의가 이어질 전망입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "의료"
      ],
      "importance": 5,
      "sources": [
@@ -1004,7 +1545,7 @@
      ],
      "original_title": "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debunks ideas of easy marks for Maori and Pasifika students",
      "published_at": "2026-12-14T23:50+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "간호계 내 다양성과 학업 평가 공정성 논쟁으로 직접적인 비자·고용 영향은 작습니다.",
      "radar": 1,
      "tone": "neutral",
      "axes": [
@@ -1015,24 +1556,32 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "\"Maori and Pasifika nurses study just as hard\": Nurses Organisation leader debunks ideas of easy marks for Ma…"
+     "title_en": "Nurses leader rejects claims of easy marks for Maori and Pasifika students",
+     "summary_en": [
+      "A Nurses Organisation leader debunked ideas that Maori and Pasifika students get easy marks.",
+      "She stressed that Maori and Pasifika nursing students study just as hard as their peers.",
+      "The remarks aim to counter misconceptions around grading fairness in nursing education."
+     ],
+     "why_it_matters_en": "This debate over nursing school equity has minimal direct impact on visa or graduate job prospects."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "NZQA system failures and qualification concerns emerged alongside regional school builds and admission debates."
   },
   "nz_economy": {
    "label": "경제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "고물가와 환율 하락 속에 오클랜드 주택 거래가 줄고 소비자 신뢰 회복도 더딘 모습입니다.",
    "items": [
     {
      "id": "17ab3bdbece7",
-     "title_ko": "NZ dollar hits GFC-era lows. Experts are split on what the Reserve Bank should do",
+     "title_ko": "뉴질랜드 달러 금융위기 이후 최저…중앙은행 개입 논쟁",
      "summary_ko": [
-      "Debate rages over whether the bank should stage an intervention in the currency…"
+      "뉴질랜드 달러 가치가 글로벌 금융위기 수준으로 떨어지며 환율 불안이 커졌습니다.",
+      "중앙은행이 외환시장에 직접 개입해야 하는지를 두고 전문가 의견이 엇갈립니다.",
+      "환율 약세가 이어지면 수입 물가 상승과 중앙은행의 통화정책 부담이 커질 전망입니다."
      ],
      "tags": [
-      "주거",
-      "환율"
+      "환율",
+      "경제"
      ],
      "importance": 8,
      "sources": [
@@ -1043,7 +1592,7 @@
      ],
      "original_title": "NZ dollar hits GFC-era lows. Experts are split on what the Reserve Bank should do",
      "published_at": "2026-12-16T01:06+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "원화 대비 NZD 환율 변동은 학비·생활비 송금과 향후 연봉 가치에 영향을 줍니다.",
      "radar": 2,
      "tone": "negative",
      "axes": [
@@ -1054,18 +1603,26 @@
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
      "pick_en": "Directly affects you · Affects many people",
-     "title_en": "NZ dollar hits GFC-era lows. Experts are split on what the Reserve Bank should do",
+     "title_en": "NZ dollar hits GFC-era lows as experts split on Reserve Bank action",
      "summary_en": [
-      "Debate rages over whether the bank should stage an intervention in the currency market."
-     ]
+      "The New Zealand dollar has fallen to its lowest level since the global financial crisis.",
+      "Economists are divided on whether the Reserve Bank should intervene in the currency market.",
+      "Continued currency weakness risks pushing up import costs and complicating monetary policy."
+     ],
+     "why_it_matters_en": "A weaker NZ dollar affects overseas tuition transfers and the relative value of local salaries."
     },
     {
      "id": "af9e5dc54fe8",
-     "title_ko": "New Zealand house sales fall 19 per cent in November as Auckland homes take longer to sell",
+     "title_ko": "11월 전국 주택 거래 19% 급감…오클랜드 매각 지연",
      "summary_ko": [
-      "New Zealand house sales fall 19 per cent in November as Auckland homes take lon…"
+      "지난 11월 뉴질랜드 전체 주택 거래량이 1년 전보다 19% 감소했습니다.",
+      "특히 오클랜드 지역에서는 집이 팔리는 데 걸리는 기간이 더 길어진 것으로 나타났습니다.",
+      "매수 심리 위축 속에 당분간 주택 시장 관망세가 이어질 것으로 전망됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "주거"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -1091,7 +1648,12 @@
      ],
      "original_title": "New Zealand house sales fall 19 per cent in November as Auckland homes take longer to sell",
      "published_at": "2026-12-15T17:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 주택 시장 둔화는 향후 주거비나 렌트 협상 시 세입자에게 유리할 수 있습니다.",
+     "figure": {
+      "v": "19% 감소",
+      "l": "11월 전국 주택 거래",
+      "l_en": "Nov national home sales"
+     },
      "radar": 1,
      "tone": "negative",
      "axes": [
@@ -1102,16 +1664,25 @@
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
      "pick_en": "Directly affects you · Affects many people",
-     "title_en": "New Zealand house sales fall 19 per cent in November as Auckland homes take longer to sell"
+     "title_en": "NZ house sales drop 19% in November as Auckland homes take longer to sell",
+     "summary_en": [
+      "New Zealand house sales fell 19 per cent in November compared with a year earlier.",
+      "Properties in Auckland are taking longer to sell amid subdued buyer demand.",
+      "Market caution is expected to persist as buyers and sellers adjust to slower turnover."
+     ],
+     "why_it_matters_en": "A slower Auckland housing market can ease pressure when negotiating rent or future housing."
     },
     {
      "id": "1db1721d95d1",
-     "title_ko": "Mince, movies and the cost of living – The Economy of Everything looks back at the year in prices",
+     "title_ko": "소고기 다짐육 kg당 25달러·전기요금 9.4% 상승",
      "summary_ko": [
-      "The last episode of 2026 looks at the cost of living and where inflation's head…"
+      "올해 뉴질랜드에서는 식료품과 공공요금 등 전반적인 생활 물가가 크게 올랐습니다.",
+      "소고기 다짐육이 kg당 25달러에 달했고 전기요금 9.4%, 가스요금은 11% 올랐습니다.",
+      "글로벌 단백질 수요와 노후 전력망 비용 부담으로 생활비 압박이 계속될 전망입니다."
      ],
      "tags": [
-      "생활비"
+      "물가",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1122,7 +1693,12 @@
      ],
      "original_title": "Mince, movies and the cost of living – The Economy of Everything looks back at the year in prices",
      "published_at": "2026-12-16T04:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "식료품과 전기·가스 요금 급등으로 오클랜드 유학생의 월 생활비 부담이 커집니다.",
+     "figure": {
+      "v": "kg당 25달러",
+      "l": "소고기 다짐육 가격",
+      "l_en": "Beef mince price"
+     },
      "radar": 2,
      "tone": "neutral",
      "axes": [
@@ -1133,18 +1709,26 @@
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
      "pick_en": "Directly affects you · Affects many people",
-     "title_en": "Mince, movies and the cost of living – The Economy of Everything looks back at the year in prices",
+     "title_en": "Beef mince hits $25/kg and power bills jump 9.4% in high-cost year",
      "summary_en": [
-      "The last episode of 2026 looks at the cost of living and where inflation's headed in 2027."
-     ]
+      "Household essentials and utility bills surged across New Zealand over the past year.",
+      "Stats NZ figures put beef mince at $25/kg, with electricity up 9.4% and gas up 11%.",
+      "Strong meat export demand and ageing power line upgrades continue to squeeze living costs."
+     ],
+     "why_it_matters_en": "Rising grocery and utility prices directly increase monthly living expenses in Auckland."
     },
     {
      "id": "546dd671477c",
-     "title_ko": "'Real household staples are going up': Infometrics-Foodstuffs Index shows slower grocery price increase",
+     "title_ko": "식료품 물가 상승 둔화에도 실질 필수품은 인상",
      "summary_ko": [
-      "'Real household staples are going up': Infometrics-Foodstuffs Index shows slowe…"
+      "인포메트릭스·푸드스터프 지수상 식료품 물가 상승 속도가 다소 둔화했습니다.",
+      "다만 전체 상승세 완화와 달리 가계가 자주 사는 실질 필수품 가격은 올랐습니다.",
+      "장바구니 체감 물가 부담은 당분간 쉽게 줄어들지 않을 것으로 보입니다."
      ],
-     "tags": [],
+     "tags": [
+      "물가",
+      "경제"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -1154,7 +1738,7 @@
      ],
      "original_title": "'Real household staples are going up': Infometrics-Foodstuffs Index shows slower grocery price increase",
      "published_at": "2026-12-13T18:44+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "필수 식료품 가격은 여전히 올라 오클랜드 장바구니 물가 부담이 이어질 전망입니다.",
      "tone": "positive",
      "axes": [
       3,
@@ -1164,15 +1748,26 @@
      ],
      "pick": "내 생활과 직결 · 많은 사람에게 영향",
      "pick_en": "Directly affects you · Affects many people",
-     "title_en": "'Real household staples are going up': Infometrics-Foodstuffs Index shows slower grocery price increase"
+     "title_en": "Household staples still rising despite slower overall grocery inflation",
+     "summary_en": [
+      "Overall grocery price inflation has slowed according to the Infometrics-Foodstuffs Index.",
+      "However, prices for essential everyday household staples have continued to climb.",
+      "Shoppers are unlikely to feel immediate relief at the supermarket checkout."
+     ],
+     "why_it_matters_en": "Higher prices on daily staples keep grocery budgeting tight for students in Auckland."
     },
     {
      "id": "9ce46dd0f8a4",
-     "title_ko": "Consumer confidence picks up slightly heading into Christmas",
+     "title_ko": "성탄절 앞둔 소비자신뢰지수 소폭 반등…고용은 약세",
      "summary_ko": [
-      "The Westpac McDermott Miller Consumer Confidence Index rose to 91.4 in the Dece…"
+      "연말을 앞두고 뉴질랜드 소비자신뢰지수가 소폭 반등했으나 여전히 비관론이 우세합니다.",
+      "4분기 지수는 1.9포인트 오른 91.4를 기록했고 오클랜드는 97.1로 가장 높았습니다.",
+      "임금 상승 둔화와 고용 약세, 내년 기준금리 인상 전망이 소비를 압박할 수 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "고용"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1186,7 +1781,12 @@
      ],
      "original_title": "Consumer confidence picks up slightly heading into Christmas",
      "published_at": "2026-12-16T03:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 심리는 상대적으로 양호하나 고용 시장 약세는 졸업 후 취업에 유의할 점입니다.",
+     "figure": {
+      "v": "91.4",
+      "l": "4분기 소비자신뢰지수",
+      "l_en": "Q4 consumer confidence"
+     },
      "radar": 1,
      "tone": "neutral",
      "axes": [
@@ -1197,18 +1797,26 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "Consumer confidence picks up slightly heading into Christmas",
+     "title_en": "Consumer confidence ticks up to 91.4 before Christmas amid soft jobs market",
      "summary_en": [
-      "The Westpac McDermott Miller Consumer Confidence Index rose to 91.4 in the December quarter, but a reading below 100 means pessimists still outnumber optimists."
-     ]
+      "Consumer confidence rose modestly ahead of Christmas, though pessimists still outnumber optimists.",
+      "The Westpac McDermott Miller index climbed 1.9 points to 91.4, with Auckland leading at 97.1.",
+      "Weak wage growth, a soft labour market, and expected OCR hikes next year still weigh on spending."
+     ],
+     "why_it_matters_en": "Auckland sentiment is firmer than elsewhere, but a soft labour market affects graduate job hunting."
     },
     {
      "id": "5a46ae73464a",
-     "title_ko": "Consumer spending in first 14 days of December up on last year - Paymark",
+     "title_ko": "12월 초 카드 지출 0.5% 증가…오클랜드는 1% 감소",
      "summary_ko": [
-      "The extra spending is primarily among food and grocery merchants."
+      "12월 첫 2주간 뉴질랜드 카드 지출이 14억 9천만 달러로 전년보다 0.5% 늘었습니다.",
+      "식료품 지출 증가가 전체를 이끌었으나 오클랜드·노스랜드 소비는 약 1% 감소했습니다.",
+      "필수 식품 외 일반 소매 소비가 부진해 연말 내수 경기 회복은 제한적일 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "물가"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1218,7 +1826,12 @@
      ],
      "original_title": "Consumer spending in first 14 days of December up on last year - Paymark",
      "published_at": "2026-12-16T02:58+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역 소비 감소세는 연말 소매·서비스업 단기 일자리에도 영향을 줍니다.",
+     "figure": {
+      "v": "14.9억 달러",
+      "l": "12월 초 카드 지출",
+      "l_en": "Early Dec card spend"
+     },
      "tone": "positive",
      "axes": [
       2,
@@ -1228,18 +1841,26 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "Consumer spending in first 14 days of December up on last year - Paymark",
+     "title_en": "Early December card spending inches up 0.5%, though Auckland dips 1%",
      "summary_en": [
-      "The extra spending is primarily among food and grocery merchants."
-     ]
+      "Paymark card spending reached $1.49 billion in the first 14 days of December, up 0.5% on last year.",
+      "Higher food and grocery spending drove the gain, while Auckland and Northland fell around 1%.",
+      "Subdued spending outside essentials signals limited momentum in broader retail demand."
+     ],
+     "why_it_matters_en": "Softer retail spending in Auckland can tighten casual or service-sector hiring over summer."
     },
     {
      "id": "00eaa6199fa0",
-     "title_ko": "Canterbury continues hot streak, leading regional economic growth",
+     "title_ko": "캔터베리, 3분기에도 뉴질랜드 지역 경제 성장 선도",
      "summary_ko": [
-      "Canterbury was still the place to be in the third quarter of this year, ASB's l…"
+      "캔터베리 지역이 올해 3분기에도 뉴질랜드 내 지역 경제 성장을 선도했습니다.",
+      "ASB 지역경제 보고서에서 캔터베리가 가장 활발한 성장세를 이어간 것으로 평가됐습니다.",
+      "오클랜드 외 지방 거점의 경기 호조가 이어지며 지역 간 성장 격차가 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "고용"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1257,7 +1878,7 @@
      ],
      "original_title": "Canterbury continues hot streak, leading regional economic growth",
      "published_at": "2026-12-16T00:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "캔터베리 경기가 호조여서 졸업 후 취업 시 크라이스트처치 등 남섬도 고려할 만합니다.",
      "radar": 2,
      "tone": "neutral",
      "axes": [
@@ -1268,27 +1889,32 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "Canterbury continues hot streak, leading regional economic growth",
+     "title_en": "Canterbury extends streak as New Zealand's top regional economy in Q3",
      "summary_en": [
-      "Canterbury was still the place to be in the third quarter of this year, ASB's latest economic scoreboard shows, but Northland, Bay of Plenty and Auckland all recorded im…"
-     ]
+      "Canterbury continued to lead New Zealand's regional economic growth in the third quarter.",
+      "ASB's latest regional report ranked Canterbury as the top performer for economic momentum.",
+      "Strong South Island growth highlights widening regional differences outside Auckland."
+     ],
+     "why_it_matters_en": "Canterbury's strong economy makes Christchurch an attractive alternative for post-study jobs."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "High living costs and a weak kiwi dollar persist as Auckland home sales fall and consumer confidence stays subdued."
   },
   "nz_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "성탄절 전 연정 구성을 위한 4당 협상이 이어지는 가운데 산업안전법 폐지 공약도 재확인됐습니다.",
    "items": [
     {
      "id": "53f587318302",
-     "title_ko": "Winston Peters stands by commitment to repeal new health and safety at work law",
+     "title_ko": "윈스턴 피터스, 새 산업안전보건법 폐지 공약 재확인",
      "summary_ko": [
-      "Manslaughter charges have been laid against one individual over the 2010 Pike R…"
+      "윈스턴 피터스 대표가 새 산업안전보건법 폐지 공약을 유지하겠다고 밝혔습니다.",
+      "2010년 파이크 리버 탄광 참사 관련해 1명에게 과실치사 혐의가 적용된 가운데 나왔습니다.",
+      "연정 협상과 맞물려 새 정부의 노동 안전 규제 완화 여부를 둘러싼 공방이 예상됩니다."
      ],
      "tags": [
-      "의료",
-      "치안"
+      "정치",
+      "고용"
      ],
      "importance": 6,
      "sources": [
@@ -1303,7 +1929,7 @@
      ],
      "original_title": "Winston Peters stands by commitment to repeal new health and safety at work law",
      "published_at": "2026-12-16T04:46+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "새 정부 산업안전법 개편은 졸업 후 뉴질랜드 직장 내 근로·안전 환경에 영향을 줍니다.",
      "radar": 2,
      "tone": "neutral",
      "axes": [
@@ -1314,18 +1940,26 @@
      ],
      "pick": "많은 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects many people · New development",
-     "title_en": "Winston Peters stands by commitment to repeal new health and safety at work law",
+     "title_en": "Winston Peters stands by pledge to repeal new workplace health and safety law",
      "summary_en": [
-      "Manslaughter charges have been laid against one individual over the 2010 Pike River Mine disaster."
-     ]
+      "NZ First leader Winston Peters reaffirmed his commitment to repeal the new workplace safety law.",
+      "His stance follows manslaughter charges laid against an individual over the 2010 Pike River disaster.",
+      "Debate over workplace safety deregulation is set to continue alongside ongoing coalition talks."
+     ],
+     "why_it_matters_en": "Changes to workplace health and safety rules could reshape future work environments in NZ."
     },
     {
      "id": "b0449ad5064d",
-     "title_ko": "'No, we haven't': Opportunity yet to talk to NZ First in coalition talks",
+     "title_ko": "오퍼튜니티당, 연정 협상서 뉴질랜드퍼스트당과 미접촉",
      "summary_ko": [
-      "The Opportunity leader says her party has focused on finding common ground with…"
+      "오퍼튜니티당이 국민당·액트당과 접촉했지만 뉴질랜드퍼스트당과는 아직 대화하지 않았습니다.",
+      "크리스토퍼 럭슨 총리 대행은 4당 연립 구성을 위해 각 당과 개별 협상을 진행 중입니다.",
+      "성탄절 전 연정 타결을 목표로 막판 조율이 이어지며 새 정부 출범 일정이 주목됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "이민"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1343,7 +1977,7 @@
      ],
      "original_title": "'No, we haven't': Opportunity yet to talk to NZ First in coalition talks",
      "published_at": "2026-12-16T13:20+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "4당 연정 구성과 각 정당의 협상 결과에 따라 새 정부의 이민·비자 정책이 정해집니다.",
      "radar": 2,
      "tone": "neutral",
      "axes": [
@@ -1354,25 +1988,33 @@
      ],
      "pick": "많은 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects many people · New development",
-     "title_en": "'No, we haven't': Opportunity yet to talk to NZ First in coalition talks",
+     "title_en": "Opportunity Party yet to meet NZ First as four-party coalition talks continue",
      "summary_en": [
-      "The Opportunity leader says her party has focused on finding common ground with National first, and the leaders of all four parties have yet to sit in the same room."
-     ]
+      "Opportunity Party leader Qiulae Wong has spoken with National and ACT, but not yet with NZ First.",
+      "Caretaker PM Christopher Luxon is holding separate talks with each party to form a coalition.",
+      "Leaders face pressure to meet together and finalize an agreement before Christmas."
+     ],
+     "why_it_matters_en": "The final four-party coalition deal will shape the incoming government's immigration and visa policies."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Four-party coalition talks continue ahead of Christmas while NZ First reiterates its pledge to repeal safety laws."
   },
   "akl_safety": {
    "label": "치안",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 도심·고속도로 화재로 교통 차질과 도심 폭행 수사가 이어졌다.",
    "items": [
     {
      "id": "4c190e2873b9",
-     "title_ko": "Delays after fire near Auckland motorway off-ramp",
+     "title_ko": "오클랜드 고속도로 출구 인근 화재로 교통 지연",
      "summary_ko": [
-      "A busy off-ramp was briefly closed while firefighters put out the fire."
+      "오클랜드 고속도로 출구 램프 인근에서 화재가 발생해 교통 지연이 빚어졌다.",
+      "소방관들이 화재를 진압하는 동안 혼잡한 출구 램프가 일시 폐쇄됐다.",
+      "진화 작업에 따른 도로 통제로 일대 통행 차량들이 불편을 겪었다."
      ],
-     "tags": [],
+     "tags": [
+      "교통",
+      "사건사고"
+     ],
      "importance": 4,
      "sources": [
       {
@@ -1386,7 +2028,7 @@
      ],
      "original_title": "Delays after fire near Auckland motorway off-ramp",
      "published_at": "2026-12-16T07:42+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 고속도로 이용 시 돌발 교통 통제에 유의할 필요가 있다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1398,17 +2040,23 @@
      "pick_en": "New development",
      "title_en": "Delays after fire near Auckland motorway off-ramp",
      "summary_en": [
-      "A busy off-ramp was briefly closed while firefighters put out the fire."
-     ]
+      "A fire near an Auckland motorway off-ramp caused traffic delays.",
+      "A busy off-ramp was briefly closed while firefighters put out the blaze.",
+      "Drivers faced travel disruption due to the temporary road closure."
+     ],
+     "why_it_matters_en": "Commuters using Auckland motorways should watch for sudden traffic closures."
     },
     {
      "id": "9d4af6a8f7c8",
-     "title_ko": "Man sought after central Auckland assault",
+     "title_ko": "오클랜드 도심 폭행 사건 용의자 경찰 공개 수배",
      "summary_ko": [
-      "Police are asking for help to identify a man after an assault on Galway St left…"
+      "오클랜드 도심 갈웨이 스트리트에서 폭행 사건이 발생해 경찰이 수사에 나섰다.",
+      "경찰은 사건과 관련된 남성 용의자의 신원을 확인하기 위해 시민 제보를 요청했다.",
+      "공개 제보 요청을 통해 용의자 신원 파악과 사건 경위 조사가 이어질 전망이다."
      ],
      "tags": [
-      "치안"
+      "치안",
+      "사건사고"
      ],
      "importance": 4,
      "sources": [
@@ -1427,7 +2075,7 @@
      ],
      "original_title": "Man sought after central Auckland assault",
      "published_at": "2026-12-16T06:39+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 도심 유동 인구가 많은 거리를 지날 때 치안에 주의해야 한다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1439,16 +2087,25 @@
      "pick_en": "New development",
      "title_en": "Man sought after central Auckland assault",
      "summary_en": [
-      "Police are asking for help to identify a man after an assault on Galway St left a person with moderate injuries."
-     ]
+      "Police launched an investigation after an assault on Galway St in central Auckland.",
+      "Officers are asking the public for help to identify a male suspect.",
+      "The appeal aims to track down the suspect and advance the investigation."
+     ],
+     "why_it_matters_en": "Stay alert around busy streets in central Auckland, especially at night."
     },
     {
      "id": "9c3f20df090b",
-     "title_ko": "Fire at AUT building sees buses diverted",
+     "title_ko": "AUT 건물 화재로 일대 시내버스 우회 운행",
      "summary_ko": [
-      "Fire at AUT building sees buses diverted"
+      "오클랜드공과대학(AUT) 건물에서 화재가 발생해 주변 버스 노선이 우회했다.",
+      "건물 내 화재 여파로 인근 도로를 지나는 대중교통 운행에 차질이 빚어졌다.",
+      "도심 대학가 일대 통행과 버스 이용객들의 이동 불편이 이어졌다."
      ],
-     "tags": [],
+     "tags": [
+      "교통",
+      "사건사고",
+      "교육"
+     ],
      "importance": 4,
      "sources": [
       {
@@ -1458,7 +2115,7 @@
      ],
      "original_title": "Fire at AUT building sees buses diverted",
      "published_at": "2026-12-14T21:04+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "UoA 인접 AUT 일대 화재로 도심 통학 버스 노선 변동에 유의해야 한다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1468,24 +2125,33 @@
      ],
      "pick": "새로운 전개",
      "pick_en": "New development",
-     "title_en": "Fire at AUT building sees buses diverted"
+     "title_en": "Fire at AUT building forces bus diversions",
+     "summary_en": [
+      "A fire at an AUT building in Auckland forced nearby bus routes to divert.",
+      "Public transport services passing the area faced disruption during the incident.",
+      "Commuters and students in the central university precinct experienced travel delays."
+     ],
+     "why_it_matters_en": "Check for city bus route changes near UoA when incidents hit neighbouring AUT."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Fires disrupted Auckland traffic and buses, while police seek a central assault suspect."
   },
   "akl_local": {
    "label": "동네",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "웨인 브라운 시장의 폭언 사과와 사퇴 논란 속에 지방세 논쟁도 일었다.",
    "items": [
     {
      "id": "3efca57e8ce3",
-     "title_ko": "Auckland Mayor apologises after journalist says he threatened to kill her",
+     "title_ko": "오클랜드 시장, 기자에 살해 위협·폭언 논란 사과",
      "summary_ko": [
-      "\"You can f*** off, you American c********r.",
-      "You call me an idiot?",
-      "You're an idiot woman,\" he allegedly told journalist Anna Fifield."
+      "웨인 브라운 오클랜드 시장이 기자에게 폭언과 살해 위협을 했다는 의혹으로 사과했다.",
+      "브라운 시장은 행사장에서 자신의 방중 발언을 비판한 애나 피필드 기자와 언쟁을 벌였다.",
+      "이메일 사과에도 시장의 거취와 사퇴 필요성을 둘러싼 지역 내 논란이 이어지고 있다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1519,7 +2185,7 @@
      ],
      "original_title": "Auckland Mayor apologises after journalist says he threatened to kill her",
      "published_at": "2026-12-16T11:13+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 시정 리더십 논란이 지역 행정과 정책 추진에 영향을 줄 수 있다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1529,20 +2195,27 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Auckland Mayor apologises after journalist says he threatened to kill her",
+     "title_en": "Auckland Mayor apologises over alleged threat to journalist",
      "summary_en": [
-      "\"You can f*** off, you American c********r.",
-      "You call me an idiot?",
-      "You're an idiot woman,\" he allegedly told journalist Anna Fifield."
-     ]
+      "Auckland Mayor Wayne Brown apologised after journalist Anna Fifield accused him of insults and a death threat.",
+      "The dispute occurred at an Auckland function after Fifield brought up her criticism of his China trip remarks.",
+      "Despite his email apology, debate continues over whether Brown should step down."
+     ],
+     "why_it_matters_en": "Leadership turmoil at City Hall could affect local governance and policy direction."
     },
     {
      "id": "6c6e6fb0c956",
-     "title_ko": "Mayor: Rates cap doesn’t add up",
+     "title_ko": "오클랜드 시장 “재산세 상한제, 계산 맞지 않아”",
      "summary_ko": [
-      "Mayor: Rates cap doesn’t add up"
+      "오클랜드 시장이 지방세(레이츠) 상한제 방안에 대해 회의적인 입장을 밝혔다.",
+      "시장은 제안된 지방세 상한제가 재정 계산상 타당하지 않다고 지적했다.",
+      "지방세 상한제를 둘러싼 시 재정 운용과 정책 방향에 관심이 모인다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제",
+      "주거"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1552,7 +2225,7 @@
      ],
      "original_title": "Mayor: Rates cap doesn’t add up",
      "published_at": "2026-12-15T18:37+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지방세 정책 논쟁은 향후 주거비와 렌트비 부담에 연결될 수 있다.",
      "tone": "negative",
      "axes": [
       2,
@@ -1562,15 +2235,27 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Mayor: Rates cap doesn’t add up"
+     "title_en": "Auckland Mayor says proposed rates cap does not add up",
+     "summary_en": [
+      "Auckland's mayor expressed scepticism over a proposed cap on local rates.",
+      "He argued that the numbers behind the rates cap proposal do not stack up.",
+      "Debate over local government funding and council budgets is drawing attention."
+     ],
+     "why_it_matters_en": "Council rates policies can eventually influence housing and rental costs in Auckland."
     },
     {
      "id": "05989cc7ad72",
-     "title_ko": "Vessev VS-12: 42-seat electric ferry wins Fullers, Aussie buyers",
+     "title_ko": "오클랜드 전기 페리 제조사, 42인승 모델 수주 확보",
      "summary_ko": [
-      "Auckland e-boat maker also finds customers across the Tasman for its larger ves…"
+      "오클랜드 전기 선박 제조사 베세브가 42인승 전기 페리 VS-12 수주에 성공했다.",
+      "현지 페리 운영사 풀러스와 호주 구매자들이 대형 전기 선박 구매에 나섰다.",
+      "오클랜드 친환경 해양 기술 기업의 국내외 시장 판로 확대가 기대된다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "교통",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1584,7 +2269,12 @@
      ],
      "original_title": "Vessev VS-12: 42-seat electric ferry wins Fullers, Aussie buyers",
      "published_at": "2026-12-16T01:39+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 친환경 기술 기업의 수출 확대는 현지 공학·기술 취업에 긍정적이다.",
+     "figure": {
+      "v": "42인승",
+      "l": "전기 페리 정원",
+      "l_en": "Electric ferry capacity"
+     },
      "tone": "positive",
      "axes": [
       1,
@@ -1594,18 +2284,27 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Vessev VS-12: 42-seat electric ferry wins Fullers, Aussie buyers",
+     "title_en": "Auckland maker's 42-seat electric ferry wins Fullers, Aussie buyers",
      "summary_en": [
-      "Auckland e-boat maker also finds customers across the Tasman for its larger vessel."
-     ]
+      "Auckland e-boat maker Vessev secured orders for its 42-seat VS-12 electric ferry.",
+      "Local operator Fullers and buyers in Australia are purchasing the larger vessel.",
+      "The deals expand domestic and trans-Tasman demand for Auckland's clean marine tech."
+     ],
+     "why_it_matters_en": "Growth in Auckland clean-tech firms supports local engineering and tech job prospects."
     },
     {
      "id": "674a16bea7a4",
-     "title_ko": "The Huddle: Does Wayne Brown need to go?",
+     "title_ko": "오클랜드 시장 거취 논란…“사퇴해야 하나” 갑론을박",
      "summary_ko": [
-      "The Huddle: Does Wayne Brown need to go?"
+      "웨인 브라운 오클랜드 시장의 사퇴 필요성을 놓고 언론과 지역사회 논의가 벌어졌다.",
+      "이번 논쟁은 시장이 기자에게 폭언과 살해 위협을 가했다는 의혹과 사과 뒤에 불거졌다.",
+      "시정 최고 책임자의 리더십과 자질에 대한 비판적 여론이 이어지고 있다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "사회",
+      "방송"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1615,7 +2314,7 @@
      ],
      "original_title": "The Huddle: Does Wayne Brown need to go?",
      "published_at": "2026-12-16T00:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 시장 거취 논의는 향후 시의회 정책과 도시 운영에 영향을 준다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1625,23 +2324,33 @@
      ],
      "pick": "여러 사람에게 영향",
      "pick_en": "Affects a fair number of people",
-     "title_en": "The Huddle: Does Wayne Brown need to go?"
+     "title_en": "Panel debates whether Auckland Mayor Wayne Brown should go",
+     "summary_en": [
+      "Media commentators debated whether Auckland Mayor Wayne Brown needs to resign.",
+      "The discussion followed his apology over alleged insults and a threat to a journalist.",
+      "Criticism over the mayor's conduct and leadership continues across the city."
+     ],
+     "why_it_matters_en": "Ongoing debate over the mayor's future could shape Auckland Council stability."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland Mayor Wayne Brown faces resignation calls after an apology, alongside a rates cap row."
   },
   "akl_life": {
    "label": "생활",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "성탄 공항 혼잡과 청소년 노숙 우려 속에 홀터는 97억 달러 가치를 달성했다.",
    "items": [
     {
      "id": "6d6cba2c8d4e",
-     "title_ko": "Coming home for Christmas: Auckland Airport is about to have its busiest day",
+     "title_ko": "성탄 연휴 앞두고 오클랜드 공항 ‘연중 최대 혼잡’ 예고",
      "summary_ko": [
-      "Airports are preparing for a holiday surge, with airlines adding flights.",
-      "But there are some things passengers can do to make getting away easier."
+      "크리스마스 연휴를 앞두고 오클랜드 공항이 연중 가장 혼잡한 날을 맞을 전망이다.",
+      "성수기 여객 급증에 맞춰 항공사들은 항공편을 늘리고 공항은 운영 대비에 나섰다.",
+      "승객들은 원활한 여행을 위해 안내된 수칙을 미리 확인하고 대비하는 것이 좋다."
      ],
-     "tags": [],
+     "tags": [
+      "교통",
+      "사회"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1655,7 +2364,7 @@
      ],
      "original_title": "Coming home for Christmas: Auckland Airport is about to have its busiest day",
      "published_at": "2026-12-16T02:42+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "연말 귀국이나 국내 이동 시 공항 혼잡에 대비해 일찍 출발해야 한다.",
      "tone": "neutral",
      "axes": [
       2,
@@ -1665,19 +2374,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Coming home for Christmas: Auckland Airport is about to have its busiest day",
+     "title_en": "Auckland Airport prepares for busiest day ahead of Christmas",
      "summary_en": [
-      "Airports are preparing for a holiday surge, with airlines adding flights.",
-      "But there are some things passengers can do to make getting away easier."
-     ]
+      "Auckland Airport is about to face its busiest travel day ahead of the Christmas break.",
+      "Airlines are adding flights and airports are preparing for the holiday passenger surge.",
+      "Travellers are advised to follow preparation tips to make their trips smoother."
+     ],
+     "why_it_matters_en": "Allow extra time at Auckland Airport if flying home or travelling over the holidays."
     },
     {
      "id": "3e4b9db3ca89",
-     "title_ko": "Growing number of rangatahi living on Auckland's streets",
+     "title_ko": "오클랜드 거리 노숙 청소년·아동 증가세 우려",
      "summary_ko": [
-      "Research by the Coalition to End Women's homelessness shows children and young…"
+      "오클랜드 거리에서 생활하는 청소년과 10세 안팎의 어린 아동까지 늘고 있다.",
+      "청년 주거 지원 단체는 오클랜드 시의회와 협력해 마누레와 등에서 실태 파악에 나섰다.",
+      "정확한 노숙 규모 통계 확보와 지원 확대를 위한 예산 확충 요구가 커지고 있다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "주거"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1687,7 +2403,12 @@
      ],
      "original_title": "Growing number of rangatahi living on Auckland's streets",
      "published_at": "2026-12-16T04:21+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 내 주거 불안과 청소년 복지 안전망 실태를 살펴볼 수 있다.",
+     "figure": {
+      "v": "10세",
+      "l": "거리 노숙 최연소",
+      "l_en": "Youngest on streets"
+     },
      "tone": "negative",
      "axes": [
       1,
@@ -1697,18 +2418,27 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Growing number of rangatahi living on Auckland's streets",
+     "title_en": "Growing number of young people living on Auckland streets",
      "summary_en": [
-      "Research by the Coalition to End Women's homelessness shows children and young people experiencing homelessness face significantly higher rates of harm."
-     ]
+      "Outreach workers say children as young as 10 are among youth living on Auckland's streets.",
+      "A youth housing trust is working with Auckland Council in areas like Manurewa to gather data.",
+      "Advocates are calling for better funding to measure and tackle youth homelessness."
+     ],
+     "why_it_matters_en": "Highlights housing insecurity and social support challenges across Auckland."
     },
     {
      "id": "097dda6f037b",
-     "title_ko": "Kiwi agritech company Halter valued at $9.7b after raising $470m",
+     "title_ko": "오클랜드 농업기술 기업 홀터, 기업가치 97억 달러 돌파",
      "summary_ko": [
-      "The Auckland-based company has now sold more than 2.5 million of its solar-powe…"
+      "오클랜드 기반 농업기술 기업 홀터가 4억 7천만 달러를 조달해 가치 97억 달러를 기록했다.",
+      "태양광 스마트 목걸이 250만 개 이상을 판매하며 연초 대비 기업가치가 두 배 이상 뛰었다.",
+      "회사는 조달 자금으로 뉴질랜드와 해외에서 신규 인력 채용과 기술 개발을 확대할 계획이다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "고용",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1722,7 +2452,12 @@
      ],
      "original_title": "Kiwi agritech company Halter valued at $9.7b after raising $470m",
      "published_at": "2026-12-15T17:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 본사 테크 유니콘의 채용 확대는 졸업 후 현지 취업에 호재다.",
+     "figure": {
+      "v": "97억 달러",
+      "l": "홀터 기업가치",
+      "l_en": "Halter valuation"
+     },
      "tone": "positive",
      "axes": [
       1,
@@ -1732,25 +2467,34 @@
      ],
      "pick": "새로 나온 발표·결정 · 여러 사람에게 영향",
      "pick_en": "New announcement or decision · Affects a fair number of people",
-     "title_en": "Kiwi agritech company Halter valued at $9.7b after raising $470m",
+     "title_en": "Auckland agritech Halter reaches $9.7b valuation after $470m raise",
      "summary_en": [
-      "The Auckland-based company has now sold more than 2.5 million of its solar-powered cattle collars worldwide, with more than a million sold here in New Zealand."
-     ]
+      "Auckland-based agritech firm Halter raised $470m, lifting its valuation to $9.7b.",
+      "Having sold over 2.5m solar cattle collars, its value has more than doubled this year.",
+      "The funding will support new product development and hiring in New Zealand and overseas."
+     ],
+     "why_it_matters_en": "Hiring expansion at a major Auckland tech firm is positive for post-study job hunting."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland Airport braces for peak holiday crowds and youth homelessness grows, while Halter hits $9.7b."
   },
   "akl_property": {
    "label": "부동산",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 집값이 역대 최고치를 기록한 가운데 시스케이프 타워 매각은 보류됐다.",
    "items": [
     {
      "id": "236bd81e870d",
-     "title_ko": "Auckland house price hits new record in October, driven by high-end sales",
+     "title_ko": "오클랜드 10월 주택 가격, 고가 매물 영향으로 역대 최고치",
      "summary_ko": [
-      "Auckland house price hits new record in October, driven by high-end sales"
+      "지난 10월 오클랜드 주택 가격이 고가 주택 거래 증가에 힘입어 최고치를 경신했다.",
+      "고가 주택 매매가 전체 가격 기록 경신을 이끈 것으로 나타났다.",
+      "오클랜드 주택 가격 상승세는 향후 주거 비용과 내 집 마련 부담으로 이어질 수 있다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "주거",
+      "경제"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1760,7 +2504,7 @@
      ],
      "original_title": "Auckland house price hits new record in October, driven by high-end sales",
      "published_at": "2026-12-15T03:33+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 집값 최고치 경신은 향후 정착 및 내 집 마련 비용에 영향을 준다.",
      "radar": 1,
      "tone": "neutral",
      "axes": [
@@ -1771,15 +2515,26 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Auckland house price hits new record in October, driven by high-end sales"
+     "title_en": "High-end sales push Auckland house price to October record",
+     "summary_en": [
+      "Auckland house prices reached a new record in October, driven by high-end sales.",
+      "Transactions in the upper tier of the market pushed overall price figures higher.",
+      "Rising property prices add pressure to long-term housing affordability in the city."
+     ],
+     "why_it_matters_en": "Record Auckland house prices affect long-term living and home-buying costs after graduation."
     },
     {
      "id": "b4bb6b15dd67",
-     "title_ko": "Seascape tower sale still conditional until January 2027",
+     "title_ko": "오클랜드 시스케이프 타워 매각, 2027년 1월까지 조건부 유지",
      "summary_ko": [
-      "The deal remains subject to due diligence until the end of January when buyer m…"
+      "오클랜드 시스케이프 타워 매각 계약이 2027년 1월까지 조건부 상태로 유지된다.",
+      "매수자의 실사 절차가 끝나는 1월 말까지 거래 조건 충족 여부가 검토될 예정이다.",
+      "실사 결과와 매수자 결정에 따라 대형 빌딩 매각의 최종 성사 여부가 가려진다."
      ],
-     "tags": [],
+     "tags": [
+      "부동산",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1797,7 +2552,7 @@
      ],
      "original_title": "Seascape tower sale still conditional until January 2027",
      "published_at": "2026-12-16T01:39+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 도심 대형 부동산 거래 동향은 도심 상권과 주거 환경과 맞닿아 있다.",
      "tone": "neutral",
      "axes": [
       1,
@@ -1807,25 +2562,33 @@
      ],
      "pick": "여러 사람에게 영향 · 새로운 전개",
      "pick_en": "Affects a fair number of people · New development",
-     "title_en": "Seascape tower sale still conditional until January 2027",
+     "title_en": "Auckland Seascape tower sale remains conditional until January 2027",
      "summary_en": [
-      "The deal remains subject to due diligence until the end of January when buyer may emerge."
-     ]
+      "The sale of Auckland's Seascape tower stays conditional until January 2027.",
+      "The deal remains subject to due diligence until the end of January.",
+      "Final completion of the major CBD property deal hinges on the buyer's review."
+     ],
+     "why_it_matters_en": "Major CBD tower deals reflect investor confidence and Auckland's inner-city development."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland house prices hit a record high as the Seascape tower sale stays conditional until 2027."
   },
   "akl_health": {
    "label": "의료",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 3천만 달러 의료센터 개원 계획과 함께 돌봄 부실 질타가 나왔다.",
    "items": [
     {
      "id": "13dcde48427d",
-     "title_ko": "Canopy Healthcare to Open $30m Auckland Medical Centre",
+     "title_ko": "캐노피 헬스케어, 오클랜드에 3천만 달러 의료센터 개원",
      "summary_ko": [
-      "Canopy Healthcare to Open $30m Auckland Medical Centre"
+      "캐노피 헬스케어가 오클랜드에 3천만 달러 규모의 의료센터를 열 계획이다.",
+      "대규모 자금을 투입한 신규 의료시설 개설이 오클랜드에서 추진되고 있다.",
+      "새로운 의료센터 개원은 오클랜드 내 의료 접근성과 인프라 확충에 보탬이 된다."
      ],
-     "tags": [],
+     "tags": [
+      "의료",
+      "경제"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1835,7 +2598,12 @@
      ],
      "original_title": "Canopy Healthcare to Open $30m Auckland Medical Centre",
      "published_at": "2026-12-16T09:25+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 의료 인프라 확충은 생활 편의와 보건 분야 취업 여건에 관련된다.",
+     "figure": {
+      "v": "3천만 달러",
+      "l": "의료센터 투자 규모",
+      "l_en": "Centre investment"
+     },
      "tone": "positive",
      "axes": [
       2,
@@ -1845,16 +2613,25 @@
      ],
      "pick": "새로 나온 발표·결정 · 생활과 관련",
      "pick_en": "New announcement or decision · Relevant to you",
-     "title_en": "Canopy Healthcare to Open $30m Auckland Medical Centre"
+     "title_en": "Canopy Healthcare to open $30m Auckland medical centre",
+     "summary_en": [
+      "Canopy Healthcare plans to open a $30m medical centre in Auckland.",
+      "The investment adds a major new healthcare facility to the city.",
+      "The new centre is expected to boost local medical capacity and service access."
+     ],
+     "why_it_matters_en": "New healthcare investment improves local medical access and sector job opportunities."
     },
     {
      "id": "a131793eeda2",
-     "title_ko": "Coroner criticises Health NZ for sending elderly woman back into son's care",
+     "title_ko": "검시관, “노인 학대 우려에도 자택 복귀 허용” 보건당국 질타",
      "summary_ko": [
-      "Maria Serban, 78, was found lying in faeces on a urine soaked bed when ambulanc…"
+      "2015년 오클랜드에서 방치 끝에 숨진 78세 여성 사건과 관련해 검시관이 보건당국을 비판했다.",
+      "구급대가 열악한 환경을 보고했으나 헬스뉴질랜드가 환자의 자택 복귀를 허용한 점이 지적됐다.",
+      "검시 결과 발표로 비영어권 고령 환자 보호와 지역사회 돌봄 관리 체계의 허점이 드러났다."
      ],
      "tags": [
-      "의료"
+      "의료",
+      "사회"
      ],
      "importance": 5,
      "sources": [
@@ -1869,7 +2646,7 @@
      ],
      "original_title": "Coroner criticises Health NZ for sending elderly woman back into son's care",
      "published_at": "2026-12-15T21:23+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "비영어권 고령자 등 취약계층에 대한 현지 의료·돌봄 체계의 한계를 보여준다.",
      "tone": "negative",
      "axes": [
       1,
@@ -1879,26 +2656,32 @@
      ],
      "pick": "새로운 전개",
      "pick_en": "New development",
-     "title_en": "Coroner criticises Health NZ for sending elderly woman back into son's care",
+     "title_en": "Coroner criticises Health NZ over elderly woman's return home",
      "summary_en": [
-      "Maria Serban, 78, was found lying in faeces on a urine soaked bed when ambulance staff were called to her Auckland home in 2015."
-     ]
+      "A coroner criticised Health NZ over a 78-year-old Auckland woman who died after returning to her son's care in 2015.",
+      "Despite ambulance staff flagging elder abuse concerns, she was allowed home where her son declined external care.",
+      "The findings highlight gaps in protecting non-English-speaking patients and monitoring home care."
+     ],
+     "why_it_matters_en": "Shows gaps in local care protections for vulnerable and non-English-speaking residents."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Canopy Healthcare plans a $30m Auckland centre while a coroner criticises Health NZ elder care."
   },
   "akl_education": {
    "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "폐교 부지의 군사식 차터스쿨 임대와 오클랜드 학교 교실 부족 문제가 제기됐다.",
    "items": [
     {
      "id": "5c8dd2ca0ac2",
-     "title_ko": "Hato Pētera College leased to military-style charter prep school Vanguard",
+     "title_ko": "옛 하토 페테라 칼리지, 군사식 차터스쿨에 임대",
      "summary_ko": [
-      "The school shut in 2018; about 80 to 100 students are due to start there in lat…"
+      "2018년 폐교된 하토 페테라 칼리지 부지가 군사식 예비 차터스쿨 뱅가드에 임대됐다.",
+      "임대된 부지에는 약 80명에서 100명 규모의 학생들이 입학해 교육을 받을 예정이다.",
+      "폐교 부지 활용과 군사식 차터스쿨 운영을 둘러싼 지역 교육계 변화가 주목된다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 6,
      "sources": [
@@ -1909,7 +2692,12 @@
      ],
      "original_title": "Hato Pētera College leased to military-style charter prep school Vanguard",
      "published_at": "2026-12-16T03:05+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역 차터스쿨 도입 등 현지 교육 정책 변화를 파악할 수 있다.",
+     "figure": {
+      "v": "80~100명",
+      "l": "입학 예정 학생 수",
+      "l_en": "Expected student intake"
+     },
      "tone": "positive",
      "axes": [
       2,
@@ -1919,18 +2707,26 @@
      ],
      "pick": "생활과 관련 · 새로운 전개",
      "pick_en": "Relevant to you · New development",
-     "title_en": "Hato Pētera College leased to military-style charter prep school Vanguard",
+     "title_en": "Former Hato Petera College leased to military-style charter school",
      "summary_en": [
-      "The school shut in 2018; about 80 to 100 students are due to start there in late January."
-     ]
+      "The former Hato Petera College site, closed since 2018, has been leased to military-style charter school Vanguard.",
+      "About 80 to 100 students are due to begin attending classes at the campus.",
+      "The move marks a notable shift in reusing closed school sites for charter education."
+     ],
+     "why_it_matters_en": "Illustrates changing education policy and the rollout of charter schools in Auckland."
     },
     {
      "id": "b7eb1096ab6a",
-     "title_ko": "Aorere College principal discusses classroom shortage",
+     "title_ko": "오클랜드 아오레레 칼리지 교장, 교실 부족 문제 언급",
      "summary_ko": [
-      "Aorere College principal discusses classroom shortage"
+      "오클랜드 아오레레 칼리지 교장이 학교 내 교실 부족 문제를 언급했다.",
+      "학생들을 수용할 교실 공간이 부족한 교육 현장의 어려움이 논의됐다.",
+      "오클랜드 지역 학교들의 시설 확충과 교육 환경 개선 필요성이 주목된다."
      ],
-     "tags": [],
+     "tags": [
+      "교육",
+      "사회"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1940,7 +2736,7 @@
      ],
      "original_title": "Aorere College principal discusses classroom shortage",
      "published_at": "2026-12-13T17:57+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역 학교의 시설 부족 등 교육 인프라 과제를 살펴볼 수 있다.",
      "tone": "negative",
      "axes": [
       2,
@@ -1950,22 +2746,33 @@
      ],
      "pick": "생활과 관련 · 여러 사람에게 영향",
      "pick_en": "Relevant to you · Affects a fair number of people",
-     "title_en": "Aorere College principal discusses classroom shortage"
+     "title_en": "Aorere College principal highlights classroom shortage",
+     "summary_en": [
+      "The principal of Auckland's Aorere College discussed ongoing classroom shortages at the school.",
+      "The comments point to capacity pressures facing local schools trying to accommodate students.",
+      "The issue underscores growing demand for better school infrastructure in Auckland."
+     ],
+     "why_it_matters_en": "Reflects school capacity pressures in parts of Auckland as population grows."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "A closed Auckland college is leased to a charter school while Aorere College flags a classroom shortage."
   },
   "nz_immigration": {
    "label": "이민 레이더",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "순이민이 두 배로 늘어난 가운데 이민성의 비자 심사와 수수료 변화가 이어지고 있습니다.",
    "items": [
     {
      "id": "5aa63f22b3b7",
-     "title_ko": "VAC service fee increases in January 2027",
+     "title_ko": "2027년 1월 VAC 서비스 수수료 인상",
      "summary_ko": [
-      "VAC service fee increases in January 2027"
+      "뉴질랜드 이민성이 2027년 1월부터 VAC 서비스 수수료를 인상합니다.",
+      "비자접수센터(VAC) 이용 시 적용되는 서비스 비용이 새해부터 오를 예정입니다.",
+      "구체적인 인상 폭과 대상 지역은 이민성 공식 공지를 통해 확인해야 합니다."
      ],
-     "tags": [],
+     "tags": [
+      "비자",
+      "이민"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -1975,7 +2782,7 @@
      ],
      "original_title": "VAC service fee increases in January 2027",
      "published_at": "2026-12-15T02:23+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "해외 체류 중 비자를 신청할 때 추가 비용이 들 수 있어 일정 확인이 필요합니다.",
      "radar": 8,
      "tone": "negative",
      "axes": [
@@ -1986,15 +2793,26 @@
      ],
      "pick": "이민 관련도 8/10 · 내 생활과 직결",
      "pick_en": "Immigration relevance 8/10 · Directly affects you",
-     "title_en": "VAC service fee increases in January 2027"
+     "title_en": "VAC service fee increases in January 2027",
+     "summary_en": [
+      "Immigration New Zealand announced VAC service fee increases starting in January 2027.",
+      "Service charges for using Visa Application Centres are set to rise in the new year.",
+      "Exact fee amounts and affected centres need to be checked in the full notice."
+     ],
+     "why_it_matters_en": "Applying for a visa from overseas could involve higher fees, so check timing."
     },
     {
      "id": "bbb515912976",
-     "title_ko": "重磅！新西兰热门签证突然收紧！移民局紧急堵漏洞，加强审查这几类人！中国申请人受到影响！",
+     "title_ko": "뉴질랜드 인기 비자 갑작스러운 심사 강화",
      "summary_ko": [
-      "重磅！新西兰热门签证突然收紧！移民局紧急堵漏洞，加强审查这几类人！中国申请人受到影响！"
+      "뉴질랜드 이민성이 인기 비자 규정을 갑자기 강화하며 허점 차단에 나섰습니다.",
+      "특정 유형의 신청자에 대한 심사가 강화되며 중국인 신청자도 영향을 받게 됩니다.",
+      "비자별 구체적인 변경 사항과 적용 대상은 공식 발표 확인이 필요합니다."
      ],
-     "tags": [],
+     "tags": [
+      "비자",
+      "이민"
+     ],
      "importance": 8,
      "sources": [
       {
@@ -2004,7 +2822,7 @@
      ],
      "original_title": "重磅！新西兰热门签证突然收紧！移民局紧急堵漏洞，加强审查这几类人！中国申请人受到影响！",
      "published_at": "2026-12-10T03:41+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "취업·체류 비자 심사 기준이 수시로 강화될 수 있어 준비 서류를 꼼꼼히 챙겨야 합니다.",
      "radar": 8,
      "tone": "negative",
      "axes": [
@@ -2015,15 +2833,26 @@
      ],
      "pick": "이민 관련도 8/10 · 내 생활과 직결",
      "pick_en": "Immigration relevance 8/10 · Directly affects you",
-     "title_en": "重磅！新西兰热门签证突然收紧！移民局紧急堵漏洞，加强审查这几类人！中国申请人受到影响！"
+     "title_en": "New Zealand tightens rules for popular visa amid tighter scrutiny",
+     "summary_en": [
+      "Immigration New Zealand has suddenly tightened rules on a popular visa to close loopholes.",
+      "Officials are stepping up scrutiny on certain applicant groups, affecting Chinese applicants.",
+      "The specific visa affected and detailed criteria require checking the full report."
+     ],
+     "why_it_matters_en": "Visa rules can tighten unexpectedly, so keeping application documents thorough is essential."
     },
     {
      "id": "a3ea37099de0",
-     "title_ko": "年度净移民翻倍！润澳人数大减，中国仍是最大海外移民国",
+     "title_ko": "연간 순이민 2배 증가, 호주행 이탈 감소",
      "summary_ko": [
-      "年度净移民翻倍！润澳人数大减，中国仍是最大海外移民国"
+      "뉴질랜드의 연간 순이민 규모가 이전 대비 두 배로 증가했습니다.",
+      "호주행 이탈이 크게 줄었고 중국은 최대 해외 이민 출신국 자리를 지켰습니다.",
+      "인구 유입 확대는 향후 현지 노동시장 경쟁과 이민 심사 기조에 영향을 미칠 수 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "이민",
+      "고용"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -2033,7 +2862,12 @@
      ],
      "original_title": "年度净移民翻倍！润澳人数大减，中国仍是最大海外移民国",
      "published_at": "2026-12-09T22:24+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "순이민 증가는 졸업 후 취업시장 경쟁과 정부의 이민 조절 정책에 영향을 줄 수 있습니다.",
+     "figure": {
+      "v": "2배",
+      "l": "연간 순이민 증가",
+      "l_en": "Annual net migration"
+     },
      "radar": 6,
      "tone": "neutral",
      "axes": [
@@ -2044,10 +2878,16 @@
      ],
      "pick": "많은 사람에게 영향 · 생활과 관련",
      "pick_en": "Affects many people · Relevant to you",
-     "title_en": "年度净移民翻倍！润澳人数大减，中国仍是最大海外移民国"
+     "title_en": "Annual net migration doubles as departures to Australia fall",
+     "summary_en": [
+      "New Zealand's annual net migration has doubled compared to the previous period.",
+      "Departures to Australia dropped sharply, while China remained the top overseas source.",
+      "Rising net inflows could affect local job market competition and immigration settings."
+     ],
+     "why_it_matters_en": "Higher net migration may influence graduate job competition and future policy tweaks."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Annual net migration doubled while visa scrutiny and upcoming VAC service fees tighten."
   }
  },
  "extras": {
@@ -2630,51 +3470,115 @@
    }
   ],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_health, akl_education, nz_immigration",
+  "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 2,
+  "retries": 3,
   "quality": {
    "items": 70,
-   "bad": 66,
+   "bad": 0,
    "redone": [],
-   "bad_ids": [
-    "1513644b5d74",
-    "01362a9a7f85",
-    "e6f341cb2e67",
-    "01bade891979",
-    "4729c418e8c6",
-    "3bf8da587bb1",
-    "098fbbe029d1",
-    "dd8340918036",
-    "eb27979514bc",
-    "1fbba8d79d1e",
-    "fe9d3a7302c5",
-    "89420e96cd73",
-    "412ce6a86ef2",
-    "cf31276c408a",
-    "3678ebfb590b",
-    "393fe8afa1d7",
-    "7d199b68f23c",
-    "f12f82c81984",
-    "73af0911006e",
-    "e730af599076",
-    "7093869f80cb",
-    "af5064922647",
-    "e0d03c9a41c7",
-    "30d8a0db6255",
-    "9d12c30e1583",
-    "ca531bc8f0f2",
-    "ab5b02a0ea34",
-    "b14497d2edf0",
-    "2c7bb1f1abf5",
-    "7859d754e8ff"
-   ]
+   "bad_ids": []
   },
   "rank_retries": 2,
   "repaired": {
-   "summary": [],
-   "insight": false,
-   "requests": 0
+   "summary": [
+    "akl_safety",
+    "akl_local",
+    "akl_life",
+    "akl_property",
+    "akl_health",
+    "akl_education",
+    "nz_society",
+    "nz_education",
+    "nz_economy",
+    "nz_politics",
+    "nz_immigration",
+    "kr_society",
+    "kr_politics",
+    "kr_economy",
+    "kr_entertainment",
+    "kr_realestate",
+    "kr_world",
+    "kr_tech"
+   ],
+   "insight": true,
+   "requests": 6
   }
+ },
+ "podcast": {
+  "date": "2026-12-17",
+  "title": "12월 17일 오클랜드·뉴질랜드 브리핑",
+  "title_en": "Auckland & NZ briefing, December 17",
+  "intro": "12월 17일 목요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "segments": [
+   {
+    "id": "3efca57e8ce3",
+    "region": "akl",
+    "title": "오클랜드 시장, 기자에 살해 위협·폭언 논란 사과",
+    "text": "먼저 오클랜드 소식입니다. 오클랜드 시장, 기자에 살해 위협, 폭언 논란 사과. 웨인 브라운 오클랜드 시장이 기자에게 폭언과 살해 위협을 했다는 의혹으로 사과했다. 브라운 시장은 행사장에서 자신의 방중 발언을 비판한 애나 피필드 기자와 언쟁을 벌였다.",
+    "title_en": "Auckland Mayor apologises over alleged threat to journalist",
+    "text_en": "First, news from Auckland. Auckland Mayor apologises over alleged threat to journalist. Auckland Mayor Wayne Brown apologised after journalist Anna Fifield accused him of insults and a death threat. The dispute occurred at an Auckland function after Fifield brought up her criticism of his China trip remarks."
+   },
+   {
+    "id": "236bd81e870d",
+    "region": "akl",
+    "title": "오클랜드 10월 주택 가격, 고가 매물 영향으로 역대 최고치",
+    "text": "오클랜드 10월 주택 가격, 고가 매물 영향으로 역대 최고치. 지난 10월 오클랜드 주택 가격이 고가 주택 거래 증가에 힘입어 최고치를 경신했다. 고가 주택 매매가 전체 가격 기록 경신을 이끈 것으로 나타났다.",
+    "title_en": "High-end sales push Auckland house price to October record",
+    "text_en": "High-end sales push Auckland house price to October record. Auckland house prices reached a new record in October, driven by high-end sales. Transactions in the upper tier of the market pushed overall price figures higher."
+   },
+   {
+    "id": "13dcde48427d",
+    "region": "akl",
+    "title": "캐노피 헬스케어, 오클랜드에 3천만 달러 의료센터 개원",
+    "text": "캐노피 헬스케어, 오클랜드에 3천만 달러 의료센터 개원. 캐노피 헬스케어가 오클랜드에 3천만 달러 규모의 의료센터를 열 계획이다. 대규모 자금을 투입한 신규 의료시설 개설이 오클랜드에서 추진되고 있다.",
+    "title_en": "Canopy Healthcare to open $30m Auckland medical centre",
+    "text_en": "Canopy Healthcare to open $30m Auckland medical centre. Canopy Healthcare plans to open a $30m medical centre in Auckland. The investment adds a major new healthcare facility to the city."
+   },
+   {
+    "id": "5c8dd2ca0ac2",
+    "region": "akl",
+    "title": "옛 하토 페테라 칼리지, 군사식 차터스쿨에 임대",
+    "text": "옛 하토 페테라 칼리지, 군사식 차터스쿨에 임대. 2018년 폐교된 하토 페테라 칼리지 부지가 군사식 예비 차터스쿨 뱅가드에 임대됐다. 임대된 부지에는 약 80명에서 100명 규모의 학생들이 입학해 교육을 받을 예정이다.",
+    "title_en": "Former Hato Petera College leased to military-style charter ",
+    "text_en": "Former Hato Petera College leased to military-style charter school. The former Hato Petera College site, closed since 2018, has been leased to military-style charter school Vanguard. About 80 to 100 students are due to begin attending classes at the campus."
+   },
+   {
+    "id": "17ab3bdbece7",
+    "region": "nz",
+    "title": "뉴질랜드 달러 금융위기 이후 최저…중앙은행 개입 논쟁",
+    "text": "이어서 뉴질랜드 전국 소식입니다. 뉴질랜드 달러 금융위기 이후 최저…중앙은행 개입 논쟁. 뉴질랜드 달러 가치가 글로벌 금융위기 수준으로 떨어지며 환율 불안이 커졌습니다. 중앙은행이 외환시장에 직접 개입해야 하는지를 두고 전문가 의견이 엇갈립니다.",
+    "title_en": "NZ dollar hits GFC-era lows as experts split on Reserve Bank",
+    "text_en": "Now to news from around New Zealand. NZ dollar hits GFC-era lows as experts split on Reserve Bank action. The New Zealand dollar has fallen to its lowest level since the global financial crisis. Economists are divided on whether the Reserve Bank should intervene in the currency market."
+   },
+   {
+    "id": "b14497d2edf0",
+    "region": "nz",
+    "title": "병원 응급실 6시간 초과 대기 환자 증가",
+    "text": "병원 응급실 6시간 초과 대기 환자 증가. 병원 응급실에서 6시간 넘게 대기하는 환자가 늘어났습니다. 상세 규모나 원인은 전해지지 않았으나 응급실 체류 시간이 길어지는 추세입니다.",
+    "title_en": "More patients waiting over six hours in hospital emergency d",
+    "text_en": "More patients waiting over six hours in hospital emergency departments. More patients are spending over six hours waiting in hospital emergency departments. Specific figures and causes were not detailed, though emergency wait times are lengthening."
+   },
+   {
+    "id": "af9e5dc54fe8",
+    "region": "nz",
+    "title": "11월 전국 주택 거래 19% 급감…오클랜드 매각 지연",
+    "text": "11월 전국 주택 거래 19% 급감…오클랜드 매각 지연. 지난 11월 뉴질랜드 전체 주택 거래량이 1년 전보다 19% 감소했습니다. 특히 오클랜드 지역에서는 집이 팔리는 데 걸리는 기간이 더 길어진 것으로 나타났습니다.",
+    "title_en": "NZ house sales drop 19% in November as Auckland homes take l",
+    "text_en": "NZ house sales drop 19% in November as Auckland homes take longer to sell. New Zealand house sales fell 19 per cent in November compared with a year earlier. Properties in Auckland are taking longer to sell amid subdued buyer demand."
+   },
+   {
+    "id": "1db1721d95d1",
+    "region": "nz",
+    "title": "소고기 다짐육 kg당 25달러·전기요금 9.4% 상승",
+    "text": "소고기 다짐육 kg당 25달러, 전기요금 9.4% 상승. 올해 뉴질랜드에서는 식료품과 공공요금 등 전반적인 생활 물가가 크게 올랐습니다. 소고기 다짐육이 kg당 25달러에 달했고 전기요금 9.4%, 가스요금은 11% 올랐습니다.",
+    "title_en": "Beef mince hits $25/kg and power bills jump 9.4% in high-cos",
+    "text_en": "Beef mince hits $25/kg and power bills jump 9.4% in high-cost year. Household essentials and utility bills surged across New Zealand over the past year. Stats NZ figures put beef mince at $25/kg, with electricity up 9.4% and gas up 11%."
+   }
+  ],
+  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
+  "source": "template",
+  "intro_en": "It's Thursday, December 17. Here's today's top news from Auckland and New Zealand.",
+  "outro_en": "That's all for today's briefing. Have a great day."
  }
 }
