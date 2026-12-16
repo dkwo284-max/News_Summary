@@ -145,6 +145,26 @@ def test_build_keeps_previous_rent_when_blocked():
     assert "rent" not in hz.build({})
 
 
+def test_mortgage_hist_appends_replaces_same_day_and_caps():
+    mo = {"median": {"fl": 6.5, "m6": 4.8, "y1": 5.0, "y2": 5.3, "y3": 5.6, "y5": 5.8}}
+    h1 = hz.mortgage_hist([["2026-12-09", 6.5, 4.8, 4.99, 5.35, 5.59, 5.75], ["bad"]], mo, "2026-12-20")
+    assert h1 == [["2026-12-09", 6.5, 4.8, 4.99, 5.35, 5.59, 5.75], ["2026-12-20", 6.5, 4.8, 5.0, 5.3, 5.6, 5.8]]
+    h2 = hz.mortgage_hist(h1, {"median": {**mo["median"], "y1": 4.9}}, "2026-12-20")
+    assert len(h2) == 2 and h2[-1][3] == 4.9
+    assert hz.mortgage_hist(h1, None, "2026-12-21") == h1          # 접속 실패 → 기록만 유지
+    many = [[f"2020-01-{i:02d}", 1, 1, 1, 1, 1, 1] for i in range(1, 29)] * 5
+    assert len(hz.mortgage_hist(many, mo, "2027-01-06")) <= hz.MORT_HIST_MAX
+
+
+def test_build_keeps_previous_mortgage_and_history_when_blocked():
+    prev = {"mortgage": {"banks": [{"bank": "ANZ", "standard": {"y1": 5.0}}], "median": {"y1": 5.0}, "url": "u",
+                         "hist": [["2026-12-09", 6.5, 4.8, 5.0, 5.3, 5.6, 5.8]]}}
+    d = hz.build({}, prev)
+    assert d["mortgage"]["stale"] is True and d["mortgage"]["banks"][0]["bank"] == "ANZ"
+    assert d["mortgage"]["hist"] == prev["mortgage"]["hist"]       # 오늘 줄을 새로 넣지 않음
+    assert "mortgage" not in hz.build({})
+
+
 def test_validate_requires_core():
     assert hz.validate({}) and not hz.validate({
         "sync": {"series": [1], "corr_5y": 0.5, "corr_10y": 0.4},

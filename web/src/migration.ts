@@ -152,7 +152,17 @@ function table(h: H, head: string[], rows: (string | number)[][]): HTMLElement {
 }
 
 // ── 이민자 ───────────────────────────────────────────────────
-function migrantsView(h: H, d: MigData): HTMLElement {
+/** 정당 이민 정책 타임라인(policy.json) 중 정부의 발표·시행만 — 공약은 빼고 차트에 세로 표시 */
+export interface PolicyEvent { date: string; party: string; dir: string; title: string }
+const DIR_ICON: Record<string, [string, string, string]> = { loosen: ["↗", "완화", "eased"], tighten: ["↘", "강화", "tightened"], keep: ["＝", "정리·유지", "kept"], mixed: ["±", "혼합", "mixed"], review: ["?", "검토", "review"] };
+function policyMarks(events: PolicyEvent[] | undefined, from: string, to: string) {
+  return (events ?? []).filter((e) => (e.party === "gov" || /정부/.test(e.title)) && e.date.slice(0, 7) >= from && e.date.slice(0, 7) <= to)
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((e, i) => ({ n: i + 1, m: e.date.slice(0, 7), dir: DIR_ICON[e.dir] ?? ["", "", ""], title: e.title }));
+}
+const RKEY = "mg-roll";
+
+function migrantsView(h: H, d: MigData, events?: PolicyEvent[]): HTMLElement {
   const tr = d.trend, net = tr.net, last = d.roll[d.roll.length - 1], yearAgo = d.roll[d.roll.length - 13];
   const box = h("div", { class: "mg-view" });
 
@@ -190,16 +200,39 @@ function migrantsView(h: H, d: MigData): HTMLElement {
       : tile(h, T("유학 비자 도착", "Student visa arrivals"), num(tr.student?.now), h("span", {}, pill(h, tr.student), " ", T(`전년 대비 ${pct(tr.student?.yoy_pct)}`, `${pct(tr.student?.yoy_pct)} y/y`))));
   box.append(tiles);
 
-  // ① 실시간 추세: 매달 최근 12개월 합계
-  const x = d.roll.map((r) => r.m);
+  // ① 실시간 추세: 매달 최근 12개월 합계 (+ 정부 정책 발표·시행 번호 표시, 10년 ↔ 최근 2년)
+  const ev = policyMarks(events, d.roll[0]?.m ?? "", d.latest);
+  let range = "all";
+  try { range = sessionStorage.getItem(RKEY) === "2y" ? "2y" : "all"; } catch { /* 무시 */ }
+  const slot = h("div", {});
+  const rangeBox = h("div", { class: "mg-range", role: "group", "aria-label": T("기간", "Range") });
+  const btns = ([["all", T("10년", "10 years")], ["2y", T("최근 2년", "Last 2 years")]] as const).map(([r, l]) => {
+    const b = h("button", { type: "button", class: "chip", "data-r": r, "aria-pressed": "false" }, l);
+    b.onclick = () => { range = r; try { sessionStorage.setItem(RKEY, r); } catch { /* 무시 */ } drawRoll(); };
+    rangeBox.append(b);
+    return b;
+  });
+  const drawRoll = () => {
+    const roll = range === "2y" ? d.roll.slice(-25) : d.roll;
+    slot.replaceChildren(lineChart(h, roll.map((r) => r.m), [
+      { key: "arr", name: T("들어온 사람", "Arrivals"), cls: "s-nz", pts: roll.map((r) => r.arr ?? null) },
+      { key: "dep", name: T("떠난 사람", "Departures"), cls: "s-au", pts: roll.map((r) => r.dep ?? null) },
+      { key: "net", name: T("순유입", "Net"), cls: "s-net", pts: roll.map((r) => r.net ?? null) },
+    ], { label: T("최근 12개월 이민자 도착·출국·순유입 추이", "Rolling 12-month migrant arrivals, departures and net"), unit: "", ref: 0,
+      fmt: (v) => num(v), xLabel: (m) => T(`~${mLabel(m)} 12개월`, `12 months to ${mLabel(m)}`),
+      xTick: range === "2y" ? (m) => (m.endsWith("-01") ? m.slice(0, 4) : m.endsWith("-07") ? T("7월", "Jul") : null) : undefined,
+      marks: ev.map((e) => ({ x: e.m, n: e.n, title: `${e.dir[0]} ${e.title}` })) }));
+    btns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.r === range)));
+  };
   box.append(h("h3", { class: "hz-h3" }, T("📡 실시간 추세 — 매달 '최근 12개월 합계'", "📡 Live trend — rolling 12-month totals")),
     h("p", { class: "mg-sub" }, T("매달 발표 때마다 한 점씩 늘어요. 선이 올라가면 늘고 있다는 뜻이에요. 그래프를 누르면 그 달 값.", "One new point each monthly release. Rising line = growing. Tap the chart for values.")),
-    lineChart(h, x, [
-      { key: "arr", name: T("들어온 사람", "Arrivals"), cls: "s-nz", pts: d.roll.map((r) => r.arr ?? null) },
-      { key: "dep", name: T("떠난 사람", "Departures"), cls: "s-au", pts: d.roll.map((r) => r.dep ?? null) },
-      { key: "net", name: T("순유입", "Net"), cls: "s-net", pts: d.roll.map((r) => r.net ?? null) },
-    ], { label: T("최근 12개월 이민자 도착·출국·순유입 추이", "Rolling 12-month migrant arrivals, departures and net"), unit: "", ref: 0,
-      fmt: (v) => num(v), xLabel: (m) => T(`~${mLabel(m)} 12개월`, `12 months to ${mLabel(m)}`) }));
+    rangeBox, slot);
+  drawRoll();
+  if (ev.length) box.append(h("ol", { class: "mg-marks", "aria-label": T("그래프 번호: 정부 이민 정책 발표·시행", "Chart markers: government immigration policy") },
+    ...ev.map((e) => h("li", {}, h("span", { class: "mg-mn", "aria-hidden": "true" }, String(e.n)),
+      h("span", {}, `${mLabel(e.m)} · ${e.dir[0]} ${T(e.dir[1], e.dir[2])} · `, e.title)))),
+  h("p", { class: "mg-note" }, T("번호는 정부의 이민 정책 발표·시행이에요(정당 공약은 뺌). 정책은 보통 몇 달~1년 뒤에야 숫자에 나타나요. 자세한 내용은 아래 '정당 이민 정책'.",
+    "Numbers mark government immigration announcements or changes (party pledges excluded). Effects usually show up months later. Details in the party policy tracker below.")));
   if (d.provisional_from) box.append(h("p", { class: "mg-note" }, T(`${mLabel(d.provisional_from)} 이후 값은 잠정치라 다음 발표에서 조금씩 고쳐져요.`, `Values from ${mLabel(d.provisional_from)} are provisional and get revised.`)));
 
   // ② 연도별 순유입: 외국인(위) vs 뉴질랜드 시민(아래)
@@ -328,13 +361,13 @@ function wealthView(h: H, w: Wealth): HTMLElement {
 }
 
 const KEY = "mg-view";
-export function migrationCard(h: H, d: MigData): HTMLElement {
+export function migrationCard(h: H, d: MigData, events?: PolicyEvent[]): HTMLElement {
   let view = "mig";
   try { const v = sessionStorage.getItem(KEY); view = v === "stu" || (v === "rich" && d.wealth) ? v : "mig"; } catch { /* 무시 */ }
   const body = h("div", {});
   const tabs = h("div", { class: "mg-tabs", role: "group", "aria-label": T("보기 선택", "View") });
   const draw = () => {
-    body.replaceChildren(view === "stu" ? studentsView(h, d) : view === "rich" && d.wealth ? wealthView(h, d.wealth) : migrantsView(h, d));
+    body.replaceChildren(view === "stu" ? studentsView(h, d) : view === "rich" && d.wealth ? wealthView(h, d.wealth) : migrantsView(h, d, events));
     tabs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === view)));
   };
   for (const [v, ko, en] of [["mig", "🧳 이민자", "🧳 Migrants"], ["stu", "🎓 유학생", "🎓 Students"], ...(d.wealth ? [["rich", "💰 부자 이동", "💰 Millionaires"]] : [])]) {

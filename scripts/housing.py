@@ -446,6 +446,20 @@ def valuation(oecd: dict, c: str) -> dict:
     return out
 
 
+MORT_KEYS = ("fl", "m6", "y1", "y2", "y3", "y5")   # 기록에 남기는 기간: 변동·6개월·1·2·3·5년
+MORT_HIST_MAX = 120                                # 한 달 두 번 수집 → 약 5년
+
+
+def mortgage_hist(prev_hist: list | None, mo: dict | None, day: str) -> list:
+    """큰 5개 은행 모기지 금리 중간값 기록 [날짜, 변동, 6개월, 1년, 2년, 3년, 5년].
+    mo 가 없으면(접속 실패) 지난 기록만 그대로. 같은 날짜는 새 값으로 바꾼다."""
+    rows = [r for r in (prev_hist or []) if isinstance(r, list) and len(r) == 1 + len(MORT_KEYS) and r[0] != day]
+    if mo and mo.get("median") and day:
+        rows.append([day, *[mo["median"].get(k) for k in MORT_KEYS]])
+    rows.sort(key=lambda r: r[0])
+    return rows[-MORT_HIST_MAX:]
+
+
 def build(raw: dict, prev: dict | None = None) -> dict:
     """raw: 이름 → 원문(문자열·바이트). 일부가 없어도 나머지로 만든다(warnings 에 기록).
     prev: 지난 housing.json — 사이트가 막혀 못 받은 항목은 지난 값을 그대로 둔다(stale 표시)."""
@@ -536,6 +550,14 @@ def build(raw: dict, prev: dict | None = None) -> dict:
             warn.append("모기지 금리표 형식이 바뀜")
     else:
         warn.append("모기지 금리 없음")
+    pm = prev.get("mortgage") or {}
+    if not out.get("mortgage") and pm.get("banks"):
+        out["mortgage"] = {**pm, "stale": True}   # 못 받으면 지난 표를 '지난 값'으로
+    if out.get("mortgage"):
+        fresh = None if out["mortgage"].get("stale") else out["mortgage"]
+        hist = mortgage_hist(pm.get("hist"), fresh, out["updated"][:10])
+        if hist:
+            out["mortgage"]["hist"] = hist
     outlook: dict = {}
     if raw.get("efu_xlsx"):
         try:

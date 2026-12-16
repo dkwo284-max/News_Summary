@@ -9,7 +9,8 @@ interface Index { quarter: string; peak_quarter: string; from_peak: number | nul
 interface Val { q: string; v: number; hist: [string, number][] }
 interface Region { name: string; ko: string; month: string; median: number; yoy: number | null; lodged_yoy: number | null; hist: number[]; hist60?: [string, number][]; code?: string; trend?: Record<"rent" | "lodged", Trend> }
 interface City { name: string; ko: string; house: number; house_qoq: number | null; house_yoy: number | null; unit: number | null; unit_yoy: number | null; hist: number[] }
-interface Mortgage { banks: { bank: string; special?: Record<string, number>; standard?: Record<string, number> }[]; median: Record<string, number>; url: string }
+interface Mortgage { banks: { bank: string; special?: Record<string, number>; standard?: Record<string, number> }[]; median: Record<string, number>; url: string;
+  /** [날짜, 변동, 6개월, 1년, 2년, 3년, 5년] 중간값 기록 (한 달 두 번) */ hist?: (string | number | null)[][]; stale?: boolean }
 type Nums = (number | null)[];
 interface Official { years: number[]; kinds: string[]; house: Nums; cpi?: Nums; unemp?: Nums; bill90?: Nums; bond10?: Nums; url?: string; name?: string; name_ko?: string }
 interface Fc { who: string; title: string; outlet: string; date: string; url: string; dir: string | null; ko?: string }
@@ -33,6 +34,8 @@ export interface Housing {
 }
 
 const isEN = (): boolean => !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
+const T = (ko: string, en: string) => (isEN() ? en : ko);
+const MON_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const moneyS = (v: number) => `${v < 0 ? "−" : ""}${money(Math.abs(v))}`;
 const pct = (v: number | null | undefined, d = 1) => (v == null ? "–" : `${v.toFixed(d)}%`);
 
@@ -61,11 +64,15 @@ const ext = (h: H, href: string, label: string) => h("a", { href, target: "_blan
 
 export interface Line { key: string; name: string; cls: string; pts: (number | null)[] }
 /** 같은 단위의 선 1~2개 (축 하나). 가로축 라벨은 연도, 0 또는 기준선, 끝 라벨, 마우스를 올리면 그 시점 값. */
+/** 그래프 위 세로 표시 (정책 발표 등): x 는 x축 값과 같은 형식, n 은 원 안 번호 */
+export interface Mark { x: string; n: number; title: string }
 export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; unit: string; ref?: number; refLabel?: string; fmt?: (v: number) => string; minY?: number; maxY?: number; bands?: boolean;
-  xTick?: (x: string, i: number) => string | null; xLabel?: (x: string) => string }): HTMLElement {
+  xTick?: (x: string, i: number) => string | null; xLabel?: (x: string) => string; marks?: Mark[] }): HTMLElement {
   // 화면 폭에 맞춰 그려서 휴대폰에서도 글자가 줄어들지 않게
   const W = Math.round(Math.min(640, Math.max(300, (document.querySelector("main")?.clientWidth ?? innerWidth) - 40)));
-  const Hh = W < 480 ? 200 : 220, L = 36, R = 58, T = 12, B = 24;
+  // 세로 표시가 있으면 그래프 위에 번호 줄(22px)을 따로 둠
+  const MK = (o.marks ?? []).some((m) => x.includes(m.x)) ? 22 : 0;
+  const Hh = (W < 480 ? 200 : 220) + MK, L = 36, R = 58, T = 12 + MK, B = 24;
   const fmt = o.fmt ?? ((v: number) => `${v.toFixed(1)}${o.unit}`);
   const vals = lines.flatMap((l) => l.pts.filter((v): v is number => v != null));
   let lo = Math.min(...vals, o.ref ?? Infinity, o.minY ?? Infinity), hi = Math.max(...vals, o.ref ?? -Infinity, o.maxY ?? -Infinity);
@@ -115,6 +122,20 @@ export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; 
   ends.sort((a, b) => a.y - b.y);
   for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
   for (const e of ends) { const t = svgEl("text", { x: W - R + 8, y: e.y + 4, class: `hz-end ${e.cls}` }); t.textContent = e.text; svg.append(t); }
+  // 세로 표시: 점선 + 위쪽 번호 줄의 번호 원. 가까우면 번호를 옆으로 펼치고 짧은 선으로 제자리와 이음
+  const mk = (o.marks ?? []).map((m) => ({ ...m, i: x.indexOf(m.x) })).filter((m) => m.i >= 0).sort((a, b) => a.i - b.i || a.n - b.n);
+  const lx = mk.map((m) => X(m.i)), gap = 15, rb = W - 8, cy = 12;
+  for (let k = 1; k < lx.length; k++) lx[k] = Math.max(lx[k], lx[k - 1] + gap);
+  if (lx.length && lx[lx.length - 1] > rb) { lx[lx.length - 1] = rb; for (let k = lx.length - 2; k >= 0; k--) lx[k] = Math.min(lx[k], lx[k + 1] - gap); }
+  mk.forEach((m, k) => {
+    const cx = X(m.i);
+    svg.append(svgEl("line", { x1: cx, x2: cx, y1: T, y2: Hh - B, class: "hz-mark" }),
+      svgEl("line", { x1: lx[k], y1: cy + 6.5, x2: cx, y2: T, class: "hz-mark-lead" }));
+    const g = svgEl("g", { class: "hz-markn" });
+    g.append(svgEl("circle", { cx: lx[k], cy, r: 6.5 }));
+    const t = svgEl("text", { x: lx[k], y: cy + 3.3, "text-anchor": "middle" }); t.textContent = String(m.n); g.append(t);
+    svg.append(g);
+  });
   // 마우스 올리면 세로선 + 값
   const cross = svgEl("line", { y1: T, y2: Hh - B, class: "hz-cross", visibility: "hidden" });
   const hit = svgEl("rect", { x: L, y: T, width: W - L - R, height: Hh - T - B, fill: "transparent" });
@@ -127,7 +148,8 @@ export function lineChart(h: H, x: string[], lines: Line[], o: { label: string; 
     const i = Math.max(0, Math.min(x.length - 1, Math.round(((px - L) / (W - L - R)) * (x.length - 1))));
     cross.setAttribute("x1", String(X(i))); cross.setAttribute("x2", String(X(i))); cross.setAttribute("visibility", "visible");
     tip.replaceChildren(h("b", {}, (o.xLabel ?? qLabel)(x[i])), ...lines.map((l) => h("span", {}, h("i", { class: `hz-key ${l.cls}` }), l.name, " ",
-      o.bands ? h("span", { class: `hz-chg ${dirCls(l.pts[i])}` }, l.pts[i] == null ? "–" : fmt(l.pts[i]!)) : l.pts[i] == null ? "–" : fmt(l.pts[i]!))));
+      o.bands ? h("span", { class: `hz-chg ${dirCls(l.pts[i])}` }, l.pts[i] == null ? "–" : fmt(l.pts[i]!)) : l.pts[i] == null ? "–" : fmt(l.pts[i]!))),
+    ...mk.filter((m) => m.i === i).map((m) => h("span", { class: "hz-tipmark" }, `${m.n}. ${m.title}`)));
     tip.hidden = false;
     const left = (X(i) / W) * r.width;
     tip.style.left = `${Math.min(Math.max(left + 10, 0), r.width - 150)}px`;
@@ -266,7 +288,7 @@ export function housingView(h: H, d: Housing): HTMLElement {
         { key: "nz", name: "뉴질랜드", cls: "s-nz", pts: r.map((p) => p.nz) },
         { key: "au", name: "호주", cls: "s-au", pts: r.map((p) => p.au) }], { label: "기준금리 추이", unit: "%", fmt: (v) => `${v.toFixed(2)}%` }),
       h("p", { class: "board-note" }, "모기지 고정금리는 기준금리 예상에 따라 먼저 움직여요. 금리가 오르는 구간에는 보통 집값이 약해져요."),
-      d.mortgage ? mortgageTable(h, d.mortgage) : null));
+      d.mortgage ? mortgageBlock(h, d.mortgage, d.rates) : null));
   }
 
   // ④ 지역 렌트: 지도 (새 자료) → 없으면 표
@@ -400,6 +422,124 @@ function mortgageTable(h: H, m: Mortgage): HTMLElement {
       h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "은행"), ...cols.map(([k, l]) => h("th", { scope: "col", class: `num${k === "y3" || k === "y5" ? " hz-hide-s" : ""}` }, l)))),
       h("tbody", {}, ...rows))),
     h("p", { class: "board-note" }, "'특별'은 계약금 20% 이상(LVR 80% 이하) 특별금리, 없으면 기본 금리예요. 변동은 기본 금리. ", ext(h, m.url, "interest.co.nz ↗")));
+}
+
+/** 모기지 표 위에: 기간별 금리 곡선 + 1년 고정 vs OCR 추이 (기록이 두 번 이상일 때) */
+function mortgageBlock(h: H, m: Mortgage, rates?: Housing["rates"]): HTMLElement {
+  const box = mortgageTable(h, m);
+  const extra = [
+    m.stale ? h("p", { class: "board-note" }, T("⚠️ 이번에는 금리표를 받지 못해 지난 값을 보여 줘요.", "⚠️ Could not fetch the rate table this time; showing the last values.")) : null,
+    termCurve(h, m), mortTrend(h, m, rates)].filter((x): x is HTMLElement => !!x);
+  box.firstElementChild?.after(...extra);
+  return box;
+}
+
+const TERMS: [string, string, string][] = [["m6", "6개월", "6 mo"], ["y1", "1년", "1 yr"], ["y2", "2년", "2 yr"], ["y3", "3년", "3 yr"], ["y4", "4년", "4 yr"], ["y5", "5년", "5 yr"]];
+interface TermPt { l: string; med: number; lo: number; hi: number; loBanks: string[]; hiBanks: string[] }
+/** 기간별(6개월~5년) 고정금리: 중간값 선 + 은행 간 범위 띠 + 변동금리 기준선 */
+function termCurve(h: H, m: Mortgage): HTMLElement | null {
+  const pts: TermPt[] = [];
+  for (const [k, ko, en] of TERMS) {
+    const bs = m.banks.map((b) => ({ bank: b.bank, v: b.special?.[k] ?? b.standard?.[k] })).filter((x): x is { bank: string; v: number } => typeof x.v === "number");
+    const med = m.median[k];
+    if (!bs.length || typeof med !== "number") continue;
+    const lo = Math.min(...bs.map((x) => x.v)), hi = Math.max(...bs.map((x) => x.v));
+    pts.push({ l: T(ko, en), med, lo, hi, loBanks: bs.filter((x) => x.v === lo).map((x) => x.bank), hiBanks: bs.filter((x) => x.v === hi).map((x) => x.bank) });
+  }
+  if (pts.length < 3) return null;
+  const W = Math.round(Math.min(640, Math.max(300, (document.querySelector("main")?.clientWidth ?? innerWidth) - 40)));
+  const Hh = W < 480 ? 196 : 214, L = 36, R = 14, T0 = 22, B = 26;
+  const fl = typeof m.median.fl === "number" ? m.median.fl : null;
+  const vals = pts.flatMap((p) => [p.lo, p.hi]).concat(fl != null ? [fl] : []);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.12 || 0.3; lo -= pad; hi += pad;
+  const X = (i: number) => L + ((i + 0.5) / pts.length) * (W - L - R);
+  const Y = (v: number) => T0 + (1 - (v - lo) / (hi - lo)) * (Hh - T0 - B);
+  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${Hh}`, class: "hz-chart", role: "img",
+    "aria-label": `${T("기간별 고정금리 중간값", "Median fixed rate by term")}: ${pts.map((p) => `${p.l} ${p.med.toFixed(2)}%`).join(", ")}` });
+  const step = niceStep((hi - lo) / 4);
+  for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+    svg.append(svgEl("line", { x1: L, x2: W - R, y1: Y(v), y2: Y(v), class: "hz-grid" }));
+    const t = svgEl("text", { x: L - 6, y: Y(v) + 4, class: "hz-tick", "text-anchor": "end" }); t.textContent = `${+v.toFixed(2)}`; svg.append(t);
+  }
+  if (fl != null) {
+    svg.append(svgEl("line", { x1: L, x2: W - R, y1: Y(fl), y2: Y(fl), class: "hz-ref" }));
+    const t = svgEl("text", { x: W - R - 2, y: Y(fl) - 5, class: "hz-tick", "text-anchor": "end" }); t.textContent = `${T("변동금리", "Floating")} ${fl.toFixed(2)}%`; svg.append(t);
+  }
+  const band = pts.map((p, i) => `${X(i).toFixed(1)},${Y(p.hi).toFixed(1)}`).concat(pts.map((p, i) => `${X(i).toFixed(1)},${Y(p.lo).toFixed(1)}`).reverse()).join(" ");
+  svg.append(svgEl("polygon", { points: band, class: "hz-mband" }),
+    svgEl("polyline", { points: pts.map((p, i) => `${X(i).toFixed(1)},${Y(p.med).toFixed(1)}`).join(" "), class: "hz-line s-nz" }));
+  const best = pts.reduce((a, p) => (p.med < a.med ? p : a));
+  pts.forEach((p, i) => {
+    const b = p === best;
+    svg.append(svgEl("circle", { cx: X(i), cy: Y(p.med), r: b ? 5.5 : 4, class: "hz-dot s-nz" }));
+    const v = svgEl("text", { x: X(i), y: Y(p.med) - 9, class: `hz-mv${b ? " best" : ""}`, "text-anchor": "middle" }); v.textContent = p.med.toFixed(2); svg.append(v);
+    const xl = svgEl("text", { x: X(i), y: Hh - 7, class: "hz-tick", "text-anchor": "middle" }); xl.textContent = p.l; svg.append(xl);
+  });
+  const tip = h("div", { class: "hz-tip", hidden: "" });
+  const cross = svgEl("line", { y1: T0, y2: Hh - B, class: "hz-cross", visibility: "hidden" });
+  const hit = svgEl("rect", { x: L, y: T0, width: W - L - R, height: Hh - T0 - B, fill: "transparent" });
+  svg.append(cross, hit);
+  const show = (ev: PointerEvent) => {
+    const r = svg.getBoundingClientRect();
+    const px = ((ev.clientX - r.left) / r.width) * W;
+    const i = Math.max(0, Math.min(pts.length - 1, Math.floor(((px - L) / (W - L - R)) * pts.length)));
+    const p = pts[i];
+    cross.setAttribute("x1", String(X(i))); cross.setAttribute("x2", String(X(i))); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren(h("b", {}, T(`${p.l} 고정`, `${p.l} fixed`)), h("span", {}, `${T("중간값", "Median")} ${p.med.toFixed(2)}%`),
+      h("span", {}, `${T("가장 낮음", "Lowest")} ${p.lo.toFixed(2)}% · `, h("span", { "data-noi18n": "" }, p.loBanks.join(", "))),
+      h("span", {}, `${T("가장 높음", "Highest")} ${p.hi.toFixed(2)}% · `, h("span", { "data-noi18n": "" }, p.hiBanks.join(", "))));
+    tip.hidden = false;
+    tip.style.left = `${Math.min(Math.max((X(i) / W) * r.width + 10, 0), Math.max(0, r.width - 180))}px`;
+  };
+  hit.addEventListener("pointermove", show as EventListener);
+  hit.addEventListener("pointerdown", show as EventListener);
+  hit.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  const a = pts[0], z = pts[pts.length - 1], d = z.med - a.med;
+  const span = `${a.l} ${a.med.toFixed(2)}% → ${z.l} ${z.med.toFixed(2)}%`;
+  const shape = d > 0.1 ? T(`길게 묶을수록 비싼 모양(${span})`, `longer terms cost more (${span})`)
+    : d < -0.1 ? T(`길게 묶을수록 싼 모양(${span})`, `longer terms cost less (${span})`) : T("기간과 상관없이 거의 같은 모양", "roughly flat across terms");
+  return h("figure", { class: "hz-fig" },
+    h("h4", { class: "hz-h4" }, T("기간별 고정금리 — 어느 기간이 싼가", "Fixed rates by term — which term is cheapest")),
+    h("div", { class: "hz-legend" }, h("span", {}, h("i", { class: "hz-key s-nz" }), T("중간값", "Median")),
+      h("span", {}, h("i", { class: "hz-key hz-mband-k" }), T("은행 간 범위 (가장 낮음~높음)", "Range across banks (low–high)"))),
+    h("div", { class: "hz-wrap" }, svg as unknown as Node, tip),
+    h("figcaption", { class: "board-note" }, T(`가장 낮은 기간은 ${best.l} 고정(중간값 ${best.med.toFixed(2)}%)이고, ${shape}이에요. 점을 누르면 은행별 최저·최고가 보여요.`,
+      `Cheapest term: ${best.l} fixed (median ${best.med.toFixed(2)}%); ${shape}. Tap a point for the lowest and highest bank.`)));
+}
+
+/** 1년 고정 중간값 vs 기준금리 OCR — 수집할 때마다(한 달 두 번) 쌓은 기록 */
+function mortTrend(h: H, m: Mortgage, rates?: Housing["rates"]): HTMLElement | null {
+  const hs = (m.hist ?? []).filter((r) => typeof r[0] === "string" && typeof r[3] === "number");
+  if (!hs.length) return null;
+  const since = String(hs[0][0]).replace(/-/g, ".");
+  const x = hs.map((r) => String(r[0]));
+  const ser = rates?.series ?? [], lastM = ser[ser.length - 1]?.m ?? "";
+  const ocrAt = (d: string): number | null => {
+    const s = ser.find((p) => p.m === d.slice(0, 7));
+    return s ? s.nz : rates?.nz && d.slice(0, 7) > lastM ? rates.nz.value : null;
+  };
+  const months = new Set(x.map((q) => q.slice(0, 7))).size;
+  const y1 = hs[hs.length - 1][3] as number, lastO = ocrAt(x[x.length - 1]), gap = lastO != null ? y1 - lastO : null;
+  const gapKo = gap == null ? "" : ` 지금 1년 고정(${y1.toFixed(2)}%)이 기준금리(${lastO!.toFixed(2)}%)보다 ${Math.abs(gap).toFixed(2)}%p ${gap >= 0 ? "높아요" : "낮아요"}.`;
+  const gapEn = gap == null ? "" : ` The 1-year fixed rate (${y1.toFixed(2)}%) is ${Math.abs(gap).toFixed(2)} pts ${gap >= 0 ? "above" : "below"} the OCR (${lastO!.toFixed(2)}%) now.`;
+  // 한 달 안의 기록만으로는 평평한 선뿐이라, 두 달 이상 쌓일 때까지 그래프 대신 안내
+  if (months < 2) return h("p", { class: "board-note" }, T(`1년 고정 금리·기준금리 추이는 ${since}부터 한 달에 두 번 기록 중이에요(${hs.length}번). 두 달 이상 쌓이면 그래프가 생겨요.${gapKo}`,
+    `The 1-year fixed rate and OCR are logged twice a month from ${since} (${hs.length} entries); a chart appears once two months are covered.${gapEn}`));
+  const fig = lineChart(h, x, [
+    { key: "y1", name: T("1년 고정 (중간값)", "1-yr fixed (median)"), cls: "s-m1", pts: hs.map((r) => r[3] as number) },
+    { key: "ocr", name: T("기준금리 OCR", "OCR"), cls: "s-ocr", pts: x.map(ocrAt) }],
+  { label: T("모기지 1년 고정 금리와 기준금리 추이", "1-year fixed mortgage rate vs OCR"), unit: "%", fmt: (v) => `${v.toFixed(2)}%`,
+    xTick: (q, i) => {
+      if (i > 0 && q.slice(0, 7) === x[i - 1].slice(0, 7)) return null;
+      const mo = +q.slice(5, 7);
+      if (!(i === 0 || months <= 8 || mo % 3 === 1)) return null;
+      return i === 0 || mo === 1 ? `${q.slice(2, 4)}.${mo}` : T(`${mo}월`, MON_EN[mo - 1]);
+    },
+    xLabel: (q) => q.replace(/-/g, ".") });
+  return h("div", {}, h("h4", { class: "hz-h4" }, T("1년 고정 금리 vs 기준금리", "1-year fixed vs OCR")), fig,
+    h("p", { class: "board-note" }, T(`${since}부터 한 달에 두 번 기록 (${hs.length}번). OCR은 그 달 말 값이에요.${gapKo}`,
+      `Logged twice a month from ${since} (${hs.length} entries). OCR is the month-end value.${gapEn}`)));
 }
 
 const DIR: Record<string, [string, string]> = { up: ["▲", "오름"], down: ["▼", "내림"], mixed: ["◇", "엇갈림"], flat: ["–", "보합"] };

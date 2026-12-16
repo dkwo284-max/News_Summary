@@ -1352,6 +1352,21 @@ small { font-size: max(12px, 80%); }
 .hz-legend { display: flex; gap: 14px; font-size: .8125rem; margin: 6px 0 2px; }
 .hz-key { display: inline-block; width: 14px; height: 3px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
 .hz-key.s-nz { background: var(--hz-nz); } .hz-key.s-au { background: var(--hz-au); }
+/* 모기지: 기간별 곡선(은행 간 범위 띠) · 1년 고정 vs OCR 추이 */
+.hz-h4 { margin: 12px 0 2px; font-size: .84rem; }
+.hz-mband { fill: var(--hz-nz); fill-opacity: .14; stroke: none; }
+.hz-key.hz-mband-k { height: 9px; background: var(--hz-nz); opacity: .25; }
+.hz-mv { fill: var(--text); font-size: 11px; font-weight: 600; }
+.hz-mv.best { font-size: 12.5px; font-weight: 800; }
+.hz-line.s-m1 { stroke: var(--hz-nz); } .hz-dot.s-m1 { fill: var(--hz-nz); } .hz-key.s-m1 { background: var(--hz-nz); }
+.hz-line.s-ocr { stroke: var(--hz-tick); stroke-dasharray: 5 4; } .hz-dot.s-ocr { fill: var(--hz-tick); }
+.hz-key.s-ocr { height: 0; border-top: 2px dashed var(--hz-tick); background: none; }
+/* 그래프 세로 표시(정책 발표 등): 점선 + 번호 원 — 표시 목록(.mg-marks)과 번호로 연결 */
+.hz-mark { stroke: var(--hz-tick); stroke-width: 1; stroke-dasharray: 2 3; }
+.hz-mark-lead { stroke: var(--hz-tick); stroke-width: 1; }
+.hz-markn circle { fill: var(--surface); stroke: var(--hz-tick); stroke-width: 1.4; }
+.hz-markn text { fill: var(--text); font-size: 9.5px; font-weight: 700; }
+.hz-tipmark { font-size: .75rem; color: var(--muted); white-space: normal; max-width: 230px; }
 .hz-tablewrap { overflow-x: auto; margin-top: 8px; }
 .hz-table { width: 100%; border-collapse: collapse; font-size: .875rem; }
 .hz-table th, .hz-table td { padding: 6px 6px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
@@ -1565,6 +1580,11 @@ small { font-size: max(12px, 80%); }
 .mg-caveat { margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); font-size: .8125rem; line-height: 1.55; }
 .mg-caveat ul { margin: 4px 0 0; padding-left: 18px; }
 .mg-tabs { flex-wrap: wrap; }
+.mg-range { display: flex; gap: 6px; margin: 6px 0 0; }
+.mg-range .chip { min-height: 30px; padding: 0 12px; font-size: .8rem; }
+.mg-marks { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 4px; font-size: .78rem; line-height: 1.45; }
+.mg-marks li { display: flex; gap: 6px; align-items: baseline; }
+.mg-mn { flex: none; display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; border: 1.4px solid var(--hz-tick); font-size: .66rem; font-weight: 700; transform: translateY(2px); }
 
 /* 🧺 각국 비상 대비 지침 (prep.ts) */
 .pg-list { list-style: none; margin: 4px 0 0; padding: 0; }
