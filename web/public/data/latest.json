@@ -1,6 +1,6 @@
 {
  "date": "2026-12-17",
- "generated_at": "2026-12-17T04:39:22+13:00",
+ "generated_at": "2026-12-17T05:14:16+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -1039,7 +1039,7 @@
       "reason": "중국 전기차 업체의 품질 논란으로 뉴질랜드 유학생 가족의 취업 및 영주권 준비와 무관합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "It is unrelated to the user's immigration and employment plans in New Zealand."
+      "reason_en": "This article about an electric vehicle quality issue has no relevance to the user's employment and residency plans in New Zealand."
      }
     },
     {
@@ -1073,10 +1073,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "가상자산 및 AI 해킹 관련 이슈로 뉴질랜드 정착 과정에 직접적인 영향을 주지 않습니다.",
+      "reason": "AI 해킹 우려에 따른 비트코인 하락 보도로 뉴질랜드 정착 과정과 직접적인 연관이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Global cryptocurrency market fluctuations have no direct impact on the user's New Zealand settlement."
+      "reason_en": "This article regarding Bitcoin dropping due to AI hacking concerns has no direct connection to the user's settlement in New Zealand."
      },
      "timeline": [
       {
@@ -3472,7 +3472,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": true,
-  "retries": 3,
+  "retries": 4,
   "quality": {
    "items": 70,
    "bad": 0,
@@ -3481,104 +3481,85 @@
   },
   "rank_retries": 2,
   "repaired": {
-   "summary": [
-    "akl_safety",
-    "akl_local",
-    "akl_life",
-    "akl_property",
-    "akl_health",
-    "akl_education",
-    "nz_society",
-    "nz_education",
-    "nz_economy",
-    "nz_politics",
-    "nz_immigration",
-    "kr_society",
-    "kr_politics",
-    "kr_economy",
-    "kr_entertainment",
-    "kr_realestate",
-    "kr_world",
-    "kr_tech"
-   ],
+   "summary": [],
    "insight": true,
-   "requests": 6
+   "requests": 1
   }
  },
  "podcast": {
   "date": "2026-12-17",
   "title": "12월 17일 오클랜드·뉴질랜드 브리핑",
   "title_en": "Auckland & NZ briefing, December 17",
-  "intro": "12월 17일 목요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "intro": "12월 17일 목요일, 오클랜드와 뉴질랜드 소식입니다. 오늘은 시장 논란부터 집값과 물가 소식까지 전해드립니다.",
   "segments": [
    {
     "id": "3efca57e8ce3",
     "region": "akl",
-    "title": "오클랜드 시장, 기자에 살해 위협·폭언 논란 사과",
-    "text": "먼저 오클랜드 소식입니다. 오클랜드 시장, 기자에 살해 위협, 폭언 논란 사과. 웨인 브라운 오클랜드 시장이 기자에게 폭언과 살해 위협을 했다는 의혹으로 사과했다. 브라운 시장은 행사장에서 자신의 방중 발언을 비판한 애나 피필드 기자와 언쟁을 벌였다.",
-    "title_en": "Auckland Mayor apologises over alleged threat to journalist",
-    "text_en": "First, news from Auckland. Auckland Mayor apologises over alleged threat to journalist. Auckland Mayor Wayne Brown apologised after journalist Anna Fifield accused him of insults and a death threat. The dispute occurred at an Auckland function after Fifield brought up her criticism of his China trip remarks."
+    "title": "오클랜드 시장 사과",
+    "text": "웨인 브라운 오클랜드 시장이 기자에게 폭언과 살해 위협을 했다는 의혹으로 사과했습니다. 브라운 시장은 행사장에서 자신의 방중 발언을 비판한 애나 피필드 기자와 언쟁을 벌였습니다. 이메일 사과에도 시장의 거취와 사퇴 필요성을 둘러싼 지역 내 논란이 이어지고 있습니다. 오클랜드 시정 리더십 논란이 지역 행정과 정책 추진에 영향을 줄 수 있습니다.",
+    "title_en": "Auckland Mayor Apologizes",
+    "text_en": "Auckland Mayor Wayne Brown has apologized following allegations of verbal abuse and a death threat made against a journalist. Mayor Brown engaged in a heated argument with journalist Anna Fifield after she criticized his remarks about China at an event. Despite an email apology, debates surrounding his position and calls for his resignation continue across the region. Leadership controversies in Auckland local government can impact regional administration and policy implementation for residents."
    },
    {
     "id": "236bd81e870d",
     "region": "akl",
-    "title": "오클랜드 10월 주택 가격, 고가 매물 영향으로 역대 최고치",
-    "text": "오클랜드 10월 주택 가격, 고가 매물 영향으로 역대 최고치. 지난 10월 오클랜드 주택 가격이 고가 주택 거래 증가에 힘입어 최고치를 경신했다. 고가 주택 매매가 전체 가격 기록 경신을 이끈 것으로 나타났다.",
-    "title_en": "High-end sales push Auckland house price to October record",
-    "text_en": "High-end sales push Auckland house price to October record. Auckland house prices reached a new record in October, driven by high-end sales. Transactions in the upper tier of the market pushed overall price figures higher."
+    "title": "오클랜드 집값 최고치",
+    "text": "지난 10월 오클랜드 주택 가격이 고가 주택 거래 증가에 힘입어 최고치를 경신했습니다. 고가 주택 매매가 전체 가격 기록 경신을 이끈 것으로 나타났습니다. 오클랜드 주택 가격 상승세는 향후 주거 비용과 내 집 마련 부담으로 이어질 수 있습니다. 오클랜드 집값 최고치 경신은 향후 정착 및 내 집 마련 비용에 영향을 줍니다.",
+    "title_en": "Auckland House Prices Peak",
+    "text_en": "Auckland house prices reached a record high in October, driven by an increase in high-end property transactions. Sales of expensive homes spearheaded the breaking of overall price records in the region. This upward trend in Auckland housing prices could lead to increased future housing costs and greater burdens for home buyers. The record high in Auckland house prices directly affects future settlement and homeownership costs for migrants."
    },
    {
     "id": "13dcde48427d",
     "region": "akl",
-    "title": "캐노피 헬스케어, 오클랜드에 3천만 달러 의료센터 개원",
-    "text": "캐노피 헬스케어, 오클랜드에 3천만 달러 의료센터 개원. 캐노피 헬스케어가 오클랜드에 3천만 달러 규모의 의료센터를 열 계획이다. 대규모 자금을 투입한 신규 의료시설 개설이 오클랜드에서 추진되고 있다.",
-    "title_en": "Canopy Healthcare to open $30m Auckland medical centre",
-    "text_en": "Canopy Healthcare to open $30m Auckland medical centre. Canopy Healthcare plans to open a $30m medical centre in Auckland. The investment adds a major new healthcare facility to the city."
+    "title": "3천만 달러 의료센터",
+    "text": "캐노피 헬스케어가 오클랜드에 3천만 달러 규모의 의료센터를 열 계획입니다. 대규모 자금을 투입한 신규 의료시설 개설이 오클랜드에서 추진되고 있습니다. 새로운 의료센터 개원은 오클랜드 내 의료 접근성과 인프라 확충에 보탬이 됩니다. 오클랜드 의료 인프라 확충은 생활 편의와 보건 분야 취업 여건에 관련됩니다.",
+    "title_en": "New 30 Million Dollar Medical Center",
+    "text_en": "Canopy Healthcare plans to open a 30 million New Zealand dollar medical center in Auckland. The establishment of this new medical facility involves a substantial financial investment in the city. The opening of the new medical center will help improve healthcare accessibility and expand infrastructure within Auckland. Expanding Auckland medical infrastructure is related to everyday convenience and job opportunities in the health sector."
    },
    {
     "id": "5c8dd2ca0ac2",
     "region": "akl",
-    "title": "옛 하토 페테라 칼리지, 군사식 차터스쿨에 임대",
-    "text": "옛 하토 페테라 칼리지, 군사식 차터스쿨에 임대. 2018년 폐교된 하토 페테라 칼리지 부지가 군사식 예비 차터스쿨 뱅가드에 임대됐다. 임대된 부지에는 약 80명에서 100명 규모의 학생들이 입학해 교육을 받을 예정이다.",
-    "title_en": "Former Hato Petera College leased to military-style charter ",
-    "text_en": "Former Hato Petera College leased to military-style charter school. The former Hato Petera College site, closed since 2018, has been leased to military-style charter school Vanguard. About 80 to 100 students are due to begin attending classes at the campus."
+    "title": "군사식 차터스쿨 임대",
+    "text": "2018년 폐교된 하토 페테라 칼리지 부지가 군사식 예비 차터스쿨 뱅가드에 임대되었습니다. 임대된 부지에는 약 80명에서 100명 규모의 학생들이 입학해 교육을 받을 예정입니다. 폐교 부지 활용과 군사식 차터스쿨 운영을 둘러싼 지역 교육계 변화가 주목됩니다. 오클랜드 지역 차터스쿨 도입 등 현지 교육 정책 변화를 파악할 수 있습니다.",
+    "title_en": "Former School Site Leased for Charter School",
+    "text_en": "The former site of Hato Petera College, which closed in 2018, has been leased to Vanguard Military School, a military-style preparatory charter school. Approximately 80 to 100 students are expected to enroll and receive education at the leased site. Changes in the local education sector regarding the reuse of the closed school property and the operation of a military-style charter school are drawing attention. This provides insight into local education policy changes, such as the introduction of charter schools in the Auckland area."
    },
    {
     "id": "17ab3bdbece7",
     "region": "nz",
-    "title": "뉴질랜드 달러 금융위기 이후 최저…중앙은행 개입 논쟁",
-    "text": "이어서 뉴질랜드 전국 소식입니다. 뉴질랜드 달러 금융위기 이후 최저…중앙은행 개입 논쟁. 뉴질랜드 달러 가치가 글로벌 금융위기 수준으로 떨어지며 환율 불안이 커졌습니다. 중앙은행이 외환시장에 직접 개입해야 하는지를 두고 전문가 의견이 엇갈립니다.",
-    "title_en": "NZ dollar hits GFC-era lows as experts split on Reserve Bank",
-    "text_en": "Now to news from around New Zealand. NZ dollar hits GFC-era lows as experts split on Reserve Bank action. The New Zealand dollar has fallen to its lowest level since the global financial crisis. Economists are divided on whether the Reserve Bank should intervene in the currency market."
+    "title": "뉴질랜드 달러 최저",
+    "text": "이어서 뉴질랜드 전국 소식입니다. 뉴질랜드 달러 가치가 글로벌 금융위기 수준으로 떨어지며 환율 불안이 커졌습니다. 중앙은행이 외환시장에 직접 개입해야 하는지를 두고 전문가 의견이 엇갈립니다. 환율 약세가 이어지면 수입 물가 상승과 중앙은행의 통화정책 부담이 커질 전망입니다. 원화 대비 환율 변동은 송금과 연봉 가치에 영향을 줍니다.",
+    "title_en": "New Zealand Dollar Hits Low",
+    "text_en": "Next, national news from across New Zealand. The value of the New Zealand dollar has dropped to levels not seen since the global financial crisis, heightening exchange rate volatility. Experts remain divided on whether the central bank should directly intervene in the foreign exchange market. If the currency weakness continues, imported inflation is expected to rise alongside increasing pressure on the central bank's monetary policy. Exchange rate fluctuations against the Korean won affect tuition and living cost remittances as well as future salary values."
    },
    {
     "id": "b14497d2edf0",
     "region": "nz",
-    "title": "병원 응급실 6시간 초과 대기 환자 증가",
-    "text": "병원 응급실 6시간 초과 대기 환자 증가. 병원 응급실에서 6시간 넘게 대기하는 환자가 늘어났습니다. 상세 규모나 원인은 전해지지 않았으나 응급실 체류 시간이 길어지는 추세입니다.",
-    "title_en": "More patients waiting over six hours in hospital emergency d",
-    "text_en": "More patients waiting over six hours in hospital emergency departments. More patients are spending over six hours waiting in hospital emergency departments. Specific figures and causes were not detailed, though emergency wait times are lengthening."
+    "title": "응급실 대기 환자 증가",
+    "text": "병원 응급실에서 6시간 넘게 대기하는 환자가 늘어났습니다. 상세 규모나 원인은 전해지지 않았으나 응급실 체류 시간이 길어지는 추세입니다. 응급 진료 지연에 따른 환자 불편과 의료 현장 부담이 우려됩니다. 응급 상황 시 오클랜드 병원 대기 시간도 길어질 수 있어 건강 관리가 중요합니다.",
+    "title_en": "Increase in Emergency Room Wait Times",
+    "text_en": "The number of patients waiting for more than 6 hours in hospital emergency rooms has increased. While specific details on the scale or causes have not been released, emergency room stay times are trending upward. There are concerns about patient inconvenience and heightened burdens on the healthcare workforce due to delayed emergency care. In emergency situations, wait times at Auckland hospitals could also be prolonged, making personal health management crucial."
    },
    {
     "id": "af9e5dc54fe8",
     "region": "nz",
-    "title": "11월 전국 주택 거래 19% 급감…오클랜드 매각 지연",
-    "text": "11월 전국 주택 거래 19% 급감…오클랜드 매각 지연. 지난 11월 뉴질랜드 전체 주택 거래량이 1년 전보다 19% 감소했습니다. 특히 오클랜드 지역에서는 집이 팔리는 데 걸리는 기간이 더 길어진 것으로 나타났습니다.",
-    "title_en": "NZ house sales drop 19% in November as Auckland homes take l",
-    "text_en": "NZ house sales drop 19% in November as Auckland homes take longer to sell. New Zealand house sales fell 19 per cent in November compared with a year earlier. Properties in Auckland are taking longer to sell amid subdued buyer demand."
+    "title": "전국 주택 거래 19퍼센트 감소",
+    "text": "지난 11월 뉴질랜드 전체 주택 거래량이 1년 전보다 19퍼센트 감소했습니다. 특히 오클랜드 지역에서는 집이 팔리는 데 걸리는 기간이 더 길어진 것으로 나타났습니다. 매수 심리 위축 속에 당분간 주택 시장 관망세가 이어질 것으로 전망됩니다. 오클랜드 주택 시장 둔화는 향후 주거비나 렌트 협상 시 세입자에게 유리할 수 있습니다.",
+    "title_en": "Nationwide Housing Sales Drop 19 Percent",
+    "text_en": "Nationwide residential property sales across New Zealand fell by 19 percent in November compared to the same period a year ago. In particular, the Auckland region saw properties taking longer to sell. Amid a cooling in buyer sentiment, a wait-and-see attitude in the housing market is expected to persist for the time being. The slowdown in the Auckland housing market could potentially benefit tenants during future housing cost or rent negotiations."
    },
    {
     "id": "1db1721d95d1",
     "region": "nz",
-    "title": "소고기 다짐육 kg당 25달러·전기요금 9.4% 상승",
-    "text": "소고기 다짐육 kg당 25달러, 전기요금 9.4% 상승. 올해 뉴질랜드에서는 식료품과 공공요금 등 전반적인 생활 물가가 크게 올랐습니다. 소고기 다짐육이 kg당 25달러에 달했고 전기요금 9.4%, 가스요금은 11% 올랐습니다.",
-    "title_en": "Beef mince hits $25/kg and power bills jump 9.4% in high-cos",
-    "text_en": "Beef mince hits $25/kg and power bills jump 9.4% in high-cost year. Household essentials and utility bills surged across New Zealand over the past year. Stats NZ figures put beef mince at $25/kg, with electricity up 9.4% and gas up 11%."
+    "title": "소고기·전기요금 상승",
+    "text": "올해 뉴질랜드에서는 식료품과 공공요금 등 전반적인 생활 물가가 크게 올랐습니다. 소고기 다짐육이 킬로그램당 25달러에 달했고 전기요금 9.4퍼센트, 가스요금은 11퍼센트 올랐습니다. 글로벌 단백질 수요와 노후 전력망 비용 부담으로 생활비 압박이 계속될 전망입니다. 식료품과 전기, 가스 요금 급등으로 유학생의 월 생활비 부담이 커집니다.",
+    "title_en": "Beef and Electricity Prices Rise",
+    "text_en": "Overall living costs, including groceries and public utilities, increased significantly across New Zealand this year. Mince beef reached 25 New Zealand dollars per kilogram, while electricity prices rose by 9.4 percent and gas prices by 11 percent. Cost-of-living pressures are expected to continue due to global protein demand and the financial burden of aging power grids. The surge in grocery, electricity, and gas prices increases the monthly living expense burden for international students."
    }
   ],
   "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
-  "source": "template",
-  "intro_en": "It's Thursday, December 17. Here's today's top news from Auckland and New Zealand.",
-  "outro_en": "That's all for today's briefing. Have a great day."
+  "source": "ai",
+  "intro_en": "Thursday, December 17th, with news from Auckland and across New Zealand. Today, we bring you updates ranging from mayoral controversies to house prices and the cost of living.",
+  "outro_en": "That wraps up our briefing for today. Have a wonderful day."
  }
 }
