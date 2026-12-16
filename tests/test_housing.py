@@ -137,6 +137,14 @@ def test_build_keeps_previous_qv_when_blocked():
     assert "qv" not in hz.build({}).get("nz", {})
 
 
+def test_build_keeps_previous_rent_when_blocked():
+    prev = {"rent": {"month": "2026-10", "regions": [{"name": "Auckland Region", "median": 650}], "url": "u"}}
+    d = hz.build({}, prev)
+    assert d["rent"]["month"] == "2026-10" and d["rent"]["stale"] is True
+    assert "렌트 보증금 접속 실패 — 지난 값 유지" in d["warnings"]
+    assert "rent" not in hz.build({})
+
+
 def test_validate_requires_core():
     assert hz.validate({}) and not hz.validate({
         "sync": {"series": [1], "corr_5y": 0.5, "corr_10y": 0.4},

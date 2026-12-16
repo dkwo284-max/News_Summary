@@ -486,6 +486,9 @@ def build(raw: dict, prev: dict | None = None) -> dict:
     if raw.get("bond"):
         out["rent"] = parse_bond_regions(raw["bond"] if isinstance(raw["bond"], str) else raw["bond"].decode("utf-8", "ignore"))
         out["rent"]["url"] = URL["bond_page"]
+    elif prev.get("rent", {}).get("regions"):
+        out["rent"] = {**prev["rent"], "stale": True}
+        warn.append("렌트 보증금 접속 실패 — 지난 값 유지")
     else:
         warn.append("렌트 보증금 자료 없음")
 
