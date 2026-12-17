@@ -1,24 +1,34 @@
 """커리어 레이더 'AI 트렌드' 탭 데이터: 주요 AI 기업의 이번 주 발표 + LMArena 순위 (주 1회).
 
-- 기업별 Google 뉴스 RSS(키 없음, 최근 7일). 제목에 회사·모델 이름이 들어간 기사만, 회사당 후보 5건.
+- 기업별 Google 뉴스 RSS(키 없음, 최근 7일). 제목에 회사·모델 이름이 들어간 기사만, 회사당 후보 15건을
+  창 전체에 고르게(날짜마다 돌아가며 RSS 순서대로) 고른다. 여기에 주제 검색(AI 에이전트·컴퓨터 조작·코딩 에이전트)을 더해
+  추적 회사 이름이 제목에 있으면 그 회사로, 없으면 '기타 기업'으로 넣는다.
 - LMArena 공식 리더보드 데이터셋(Hugging Face lmarena-ai/leaderboard-dataset, latest 스냅숏)을
   datasets-server 의 /filter 로 읽는다(키 없음). 사람 투표 기반의 독립 평가.
-- AI(Gemini) 1요청: 기사마다 관련성·한국어 제목/요약·'왜 중요한가'·유형·중요도, 기사에 적힌 벤치마크 수치.
+- AI(Gemini) 2요청: ① 1차 분류(rank 모델) — 기사마다 관련성·유형·중요도·같은 사건 키·새 사실 여부·흐름 태그.
+  ② 2차 요약(summary 모델) — 고른 기사의 한국어 제목/요약/'왜 중요한가'·회사별 한 줄·이번 주 핵심 흐름 3개.
   기사 제목·설명에 없는 숫자가 들어간 문장은 버리고, 수치는 기사 원문에 있는 것만 남긴다(회사 발표·검증 전으로 표시).
-- 지난 스냅숏과 비교한 순위 변화, 이미 요약한 기사(다시 묻지 않음)는 ai-trends-history.json 에 쌓는다.
+- 같은 사건 기사는 하나로 묶고(관련 기사 수 표시), 지난 판에서 이미 다룬 사건의 반복 보도는 점수를 크게 깎고
+  새 사실이 더해진 후속은 조금만 깎아 이번 주에 처음 나온 정보가 위로 오게 한다.
+- 사건 기록(최근 90일)으로 회사별 12주 흐름·이번 주 뜬 키워드를 만든다. --backfill N 은 지난 N주를 한 주씩 모아
+  1차 분류만 해 기록을 채운다(처음 한 번).
+- 지난 스냅숏과 비교한 순위 변화, 이미 분류·요약한 기사(다시 묻지 않음)는 ai-trends-history.json 에 쌓는다.
 - 개인 정보(CV 등)는 다루지 않는다. 개인 맞춤 적용은 비공개 앱 안에서만 한다.
 
 결과: web/public/data/ai-trends.json, 기록: web/public/data/ai-trends-history.json
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import html
 import json
+import math
 import os
 import re
 import sys
 import time
+from collections import Counter
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -32,7 +42,7 @@ DATA = ROOT / "web" / "public" / "data"
 OUT, HIST = DATA / "ai-trends.json", DATA / "ai-trends-history.json"
 UA = "DailyBriefBot/1.0 (+https://github.com/dkwo284-max/News_Summary)"
 NZ = ZoneInfo("Pacific/Auckland")
-RSS = "https://news.google.com/rss/search?q={q}+when:{d}d&hl=en-US&gl=US&ceid=US:en"
+RSS = "https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"  # q 뒤에 when:7d 또는 after:/before:
 HF_FILTER = "https://datasets-server.huggingface.co/filter"
 HF_DATASET = "lmarena-ai/leaderboard-dataset"
 LOOKBACK_DAYS = 7
@@ -40,10 +50,16 @@ PAUSE = 2.5             # Google 뉴스 검색 사이 간격(초) — 몰아서 
 RETRY_WAITS = (10, 30)  # 429·5xx 뒤 다시 묻기 전 대기(초). Retry-After 가 더 길면 그 값(최대 60초)
 RETRY_BUDGET = 150      # 한 번 실행의 재시도 대기 합계 상한(초) — 전부 막힌 날 오래 끌지 않게
 SLEEP = time.sleep      # 테스트에서 바꿔 끼움
-PER_COMPANY = 5      # AI 에 보낼 회사당 후보 수
-KEEP_PER_COMPANY = 3  # 화면에 남길 회사당 기사 수
-KEEP_TOTAL = 36
+BACKFILL_RETRY_BUDGET = 240  # 지난 주 채우기 전체의 재시도 대기 합계 상한(초)
+BACKFILL_PAUSE = 4.0         # 지난 주 채우기는 검색이 200번 가까이라 간격을 더 넓게
+PER_COMPANY = 15      # 1차 분류에 보낼 회사당 후보 수(창 전체에 고르게)
+PER_TOPIC = 10        # 주제 검색 하나당 후보 수
+KEEP_PER_COMPANY = 3  # 화면에 남길 회사당 사건 수
+KEEP_ETC = 6          # '기타 기업' 칸에 남길 사건 수
+KEEP_TOTAL = 48
+OTHERS_MAX = 90       # 화면 아래 '이번 주 다른 소식'(고르지 않은 관련 사건) 상한
 SEEN_DAYS = 60
+HIST_WEEKS = 12
 
 # (id, 표시 이름, 한국어 이름, 묶음, Google 뉴스 검색어, 제목에 있어야 하는 이름 정규식)
 COMPANIES = [
@@ -62,7 +78,16 @@ COMPANIES = [
     ("baidu", "Baidu ERNIE", "바이두 어니", "cn", "Baidu ERNIE", r"baidu|\bernie\b"),
     ("minimax", "MiniMax", "미니맥스", "cn", '"MiniMax" AI', r"minimax"),
 ]
-GROUPS = {"us": "미국", "eu": "유럽", "cn": "중국"}
+ETC = ("etc", "Other companies", "기타 기업", "etc")
+GROUPS = {"us": "미국", "eu": "유럽", "cn": "중국", "etc": "기타"}
+# 주제 검색: (id, Google 뉴스 검색어, 제목에 있어야 하는 말). 추적 회사 이름이 제목에 있으면 그 회사, 아니면 '기타 기업'
+TOPICS = [
+    ("agent", '"AI agent" OR "AI agents" OR agentic', r"\bagent(s|ic)?\b"),
+    ("computer_use", '"computer use" OR "computer-use" OR "browser agent" OR "AI browser"', r"computer[- ]use|\bbrowser|\bagent"),
+    ("coding_agent", '"coding agent" OR "AI coding" OR "vibe coding"', r"\bcod(e|ing|er|ex)\b|developer|\bagent"),
+]
+# 주제 검색 기사·기타 기업의 회사 찾기: 제목용 이름 + 표시 이름 첫 단어(예: Google)
+CO_RX = {c[0]: re.compile(f"{c[5]}|\\b{re.escape(c[1].split()[0])}\\b", re.I) for c in COMPANIES}
 ARENA_DEPTH = 60  # 순위 기록 깊이 — 주간 변화와 'n위 밖 중국·오픈 웨이트 최상위'를 이 안에서 본다
 EXTRA_EACH = 2    # n위 밖에서 따로 보여 줄 중국 기업 모델·오픈 웨이트 모델 수(각각)
 ORG_NAMES = {"openai": "OpenAI", "google": "Google", "anthropic": "Anthropic", "meta": "Meta", "xai": "xAI",
@@ -125,8 +150,10 @@ def _ko_units(s: str) -> set[str]:
 
 # ── 뉴스 ─────────────────────────────────────────────────────
 
-def parse_feed(raw: bytes | str, co: str, name_re: str, now: datetime, days: int = LOOKBACK_DAYS) -> list[dict]:
-    """Google 뉴스 RSS → [{id, co, date, title, source, url, desc}] (최근 days 일, 제목에 회사·모델 이름이 있는 것만)"""
+def parse_feed(raw: bytes | str, co: str, name_re: str, now: datetime, days: int = LOOKBACK_DAYS,
+               until: date | None = None) -> list[dict]:
+    """Google 뉴스 RSS → [{id, co, date, title, source, url, desc}] (최근 days 일, 제목에 회사·모델 이름이 있는 것만, RSS 순서 유지).
+    until: 이 날(뉴질랜드 날짜) 뒤의 기사는 뺀다(지난 주 채우기용)."""
     feed = feedparser.parse(raw)
     cutoff = now - timedelta(days=days)
     rx = re.compile(name_re, re.I)
@@ -151,16 +178,21 @@ def parse_feed(raw: bytes | str, co: str, name_re: str, now: datetime, days: int
         url = e.get("link", "")
         if not url.startswith("https://"):
             continue
-        out.append({"id": item_id(url, title), "co": co, "date": when.astimezone(NZ).date().isoformat(),
+        day = when.astimezone(NZ).date()
+        if until and day > until:
+            continue
+        out.append({"id": item_id(url, title), "co": co, "date": day.isoformat(),
                     "title": title[:200], "source": source[:60], "url": url, "desc": desc[:300]})
     return out
 
 
-def get_rss(client: httpx.Client, q: str, stats: dict) -> httpx.Response:
-    """429·5xx 면 잠시 기다렸다 다시(최대 2번, 실행 전체 대기 합계는 RETRY_BUDGET 까지)"""
+def get_rss(client: httpx.Client, q: str, stats: dict, span: str = f"when:{LOOKBACK_DAYS}d") -> httpx.Response:
+    """429·5xx 면 잠시 기다렸다 다시(최대 2번, 실행 전체 대기 합계는 stats['budget'] 또는 RETRY_BUDGET 까지).
+    span: 'when:7d' 또는 'after:2026-10-01+before:2026-10-09'(Google 뉴스 검색 연산자)"""
     waits = list(RETRY_WAITS)
+    budget = stats.get("budget", RETRY_BUDGET)
     while True:
-        r = client.get(RSS.format(q=quote_plus(q), d=LOOKBACK_DAYS))
+        r = client.get(RSS.format(q=quote_plus(q) + "+" + span))
         if r.status_code not in (429, 500, 502, 503) or not waits:
             r.raise_for_status()
             return r
@@ -169,39 +201,74 @@ def get_rss(client: httpx.Client, q: str, stats: dict) -> httpx.Response:
             w = max(w, min(60, int(r.headers.get("retry-after") or 0)))
         except ValueError:
             pass
-        if stats.get("waited", 0) + w > RETRY_BUDGET:
+        if stats.get("waited", 0) + w > budget:
             r.raise_for_status()
         stats["waited"] = stats.get("waited", 0) + w
         stats["retries"] = stats.get("retries", 0) + 1
         SLEEP(w)
 
 
-def collect_news(client: httpx.Client, now: datetime, stats: dict) -> list[dict]:
+def _title_key(x: dict) -> str:
+    return re.sub(r"\W+", "", x["title"].lower())[:60]
+
+
+def spread(items: list[dict], cap: int) -> list[dict]:
+    """창 전체에 고르게: 날짜(최신부터)마다 RSS 순서(관련도)대로 한 건씩 돌아가며 cap 건까지 — 최신 몇 건만 보면
+    주 초반의 큰 발표가 빠지고, 같은 날 기사만 몰린다."""
+    by: dict[str, list[dict]] = {}
+    for x in items:
+        by.setdefault(x["date"], []).append(x)
+    days = sorted(by, reverse=True)
+    out: list[dict] = []
+    while len(out) < cap and any(by[d] for d in days):
+        for d in days:
+            if by[d] and len(out) < cap:
+                out.append(by[d].pop(0))
+    return out
+
+
+def company_of(text: str) -> str:
+    """제목·회사 이름에서 추적 회사 찾기(앞 순서 우선), 없으면 'etc'"""
+    for co, rx in CO_RX.items():
+        if text and rx.search(text):
+            return co
+    return ETC[0]
+
+
+def collect_news(client: httpx.Client, now: datetime, stats: dict, days: int = LOOKBACK_DAYS,
+                 until: date | None = None, span: str | None = None, pause: float = PAUSE) -> list[dict]:
+    """회사별 검색(회사당 PER_COMPANY) + 주제 검색(PER_TOPIC, 회사 이름이 제목에 있으면 그 회사·없으면 기타 기업).
+    같은 기사(링크·제목)는 한 번만."""
+    span = span or f"when:{days}d"
     seen_ids: set[str] = set()
     seen_titles: set[str] = set()
     out: list[dict] = []
-    for i, (co, _name, _ko, _grp, q, name_re) in enumerate(COMPANIES):
+    queries = [(co, q, name_re, PER_COMPANY, False) for co, _n, _k, _g, q, name_re in COMPANIES]
+    queries += [(tid, q, rx, PER_TOPIC, True) for tid, q, rx in TOPICS]
+    for i, (key, q, name_re, cap, topic) in enumerate(queries):
         if i:
-            SLEEP(PAUSE)
+            SLEEP(pause)
         stats["queries"] = stats.get("queries", 0) + 1
         try:
-            r = get_rss(client, q, stats)
-            items = parse_feed(r.content, co, name_re, now)
+            r = get_rss(client, q, stats, span)
+            items = parse_feed(r.content, key, name_re, now, days, until)
         except Exception as e:  # noqa: BLE001
-            log(f"warn: news {co}: {type(e).__name__} {e}"[:200])
+            log(f"warn: news {key}: {type(e).__name__} {e}"[:200])
             stats["failed"] = stats.get("failed", 0) + 1
             continue
-        got = 0
-        for x in sorted(items, key=lambda x: x["date"], reverse=True):
-            key = re.sub(r"\W+", "", x["title"].lower())[:60]
-            if x["id"] in seen_ids or key in seen_titles:
+        fresh, local = [], set()
+        for x in items:
+            k = _title_key(x)
+            if x["id"] in seen_ids or k in seen_titles or k in local:
                 continue
+            local.add(k)
+            if topic:
+                x["co"], x["topic"] = company_of(x["title"]), key
+            fresh.append(x)
+        for x in spread(fresh, cap):
             seen_ids.add(x["id"])
-            seen_titles.add(key)
+            seen_titles.add(_title_key(x))
             out.append(x)
-            got += 1
-            if got >= PER_COMPANY:
-                break
     return out
 
 
@@ -344,40 +411,86 @@ def collect_arena(client: httpx.Client, hist: dict, warnings: list[str]) -> dict
             "url": "https://lmarena.ai/leaderboard"}
 
 
-# ── AI 요약 ──────────────────────────────────────────────────
+# ── AI: 1차 분류(사건·새 정보·태그) → 신규성 가중 선별 → 2차 한국어 요약 ─────────
+# 같은 사건을 다룬 기사는 하나로 묶고(관련 기사 수로 화제성 표시), 지난주까지 이미 보여 준 사건의 반복 보도는
+# 크게 깎고 새 사실이 더해진 후속은 조금만 깎아, 이번 주에 처음 나온 정보가 위로 오게 한다.
 
-AI_SYSTEM = (
-    "너는 AI 업계 소식을 한국어로 정리하는 테크 애널리스트다. 독자는 뉴질랜드에서 일자리를 찾는 한국인 엔지니어·PM이며, "
-    "면접에서 'AI 트렌드를 어떻게 따라가고 있나'에 답할 소재를 찾는다. 기사(id)마다 다음을 채운다.\n"
-    "- relevant: 해당 회사의 AI 모델·제품·연구·안전·사업·정책·칩에 대한 실질적 소식이면 true. 주가 단순 등락, 의견 칼럼, 동명이인·무관한 회사, 같은 내용의 반복 기사면 false. false 면 나머지 글 필드는 빈 문자열.\n"
-    "- title_ko: 자연스러운 한국어 제목(40자 이내). summary_ko: 무엇이 발표·보도됐는지 한 문장(90자 이내).\n"
-    "- why_ko: 업계·일하는 방식 관점에서 왜 중요한지 한 문장(90자 이내). 예: 코딩·문서 업무 자동화, 비용 하락, 규제 변화, 경쟁 구도.\n"
-    "- 주어진 제목·설명에 있는 사실만 쓴다. 기사에 없는 숫자·날짜·모델명·성능을 지어내지 않는다. 금액·수치는 기사 표기 그대로 쓰거나 값이 정확히 같은 한국어 단위로만 옮긴다(예: $17 billion → 170억 달러). 어림·반올림 금지. 회사·모델 이름은 원래 영문 표기를 써도 된다.\n"
-    "- type: model(새 모델) product(제품·기능) agent(에이전트·코딩 도구) research(연구) safety(안전·정렬) business(투자·매출·제휴) policy(규제·소송) chip(칩·인프라) people(인사·조직) other.\n"
-    "- imp: 1(참고) 2(주목) 3(업계 판도를 바꿀 발표 — 주요 신모델 공개, 대형 투자·인수, 핵심 규제). 3은 전체의 15% 이내.\n"
-    "- claims: 기사 제목·설명에 벤치마크 이름과 점수가 함께 적혀 있을 때만 {model, bench, value}. value 는 기사 표기 그대로(예: '80.9%'). 없으면 빈 배열.\n"
-    "마지막으로 week_ko: relevant 기사 전체를 보고 이번 주 흐름을 한국어 두 문장(150자 이내)으로. 기사에 없는 숫자는 쓰지 않는다."
+TAGS = {
+    "computer_use": "컴퓨터 조작 에이전트", "work_agent": "업무 에이전트", "coding_agent": "코딩 에이전트",
+    "reasoning": "추론 모델", "multimodal": "이미지·영상 AI", "voice": "실시간 음성", "open_weight": "오픈 웨이트",
+    "efficiency": "경량·비용 절감", "device": "온디바이스·AI 기기", "search": "AI 검색·브라우저",
+    "security": "보안·사이버", "safety": "안전·정렬", "regulation": "규제·소송", "compute": "칩·데이터센터",
+    "funding": "투자·IPO", "enterprise": "기업 도입", "partnership": "제휴·플랫폼", "robotics": "로봇·물리 AI",
+    "science": "과학·연구", "talent": "인재·조직",
+}
+IMP_W = {1: 1.0, 2: 2.5, 3: 4.0}
+NOV_W = {"new": 2.0, "follow": 0.5, "repeat": -2.5}
+NOV_KO = {"new": "새 사건", "follow": "후속(새 사실 있음)", "repeat": "다시 보도"}
+SHOWN_GAP_DAYS = 2       # 이만큼 앞선 판(실행)에서 보여 준 사건은 '이미 본 소식'(같은 날·다음 날 다시 돌린 것은 같은 판)
+EVENT_CONTEXT_DAYS = 42  # 1차 분류 때 AI 에 보여 주는 지난 사건 기간
+EVENT_CONTEXT_MAX = 160  # 그중 보여 주는 수(화면에 나왔거나 중요도 2 이상 먼저)
+EVENT_KEEP_DAYS = 90
+TRIAGE_MAX = 260         # 1차 분류 한 번에 보낼 기사 수 상한
+MAX_REPEAT_PER_CO = 1    # 회사마다 '다시 보도'는 빈자리가 있어도 1건까지만
+# 12주 흐름의 색 묶음: 모델·연구 / 제품·에이전트 / 인프라·사업 / 규제·안전
+MACRO = {"model": "mr", "research": "mr", "product": "pa", "agent": "pa", "other": "pa",
+         "chip": "ib", "business": "ib", "people": "ib", "policy": "rs", "safety": "rs"}
+
+TRIAGE_SYSTEM = (
+    "너는 AI 업계 기사 분류기다. 기사(id)마다 필드를 채운다. 한국어 문장은 쓰지 않는다.\n"
+    "- relevant: 회사의 AI 모델·제품·에이전트·연구·안전·사업·정책·칩에 대한 실질적 소식이면 true. 주가 단순 등락, 의견 칼럼·목록·순위 기사, "
+    "무관한 회사·동명이인, 작은 회사의 홍보성 보도자료면 false.\n"
+    "- type: model(새 모델) product(제품·기능) agent(에이전트·코딩 도구) research(연구) safety(안전·정렬) business(투자·매출·제휴) "
+    "policy(규제·소송) chip(칩·인프라) people(인사·조직) other.\n"
+    "- imp: 1(참고) 2(주목) 3(업계 판도를 바꿀 발표 — 주요 신모델·에이전트 공개, 대형 투자·인수, 핵심 규제). 3은 전체의 15% 이내.\n"
+    "- event: 같은 사건을 다룬 기사끼리 같은 키. 영어 소문자·숫자·하이픈 3~6단어(예: openai-skydive-launch). "
+    "같은 사건 = 같은 발표·출시·거래·소송과 그 후속 보도. 같은 제품이라도 새 단계(정식 출시, 새 버전, 대상 확대)는 새 사건(새 키). "
+    "아래 [지난 사건]에 같은 사건이 있으면 그 키를 그대로 쓴다.\n"
+    "- new_info: [지난 사건]의 사건이면, 기사에 그때 없던 새 사실(새 수치·계약·판결·일정·확대)이 있을 때만 true, "
+    "같은 내용을 다시 전하거나 반응·분석·전망만 하면 false. [지난 사건]에 없는 사건이면 true.\n"
+    "- tags: 다음 태그 id 중 0~3개: " + ", ".join(f"{k}({v})" for k, v in TAGS.items()) + ".\n"
+    "- new_tag: 태그 목록에 없는 뚜렷한 새 흐름이면 한국어 2~12자 이름, 아니면 빈 문자열.\n"
+    "- org: 기사 주인공 회사의 영문 이름(예: Microsoft). 모르면 빈 문자열."
 )
-AI_SCHEMA = {"type": "object", "properties": {
+TRIAGE_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object", "properties": {
+    "id": {"type": "string"}, "relevant": {"type": "boolean"}, "type": {"type": "string", "enum": TYPES},
+    "imp": {"type": "integer"}, "event": {"type": "string"}, "new_info": {"type": "boolean"},
+    "tags": {"type": "array", "items": {"type": "string", "enum": list(TAGS)}}, "new_tag": {"type": "string"}, "org": {"type": "string"}},
+    "required": ["id", "relevant", "type", "imp", "event", "new_info", "tags", "new_tag", "org"], "additionalProperties": False}}},
+    "required": ["items"], "additionalProperties": False}
+
+DETAIL_SYSTEM = (
+    "너는 AI 업계 소식을 한국어로 정리하는 테크 애널리스트다. 독자는 뉴질랜드에서 일자리를 찾는 한국인 엔지니어·PM이며, "
+    "면접에서 'AI 트렌드를 어떻게 따라가고 있나'에 답할 소재를 찾는다. 기사마다 [새 사건]·[후속]·[다시 보도] 표시가 있다. "
+    "이미 나온 내용의 반복보다 새로운 정보가 중요하다.\n"
+    "1) items: '요약 필요' 표시가 있는 기사(id)마다 title_ko(자연스러운 한국어 제목 40자 이내), summary_ko(무엇이 발표·보도됐는지 한 문장 90자 이내), "
+    "why_ko(업계·일하는 방식 관점에서 왜 중요한지 한 문장 90자 이내), claims(기사 제목·설명에 벤치마크 이름과 점수가 함께 있을 때만 "
+    "{model, bench, value}, value 는 기사 표기 그대로. 없으면 빈 배열).\n"
+    "2) co_lines: 기사가 있는 회사(co)마다 이번 주 그 회사의 흐름을 한 문장(60자 이내)으로. 새 사건을 앞세운다.\n"
+    "3) trends: 이번 주 가장 중요한 흐름 3개. 여러 회사에 걸친 흐름이면 더 좋고, 새 사건 위주로. title(20자 이내), "
+    "text(면접에서 쓸 수 있게 무엇이 왜 중요한지 한두 문장 120자 이내), ids(근거 기사 id 1~4개).\n"
+    "4) week_ko: 이번 주 흐름을 한국어 두 문장(150자 이내).\n"
+    "주어진 제목·설명에 있는 사실만 쓴다. 기사에 없는 숫자·날짜·모델명·성능을 지어내지 않는다. 금액·수치는 기사 표기 그대로 쓰거나 "
+    "값이 정확히 같은 한국어 단위로만 옮긴다(예: $17 billion → 170억 달러). 어림·반올림 금지. 회사·모델 이름은 원래 영문 표기를 써도 된다."
+)
+_CLAIM = {"type": "object", "properties": {"model": {"type": "string"}, "bench": {"type": "string"}, "value": {"type": "string"}},
+          "required": ["model", "bench", "value"], "additionalProperties": False}
+DETAIL_SCHEMA = {"type": "object", "properties": {
     "week_ko": {"type": "string"},
     "items": {"type": "array", "items": {"type": "object", "properties": {
-        "id": {"type": "string"}, "relevant": {"type": "boolean"}, "title_ko": {"type": "string"}, "summary_ko": {"type": "string"},
-        "why_ko": {"type": "string"}, "type": {"type": "string", "enum": TYPES}, "imp": {"type": "integer"},
-        "claims": {"type": "array", "items": {"type": "object", "properties": {
-            "model": {"type": "string"}, "bench": {"type": "string"}, "value": {"type": "string"}},
-            "required": ["model", "bench", "value"], "additionalProperties": False}}},
-        "required": ["id", "relevant", "title_ko", "summary_ko", "why_ko", "type", "imp", "claims"], "additionalProperties": False}}},
-    "required": ["week_ko", "items"], "additionalProperties": False}
+        "id": {"type": "string"}, "title_ko": {"type": "string"}, "summary_ko": {"type": "string"}, "why_ko": {"type": "string"},
+        "claims": {"type": "array", "items": _CLAIM}},
+        "required": ["id", "title_ko", "summary_ko", "why_ko", "claims"], "additionalProperties": False}},
+    "co_lines": {"type": "array", "items": {"type": "object", "properties": {"co": {"type": "string"}, "line": {"type": "string"}},
+                                            "required": ["co", "line"], "additionalProperties": False}},
+    "trends": {"type": "array", "items": {"type": "object", "properties": {
+        "title": {"type": "string"}, "text": {"type": "string"}, "ids": {"type": "array", "items": {"type": "string"}}},
+        "required": ["title", "text", "ids"], "additionalProperties": False}}},
+    "required": ["week_ko", "items", "co_lines", "trends"], "additionalProperties": False}
 
 
-def ai_prompt(items: list[dict]) -> str:
-    names = {c[0]: c[1] for c in COMPANIES}
-    lines = []
-    for x in items:
-        lines.append(f"[{x['id']}] ({names.get(x['co'], x['co'])}, {x['date']}, {x['source'] or '출처 미상'}) {x['title']}")
-        if x.get("desc"):
-            lines.append(f"  설명: {x['desc'][:240]}")
-    return "\n".join(lines)
+def _names() -> dict[str, str]:
+    return {**{c[0]: c[1] for c in COMPANIES}, "etc": ETC[1]}
 
 
 def _src_text(x: dict) -> str:
@@ -391,61 +504,449 @@ def _ok_text(t: str, src: str, limit: int) -> str:
     return t
 
 
-def check_ai(r: dict, items: list[dict]) -> tuple[dict[str, dict], str]:
-    """AI 응답 검증: 길거나 기사에 없는 숫자가 들어간 문장은 버리고, 수치는 벤치마크 이름·값이 기사에 그대로 있을 때만."""
+def _claims(it: dict, src: str) -> list[dict]:
+    """벤치마크 이름·값이 기사 제목·설명에 그대로 있을 때만"""
+    out, low = [], src.lower()
+    for c in it.get("claims") or []:
+        bench, val, model = (str(c.get(k) or "").strip() for k in ("bench", "value", "model"))
+        if not bench or not val or not model or bench.lower() not in low or not _nums(val) or not _nums(val) <= _nums(src) \
+                or val.replace(",", "").split("%")[0].strip().lower() not in low.replace(",", ""):
+            continue
+        out.append({"model": model[:60], "bench": bench[:60], "value": val[:20]})
+    return out[:3]
+
+
+def norm_event(s: str | None, fallback: str) -> str:
+    k = re.sub(r"[^a-z0-9]+", "-", (s or "").lower()).strip("-")[:60].strip("-")
+    return k if len(k) >= 3 else fallback
+
+
+def known_events(hist: dict, today: date) -> list[tuple[str, dict]]:
+    """1차 분류에 보여 줄 지난 사건: 최근 EVENT_CONTEXT_DAYS 일, 화면에 나왔거나 중요도 2 이상을 먼저, 최근 순"""
+    cut = (today - timedelta(days=EVENT_CONTEXT_DAYS)).isoformat()
+    rows = [(k, e) for k, e in hist.get("events", {}).items() if (e.get("last") or "") >= cut]
+    rows.sort(key=lambda kv: (bool(kv[1].get("shown")) or (kv[1].get("imp") or 1) >= 2, kv[1].get("last") or "", kv[0]), reverse=True)
+    return rows[:EVENT_CONTEXT_MAX]
+
+
+def triage_prompt(items: list[dict], known: list[tuple[str, dict]]) -> str:
+    names = _names()
+    lines = ["[지난 사건] (키 | 회사 | 처음 본 날 | 제목)"]
+    lines += [f"- {k} | {names.get(e.get('co'), e.get('co'))} | {e.get('first', '')} | {str(e.get('title', ''))[:70]}" for k, e in known] \
+        or ["- (없음)"]
+    lines += ["", "[기사]"]
+    for x in items:
+        lines.append(f"[{x['id']}] ({names.get(x['co'], x['co'])}, {x['date']}, {x['source'] or '출처 미상'}) {x['title']}")
+        if x.get("desc"):
+            lines.append(f"  설명: {x['desc'][:200]}")
+    return "\n".join(lines)
+
+
+def check_triage(r: dict, items: list[dict]) -> dict[str, dict]:
     by = {x["id"]: x for x in items}
-    ok: dict[str, dict] = {}
+    out: dict[str, dict] = {}
     for it in (r or {}).get("items", []):
         x = by.get(str(it.get("id")))
         if not x:
             continue
-        src = _src_text(x)
+        ev = norm_event(it.get("event"), f"{x['co']}-{x['id']}")
         if not it.get("relevant"):
-            ok[x["id"]] = {"relevant": False}
+            out[x["id"]] = {"relevant": False, "event": ev}
             continue
         typ = it.get("type") if it.get("type") in TYPES else "other"
         try:
             imp = max(1, min(3, int(it.get("imp") or 1)))
         except (TypeError, ValueError):
             imp = 1
-        claims = []
-        low = src.lower()
-        for c in it.get("claims") or []:
-            bench, val, model = (str(c.get(k) or "").strip() for k in ("bench", "value", "model"))
-            if not bench or not val or not model or bench.lower() not in low or not _nums(val) or not _nums(val) <= _nums(src) \
-                    or val.replace(",", "").split("%")[0].strip().lower() not in low.replace(",", ""):
-                continue
-            claims.append({"model": model[:60], "bench": bench[:60], "value": val[:20]})
-        ok[x["id"]] = {"relevant": True, "title_ko": _ok_text(it.get("title_ko"), src, 60), "summary_ko": _ok_text(it.get("summary_ko"), src, 140),
-                       "why_ko": _ok_text(it.get("why_ko"), src, 140), "type": typ, "imp": imp, "claims": claims[:3]}
-    all_src = " ".join(_src_text(x) for x in items)
-    week = _ok_text(r.get("week_ko") if isinstance(r, dict) else "", all_src, 220)
-    return ok, week
+        tags: list[str] = []
+        for t in it.get("tags") or []:
+            if t in TAGS and t not in tags:
+                tags.append(t)
+        nt = re.sub(r"\s+", " ", str(it.get("new_tag") or "")).strip()
+        if not 2 <= len(nt) <= 12 or re.search(r"[^\w\s·\-]", nt) or (_nums(nt) - _nums(_src_text(x))) or nt in TAGS.values():
+            nt = ""
+        org = re.sub(r"[^\w .&\-]", "", str(it.get("org") or "")).strip()[:30]
+        g = {"relevant": True, "type": typ, "imp": imp, "event": ev, "new_info": bool(it.get("new_info", True)), "tags": tags[:3],
+             "new_tag": nt, "org": org}
+        out[x["id"]] = {k: v for k, v in g.items() if v not in ("", [])}  # 빈 값은 저장하지 않음(기록 파일 크기)
+    return out
 
 
-def _needs_ai(x: dict, seen: dict) -> bool:
-    """처음 보는 기사, 또는 관련 기사인데 한국어 제목이 검사에서 빠진 기사(한 번만 다시)"""
+def needs_triage(x: dict, seen: dict) -> bool:
     s = seen.get(x["id"])
-    return s is None or bool(s.get("relevant") and not s.get("title_ko") and not s.get("retried"))
+    return s is None or "event" not in s
 
 
-def apply_ai(items: list[dict], hist: dict, llm) -> str:
+def apply_triage(items: list[dict], hist: dict, llm, today: date) -> int:
     seen = hist.setdefault("seen", {})
-    todo = [x for x in items if _needs_ai(x, seen)]
+    todo = sorted((x for x in items if needs_triage(x, seen)), key=lambda x: x["date"], reverse=True)[:TRIAGE_MAX]
     if not todo:
-        return ""
-    r = llm.json_call(task="summary", system=AI_SYSTEM, user=ai_prompt(todo), schema=AI_SCHEMA, max_tokens=16000)
-    got, week = check_ai(r, todo)
+        return 0
+    r = llm.json_call(task="rank", system=TRIAGE_SYSTEM, user=triage_prompt(todo, known_events(hist, today)),
+                      schema=TRIAGE_SCHEMA, max_tokens=32000)
+    got = check_triage(r, todo)
     for x in todo:
         g = got.get(x["id"])
         if g is not None:
-            seen[x["id"]] = {"date": x["date"], **g, **({"retried": True} if x["id"] in seen else {})}
-    return week
+            old = seen.get(x["id"], {})
+            keep = {k: old[k] for k in ("title_ko", "summary_ko", "why_ko", "claims", "ko_tries") if old.get(k)}
+            if old.get("retried"):  # 예전 형식: 한국어 제목을 한 번 다시 물었음
+                keep["ko_tries"] = max(keep.get("ko_tries", 0), 1)
+            seen[x["id"]] = {"date": x["date"], **keep, **g}
+    return len(got)
 
 
-def add_ai(items: list[dict], hist: dict, no_ai: bool) -> str:
+def _co(x: dict, g: dict) -> str:
+    """기타 기업 기사라도 AI 가 찾은 주인공 회사가 추적 회사면 그 회사로"""
+    if x["co"] == ETC[0] and g.get("org"):
+        return company_of(g["org"])
+    return x["co"]
+
+
+def is_known(e: dict | None, start: date, today: date) -> bool:
+    """이미 나온 사건: 이번 창보다 먼저 보도됐거나, 앞선 판(SHOWN_GAP_DAYS 이상 전 실행)에서 화면에 보여 준 사건"""
+    if not e:
+        return False
+    gap = (today - timedelta(days=SHOWN_GAP_DAYS)).isoformat()
+    return (e.get("first") or "9999") < start.isoformat() or any(w <= gap for w in e.get("shown", []))
+
+
+def cluster_events(items: list[dict], seen: dict, hist: dict, today: date, days: int = LOOKBACK_DAYS) -> list[dict]:
+    """같은 사건 기사 묶기 + 점수(중요도·신규성·보도량·최신).
+    AI 분류가 없는 기사는 각자 한 사건(중요도는 예전 분류가 있으면 그 값, 없으면 1). 분류 없는 기타 기업 기사는 뺀다(잡음)."""
+    events = hist.get("events", {})
+    start = today - timedelta(days=days - 1)
+    groups: dict[str, list[dict]] = {}
+    for x in items:
+        g = seen.get(x["id"])
+        if g is not None and g.get("relevant") is False:
+            continue
+        if (g is None or "event" not in g) and x["co"] == ETC[0]:
+            continue
+        groups.setdefault((g or {}).get("event") or f"{x['co']}-{x['id']}", []).append(x)
+    out = []
+    for key, xs in groups.items():
+        info = {x["id"]: (seen.get(x["id"]) or {}) for x in xs}
+        cos = Counter(_co(x, info[x["id"]]) for x in xs)
+        named = [c for c, _ in cos.most_common() if c != ETC[0]]
+        co = named[0] if named else ETC[0]
+        imp = max((i.get("imp") or 1) for i in info.values())
+        novel = "new" if not is_known(events.get(key), start, today) else \
+            "follow" if any(i.get("new_info") for i in info.values()) else "repeat"
+
+        def order(x, novel=novel, info=info):
+            i = info[x["id"]]
+            d = _ord(x["date"])
+            return (bool(i.get("new_info")) if novel != "new" else True, i.get("imp") or 1, bool(i.get("title_ko")),
+                    d if novel == "follow" else -d)
+        xs = sorted(xs, key=order, reverse=True)  # 대표 기사: (후속이면 새 사실 있는) 중요도 높은 기사, 새 사건은 첫 보도
+        rep = xs[0]
+        ri = info[rep["id"]]
+        dates = sorted(x["date"] for x in xs)
+        try:
+            recency = max(0.0, min(1.0, (date.fromisoformat(dates[-1]) - start).days / max(1, days - 1))) * 0.5
+        except ValueError:
+            recency = 0.0
+        score = IMP_W.get(imp, 1.0) + NOV_W[novel] + min(1.5, 0.5 * math.log2(len(xs))) + recency
+        tags = [t for t, _ in Counter(t for i in info.values() for t in i.get("tags", [])).most_common(3)]
+        new_tags = Counter(i.get("new_tag") for i in info.values() if i.get("new_tag"))
+        orgs = Counter(i.get("org") for i in info.values() if i.get("org"))
+        srcs: list[str] = []
+        for x in xs[1:]:
+            if x["source"] and x["source"] != rep["source"] and x["source"] not in srcs:
+                srcs.append(x["source"])
+        types = Counter(i.get("type") for i in info.values() if i.get("type"))
+        fresh = sorted({x["date"] for x in xs if info[x["id"]].get("new_info")})
+        out.append({"key": key, "co": co, "rep": rep, "items": xs, "imp": imp, "novel": novel, "related": len(xs),
+                    "srcs": srcs[:3], "tags": tags, "new_tag": new_tags.most_common(1)[0][0] if new_tags else "",
+                    "org": ri.get("org") or (orgs.most_common(1)[0][0] if orgs else ""),
+                    "type": ri.get("type") or (types.most_common(1)[0][0] if types else "other"),
+                    "ai": "event" in ri, "first": dates[0], "last": dates[-1], "fresh": fresh, "score": round(score, 2)})
+    return sorted(out, key=lambda c: (-c["score"], c["last"], c["key"]))
+
+
+def _ord(d: str) -> int:
+    try:
+        return date.fromisoformat(d).toordinal()
+    except ValueError:
+        return 0
+
+
+def select_clusters(clusters: list[dict]) -> tuple[list[dict], list[dict]]:
+    """점수순으로 회사마다 3건(기타 기업 6건), '다시 보도'는 회사마다 1건까지. 나머지는 others."""
+    sel, others = [], []
+    per, rep_n = Counter(), Counter()
+    for c in clusters:
+        cap = KEEP_ETC if c["co"] == "etc" else KEEP_PER_COMPANY
+        if per[c["co"]] < cap and (c["novel"] != "repeat" or rep_n[c["co"]] < MAX_REPEAT_PER_CO) and len(sel) < KEEP_TOTAL:
+            sel.append(c)
+            per[c["co"]] += 1
+            rep_n[c["co"]] += c["novel"] == "repeat"
+        else:
+            others.append(c)
+    return sel, others
+
+
+def _cluster_src(c: dict) -> str:
+    return " ".join(_src_text(x) for x in c["items"])
+
+
+def needs_ko(s: dict) -> bool:
+    return bool(s.get("relevant", True)) and not s.get("title_ko") and s.get("ko_tries", 0) < 2
+
+
+def detail_prompt(sel: list[dict], seen: dict, needs: set[str]) -> str:
+    names = _names()
+    lines = []
+    for c in sel:
+        x = c["rep"]
+        g = seen.get(x["id"]) or {}
+        who = names.get(c["co"], c["co"]) + (f"·{c['org']}" if c["co"] == "etc" and c.get("org") else "")
+        mark = " [요약 필요]" if x["id"] in needs else ""
+        lines.append(f"[{x['id']}] (co={c['co']} {who}, {x['date']}, {x['source'] or '출처 미상'}, [{NOV_KO[c['novel']]}], "
+                     f"관련 기사 {c['related']}건){mark} {x['title']}")
+        if x.get("desc"):
+            lines.append(f"  설명: {x['desc'][:200]}")
+        for y in c["items"][1:3]:
+            lines.append(f"  같은 사건 다른 기사: {y['title'][:150]}")
+        if not mark and g.get("title_ko"):
+            lines.append(f"  한국어 제목: {g['title_ko']}")
+    return "\n".join(lines)
+
+
+def check_detail(r: dict, sel: list[dict], needs: set[str]) -> tuple[dict[str, dict], dict[str, str], list[dict], str]:
+    """2차 응답 검증: 기사에 없는 숫자가 든 문장은 버림. 회사 한 줄은 그 회사 기사들, 트렌드는 근거 기사들 기준."""
+    r = r if isinstance(r, dict) else {}
+    reps = {c["rep"]["id"]: c for c in sel}
+    items: dict[str, dict] = {}
+    for it in r.get("items", []):
+        i = str(it.get("id"))
+        c = reps.get(i)
+        if not c or i not in needs:
+            continue
+        src = _cluster_src(c)
+        items[i] = {"title_ko": _ok_text(it.get("title_ko"), src, 60), "summary_ko": _ok_text(it.get("summary_ko"), src, 140),
+                    "why_ko": _ok_text(it.get("why_ko"), src, 140), "claims": _claims(it, src)}
+    by_co: dict[str, list[str]] = {}
+    for c in sel:
+        by_co.setdefault(c["co"], []).append(_cluster_src(c))
+    lines: dict[str, str] = {}
+    for cl in r.get("co_lines", []):
+        co = str(cl.get("co"))
+        t = _ok_text(cl.get("line"), " ".join(by_co.get(co, [])), 90) if co in by_co else ""
+        if t:
+            lines[co] = t
+    trends = []
+    for t in r.get("trends", [])[:3]:
+        ids = [i for i in dict.fromkeys(str(i) for i in (t.get("ids") or [])) if i in reps][:4]
+        if not ids:
+            continue
+        src = " ".join(_cluster_src(reps[i]) for i in ids)
+        title, text = _ok_text(t.get("title"), src, 24), _ok_text(t.get("text"), src, 170)
+        if title and text:
+            trends.append({"title": title, "text": text, "ids": ids})
+    week = _ok_text(r.get("week_ko"), " ".join(_cluster_src(c) for c in sel), 220)
+    return items, lines, trends, week
+
+
+def apply_detail(sel: list[dict], hist: dict, llm, prev: dict) -> tuple[dict, list, str]:
+    """2차: 요약이 필요한 기사 + 회사별 한 줄 + 핵심 트렌드 3개 + 이번 주 한 줄. 고른 기사가 지난번과 같고 새로 요약할 것도 없으면 그대로."""
+    seen = hist.setdefault("seen", {})
+    needs = {c["rep"]["id"] for c in sel if needs_ko(seen.get(c["rep"]["id"]) or {})}
+    ids = [c["rep"]["id"] for c in sel]
+    if not sel:
+        return {}, [], ""
+    if not needs and prev.get("co_lines") and [y.get("id") for y in prev.get("news", [])] == ids:
+        return prev["co_lines"], prev.get("trends", []), prev.get("headline_ko", "")
+    r = llm.json_call(task="summary", system=DETAIL_SYSTEM, user=detail_prompt(sel, seen, needs), schema=DETAIL_SCHEMA, max_tokens=24000)
+    items, lines, trends, week = check_detail(r, sel, needs)
+    for c in sel:
+        i = c["rep"]["id"]
+        if i not in needs:
+            continue
+        s = seen.setdefault(i, {"date": c["rep"]["date"], "relevant": True})
+        g = items.get(i) or {}
+        s.update({k: v for k, v in g.items() if v})
+        s["ko_tries"] = s.get("ko_tries", 0) + 1
+    return lines, trends, week
+
+
+def news_item(c: dict, seen: dict) -> dict:
+    x = c["rep"]
+    g = seen.get(x["id"]) or {}
+    y = {k: x[k] for k in ("id", "date", "title", "source", "url")}
+    y["co"] = c["co"]
+    y.update({k: g[k] for k in ("title_ko", "summary_ko", "why_ko") if g.get(k)})
+    y.update({"type": c["type"], "imp": c["imp"], "ai": c["ai"], "event": c["key"], "novel": c["novel"], "related": c["related"],
+              "srcs": c["srcs"], "tags": c["tags"], "score": c["score"]})
+    if c["new_tag"]:
+        y["new_tag"] = c["new_tag"]
+    if c.get("org"):
+        y["org"] = c["org"]
+    return y
+
+
+def other_item(c: dict, seen: dict) -> dict:
+    x = c["rep"]
+    g = seen.get(x["id"]) or {}
+    y = {"id": x["id"], "co": c["co"], "date": x["date"], "title": x["title"], "source": x["source"], "url": x["url"],
+         "type": c["type"], "imp": c["imp"], "novel": c["novel"], "related": c["related"]}
+    if g.get("title_ko"):
+        y["title_ko"] = g["title_ko"]
+    if c.get("org"):
+        y["org"] = c["org"]
+    return y
+
+
+def board_of(clusters: list[dict]) -> dict:
+    """회사별 이번 주 사건 수(관련 기사 전체, 같은 사건은 1건)·유형별 수·새 사건 수·판도급(imp 3) 유형"""
+    out: dict[str, dict] = {}
+    for c in clusters:
+        b = out.setdefault(c["co"], {"n": 0, "new": 0, "follow": 0, "repeat": 0, "types": {}, "hot": []})
+        b["n"] += 1
+        b[c["novel"]] += 1
+        b["types"][c["type"]] = b["types"].get(c["type"], 0) + 1
+        if c["imp"] >= 3 and c["type"] not in b["hot"]:
+            b["hot"].append(c["type"])
+    return out
+
+
+def update_events(hist: dict, clusters: list[dict], sel: list[dict], today: date) -> None:
+    """사건 기록: AI 로 분류한 사건만. fresh = 새 사건이면 첫 보도일, 후속이면 새 사실이 나온 날(12주 흐름·키워드는 이 날짜로 센다).
+    sel(화면에 보여 준 사건)은 shown 에 오늘 날짜를 남긴다(다음 판의 '이미 본 소식' 판단)."""
+    ev = hist.setdefault("events", {})
+    seen = hist.get("seen", {})
+    t = today.isoformat()
+    for c in clusters:
+        if not c["ai"]:
+            continue
+        e = ev.get(c["key"])
+        if e is None:
+            e = ev[c["key"]] = {"co": c["co"], "first": c["first"], "last": c["last"], "shown": [], "fresh": []}
+        e["first"], e["last"] = min(e["first"], c["first"]), max(e["last"], c["last"])
+        if c["co"] != ETC[0] or e.get("co") == ETC[0]:
+            e["co"] = c["co"]
+        e["type"], e["imp"] = c["type"], max(e.get("imp") or 1, c["imp"])
+        e["tags"] = list(dict.fromkeys(c["tags"] + e.get("tags", [])))[:3]
+        if c.get("org") and e["co"] == ETC[0]:
+            e["org"] = c["org"]
+        title = (seen.get(c["rep"]["id"]) or {}).get("title_ko") or e.get("title") or c["rep"]["title"]
+        e["title"] = title[:80]
+        add = [c["first"]] if c["novel"] == "new" else c["fresh"][:1] if c["novel"] == "follow" else []
+        e["fresh"] = sorted(set(e.get("fresh", [])) | set(add))[-8:]
+    for c in sel:
+        if c["ai"] and c["key"] in ev and t not in ev[c["key"]]["shown"]:
+            ev[c["key"]]["shown"] = (ev[c["key"]]["shown"] + [t])[-6:]
+    cut = (today - timedelta(days=EVENT_KEEP_DAYS)).isoformat()
+    hist["events"] = {k: e for k, e in ev.items() if (e.get("last") or "") >= cut}
+
+
+def add_coverage(hist: dict, start: date, end: date, today: date) -> None:
+    """모은 기간(겹치거나 붙은 구간은 합침). 12주 흐름에서 '자료 없음'과 '소식 없음'을 가른다."""
+    cov = sorted([list(c) for c in hist.get("coverage", [])] + [[start.isoformat(), end.isoformat()]])
+    merged: list[list[str]] = []
+    for a, b in cov:
+        if merged and date.fromisoformat(a) <= date.fromisoformat(merged[-1][1]) + timedelta(days=1):
+            merged[-1][1] = max(merged[-1][1], b)
+        else:
+            merged.append([a, b])
+    cut = (today - timedelta(days=EVENT_KEEP_DAYS + 7)).isoformat()
+    hist["coverage"] = [c for c in merged if c[1] >= cut]
+
+
+def bins_of(today: date, n: int = HIST_WEEKS) -> list[tuple[str, str]]:
+    """오늘로 끝나는 7일 칸 n 개(오래된 칸부터)"""
+    return [((today - timedelta(days=7 * k + 6)).isoformat(), (today - timedelta(days=7 * k)).isoformat()) for k in range(n - 1, -1, -1)]
+
+
+def _cov_days(cov: list, a: str, b: str) -> int:
+    """칸 [a, b] 안에서 자료를 모은 날 수"""
+    lo, hi = date.fromisoformat(a), date.fromisoformat(b)
+    n = 0
+    for x, y in cov:
+        s, e = max(lo, date.fromisoformat(x)), min(hi, date.fromisoformat(y))
+        n += max(0, (e - s).days + 1)
+    return min(n, (hi - lo).days + 1)
+
+
+def flow_of(hist: dict, today: date) -> dict:
+    """회사별 12주 흐름: 칸마다 새로 나온(또는 새 사실이 나온) 사건 수·색 묶음별 수·판도급 수·대표 제목 2개"""
+    bins = bins_of(today)
+    cov = hist.get("coverage", [])
+    cells: dict[str, list] = {}
+    for e in hist.get("events", {}).values():
+        hit = {i for i, (a, b) in enumerate(bins) for d in e.get("fresh") or [] if a <= d <= b}
+        for i in sorted(hit):
+            row = cells.setdefault(e.get("co") or ETC[0], [None] * len(bins))
+            c = row[i] = row[i] or {"n": 0, "m": {}, "h": 0, "t": []}
+            c["n"] += 1
+            m = MACRO.get(e.get("type") or "other", "pa")
+            c["m"][m] = c["m"].get(m, 0) + 1
+            c["h"] += (e.get("imp") or 1) >= 3
+            c["t"].append(((e.get("imp") or 1), bool(e.get("shown")), e.get("title") or ""))
+    for row in cells.values():
+        for c in row:
+            if c:
+                c["t"] = [t[:48] for _i, _s, t in sorted(c["t"], key=lambda z: (-z[0], not z[1]))[:2] if t]
+    out = []
+    for a, b in bins:
+        n = _cov_days(cov, a, b)
+        out.append({"from": a, "to": b, "ok": n >= 5, "days": n})  # 7일 중 5일 이상 모았으면 비교 가능
+    return {"bins": out, "co": cells}
+
+
+def tag_summary(hist: dict, today: date, clusters: list[dict]) -> list[dict]:
+    """이번 주(최근 7일) 태그 수와 지난 4주(자료가 있는 주만) 평균 비교: new(지난 4주에 없음)·up(2건 이상, 2배 이상)·
+    down(절반 이하)·flat, 비교할 지난 주가 없으면 base. AI 가 제안한 목록 밖 흐름(new_tag)은 free 로 따로."""
+    bins = bins_of(today, 5)
+    cov = hist.get("coverage", [])
+    counts = [Counter() for _ in bins]
+    for e in hist.get("events", {}).values():
+        for i, (a, b) in enumerate(bins):
+            if any(a <= d <= b for d in e.get("fresh") or []):
+                counts[i].update(t for t in e.get("tags", []) if t in TAGS)
+    prev = [counts[i] for i in range(len(bins) - 1) if _cov_days(cov, *bins[i]) >= 5]
+    out = []
+    for tid, n in counts[-1].items():
+        p = [c.get(tid, 0) for c in prev]
+        avg = sum(p) / len(p) if p else None
+        if avg is None:
+            st = "base"
+        elif avg == 0:
+            st = "new"
+        elif n >= 2 and n >= 2 * avg:
+            st = "up"
+        elif n * 2 <= avg:
+            st = "down"
+        else:
+            st = "flat"
+        out.append({"id": tid, "label": TAGS[tid], "n": n, "prev": round(avg, 1) if avg is not None else None, "status": st})
+    for tid in {t for c in prev for t in c} - set(counts[-1]):  # 지난 4주엔 있었는데 이번 주엔 없음
+        avg = sum(c.get(tid, 0) for c in prev) / len(prev)
+        if avg >= 1:
+            out.append({"id": tid, "label": TAGS[tid], "n": 0, "prev": round(avg, 1), "status": "down"})
+    free = Counter(c["new_tag"] for c in clusters if c.get("new_tag") and c["novel"] != "repeat")
+    for label, n in free.most_common(4):
+        out.append({"id": "x:" + label, "label": label, "n": n, "prev": None, "status": "new", "free": True})
+    rank = {"new": 0, "up": 1, "base": 2, "flat": 2, "down": 3}
+    return sorted(out, key=lambda t: (t.get("free", False), rank[t["status"]], -t["n"], t["label"]))
+
+
+def claims_of(news: list[dict], seen: dict) -> list[dict]:
+    out = []
+    for y in news:
+        for c in (seen.get(y["id"]) or {}).get("claims", []):
+            out.append({**c, "co": y["co"], "id": y["id"], "date": y["date"], "url": y["url"], "source": y["source"]})
+    return out[:20]
+
+
+def ai_session(no_ai: bool, extra: int = 0):
+    """(llm, done) — 키가 없거나 꺼져 있으면 (None, 아무것도 안 하는 done). done() 은 사용량 기록.
+    extra: 지난 주 채우기 요청 수(주마다 1차 분류 1회) — 요청 상한·전체 시간 상한을 그만큼 늘린다."""
+    def nothing() -> None:
+        return None
     if no_ai or not os.environ.get("GEMINI_API_KEY"):
-        return ""
+        return None, nothing
     try:
         sys.path.insert(0, str(ROOT / "scripts"))
         from budget import allowance, describe, nz_today
@@ -460,54 +961,19 @@ def add_ai(items: list[dict], hist: dict, no_ai: bool) -> str:
         log(describe("daily-brief", left, info))
         if left < 1:
             log("warn: AI 예산 없음 — 기사 제목만 보여 줌")
-            return ""
+            return None, nothing
         llm = make_llm(cfg)
-        llm.max_requests = 1
-        try:
-            return apply_ai(items, hist, llm)
-        finally:
+        llm.max_requests = 2 + extra   # 1차 분류 + 2차 요약 (+ 지난 주 채우기)
+        if extra and getattr(llm, "deadline", 0):
+            llm.deadline = max(llm.deadline, 900 + 300 * extra)  # 검색 시간까지 포함한 실행 전체 시간 — 바깥 한도는 워크플로 시간 제한
+
+        def done() -> None:
             if llm.requests:
                 record(data_dir, day, llm.requests, cfg, kind="side")
+        return llm, done
     except Exception as e:  # noqa: BLE001
-        log(f"warn: AI 요약 건너뜀: {type(e).__name__} {e}"[:300])
-        return ""
-
-
-def select_news(items: list[dict], seen: dict) -> list[dict]:
-    """관련 기사만(AI 판정이 없으면 그대로), 회사마다 중요도·날짜 순 최대 3건, 전체 36건."""
-    out = []
-    for x in items:
-        g = seen.get(x["id"])
-        if g is not None and not g.get("relevant"):
-            continue
-        y = {k: x[k] for k in ("id", "co", "date", "title", "source", "url")}
-        if g:
-            y.update({k: g[k] for k in ("title_ko", "summary_ko", "why_ko", "type", "imp") if g.get(k)})
-            y["ai"] = True
-        else:
-            y["ai"] = False
-        out.append(y)
-    keep: list[dict] = []
-    for co in [c[0] for c in COMPANIES]:
-        mine = sorted((y for y in out if y["co"] == co), key=lambda y: (-(y.get("imp") or 1), _neg_date(y["date"])))
-        keep += mine[:KEEP_PER_COMPANY]
-    keep.sort(key=lambda y: (-(y.get("imp") or 1), _neg_date(y["date"])))
-    return keep[:KEEP_TOTAL]
-
-
-def _neg_date(d: str) -> int:
-    try:
-        return -date.fromisoformat(d).toordinal()
-    except ValueError:
-        return 0
-
-
-def claims_of(news: list[dict], seen: dict) -> list[dict]:
-    out = []
-    for y in news:
-        for c in (seen.get(y["id"]) or {}).get("claims", []):
-            out.append({**c, "co": y["co"], "id": y["id"], "date": y["date"], "url": y["url"], "source": y["source"]})
-    return out[:20]
+        log(f"warn: AI 준비 실패: {type(e).__name__} {e}"[:300])
+        return None, nothing
 
 
 def prune_seen(hist: dict, today: date) -> None:
@@ -522,44 +988,132 @@ def load_json(p: Path, default):
         return default
 
 
-def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai: bool = False) -> dict:
+def run_backfill(client: httpx.Client, hist: dict, llm, live_start: date, weeks: int, warnings: list[str], today: date) -> None:
+    """지난 weeks 주(이번 창 바로 앞에서 7일씩, 오래된 주부터)를 모아 1차 분류만 해 사건 기록에 넣는다.
+    화면에 보여 주지 않는다(shown 없음). 12주 흐름·뜬 키워드의 기준선과 '이미 나온 사건' 판단에 쓰인다."""
+    if llm is None:
+        warnings.append("backfill: AI 를 쓸 수 없어 건너뜀")
+        return
+    stats: dict = {"budget": BACKFILL_RETRY_BUDGET}
+    for k in range(weeks, 0, -1):
+        end = live_start - timedelta(days=1 + 7 * (k - 1))
+        start = end - timedelta(days=6)
+        now_k = datetime.combine(end + timedelta(days=1), datetime.min.time(), NZ)
+        span = f"after:{(start - timedelta(days=1)).isoformat()}+before:{(end + timedelta(days=1)).isoformat()}"
+        failed0, q0 = stats.get("failed", 0), stats.get("queries", 0)
+        SLEEP(BACKFILL_PAUSE)
+        items = collect_news(client, now_k, stats, 7, end, span, BACKFILL_PAUSE)
+        failed, queries = stats.get("failed", 0) - failed0, stats.get("queries", 0) - q0
+        if not items:
+            warnings.append(f"backfill {start}~{end}: 기사 없음 (검색 실패 {failed}/{queries})")
+            continue
+        try:
+            apply_triage(items, hist, llm, end)
+        except Exception as e:  # noqa: BLE001
+            warnings.append(f"backfill {start}~{end}: AI 분류 실패 — 중단 ({type(e).__name__})"[:200])
+            return
+        clusters = cluster_events(items, hist.get("seen", {}), hist, end, 7)
+        update_events(hist, clusters, [], today)
+        ok = failed * 10 <= queries * 3 and sum(c["ai"] for c in clusters) * 2 >= len(clusters)
+        if ok:
+            add_coverage(hist, start, end, today)
+        else:
+            warnings.append(f"backfill {start}~{end}: 자료 부족(검색 실패 {failed}/{queries}) — 흐름에서 '자료 없음'으로")
+        log(f"backfill {start}~{end}: 기사 {len(items)} · 사건 {len(clusters)} (새 {sum(c['novel'] == 'new' for c in clusters)}) · "
+            f"검색 실패 {failed}/{queries}")
+
+
+def prev_text(prev: dict, today: date) -> tuple[dict, list, str]:
+    """AI 가 없거나 실패했을 때: 지난 판이 이번 주(6일 안)면 그 회사별 한 줄·흐름·한 줄 요약을 유지"""
+    try:
+        recent = date.fromisoformat(prev.get("week", {}).get("to", "")) >= today - timedelta(days=6)
+    except ValueError:
+        recent = False
+    if not recent:
+        return {}, [], ""
+    return prev.get("co_lines") or {}, prev.get("trends") or [], prev.get("headline_ko") or ""
+
+
+def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai: bool = False,
+          days: int = LOOKBACK_DAYS, backfill: int = 0) -> dict:
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(NZ).date()
+    start = today - timedelta(days=days - 1)
     prev = load_json(OUT, {})
     hist = load_json(HIST, {})
+    hist.pop("weeks", None)
     warnings: list[str] = []
     stats: dict = {}
-    own = client is None
-    client = client or httpx.Client(timeout=40, follow_redirects=True, headers={"User-Agent": UA})
+    llm, done = ai_session(no_ai, extra=backfill)
     try:
-        items = collect_news(client, now, stats)
-        arena = collect_arena(client, hist, warnings)
+        own = client is None
+        client = client or httpx.Client(timeout=40, follow_redirects=True, headers={"User-Agent": UA})
+        try:
+            if backfill:
+                run_backfill(client, hist, llm, start, backfill, warnings, today)
+            items = collect_news(client, now, stats, days)
+            arena = collect_arena(client, hist, warnings)
+        finally:
+            if own:
+                client.close()
+        if stats.get("retries"):
+            log(f"info: news 재시도 {stats['retries']}회 (대기 {stats.get('waited', 0)}초)")
+        if stats.get("failed"):
+            warnings.append(f"news: {stats['failed']}/{stats.get('queries', 0)} 검색 실패")
+        if llm is not None and items:
+            try:
+                n = apply_triage(items, hist, llm, today)
+                log(f"info: 1차 분류 {n}건 (후보 {len(items)})")
+            except Exception as e:  # noqa: BLE001
+                warnings.append(f"ai: 1차 분류 실패 ({type(e).__name__})")
+                log(f"warn: 1차 분류 실패: {type(e).__name__} {e}"[:300])
+        seen = hist.setdefault("seen", {})
+        clusters = cluster_events(items, seen, hist, today, days)
+        sel, rest = select_clusters(clusters)
+        lines, trends, week = {}, [], ""
+        detail_ok = False
+        if llm is not None and sel:
+            try:
+                lines, trends, week = apply_detail(sel, hist, llm, prev)
+                detail_ok = True
+            except Exception as e:  # noqa: BLE001
+                warnings.append(f"ai: 2차 요약 실패 ({type(e).__name__})")
+                log(f"warn: 2차 요약 실패: {type(e).__name__} {e}"[:300])
     finally:
-        if own:
-            client.close()
-    if stats.get("retries"):
-        log(f"info: news 재시도 {stats['retries']}회 (대기 {stats.get('waited', 0)}초)")
-    if stats.get("failed"):
-        warnings.append(f"news: {stats['failed']}/{stats.get('queries', 0)} 검색 실패")
-    week = add_ai(items, hist, no_ai)
-    seen = hist.get("seen", {})
-    news = select_news(items, seen)
+        done()
+    if not detail_ok:
+        lines, trends, week = prev_text(prev, today)
+    news = [news_item(c, seen) for c in sel]
+    others = [other_item(c, seen) for c in rest[:OTHERS_MAX]]
+    board = board_of(clusters)
+    fresh_run = bool(news)
     if not news and prev.get("news"):
-        news = prev["news"]
+        news, others, board = prev["news"], prev.get("others", []), prev.get("board", {})
         warnings.append("news: 새 기사를 받지 못해 이전 값 사용")
     if not arena["boards"] and prev.get("arena", {}).get("boards"):
         arena = prev["arena"]
         warnings.append("lmarena: 받지 못해 이전 값 사용")
-    if not week and news and all(y.get("ai") for y in news) and prev.get("headline_ko") and prev.get("week", {}).get("to") == today.isoformat():
-        week = prev["headline_ko"]  # 같은 날 다시 돌린 경우(새 기사 없음) 직전 한 줄 유지
+    if fresh_run and any(c["ai"] for c in clusters):
+        update_events(hist, clusters, sel, today)
+        if stats.get("failed", 0) * 10 <= stats.get("queries", 1) * 3 and sum(c["ai"] for c in clusters) * 2 >= len(clusters):
+            add_coverage(hist, start, today, today)
+    ids = {y["id"] for y in news}
+    trends = [t for t in trends if any(i in ids for i in t.get("ids", []))]
     prune_seen(hist, today)
     data = {
         "updated": now.isoformat(timespec="minutes"),
-        "week": {"from": (today - timedelta(days=LOOKBACK_DAYS - 1)).isoformat(), "to": today.isoformat()},
-        "companies": [{"id": c[0], "name": c[1], "ko": c[2], "grp": c[3]} for c in COMPANIES],
+        "week": {"from": start.isoformat(), "to": today.isoformat()},
+        "companies": [{"id": c[0], "name": c[1], "ko": c[2], "grp": c[3]} for c in [*COMPANIES, ETC]],
         "groups": GROUPS,
         "headline_ko": week,
         "news": news,
+        "others": others,
+        "board": board,
+        "co_lines": lines,
+        "trends": trends,
+        "tags": tag_summary(hist, today, clusters),
+        "tag_labels": TAGS,
+        "flow": flow_of(hist, today),
         "claims": claims_of(news, seen),
         "arena": arena,
         "links": LINKS,
@@ -571,8 +1125,13 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
 
 
 def main(argv: list[str] | None = None) -> int:
-    argv = sys.argv[1:] if argv is None else argv
-    data = build(no_ai="--no-ai" in argv)
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("--no-ai", action="store_true", help="AI 없이(기사 제목만)")
+    ap.add_argument("--days", type=int, default=LOOKBACK_DAYS, help="이번 판에 볼 기간(일, 기본 7 — 처음 한 번은 10 등)")
+    ap.add_argument("--backfill", type=int, default=0, help="지난 N주를 모아 기록만 채우기(처음 한 번, 최대 11)")
+    a = ap.parse_args(sys.argv[1:] if argv is None else argv)
+    days = max(1, min(14, a.days))
+    data = build(no_ai=a.no_ai, days=days, backfill=max(0, min(HIST_WEEKS - 1, a.backfill)))
     hist = data.pop("_hist")
     if not data["news"] and not data["arena"]["boards"]:
         log("error: AI 트렌드 자료를 하나도 받지 못함")
@@ -582,7 +1141,10 @@ def main(argv: list[str] | None = None) -> int:
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     HIST.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     n_ai = sum(1 for y in data["news"] if y.get("ai"))
-    log(f"ok: news {len(data['news'])} (AI {n_ai}) · claims {len(data['claims'])} · lmarena "
+    nov = Counter(y.get("novel") for y in data["news"])
+    log(f"ok: news {len(data['news'])} (AI {n_ai}, 새 {nov['new']}·후속 {nov['follow']}·반복 {nov['repeat']}) · "
+        f"다른 소식 {len(data['others'])} · 흐름 {len(data['trends'])} · 태그 {len(data['tags'])} · claims {len(data['claims'])} · "
+        f"사건 기록 {len(hist.get('events', {}))} · 크기 {OUT.stat().st_size // 1024}KB · lmarena "
         + (", ".join(f"{b['id']} {len(b['rows'])}@{b['asof']}" for b in data["arena"]["boards"]) or "-"))
     return 0
 

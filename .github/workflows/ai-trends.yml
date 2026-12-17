@@ -1,14 +1,23 @@
 name: AI trends (company news + LMArena)
 
-# 커리어 레이더 'AI 트렌드' 탭용: 주요 AI 기업(미국·유럽·중국 14곳)의 최근 7일 Google 뉴스와
+# 커리어 레이더 'AI 트렌드' 탭용: 주요 AI 기업(미국·유럽·중국 14곳 + 주제 검색의 기타 기업)의 최근 7일 Google 뉴스와
 # LMArena 공식 리더보드 데이터셋(Hugging Face) 상위 순위를 모아 web/public/data/ai-trends.json 저장.
-# 주 1회(뉴질랜드 일요일 저녁). AI 는 기사 한국어 요약·'왜 중요한가'에 1요청(주 1회라 품질 우선 production 모델).
+# 주 1회(뉴질랜드 일요일 저녁). AI 2요청: 1차 분류(같은 사건 묶기·새 사실 여부·태그) + 2차 한국어 요약(production 모델).
+# 수동 실행: days(이번 판 기간, 처음 한 번은 10 등) · backfill(지난 N주를 모아 12주 흐름 기록 채우기, 처음 한 번 11 — 30~45분 걸림).
+# 코드 push 때는 테스트와 AI 없는 점검 실행만 하고 저장(커밋)하지 않는다.
 # 비공개 앱으로는 월요일 아침 예약 작업이 이 파일을 옮긴다. 예약이 빠졌을 때를 대비해 2시간 뒤 예비 예약(20시간 안에 갱신됐으면 건너뜀).
 on:
   schedule:
     - cron: "23 6 * * 0"
     - cron: "23 8 * * 0"   # 예비: 위 예약이 빠졌을 때만 실제로 돎
   workflow_dispatch:
+    inputs:
+      days:
+        description: "이번 판에 볼 기간(일, 1~14)"
+        default: "7"
+      backfill:
+        description: "지난 N주 기록 채우기(0~11, 처음 한 번만)"
+        default: "0"
   push:
     branches: [main]
     paths:
@@ -26,7 +35,7 @@ concurrency:
 jobs:
   ai-trends:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 70   # 평소 5분 안팎, backfill 11주는 30~45분
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -55,10 +64,12 @@ jobs:
         if: steps.fresh.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'push' && secrets.GEMINI_API_KEY || '' }}
-          AI_PROFILE: production   # 주 1회 1요청 — 기사에 없는 숫자는 버리고, 이미 요약한 기사는 다시 묻지 않음
-        run: python scripts/ai_trends.py
+          AI_PROFILE: production   # 주 1회 2요청 — 기사에 없는 숫자는 버리고, 이미 분류·요약한 기사는 다시 묻지 않음
+          DAYS: ${{ inputs.days || '7' }}
+          BACKFILL: ${{ inputs.backfill || '0' }}
+        run: python scripts/ai_trends.py --days "$DAYS" --backfill "$BACKFILL"
       - name: Commit
-        if: steps.fresh.outputs.skip != 'true'
+        if: steps.fresh.outputs.skip != 'true' && github.event_name != 'push'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

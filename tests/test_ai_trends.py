@@ -1,5 +1,6 @@
 """AI 트렌드 수집: Google 뉴스 RSS 파싱, LMArena 행 해석·순위 변화, AI 응답 검증, 전체 조립(네트워크 없이)"""
 import json
+import re
 from datetime import datetime, timezone
 
 import httpx
@@ -80,60 +81,177 @@ def test_change_against_older_snapshot():
     assert [s["asof"] for s in snaps2] == ["2026-12-05", "2026-12-10", "2026-12-12"] and snaps2[-1]["ranks"]["c"] == 3
 
 
-def test_check_ai_drops_invented_numbers_and_claims():
+def test_parse_feed_until_drops_later_days():
+    out = at.parse_feed(ANTH, "anthropic", r"anthropic|claude", NOW, days=7, until=at.date(2026, 12, 14))
+    assert [x["date"] for x in out] == ["2026-12-14"]
+
+
+def test_spread_takes_each_day_in_turn():
+    items = [{"id": f"{d}-{n}", "date": f"2026-12-{d}"} for n, d in enumerate((16, 16, 16, 16, 12, 12, 10))]
+    out = at.spread(items, 5)
+    assert [x["id"] for x in out] == ["16-0", "12-4", "10-6", "16-1", "12-5"]  # 날짜마다 RSS 순서대로 한 건씩
+
+
+def test_company_of_maps_topic_titles():
+    assert at.company_of("Google adds agent mode to Chrome") == "google"
+    assert at.company_of("OpenAI's Skydive agent can use your Mac") == "openai"
+    assert at.company_of("Salesforce unveils new AI agents") == "etc"
+    assert at.company_of("Moonshot AI") == "moonshot" and at.company_of("Meta") == "meta"
+
+
+def test_check_triage_validates_fields():
     items = at.parse_feed(ANTH, "anthropic", r"anthropic|claude", NOW)
     a, b = items
-    r = {"week_ko": "앤트로픽이 Claude Opus 5 를 공개했다. 투자 규모는 $13 billion.", "items": [
-        {"id": a["id"], "relevant": True, "title_ko": "앤트로픽, Claude Opus 5 공개", "summary_ko": "SWE-bench Verified 80.9%를 기록했다고 밝혔다.",
-         "why_ko": "코딩 자동화 수준이 2배 올랐다", "type": "model", "imp": 9,
-         "claims": [{"model": "Claude Opus 5", "bench": "SWE-bench Verified", "value": "80.9%"},
-                    {"model": "Claude Opus 5", "bench": "GPQA", "value": "88%"},          # 기사에 없는 벤치마크
-                    {"model": "Claude Opus 5", "bench": "SWE-bench Verified", "value": "81%"}]},  # 기사에 없는 값
-        {"id": b["id"], "relevant": False, "title_ko": "", "summary_ko": "", "why_ko": "", "type": "business", "imp": 2, "claims": []},
+    r = {"items": [
+        {"id": a["id"], "relevant": True, "type": "weird", "imp": 9, "event": "Anthropic Opus 5 Launch!!", "new_info": True,
+         "tags": ["coding_agent", "nope", "coding_agent", "reasoning", "compute", "funding"], "new_tag": "에이전트 2배 경쟁", "org": "Anthropic <b>"},
+        {"id": b["id"], "relevant": False, "type": "business", "imp": 2, "event": "", "new_info": False, "tags": [], "new_tag": "", "org": ""},
         {"id": "nope", "relevant": True}]}
-    ok, week = at.check_ai(r, items)
-    g = ok[a["id"]]
-    assert g["title_ko"] == "앤트로픽, Claude Opus 5 공개" and g["summary_ko"].startswith("SWE-bench")
-    assert g["why_ko"] == ""            # '2배' 는 기사에 없는 숫자 → 버림
-    assert g["imp"] == 3 and g["type"] == "model"
-    assert g["claims"] == [{"model": "Claude Opus 5", "bench": "SWE-bench Verified", "value": "80.9%"}]
-    assert ok[b["id"]] == {"relevant": False} and "nope" not in ok
-    assert week.startswith("앤트로픽이")
+    got = at.check_triage(r, items)
+    g = got[a["id"]]
+    assert g["type"] == "other" and g["imp"] == 3 and g["event"] == "anthropic-opus-5-launch" and g["new_info"] is True
+    assert g["tags"] == ["coding_agent", "reasoning", "compute"]
+    assert "new_tag" not in g                         # 기사에 없는 숫자(2) → 버림(빈 값은 저장 안 함)
+    assert g["org"] == "Anthropic b"
+    assert got[b["id"]] == {"relevant": False, "event": f"anthropic-{b['id']}"} and "nope" not in got
 
 
 class FakeLLM:
-    def __init__(self, reply):
-        self.reply, self.calls, self.requests = reply, 0, 0
+    """task 별 응답 함수: {"rank": f(user), "summary": f(user)}"""
+    def __init__(self, **replies):
+        self.replies, self.calls, self.requests, self.users = replies, [], 0, {}
 
     def json_call(self, **kw):
-        self.calls += 1
+        self.calls.append(kw["task"])
         self.requests += 1
         self.last = kw
-        return self.reply(kw["user"])
+        self.users[kw["task"]] = kw["user"]
+        return self.replies[kw["task"]](kw["user"])
 
 
-def test_apply_ai_caches_and_skips_seen():
+ITEM_RX = re.compile(r"^\[(\w+)\] \((?:co=(\w+) )?[^)]*\)(?: \[요약 필요\])? (.*)$", re.M)
+
+
+def prompt_items(user: str) -> list[tuple[str, str, str]]:
+    """프롬프트의 [id] (회사, ...) 제목 줄 → [(id, co 또는 '', 제목)]"""
+    return [(m.group(1), m.group(2) or "", m.group(3)) for m in ITEM_RX.finditer(user)]
+
+
+def triage_by_title(rules: dict[str, dict]):
+    """제목에 rules 의 열쇠말이 있으면 그 필드로, 없으면 관련 없음"""
+    def reply(user):
+        out = []
+        for i, _co, title in prompt_items(user):
+            f = next((v for k, v in rules.items() if k.lower() in title.lower()), None)
+            base = {"id": i, "relevant": False, "type": "other", "imp": 1, "event": "", "new_info": False, "tags": [], "new_tag": "", "org": ""}
+            out.append({**base, "relevant": True, **f} if f else base)
+        return {"items": out}
+    return reply
+
+
+def detail_all(user):
+    its = prompt_items(user)
+    need = [i for i, _c, _t in its if f"[{i}]" in user and re.search(rf"^\[{i}\][^\n]*\[요약 필요\]", user, re.M)]
+    cos = sorted({c for _i, c, _t in its if c})
+    return {"week_ko": "이번 주는 에이전트 경쟁이 뜨거웠다.",
+            "items": [{"id": i, "title_ko": "한국어 제목", "summary_ko": "요약", "why_ko": "이유", "claims": []} for i in need],
+            "co_lines": [{"co": c, "line": f"{c} 한 줄"} for c in cos] + [{"co": "nope", "line": "x"}],
+            "trends": [{"title": "에이전트 경쟁", "text": "여러 회사가 컴퓨터 조작 에이전트를 냈다.", "ids": [its[0][0], "zzz"]},
+                       {"title": "근거 없음", "text": "x", "ids": ["zzz"]}]}
+
+
+def test_apply_triage_caches_and_keeps_korean():
     items = at.parse_feed(ANTH, "anthropic", r"anthropic|claude", NOW)
-    ids = [x["id"] for x in items]
-    llm = FakeLLM(lambda user: {"week_ko": "한 줄", "items": [
-        {"id": i, "relevant": True, "title_ko": "제목", "summary_ko": "요약", "why_ko": "이유", "type": "model", "imp": 2, "claims": []}
-        for i in ids if f"[{i}]" in user]})
-    hist: dict = {}
-    assert at.apply_ai(items, hist, llm) == "한 줄"
-    assert set(hist["seen"]) == set(ids) and llm.calls == 1
-    assert at.apply_ai(items, hist, llm) == "" and llm.calls == 1  # 이미 요약한 기사는 다시 묻지 않음
+    a, b = items
+    hist = {"seen": {a["id"]: {"date": a["date"], "relevant": True, "title_ko": "예전 제목", "type": "model", "imp": 2, "retried": True}}}
+    llm = FakeLLM(rank=triage_by_title({"Opus 5": {"type": "model", "imp": 3, "event": "anthropic-opus-5", "new_info": True,
+                                                   "tags": ["coding_agent"]},
+                                        "raises": {"type": "business", "imp": 2, "event": "anthropic-funding", "new_info": True}}))
+    assert at.apply_triage(items, hist, llm, at.date(2026, 12, 17)) == 2
+    g = hist["seen"][a["id"]]
+    assert g["title_ko"] == "예전 제목" and g["event"] == "anthropic-opus-5" and g["imp"] == 3 and g["ko_tries"] == 1
+    assert "[지난 사건]" in llm.last["user"] and llm.last["task"] == "rank"
+    assert at.apply_triage(items, hist, llm, at.date(2026, 12, 17)) == 0 and llm.calls == ["rank"]  # 분류한 기사는 다시 묻지 않음
 
 
-def test_select_news_caps_and_orders():
-    def it(i, co, d):
-        return {"id": i, "co": co, "date": d, "title": i, "source": "s", "url": "https://x/" + i}
-    items = [it("o1", "openai", "2026-12-16"), it("o2", "openai", "2026-12-15"), it("o3", "openai", "2026-12-14"),
-             it("o4", "openai", "2026-12-13"), it("o5", "openai", "2026-12-12"), it("d1", "deepseek", "2026-12-11")]
-    seen = {"o1": {"relevant": True, "imp": 1, "title_ko": "가"}, "o2": {"relevant": False}, "o3": {"relevant": True, "imp": 3},
-            "o4": {"relevant": True, "imp": 2}, "o5": {"relevant": True, "imp": 1}}
-    out = at.select_news(items, seen)
-    assert [y["id"] for y in out] == ["o3", "o4", "o1", "d1"]  # 중요도 → 최신, 회사당 3건, 무관 제외
-    assert out[2]["title_ko"] == "가" and out[2]["ai"] is True and out[3]["ai"] is False
+def _it(i, co, d, title=None, src="S"):
+    return {"id": i, "co": co, "date": d, "title": title or i, "source": src, "url": "https://x/" + i, "desc": ""}
+
+
+def test_cluster_novelty_and_scores():
+    today = at.date(2026, 12, 17)
+    items = [_it("n1", "openai", "2026-12-14", src="Verge"), _it("n2", "openai", "2026-12-15", src="CNBC"),
+             _it("r1", "anthropic", "2026-12-16"), _it("f1", "anthropic", "2026-12-15"), _it("s1", "google", "2026-12-16"),
+             _it("e1", "etc", "2026-12-16"), _it("e2", "etc", "2026-12-15"), _it("u1", "etc", "2026-12-15")]
+    seen = {"n1": {"relevant": True, "event": "openai-skydive", "imp": 2, "new_info": True, "type": "agent", "tags": ["computer_use"]},
+            "n2": {"relevant": True, "event": "openai-skydive", "imp": 2, "new_info": True, "type": "agent", "tags": ["computer_use"]},
+            "r1": {"relevant": True, "event": "anthropic-funding", "imp": 3, "new_info": False, "type": "business"},
+            "f1": {"relevant": True, "event": "anthropic-court", "imp": 2, "new_info": True, "type": "policy"},
+            "s1": {"relevant": True, "event": "google-same-week", "imp": 2, "new_info": False, "type": "model"},
+            "e1": {"relevant": True, "event": "msft-agents", "imp": 2, "new_info": True, "type": "agent", "org": "Microsoft"},
+            "e2": {"relevant": True, "event": "gemini-in-chrome", "imp": 2, "new_info": True, "type": "product", "org": "Google"}}
+    hist = {"events": {"anthropic-funding": {"co": "anthropic", "first": "2026-12-03", "last": "2026-12-05", "shown": ["2026-12-06"]},
+                       "anthropic-court": {"co": "anthropic", "first": "2026-12-02", "last": "2026-12-04", "shown": []},
+                       "google-same-week": {"co": "google", "first": "2026-12-12", "last": "2026-12-16", "shown": ["2026-12-16"]}}}
+    cl = {c["key"]: c for c in at.cluster_events(items, seen, hist, today, 7)}
+    assert set(cl) == {"openai-skydive", "anthropic-funding", "anthropic-court", "google-same-week", "msft-agents", "gemini-in-chrome"}
+    sky = cl["openai-skydive"]
+    assert sky["novel"] == "new" and sky["related"] == 2 and sky["rep"]["id"] == "n1" and sky["srcs"] == ["CNBC"]
+    assert cl["anthropic-funding"]["novel"] == "repeat" and cl["anthropic-court"]["novel"] == "follow"
+    assert cl["google-same-week"]["novel"] == "new"       # 어제 같은 판에서 보여 준 것은 반복 아님
+    assert cl["msft-agents"]["co"] == "etc" and cl["msft-agents"]["org"] == "Microsoft"
+    assert cl["gemini-in-chrome"]["co"] == "google"       # 기타 기업 기사라도 주인공이 추적 회사면 그 회사
+    # 새 사건(중요도 2, 2건) > 후속(2) > 반복(중요도 3)
+    assert sky["score"] > cl["anthropic-court"]["score"] > cl["anthropic-funding"]["score"]
+    assert cl["anthropic-funding"]["score"] < cl["google-same-week"]["score"]
+
+
+def test_select_clusters_caps_and_limits_repeats():
+    def c(key, co, score, novel="new"):
+        return {"key": key, "co": co, "score": score, "novel": novel}
+    cls = [c("r1", "openai", 9, "repeat"), c("r2", "openai", 8, "repeat"), c("o1", "openai", 7), c("o2", "openai", 6), c("o3", "openai", 5)]
+    cls += [c(f"e{i}", "etc", 4 - i * 0.1) for i in range(8)]
+    sel, rest = at.select_clusters(cls)
+    assert [x["key"] for x in sel if x["co"] == "openai"] == ["r1", "o1", "o2"]  # 반복은 1건까지, 회사당 3건
+    assert len([x for x in sel if x["co"] == "etc"]) == at.KEEP_ETC and {x["key"] for x in rest} >= {"r2", "o3", "e6", "e7"}
+
+
+def test_check_detail_validates_text_lines_and_trends():
+    a = _it("a1", "anthropic", "2026-12-15", "Anthropic buys $17 billion of chips")
+    b = _it("b1", "openai", "2026-12-14", "OpenAI launches Skydive agent")
+    sel = [{"key": "k1", "co": "anthropic", "rep": a, "items": [a]}, {"key": "k2", "co": "openai", "rep": b, "items": [b]}]
+    r = {"week_ko": "칩 구매가 2배 늘었다.", "items": [
+        {"id": "a1", "title_ko": "앤트로픽, 170억 달러 칩 구매", "summary_ko": "180억 달러", "why_ko": "이유", "claims": []},
+        {"id": "b1", "title_ko": "오픈AI 스카이다이브", "summary_ko": "s", "why_ko": "w", "claims": []}],
+        "co_lines": [{"co": "anthropic", "line": "170억 달러어치 칩 확보"}, {"co": "openai", "line": "3개 에이전트"}, {"co": "x", "line": "y"}],
+        "trends": [{"title": "에이전트", "text": "오픈AI가 에이전트를 냈다.", "ids": ["b1", "b1", "zz"]}, {"title": "t", "text": "x", "ids": ["zz"]}]}
+    items, lines, trends, week = at.check_detail(r, sel, {"a1"})
+    assert items == {"a1": {"title_ko": "앤트로픽, 170억 달러 칩 구매", "summary_ko": "", "why_ko": "이유", "claims": []}}  # b1 은 요약 대상 아님
+    assert lines == {"anthropic": "170억 달러어치 칩 확보"}       # 기사에 없는 숫자(3)·모르는 회사 → 버림
+    assert trends == [{"title": "에이전트", "text": "오픈AI가 에이전트를 냈다.", "ids": ["b1"]}] and week == ""
+
+
+def test_flow_and_tags_from_event_history():
+    today = at.date(2026, 12, 17)
+    ev = {"k1": {"co": "anthropic", "type": "model", "imp": 3, "fresh": ["2026-12-15"], "title": "A", "tags": ["computer_use", "funding"]},
+          "k2": {"co": "anthropic", "type": "business", "imp": 1, "fresh": ["2026-12-02", "2026-12-12"], "title": "B", "tags": ["funding"]},
+          "k3": {"co": "openai", "type": "agent", "imp": 2, "fresh": ["2026-11-22"], "title": "C", "tags": ["funding"], "shown": ["x"]},
+          "k4": {"co": "openai", "type": "safety", "imp": 1, "fresh": ["2026-12-16"], "title": "D", "tags": ["funding"]},
+          "k5": {"co": "google", "type": "safety", "imp": 1, "fresh": ["2026-11-29", "2026-12-05"], "title": "E", "tags": ["safety"]},
+          "k6": {"co": "google", "type": "safety", "imp": 1, "fresh": ["2026-11-15", "2026-11-22"], "title": "F", "tags": ["safety"]}}
+    hist = {"events": ev, "coverage": [["2026-11-01", "2026-12-17"]]}
+    f = at.flow_of(hist, today)
+    assert len(f["bins"]) == 12 and f["bins"][-1] == {"from": "2026-12-11", "to": "2026-12-17", "ok": True, "days": 7}
+    an = f["co"]["anthropic"]
+    assert an[11] == {"n": 2, "m": {"mr": 1, "ib": 1}, "h": 1, "t": ["A", "B"]} and an[9]["n"] == 1 and an[10] is None
+    assert f["co"]["openai"][11]["t"] == ["D"] and f["co"]["openai"][8]["t"] == ["C"]
+    assert f["bins"][0]["ok"] is False   # 9월 칸은 모은 자료 밖
+    tags = {t["id"]: t for t in at.tag_summary(hist, today, [{"new_tag": "로봇 택시", "novel": "new"}, {"new_tag": "x", "novel": "repeat"}])}
+    assert tags["computer_use"]["status"] == "new" and tags["funding"]["status"] == "up" and tags["funding"]["n"] == 3
+    assert tags["safety"]["status"] == "down" and tags["safety"]["n"] == 0
+    assert tags["x:로봇 택시"]["free"] is True and "x:x" not in tags
+    base = at.tag_summary({"events": ev, "coverage": [["2026-12-11", "2026-12-17"]]}, today, [])
+    assert {t["status"] for t in base} == {"base"}  # 비교할 지난 주 자료가 없으면 기준선만
 
 
 def transport(arena_ok=True):
@@ -162,11 +280,15 @@ def test_build_offline(tmp_path, monkeypatch):
     hist = d.pop("_hist")
     assert d["week"] == {"from": "2026-12-11", "to": "2026-12-17"} and d["ai"] is False and d["headline_ko"] == ""
     assert [y["co"] for y in d["news"]] == ["anthropic", "anthropic"] and all(not y["ai"] for y in d["news"])
+    assert all(y["novel"] == "new" and y["related"] == 1 for y in d["news"]) and d["co_lines"] == {} and d["trends"] == []
+    assert d["board"]["anthropic"]["n"] == 2 and d["others"] == [] and "events" not in hist  # AI 분류 없으면 사건 기록 안 함
+    assert len(d["flow"]["bins"]) == 12 and d["tags"] == [] and d["tag_labels"]["computer_use"] == "컴퓨터 조작 에이전트"
     assert [b["id"] for b in d["arena"]["boards"]] == ["text", "coding"]  # webdev 는 없음 → 경고
     assert d["arena"]["boards"][0]["config"] == "text_style_control" and d["arena"]["asof"] == "2026-12-12"
     assert any(w.startswith("lmarena webdev") for w in d["warnings"])
     assert hist["arena"]["text"][-1] == {"asof": "2026-12-12", "ranks": {"m1": 1, "m2": 2}}
-    assert {c["grp"] for c in d["companies"]} == {"us", "eu", "cn"} and len(d["companies"]) == 14
+    assert {c["grp"] for c in d["companies"]} == {"us", "eu", "cn", "etc"} and len(d["companies"]) == 15
+    assert d["companies"][-1]["id"] == "etc" and d["groups"]["etc"] == "기타"
     json.dumps(d, ensure_ascii=False)
 
 
@@ -199,14 +321,14 @@ def test_news_waits_between_queries_and_retries_429(no_sleep):
         out = at.collect_news(c, NOW, stats)
     assert [y["co"] for y in out] == ["anthropic", "anthropic"] and not stats.get("failed")
     assert no_sleep[0] == 12 and stats["retries"] == 1  # Retry-After 가 기본 10초보다 길면 그 값
-    assert no_sleep.count(at.PAUSE) == len(at.COMPANIES) - 1  # 회사 사이마다 쉼
+    assert no_sleep.count(at.PAUSE) == len(at.COMPANIES) + len(at.TOPICS) - 1  # 검색 사이마다 쉼
 
 
 def test_news_retry_budget_caps_total_wait(no_sleep):
     with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(429))) as c:
         stats: dict = {}
         out = at.collect_news(c, NOW, stats)
-    assert out == [] and stats["failed"] == len(at.COMPANIES)
+    assert out == [] and stats["failed"] == len(at.COMPANIES) + len(at.TOPICS)
     assert sum(w for w in no_sleep if w != at.PAUSE) == stats["waited"] <= at.RETRY_BUDGET
 
 
@@ -247,14 +369,131 @@ def test_arena_org_names_cn_flag_and_extra_rows():
     assert len(hist["arena"]["text"][-1]["ranks"]) == 25  # 보여 주는 15개보다 깊게 기록
 
 
-def test_apply_ai_retries_missing_korean_title_once():
-    items = [{"id": "z1", "co": "anthropic", "date": "2026-12-16", "title": "Anthropic buys $17 billion of chips", "source": "R", "url": "https://x", "desc": ""}]
-    hist = {"seen": {"z1": {"date": "2026-12-16", "relevant": True, "title_ko": "", "why_ko": "w"}}}
-    calls = []
-    llm = FakeLLM(lambda user: calls.append(user) or {"week_ko": "", "items": [
-        {"id": "z1", "relevant": True, "title_ko": "앤트로픽, 170억 달러 칩 구매", "summary_ko": "", "why_ko": "", "type": "chip", "imp": 2, "claims": []}]})
-    at.apply_ai(items, hist, llm)
-    assert hist["seen"]["z1"]["title_ko"] == "앤트로픽, 170억 달러 칩 구매" and hist["seen"]["z1"]["retried"] is True
-    hist["seen"]["z1"]["title_ko"] = ""
-    at.apply_ai(items, hist, llm)  # 이미 한 번 다시 물었으면 더 묻지 않음
-    assert len(calls) == 1
+def test_apply_detail_retries_missing_korean_title_once():
+    x = _it("z1", "anthropic", "2026-12-16", "Anthropic buys $17 billion of chips")
+    sel = [{"key": "k", "co": "anthropic", "rep": x, "items": [x], "novel": "new", "related": 1, "org": ""}]
+    hist = {"seen": {"z1": {"date": "2026-12-16", "relevant": True, "event": "k"}}}
+    llm = FakeLLM(summary=lambda user: {"week_ko": "", "co_lines": [], "trends": [], "items": [
+        {"id": "z1", "title_ko": "앤트로픽, 180억 달러 칩 구매", "summary_ko": "", "why_ko": "", "claims": []}]})  # 값이 달라 버려짐
+    at.apply_detail(sel, hist, llm, {})
+    assert hist["seen"]["z1"].get("title_ko") is None and hist["seen"]["z1"]["ko_tries"] == 1 and "[요약 필요]" in llm.last["user"]
+    at.apply_detail(sel, hist, llm, {})
+    at.apply_detail(sel, hist, llm, {})  # 두 번 물어도 안 되면 더 요약을 청하지 않음(회사 한 줄·흐름만)
+    assert hist["seen"]["z1"]["ko_tries"] == 2 and "[요약 필요]" not in llm.last["user"] and llm.calls == ["summary"] * 3
+
+
+OPENAI = rss(("OpenAI launches Skydive, a computer-use agent for Mac", "Verge", "Sun, 13 Dec 2026 20:00:00 GMT", "o1"),
+             ("OpenAI's Skydive agent can take over your Mac", "Wired", "Mon, 14 Dec 2026 20:00:00 GMT", "o2"))
+AGENT = rss(("Salesforce unveils new AI agents for sales teams", "Reuters", "Tue, 15 Dec 2026 02:00:00 GMT", "t1"),
+            ("Google adds agent mode to Chrome", "Verge", "Tue, 15 Dec 2026 03:00:00 GMT", "t2"),
+            ("OpenAI launches Skydive, a computer-use agent for Mac", "Verge", "Sun, 13 Dec 2026 20:00:00 GMT", "o1"),  # 회사 검색과 중복
+            ("Stocks rally on chips", "Yahoo", "Tue, 15 Dec 2026 03:00:00 GMT", "t3"))                               # 에이전트 말 없음
+
+
+def news_transport(feeds: dict[str, str], seen_q: list | None = None):
+    def handler(req: httpx.Request):
+        if req.url.host == "news.google.com":
+            q = req.url.params.get("q", "")
+            if seen_q is not None:
+                seen_q.append(q)
+            return httpx.Response(200, text=next((v for k, v in feeds.items() if q.startswith(k)), rss()))
+        if req.url.host == "datasets-server.huggingface.co":
+            return httpx.Response(200, json=arena_json([row("m1", "Google", 1, 1500), row("m2", "Anthropic", 2, 1490)]))
+        return httpx.Response(404)
+    return httpx.MockTransport(handler)
+
+
+RULES = {"Opus 5": {"type": "model", "imp": 3, "event": "anthropic-opus-5", "new_info": True, "tags": ["coding_agent", "reasoning"]},
+         "raises": {"type": "business", "imp": 2, "event": "anthropic-funding", "new_info": False, "tags": ["funding"]},
+         "Skydive": {"type": "agent", "imp": 3, "event": "openai-skydive", "new_info": True, "tags": ["computer_use"], "new_tag": "맥 에이전트"},
+         "Salesforce": {"type": "agent", "imp": 2, "event": "salesforce-agents", "new_info": True, "tags": ["work_agent"], "org": "Salesforce"},
+         "Chrome": {"type": "product", "imp": 2, "event": "google-chrome-agent", "new_info": True, "tags": ["computer_use"], "org": "Google"}}
+
+
+def test_build_with_ai_end_to_end(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+    hist0 = {"events": {"anthropic-funding": {"co": "anthropic", "first": "2026-12-01", "last": "2026-12-05", "shown": ["2026-12-06"],
+                                              "fresh": ["2026-12-01"], "type": "business", "imp": 2, "tags": ["funding"], "title": "앤트로픽 투자"}},
+             "coverage": [["2026-11-20", "2026-12-10"]]}
+    (tmp_path / "ai-trends-history.json").write_text(json.dumps(hist0), encoding="utf-8")
+    llm = FakeLLM(rank=triage_by_title(RULES), summary=detail_all)
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    feeds = {"Anthropic": ANTH, "OpenAI": OPENAI, '"AI agent"': AGENT}
+    with httpx.Client(transport=news_transport(feeds)) as c:
+        d = at.build(now=NOW, client=c)
+    hist = d.pop("_hist")
+    assert llm.calls == ["rank", "summary"]
+    assert "- anthropic-funding | Anthropic | 2026-12-01 | 앤트로픽 투자" in llm.users["rank"]  # 지난 사건을 보여 주고 같은 키를 쓰게 함
+    by = {y["event"]: y for y in d["news"]}
+    assert set(by) == {"anthropic-opus-5", "anthropic-funding", "openai-skydive", "salesforce-agents", "google-chrome-agent"}
+    sky = by["openai-skydive"]
+    assert sky["co"] == "openai" and sky["novel"] == "new" and sky["related"] == 2 and sky["srcs"] == ["Wired"]
+    assert sky["title_ko"].startswith("한국어") and sky["tags"] == ["computer_use"] and sky["new_tag"] == "맥 에이전트"
+    assert by["anthropic-funding"]["novel"] == "repeat" and d["news"][-1]["event"] == "anthropic-funding"  # 지난 판에 나온 내용 → 맨 뒤
+    assert by["google-chrome-agent"]["co"] == "google" and by["salesforce-agents"]["co"] == "etc" and by["salesforce-agents"]["org"] == "Salesforce"
+    assert d["news"][0]["event"] in ("openai-skydive", "anthropic-opus-5")
+    assert d["co_lines"]["openai"] == "openai 한 줄" and "nope" not in d["co_lines"]
+    assert [t["title"] for t in d["trends"]] == ["에이전트 경쟁"] and d["headline_ko"].startswith("이번 주")
+    assert d["board"]["openai"] == {"n": 1, "new": 1, "follow": 0, "repeat": 0, "types": {"agent": 1}, "hot": ["agent"]}
+    ev = hist["events"]
+    assert ev["openai-skydive"]["shown"] == ["2026-12-17"] and ev["openai-skydive"]["fresh"] == ["2026-12-14"]
+    assert ev["anthropic-funding"]["fresh"] == ["2026-12-01"]  # 반복 보도는 흐름에 다시 세지 않음
+    assert hist["coverage"] == [["2026-11-20", "2026-12-17"]]
+    tags = {t["id"]: t["status"] for t in d["tags"]}
+    assert tags["computer_use"] == "new" and tags["x:맥 에이전트"] == "new"
+    assert d["flow"]["co"]["openai"][11]["n"] == 1 and d["flow"]["bins"][11]["ok"] is True
+    assert "t3" not in json.dumps(d)  # 에이전트 말이 없는 주제 검색 기사는 뺌
+    # 같은 날 다시: 분류·요약 캐시 → 고른 기사가 같으면 AI 를 다시 부르지 않고, 오늘 보여 준 사건은 반복이 아님
+    (tmp_path / "ai-trends.json").write_text(json.dumps(d), encoding="utf-8")
+    (tmp_path / "ai-trends-history.json").write_text(json.dumps(hist), encoding="utf-8")
+    with httpx.Client(transport=news_transport(feeds)) as c:
+        d2 = at.build(now=NOW, client=c)
+    assert llm.calls == ["rank", "summary"] and d2["co_lines"] == d["co_lines"]
+    assert {y["event"]: y["novel"] for y in d2["news"]} == {y["event"]: y["novel"] for y in d["news"]}
+    # 일주일 뒤: 같은 스카이다이브 기사가 다시 나오면(새 사실 없음) 반복
+    later = datetime(2026, 12, 20, 1, 0, tzinfo=timezone.utc)
+    hist2 = d2.pop("_hist")
+    (tmp_path / "ai-trends.json").write_text(json.dumps(d2), encoding="utf-8")
+    (tmp_path / "ai-trends-history.json").write_text(json.dumps(hist2), encoding="utf-8")
+    again = rss(("OpenAI Skydive review: what it can and can't do", "Engadget", "Fri, 18 Dec 2026 20:00:00 GMT", "o9"))
+    llm.replies["rank"] = triage_by_title({"Skydive": {"type": "agent", "imp": 2, "event": "openai-skydive", "new_info": False}})
+    with httpx.Client(transport=news_transport({"OpenAI": again})) as c:
+        d3 = at.build(now=later, client=c)
+    assert [(y["event"], y["novel"]) for y in d3["news"]] == [("openai-skydive", "repeat")]
+
+
+def test_backfill_fills_history_before_window(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+    old = rss(("OpenAI launches Skydive preview", "Verge", "Wed, 02 Dec 2026 20:00:00 GMT", "p1"))
+    qs: list[str] = []
+
+    def feed_for(q):
+        return old if q.startswith("OpenAI") and "after:2026-11-30" in q else rss()
+    def handler(req):
+        if req.url.host == "news.google.com":
+            q = req.url.params.get("q", "")
+            qs.append(q)
+            return httpx.Response(200, text=feed_for(q) if "after:" in q else OPENAI if q.startswith("OpenAI") else rss())
+        return httpx.Response(200, json=arena_json([row("m1", "Google", 1, 1500)]))
+    llm = FakeLLM(rank=triage_by_title({"preview": {"type": "agent", "imp": 2, "event": "openai-skydive-preview", "new_info": True,
+                                                    "tags": ["computer_use"]},
+                                        "Skydive": {"type": "agent", "imp": 3, "event": "openai-skydive", "new_info": True,
+                                                    "tags": ["computer_use"]}}),
+                  summary=detail_all)
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        d = at.build(now=NOW, client=c, days=10, backfill=2)
+    hist = d.pop("_hist")
+    spans = sorted({re.search(r"after:\S+ before:\S+", q).group(0) for q in qs if "after:" in q})
+    assert spans == ["after:2026-11-23 before:2026-12-01", "after:2026-11-30 before:2026-12-08"]  # 이번 창(12-08~) 바로 앞 2주
+    assert d["week"] == {"from": "2026-12-08", "to": "2026-12-17"}
+    assert llm.calls == ["rank", "rank", "summary"]  # 기사 없는 주는 AI 를 부르지 않음 → 지난 주 1 + 이번 주 분류 1 + 요약 1
+    assert any("backfill 2026-11-24~2026-11-30: 기사 없음" in w for w in d["warnings"])
+    e = hist["events"]["openai-skydive-preview"]
+    assert e["shown"] == [] and e["fresh"] == ["2026-12-03"]   # 지난 주 채우기는 화면에 보여 준 것으로 치지 않음
+    assert hist["coverage"] == [["2026-12-01", "2026-12-17"]]   # 기사 없던 주는 자료 없음으로
+    assert d["flow"]["co"]["openai"][9]["n"] == 1 and d["flow"]["bins"][9] == {"from": "2026-11-27", "to": "2026-12-03", "ok": False, "days": 3}
+    assert d["flow"]["bins"][10]["ok"] is True and d["flow"]["bins"][8]["days"] == 0
+    assert [y["event"] for y in d["news"]] == ["openai-skydive"] and d["news"][0]["novel"] == "new"
