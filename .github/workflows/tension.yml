@@ -28,12 +28,14 @@ jobs:
       - run: pip install -q httpx pyyaml feedparser
       - name: Collect
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 대표 기사 한국어 제목·상황 요약용(하루 최대 1요청). 없거나 실패하면 영어 그대로
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}   # 보조 키 우선(README '키 나누기'). 대표 기사 한국어 제목·상황 요약용(하루 최대 1요청). 없거나 실패하면 영어 그대로
+          GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}   # 로그용 표시(키 값 아님)
         run: python scripts/tension.py
       - name: Preparedness news (각국 비상 대비 권고 뉴스)
         continue-on-error: true   # 뉴스 수집 실패가 긴장도 저장을 막지 않게
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}   # 영어 제목 한국어로(하루 최대 1요청). 없으면 영어 그대로
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}   # 보조 키 우선. 영어 제목 한국어로(하루 최대 1요청). 없으면 영어 그대로
+          GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}   # 로그용 표시(키 값 아님)
         run: python scripts/prep_news.py
       - name: Commit
         env:

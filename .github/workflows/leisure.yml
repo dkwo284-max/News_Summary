@@ -46,7 +46,8 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Build leisure.json
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}   # 보조 키(GEMINI_API_KEY_2)가 있으면 그것만 씀 — README '키 나누기'
+          GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}   # 로그용 표시(키 값 아님)
           AI_PROFILE: test   # Flash-Lite 우선 (하루 500회 한도) — 금액은 페이지 글과 대조해 검증하므로 Lite 로 충분
           ONLY: ${{ github.event.inputs.only }}
           SEED: ${{ github.event.inputs.seed_hashes == 'true' && '--seed-hashes' || '' }}

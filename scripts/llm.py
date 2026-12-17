@@ -127,6 +127,10 @@ class GeminiLLM(BaseLLM):
     def __init__(self, cfg: dict, client: httpx.Client | None = None, sleep=time.sleep):
         super().__init__(cfg)
         self.key = os.environ.get(self.key_env, "")
+        # 워크플로가 어느 키 자리(1 = GEMINI_API_KEY, 2 = GEMINI_API_KEY_2)를 넣었는지 — 키 값이 아니라 번호만 남긴다
+        slot = os.environ.get("GEMINI_KEY_SLOT", "").strip()
+        if self.key and slot:
+            log.info("gemini key slot=%s", slot)
         # 긴 요약 응답은 수 분 걸릴 수 있어 읽기 시간 제한을 넉넉히 (연결은 30초)
         self.client = client or httpx.Client(timeout=httpx.Timeout(float(self.pcfg.get("timeout_seconds", 300)), connect=30))
         self.sleep = sleep

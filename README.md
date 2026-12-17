@@ -55,6 +55,7 @@ cron-job.org 06:00 (NZ) → GitHub Actions  (보조: GitHub 예약 06:05 / 06:20
    | 이름 | 필수 | 설명 |
    |---|---|---|
    | `GEMINI_API_KEY` | ✅ | Google AI Studio 에서 발급. **결제 연결 없이** 만드세요 (아래 참고) |
+   | `GEMINI_API_KEY_2` | 선택 | **다른 Google 프로젝트**에서 만든 보조 키. 있으면 브리핑 외 수집기가 이 키를 씀 (아래 '키 나누기') |
    | `ANTHROPIC_API_KEY` | 선택 | `llm.provider: anthropic` 으로 바꿔 Claude API 를 쓸 때만 (유료, 구독과 별도 청구) |
    | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | 선택 | 텔레그램 알림 (`notify.telegram.enabled: true` 필요) |
    | `SMTP_USER`, `SMTP_PASSWORD`, `EMAIL_TO` | 선택 | Gmail 알림. 비밀번호는 [앱 비밀번호](https://myaccount.google.com/apppasswords) 사용 |
@@ -336,6 +337,14 @@ AI 요약은 **Google Gemini API 무료 등급**을 씁니다. 다음만 지키�
    - 결제가 연결되지 않은 키는 무료 등급으로만 동작합니다. 한도를 넘으면 **요금이 붙는 대신 요청이 거절(429)**됩니다.
    - 결제를 연결하면 유료 등급으로 바뀌어 사용량만큼 청구됩니다.
 3. 키를 GitHub Secret `GEMINI_API_KEY` 로 등록합니다.
+
+키 나누기 (선택, `GEMINI_API_KEY_2`)
+- 무료 한도는 키가 아니라 **Google 프로젝트마다** 매겨집니다. 같은 프로젝트에서 키를 더 만들어도 한도는 늘지 않으므로, 보조 키는 AI Studio 에서 **새 프로젝트**로 만드세요. 이 프로젝트에도 결제를 연결하지 않습니다.
+- 보조 키를 Secret `GEMINI_API_KEY_2` 로 등록하면 작업별로 나뉩니다.
+  - `GEMINI_API_KEY`: Daily Brief(본편·늦은 재시도)와 브리핑 음성
+  - `GEMINI_API_KEY_2`: AI 트렌드·트렌드·주택·여가·긴장도·INZ 변경 요약
+  - 보조 키가 없으면 모두 `GEMINI_API_KEY` 를 씁니다. 어느 키를 썼는지는 실행 로그의 `gemini key slot=1|2` 줄(키 값이 아니라 번호)로 확인합니다.
+- 실행 중 한쪽 키가 한도에 걸려도 **다른 키로 넘어가지 않습니다.** 같은 작업에 키 여러 개를 돌려 쓰는 방식은 Google API 약관의 '한도 우회 금지'에 걸릴 수 있어, 작업별로 나누기만 합니다.
 
 요청 수 제한
 - 선별은 지역마다 1회(뉴질랜드 → 한국)입니다. 응답을 짧은 키로 압축해(기사당 약 50토큰) 후보 수백 건도 한 번에 받고, 그래도 출력 한도(MAX_TOKENS)를 넘으면 반으로 나눠 다시 보냅니다(남은 요청이 있을 때만). 한쪽 지역이 실패해도 다른 쪽은 AI 선별이 남습니다. 선별 요청만 응답 대기를 `llm.gemini.rank_timeout_seconds`(150초)로 길게 둡니다.

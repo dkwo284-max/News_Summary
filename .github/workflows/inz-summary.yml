@@ -27,7 +27,8 @@ jobs:
       - run: pip install -q -r requirements.txt
       - name: Summarize pending changes
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}   # 보조 키(GEMINI_API_KEY_2)가 있으면 그것만 씀 — README '키 나누기'
+          GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}   # 로그용 표시(키 값 아님)
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           AI_PROFILE: production
         run: python scripts/inz_watch.py --summarize
