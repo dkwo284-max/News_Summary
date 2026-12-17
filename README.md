@@ -351,6 +351,15 @@ AI 요약은 **Google Gemini API 무료 등급**을 씁니다. 다음만 지키�
 
 Claude API 로 바꾸고 싶다면 `llm.provider: "anthropic"` 으로 바꾸고 `ANTHROPIC_API_KEY` 를 등록하면 됩니다. 단, **Claude 구독(Pro/Max)과는 별도로** 사용량만큼 청구되며, 예상 비용은 하루 $0.15~0.25 입니다.
 
+## 🤖 AI 트렌드 (커리어 레이더용 데이터)
+
+`scripts/ai_trends.py` → `web/public/data/ai-trends.json` (주 1회, `.github/workflows/ai-trends.yml`). Daily Brief 화면에는 나오지 않고, 비공개 앱 '커리어 레이더'의 AI 트렌드 탭이 예약 작업을 통해 받아 씁니다.
+
+- **기업 소식**: 미국·유럽(Anthropic, OpenAI, Google, Meta, xAI, Mistral)과 중국(DeepSeek, Alibaba Qwen, Moonshot Kimi, Zhipu GLM, ByteDance, Tencent, Baidu, MiniMax) 14곳의 최근 7일 Google 뉴스 RSS. 제목에 회사·모델 이름이 있는 기사만 회사당 5건을 후보로 삼습니다.
+- **AI 요약 1요청**: 관련성, 한국어 제목·요약, '왜 중요한가', 유형, 중요도(1~3), 기사에 적힌 벤치마크 수치. 기사 제목·설명에 없는 숫자가 들어간 문장은 버리고, 수치는 벤치마크 이름과 값이 기사에 그대로 있을 때만 남깁니다(화면에는 '회사 발표·검증 전'으로 표시). 이미 요약한 기사는 `ai-trends-history.json` 에 기억해 다시 묻지 않습니다. 키가 없으면 영어 제목만 저장합니다.
+- **독립 순위**: LMArena 공식 리더보드 데이터셋(Hugging Face `lmarena-ai/leaderboard-dataset`, latest)의 텍스트 종합·코딩·웹 개발 상위 모델과 지난 스냅숏 대비 순위 변화. 사람 투표 기반이라 회사 발표 수치와 따로 보여 줍니다. Epoch AI·Artificial Analysis 는 링크만 둡니다.
+- 개인 정보(CV·면접 기록)는 이 저장소에 두지 않습니다. 개인 맞춤 적용은 비공개 앱 안에서만 합니다.
+
 ## 데이터 형식
 
 `web/public/data/latest.json` (스키마: `schema/brief.schema.json`)
