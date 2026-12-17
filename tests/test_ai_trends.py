@@ -477,11 +477,11 @@ def test_backfill_fills_history_before_window(tmp_path, monkeypatch):
             qs.append(q)
             return httpx.Response(200, text=feed_for(q) if "after:" in q else OPENAI if q.startswith("OpenAI") else rss())
         return httpx.Response(200, json=arena_json([row("m1", "Google", 1, 1500)]))
-    llm = FakeLLM(rank=triage_by_title({"preview": {"type": "agent", "imp": 2, "event": "openai-skydive-preview", "new_info": True,
-                                                    "tags": ["computer_use"]},
-                                        "Skydive": {"type": "agent", "imp": 3, "event": "openai-skydive", "new_info": True,
-                                                    "tags": ["computer_use"]}}),
-                  summary=detail_all)
+    tri = triage_by_title({"preview": {"type": "agent", "imp": 2, "event": "openai-skydive-preview", "new_info": True,
+                                       "tags": ["computer_use"]},
+                           "Skydive": {"type": "agent", "imp": 3, "event": "openai-skydive", "new_info": True,
+                                       "tags": ["computer_use"]}})
+    llm = FakeLLM(rank=tri, backfill=tri, summary=detail_all)
     monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
         d = at.build(now=NOW, client=c, days=10, backfill=2)
@@ -489,7 +489,8 @@ def test_backfill_fills_history_before_window(tmp_path, monkeypatch):
     spans = sorted({re.search(r"after:\S+ before:\S+", q).group(0) for q in qs if "after:" in q})
     assert spans == ["after:2026-11-23 before:2026-12-01", "after:2026-11-30 before:2026-12-08"]  # 이번 창(12-08~) 바로 앞 2주
     assert d["week"] == {"from": "2026-12-08", "to": "2026-12-17"}
-    assert llm.calls == ["rank", "rank", "summary"]  # 기사 없는 주는 AI 를 부르지 않음 → 지난 주 1 + 이번 주 분류 1 + 요약 1
+    # 기사 없는 주는 AI 를 부르지 않음 → 지난 주 1(Flash-Lite 먼저인 backfill 작업) + 이번 주 분류 1 + 요약 1
+    assert llm.calls == ["backfill", "rank", "summary"]
     assert any("backfill 2026-11-24~2026-11-30: 기사 없음" in w for w in d["warnings"])
     e = hist["events"]["openai-skydive-preview"]
     assert e["shown"] == [] and e["fresh"] == ["2026-12-03"]   # 지난 주 채우기는 화면에 보여 준 것으로 치지 않음
@@ -497,3 +498,112 @@ def test_backfill_fills_history_before_window(tmp_path, monkeypatch):
     assert d["flow"]["co"]["openai"][9]["n"] == 1 and d["flow"]["bins"][9] == {"from": "2026-11-27", "to": "2026-12-03", "ok": False, "days": 3}
     assert d["flow"]["bins"][10]["ok"] is True and d["flow"]["bins"][8]["days"] == 0
     assert [y["event"] for y in d["news"]] == ["openai-skydive"] and d["news"][0]["novel"] == "new"
+
+
+def test_backfill_skips_covered_weeks_and_stops_at_time_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+    at.HIST.write_text(json.dumps({"coverage": [["2026-11-24", "2026-11-30"]]}), encoding="utf-8")  # 2주 전은 이미 채움
+    clock = iter([0, 10, 10 + at.BACKFILL_TIME_LIMIT + 1] + [10**6] * 50)
+    monkeypatch.setattr(at, "CLOCK", lambda: next(clock))
+    qs: list[str] = []
+    llm = FakeLLM(rank=triage_by_title(RULES), backfill=triage_by_title(RULES), summary=detail_all)
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    with httpx.Client(transport=news_transport({"Anthropic": ANTH}, qs)) as c:
+        d = at.build(now=NOW, client=c, days=10, backfill=3)
+    spans = sorted({re.search(r"after:\S+ before:\S+", q).group(0) for q in qs if "after:" in q})
+    # 3주 전(11-17~11-23)만 모으고, 이미 채운 11-24~11-30 은 건너뛰고, 그다음(12-01~12-07)은 시간 제한으로 남김
+    assert spans == ["after:2026-11-16 before:2026-11-24"]
+    assert any("시간 제한으로 2026-12-01부터 1주를 남김" in w for w in d["warnings"])
+
+
+def test_pick_puts_crowded_stories_first():
+    def it(i, title, day):
+        return {"id": f"i{i}", "co": "anthropic", "date": f"2026-12-{day:02d}", "title": title, "source": "S", "url": "https://x", "desc": ""}
+    items = []
+    for i in range(30):  # 날마다 관련도 높은 평범한 기사가 먼저 온다(Claude 는 거의 모든 제목에 → 화제 표시 아님)
+        items.append(it(i, f"Claude story number {i} about pricing tier {i}", 10 + i % 8))
+    items += [it(100 + k, t, 10) for k, t in enumerate([
+        "Anthropic ends Claude Duet waitlist", "Claude Duet leaves research preview", "Anthropic rolls out Claude Duet to Pro",
+        "What is Claude Duet? Explained", "Claude Duet arrives in 150 countries"])]
+    got = at.pick(items, 12)
+    titles = [x["title"] for x in got]
+    assert len(got) == 12 and len(set(x["id"] for x in got)) == 12
+    assert sum("Duet" in t for t in titles) == at.HOT_EACH            # 몰린 사건이 먼저, 묶음마다 3건까지
+    assert titles[0] == "Anthropic ends Claude Duet waitlist"         # 묶음 안에서는 검색 순서(관련도)
+    assert {x["date"] for x in got[at.HOT_EACH:]} >= {"2026-12-17", "2026-12-16"}  # 나머지는 날짜마다 고르게
+    assert at.pick(items[:5], 12) == items[:5]                        # 후보가 적으면 전부
+    assert "claude" in at._tokens("Claude Duet") and "the" not in at._tokens("The M4 is here") and "m4" in at._tokens("The M4 is here")
+
+
+def test_known_events_until_hides_later_events():
+    hist = {"events": {"old": {"co": "openai", "first": "2026-11-20", "last": "2026-11-21", "shown": [], "imp": 2, "title": "a"},
+                       "later": {"co": "openai", "first": "2026-12-10", "last": "2026-12-12", "shown": ["2026-12-17"], "imp": 3, "title": "b"}}}
+    assert [k for k, _ in at.known_events(hist, at.date(2026, 12, 17))] == ["later", "old"]
+    assert [k for k, _ in at.known_events(hist, at.date(2026, 12, 17), at.date(2026, 11, 30))] == ["old"]
+
+
+def test_check_detail_maps_company_names_to_ids():
+    a = _it("a1", "openai", "2026-12-15", "OpenAI launches Skydive agent")
+    b = _it("b1", "etc", "2026-12-14", "Salesforce unveils agents")
+    sel = [{"key": "k1", "co": "openai", "rep": a, "items": [a]}, {"key": "k2", "co": "etc", "rep": b, "items": [b]}]
+    r = {"week_ko": "", "items": [], "trends": [],
+         "co_lines": [{"co": "오픈AI", "line": "Skydive 공개"}, {"co": "기타 기업", "line": "에이전트 출시"}]}
+    _items, lines, _t, _w = at.check_detail(r, sel, set())
+    assert lines == {"openai": "Skydive 공개", "etc": "에이전트 출시"}
+    assert at._co_id("Moonshot Kimi") == "moonshot" and at._co_id("Mistral") == "mistral" and at._co_id("??") == "??"
+
+
+class FakeGemini(FakeLLM):
+    """대체 모델 기록(_working)·건너뛰기(skipped)가 있는 Gemini 흉내: 응답마다 (모델, 함수)"""
+    def __init__(self, seq):
+        super().__init__(summary=None)
+        self.seq, self.max_requests, self._working, self.skipped, self._fails, self.skips = list(seq), 5, {}, set(), {}, []
+
+    def models_for(self, task):
+        return ["gemini-4-hydrogen", "gemini-flash-lite-latest"]
+
+    def json_call(self, **kw):
+        self.calls.append(kw["task"])
+        self.requests += 1
+        self.skips.append(set(self.skipped))
+        model, f = self.seq.pop(0)
+        self._working[kw["task"]] = [model]
+        return f(kw["user"])
+
+
+def test_apply_detail_asks_again_when_lite_answered():
+    x = _it("z1", "anthropic", "2026-12-16", "Anthropic ships Claude Duet")
+    y = _it("z2", "openai", "2026-12-15", "OpenAI launches Skydive")
+    sel = [{"key": "k1", "co": "anthropic", "rep": x, "items": [x], "novel": "new", "related": 1, "org": ""},
+           {"key": "k2", "co": "openai", "rep": y, "items": [y], "novel": "new", "related": 1, "org": ""}]
+    hist = {"seen": {"z1": {"date": "2026-12-16", "relevant": True, "event": "k1"}, "z2": {"date": "2026-12-15", "relevant": True, "event": "k2"}}}
+    weak = lambda user: {"week_ko": "한 주", "co_lines": [], "trends": [], "items": [  # noqa: E731
+        {"id": "z1", "title_ko": "듀엣 출시", "summary_ko": "", "why_ko": "", "claims": []}]}
+    good = lambda user: {"week_ko": "", "co_lines": [{"co": "anthropic", "line": "Claude Duet 정식 출시"}], "items": [  # noqa: E731
+        {"id": "z2", "title_ko": "오픈AI, Skydive 공개", "summary_ko": "s", "why_ko": "w", "claims": []}],
+        "trends": [{"title": "에이전트", "text": "Duet·Skydive 로 에이전트 경쟁", "ids": ["z1", "z2"]}]}
+    llm = FakeGemini([("gemini-flash-lite-latest", weak), ("gemini-4-hydrogen", good)])
+    lines, trends, week = at.apply_detail(sel, hist, llm, {})
+    assert llm.calls == ["summary", "summary"] and llm.skips[1] == {"gemini-flash-lite-latest"}  # 두 번째는 Lite 를 빼고
+    assert lines == {"anthropic": "Claude Duet 정식 출시"} and len(trends) == 1 and week == "한 주"  # 두 답을 합침
+    assert hist["seen"]["z1"]["title_ko"] == "듀엣 출시" and hist["seen"]["z2"]["title_ko"] == "오픈AI, Skydive 공개"
+    assert at.co_line_fallback(sel, hist["seen"], lines) == {"anthropic": "Claude Duet 정식 출시", "openai": "오픈AI, Skydive 공개"}
+    llm2 = FakeGemini([("gemini-4-hydrogen", good)])
+    hist2 = {"seen": {"z1": {"date": "2026-12-16", "relevant": True, "event": "k1", "title_ko": "듀엣"},
+                      "z2": {"date": "2026-12-15", "relevant": True, "event": "k2", "title_ko": "스카이다이브"}}}
+    sel1 = sel[:1]
+    at.apply_detail(sel1, hist2, llm2, {})  # 좋은 모델이 빠짐없이 답하면 다시 묻지 않음
+    assert llm2.calls == ["summary"]
+
+
+def test_reset_history_drops_recent_records():
+    hist = {"seen": {"a": {"date": "2026-11-30"}, "b": {"date": "2026-12-03"}},
+            "events": {"old": {"co": "openai", "first": "2026-11-20", "last": "2026-12-05", "shown": ["2026-11-23", "2026-12-04"],
+                               "fresh": ["2026-11-20", "2026-12-04"]},
+                       "new": {"co": "openai", "first": "2026-12-02", "last": "2026-12-05", "shown": [], "fresh": ["2026-12-02"]}},
+            "coverage": [["2026-10-01", "2026-12-17"]]}
+    at.reset_history(hist, at.date(2026, 12, 1))
+    assert list(hist["seen"]) == ["a"] and list(hist["events"]) == ["old"]
+    assert hist["events"]["old"] == {"co": "openai", "first": "2026-11-20", "last": "2026-11-30", "shown": ["2026-11-23"], "fresh": ["2026-11-20"]}
+    assert hist["coverage"] == [["2026-10-01", "2026-11-30"]]

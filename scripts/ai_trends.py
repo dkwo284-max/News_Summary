@@ -50,10 +50,31 @@ PAUSE = 2.5             # Google 뉴스 검색 사이 간격(초) — 몰아서 
 RETRY_WAITS = (10, 30)  # 429·5xx 뒤 다시 묻기 전 대기(초). Retry-After 가 더 길면 그 값(최대 60초)
 RETRY_BUDGET = 150      # 한 번 실행의 재시도 대기 합계 상한(초) — 전부 막힌 날 오래 끌지 않게
 SLEEP = time.sleep      # 테스트에서 바꿔 끼움
+CLOCK = time.monotonic  # 테스트에서 바꿔 끼움
 BACKFILL_RETRY_BUDGET = 240  # 지난 주 채우기 전체의 재시도 대기 합계 상한(초)
 BACKFILL_PAUSE = 4.0         # 지난 주 채우기는 검색이 200번 가까이라 간격을 더 넓게
-PER_COMPANY = 15      # 1차 분류에 보낼 회사당 후보 수(창 전체에 고르게)
+BACKFILL_TIME_LIMIT = 55 * 60  # 지난 주 채우기를 새로 시작하지 않는 시점(실행 시작부터 초) — 남은 주는 다음 실행에서 이어서
+PER_COMPANY = 20      # 1차 분류에 보낼 회사당 후보 수(화제 묶음 먼저, 나머지는 창 전체에 고르게)
 PER_TOPIC = 10        # 주제 검색 하나당 후보 수
+HOT_MIN = 3           # 같은 낱말(제품·모델 이름 등)이 이만큼 이상의 제목에 나오면 '화제 묶음'
+HOT_EACH = 3          # 화제 묶음 하나에서 고르는 기사 수
+HOT_SHARE = 0.5       # 후보 중 화제 묶음 몫의 상한
+GENERIC_SHARE = 0.35  # 검색 결과 제목의 이 비율을 넘게 나오는 낱말(회사 이름 등)은 화제 표시로 보지 않음
+HOT_STOP = set("""
+a an the and or but nor of to in on at by for from with without into onto over under about after before amid among against
+as is are was were be been being has have had do does did will would can could should may might must shall not no yes
+it its it's this that these those their they them he she his her we our you your i me my us who whom whose which what when
+where why how than then there here also just more most less least very new news first last next now today week weekly
+year years day days month months says said say report reports reported reportedly according sources source exclusive
+update updates live latest breaking inside behind ahead amid via per vs inc ltd corp co plc llc com www
+ai a.i. artificial intelligence model models llm llms chatbot chatbots generative genai agent agents agentic tool tools
+app apps feature features launch launches launched launching unveil unveils unveiled introduce introduces introduced
+release releases released rolls rolling roll out available availability announce announces announced announcement
+plans plan planning set sets get gets got make makes made take takes took could big biggest top best major
+ceo company companies firm firms startup startups tech technology technologies platform platforms users user people
+billion million trillion percent dollar dollars bn mn usd
+china chinese us u.s. america american europe european eu uk britain british india global world country countries
+""".split())
 KEEP_PER_COMPANY = 3  # 화면에 남길 회사당 사건 수
 KEEP_ETC = 6          # '기타 기업' 칸에 남길 사건 수
 KEEP_TOTAL = 48
@@ -227,6 +248,45 @@ def spread(items: list[dict], cap: int) -> list[dict]:
     return out
 
 
+def _tokens(title: str) -> set[str]:
+    """제목의 낱말(소문자) — 제품·모델 이름(duet, skydive, m4, v4.1)이 화제 표시가 된다. 흔한 말·숫자만은 뺀다."""
+    out = set()
+    for w in re.findall(r"[a-z0-9]+(?:[.\-][a-z0-9]+)*", (title or "").lower()):
+        if w in HOT_STOP or not re.search(r"[a-z]", w):
+            continue
+        if len(w) >= 3 or re.search(r"\d", w):  # m4·k3 처럼 짧아도 숫자가 섞인 모델 이름은 남김
+            out.add(w)
+    return out
+
+
+def pick(items: list[dict], cap: int) -> list[dict]:
+    """후보 고르기: ① 화제 묶음 — 여러 제목에 함께 나오는 낱말(대개 새 제품·모델 이름)이 있는 기사를 묶어 큰 묶음부터
+    HOT_EACH 건씩(후보의 HOT_SHARE 까지) ② 나머지는 spread 로 창 전체에 고르게. 검색 결과는 관련도순이라 같은 날 기사가
+    많으면 큰 발표(예: 정식 출시)가 뒤로 밀려 빠지기 쉬운데, 기사가 몰린 사건은 그 자체가 화제라는 뜻이다."""
+    if len(items) <= cap:
+        return list(items)
+    toks = [_tokens(x["title"]) for x in items]
+    df = Counter(t for ts in toks for t in ts)
+    generic = max(HOT_MIN, int(len(items) * GENERIC_SHARE))
+    groups: dict[str, list[int]] = {}
+    for i, ts in enumerate(toks):
+        hot = [t for t in ts if HOT_MIN <= df[t] <= generic]
+        if hot:
+            top = max(hot, key=lambda t: (df[t], t))
+            groups.setdefault(top, []).append(i)
+    order = sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    chosen: list[int] = []
+    quota = int(cap * HOT_SHARE)
+    for _t, idx in order:
+        for i in idx[:HOT_EACH]:
+            if len(chosen) < quota:
+                chosen.append(i)
+    taken = set(chosen)
+    out = [items[i] for i in chosen]
+    out += spread([x for i, x in enumerate(items) if i not in taken], cap - len(out))
+    return out
+
+
 def company_of(text: str) -> str:
     """제목·회사 이름에서 추적 회사 찾기(앞 순서 우선), 없으면 'etc'"""
     for co, rx in CO_RX.items():
@@ -238,7 +298,7 @@ def company_of(text: str) -> str:
 def collect_news(client: httpx.Client, now: datetime, stats: dict, days: int = LOOKBACK_DAYS,
                  until: date | None = None, span: str | None = None, pause: float = PAUSE) -> list[dict]:
     """회사별 검색(회사당 PER_COMPANY) + 주제 검색(PER_TOPIC, 회사 이름이 제목에 있으면 그 회사·없으면 기타 기업).
-    같은 기사(링크·제목)는 한 번만."""
+    검색마다 화제 묶음 먼저, 나머지는 창 전체에 고르게(pick). 같은 기사(링크·제목)는 한 번만."""
     span = span or f"when:{days}d"
     seen_ids: set[str] = set()
     seen_titles: set[str] = set()
@@ -265,7 +325,7 @@ def collect_news(client: httpx.Client, now: datetime, stats: dict, days: int = L
             if topic:
                 x["co"], x["topic"] = company_of(x["title"]), key
             fresh.append(x)
-        for x in spread(fresh, cap):
+        for x in pick(fresh, cap):
             seen_ids.add(x["id"])
             seen_titles.add(_title_key(x))
             out.append(x)
@@ -430,7 +490,7 @@ SHOWN_GAP_DAYS = 2       # 이만큼 앞선 판(실행)에서 보여 준 사건�
 EVENT_CONTEXT_DAYS = 42  # 1차 분류 때 AI 에 보여 주는 지난 사건 기간
 EVENT_CONTEXT_MAX = 160  # 그중 보여 주는 수(화면에 나왔거나 중요도 2 이상 먼저)
 EVENT_KEEP_DAYS = 90
-TRIAGE_MAX = 260         # 1차 분류 한 번에 보낼 기사 수 상한
+TRIAGE_MAX = 340         # 1차 분류 한 번에 보낼 기사 수 상한(회사 14곳 × 20 + 주제 3 × 10)
 MAX_REPEAT_PER_CO = 1    # 회사마다 '다시 보도'는 빈자리가 있어도 1건까지만
 # 12주 흐름의 색 묶음: 모델·연구 / 제품·에이전트 / 인프라·사업 / 규제·안전
 MACRO = {"model": "mr", "research": "mr", "product": "pa", "agent": "pa", "other": "pa",
@@ -438,8 +498,8 @@ MACRO = {"model": "mr", "research": "mr", "product": "pa", "agent": "pa", "other
 
 TRIAGE_SYSTEM = (
     "너는 AI 업계 기사 분류기다. 기사(id)마다 필드를 채운다. 한국어 문장은 쓰지 않는다.\n"
-    "- relevant: 회사의 AI 모델·제품·에이전트·연구·안전·사업·정책·칩에 대한 실질적 소식이면 true. 주가 단순 등락, 의견 칼럼·목록·순위 기사, "
-    "무관한 회사·동명이인, 작은 회사의 홍보성 보도자료면 false.\n"
+    "- relevant: 회사의 AI 모델·제품·에이전트·연구·안전·사업·정책·칩에 대한 실질적 소식이면 true. 주가 단순 등락, 의견 칼럼·체험기·리뷰, "
+    "목록·순위·비교 설명 기사, 사용법 안내, 할인·쇼핑 기사, 무관한 회사·동명이인, 작은 회사의 홍보성 보도자료면 false.\n"
     "- type: model(새 모델) product(제품·기능) agent(에이전트·코딩 도구) research(연구) safety(안전·정렬) business(투자·매출·제휴) "
     "policy(규제·소송) chip(칩·인프라) people(인사·조직) other.\n"
     "- imp: 1(참고) 2(주목) 3(업계 판도를 바꿀 발표 — 주요 신모델·에이전트 공개, 대형 투자·인수, 핵심 규제). 3은 전체의 15% 이내.\n"
@@ -466,12 +526,15 @@ DETAIL_SYSTEM = (
     "1) items: '요약 필요' 표시가 있는 기사(id)마다 title_ko(자연스러운 한국어 제목 40자 이내), summary_ko(무엇이 발표·보도됐는지 한 문장 90자 이내), "
     "why_ko(업계·일하는 방식 관점에서 왜 중요한지 한 문장 90자 이내), claims(기사 제목·설명에 벤치마크 이름과 점수가 함께 있을 때만 "
     "{model, bench, value}, value 는 기사 표기 그대로. 없으면 빈 배열).\n"
-    "2) co_lines: 기사가 있는 회사(co)마다 이번 주 그 회사의 흐름을 한 문장(60자 이내)으로. 새 사건을 앞세운다.\n"
+    "2) co_lines: 기사가 있는 회사마다 하나씩 빠짐없이 — co 는 기사 앞 'co=' 값(영문 소문자 id, 예: openai·etc) 그대로, "
+    "line 은 이번 주 그 회사의 흐름을 한 문장(60자 이내)으로. 새 사건을 앞세운다.\n"
     "3) trends: 이번 주 가장 중요한 흐름 3개. 여러 회사에 걸친 흐름이면 더 좋고, 새 사건 위주로. title(20자 이내), "
     "text(면접에서 쓸 수 있게 무엇이 왜 중요한지 한두 문장 120자 이내), ids(근거 기사 id 1~4개).\n"
     "4) week_ko: 이번 주 흐름을 한국어 두 문장(150자 이내).\n"
     "주어진 제목·설명에 있는 사실만 쓴다. 기사에 없는 숫자·날짜·모델명·성능을 지어내지 않는다. 금액·수치는 기사 표기 그대로 쓰거나 "
-    "값이 정확히 같은 한국어 단위로만 옮긴다(예: $17 billion → 170억 달러). 어림·반올림 금지. 회사·모델 이름은 원래 영문 표기를 써도 된다."
+    "값이 정확히 같은 한국어 단위로만 옮긴다(예: $17 billion → 170억 달러). 어림·반올림 금지.\n"
+    "이름 표기: 회사 이름은 널리 쓰는 한국어 표기(오픈AI·구글·앤트로픽·딥시크·알리바바 등)를 써도 되지만, 제품·모델·기능 이름은 "
+    "영어 원문 그대로 쓴다(예: Skydive, Claude Duet, GPT-6.3 Astra, Gemini Titanium). 처음 보는 이름을 한국어로 소리 나는 대로 옮기지 않는다."
 )
 _CLAIM = {"type": "object", "properties": {"model": {"type": "string"}, "bench": {"type": "string"}, "value": {"type": "string"}},
           "required": ["model", "bench", "value"], "additionalProperties": False}
@@ -521,10 +584,12 @@ def norm_event(s: str | None, fallback: str) -> str:
     return k if len(k) >= 3 else fallback
 
 
-def known_events(hist: dict, today: date) -> list[tuple[str, dict]]:
-    """1차 분류에 보여 줄 지난 사건: 최근 EVENT_CONTEXT_DAYS 일, 화면에 나왔거나 중요도 2 이상을 먼저, 최근 순"""
+def known_events(hist: dict, today: date, until: date | None = None) -> list[tuple[str, dict]]:
+    """1차 분류에 보여 줄 지난 사건: 최근 EVENT_CONTEXT_DAYS 일, 화면에 나왔거나 중요도 2 이상을 먼저, 최근 순.
+    until: 이 날 뒤에 처음 나온 사건은 빼기(지난 주 채우기 때 '앞으로 나올 사건'에 옛 기사를 붙이지 않게)"""
     cut = (today - timedelta(days=EVENT_CONTEXT_DAYS)).isoformat()
-    rows = [(k, e) for k, e in hist.get("events", {}).items() if (e.get("last") or "") >= cut]
+    last = until.isoformat() if until else "9999"
+    rows = [(k, e) for k, e in hist.get("events", {}).items() if (e.get("last") or "") >= cut and (e.get("first") or "") <= last]
     rows.sort(key=lambda kv: (bool(kv[1].get("shown")) or (kv[1].get("imp") or 1) >= 2, kv[1].get("last") or "", kv[0]), reverse=True)
     return rows[:EVENT_CONTEXT_MAX]
 
@@ -577,12 +642,13 @@ def needs_triage(x: dict, seen: dict) -> bool:
     return s is None or "event" not in s
 
 
-def apply_triage(items: list[dict], hist: dict, llm, today: date) -> int:
+def apply_triage(items: list[dict], hist: dict, llm, today: date, task: str = "rank", until: date | None = None) -> int:
+    """1차 분류(아직 안 한 기사만). task: 이번 판은 rank(Flash 먼저), 지난 주 채우기는 backfill(Flash-Lite 먼저 — Flash 하루 몫 보호)"""
     seen = hist.setdefault("seen", {})
     todo = sorted((x for x in items if needs_triage(x, seen)), key=lambda x: x["date"], reverse=True)[:TRIAGE_MAX]
     if not todo:
         return 0
-    r = llm.json_call(task="rank", system=TRIAGE_SYSTEM, user=triage_prompt(todo, known_events(hist, today)),
+    r = llm.json_call(task=task, system=TRIAGE_SYSTEM, user=triage_prompt(todo, known_events(hist, today, until)),
                       schema=TRIAGE_SCHEMA, max_tokens=32000)
     got = check_triage(r, todo)
     for x in todo:
@@ -732,7 +798,7 @@ def check_detail(r: dict, sel: list[dict], needs: set[str]) -> tuple[dict[str, d
         by_co.setdefault(c["co"], []).append(_cluster_src(c))
     lines: dict[str, str] = {}
     for cl in r.get("co_lines", []):
-        co = str(cl.get("co"))
+        co = _co_id(cl.get("co"))
         t = _ok_text(cl.get("line"), " ".join(by_co.get(co, [])), 90) if co in by_co else ""
         if t:
             lines[co] = t
@@ -742,15 +808,53 @@ def check_detail(r: dict, sel: list[dict], needs: set[str]) -> tuple[dict[str, d
         if not ids:
             continue
         src = " ".join(_cluster_src(reps[i]) for i in ids)
-        title, text = _ok_text(t.get("title"), src, 24), _ok_text(t.get("text"), src, 170)
+        title, text = _ok_text(t.get("title"), src, 30), _ok_text(t.get("text"), src, 170)
         if title and text:
             trends.append({"title": title, "text": text, "ids": ids})
     week = _ok_text(r.get("week_ko"), " ".join(_cluster_src(c) for c in sel), 220)
     return items, lines, trends, week
 
 
+def _co_id(s) -> str:
+    """AI 가 돌려준 회사 표기(id·영문·한국어 이름) → id (예: 'OpenAI'·'오픈AI' → openai, '기타 기업' → etc)"""
+    t = re.sub(r"\s+", " ", str(s or "")).strip().lower()
+    for c in [*COMPANIES, ETC]:
+        if t in (c[0], c[1].lower(), c[2].lower(), c[1].split()[0].lower()):
+            return c[0]
+    return ETC[0] if t in ("기타", "other", "others") else t
+
+
+def _detail_score(res: tuple) -> int:
+    items, lines, trends, week = res
+    return sum(1 for v in items.values() if v.get("title_ko")) + len(lines) + 2 * len(trends) + bool(week)
+
+
+def _detail_weak(res: tuple, sel: list[dict], needs: set[str], model: str) -> bool:
+    """가벼운 대체 모델(Flash-Lite)이 답했거나, 회사 한 줄·트렌드·한국어 제목이 많이 빠졌으면 한 번 더 물을 만하다"""
+    items, lines, trends, _week = res
+    cos = {c["co"] for c in sel}
+    ok = sum(1 for i in needs if (items.get(i) or {}).get("title_ko"))
+    return "lite" in model or len(lines) * 10 < len(cos) * 6 or len(trends) < min(3, len(sel)) or ok * 10 < len(needs) * 8
+
+
+def _merge_detail(a: tuple, b: tuple) -> tuple:
+    """두 번째 답(b)을 앞세우고 빠진 것만 첫 답(a)으로 채움"""
+    ia, la, ta, wa = a
+    ib, lb, tb, wb = b
+    items = dict(ia)
+    for k, v in ib.items():
+        old = ia.get(k) or {}
+        items[k] = {f: v.get(f) or old.get(f) for f in ("title_ko", "summary_ko", "why_ko", "claims")}
+    return items, {**la, **lb}, (tb if len(tb) >= len(ta) else ta), (wb or wa)
+
+
+def _served(llm, task: str) -> str:
+    return ((getattr(llm, "_working", None) or {}).get(task) or [""])[0]
+
+
 def apply_detail(sel: list[dict], hist: dict, llm, prev: dict) -> tuple[dict, list, str]:
-    """2차: 요약이 필요한 기사 + 회사별 한 줄 + 핵심 트렌드 3개 + 이번 주 한 줄. 고른 기사가 지난번과 같고 새로 요약할 것도 없으면 그대로."""
+    """2차: 요약이 필요한 기사 + 회사별 한 줄 + 핵심 트렌드 3개 + 이번 주 한 줄. 고른 기사가 지난번과 같고 새로 요약할 것도 없으면 그대로.
+    과부하로 가벼운 대체 모델이 답했거나 빠진 것이 많으면, 요청 몫·시간이 남을 때 그 모델을 빼고 한 번 더 묻고 나은 쪽을 쓴다."""
     seen = hist.setdefault("seen", {})
     needs = {c["rep"]["id"] for c in sel if needs_ko(seen.get(c["rep"]["id"]) or {})}
     ids = [c["rep"]["id"] for c in sel]
@@ -758,8 +862,39 @@ def apply_detail(sel: list[dict], hist: dict, llm, prev: dict) -> tuple[dict, li
         return {}, [], ""
     if not needs and prev.get("co_lines") and [y.get("id") for y in prev.get("news", [])] == ids:
         return prev["co_lines"], prev.get("trends", []), prev.get("headline_ko", "")
-    r = llm.json_call(task="summary", system=DETAIL_SYSTEM, user=detail_prompt(sel, seen, needs), schema=DETAIL_SCHEMA, max_tokens=24000)
-    items, lines, trends, week = check_detail(r, sel, needs)
+    user = detail_prompt(sel, seen, needs)
+
+    def ask() -> tuple:
+        r = llm.json_call(task="summary", system=DETAIL_SYSTEM, user=user, schema=DETAIL_SCHEMA, max_tokens=24000)
+        return check_detail(r, sel, needs)
+
+    def note(res: tuple, model: str, tag: str = "") -> None:
+        items, lines, trends, _w = res
+        ok = sum(1 for i in needs if (items.get(i) or {}).get("title_ko"))
+        log(f"info: 2차 요약{tag} — 모델 {model or '?'} · 한국어 제목 {ok}/{len(needs)} · 회사 한 줄 {len(lines)}/{len({c['co'] for c in sel})}"
+            f" · 트렌드 {len(trends)}")
+
+    res = ask()
+    model = _served(llm, "summary")
+    note(res, model)
+    left = getattr(llm, "max_requests", 0) - getattr(llm, "requests", 0)
+    expired = getattr(llm, "_expired", None)
+    if _detail_weak(res, sel, needs, model) and left > 0 and not (expired and expired(300)):
+        try:
+            lite = {m for m in llm.models_for("summary") if "lite" in m} if hasattr(llm, "models_for") else set()
+            if hasattr(llm, "skipped"):
+                llm.skipped, llm._fails = set(lite), {}
+                llm._working.pop("summary", None)
+            SLEEP(30)
+            res2 = ask()
+            note(res2, _served(llm, "summary"), " 다시")
+            if _detail_score(res2) >= _detail_score(res) or "lite" in model:
+                res = _merge_detail(res, res2)
+            else:
+                res = _merge_detail(res2, res)
+        except Exception as e:  # noqa: BLE001
+            log(f"info: 2차 요약 다시 묻기 실패 — 첫 답 사용 ({type(e).__name__})")
+    items, lines, trends, week = res
     for c in sel:
         i = c["rep"]["id"]
         if i not in needs:
@@ -791,6 +926,8 @@ def other_item(c: dict, seen: dict) -> dict:
     g = seen.get(x["id"]) or {}
     y = {"id": x["id"], "co": c["co"], "date": x["date"], "title": x["title"], "source": x["source"], "url": x["url"],
          "type": c["type"], "imp": c["imp"], "novel": c["novel"], "related": c["related"]}
+    if c["tags"]:
+        y["tags"] = c["tags"]
     if g.get("title_ko"):
         y["title_ko"] = g["title_ko"]
     if c.get("org"):
@@ -963,9 +1100,16 @@ def ai_session(no_ai: bool, extra: int = 0):
             log("warn: AI 예산 없음 — 기사 제목만 보여 줌")
             return None, nothing
         llm = make_llm(cfg)
-        llm.max_requests = 2 + extra   # 1차 분류 + 2차 요약 (+ 지난 주 채우기)
+        llm.max_requests = 3 + extra   # 1차 분류 + 2차 요약 + 요약 다시 묻기 1회 (+ 지난 주 채우기)
+        if getattr(llm, "provider", "") == "gemini":
+            # 이 수집기만의 설정: 1차 분류는 후보가 300건 넘게 한 번에 가서 응답이 길다 → 기다림을 늘림.
+            # 지난 주 채우기(backfill)는 기준선이라 하루 몫이 넉넉한 Flash-Lite 를 먼저(Flash 하루 몫은 Daily Brief 몫으로 남김).
+            lite = [m for m in llm.pcfg.get("rank_model") or [] if "lite" in m] or ["gemini-flash-lite-latest"]
+            llm.pcfg = {**llm.pcfg, "rank_timeout_seconds": max(240, int(llm.pcfg.get("rank_timeout_seconds") or 0)),
+                        "backfill_timeout_seconds": 240, "backfill_model": lite, "backfill_model_production": lite}
         if extra and getattr(llm, "deadline", 0):
-            llm.deadline = max(llm.deadline, 900 + 300 * extra)  # 검색 시간까지 포함한 실행 전체 시간 — 바깥 한도는 워크플로 시간 제한
+            # 검색 시간까지 포함한 실행 전체 시간 — 지난 주 채우기 시간 제한 + 이번 판(검색·분류·요약) 25분. 바깥 한도는 워크플로 시간 제한
+            llm.deadline = max(llm.deadline, BACKFILL_TIME_LIMIT + 1500)
 
         def done() -> None:
             if llm.requests:
@@ -995,9 +1139,15 @@ def run_backfill(client: httpx.Client, hist: dict, llm, live_start: date, weeks:
         warnings.append("backfill: AI 를 쓸 수 없어 건너뜀")
         return
     stats: dict = {"budget": BACKFILL_RETRY_BUDGET}
+    t0 = CLOCK()
     for k in range(weeks, 0, -1):
         end = live_start - timedelta(days=1 + 7 * (k - 1))
         start = end - timedelta(days=6)
+        if _cov_days(hist.get("coverage", []), start.isoformat(), end.isoformat()) >= 5:
+            continue  # 이미 채운 주(앞선 실행)
+        if CLOCK() - t0 > BACKFILL_TIME_LIMIT:
+            warnings.append(f"backfill: 시간 제한으로 {start}부터 {k}주를 남김 — 다음 실행(backfill)에서 이어서")
+            return
         now_k = datetime.combine(end + timedelta(days=1), datetime.min.time(), NZ)
         span = f"after:{(start - timedelta(days=1)).isoformat()}+before:{(end + timedelta(days=1)).isoformat()}"
         failed0, q0 = stats.get("failed", 0), stats.get("queries", 0)
@@ -1008,7 +1158,7 @@ def run_backfill(client: httpx.Client, hist: dict, llm, live_start: date, weeks:
             warnings.append(f"backfill {start}~{end}: 기사 없음 (검색 실패 {failed}/{queries})")
             continue
         try:
-            apply_triage(items, hist, llm, end)
+            apply_triage(items, hist, llm, end, task="backfill", until=end)
         except Exception as e:  # noqa: BLE001
             warnings.append(f"backfill {start}~{end}: AI 분류 실패 — 중단 ({type(e).__name__})"[:200])
             return
@@ -1034,14 +1184,51 @@ def prev_text(prev: dict, today: date) -> tuple[dict, list, str]:
     return prev.get("co_lines") or {}, prev.get("trends") or [], prev.get("headline_ko") or ""
 
 
+def reset_history(hist: dict, since: date) -> None:
+    """since 날부터의 기록을 지움(분류·사건·모은 기간·화면 표시) — 규칙을 바꾼 뒤 그 기간을 새 규칙으로 다시 모을 때"""
+    d = since.isoformat()
+    hist["seen"] = {k: v for k, v in hist.get("seen", {}).items() if (v.get("date") or "") < d}
+    ev = {}
+    for k, e in hist.get("events", {}).items():
+        if (e.get("first") or "") >= d:
+            continue
+        e["shown"] = [w for w in e.get("shown", []) if w < d]
+        e["fresh"] = [w for w in e.get("fresh", []) if w < d]
+        e["last"] = min(e.get("last") or e.get("first") or "", (since - timedelta(days=1)).isoformat())
+        ev[k] = e
+    hist["events"] = ev
+    cov = []
+    for a, b in hist.get("coverage", []):
+        if a < d:
+            cov.append([a, min(b, (since - timedelta(days=1)).isoformat())])
+    hist["coverage"] = cov
+
+
+def co_line_fallback(sel: list[dict], seen: dict, lines: dict) -> dict:
+    """AI 의 회사 한 줄이 빠진 회사: 그 회사 상위 사건 한국어 제목 2개를 이어서(없으면 비움)"""
+    out = dict(lines)
+    for co in dict.fromkeys(c["co"] for c in sel):
+        if out.get(co):
+            continue
+        ts = [(seen.get(c["rep"]["id"]) or {}).get("title_ko") for c in sel if c["co"] == co]
+        ts = [t for t in ts if t][:2]
+        if ts:
+            out[co] = " · ".join(ts)
+    return out
+
+
 def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai: bool = False,
-          days: int = LOOKBACK_DAYS, backfill: int = 0) -> dict:
+          days: int = LOOKBACK_DAYS, backfill: int = 0, reset_from: date | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
     today = now.astimezone(NZ).date()
     start = today - timedelta(days=days - 1)
     prev = load_json(OUT, {})
     hist = load_json(HIST, {})
     hist.pop("weeks", None)
+    if reset_from:
+        reset_history(hist, reset_from)
+        prev = {}  # 지난 판의 회사 한 줄·트렌드를 다시 쓰지 않게
+        log(f"info: {reset_from} 부터의 기록을 지우고 다시 모음")
     warnings: list[str] = []
     stats: dict = {}
     llm, done = ai_session(no_ai, extra=backfill)
@@ -1083,6 +1270,8 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         done()
     if not detail_ok:
         lines, trends, week = prev_text(prev, today)
+    if llm is not None:
+        lines = co_line_fallback(sel, seen, lines)
     news = [news_item(c, seen) for c in sel]
     others = [other_item(c, seen) for c in rest[:OTHERS_MAX]]
     board = board_of(clusters)
@@ -1129,9 +1318,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--no-ai", action="store_true", help="AI 없이(기사 제목만)")
     ap.add_argument("--days", type=int, default=LOOKBACK_DAYS, help="이번 판에 볼 기간(일, 기본 7 — 처음 한 번은 10 등)")
     ap.add_argument("--backfill", type=int, default=0, help="지난 N주를 모아 기록만 채우기(처음 한 번, 최대 11)")
+    ap.add_argument("--reset-from", default="", help="이 날(YYYY-MM-DD)부터의 기록을 지우고 다시 모으기(규칙을 바꾼 뒤 한 번)")
     a = ap.parse_args(sys.argv[1:] if argv is None else argv)
     days = max(1, min(14, a.days))
-    data = build(no_ai=a.no_ai, days=days, backfill=max(0, min(HIST_WEEKS - 1, a.backfill)))
+    reset = date.fromisoformat(a.reset_from) if a.reset_from.strip() else None
+    data = build(no_ai=a.no_ai, days=days, backfill=max(0, min(HIST_WEEKS - 1, a.backfill)), reset_from=reset)
     hist = data.pop("_hist")
     if not data["news"] and not data["arena"]["boards"]:
         log("error: AI 트렌드 자료를 하나도 받지 못함")
