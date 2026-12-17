@@ -1,6 +1,6 @@
 {
  "date": "2026-12-18",
- "generated_at": "2026-12-18T03:20:15+13:00",
+ "generated_at": "2026-12-18T03:41:35+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -949,17 +949,19 @@
   },
   "nz_society": {
    "label": "사회",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "다양한 사회 분야 소식 속에서 매시유대 올해의 명언과 타우랑가 시의회의 과실 인정 등이 주목받았습니다.",
    "items": [
     {
      "id": "16e86dc6edeb",
-     "title_ko": "'Sincere, even sentimental' quote named best of 2026",
+     "title_ko": "매시대학교 선정 2026년 최고의 명언",
      "summary_ko": [
-      "A poignant line that relied on the authenticity of the person who delivered it…"
+      "고(故) 다이 헨우드의 작고 전 발언이 매시대학교 올해의 명언으로 선정되었습니다.",
+      "해당 발언은 투표에서 약 40퍼센트의 득표율을 기록하며 1위에 올랐습니다.",
+      "진정성 있는 삶의 철학을 담은 메시지로 큰 울림을 주었습니다."
      ],
      "tags": [
-      "환율",
-      "교육"
+      "사회",
+      "방송"
      ],
      "importance": 10,
      "sources": [
@@ -974,22 +976,33 @@
      ],
      "original_title": "'Sincere, even sentimental' quote named best of 2026",
      "published_at": "2026-12-17T01:16+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 사회 문화적 정서를 이해하는 데 참고가 됩니다.",
+     "figure": {
+      "v": "40%",
+      "l": "투표 득표율",
+      "l_en": "Vote percentage"
+     },
      "tone": "neutral",
-     "title_en": "'Sincere, even sentimental' quote named best of 2026",
+     "title_en": "Massey University names best quote of 2026",
      "summary_en": [
-      "A poignant line that relied on the authenticity of the person who delivered it has won Massey University's Quote of the Year contest."
-     ]
+      "A heartfelt statement by the late Dai Henwood has been named Massey University's Quote of the Year.",
+      "The quote received nearly 40 percent of the votes in the annual contest.",
+      "It reflected his authentic philosophy on life shared during his documentary and interviews."
+     ],
+     "why_it_matters_en": "It helps understand the social and cultural sentiments in New Zealand."
     },
     {
      "id": "f01ae005434d",
-     "title_ko": "Police restrain $1.5m in property linked to Head Hunter running rehab",
+     "title_ko": "타카히와이 마약 조직 연루 자산 압류",
      "summary_ko": [
-      "Herbert Rata was handed 12 months' home detention for his role in the drug impo…"
+      "지역 미공개. 경찰이 마약 밀수 조직과 연관된 150만 달러 상당의 자산을 압류했습니다.",
+      "고등법원은 오퍼레이션 프레야 조사의 일환으로 화가누이 인근 부동산 두 곳의 압류를 명령했습니다.",
+      "과거 대규모 마약 밀수 및 제조 혐의로 14명이 체포된 바 있습니다."
      ],
      "tags": [
-      "주거",
-      "치안"
+      "사건사고",
+      "치안",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -1000,21 +1013,33 @@
      ],
      "original_title": "Police restrain $1.5m in property linked to Head Hunter running rehab",
      "published_at": "2026-12-17T03:49+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "치안 및 범죄 소식을 통해 거주 지역의 안전 상황을 점검할 수 있습니다.",
+     "figure": {
+      "v": "150만 달러",
+      "l": "압류 자산 가치",
+      "l_en": "Restrained assets value"
+     },
      "tone": "negative",
-     "title_en": "Police restrain $1.5m in property linked to Head Hunter running rehab",
+     "title_en": "Police restrain $1.5m in property linked to drug syndicate",
      "summary_en": [
-      "Herbert Rata was handed 12 months' home detention for his role in the drug importation scheme in 2024."
-     ]
+      "Location undisclosed. Police have restrained $1.5 million in property linked to a drug importation syndicate.",
+      "The High Court ordered the restraint of two properties near Whangārei as part of Operation Freya.",
+      "Fourteen people were previously arrested and convicted following joint police and customs investigations."
+     ],
+     "why_it_matters_en": "It helps check local safety conditions through crime news."
     },
     {
      "id": "9f53a9cd2543",
-     "title_ko": "Southern Cross Rotorua Hospital strike over large increase in workload",
+     "title_ko": "로토루아 서던크로스 병원 간호사 파업",
      "summary_ko": [
-      "The union says members are regularly being asked to work beyond their rostered…"
+      "로토루아 서던크로스 병원의 간호사 약 40명이 업무량 증가에 항의하며 파업에 돌입했습니다.",
+      "공적 자금 지원 수술의 증가로 인해 간호사들이 정규 근무 시간을 초과해 일하고 있습니다.",
+      "민간 병원으로의 수술 외주가 늘어나면서 의료진의 업무 부담이 가중되고 있습니다."
      ],
      "tags": [
-      "의료"
+      "고용",
+      "의료",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -1025,20 +1050,33 @@
      ],
      "original_title": "Southern Cross Rotorua Hospital strike over large increase in workload",
      "published_at": "2026-12-17T03:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "의료 인력의 노동 환경 변화와 민간 의료 부문의 현황을 보여줍니다.",
+     "figure": {
+      "v": "40명",
+      "l": "파업 참여 간호사",
+      "l_en": "Striking nurses"
+     },
      "tone": "negative",
-     "title_en": "Southern Cross Rotorua Hospital strike over large increase in workload",
+     "title_en": "Southern Cross Rotorua Hospital nurses strike over workload",
      "summary_en": [
-      "The union says members are regularly being asked to work beyond their rostered hours and it is disrupting their family lives."
-     ]
+      "About 40 nurses at Southern Cross Hospital in Rotorua are striking in protest of heavy workloads.",
+      "An increase in publicly funded surgeries led to staff working beyond their rostered hours.",
+      "Outsourcing to private hospitals has grown significantly, putting pressure on healthcare staff."
+     ],
+     "why_it_matters_en": "It shows changes in healthcare working conditions and the private sector."
     },
     {
      "id": "ec1c86b28002",
-     "title_ko": "Tauranga City Council pleads guilty to charges over fatal Mauao landslide",
+     "title_ko": "타우랑가 시의회, 산사태 사망 사고 과실 인정",
      "summary_ko": [
-      "\"On behalf of Tauranga City Council, the Councillors and I sincerely apologise…"
+      "타우랑가 시의회가 마우아오 산사태 사망 사고와 관련해 3가지 혐의에 대해 유죄를 인정했습니다.",
+      "이번 조사는 홀리데이 파크 운영자로서의 안전 의무 준수 여부를 다룬 워크세이프 조사 결과에 따른 것입니다.",
+      "시의회는 책임을 전적으로 통감하며 유가족들에게 공식 사과하고 재발 방지를 약속했습니다."
      ],
-     "tags": [],
+     "tags": [
+      "사건사고",
+      "사회"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -1064,21 +1102,33 @@
      ],
      "original_title": "Tauranga City Council pleads guilty to charges over fatal Mauao landslide",
      "published_at": "2026-12-17T13:42+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "공공 기관의 안전 관리 책임과 법적 책임을 확인할 수 있습니다.",
+     "figure": {
+      "v": "6명",
+      "l": "사망자 수",
+      "l_en": "Fatalities"
+     },
      "tone": "negative",
-     "title_en": "Tauranga City Council pleads guilty to charges over fatal Mauao landslide",
+     "title_en": "Tauranga City Council pleads guilty over fatal Mauao landslide",
      "summary_en": [
-      "\"On behalf of Tauranga City Council, the Councillors and I sincerely apologise for the organisation’s failings,\" mayor Mahé Drysdale said."
-     ]
+      "Tauranga City Council pleaded guilty to three charges following a deadly landslide that killed six people.",
+      "The council acknowledged it failed to meet its obligations to keep people safe as a holiday park operator.",
+      "Mayor Mahé Drysdale offered a sincere apology and vowed to make lasting organizational changes."
+     ],
+     "why_it_matters_en": "It demonstrates public safety management and legal accountability."
     },
     {
      "id": "7f2c07831102",
-     "title_ko": "Radio host and mental health worker pulled out a knife before raping sex worker",
+     "title_ko": "성폭행 혐의 라디오 진행자 사건",
      "summary_ko": [
-      "The radio host claimed he respected women."
+      "지역 미공개. 라디오 진행자이자 정신건강 노동자가 성폭행 혐의와 관련해 흉기를 꺼내 위협한 사실이 전해졌습니다.",
+      "가해자는 평소 여성을 존중한다고 주장해 온 인물로 알려져 충격을 주고 있습니다.",
+      "관련 사법 절차가 진행 중이며 추가적인 사회적 파장이 예상됩니다."
      ],
      "tags": [
-      "의료"
+      "사건사고",
+      "치안",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1089,21 +1139,28 @@
      ],
      "original_title": "Radio host and mental health worker pulled out a knife before raping sex worker",
      "published_at": "2026-12-17T01:19+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "사회적 안전과 신뢰에 대한 경각심을 일깨우는 사건입니다.",
      "tone": "neutral",
-     "title_en": "Radio host and mental health worker pulled out a knife before raping sex worker",
+     "title_en": "Radio host and mental health worker convicted of sexual assault",
      "summary_en": [
-      "The radio host claimed he respected women."
-     ]
+      "Location undisclosed. A radio host and mental health worker pulled out a knife before raping a sex worker.",
+      "The offender had previously claimed to respect women, shocking the public.",
+      "Legal proceedings are underway regarding the serious charges."
+     ],
+     "why_it_matters_en": "It raises awareness about social safety and trust."
     },
     {
      "id": "fd038eea7502",
-     "title_ko": "How early is too early? Boxing Day sales have already begun",
+     "title_ko": "조기 시작된 박싱데이 세일",
      "summary_ko": [
-      "How early is too early? Boxing Day sales have already begun"
+      "연말 쇼핑 시즌을 맞아 박싱데이 세일이 예년보다 이른 시점에 시작되었습니다.",
+      "유통업계는 소비 침체 속에서 매출을 견인하기 위해 할인 행사를 앞당기고 있습니다.",
+      "소비자들은 다양한 할인 혜택을 누릴 수 있지만 지출 관리의 필요성이 커지고 있습니다."
      ],
      "tags": [
-      "쇼핑 시즌"
+      "경제",
+      "물가",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1114,18 +1171,28 @@
      ],
      "original_title": "How early is too early? Boxing Day sales have already begun",
      "published_at": "2026-12-16T21:05+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "연말 물가와 소비 트렌드를 파악하는 데 참고가 됩니다.",
      "tone": "neutral",
-     "title_en": "How early is too early? Boxing Day sales have already begun"
+     "title_en": "Boxing Day sales begin early across retailers",
+     "summary_en": [
+      "Boxing Day sales have already begun earlier than usual for the holiday shopping season.",
+      "Retailers are launching discounts early to boost sales amid economic challenges.",
+      "Consumers can benefit from early deals while managing household budgets."
+     ],
+     "why_it_matters_en": "It helps understand year-end pricing and consumer trends."
     },
     {
      "id": "85f982b31814",
-     "title_ko": "Final Marsden Fund round awards $14.5m to University researchers and teams",
+     "title_ko": "오클랜드대 마스든 기금 연구 지원",
      "summary_ko": [
-      "Final Marsden Fund round awards $14.5m to University researchers and teams"
+      "오클랜드대학교 연구진과 팀들이 최종 마스든 기금 지원 대상으로 선정되었습니다.",
+      "이번 기금 지원 규모는 총 1,450만 달러에 달하며 다양한 연구 프로젝트에 투입됩니다.",
+      "대학 연구 역량을 강화하고 학술적 성과를 촉진하는 계기가 될 것입니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "기술",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1136,22 +1203,35 @@
      ],
      "original_title": "Final Marsden Fund round awards $14.5m to University researchers and teams",
      "published_at": "2026-12-14T22:14+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드대학교의 연구 환경과 학업 분위기를 짐작할 수 있습니다.",
+     "figure": {
+      "v": "1,450만 달러",
+      "l": "마스든 기금 총액",
+      "l_en": "Total Marsden Fund"
+     },
      "tone": "positive",
-     "title_en": "Final Marsden Fund round awards $14.5m to University researchers and teams"
+     "title_en": "University of Auckland researchers awarded Marsden Fund grants",
+     "summary_en": [
+      "University of Auckland researchers and teams received funding in the final Marsden Fund round.",
+      "A total of $14.5 million was awarded to support various academic research projects.",
+      "This funding will strengthen the university's research capacity and academic achievements."
+     ],
+     "why_it_matters_en": "It gives insight into the research environment at the University of Auckland."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Massey University's quote of the year and Tauranga City Council pleading guilty highlight recent social news."
   },
   "nz_education": {
    "label": "교육",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "노스캔터베리 학교들의 리더십 투자와 박랜즈비치 인터미디어트의 50주년 기념 등 교육계 소식입니다.",
    "items": [
     {
      "id": "e6f9c6eb3c18",
-     "title_ko": "North Canterbury schools invest in leaders",
+     "title_ko": "노스캔터베리 학교들의 리더십 투자",
      "summary_ko": [
-      "North Canterbury schools invest in leaders"
+      "노스캔터베리 지역 학교들이 학생과 교직원의 리더십 역량 강화를 위해 투자를 확대하고 있습니다.",
+      "지역 교육 질 향상을 위한 다양한 프로그램이 도입되고 있습니다.",
+      "향후 교육 현장의 리더 양성과 교육 성과 개선에 기여할 것으로 기대됩니다."
      ],
      "tags": [
       "교육"
@@ -1165,15 +1245,23 @@
      ],
      "original_title": "North Canterbury schools invest in leaders",
      "published_at": "2026-12-16T23:12+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드 지역 교육계의 투자 방향을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "North Canterbury schools invest in leaders"
+     "title_en": "North Canterbury schools invest in leadership",
+     "summary_en": [
+      "Schools in North Canterbury are investing in leadership development for students and staff.",
+      "Various programs are being introduced to enhance local educational quality.",
+      "This initiative is expected to support future leader training and educational outcomes."
+     ],
+     "why_it_matters_en": "It shows investment trends in New Zealand's regional education sector."
     },
     {
      "id": "d9fd3da23dee",
-     "title_ko": "Bucklands Beach Intermediate School celebrates 50 years of achievement",
+     "title_ko": "박랜즈비치 인터미디어트 학교 50주년 기념",
      "summary_ko": [
-      "Bucklands Beach Intermediate School celebrates 50 years of achievement"
+      "박랜즈비치 인터미디어트 학교가 개교 50주년을 맞아 기념 행사를 개최했습니다.",
+      "학교는 지난 반세기 동안 지역 사회 교육에서 중요한 역할을 해왔습니다.",
+      "동문과 교직원들이 모여 성과를 축하하고 미래를 다짐했습니다."
      ],
      "tags": [
       "교육"
@@ -1187,18 +1275,32 @@
      ],
      "original_title": "Bucklands Beach Intermediate School celebrates 50 years of achievement",
      "published_at": "2026-12-16T19:48+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "지역 교육 공동체의 역사와 전통을 보여줍니다.",
+     "figure": {
+      "v": "50년",
+      "l": "학교 역사",
+      "l_en": "School history"
+     },
      "tone": "positive",
-     "title_en": "Bucklands Beach Intermediate School celebrates 50 years of achievement"
+     "title_en": "Bucklands Beach Intermediate School celebrates 50th anniversary",
+     "summary_en": [
+      "Bucklands Beach Intermediate School celebrated 50 years of educational achievement.",
+      "The school has played a significant role in the local community over the past half-century.",
+      "Alumni and staff gathered to celebrate milestones and look forward to the future."
+     ],
+     "why_it_matters_en": "It highlights the history and tradition of local educational communities."
     },
     {
      "id": "f2c8662b3b90",
-     "title_ko": "Gastro bug cancels staff christmas party at Hukanui Primary School",
+     "title_ko": "위장병으로 취소된 후카누이 초등학교 크리스마스 파티",
      "summary_ko": [
-      "Gastro bug cancels staff christmas party at Hukanui Primary School"
+      "후카누이 초등학교 교직원 크리스마스 파티가 위장병 확산으로 인해 취소되었습니다.",
+      "학교 내 감염 확산을 막기 위한 예방 조치로 결정되었습니다.",
+      "연말 모임 시즌 건강 관리의 중요성을 환기시키고 있습니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "의료"
      ],
      "importance": 7,
      "sources": [
@@ -1209,24 +1311,36 @@
      ],
      "original_title": "Gastro bug cancels staff christmas party at Hukanui Primary School",
      "published_at": "2026-12-15T15:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "연말 시즌 학교 및 직장의 보건 위생 관리 필요성을 보여줍니다.",
      "tone": "neutral",
-     "title_en": "Gastro bug cancels staff christmas party at Hukanui Primary School"
+     "title_en": "Gastro bug cancels Hukanui Primary School staff Christmas party",
+     "summary_en": [
+      "Hukanui Primary School cancelled its staff Christmas party due to a gastrointestinal bug.",
+      "The decision was made as a precautionary measure to prevent further spread.",
+      "It highlights the importance of health management during the year-end gathering season."
+     ],
+     "why_it_matters_en": "It shows the need for health and hygiene management in year-end gatherings."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Education updates feature North Canterbury schools investing in leaders and Bucklands Beach Intermediate celebrating 50 years."
   },
   "nz_economy": {
    "label": "경제",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "GDP 성장률 둔화로 뉴질랜드 증시가 주춤한 가운데 고용주 크리스마스 선물 세법 개정이 발표되었습니다.",
    "items": [
     {
      "id": "f94c3f56d3d6",
-     "title_ko": "Slower-than-expected GDP growth stalls NZ sharemarket – Market close",
+     "title_ko": "GDP 성장률 둔화로 뉴질랜드 증시 횡보",
      "summary_ko": [
-      "The S&P/NZX 50 Index closed at 14,208.33, up 6.63 points or 0.05%."
+      "뉴질랜드 경제는 9월 말 기준 연간 1.7퍼센트 성장하며 전체 규모 455억 달러를 기록했습니다.",
+      "예상보다 부진한 GDP 성장률로 인해 뉴질랜드 증시가 좁은 폭에서 움직였습니다.",
+      "향후 중앙은행의 기준금리 인상 경로와 경제 회복 속도에 대한 불확실성이 지속될 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "증시",
+      "금리"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1236,20 +1350,33 @@
      ],
      "original_title": "Slower-than-expected GDP growth stalls NZ sharemarket – Market close",
      "published_at": "2026-12-17T05:07+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "기준금리 변동과 경제 상황은 졸업 후 취업 시장과 거시경제 전반에 직접적인 영향을 줍니다.",
+     "figure": {
+      "v": "1.7%",
+      "l": "연간 GDP 성장률",
+      "l_en": "Annual GDP growth"
+     },
      "tone": "neutral",
-     "title_en": "Slower-than-expected GDP growth stalls NZ sharemarket – Market close",
+     "title_en": "Slower GDP growth stalls New Zealand sharemarket",
      "summary_en": [
-      "The S&P/NZX 50 Index closed at 14,208.33, up 6.63 points or 0.05%."
-     ]
+      "New Zealand's annual GDP growth reached 1.7% at the end of September, with the economy worth $455 billion.",
+      "The S&P/NZX 50 Index closed flat following the weaker-than-expected economic growth data.",
+      "Uncertainty remains over future Reserve Bank official cash rate hikes and the economic recovery pace."
+     ],
+     "why_it_matters_en": "Interest rate changes and economic conditions directly impact the post-graduation job market and macroeconomy."
     },
     {
      "id": "ad256fa3ce5b",
-     "title_ko": "The ultimate family holiday on a stretched budget",
+     "title_ko": "예산을 아끼는 가족 휴가 가이드",
      "summary_ko": [
-      "How to have a fabulous holiday that doesn’t break the bank."
+      "제한된 예산으로도 알차게 즐길 수 있는 가족 휴가 방법이 소개되었습니다.",
+      "물가 상승 속에서 비용을 절감하면서 만족도를 높이는 요령들이 제시되었습니다.",
+      "가계 경제에 부담을 주지 않는 합리적인 휴가 계획 수립에 도움을 줍니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "물가"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1259,20 +1386,29 @@
      ],
      "original_title": "The ultimate family holiday on a stretched budget",
      "published_at": "2026-12-17T04:51+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "물가 부담이 큰 시기 생활비를 절약하는 실용적 팁을 제공합니다.",
      "tone": "neutral",
-     "title_en": "The ultimate family holiday on a stretched budget",
+     "title_en": "Ultimate family holiday on a stretched budget",
      "summary_en": [
-      "How to have a fabulous holiday that doesn’t break the bank."
-     ]
+      "Practical tips for having a fabulous family holiday on a stretched budget were highlighted.",
+      "Ways to cut costs while maintaining holiday enjoyment amid inflation were suggested.",
+      "This helps in planning reasonable getaways without straining household finances."
+     ],
+     "why_it_matters_en": "It offers practical money-saving tips during times of high living costs."
     },
     {
      "id": "5224595b59a5",
-     "title_ko": "New tax rules for employer Christmas gifts",
+     "title_ko": "고용주 크리스마스 선물 관련 새로운 세법 적용",
      "summary_ko": [
-      "A cash bonus, a gift card or a Christmas hamper of the same value may seem like…"
+      "고용주가 제공하는 크리스마스 보너스, 기프트카드, 선물 바구니에 대한 과세 방식이 달라집니다.",
+      "현금 보너스는 근로소득으로 간주되어 PAYE가 적용되며 기프트카드는 선택지가 넓어졌습니다.",
+      "새로운 세법 규정에 따라 고용주와 직원 모두 세무 영향에 대한 이해가 필요합니다."
      ],
-     "tags": [],
+     "tags": [
+      "경제",
+      "고용",
+      "비자"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1286,28 +1422,39 @@
      ],
      "original_title": "New tax rules for employer Christmas gifts",
      "published_at": "2026-12-16T19:50+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "연말 보너스나 선물 수령 시 적용되는 세금 규정을 이해하는 데 도움을 줍니다.",
+     "figure": {
+      "v": "250달러",
+      "l": "예시 선물 가치",
+      "l_en": "Sample gift value"
+     },
      "tone": "neutral",
      "title_en": "New tax rules for employer Christmas gifts",
      "summary_en": [
-      "A cash bonus, a gift card or a Christmas hamper of the same value may seem like equally generous ways to thank staff but the tax consequences can be quite different."
-     ]
+      "New tax rules apply to Christmas gifts, cash bonuses, and gift cards provided by employers.",
+      "Cash bonuses are generally taxed as employment income under PAYE rules, while gift cards have flexible options.",
+      "Both employers and employees need to understand the distinct tax consequences under the updated regulations."
+     ],
+     "why_it_matters_en": "It helps understand tax regulations applicable to year-end bonuses or gifts."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "The New Zealand sharemarket stalled due to slower GDP growth, alongside new tax rules for employer Christmas gifts."
   },
   "nz_politics": {
    "label": "정치",
-   "briefing": "일부 기사의 요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "정치권에서는 크리스 힙킨스의 거취 논란과 연합 정부 협상 관련 발언들이 이어지고 있습니다.",
    "items": [
     {
      "id": "15529851fec7",
-     "title_ko": "'We won': Hipkins rewrites history as he hangs on by a thread",
+     "title_ko": "크리스 힙킨스의 정치적 행보와 논란",
      "summary_ko": [
-      "'We won': Hipkins rewrites history as he hangs on by a thread"
+      "노동당 리더 크리스 힙킨스의 최근 정치적 발언과 거취를 둘러싼 논평이 이어졌습니다.",
+      "야당 지도부로서의 성과와 향후 정치 지형 변화에 대한 분석이 제기되었습니다.",
+      "정치권의 판도 변화가 향후 이민 및 경제 정책에도 영향을 미칠 수 있습니다."
      ],
      "tags": [
-      "환율"
+      "정치",
+      "이민"
      ],
      "importance": 8,
      "sources": [
@@ -1318,17 +1465,29 @@
      ],
      "original_title": "'We won': Hipkins rewrites history as he hangs on by a thread",
      "published_at": "2026-12-17T03:35+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "정권 성향 변화에 따른 이민 및 비자 정책 기조를 가늠하는 지표가 됩니다.",
      "tone": "neutral",
-     "title_en": "'We won': Hipkins rewrites history as he hangs on by a thread"
+     "title_en": "Chris Hipkins faces political scrutiny and debate",
+     "summary_en": [
+      "Commentary continues over Labour Party leader Chris Hipkins' recent political remarks and leadership.",
+      "Analyses focus on his performance as opposition leader and potential shifts in the political landscape.",
+      "Political changes could eventually influence upcoming immigration and economic policies."
+     ],
+     "why_it_matters_en": "It serves as an indicator for future immigration and visa policy directions based on political shifts."
     },
     {
      "id": "96e2bb055a5f",
-     "title_ko": "Qiulae Wong says coalition deal possible without meeting Winston Peters",
+     "title_ko": "치우래 웡, 윈스턴 피터스 회동 없이도 연합 가능",
      "summary_ko": [
-      "Qiulae Wong tells Sam Hayes her party has tried reaching Winston Peters and wil…"
+      "치우래 웡은 윈스턴 피터스와의 직접 만남 없이도 연합 정부 협상이 가능하다고 밝혔습니다.",
+      "당 차원에서 접촉을 시도해 왔으며 향후 협상 가능성을 열어두고 있습니다.",
+      "새로운 연합 정부 구성을 둘러싼 정계 개편 협상이 지속될 것으로 보입니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "이민",
+      "고용"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1342,15 +1501,18 @@
      ],
      "original_title": "Qiulae Wong says coalition deal possible without meeting Winston Peters",
      "published_at": "2026-12-17T08:10+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "새 정부 구성과 연합 정당 간의 협상 동향은 향후 이민 및 노동 정책 방향에 직접적 영향을 줍니다.",
      "tone": "neutral",
      "title_en": "Qiulae Wong says coalition deal possible without meeting Winston Peters",
      "summary_en": [
-      "Qiulae Wong tells Sam Hayes her party has tried reaching Winston Peters and will try again, while describing policy talks with National as “constructive”."
-     ]
+      "Qiulae Wong stated that a coalition deal is possible without necessarily meeting Winston Peters.",
+      "Her party has attempted outreach and remains open to future negotiations.",
+      "Negotiations surrounding the formation of a new government coalition are expected to continue."
+     ],
+     "why_it_matters_en": "Coalition negotiation trends directly influence future immigration and labor policy directions."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Political updates cover debates around Chris Hipkins' leadership and coalition negotiation statements."
   },
   "akl_safety": {
    "label": "치안",
@@ -2547,6 +2709,38 @@
     "text": "파쿠랑가 도서관, 여름 방학 어린이 프로그램 운영. 오클랜드 카운실이 파쿠랑가 도서관에서 열리는 여름 방학 프로그램을 안내했습니다. 여름 방학 기간 지역 어린이와 가족이 참여할 수 있는 도서관 행사로 마련됐습니다.",
     "title_en": "Summer school holiday fun at Pakuranga Library",
     "text_en": "Summer school holiday fun at Pakuranga Library. Auckland Council announced summer school holiday activities at Pakuranga Library. The programme provides free seasonal events for students and families during the break."
+   },
+   {
+    "id": "16e86dc6edeb",
+    "region": "nz",
+    "title": "매시대학교 선정 2026년 최고의 명언",
+    "text": "이어서 뉴질랜드 전국 소식입니다. 매시대학교 선정 2026년 최고의 명언. 고(故) 다이 헨우드의 작고 전 발언이 매시대학교 올해의 명언으로 선정되었습니다. 해당 발언은 투표에서 약 40퍼센트의 득표율을 기록하며 1위에 올랐습니다.",
+    "title_en": "Massey University names best quote of 2026",
+    "text_en": "Now to news from around New Zealand. Massey University names best quote of 2026. A heartfelt statement by the late Dai Henwood has been named Massey University's Quote of the Year. The quote received nearly 40 percent of the votes in the annual contest."
+   },
+   {
+    "id": "f01ae005434d",
+    "region": "nz",
+    "title": "타카히와이 마약 조직 연루 자산 압류",
+    "text": "타카히와이 마약 조직 연루 자산 압류. 지역 미공개. 경찰이 마약 밀수 조직과 연관된 150만 달러 상당의 자산을 압류했습니다. 고등법원은 오퍼레이션 프레야 조사의 일환으로 화가누이 인근 부동산 두 곳의 압류를 명령했습니다.",
+    "title_en": "Police restrain $1.5m in property linked to drug syndicate",
+    "text_en": "Police restrain $1.5m in property linked to drug syndicate. Location undisclosed. Police have restrained $1.5 million in property linked to a drug importation syndicate. The High Court ordered the restraint of two properties near Whangārei as part of Operation Freya."
+   },
+   {
+    "id": "9f53a9cd2543",
+    "region": "nz",
+    "title": "로토루아 서던크로스 병원 간호사 파업",
+    "text": "로토루아 서던크로스 병원 간호사 파업. 로토루아 서던크로스 병원의 간호사 약 40명이 업무량 증가에 항의하며 파업에 돌입했습니다. 공적 자금 지원 수술의 증가로 인해 간호사들이 정규 근무 시간을 초과해 일하고 있습니다.",
+    "title_en": "Southern Cross Rotorua Hospital nurses strike over workload",
+    "text_en": "Southern Cross Rotorua Hospital nurses strike over workload. About 40 nurses at Southern Cross Hospital in Rotorua are striking in protest of heavy workloads. An increase in publicly funded surgeries led to staff working beyond their rostered hours."
+   },
+   {
+    "id": "15529851fec7",
+    "region": "nz",
+    "title": "크리스 힙킨스의 정치적 행보와 논란",
+    "text": "크리스 힙킨스의 정치적 행보와 논란. 노동당 리더 크리스 힙킨스의 최근 정치적 발언과 거취를 둘러싼 논평이 이어졌습니다. 야당 지도부로서의 성과와 향후 정치 지형 변화에 대한 분석이 제기되었습니다.",
+    "title_en": "Chris Hipkins faces political scrutiny and debate",
+    "text_en": "Chris Hipkins faces political scrutiny and debate. Commentary continues over Labour Party leader Chris Hipkins' recent political remarks and leadership. Analyses focus on his performance as opposition leader and potential shifts in the political landscape."
    }
   ],
   "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
@@ -2585,12 +2779,12 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, nz_immigration",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_immigration",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
    "items": 65,
-   "bad": 43,
+   "bad": 28,
    "redone": [],
    "bad_ids": [
     "acc653b2097d",
@@ -2618,12 +2812,21 @@
     "af3938dce4a6",
     "6c4dbafe071c",
     "0654e0399967",
-    "16e86dc6edeb",
-    "f01ae005434d",
-    "9f53a9cd2543",
-    "ec1c86b28002",
-    "7f2c07831102"
+    "d6183a78e5e7",
+    "4d2d3de47174",
+    "5aa63f22b3b7"
    ]
+  },
+  "rank_retries": 1,
+  "repaired": {
+   "summary": [
+    "nz_society",
+    "nz_education",
+    "nz_economy",
+    "nz_politics"
+   ],
+   "insight": false,
+   "requests": 1
   }
  }
 }
