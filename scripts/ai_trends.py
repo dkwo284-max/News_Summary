@@ -18,6 +18,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -35,6 +36,10 @@ RSS = "https://news.google.com/rss/search?q={q}+when:{d}d&hl=en-US&gl=US&ceid=US
 HF_FILTER = "https://datasets-server.huggingface.co/filter"
 HF_DATASET = "lmarena-ai/leaderboard-dataset"
 LOOKBACK_DAYS = 7
+PAUSE = 2.5             # Google 뉴스 검색 사이 간격(초) — 몰아서 부르면 429(요청 과다)로 막힘
+RETRY_WAITS = (10, 30)  # 429·5xx 뒤 다시 묻기 전 대기(초). Retry-After 가 더 길면 그 값(최대 60초)
+RETRY_BUDGET = 150      # 한 번 실행의 재시도 대기 합계 상한(초) — 전부 막힌 날 오래 끌지 않게
+SLEEP = time.sleep      # 테스트에서 바꿔 끼움
 PER_COMPANY = 5      # AI 에 보낼 회사당 후보 수
 KEEP_PER_COMPANY = 3  # 화면에 남길 회사당 기사 수
 KEEP_TOTAL = 36
@@ -122,15 +127,36 @@ def parse_feed(raw: bytes | str, co: str, name_re: str, now: datetime, days: int
     return out
 
 
+def get_rss(client: httpx.Client, q: str, stats: dict) -> httpx.Response:
+    """429·5xx 면 잠시 기다렸다 다시(최대 2번, 실행 전체 대기 합계는 RETRY_BUDGET 까지)"""
+    waits = list(RETRY_WAITS)
+    while True:
+        r = client.get(RSS.format(q=quote_plus(q), d=LOOKBACK_DAYS))
+        if r.status_code not in (429, 500, 502, 503) or not waits:
+            r.raise_for_status()
+            return r
+        w = waits.pop(0)
+        try:
+            w = max(w, min(60, int(r.headers.get("retry-after") or 0)))
+        except ValueError:
+            pass
+        if stats.get("waited", 0) + w > RETRY_BUDGET:
+            r.raise_for_status()
+        stats["waited"] = stats.get("waited", 0) + w
+        stats["retries"] = stats.get("retries", 0) + 1
+        SLEEP(w)
+
+
 def collect_news(client: httpx.Client, now: datetime, stats: dict) -> list[dict]:
     seen_ids: set[str] = set()
     seen_titles: set[str] = set()
     out: list[dict] = []
-    for co, _name, _ko, _grp, q, name_re in COMPANIES:
+    for i, (co, _name, _ko, _grp, q, name_re) in enumerate(COMPANIES):
+        if i:
+            SLEEP(PAUSE)
         stats["queries"] = stats.get("queries", 0) + 1
         try:
-            r = client.get(RSS.format(q=quote_plus(q), d=LOOKBACK_DAYS))
-            r.raise_for_status()
+            r = get_rss(client, q, stats)
             items = parse_feed(r.content, co, name_re, now)
         except Exception as e:  # noqa: BLE001
             log(f"warn: news {co}: {type(e).__name__} {e}"[:200])
@@ -458,6 +484,8 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
     finally:
         if own:
             client.close()
+    if stats.get("retries"):
+        log(f"info: news 재시도 {stats['retries']}회 (대기 {stats.get('waited', 0)}초)")
     if stats.get("failed"):
         warnings.append(f"news: {stats['failed']}/{stats.get('queries', 0)} 검색 실패")
     week = add_ai(items, hist, no_ai)

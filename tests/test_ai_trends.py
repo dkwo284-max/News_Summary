@@ -3,10 +3,19 @@ import json
 from datetime import datetime, timezone
 
 import httpx
+import pytest
 
 import ai_trends as at
 
 NOW = datetime(2026, 12, 17, 1, 0, tzinfo=timezone.utc)  # NZ 12-17 14:00
+
+
+@pytest.fixture(autouse=True)
+def no_sleep(monkeypatch):
+    """검색 간격·재시도 대기를 실제로 기다리지 않고 기록만"""
+    waits: list[float] = []
+    monkeypatch.setattr(at, "SLEEP", waits.append)
+    return waits
 
 
 def rss(*items: tuple[str, str, str, str]) -> str:
@@ -174,3 +183,28 @@ def test_build_keeps_previous_on_failure(tmp_path, monkeypatch):
         d = at.build(now=NOW, client=c)
     assert d["news"] == prev["news"] and d["arena"] == prev["arena"]
     assert "news: 새 기사를 받지 못해 이전 값 사용" in d["warnings"] and "lmarena: 받지 못해 이전 값 사용" in d["warnings"]
+
+
+def test_news_waits_between_queries_and_retries_429(no_sleep):
+    calls = {"n": 0}
+
+    def handler(req):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            return httpx.Response(429, headers={"Retry-After": "12"})
+        q = req.url.params.get("q", "")
+        return httpx.Response(200, text=ANTH if q.startswith("Anthropic") else rss())
+    stats: dict = {}
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        out = at.collect_news(c, NOW, stats)
+    assert [y["co"] for y in out] == ["anthropic", "anthropic"] and not stats.get("failed")
+    assert no_sleep[0] == 12 and stats["retries"] == 1  # Retry-After 가 기본 10초보다 길면 그 값
+    assert no_sleep.count(at.PAUSE) == len(at.COMPANIES) - 1  # 회사 사이마다 쉼
+
+
+def test_news_retry_budget_caps_total_wait(no_sleep):
+    with httpx.Client(transport=httpx.MockTransport(lambda req: httpx.Response(429))) as c:
+        stats: dict = {}
+        out = at.collect_news(c, NOW, stats)
+    assert out == [] and stats["failed"] == len(at.COMPANIES)
+    assert sum(w for w in no_sleep if w != at.PAUSE) == stats["waited"] <= at.RETRY_BUDGET
