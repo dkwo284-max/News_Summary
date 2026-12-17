@@ -707,3 +707,18 @@ def test_main_does_not_save_when_ai_classification_fails(tmp_path, monkeypatch):
     assert hist["arena"]["text"] and not hist.get("events") and not hist.get("coverage")
     monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (None, lambda: None))
     assert at.main([]) == 0 and at.OUT.exists()  # AI 를 쓸 수 없을 때(키 없음)는 기사 제목만으로 저장
+
+
+def test_agent_launch_outranks_same_importance_business_news():
+    """Claude Duet 정식 출시(12-11, 에이전트·중요도 2)가 엿새 뒤 칩 구매 협상(사업·중요도 2)에 밀리지 않게. 반복 보도는 여전히 아래"""
+    today = at.date(2026, 12, 17)
+    items = [_it("d1", "anthropic", "2026-12-11"), _it("n1", "anthropic", "2026-12-17"), _it("s1", "anthropic", "2026-12-16"),
+             _it("r1", "anthropic", "2026-12-16")]
+    seen = {"d1": {"relevant": True, "event": "claude-duet-ga", "imp": 2, "new_info": True, "type": "agent", "tags": ["work_agent"]},
+            "n1": {"relevant": True, "event": "nvidia-chip-talks", "imp": 2, "new_info": True, "type": "business", "tags": ["compute"]},
+            "s1": {"relevant": True, "event": "economic-index", "imp": 2, "new_info": True, "type": "research", "tags": ["work_agent"]},
+            "r1": {"relevant": True, "event": "old-agent", "imp": 2, "new_info": False, "type": "agent", "tags": ["computer_use"]}}
+    hist = {"events": {"old-agent": {"co": "anthropic", "first": "2026-12-01", "last": "2026-12-02", "shown": ["2026-12-03"]}}}
+    cl = at.cluster_events(items, seen, hist, today, 10)
+    assert [c["key"] for c in cl] == ["economic-index", "claude-duet-ga", "nvidia-chip-talks", "old-agent"]
+    assert cl[1]["type"] == "agent" and cl[-1]["novel"] == "repeat"

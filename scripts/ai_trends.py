@@ -485,6 +485,11 @@ TAGS = {
 }
 IMP_W = {1: 1.0, 2: 2.5, 3: 4.0}
 NOV_W = {"new": 2.0, "follow": 0.5, "repeat": -2.5}
+# 직무 적용 관점(이력서·면접 소재): 에이전트(유형 agent 또는 에이전트 태그) +1, 모델·제품 출시 +0.5, 연구 +0.25.
+# 신규성 차이(새 사건과 반복 4.5점)보다 작게 둬서 "새 소식 먼저"는 그대로. 2026-12-17: Claude Duet 정식 출시(에이전트, 중요도 2)가
+# 엿새 뒤의 칩 구매 협상 기사(사업, 중요도 2)에 날짜 점수 0.33점 차로 밀려 카드에서 빠짐
+AGENT_TAGS = {"computer_use", "work_agent", "coding_agent"}
+FOCUS_W = {"model": 0.5, "product": 0.5, "research": 0.25}
 NOV_KO = {"new": "새 사건", "follow": "후속(새 사실 있음)", "repeat": "다시 보도"}
 SHOWN_GAP_DAYS = 2       # 이만큼 앞선 판(실행)에서 보여 준 사건은 '이미 본 소식'(같은 날·다음 날 다시 돌린 것은 같은 판)
 EVENT_CONTEXT_DAYS = 42  # 1차 분류 때 AI 에 보여 주는 지난 사건 기간
@@ -738,8 +743,11 @@ def cluster_events(items: list[dict], seen: dict, hist: dict, today: date, days:
             recency = max(0.0, min(1.0, (date.fromisoformat(dates[-1]) - start).days / max(1, days - 1))) * 0.5
         except ValueError:
             recency = 0.0
-        score = IMP_W.get(imp, 1.0) + NOV_W[novel] + min(1.5, 0.5 * math.log2(len(xs))) + recency
         tags = [t for t, _ in Counter(t for i in info.values() for t in i.get("tags", [])).most_common(3)]
+        typ = ri.get("type") or Counter(i.get("type") for i in info.values() if i.get("type")).most_common(1)[0][0] \
+            if any(i.get("type") for i in info.values()) else "other"
+        focus = 1.0 if typ == "agent" or AGENT_TAGS & set(tags) else FOCUS_W.get(typ, 0.0)
+        score = IMP_W.get(imp, 1.0) + NOV_W[novel] + min(1.5, 0.5 * math.log2(len(xs))) + recency + focus
         new_tags = Counter(i.get("new_tag") for i in info.values() if i.get("new_tag"))
         orgs = Counter(i.get("org") for i in info.values() if i.get("org"))
         srcs: list[str] = []
@@ -751,7 +759,7 @@ def cluster_events(items: list[dict], seen: dict, hist: dict, today: date, days:
         out.append({"key": key, "co": co, "rep": rep, "items": xs, "imp": imp, "novel": novel, "related": len(xs),
                     "srcs": srcs[:3], "tags": tags, "new_tag": new_tags.most_common(1)[0][0] if new_tags else "",
                     "org": ri.get("org") or (orgs.most_common(1)[0][0] if orgs else ""),
-                    "type": ri.get("type") or (types.most_common(1)[0][0] if types else "other"),
+                    "type": typ,
                     "ai": "event" in ri, "first": dates[0], "last": dates[-1], "fresh": fresh, "score": round(score, 2)})
     return sorted(out, key=lambda c: (-c["score"], c["last"], c["key"]))
 
