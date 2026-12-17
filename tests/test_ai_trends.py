@@ -629,7 +629,7 @@ def test_apply_triage_sends_batches_and_shares_new_keys(monkeypatch):
     assert hist["seen"]["g1"]["event"] == "anthropic-opus-5"
 
 
-def test_apply_triage_keeps_going_after_one_failed_batch(monkeypatch):
+def test_apply_triage_keeps_going_after_one_failed_batch(monkeypatch, no_sleep):
     monkeypatch.setattr(at, "TRIAGE_BATCH", 1)
     items = [_it("a1", "anthropic", "2026-12-15", "Opus 5 lands"), _it("o1", "openai", "2026-12-16", "Skydive"),
              _it("g1", "google", "2026-12-16", "Opus 5 rival")]
@@ -642,8 +642,10 @@ def test_apply_triage_keeps_going_after_one_failed_batch(monkeypatch):
             raise RuntimeError("gemini finishReason=MAX_TOKENS")
         return ok(user)
     hist: dict = {}
-    assert at.apply_triage(items, hist, FakeLLM(rank=flaky), at.date(2026, 12, 17)) == 2
-    assert set(hist["seen"]) == {"o1", "g1"}  # 실패한 묶음(a1)은 다음 실행에서 다시 물음
+    llm = FakeLLM(rank=flaky)
+    assert at.apply_triage(items, hist, llm, at.date(2026, 12, 17)) == 3
+    assert set(hist["seen"]) == {"a1", "o1", "g1"} and llm.calls == ["rank"] * 4  # 실패한 묶음(a1)은 쉬었다가 한 번 더
+    assert at.TRIAGE_RETRY_WAIT in no_sleep
 
     def down(user):
         raise RuntimeError("503")
@@ -651,7 +653,7 @@ def test_apply_triage_keeps_going_after_one_failed_batch(monkeypatch):
     with pytest.raises(RuntimeError):
         at.apply_triage(items[:1] + [_it("x1", "xai", "2026-12-16", "Grok")] + [_it("m1", "meta", "2026-12-16", "Llama")], {}, llm,
                         at.date(2026, 12, 17))
-    assert llm.calls == ["rank", "rank"]  # 두 번 잇달아 실패하면 나머지 묶음은 묻지 않음
+    assert llm.calls == ["rank"] * 4  # 돌기마다 두 번 잇달아 실패하면 나머지 묶음은 묻지 않음(2돌기)
 
 
 def test_backfill_week_failure_moves_on(tmp_path, monkeypatch, no_sleep):
@@ -673,7 +675,7 @@ def test_backfill_week_failure_moves_on(tmp_path, monkeypatch, no_sleep):
 
     def flaky(user):
         n["k"] += 1
-        if n["k"] == 1:
+        if n["k"] <= 2:  # 첫 주: 처음 묻기와 다시 묻기 모두 실패
             raise RuntimeError("503 overloaded")
         return tri(user)
     llm = FakeLLM(rank=tri, backfill=flaky, summary=detail_all)
@@ -682,7 +684,7 @@ def test_backfill_week_failure_moves_on(tmp_path, monkeypatch, no_sleep):
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
         d = at.build(now=NOW, client=c, days=10, backfill=2)
     hist = d.pop("_hist")
-    assert llm.calls == ["backfill", "backfill", "rank", "summary"] and 90 in no_sleep
+    assert llm.calls == ["backfill", "backfill", "backfill", "rank", "summary"] and 90 in no_sleep and 30 in no_sleep
     assert any("backfill 2026-11-24~2026-11-30: AI 분류 실패 (RuntimeError) — 이 주는 자료 없음으로" in w for w in d["warnings"])
     assert "openai-skydive-preview" in hist["events"] and hist["coverage"] == [["2026-12-01", "2026-12-17"]]
     assert "gemini-flash-lite-latest" not in llm.skipped and d["_ai_failed"] is False  # 주마다 Flash-Lite 를 다시 씀
@@ -722,3 +724,25 @@ def test_agent_launch_outranks_same_importance_business_news():
     cl = at.cluster_events(items, seen, hist, today, 10)
     assert [c["key"] for c in cl] == ["economic-index", "claude-duet-ga", "nvidia-chip-talks", "old-agent"]
     assert cl[1]["type"] == "agent" and cl[-1]["novel"] == "repeat"
+
+
+def test_build_drops_unclassified_stories_when_some_batches_fail(tmp_path, monkeypatch, no_sleep):
+    """과부하로 오픈AI 묶음만 분류 실패 → 그 기사는 카드·다른 소식·보드에서 빼고 partial 로 표시(예비 예약이 다시 분류)"""
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+    monkeypatch.setattr(at, "TRIAGE_BATCH", 2)
+    ok = triage_by_title(RULES)
+
+    def rank(user):
+        if "Skydive" in user:
+            raise RuntimeError("503 overloaded")
+        return ok(user)
+    llm = FakeLLM(rank=rank, summary=detail_all)
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    with httpx.Client(transport=news_transport({"Anthropic": ANTH, "OpenAI": OPENAI})) as c:
+        d = at.build(now=NOW, client=c)
+    hist = d.pop("_hist")
+    assert {y["co"] for y in d["news"]} == {"anthropic"} and all(y["co"] != "openai" for y in d["others"])
+    assert "openai" not in d["board"] and d["partial"] == 2 and d["_ai_failed"] is False
+    assert any("분류하지 못한 기사 2건" in w for w in d["warnings"])
+    assert "coverage" not in hist or not hist["coverage"]  # 절반을 분류 못 했으니 이번 주는 '모았다'고 치지 않음

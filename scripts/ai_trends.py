@@ -497,6 +497,7 @@ EVENT_CONTEXT_MAX = 160  # 그중 보여 주는 수(화면에 나왔거나 중�
 EVENT_KEEP_DAYS = 90
 TRIAGE_MAX = 300         # 1차 분류할 기사 수 상한(회사 14곳 × 16 + 주제 3 × 8 = 248)
 TRIAGE_BATCH = 90        # 1차 분류 요청 하나에 넣는 기사 수 — 310건을 한 번에 보냈더니 응답이 길이 상한(MAX_TOKENS)에 걸림(2026-12-17)
+TRIAGE_RETRY_WAIT = 30   # 1차 분류 실패 묶음을 다시 묻기 전 쉬는 시간(초)
 BACKFILL_MODELS = ["gemini-flash-lite-latest"]  # 지난 주 채우기 모델(하루 몫이 넉넉한 Flash-Lite). gemini-3.8-flash-lite 는 404(2026-12-17)
 MAX_REPEAT_PER_CO = 1    # 회사마다 '다시 보도'는 빈자리가 있어도 1건까지만
 # 12주 흐름의 색 묶음: 모델·연구 / 제품·에이전트 / 인프라·사업 / 규제·안전
@@ -652,7 +653,8 @@ def needs_triage(x: dict, seen: dict) -> bool:
 def apply_triage(items: list[dict], hist: dict, llm, today: date, task: str = "rank", until: date | None = None) -> int:
     """1차 분류(아직 안 한 기사만). task: 이번 판은 rank(Flash 먼저), 지난 주 채우기는 backfill(Flash-Lite — Flash 하루 몫 보호).
     TRIAGE_BATCH 건씩 회사 순서대로 나눠 묻고, 앞 묶음에서 붙인 사건 키를 뒤 묶음의 [지난 사건]에 넣어 같은 사건은 같은 키를 쓰게 한다.
-    한 묶음이 실패해도 다음 묶음은 묻는다(두 번 잇달아 실패하면 멈춤). 하나도 못 받으면 마지막 오류를 올린다."""
+    한 묶음이 실패해도 다음 묶음은 묻고(두 번 잇달아 실패하면 그 돌기는 멈춤), 실패한 묶음은 잠깐 쉬었다가 한 번 더 묻는다.
+    하나도 못 받으면 마지막 오류를 올린다."""
     seen = hist.setdefault("seen", {})
     todo = sorted((x for x in items if needs_triage(x, seen)), key=lambda x: x["date"], reverse=True)[:TRIAGE_MAX]
     if not todo:
@@ -661,35 +663,56 @@ def apply_triage(items: list[dict], hist: dict, llm, today: date, task: str = "r
     todo.sort(key=lambda x: (order.get(x["co"], 99), -_ord(x["date"])))
     known = known_events(hist, today, until)
     fresh: dict[str, dict] = {}
-    n, fails, last = 0, 0, None
-    for i in range(0, len(todo), TRIAGE_BATCH):
-        batch = todo[i:i + TRIAGE_BATCH]
-        ctx = list(fresh.items())[-150:] + [kv for kv in known if kv[0] not in fresh]
-        try:
-            r = llm.json_call(task=task, system=TRIAGE_SYSTEM, user=triage_prompt(batch, ctx), schema=TRIAGE_SCHEMA, max_tokens=32000)
-        except Exception as e:  # noqa: BLE001
-            fails, last = fails + 1, e
-            log(f"warn: 1차 분류 묶음 실패({len(batch)}건): {type(e).__name__} {e}"[:220])
-            if fails >= 2 or type(e).__name__ == "RequestCapReached":
+    pending = [todo[i:i + TRIAGE_BATCH] for i in range(0, len(todo), TRIAGE_BATCH)]
+    n, last = 0, None
+    for rnd in range(2):  # 두 번째 돌기: 실패한 묶음만(과부하가 잠깐 풀리기를 기다렸다가)
+        if rnd:
+            if not pending or type(last).__name__ == "RequestCapReached":
                 break
-            continue
+            log(f"info: 1차 분류 실패 묶음 {len(pending)}개를 다시 물음")
+            SLEEP(TRIAGE_RETRY_WAIT)
+        failed: list[list[dict]] = []
         fails = 0
-        got = check_triage(r, batch)
-        for x in batch:
-            g = got.get(x["id"])
-            if g is None:
+        for k, batch in enumerate(pending):
+            ctx = list(fresh.items())[-150:] + [kv for kv in known if kv[0] not in fresh]
+            try:
+                r = llm.json_call(task=task, system=TRIAGE_SYSTEM, user=triage_prompt(batch, ctx), schema=TRIAGE_SCHEMA, max_tokens=32000)
+            except Exception as e:  # noqa: BLE001
+                fails, last = fails + 1, e
+                failed.append(batch)
+                log(f"warn: 1차 분류 묶음 실패({len(batch)}건): {type(e).__name__} {e}"[:220])
+                if fails >= 2 or type(e).__name__ == "RequestCapReached":
+                    failed += pending[k + 1:]
+                    break
                 continue
-            old = seen.get(x["id"], {})
-            keep = {k: old[k] for k in ("title_ko", "summary_ko", "why_ko", "claims", "ko_tries") if old.get(k)}
-            if old.get("retried"):  # 예전 형식: 한국어 제목을 한 번 다시 물었음
-                keep["ko_tries"] = max(keep.get("ko_tries", 0), 1)
-            seen[x["id"]] = {"date": x["date"], **keep, **g}
-            if g.get("relevant") and g.get("event") and g["event"] not in fresh and g["event"] not in hist.get("events", {}):
-                fresh[g["event"]] = {"co": x["co"], "first": x["date"], "title": x["title"][:70]}
-        n += len(got)
+            fails = 0
+            got = check_triage(r, batch)
+            for x in batch:
+                g = got.get(x["id"])
+                if g is None:
+                    continue
+                old = seen.get(x["id"], {})
+                keep = {kk: old[kk] for kk in ("title_ko", "summary_ko", "why_ko", "claims", "ko_tries") if old.get(kk)}
+                if old.get("retried"):  # 예전 형식: 한국어 제목을 한 번 다시 물었음
+                    keep["ko_tries"] = max(keep.get("ko_tries", 0), 1)
+                seen[x["id"]] = {"date": x["date"], **keep, **g}
+                if g.get("relevant") and g.get("event") and g["event"] not in fresh and g["event"] not in hist.get("events", {}):
+                    fresh[g["event"]] = {"co": x["co"], "first": x["date"], "title": x["title"][:70]}
+            n += len(got)
+        pending = failed
     if not n and last is not None:
         raise last
     return n
+
+
+def unclassified(items: list[dict], seen: dict) -> int:
+    """1차 분류를 받지 못한 기사 수(관련 없음으로 분류된 기사는 분류된 것)"""
+    return sum(1 for x in items if needs_triage(x, seen))
+
+
+def covered_ok(items: list[dict], seen: dict, failed: int, queries: int) -> bool:
+    """이 기간을 '모았다'고 칠지: 검색 실패 30% 이하 + 분류 못 한 기사 10% 이하(나머지는 다음 실행에서 다시 모음)"""
+    return bool(items) and failed * 10 <= max(1, queries) * 3 and unclassified(items, seen) * 10 <= len(items)
 
 
 def _co(x: dict, g: dict) -> str:
@@ -1206,13 +1229,14 @@ def run_backfill(client: httpx.Client, hist: dict, llm, live_start: date, weeks:
             continue
         clusters = cluster_events(items, hist.get("seen", {}), hist, end, 7)
         update_events(hist, clusters, [], today)
-        ok = failed * 10 <= queries * 3 and sum(c["ai"] for c in clusters) * 2 >= len(clusters)
-        if ok:
+        unk = unclassified(items, hist.get("seen", {}))
+        if covered_ok(items, hist.get("seen", {}), failed, queries):
             add_coverage(hist, start, end, today)
         else:
-            warnings.append(f"backfill {start}~{end}: 자료 부족(검색 실패 {failed}/{queries}) — 흐름에서 '자료 없음'으로")
-        log(f"backfill {start}~{end}: 기사 {len(items)} · 사건 {len(clusters)} (새 {sum(c['novel'] == 'new' for c in clusters)}) · "
-            f"검색 실패 {failed}/{queries}")
+            warnings.append(f"backfill {start}~{end}: 자료 부족(검색 실패 {failed}/{queries}, 분류 못 한 기사 {unk}/{len(items)}) "
+                            "— 흐름에서 빗금으로, 다음 backfill 에서 다시")
+        log(f"backfill {start}~{end}: 기사 {len(items)} · 사건 {sum(c['ai'] for c in clusters)} (새 {sum(c['ai'] and c['novel'] == 'new' for c in clusters)}) · "
+            f"분류 못 함 {unk} · 검색 실패 {failed}/{queries}")
 
 
 def prev_text(prev: dict, today: date) -> tuple[dict, list, str]:
@@ -1273,6 +1297,7 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         log(f"info: {reset_from} 부터의 기록을 지우고 다시 모음")
     warnings: list[str] = []
     stats: dict = {}
+    partial = 0
     llm, done = ai_session(no_ai, extra=backfill)
     try:
         own = client is None
@@ -1298,6 +1323,12 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
                 log(f"warn: 1차 분류 실패: {type(e).__name__} {e}"[:300])
         seen = hist.setdefault("seen", {})
         clusters = cluster_events(items, seen, hist, today, days)
+        unk = [c for c in clusters if not c["ai"]]
+        if llm is not None and unk and len(unk) < len(clusters):
+            # 과부하로 일부 묶음만 분류됨 → 분류 못 한 기사(잡음·동명이인 섞임)는 카드·보드에서 빼고 다음 실행에서 다시 분류
+            clusters = [c for c in clusters if c["ai"]]
+            partial = sum(c["related"] for c in unk)
+            warnings.append(f"ai: 분류하지 못한 기사 {partial}건은 이번 판에서 뺌 — 다음 실행에서 다시 분류")
         sel, rest = select_clusters(clusters)
         lines, trends, week = {}, [], ""
         detail_ok = False
@@ -1326,7 +1357,7 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         warnings.append("lmarena: 받지 못해 이전 값 사용")
     if fresh_run and any(c["ai"] for c in clusters):
         update_events(hist, clusters, sel, today)
-        if stats.get("failed", 0) * 10 <= stats.get("queries", 1) * 3 and sum(c["ai"] for c in clusters) * 2 >= len(clusters):
+        if covered_ok(items, seen, stats.get("failed", 0), stats.get("queries", 1)):
             add_coverage(hist, start, today, today)
     ids = {y["id"] for y in news}
     trends = [t for t in trends if any(i in ids for i in t.get("ids", []))]
@@ -1349,6 +1380,7 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         "arena": arena,
         "links": LINKS,
         "ai": any(y.get("ai") for y in news),
+        "partial": partial,  # 분류 못 해 뺀 기사 수 — 0 보다 크면 예비 예약이 한 번 더 돈다(못 한 것만 분류)
         "warnings": warnings,
     }
     data["_hist"] = hist

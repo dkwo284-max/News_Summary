@@ -8,7 +8,8 @@ name: AI trends (company news + LMArena)
 # 수동 실행: days(이번 판 기간, 처음 한 번은 10 등) · backfill(지난 N주를 모아 12주 흐름 기록 채우기, 처음 한 번 11 — 30~55분,
 # Flash-Lite 만 사용, 55분을 넘기거나 두 주 잇달아 실패하면 남은 주는 다음 backfill 실행에서 이어서) · reset_from(규칙을 바꾼 뒤 그날부터의 기록을 지우고 다시 모으기).
 # 코드 push 때는 테스트와 AI 없는 점검 실행만 하고 저장(커밋)하지 않는다.
-# 비공개 앱으로는 월요일 아침 예약 작업이 이 파일을 옮긴다. 예약이 빠졌을 때를 대비해 2시간 뒤 예비 예약(20시간 안에 갱신됐으면 건너뜀).
+# 비공개 앱으로는 월요일 아침 예약 작업이 이 파일을 옮긴다. 예약이 빠졌을 때를 대비해 2시간 뒤 예비 예약(20시간 안에 갱신됐고
+# 과부하로 분류 못 해 뺀 기사(partial)가 없으면 건너뜀).
 on:
   schedule:
     - cron: "23 6 * * 0"
@@ -52,11 +53,12 @@ jobs:
           python3 - >> "$GITHUB_OUTPUT" <<'EOF'
           import json, datetime as dt
           try:
-              u = json.load(open('web/public/data/ai-trends.json')).get('updated') or ''
-              age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(u)).total_seconds() / 3600
+              d = json.load(open('web/public/data/ai-trends.json'))
+              age = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(d.get('updated') or '')).total_seconds() / 3600
+              part = int(d.get('partial') or 0)  # 과부하로 분류 못 해 뺀 기사가 있으면 예비 예약이 한 번 더(못 한 것만 분류)
           except Exception:
-              age = 999
-          print(f"skip={'true' if age < 20 else 'false'}")
+              age, part = 999, 0
+          print(f"skip={'true' if age < 20 and not part else 'false'}")
           EOF
           cat "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
