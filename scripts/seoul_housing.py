@@ -22,6 +22,7 @@ import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "public" / "data" / "seoul-housing.json"
@@ -249,8 +250,15 @@ def collect(key: str, months: list[str], prev: dict) -> tuple[dict, list[str]]:
     return monthly, warn
 
 
+def normalize_key(raw: str) -> str:
+    """공공데이터포털 인증키는 'Encoding'(%2B 등)과 'Decoding' 두 형식이다. 어느 쪽을 넣어도
+    되도록 한 번 풀어 둔다(요청 때 httpx가 다시 인코딩하므로 인코딩된 키를 그대로 쓰면 이중 인코딩)."""
+    key = (raw or "").strip()
+    return unquote(key) if "%" in key else key
+
+
 def main() -> int:
-    key = os.environ.get("DATA_GO_KR_KEY", "").strip()
+    key = normalize_key(os.environ.get("DATA_GO_KR_KEY", ""))
     if not key:
         print("DATA_GO_KR_KEY 없음 — 건너뜀", file=sys.stderr)
         return 0

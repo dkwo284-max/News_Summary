@@ -61,3 +61,9 @@ def test_trend_and_build():
     assert d["summary"]["trade"]["up"] == 25 and d["summary"]["wolse"] == {"up": 0, "down": 0, "flat": 0}
     assert d["gu"][0]["ko"] == "종로구" and len(d["gu"][0]["trade"]["series"]) == 15 and not sh.validate(d)
     assert sh.validate({"gu": []})
+
+
+def test_normalize_key_accepts_encoding_or_decoding():
+    assert sh.normalize_key("  abc+/def==  ") == "abc+/def=="
+    assert sh.normalize_key("abc%2B%2Fdef%3D%3D") == "abc+/def=="
+    assert sh.normalize_key("") == ""
