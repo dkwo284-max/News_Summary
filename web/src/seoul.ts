@@ -5,7 +5,7 @@ import { regionMap, ym, ymFull, type H, type KindCfg, type Trend } from "./regio
 type Kind = "trade" | "jeonse" | "wolse";
 interface Gu { code: string; ko: string; trade: Trend; jeonse: Trend; wolse: Trend }
 export interface Seoul {
-  updated: string; months: string[]; recent: string[]; prev: string[]; provisional: string; flat_band: number; min_n: number; area?: [number, number];
+  updated: string; months: string[]; recent: string[]; prev: string[]; provisional: string; flat_band: number; min_n: number; area?: [number, number]; conv?: number;
   gu: Gu[]; summary: Record<Kind, { up: number; down: number; flat: number }>; sources: { label: string; url: string }[]; warnings?: string[];
 }
 
@@ -35,7 +35,7 @@ export function seoulView(h: H, d: Seoul): HTMLElement {
     title: "🏙 서울 25개 구 아파트 — 오르나 내리나", meta: `실거래 ${ymFull(d.recent[0])}~${ymFull(d.recent[2])}`,
     place: "서울", noun: "구", deal: "거래", cmp: "chg3",
     kinds: [kind("trade", "매매", "🏠 매매", "84㎡ 환산 매매가", "84㎡ 환산"), kind("jeonse", "전세", "🔑 전세", "84㎡ 환산 전세 보증금", "84㎡ 환산 보증금"),
-      kind("wolse", "월세", "💵 월세", "84㎡ 환산 월세", "84㎡ 환산")],
+      kind("wolse", "월세", "💵 월세", d.conv ? "84㎡ 환산 월세(보증금 포함)" : "84㎡ 환산 월세", "84㎡ 환산")],
     areas: d.gu.map((g) => ({ code: g.code, ko: g.ko, t: { trade: g.trade, jeonse: g.jeonse, wolse: g.wolse } })),
     pos: Object.fromEntries(d.gu.map((g) => [g.code, POS[g.ko] ?? [0, 0]])), cols: 7,
     divider: { row: 3, cls: "river" },
@@ -47,7 +47,7 @@ export function seoulView(h: H, d: Seoul): HTMLElement {
       note: "오른쪽 위(빨강 바탕)는 매매·전세가 함께 오르는 구, 왼쪽 아래(파랑 바탕)는 함께 내리는 구예요. 전세만 오르면 매매가 대비 전세 비율이 높아지는 쪽이에요. 점을 누르면 그 구를 자세히 봐요." },
     notes: [
       d.area
-        ? `값은 그 구에서 그 기간에 신고된 전용 ${d.area[0]}~${d.area[1]}㎡ 아파트 거래(매매는 해제·직거래 빼고, 전월세는 갱신 계약 빼고)를 84㎡로 환산한 중간값이에요(월세는 보증금 크기와 상관없이 월세 금액만). 3개월 묶음은 달마다 낸 중간값의 가운데 값이라 한 달에 몰린 일괄 계약에 덜 흔들려요. 3개월 거래가 ${d.min_n}건 미만이면 판정하지 않아요.`
+        ? `값은 그 구에서 그 기간에 신고된 전용 ${d.area[0]}~${d.area[1]}㎡ 아파트 거래(매매는 해제·직거래 빼고, 전월세는 갱신 계약 빼고)를 84㎡로 환산한 중간값이에요(${d.conv ? `월세는 보증금에 연 ${+(d.conv * 100).toFixed(1)}%를 적용해 더한 환산 월세 — 보증금이 큰 반전세와 같은 잣대로 비교하려는 가정값` : "월세는 보증금 크기와 상관없이 월세 금액만"}). 3개월 묶음은 달마다 낸 중간값의 가운데 값이라 한 달에 몰린 일괄 계약에 덜 흔들려요. 3개월 거래가 ${d.min_n}건 미만이면 판정하지 않아요.`
         : `값은 그 구에서 그 기간에 신고된 아파트 거래를 전용 84㎡로 환산한 중간값이에요(월세는 보증금 크기와 상관없이 월세 금액만). 3개월 거래가 ${d.min_n}건 미만이면 판정하지 않아요.`,
       `±${band}% 안은 보합으로 봐요. 실거래는 어떤 단지가 거래됐는지에 따라 흔들리니, 한두 달보다 3개월 묶음과 1년 비교를 같이 보세요.`,
       `${ym(d.provisional)} 숫자는 잠정이에요 — 계약 후 30일 안에 신고하면 되니 아직 늘어나는 중이에요.`],

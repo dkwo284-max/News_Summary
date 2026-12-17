@@ -5,7 +5,8 @@
 
 - 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제·직거래는 뺌
 - 전세: 아파트 전월세 실거래가 공개 자료 (getRTMSDataSvcAptRent) 중 월세 0원
-- 월세: 같은 자료 중 월세 > 0 (보증금은 제각각이라 월세 금액만 비교)
+- 월세: 같은 자료 중 월세 > 0. 보증금이 클수록 월세가 낮아 금액만 비교하면 반전세 비중에 흔들리므로
+  보증금 × 연 5% ÷ 12를 더한 '환산 월세'로 비교 (전환율은 비교용 가정값)
 - 전월세는 갱신 계약을 뺌(5% 상한이라 시세보다 늦게 움직임). 전용 50~100㎡만 씀(아주 작거나 큰 집은 ㎡당 값이 달라
   84㎡ 환산이 흔들림). 3개월 묶음은 달별 중간값의 가운데 값 — 한 달에 몰린 일괄 계약(공공임대 등)에 덜 흔들림
 - 신고 기한이 계약 후 30일이라 지난달 숫자는 아직 늘어나는 중(잠정)
@@ -54,7 +55,8 @@ MIN_N = 10             # 비교 구간 거래가 이보다 적으면 판정하�
 FLAT = 0.5             # ±0.5% 안은 '보합'
 STD_AREA = 84          # 전용 84㎡ 환산
 AREA = (50, 100)       # 전용 50~100㎡(59·74·84㎡형)만 씀
-RULES = 2              # 집계 규칙 판. 바뀌면 지난 파일의 달별 값은 버리고 15개월을 새로 받음
+CONV = 0.05            # 월세 비교용 보증금 환산율(연, 가정값)
+RULES = 3              # 집계 규칙 판. 바뀌면 지난 파일의 달별 값은 버리고 15개월을 새로 받음
 
 
 class ApiError(Exception):
@@ -114,7 +116,8 @@ def trade_value(it: dict, stats: Counter | None = None) -> float | None:
 
 
 def rent_values(it: dict, stats: Counter | None = None) -> tuple[str, float] | None:
-    """전월세 1건 → ('jeonse', ㎡당 보증금) 또는 ('wolse', ㎡당 월세) (만원). 갱신 계약·면적 밖은 None."""
+    """전월세 1건 → ('jeonse', ㎡당 보증금) 또는 ('wolse', ㎡당 환산 월세 = 월세 + 보증금×CONV/12) (만원).
+    갱신 계약·면적 밖은 None."""
     st = stats if stats is not None else Counter()
     dep, mon = _num(_pick(it, "deposit", "보증금액")), _num(_pick(it, "monthlyRent", "월세금액")) or 0
     area = _num(_pick(it, "excluUseAr", "전용면적"))
@@ -127,7 +130,7 @@ def rent_values(it: dict, stats: Counter | None = None) -> tuple[str, float] | N
         st["size"] += 1
         return None
     if mon > 0:
-        return "wolse", mon / area
+        return "wolse", (mon + (dep or 0) * CONV / 12) / area
     return ("jeonse", dep / area) if dep else None
 
 
@@ -201,9 +204,9 @@ def build(monthly: dict[str, dict[str, dict]], months: list[str], updated: str) 
                 summary[k][t["dir"]] += 1
         gus.append(g)
     return {
-        "updated": updated, "rules": RULES, "area": list(AREA),
+        "updated": updated, "rules": RULES, "area": list(AREA), "conv": CONV,
         "months": months, "recent": months[-3:], "prev": months[-6:-3], "provisional": months[-1],
-        "unit": {"trade": "만원 (전용 84㎡ 환산)", "jeonse": "만원 (전용 84㎡ 환산 보증금)", "wolse": "만원/월 (전용 84㎡ 환산)"},
+        "unit": {"trade": "만원 (전용 84㎡ 환산)", "jeonse": "만원 (전용 84㎡ 환산 보증금)", "wolse": "만원/월 (전용 84㎡ 환산, 보증금 연 5% 환산 포함)"},
         "flat_band": FLAT, "min_n": MIN_N, "gu": gus, "summary": summary,
         "sources": [{"label": "국토교통부 아파트 매매 실거래가 (공공데이터포털)", "url": SRC["trade"]},
                     {"label": "국토교통부 아파트 전월세 실거래가 (공공데이터포털)", "url": SRC["rent"]}],
@@ -297,13 +300,18 @@ def main() -> int:
         prev = {}
     # 먼저 한 번만 불러 보고(키 승인·활용신청 확인), 안 되면 바로 멈춤
     import httpx
-    try:
-        with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as c:
-            for api in API:
-                fetch_all(c, key, api, "11110", months[-1])
-    except ApiError as e:
-        print(f"invalid: 첫 호출 실패 — {e} (공공데이터포털 활용신청 승인·키를 확인)", file=sys.stderr)
-        return 1
+    for attempt in range(3):   # 접속 지연(ConnectTimeout 등)은 잠깐 뒤 풀리는 일이 많아 1분 쉬고 다시
+        try:
+            with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as c:
+                for api in API:
+                    fetch_all(c, key, api, "11110", months[-1])
+            break
+        except ApiError as e:
+            if "resultCode" in str(e) or "HTTP 40" in str(e) or attempt == 2:
+                print(f"invalid: 첫 호출 실패 — {e} (공공데이터포털 활용신청 승인·키를 확인)", file=sys.stderr)
+                return 1
+            print(f"warn: 첫 호출 실패 — {e}, 60초 뒤 다시", file=sys.stderr)
+            time.sleep(60)
     monthly, warn, st = collect(key, months, prev)
     for w in warn[:10]:
         print("warn:", w, file=sys.stderr)

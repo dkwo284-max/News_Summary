@@ -39,8 +39,10 @@ def test_parse_and_aggregate():
 
 def test_wolse_median():
     r, _ = sh.parse_xml(RENT_XML)
-    # 150만원/84㎡, 118만원/59㎡ → 84㎡ 환산 150·168 → 159 (42㎡는 면적 밖)
-    assert sh.aggregate([], r)["wolse"]["v"] == round((150 + 118 / 59 * 84) / 2, 1)
+    # 환산 월세 = 월세 + 보증금×5%/12: (150 + 10,000×0.05/12)/84㎡, (118 + 5,000×0.05/12)/59㎡ → 84㎡ 환산 중간값 (42㎡는 면적 밖)
+    a = 150 + 10000 * 0.05 / 12
+    b = (118 + 5000 * 0.05 / 12) / 59 * 84
+    assert sh.CONV == 0.05 and sh.aggregate([], r)["wolse"]["v"] == round((a + b) / 2, 1)
 
 
 def test_parse_errors():
@@ -67,7 +69,7 @@ def test_trend_and_build():
     assert sh.trend(thin, months)["dir"] is None            # 거래가 너무 적으면 판정 안 함
     monthly = {c: {m: {"trade": series[m], "jeonse": series[m]} for m in months} for c, _ in sh.GU}
     d = sh.build(monthly, months, "2026-12-15T09:00+09:00")
-    assert d["rules"] == sh.RULES and d["area"] == list(sh.AREA)
+    assert d["rules"] == sh.RULES and d["area"] == list(sh.AREA) and d["conv"] == sh.CONV
     assert d["summary"]["trade"]["up"] == 25 and d["summary"]["wolse"] == {"up": 0, "down": 0, "flat": 0}
     assert d["gu"][0]["ko"] == "종로구" and len(d["gu"][0]["trade"]["series"]) == 15 and not sh.validate(d)
     assert sh.validate({"gu": []})
