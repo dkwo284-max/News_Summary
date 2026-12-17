@@ -208,3 +208,53 @@ def test_news_retry_budget_caps_total_wait(no_sleep):
         out = at.collect_news(c, NOW, stats)
     assert out == [] and stats["failed"] == len(at.COMPANIES)
     assert sum(w for w in no_sleep if w != at.PAUSE) == stats["waited"] <= at.RETRY_BUDGET
+
+
+def test_korean_units_count_as_same_number():
+    src = "Anthropic in talks to buy $17 billion in Nvidia chips. France guarantees 50% of Mistral's €230 Million loan"
+    assert at._ok_text("앤트로픽, 170억 달러 규모 엔비디아 칩 구매 협상", src, 60)
+    assert at._ok_text("프랑스, 미스트랄 2억 3000만 유로 대출 50% 보증", src, 60)
+    assert at._ok_text("프랑스, 미스트랄 2억 3천만 유로 대출 보증", src, 60)
+    assert at._ok_text("앤트로픽, 17 billion 달러 칩 구매", src, 60)
+    assert not at._ok_text("앤트로픽, 180억 달러 칩 구매", src, 60)   # 값이 다르면 버림
+    assert not at._ok_text("앤트로픽, 약 20조 원 투자", src, 60)
+
+
+def test_arena_org_names_cn_flag_and_extra_rows():
+    rows = [row(f"m{i}", "openai" if i % 2 else "google", i, 1600 - i) for i in range(1, 21)]
+    rows += [{**row("deepseek-v4.1", "deepseek", 21, 1570), "license": "MIT"}, row("qwen4-max", "alibaba", 23, 1560),
+             {**row("llama-5", "meta", 25, 1550), "license": "Llama 5 Community"}, row("kimi-k3.1", "moonshot", 30, 1540),
+             {**row("glm-5.5", "zhipu", 31, 1530), "license": "MIT"}]
+    out, _ = at.parse_arena(arena_json(rows), "overall", None)
+    assert out[0]["org"] == "OpenAI" and out[1]["org"] == "Google" and len(out) == 25
+    assert {x["model"] for x in out if x["cn"]} == {"deepseek-v4.1", "qwen4-max", "kimi-k3.1", "glm-5.5"}
+    ex = at.pick_extra(out[15:])
+    # 중국 최상위 2개(21·23위) + 오픈 웨이트 최상위 2개(21위 deepseek 은 겹침 → 25위 llama), 순위순
+    assert [(x["model"], x["rank"]) for x in ex] == [("deepseek-v4.1", 21), ("qwen4-max", 23), ("llama-5", 25)]
+
+    def handler(req):
+        if req.url.host == "datasets-server.huggingface.co":
+            return httpx.Response(200, json=arena_json(rows)) if req.url.params["config"] != "webdev" else httpx.Response(404)
+        return httpx.Response(404)
+    hist: dict = {"arena": {"text": [{"asof": "2026-12-05", "ranks": {"m1": 2, "m2": 1, "deepseek-v4.1": 30}}]}}
+    warnings: list[str] = []
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        arena = at.collect_arena(c, hist, warnings)
+    text = arena["boards"][0]
+    assert len(text["rows"]) == 15 and text["prev"] == "2026-12-05"
+    assert [(x["model"], x["d"], x["new"]) for x in text["rows"][:3]] == [("m1", 1, False), ("m2", -1, False), ("m3", None, True)]
+    assert [(x["model"], x["d"], x["new"]) for x in text["extra"]] == [("deepseek-v4.1", 9, False), ("qwen4-max", None, False), ("llama-5", None, False)]
+    assert len(hist["arena"]["text"][-1]["ranks"]) == 25  # 보여 주는 15개보다 깊게 기록
+
+
+def test_apply_ai_retries_missing_korean_title_once():
+    items = [{"id": "z1", "co": "anthropic", "date": "2026-12-16", "title": "Anthropic buys $17 billion of chips", "source": "R", "url": "https://x", "desc": ""}]
+    hist = {"seen": {"z1": {"date": "2026-12-16", "relevant": True, "title_ko": "", "why_ko": "w"}}}
+    calls = []
+    llm = FakeLLM(lambda user: calls.append(user) or {"week_ko": "", "items": [
+        {"id": "z1", "relevant": True, "title_ko": "앤트로픽, 170억 달러 칩 구매", "summary_ko": "", "why_ko": "", "type": "chip", "imp": 2, "claims": []}]})
+    at.apply_ai(items, hist, llm)
+    assert hist["seen"]["z1"]["title_ko"] == "앤트로픽, 170억 달러 칩 구매" and hist["seen"]["z1"]["retried"] is True
+    hist["seen"]["z1"]["title_ko"] = ""
+    at.apply_ai(items, hist, llm)  # 이미 한 번 다시 물었으면 더 묻지 않음
+    assert len(calls) == 1

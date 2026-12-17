@@ -63,6 +63,15 @@ COMPANIES = [
     ("minimax", "MiniMax", "미니맥스", "cn", '"MiniMax" AI', r"minimax"),
 ]
 GROUPS = {"us": "미국", "eu": "유럽", "cn": "중국"}
+ARENA_DEPTH = 60  # 순위 기록 깊이 — 주간 변화와 'n위 밖 중국·오픈 웨이트 최상위'를 이 안에서 본다
+EXTRA_EACH = 2    # n위 밖에서 따로 보여 줄 중국 기업 모델·오픈 웨이트 모델 수(각각)
+ORG_NAMES = {"openai": "OpenAI", "google": "Google", "anthropic": "Anthropic", "meta": "Meta", "xai": "xAI",
+             "mistral": "Mistral", "deepseek": "DeepSeek", "alibaba": "Alibaba", "moonshot": "Moonshot", "zhipu": "Zhipu",
+             "z.ai": "Z.ai", "bytedance": "ByteDance", "tencent": "Tencent", "baidu": "Baidu", "minimax": "MiniMax",
+             "amazon": "Amazon", "microsoft": "Microsoft", "nvidia": "NVIDIA", "ibm": "IBM", "cohere": "Cohere",
+             "ai21": "AI21", "stepfun": "StepFun", "meituan": "Meituan", "xiaomi": "Xiaomi", "01.ai": "01.AI"}
+CN_ORG = re.compile(r"deepseek|alibaba|qwen|moonshot|kimi|zhipu|z\.ai|\bglm|bytedance|doubao|tencent|hunyuan|baidu|ernie|"
+                    r"minimax|meituan|longcat|stepfun|xiaomi|iflytek|01\.ai|baichuan|sensetime", re.I)
 TYPES = ["model", "product", "agent", "research", "safety", "business", "policy", "chip", "people", "other"]
 # LMArena 보드: (id, 화면 이름, 데이터셋 config 후보(앞에서부터), category, 보여 줄 개수)
 # lmarena.ai 기본 화면은 스타일(길이·서식) 영향을 뺀 'style control' 점수라 그 config 를 먼저 쓴다.
@@ -92,6 +101,26 @@ def item_id(link: str, title: str) -> str:
 
 def _nums(s: str) -> set[str]:
     return set(re.findall(r"\d+", (s or "").replace(",", "")))
+
+
+_SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billion": 1e9, "bn": 1e9, "b": 1e9,
+          "trillion": 1e12, "tn": 1e12, "t": 1e12}
+
+
+def _ko_units(s: str) -> set[str]:
+    """'$17 billion'·'€230 Million' 을 한국어 단위(조·억·만)로 정확히 옮겼을 때 나오는 숫자들 — 170억, 2억 3000만(3천만)"""
+    out: set[str] = set()
+    for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion|bn|mn|tn|[kmbt])\b", (s or "").replace(",", ""), re.I):
+        v = round(float(m.group(1)) * _SCALE[m.group(2).lower()])
+        jo, r = divmod(v, 10**12)
+        eok, r = divmod(r, 10**8)
+        man = r // 10**4
+        for part in (jo, eok, man):
+            if part:
+                out.add(str(part))
+                if part >= 1000:  # 1500억 → 1천500억, 3000만 → 3천만
+                    out.update({str(part // 1000), str(part % 1000)} - {"0"})
+    return out
 
 
 # ── 뉴스 ─────────────────────────────────────────────────────
@@ -193,7 +222,7 @@ def _num(v):
     return f if f == f else None  # NaN 제외
 
 
-def parse_arena(data: dict, category: str, n: int) -> tuple[list[dict], str]:
+def parse_arena(data: dict, category: str, n: int | None) -> tuple[list[dict], str]:
     """datasets-server /filter·/rows 응답 → ([{rank, model, org, score, votes, lic}], 리더보드 발표일).
     열 이름이 바뀌어도 버티도록 후보 이름을 차례로 찾는다(공식 README 예시: model_name, rating, rank, category, leaderboard_publish_date)."""
     rows = [r.get("row", r) for r in (data or {}).get("rows", []) if isinstance(r, dict)]
@@ -210,8 +239,11 @@ def parse_arena(data: dict, category: str, n: int) -> tuple[list[dict], str]:
         d = _pick(row, "leaderboard_publish_date", "publish_date", "date")
         if d:
             dates.append(str(d)[:10])
-        out.append({"rank": int(rank), "model": str(model)[:60], "org": str(_pick(row, "organization", "org", "provider") or "")[:30],
-                    "score": round(score), "votes": int(votes) if votes else None, "lic": str(_pick(row, "license") or "")[:30]})
+        org = str(_pick(row, "organization", "org", "provider") or "").strip()[:30]
+        org = ORG_NAMES.get(org.lower(), org)
+        out.append({"rank": int(rank), "model": str(model)[:60], "org": org, "score": round(score),
+                    "votes": int(votes) if votes else None, "lic": str(_pick(row, "license") or "")[:30],
+                    "cn": bool(CN_ORG.search(f"{org} {model}"))})
     out.sort(key=lambda x: (x["rank"], -x["score"], x["model"]))
     # 같은 모델이 두 번 나오면(드묾) 앞의 것만
     uniq, names = [], set()
@@ -219,18 +251,19 @@ def parse_arena(data: dict, category: str, n: int) -> tuple[list[dict], str]:
         if x["model"] not in names:
             names.add(x["model"])
             uniq.append(x)
-    return uniq[:n], (max(dates) if dates else "")
+    return (uniq if n is None else uniq[:n]), (max(dates) if dates else "")
 
 
 def fetch_board(client: httpx.Client, configs: list[str], category: str, n: int) -> tuple[list[dict], str, str]:
-    """(행, 발표일, 쓴 config). 정렬 지원이 안 되면 정렬 없이 최대 6쪽을 받아 직접 정렬한다."""
+    """(순위순 행 최대 ARENA_DEPTH 개, 발표일, 쓴 config). 정렬 지원이 안 되면 정렬 없이 최대 6쪽을 받아 직접 정렬한다."""
+    depth = max(n, ARENA_DEPTH)
     last = ""
     for cfg in configs:
         base = {"dataset": HF_DATASET, "config": cfg, "split": "latest", "where": f"\"category\"='{category}'"}
         try:
-            r = client.get(HF_FILTER, params={**base, "orderby": "\"rank\"", "offset": 0, "length": max(n * 2, 40)})
+            r = client.get(HF_FILTER, params={**base, "orderby": "\"rank\"", "offset": 0, "length": min(100, depth + 20)})
             if r.status_code == 200:
-                rows, asof = parse_arena(r.json(), category, n)
+                rows, asof = parse_arena(r.json(), category, depth)
                 if rows:
                     return rows, asof, cfg
             pages: list = []
@@ -242,7 +275,7 @@ def fetch_board(client: httpx.Client, configs: list[str], category: str, n: int)
                 pages += d.get("rows", [])
                 if off + 100 >= int(d.get("num_rows_total") or 0):
                     break
-            rows, asof = parse_arena({"rows": pages}, category, n)
+            rows, asof = parse_arena({"rows": pages}, category, depth)
             if rows:
                 return rows, asof, cfg
             last = f"{cfg}: 행 없음 (HTTP {r.status_code})"
@@ -251,7 +284,7 @@ def fetch_board(client: httpx.Client, configs: list[str], category: str, n: int)
     raise RuntimeError(last or "no config")
 
 
-def with_change(rows: list[dict], snaps: list[dict], asof: str) -> tuple[list[dict], str]:
+def with_change(rows: list[dict], snaps: list[dict], asof: str, mark_new: bool = True) -> tuple[list[dict], str]:
     """지난 스냅숏(발표일이 5일 이상 앞선 것 중 가장 최근, 없으면 바로 앞 것)과 비교한 순위 변화 d(+는 상승)·new."""
     older = [s for s in snaps if s.get("asof") and s["asof"] < asof]
     if not older:
@@ -266,11 +299,22 @@ def with_change(rows: list[dict], snaps: list[dict], asof: str) -> tuple[list[di
     out = []
     for x in rows:
         p = ranks.get(x["model"])
-        out.append({**x, "d": (p - x["rank"]) if p is not None else None, "new": p is None})
+        out.append({**x, "d": (p - x["rank"]) if p is not None else None, "new": mark_new and p is None})
     return out, prev["asof"]
 
 
-def remember_snapshot(snaps: list[dict], asof: str, rows: list[dict], keep: int = 16) -> list[dict]:
+def pick_extra(rest: list[dict], k: int = EXTRA_EACH) -> list[dict]:
+    """상위 n개 밖에서 순위가 가장 높은 중국 기업 모델 k개·오픈 웨이트 모델 k개(겹치면 한 번), 순위순"""
+    def is_open(x: dict) -> bool:
+        return bool(x.get("lic")) and not re.search(r"proprietary", x["lic"], re.I)
+    picked: dict[str, dict] = {}
+    for test in (lambda x: x.get("cn"), is_open):
+        for x in [y for y in rest if test(y)][:k]:
+            picked[x["model"]] = x
+    return sorted(picked.values(), key=lambda x: (x["rank"], -x["score"]))
+
+
+def remember_snapshot(snaps: list[dict], asof: str, rows: list[dict], keep: int = 12) -> list[dict]:
     if not asof or not rows:
         return snaps
     snaps = [s for s in snaps if s.get("asof") != asof]
@@ -283,14 +327,17 @@ def collect_arena(client: httpx.Client, hist: dict, warnings: list[str]) -> dict
     store = hist.setdefault("arena", {})
     for bid, label, configs, cat, n in BOARDS:
         try:
-            rows, asof, cfg = fetch_board(client, configs, cat, n)
+            deep, asof, cfg = fetch_board(client, configs, cat, n)
         except Exception as e:  # noqa: BLE001
             warnings.append(f"lmarena {bid}: {e}"[:200])
             continue
-        # 변화 비교는 '보여 주는 개수'보다 넓게(신규 진입 오판 방지): 같은 보드의 지난 기록은 상위 n개라 그대로 비교
-        rows2, prev = with_change(rows, store.get(bid, []), asof)
-        store[bid] = remember_snapshot(store.get(bid, []), asof, rows)
-        boards.append({"id": bid, "label": label, "config": cfg, "category": cat, "asof": asof, "prev": prev, "rows": rows2})
+        # 변화 비교는 '보여 주는 개수'보다 넓게(상위 ARENA_DEPTH 개를 기록) — 16위에서 올라온 모델을 신규로 오판하지 않게
+        snaps = store.get(bid, [])
+        rows2, prev = with_change(deep[:n], snaps, asof)
+        extra, _ = with_change(pick_extra(deep[n:]), snaps, asof, mark_new=False)
+        store[bid] = remember_snapshot(snaps, asof, deep)
+        boards.append({"id": bid, "label": label, "config": cfg, "category": cat, "asof": asof, "prev": prev, "rows": rows2,
+                       "extra": extra})
         if asof:
             dates.append(asof)
     return {"asof": max(dates) if dates else "", "boards": boards, "src": "LMArena leaderboard-dataset (Hugging Face)",
@@ -305,7 +352,7 @@ AI_SYSTEM = (
     "- relevant: 해당 회사의 AI 모델·제품·연구·안전·사업·정책·칩에 대한 실질적 소식이면 true. 주가 단순 등락, 의견 칼럼, 동명이인·무관한 회사, 같은 내용의 반복 기사면 false. false 면 나머지 글 필드는 빈 문자열.\n"
     "- title_ko: 자연스러운 한국어 제목(40자 이내). summary_ko: 무엇이 발표·보도됐는지 한 문장(90자 이내).\n"
     "- why_ko: 업계·일하는 방식 관점에서 왜 중요한지 한 문장(90자 이내). 예: 코딩·문서 업무 자동화, 비용 하락, 규제 변화, 경쟁 구도.\n"
-    "- 주어진 제목·설명에 있는 사실만 쓴다. 기사에 없는 숫자·날짜·모델명·성능을 지어내지 않는다. 금액·수치는 기사 표기 그대로 옮긴다(예: $100 million 을 '1억 달러'로 바꾸지 않음). 회사·모델 이름은 원래 영문 표기를 써도 된다.\n"
+    "- 주어진 제목·설명에 있는 사실만 쓴다. 기사에 없는 숫자·날짜·모델명·성능을 지어내지 않는다. 금액·수치는 기사 표기 그대로 쓰거나 값이 정확히 같은 한국어 단위로만 옮긴다(예: $17 billion → 170억 달러). 어림·반올림 금지. 회사·모델 이름은 원래 영문 표기를 써도 된다.\n"
     "- type: model(새 모델) product(제품·기능) agent(에이전트·코딩 도구) research(연구) safety(안전·정렬) business(투자·매출·제휴) policy(규제·소송) chip(칩·인프라) people(인사·조직) other.\n"
     "- imp: 1(참고) 2(주목) 3(업계 판도를 바꿀 발표 — 주요 신모델 공개, 대형 투자·인수, 핵심 규제). 3은 전체의 15% 이내.\n"
     "- claims: 기사 제목·설명에 벤치마크 이름과 점수가 함께 적혀 있을 때만 {model, bench, value}. value 는 기사 표기 그대로(예: '80.9%'). 없으면 빈 배열.\n"
@@ -339,7 +386,7 @@ def _src_text(x: dict) -> str:
 
 def _ok_text(t: str, src: str, limit: int) -> str:
     t = re.sub(r"\s+", " ", (t or "")).strip()
-    if not t or len(t) > limit or not _nums(t) <= _nums(src):
+    if not t or len(t) > limit or not _nums(t) <= (_nums(src) | _ko_units(src)):
         return ""
     return t
 
@@ -376,17 +423,23 @@ def check_ai(r: dict, items: list[dict]) -> tuple[dict[str, dict], str]:
     return ok, week
 
 
+def _needs_ai(x: dict, seen: dict) -> bool:
+    """처음 보는 기사, 또는 관련 기사인데 한국어 제목이 검사에서 빠진 기사(한 번만 다시)"""
+    s = seen.get(x["id"])
+    return s is None or bool(s.get("relevant") and not s.get("title_ko") and not s.get("retried"))
+
+
 def apply_ai(items: list[dict], hist: dict, llm) -> str:
-    todo = [x for x in items if x["id"] not in hist.get("seen", {})]
+    seen = hist.setdefault("seen", {})
+    todo = [x for x in items if _needs_ai(x, seen)]
     if not todo:
         return ""
     r = llm.json_call(task="summary", system=AI_SYSTEM, user=ai_prompt(todo), schema=AI_SCHEMA, max_tokens=16000)
     got, week = check_ai(r, todo)
-    seen = hist.setdefault("seen", {})
     for x in todo:
         g = got.get(x["id"])
         if g is not None:
-            seen[x["id"]] = {"date": x["date"], **g}
+            seen[x["id"]] = {"date": x["date"], **g, **({"retried": True} if x["id"] in seen else {})}
     return week
 
 
