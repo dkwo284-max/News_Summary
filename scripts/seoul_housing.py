@@ -3,9 +3,11 @@
 한국 탭 '부동산' 칩 위 시장판용. 구·월마다 실거래를 받아 '전용 84㎡로 환산한 중간값'을 만들고,
 최근 3개월을 직전 3개월·1년 전 같은 3개월과 비교해 오르는지 내리는지 판정한다.
 
-- 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제된 거래는 뺌
+- 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제·직거래는 뺌
 - 전세: 아파트 전월세 실거래가 공개 자료 (getRTMSDataSvcAptRent) 중 월세 0원
 - 월세: 같은 자료 중 월세 > 0 (보증금은 제각각이라 월세 금액만 비교)
+- 전월세는 갱신 계약을 뺌(5% 상한이라 시세보다 늦게 움직임). 전용 50~100㎡만 씀(아주 작거나 큰 집은 ㎡당 값이 달라
+  84㎡ 환산이 흔들림). 3개월 묶음은 달별 중간값의 가운데 값 — 한 달에 몰린 일괄 계약(공공임대 등)에 덜 흔들림
 - 신고 기한이 계약 후 30일이라 지난달 숫자는 아직 늘어나는 중(잠정)
 
 키: 환경변수 DATA_GO_KR_KEY (GitHub Secret). 키나 요청 주소는 로그에 남기지 않는다.
@@ -19,6 +21,7 @@ import statistics
 import sys
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -50,6 +53,8 @@ REFETCH = 3            # 신고가 계속 들어오는 최근 달은 매번 다�
 MIN_N = 10             # 비교 구간 거래가 이보다 적으면 판정하지 않음
 FLAT = 0.5             # ±0.5% 안은 '보합'
 STD_AREA = 84          # 전용 84㎡ 환산
+AREA = (50, 100)       # 전용 50~100㎡(59·74·84㎡형)만 씀
+RULES = 2              # 집계 규칙 판. 바뀌면 지난 파일의 달별 값은 버리고 15개월을 새로 받음
 
 
 class ApiError(Exception):
@@ -90,34 +95,51 @@ def parse_xml(text: str) -> tuple[list[dict], int]:
     return items, total
 
 
-def trade_value(it: dict) -> float | None:
-    """매매 1건 → ㎡당 가격(만원). 해제된 거래는 None."""
+def trade_value(it: dict, stats: Counter | None = None) -> float | None:
+    """매매 1건 → ㎡당 가격(만원). 해제·직거래·면적 밖은 None (stats에 뺀 까닭을 셈)."""
+    st = stats if stats is not None else Counter()
     if (_pick(it, "cdealType", "해제여부") or "").strip().upper() in ("O", "Y"):
+        st["cancel"] += 1
+        return None
+    if "직거래" in (_pick(it, "dealingGbn", "거래유형") or ""):
+        st["direct"] += 1
         return None
     amt, area = _num(_pick(it, "dealAmount", "거래금액")), _num(_pick(it, "excluUseAr", "전용면적"))
-    return amt / area if amt and area else None
+    if not amt or not area:
+        return None
+    if not AREA[0] <= area <= AREA[1]:
+        st["size"] += 1
+        return None
+    return amt / area
 
 
-def rent_values(it: dict) -> tuple[str, float] | None:
-    """전월세 1건 → ('jeonse', ㎡당 보증금) 또는 ('wolse', ㎡당 월세) (만원)."""
+def rent_values(it: dict, stats: Counter | None = None) -> tuple[str, float] | None:
+    """전월세 1건 → ('jeonse', ㎡당 보증금) 또는 ('wolse', ㎡당 월세) (만원). 갱신 계약·면적 밖은 None."""
+    st = stats if stats is not None else Counter()
     dep, mon = _num(_pick(it, "deposit", "보증금액")), _num(_pick(it, "monthlyRent", "월세금액")) or 0
     area = _num(_pick(it, "excluUseAr", "전용면적"))
     if not area:
+        return None
+    if "갱신" in (_pick(it, "contractType", "계약구분") or ""):
+        st["renew"] += 1
+        return None
+    if not AREA[0] <= area <= AREA[1]:
+        st["size"] += 1
         return None
     if mon > 0:
         return "wolse", mon / area
     return ("jeonse", dep / area) if dep else None
 
 
-def aggregate(trades: list[dict], rents: list[dict]) -> dict[str, dict]:
+def aggregate(trades: list[dict], rents: list[dict], stats: Counter | None = None) -> dict[str, dict]:
     """한 구·한 달 → {kind: {n, v}} (v = 전용 84㎡ 환산 중간값, 만원)."""
     vals: dict[str, list[float]] = {k: [] for k in KINDS}
     for it in trades:
-        v = trade_value(it)
+        v = trade_value(it, stats)
         if v:
             vals["trade"].append(v)
     for it in rents:
-        r = rent_values(it)
+        r = rent_values(it, stats)
         if r:
             vals[r[0]].append(r[1])
     out = {}
@@ -140,12 +162,13 @@ def months_back(today: datetime, n: int) -> list[str]:
 
 
 def window(series: dict[str, dict], months: list[str]) -> tuple[float | None, int]:
-    """여러 달 → 거래 수로 가중한 평균 중간값, 거래 수 합."""
+    """여러 달 → 달별 중간값의 가운데 값, 거래 수 합.
+    거래 수로 가중하면 한 달에 몰린 일괄 계약(공공임대·새 단지 입주 등)이 묶음 전체를 끌고 가서 가운데 값을 씀."""
     pts = [series[m] for m in months if m in series and series[m].get("n")]
     n = sum(p["n"] for p in pts)
     if n < MIN_N:
         return None, n
-    return sum(p["v"] * p["n"] for p in pts) / n, n
+    return statistics.median([p["v"] for p in pts]), n
 
 
 def pct(a: float | None, b: float | None) -> float | None:
@@ -178,7 +201,8 @@ def build(monthly: dict[str, dict[str, dict]], months: list[str], updated: str) 
                 summary[k][t["dir"]] += 1
         gus.append(g)
     return {
-        "updated": updated, "months": months, "recent": months[-3:], "prev": months[-6:-3], "provisional": months[-1],
+        "updated": updated, "rules": RULES, "area": list(AREA),
+        "months": months, "recent": months[-3:], "prev": months[-6:-3], "provisional": months[-1],
         "unit": {"trade": "만원 (전용 84㎡ 환산)", "jeonse": "만원 (전용 84㎡ 환산 보증금)", "wolse": "만원/월 (전용 84㎡ 환산)"},
         "flat_band": FLAT, "min_n": MIN_N, "gu": gus, "summary": summary,
         "sources": [{"label": "국토교통부 아파트 매매 실거래가 (공공데이터포털)", "url": SRC["trade"]},
@@ -225,29 +249,32 @@ def fetch_all(client, key: str, api: str, lawd: str, ym: str) -> list[dict]:
         page += 1
 
 
-def collect(key: str, months: list[str], prev: dict) -> tuple[dict, list[str]]:
+def collect(key: str, months: list[str], prev: dict) -> tuple[dict, list[str], Counter]:
     import httpx
-    old = prev.get("monthly", {})
+    old = prev.get("monthly", {}) if prev.get("rules") == RULES else {}   # 규칙이 바뀌었으면 전부 새로 받음
     keep = set(months[:-REFETCH])
     monthly: dict[str, dict[str, dict]] = {c: {m: v for m, v in old.get(c, {}).items() if m in keep} for c, _ in GU}
     jobs = [(c, m) for c, _ in GU for m in months if m not in monthly[c]]
     warn: list[str] = []
+    stats: Counter = Counter()
 
     def one(job):
         c, m = job
+        st: Counter = Counter()
         try:
-            return c, m, aggregate(fetch_all(client, key, "trade", c, m), fetch_all(client, key, "rent", c, m)), None
+            return c, m, aggregate(fetch_all(client, key, "trade", c, m), fetch_all(client, key, "rent", c, m), st), None, st
         except ApiError as e:
-            return c, m, None, str(e)
+            return c, m, None, str(e), st
 
     with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as client:
         with ThreadPoolExecutor(max_workers=6) as ex:
-            for c, m, agg, err in ex.map(one, jobs):
+            for c, m, agg, err, st in ex.map(one, jobs):
+                stats.update(st)
                 if agg is not None:
                     monthly[c][m] = agg
                 else:
                     warn.append(err or f"{c} {m}")
-    return monthly, warn
+    return monthly, warn, stats
 
 
 def normalize_key(raw: str) -> str:
@@ -277,7 +304,7 @@ def main() -> int:
     except ApiError as e:
         print(f"invalid: 첫 호출 실패 — {e} (공공데이터포털 활용신청 승인·키를 확인)", file=sys.stderr)
         return 1
-    monthly, warn = collect(key, months, prev)
+    monthly, warn, st = collect(key, months, prev)
     for w in warn[:10]:
         print("warn:", w, file=sys.stderr)
     data = build(monthly, months, kst.isoformat(timespec="minutes"))
@@ -290,7 +317,8 @@ def main() -> int:
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     s = data["summary"]
     print(f"seoul-housing.json: {OUT.stat().st_size // 1024}KB, 매매 상승 {s['trade']['up']} 하락 {s['trade']['down']}, "
-          f"전세 상승 {s['jeonse']['up']} 하락 {s['jeonse']['down']}, 실패 {len(warn)}건")
+          f"전세 상승 {s['jeonse']['up']} 하락 {s['jeonse']['down']}, 실패 {len(warn)}건 · 새로 받은 달에서 뺀 거래: "
+          f"해제 {st['cancel']} · 직거래 {st['direct']} · 갱신 {st['renew']} · 면적 밖 {st['size']}")
     return 0
 
 

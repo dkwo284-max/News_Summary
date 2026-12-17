@@ -2524,6 +2524,7 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "매매 변화 → ({n} ~ {n})": "Sale change → ({n} to {n})",
 "{n}월 숫자는 잠정이에요": "Month {n} figures are provisional",
 "계약 후 30일 안에 신고하면 되니 아직 늘어나는 중이에요.": "deals can be reported up to 30 days after signing, so counts are still growing.",
+"값은 그 구에서 그 기간에 신고된 전용 {n}~{n}㎡ 아파트 거래(매매는 해제·직거래 빼고, 전월세는 갱신 계약 빼고)를 84㎡로 환산한 중간값이에요(월세는 보증금 크기와 상관없이 월세 금액만). 3개월 묶음은 달마다 낸 중간값의 가운데 값이라 한 달에 몰린 일괄 계약에 덜 흔들려요. 3개월 거래가 {n}건 미만이면 판정하지 않아요.": "Values are the median of {n}–{n}㎡ apartment deals reported in the district and period (sales exclude cancelled and direct deals; rentals exclude renewals), scaled to 84㎡ of exclusive area (monthly rent counts the rent only, whatever the deposit). Each 3-month window takes the middle of the monthly medians, so a bulk batch of contracts in one month moves it less. Districts with fewer than {n} deals in 3 months are not rated.",
 "값은 그 구에서 그 기간에 신고된 아파트 거래를 전용 84㎡로 환산한 중간값이에요(월세는 보증금 크기와 상관없이 월세 금액만). 3개월 거래가 {n}건 미만이면 판정하지 않아요.": "Values are the median of apartment deals reported in the district and period, scaled to 84㎡ of exclusive area (monthly rent counts the rent only, whatever the deposit). Districts with fewer than {n} deals in 3 months are not rated.",
 "±{n}% 안은 보합으로 봐요. 실거래는 어떤 단지가 거래됐는지에 따라 흔들리니, 한두 달보다 3개월 묶음과 1년 비교를 같이 보세요.": "Within ±{n}% counts as flat. Deal prices swing with which complexes traded, so read the 3-month windows and the 1-year comparison rather than single months.",
 "🏙 서울 25개 구 아파트 — 오르나 내리나": "🏙 Seoul apartments by district — up or down?",
