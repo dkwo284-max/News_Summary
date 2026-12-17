@@ -2,10 +2,11 @@ name: AI trends (company news + LMArena)
 
 # 커리어 레이더 'AI 트렌드' 탭용: 주요 AI 기업(미국·유럽·중국 14곳 + 주제 검색의 기타 기업)의 최근 7일 Google 뉴스와
 # LMArena 공식 리더보드 데이터셋(Hugging Face) 상위 순위를 모아 web/public/data/ai-trends.json 저장.
-# 주 1회(뉴질랜드 일요일 저녁). AI 2~3요청: 1차 분류(같은 사건 묶기·새 사실 여부·태그) + 2차 한국어 요약(production 모델,
-# 과부하로 가벼운 대체 모델이 답했으면 한 번 더).
+# 주 1회(뉴질랜드 일요일 저녁). AI 4~5요청: 1차 분류(90건씩 나눠 약 3요청 — 같은 사건 묶기·새 사실 여부·태그) + 2차 한국어 요약
+# (production 모델, 과부하로 가벼운 대체 모델이 답했으면 한 번 더). 이번 주 분류가 모두 실패하면 판은 저장하지 않고(기록만 저장)
+# 실패로 끝난다 → 2시간 뒤 예비 예약이 다시 돈다.
 # 수동 실행: days(이번 판 기간, 처음 한 번은 10 등) · backfill(지난 N주를 모아 12주 흐름 기록 채우기, 처음 한 번 11 — 30~55분,
-# 55분을 넘기면 남은 주는 다음 backfill 실행에서 이어서) · reset_from(규칙을 바꾼 뒤 그날부터의 기록을 지우고 다시 모으기).
+# Flash-Lite 만 사용, 55분을 넘기거나 두 주 잇달아 실패하면 남은 주는 다음 backfill 실행에서 이어서) · reset_from(규칙을 바꾼 뒤 그날부터의 기록을 지우고 다시 모으기).
 # 코드 push 때는 테스트와 AI 없는 점검 실행만 하고 저장(커밋)하지 않는다.
 # 비공개 앱으로는 월요일 아침 예약 작업이 이 파일을 옮긴다. 예약이 빠졌을 때를 대비해 2시간 뒤 예비 예약(20시간 안에 갱신됐으면 건너뜀).
 on:
@@ -69,13 +70,14 @@ jobs:
         if: steps.fresh.outputs.skip != 'true'
         env:
           GEMINI_API_KEY: ${{ github.event_name != 'push' && secrets.GEMINI_API_KEY || '' }}
-          AI_PROFILE: production   # 주 1회 2요청 — 기사에 없는 숫자는 버리고, 이미 분류·요약한 기사는 다시 묻지 않음
+          AI_PROFILE: production   # 주 1회 4~5요청 — 기사에 없는 숫자는 버리고, 이미 분류·요약한 기사는 다시 묻지 않음
           DAYS: ${{ inputs.days || '7' }}
           BACKFILL: ${{ inputs.backfill || '0' }}
           RESET_FROM: ${{ inputs.reset_from || '' }}
         run: python scripts/ai_trends.py --days "$DAYS" --backfill "$BACKFILL" --reset-from "$RESET_FROM"
       - name: Commit
-        if: steps.fresh.outputs.skip != 'true' && github.event_name != 'push'
+        # Collect 가 실패(이번 주 AI 분류 전부 실패)해도 저장된 기록(지난 주 채우기 결과)은 올린다 — 판 파일은 그대로라 변화 없음
+        if: ${{ !cancelled() && steps.fresh.outputs.skip != 'true' && github.event_name != 'push' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -83,7 +85,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add web/public/data/ai-trends.json web/public/data/ai-trends-history.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -m "data: ai trends"
+          if git diff --cached --quiet -- web/public/data/ai-trends.json; then msg="data: ai trends history"; else msg="data: ai trends"; fi
+          git commit -m "$msg"
           ok=0
           for i in 1 2 3; do git pull --rebase --autostash -q origin main && git push -q origin HEAD:main && { ok=1; break; }; git rebase --abort 2>/dev/null; sleep 5; done
           [ "$ok" = 1 ] || { echo "::error::push failed"; exit 1; }

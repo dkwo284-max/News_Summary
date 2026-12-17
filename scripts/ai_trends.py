@@ -54,8 +54,8 @@ CLOCK = time.monotonic  # 테스트에서 바꿔 끼움
 BACKFILL_RETRY_BUDGET = 240  # 지난 주 채우기 전체의 재시도 대기 합계 상한(초)
 BACKFILL_PAUSE = 4.0         # 지난 주 채우기는 검색이 200번 가까이라 간격을 더 넓게
 BACKFILL_TIME_LIMIT = 55 * 60  # 지난 주 채우기를 새로 시작하지 않는 시점(실행 시작부터 초) — 남은 주는 다음 실행에서 이어서
-PER_COMPANY = 20      # 1차 분류에 보낼 회사당 후보 수(화제 묶음 먼저, 나머지는 창 전체에 고르게)
-PER_TOPIC = 10        # 주제 검색 하나당 후보 수
+PER_COMPANY = 16      # 1차 분류에 보낼 회사당 후보 수(화제 묶음 먼저, 나머지는 창 전체에 고르게)
+PER_TOPIC = 8         # 주제 검색 하나당 후보 수
 HOT_MIN = 3           # 같은 낱말(제품·모델 이름 등)이 이만큼 이상의 제목에 나오면 '화제 묶음'
 HOT_EACH = 3          # 화제 묶음 하나에서 고르는 기사 수
 HOT_SHARE = 0.5       # 후보 중 화제 묶음 몫의 상한
@@ -490,7 +490,9 @@ SHOWN_GAP_DAYS = 2       # 이만큼 앞선 판(실행)에서 보여 준 사건�
 EVENT_CONTEXT_DAYS = 42  # 1차 분류 때 AI 에 보여 주는 지난 사건 기간
 EVENT_CONTEXT_MAX = 160  # 그중 보여 주는 수(화면에 나왔거나 중요도 2 이상 먼저)
 EVENT_KEEP_DAYS = 90
-TRIAGE_MAX = 340         # 1차 분류 한 번에 보낼 기사 수 상한(회사 14곳 × 20 + 주제 3 × 10)
+TRIAGE_MAX = 300         # 1차 분류할 기사 수 상한(회사 14곳 × 16 + 주제 3 × 8 = 248)
+TRIAGE_BATCH = 90        # 1차 분류 요청 하나에 넣는 기사 수 — 310건을 한 번에 보냈더니 응답이 길이 상한(MAX_TOKENS)에 걸림(2026-12-17)
+BACKFILL_MODELS = ["gemini-flash-lite-latest"]  # 지난 주 채우기 모델(하루 몫이 넉넉한 Flash-Lite). gemini-3.8-flash-lite 는 404(2026-12-17)
 MAX_REPEAT_PER_CO = 1    # 회사마다 '다시 보도'는 빈자리가 있어도 1건까지만
 # 12주 흐름의 색 묶음: 모델·연구 / 제품·에이전트 / 인프라·사업 / 규제·안전
 MACRO = {"model": "mr", "research": "mr", "product": "pa", "agent": "pa", "other": "pa",
@@ -643,23 +645,46 @@ def needs_triage(x: dict, seen: dict) -> bool:
 
 
 def apply_triage(items: list[dict], hist: dict, llm, today: date, task: str = "rank", until: date | None = None) -> int:
-    """1차 분류(아직 안 한 기사만). task: 이번 판은 rank(Flash 먼저), 지난 주 채우기는 backfill(Flash-Lite 먼저 — Flash 하루 몫 보호)"""
+    """1차 분류(아직 안 한 기사만). task: 이번 판은 rank(Flash 먼저), 지난 주 채우기는 backfill(Flash-Lite — Flash 하루 몫 보호).
+    TRIAGE_BATCH 건씩 회사 순서대로 나눠 묻고, 앞 묶음에서 붙인 사건 키를 뒤 묶음의 [지난 사건]에 넣어 같은 사건은 같은 키를 쓰게 한다.
+    한 묶음이 실패해도 다음 묶음은 묻는다(두 번 잇달아 실패하면 멈춤). 하나도 못 받으면 마지막 오류를 올린다."""
     seen = hist.setdefault("seen", {})
     todo = sorted((x for x in items if needs_triage(x, seen)), key=lambda x: x["date"], reverse=True)[:TRIAGE_MAX]
     if not todo:
         return 0
-    r = llm.json_call(task=task, system=TRIAGE_SYSTEM, user=triage_prompt(todo, known_events(hist, today, until)),
-                      schema=TRIAGE_SCHEMA, max_tokens=32000)
-    got = check_triage(r, todo)
-    for x in todo:
-        g = got.get(x["id"])
-        if g is not None:
+    order = {c[0]: i for i, c in enumerate([*COMPANIES, ETC])}
+    todo.sort(key=lambda x: (order.get(x["co"], 99), -_ord(x["date"])))
+    known = known_events(hist, today, until)
+    fresh: dict[str, dict] = {}
+    n, fails, last = 0, 0, None
+    for i in range(0, len(todo), TRIAGE_BATCH):
+        batch = todo[i:i + TRIAGE_BATCH]
+        ctx = list(fresh.items())[-150:] + [kv for kv in known if kv[0] not in fresh]
+        try:
+            r = llm.json_call(task=task, system=TRIAGE_SYSTEM, user=triage_prompt(batch, ctx), schema=TRIAGE_SCHEMA, max_tokens=32000)
+        except Exception as e:  # noqa: BLE001
+            fails, last = fails + 1, e
+            log(f"warn: 1차 분류 묶음 실패({len(batch)}건): {type(e).__name__} {e}"[:220])
+            if fails >= 2 or type(e).__name__ == "RequestCapReached":
+                break
+            continue
+        fails = 0
+        got = check_triage(r, batch)
+        for x in batch:
+            g = got.get(x["id"])
+            if g is None:
+                continue
             old = seen.get(x["id"], {})
             keep = {k: old[k] for k in ("title_ko", "summary_ko", "why_ko", "claims", "ko_tries") if old.get(k)}
             if old.get("retried"):  # 예전 형식: 한국어 제목을 한 번 다시 물었음
                 keep["ko_tries"] = max(keep.get("ko_tries", 0), 1)
             seen[x["id"]] = {"date": x["date"], **keep, **g}
-    return len(got)
+            if g.get("relevant") and g.get("event") and g["event"] not in fresh and g["event"] not in hist.get("events", {}):
+                fresh[g["event"]] = {"co": x["co"], "first": x["date"], "title": x["title"][:70]}
+        n += len(got)
+    if not n and last is not None:
+        raise last
+    return n
 
 
 def _co(x: dict, g: dict) -> str:
@@ -1100,13 +1125,12 @@ def ai_session(no_ai: bool, extra: int = 0):
             log("warn: AI 예산 없음 — 기사 제목만 보여 줌")
             return None, nothing
         llm = make_llm(cfg)
-        llm.max_requests = 3 + extra   # 1차 분류 + 2차 요약 + 요약 다시 묻기 1회 (+ 지난 주 채우기)
+        llm.max_requests = 6 + 3 * extra  # 1차 분류 묶음(약 3) + 2차 요약 + 다시 묻기 1회 (+ 지난 주 채우기 주마다 약 3)
         if getattr(llm, "provider", "") == "gemini":
-            # 이 수집기만의 설정: 1차 분류는 후보가 300건 넘게 한 번에 가서 응답이 길다 → 기다림을 늘림.
+            # 이 수집기만의 설정: 1차 분류는 한 요청에 90건씩이라 응답이 길다 → 기다림을 늘림.
             # 지난 주 채우기(backfill)는 기준선이라 하루 몫이 넉넉한 Flash-Lite 를 먼저(Flash 하루 몫은 Daily Brief 몫으로 남김).
-            lite = [m for m in llm.pcfg.get("rank_model") or [] if "lite" in m] or ["gemini-flash-lite-latest"]
             llm.pcfg = {**llm.pcfg, "rank_timeout_seconds": max(240, int(llm.pcfg.get("rank_timeout_seconds") or 0)),
-                        "backfill_timeout_seconds": 240, "backfill_model": lite, "backfill_model_production": lite}
+                        "backfill_timeout_seconds": 240, "backfill_model": BACKFILL_MODELS, "backfill_model_production": BACKFILL_MODELS}
         if extra and getattr(llm, "deadline", 0):
             # 검색 시간까지 포함한 실행 전체 시간 — 지난 주 채우기 시간 제한 + 이번 판(검색·분류·요약) 25분. 바깥 한도는 워크플로 시간 제한
             llm.deadline = max(llm.deadline, BACKFILL_TIME_LIMIT + 1500)
@@ -1140,6 +1164,7 @@ def run_backfill(client: httpx.Client, hist: dict, llm, live_start: date, weeks:
         return
     stats: dict = {"budget": BACKFILL_RETRY_BUDGET}
     t0 = CLOCK()
+    bad = 0
     for k in range(weeks, 0, -1):
         end = live_start - timedelta(days=1 + 7 * (k - 1))
         start = end - timedelta(days=6)
@@ -1157,11 +1182,20 @@ def run_backfill(client: httpx.Client, hist: dict, llm, live_start: date, weeks:
         if not items:
             warnings.append(f"backfill {start}~{end}: 기사 없음 (검색 실패 {failed}/{queries})")
             continue
+        for m in BACKFILL_MODELS:  # 앞 주의 과부하 실패로 건너뛰기 목록에 오른 모델을 다시 쓸 수 있게
+            getattr(llm, "skipped", set()).discard(m)
+            getattr(llm, "_fails", {}).pop(m, None)
         try:
             apply_triage(items, hist, llm, end, task="backfill", until=end)
+            bad = 0
         except Exception as e:  # noqa: BLE001
-            warnings.append(f"backfill {start}~{end}: AI 분류 실패 — 중단 ({type(e).__name__})"[:200])
-            return
+            bad += 1
+            warnings.append(f"backfill {start}~{end}: AI 분류 실패 ({type(e).__name__}) — 이 주는 자료 없음으로"[:200])
+            if bad >= 2 or type(e).__name__ == "RequestCapReached":
+                warnings.append("backfill: 잇달아 실패해 멈춤 — 다음 실행(backfill)에서 이어서")
+                return
+            SLEEP(90)
+            continue
         clusters = cluster_events(items, hist.get("seen", {}), hist, end, 7)
         update_events(hist, clusters, [], today)
         ok = failed * 10 <= queries * 3 and sum(c["ai"] for c in clusters) * 2 >= len(clusters)
@@ -1310,6 +1344,8 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         "warnings": warnings,
     }
     data["_hist"] = hist
+    # AI 를 쓸 수 있었는데 이번 주 기사가 하나도 분류되지 않음(과부하·응답 잘림) → main 이 저장하지 않고 실패로 끝냄(예비 실행이 다시)
+    data["_ai_failed"] = llm is not None and fresh_run and not any(c["ai"] for c in clusters)
     return data
 
 
@@ -1324,8 +1360,16 @@ def main(argv: list[str] | None = None) -> int:
     reset = date.fromisoformat(a.reset_from) if a.reset_from.strip() else None
     data = build(no_ai=a.no_ai, days=days, backfill=max(0, min(HIST_WEEKS - 1, a.backfill)), reset_from=reset)
     hist = data.pop("_hist")
+    ai_failed = data.pop("_ai_failed", False)
     if not data["news"] and not data["arena"]["boards"]:
         log("error: AI 트렌드 자료를 하나도 받지 못함")
+        return 1
+    if ai_failed:
+        for w in data["warnings"]:
+            log("warn: " + w)
+        # 판(ai-trends.json)은 지난 것을 그대로 두고, 기록만 저장(지난 주 채우기 결과를 잃지 않게 — 이번 주 분류 결과는 들어 있지 않음)
+        HIST.write_text(json.dumps(hist, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        log("error: 이번 주 AI 분류가 모두 실패해 판을 저장하지 않음(기록만 저장) — 다음(예비) 실행에서 다시")
         return 1
     for w in data["warnings"]:
         log("warn: " + w)

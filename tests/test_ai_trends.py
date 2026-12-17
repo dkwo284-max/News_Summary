@@ -607,3 +607,103 @@ def test_reset_history_drops_recent_records():
     assert list(hist["seen"]) == ["a"] and list(hist["events"]) == ["old"]
     assert hist["events"]["old"] == {"co": "openai", "first": "2026-11-20", "last": "2026-11-30", "shown": ["2026-11-23"], "fresh": ["2026-11-20"]}
     assert hist["coverage"] == [["2026-10-01", "2026-11-30"]]
+
+
+def test_apply_triage_sends_batches_and_shares_new_keys(monkeypatch):
+    """후보를 회사 순서대로 나눠 묻고, 앞 묶음에서 붙인 새 사건 키를 뒤 묶음의 [지난 사건]에 넣음"""
+    monkeypatch.setattr(at, "TRIAGE_BATCH", 2)
+    items = [_it("a1", "anthropic", "2026-12-15", "Anthropic Opus 5 lands"), _it("a2", "anthropic", "2026-12-14", "Opus 5 benchmarks"),
+             _it("o1", "openai", "2026-12-16", "OpenAI launches Skydive"), _it("g1", "google", "2026-12-16", "Google Opus 5 rival")]
+    llm = FakeLLM(rank=triage_by_title({"Opus 5": RULES["Opus 5"], "Skydive": RULES["Skydive"]}))
+    prompts: list[str] = []
+    orig = llm.json_call
+
+    def spy(**kw):
+        prompts.append(kw["user"])
+        return orig(**kw)
+    llm.json_call = spy
+    hist: dict = {}
+    assert at.apply_triage(items, hist, llm, at.date(2026, 12, 17)) == 4 and llm.calls == ["rank", "rank"]
+    assert [i for i, _c, _t in prompt_items(prompts[0])] == ["a1", "a2"]            # 회사 순서(앤트로픽 먼저)·최근 순
+    assert "- (없음)" in prompts[0] and "- anthropic-opus-5 | Anthropic | 2026-12-15 |" in prompts[1]  # 앞 묶음의 새 키
+    assert hist["seen"]["g1"]["event"] == "anthropic-opus-5"
+
+
+def test_apply_triage_keeps_going_after_one_failed_batch(monkeypatch):
+    monkeypatch.setattr(at, "TRIAGE_BATCH", 1)
+    items = [_it("a1", "anthropic", "2026-12-15", "Opus 5 lands"), _it("o1", "openai", "2026-12-16", "Skydive"),
+             _it("g1", "google", "2026-12-16", "Opus 5 rival")]
+    ok = triage_by_title(RULES)
+    n = {"k": 0}
+
+    def flaky(user):
+        n["k"] += 1
+        if n["k"] == 1:
+            raise RuntimeError("gemini finishReason=MAX_TOKENS")
+        return ok(user)
+    hist: dict = {}
+    assert at.apply_triage(items, hist, FakeLLM(rank=flaky), at.date(2026, 12, 17)) == 2
+    assert set(hist["seen"]) == {"o1", "g1"}  # 실패한 묶음(a1)은 다음 실행에서 다시 물음
+
+    def down(user):
+        raise RuntimeError("503")
+    llm = FakeLLM(rank=down)
+    with pytest.raises(RuntimeError):
+        at.apply_triage(items[:1] + [_it("x1", "xai", "2026-12-16", "Grok")] + [_it("m1", "meta", "2026-12-16", "Llama")], {}, llm,
+                        at.date(2026, 12, 17))
+    assert llm.calls == ["rank", "rank"]  # 두 번 잇달아 실패하면 나머지 묶음은 묻지 않음
+
+
+def test_backfill_week_failure_moves_on(tmp_path, monkeypatch, no_sleep):
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+    w1 = rss(("OpenAI Skydive preview leaks", "Verge", "Wed, 25 Nov 2026 20:00:00 GMT", "p0"))
+    w2 = rss(("OpenAI launches Skydive preview", "Verge", "Wed, 02 Dec 2026 20:00:00 GMT", "p1"))
+
+    def handler(req):
+        if req.url.host == "news.google.com":
+            q = req.url.params.get("q", "")
+            if not q.startswith("OpenAI"):
+                return httpx.Response(200, text=rss())
+            return httpx.Response(200, text=w1 if "after:2026-11-23" in q else w2 if "after:2026-11-30" in q else OPENAI)
+        return httpx.Response(200, json=arena_json([row("m1", "Google", 1, 1500)]))
+    tri = triage_by_title({"preview": {"type": "agent", "imp": 2, "event": "openai-skydive-preview", "new_info": True},
+                           "Skydive": {"type": "agent", "imp": 3, "event": "openai-skydive", "new_info": True}})
+    n = {"k": 0}
+
+    def flaky(user):
+        n["k"] += 1
+        if n["k"] == 1:
+            raise RuntimeError("503 overloaded")
+        return tri(user)
+    llm = FakeLLM(rank=tri, backfill=flaky, summary=detail_all)
+    llm.skipped, llm._fails = {"gemini-flash-lite-latest"}, {"gemini-flash-lite-latest": 2}
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        d = at.build(now=NOW, client=c, days=10, backfill=2)
+    hist = d.pop("_hist")
+    assert llm.calls == ["backfill", "backfill", "rank", "summary"] and 90 in no_sleep
+    assert any("backfill 2026-11-24~2026-11-30: AI 분류 실패 (RuntimeError) — 이 주는 자료 없음으로" in w for w in d["warnings"])
+    assert "openai-skydive-preview" in hist["events"] and hist["coverage"] == [["2026-12-01", "2026-12-17"]]
+    assert "gemini-flash-lite-latest" not in llm.skipped and d["_ai_failed"] is False  # 주마다 Flash-Lite 를 다시 씀
+
+
+def test_main_does_not_save_when_ai_classification_fails(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+
+    def down(user):
+        raise RuntimeError("gemini finishReason=MAX_TOKENS")
+    llm = FakeLLM(rank=down, summary=detail_all)
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    real = at.build
+
+    def build(**kw):
+        with httpx.Client(transport=news_transport({"Anthropic": ANTH})) as c:
+            return real(now=NOW, client=c, **kw)
+    monkeypatch.setattr(at, "build", build)
+    assert at.main([]) == 1 and not at.OUT.exists()  # 지난 판을 그대로 둠
+    hist = json.loads(at.HIST.read_text(encoding="utf-8"))  # 기록(지난 주 채우기·LMArena 스냅숏)은 저장
+    assert hist["arena"]["text"] and not hist.get("events") and not hist.get("coverage")
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (None, lambda: None))
+    assert at.main([]) == 0 and at.OUT.exists()  # AI 를 쓸 수 없을 때(키 없음)는 기사 제목만으로 저장
