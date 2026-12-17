@@ -59,6 +59,8 @@ PER_TOPIC = 8         # 주제 검색 하나당 후보 수
 HOT_MIN = 3           # 같은 낱말(제품·모델 이름 등)이 이만큼 이상의 제목에 나오면 '화제 묶음'
 HOT_EACH = 3          # 화제 묶음 하나에서 고르는 기사 수
 HOT_SHARE = 0.5       # 후보 중 화제 묶음 몫의 상한
+LAUNCH_SHARE = 0.25   # 화제 묶음 다음 '정식 제공·출시' 제목 몫 — 기사 수가 적은 출시는 표본에서 빠지기 쉬움
+#                       (12-17 세 번째 실행에서 Claude Duet 정식 제공 기사가 회사당 16건 표본에 들지 못함)
 GENERIC_SHARE = 0.35  # 검색 결과 제목의 이 비율을 넘게 나오는 낱말(회사 이름 등)은 화제 표시로 보지 않음
 HOT_STOP = set("""
 a an the and or but nor of to in on at by for from with without into onto over under about after before amid among against
@@ -248,6 +250,12 @@ def spread(items: list[dict], cap: int) -> list[dict]:
     return out
 
 
+MILESTONE_RX = re.compile(r"general(ly)? availab|leaves? (its |the )?(research )?preview|out of (beta|preview)|waitlist|"
+                          r"now available (to|for) (all|everyone)|open[- ]sourc", re.I)
+LAUNCH_RX = re.compile(r"\b(launch(es|ed|ing)?|releas(es|ed|ing)|introduc(es|ed|ing)|unveil(s|ed|ing)?|debut(s|ed)?|"
+                       r"rolls? out|rolling out|now available|ships|shipped)\b", re.I)
+
+
 def _tokens(title: str) -> set[str]:
     """제목의 낱말(소문자) — 제품·모델 이름(duet, skydive, m4, v4.1)이 화제 표시가 된다. 흔한 말·숫자만은 뺀다."""
     out = set()
@@ -261,7 +269,7 @@ def _tokens(title: str) -> set[str]:
 
 def pick(items: list[dict], cap: int) -> list[dict]:
     """후보 고르기: ① 화제 묶음 — 여러 제목에 함께 나오는 낱말(대개 새 제품·모델 이름)이 있는 기사를 묶어 큰 묶음부터
-    HOT_EACH 건씩(후보의 HOT_SHARE 까지) ② 나머지는 spread 로 창 전체에 고르게. 검색 결과는 관련도순이라 같은 날 기사가
+    HOT_EACH 건씩(후보의 HOT_SHARE 까지) ② 정식 제공·출시 제목(LAUNCH_SHARE 까지) ③ 나머지는 spread 로 창 전체에 고르게. 검색 결과는 관련도순이라 같은 날 기사가
     많으면 큰 발표(예: 정식 출시)가 뒤로 밀려 빠지기 쉬운데, 기사가 몰린 사건은 그 자체가 화제라는 뜻이다."""
     if len(items) <= cap:
         return list(items)
@@ -283,7 +291,17 @@ def pick(items: list[dict], cap: int) -> list[dict]:
                 chosen.append(i)
     taken = set(chosen)
     out = [items[i] for i in chosen]
-    out += spread([x for i, x in enumerate(items) if i not in taken], cap - len(out))
+    rest = [x for i, x in enumerate(items) if i not in taken]
+    lq = min(int(cap * LAUNCH_SHARE), cap - len(out))
+    if lq > 0:  # ② 정식 제공·프리뷰 졸업·오픈소스 공개 제목 먼저, 그다음 출시·공개 제목(각각 날짜마다 고르게)
+        tier1 = [x for x in rest if MILESTONE_RX.search(x["title"])]
+        tier2 = [x for x in rest if not MILESTONE_RX.search(x["title"]) and LAUNCH_RX.search(x["title"])]
+        ls = spread(tier1, lq)
+        ls += spread(tier2, lq - len(ls))
+        out += ls
+        got = {id(x) for x in ls}
+        rest = [x for x in rest if id(x) not in got]
+    out += spread(rest, cap - len(out))
     return out
 
 
@@ -916,7 +934,7 @@ def apply_detail(sel: list[dict], hist: dict, llm, prev: dict) -> tuple[dict, li
     ids = [c["rep"]["id"] for c in sel]
     if not sel:
         return {}, [], ""
-    if not needs and prev.get("co_lines") and [y.get("id") for y in prev.get("news", [])] == ids:
+    if not needs and prev.get("co_lines") and sorted(str(y.get("id")) for y in prev.get("news", [])) == sorted(ids):
         return prev["co_lines"], prev.get("trends", []), prev.get("headline_ko", "")
     user = detail_prompt(sel, seen, needs)
 
@@ -1283,6 +1301,23 @@ def co_line_fallback(sel: list[dict], seen: dict, lines: dict) -> dict:
     return out
 
 
+def carry_prev(items: list[dict], prev: dict, start: date, today: date) -> list[dict]:
+    """같은 판을 다시 돌릴 때(지난 판이 오늘·어제 것 — '이미 본 소식' 판단과 같은 기준): 지난 판(카드·다른 소식)에 있던
+    이번 창 안의 기사를 후보로 이어 받는다. 검색 결과가 바뀌어도 이미 고른 사건이 사라지지 않게(이미 분류한 기사라 AI 요청은
+    늘지 않음). 주 1회 정기 실행은 지난 판이 일주일 전이라 영향 없음."""
+    if str((prev.get("week") or {}).get("to") or "") < (today - timedelta(days=SHOWN_GAP_DAYS - 1)).isoformat():
+        return items
+    have = {x["id"] for x in items}
+    s = start.isoformat()
+    for y in [*(prev.get("news") or []), *(prev.get("others") or [])]:
+        if not isinstance(y, dict) or y.get("id") in have or str(y.get("date") or "") < s or not str(y.get("url") or "").startswith("https://"):
+            continue
+        items.append({"id": y["id"], "co": y.get("co") or ETC[0], "date": y["date"], "title": y.get("title") or "",
+                      "source": y.get("source") or "", "url": y["url"], "desc": ""})
+        have.add(y["id"])
+    return items
+
+
 def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai: bool = False,
           days: int = LOOKBACK_DAYS, backfill: int = 0, reset_from: date | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
@@ -1305,7 +1340,7 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         try:
             if backfill:
                 run_backfill(client, hist, llm, start, backfill, warnings, today)
-            items = collect_news(client, now, stats, days)
+            items = carry_prev(collect_news(client, now, stats, days), prev, start, today)
             arena = collect_arena(client, hist, warnings)
         finally:
             if own:

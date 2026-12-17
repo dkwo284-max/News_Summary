@@ -746,3 +746,35 @@ def test_build_drops_unclassified_stories_when_some_batches_fail(tmp_path, monke
     assert "openai" not in d["board"] and d["partial"] == 2 and d["_ai_failed"] is False
     assert any("분류하지 못한 기사 2건" in w for w in d["warnings"])
     assert "coverage" not in hist or not hist["coverage"]  # 절반을 분류 못 했으니 이번 주는 '모았다'고 치지 않음
+
+
+def test_pick_keeps_room_for_launch_milestones():
+    """화제 묶음이 아닌 단건 '정식 제공' 기사(Claude Duet, 12-11)가 최신 날짜의 평범한 기사에 밀리지 않게"""
+    def it(i, title, day):
+        return {"id": f"i{i}", "co": "anthropic", "date": f"2026-12-{day:02d}", "title": title, "source": "S", "url": "https://x", "desc": ""}
+    items = [it(i, f"Anthropic Claude story number {i} about pricing tier {i}", 10 + i % 8) for i in range(40)]
+    items.append(it(99, "Anthropic's Claude Duet AI agent for work leaves research preview and drops its waitlist", 11))
+    items += [it(200 + k, f"Anthropic launches gizmo{k}", 17) for k in range(5)]
+    got = at.pick(items, 16)
+    titles = [x["title"] for x in got]
+    assert len(got) == 16 and titles[0].startswith("Anthropic's Claude Duet")   # 정식 제공(마일스톤)이 먼저
+    assert sum("launches" in t for t in titles) == int(16 * at.LAUNCH_SHARE) - 1  # 출시 제목은 남은 몫만큼
+    assert len({x["date"] for x in got[int(16 * at.LAUNCH_SHARE):]}) >= 6         # 나머지는 날짜마다 고르게
+
+
+def test_rerun_keeps_last_run_stories_in_window(tmp_path, monkeypatch):
+    """같은 주에 다시 돌렸는데 검색 결과에서 지난번 기사가 빠져도, 지난 판의 기사를 이어 받아 사건이 사라지지 않음(AI 추가 요청 없음)"""
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "ai-trends-history.json")
+    llm = FakeLLM(rank=triage_by_title(RULES), summary=detail_all)
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (llm, lambda: None))
+    with httpx.Client(transport=news_transport({"Anthropic": ANTH, "OpenAI": OPENAI})) as c:
+        d = at.build(now=NOW, client=c)
+    hist = d.pop("_hist")
+    d.pop("_ai_failed")
+    at.OUT.write_text(json.dumps(d), encoding="utf-8")
+    at.HIST.write_text(json.dumps(hist), encoding="utf-8")
+    n0 = len(llm.calls)
+    with httpx.Client(transport=news_transport({"Anthropic": ANTH})) as c:  # 오픈AI 기사가 이번 검색에는 없음
+        d2 = at.build(now=NOW, client=c)
+    assert "openai-skydive" in {y["event"] for y in d2["news"]} and llm.calls[n0:] == []
