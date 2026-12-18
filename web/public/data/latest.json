@@ -1,126 +1,144 @@
 {
  "date": "2026-12-19",
- "generated_at": "2026-12-19T03:22:18+13:00",
+ "generated_at": "2026-12-19T03:42:41+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "우리은행과 경희대 등 각급 기관에서 개인정보 유출 사고가 이어지고 있습니다.",
    "items": [
     {
-     "id": "e3e53fa01f39",
-     "title_ko": "임은정 \"헌혈·골수구별 못 한 한준호, 경찰청·중수청 구별하겠나\"",
+     "id": "b73cea0600a2",
+     "title_ko": "'국회 위증' 임성근 전 사단장 무죄 취지 파기환송",
      "summary_ko": [
-      "임은정 광주지방중수청장이 한준호 행정안전부 장관을 두고 걱정하는 시민과 공직자들이 많다며 우려를 표했다."
+      "구명로비 의혹과 관련해 국회 위증 혐의로 기소된 임성근 전 해병대 1사단장이 대법원에서 무죄 취지의 판결을 받았습니다.",
+      "대법원은 원심의 유죄 부분을 파기하고 사건을 서울고등법원으로 돌려보냈으며 구체적 진술이 없다고 판단했습니다.",
+      "특검 측은 모호한 답변으로 처벌을 피할 우려가 있다며 환송심에서 엄정하게 대응하겠다는 입장을 밝혔습니다."
      ],
-     "tags": [],
-     "importance": 6,
+     "tags": [
+      "사회",
+      "정치"
+     ],
+     "importance": 7,
      "sources": [
       {
        "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261218157200004"
+       "url": "https://www.yna.co.kr/view/AKR20261218075951004"
+      }
+     ],
+     "original_title": "'국회 위증' 임성근 무죄취지 파기환송…\"구체적 진술 없어\"(종합)",
+     "published_at": "2026-12-18T10:22+00:00",
+     "figure": {
+      "v": "징역 1년",
+      "l": "원심 선고형량",
+      "l_en": "Previous Sentence"
+     },
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      3,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Supreme Court Remands Former Commander Im Sung-keun's Perjury Case",
+     "summary_en": [
+      "Former Marine 1st Division Commander Im Sung-keun, indicted for perjury during a parliamentary audit, received a not-guilty ruling intent from the Supreme Court.",
+      "The Supreme Court overturned the lower court's guilty verdict and remanded the case to the Seoul High Court, citing a lack of specific statements.",
+      "The special counsel expressed concerns that vague answers could evade punishment and vowed strict responses in the retrial."
+     ]
+    },
+    {
+     "id": "dbce415838e4",
+     "title_ko": "충북서 3년 7개월 만에 구제역 발생…차단 방역 주력",
+     "summary_ko": [
+      "충북 지역에서 3년 7개월 만에 구제역이 발생하여 방역 당국이 비상에 걸렸습니다.",
+      "정확한 감염 경로와 추가 확산 여부를 파악하기 위한 역학조사가 진행 중입니다.",
+      "당국은 확산을 막기 위해 총력 대응과 함께 철저한 차단 방역에 주력하고 있습니다."
+     ],
+     "tags": [
+      "사회",
+      "재난"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "KBS 뉴스",
+       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9fUWhHNndKY1dvQl9ZZGpad0poeHVlcVdnUklIQ0hHMXIxaUxBeElfLThuUXBuVG5BdXpRend0eXRzTHh1Tmx2MDJFRHpjVng2R0V4Q0JBc09PY3dubjZuZ3RjQm9OQQ?oc=5"
+      }
+     ],
+     "original_title": "충북서 3년 7개월 만에 구제역 발생…차단 방역 주력",
+     "published_at": "2026-12-18T10:19+00:00",
+     "figure": {
+      "v": "3년 7개월",
+      "l": "발생 주기",
+      "l_en": "Outbreak Interval"
+     },
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      3,
+      2
+     ],
+     "pick": "내 생활과 직결 · 새로 나온 발표·결정",
+     "pick_en": "Directly affects you · New announcement or decision",
+     "title_en": "Foot-and-Mouth Disease Outbreak in Chungbuk After 3 Years and 7 Months",
+     "summary_en": [
+      "Foot-and-mouth disease has broken out in the Chungbuk region for the first time in 3 years and 7 months, putting quarantine authorities on alert.",
+      "An epidemiological investigation is underway to determine the exact infection route and potential further spread.",
+      "Authorities are focusing on total response measures and thorough quarantine to block further spreading."
+     ]
+    },
+    {
+     "id": "b7551af47b22",
+     "title_ko": "특검, '140억원대 납품 비리' 선관위 전·현직 직원 구속영장 청구",
+     "summary_ko": [
+      "특검이 140억 원대 납품 비리 혐의를 받는 전·현직 중앙선관위 직원 2명에 대해 구속영장을 청구했습니다.",
+      "이들은 장비 납품 과정에서 부정 청탁과 함께 거액의 금품을 수수한 혐의를 받고 있습니다.",
+      "이번 영장 청구를 시작으로 선관위 내부의 추가 납품 비리 의혹 수사가 더욱 확대될 전망입니다."
+     ],
+     "tags": [
+      "사회",
+      "정치"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/national/court_law/2026/12/18/L6IZD7RYOVDGNL3VYCN2TJIWRQ/"
       },
       {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/national/court_law/2026/12/18/PIUUI4EBWZANDIQJB2NNX6SSXE/"
+       "name": "YTN",
+       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5SMWgycDY2RHNRRGtZbF9LSVNpMkQxTm5nZEhQYlY3Vy16TEdIVUthQkE0UUc5NFZteUI2SjI3MU9ad01YeXRVV3p1UnEtY2pOal9TOXY1QjRaOVd3U1NMY2c1NjJaWVgwaGhIMUxMaw?oc=5"
       }
      ],
-     "original_title": "임은정 \"헌혈·골수구별 못 한 한준호, 경찰청·중수청 구별하겠나\"",
-     "published_at": "2026-12-18T08:50+00:00",
-     "tone": "neutral"
-    },
-    {
-     "id": "7b551e35ea09",
-     "title_ko": "남원서 주택 화재…6천800만원 피해",
-     "summary_ko": [
-      "18일 오후 3시 31분께 전북 남원시 산동면의 한 주택에서 불이 나 50여분 만에 진화됐다."
+     "original_title": "특검, ‘140억원대 납품 비리’ 혐의 전·현직 중앙선관위 직원 2명 구속영장 청구",
+     "published_at": "2026-12-18T09:17+00:00",
+     "figure": {
+      "v": "140억원대",
+      "l": "납품 비리 규모",
+      "l_en": "Corruption Scale"
+     },
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      3,
+      1
      ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261218177600055"
-      }
-     ],
-     "original_title": "남원서 주택 화재…6천800만원 피해",
-     "published_at": "2026-12-18T13:34+00:00",
-     "tone": "negative"
-    },
-    {
-     "id": "90572d1478aa",
-     "title_ko": "김지용, 첫 전국 지방중수청장 회의 소집… ‘책임수사제’ 논의",
-     "summary_ko": [
-      "김지용, 첫 전국 지방중수청장 회의 소집… ‘책임수사제’ 논의"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/national/court_law/2026/12/18/7HQA2MSIWZCPLAOTFFARVSZDXE/"
-      }
-     ],
-     "original_title": "김지용, 첫 전국 지방중수청장 회의 소집… ‘책임수사제’ 논의",
-     "published_at": "2026-12-18T13:13+00:00",
-     "tone": "neutral"
-    },
-    {
-     "id": "3f11ffd8ced1",
-     "title_ko": "교황청 기적 심사 통과한 최양업 신부…내년 2월 시복 ‘눈앞에’",
-     "summary_ko": [
-      "내년 추기경·주교 회의 거쳐 교황 최종 승인 남아한국 천주교의 두 번째 사제이자 ‘길 위의 목자’로 불리는 가경자 최양업 토마스 신부(1821…"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/society/12238129"
-      }
-     ],
-     "original_title": "교황청 기적 심사 통과한 최양업 신부…내년 2월 시복 ‘눈앞에’",
-     "published_at": "2026-12-18T12:50+00:00",
-     "tone": "neutral"
-    },
-    {
-     "id": "4cf76b75060e",
-     "title_ko": "경희대 재학생·졸업생 개인정보 유출... 주민번호·전화번호 등 유출",
-     "summary_ko": [
-      "경희대 재학생·졸업생 개인정보 유출... 주민번호·전화번호 등 유출"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/national/incident/2026/12/18/BGCZBOJ3TZFUPLWXYZV3D3AF7M/"
-      }
-     ],
-     "original_title": "경희대 재학생·졸업생 개인정보 유출... 주민번호·전화번호 등 유출",
-     "published_at": "2026-12-18T12:27+00:00",
-     "tone": "neutral"
-    },
-    {
-     "id": "5cc3063cc499",
-     "title_ko": "'총선 野 다수 당선' 54%, 與는 31%…정당 지지율도 '희비'",
-     "summary_ko": [
-      "'총선 野 다수 당선' 54%, 與는 31%…정당 지지율도 '희비'"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "TV조선뉴스",
-       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBpLTAtTzdOUG1veWU1Mno3ZG1Nb1djaGVTRThlMXhDcnBBRVp1eUU3eG04X0RERm9EYjJJLXhfUmhoR2dEUElGcFA5RV91dEZ0ZUxPckdBZVlkUmVRUGJTTWJVME03RDBHZjROZFBlczhzQWw5N05MY0FrdWZ4Um8?oc=5"
-      }
-     ],
-     "original_title": "'총선 野 다수 당선' 54%, 與는 31%…정당 지지율도 '희비'",
-     "published_at": "2026-12-18T12:23+00:00",
-     "tone": "neutral"
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Special Counsel Seeks Arrest Warrants for NEC Officials in Supply Scandal",
+     "summary_en": [
+      "The special counsel sought arrest warrants for two current and former National Election Commission officials suspected of a supply corruption scandal worth 14 billion wo…",
+      "They are accused of receiving large sums of money in exchange for illegal favors during the equipment procurement process.",
+      "Investigations into additional procurement irregularities within the NEC are expected to expand following these warrants."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Personal information leak incidents continue to occur across various institutions, including Woori Bank and Kyung Hee University."
   },
   "kr_economy": {
    "label": "경제",
@@ -256,16 +274,112 @@
   },
   "kr_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "이재명 대통령의 지지율이 취임 후 최저치를 기록한 가운데, 미국 방문과 정치권의 공방이 이어지고 있습니다.",
    "items": [
+    {
+     "id": "f0bf9d3f96ae",
+     "title_ko": "이재명 대통령 지지율 취임 후 최저 31%…여야 지지도 첫 역전",
+     "summary_ko": [
+      "한국갤럽 조사 결과 이재명 대통령의 지지율이 취임 후 최저치인 31%를 기록했습니다.",
+      "정당 지지도 조사에서는 국민의힘이 33%, 더불어민주당이 32%를 기록해 첫 역전 현상이 나타났습니다.",
+      "대통령과 여당의 지지율 하락은 향후 정국 운영과 입법 주도권에 상당한 부담으로 작용할 전망입니다."
+     ],
+     "tags": [
+      "정치",
+      "사회"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/politics/assembly/2026/12/18/UJJ2BM7IEJCFXDNNSSIHWB4TBQ/"
+      }
+     ],
+     "original_title": "李 지지율 취임 후 최저 31%…국힘 33% 민주 32% ‘첫 역전’ [한국갤럽]",
+     "published_at": "2026-12-18T01:25+00:00",
+     "figure": {
+      "v": "31%",
+      "l": "대통령 지지율",
+      "l_en": "Approval Rating"
+     },
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      3,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "President Lee's Approval Rating Drops to Post-Inauguration Low of 31%",
+     "summary_en": [
+      "According to a Gallup Korea poll, President Lee Jae-myung's approval rating dropped to a post-inauguration low of 31%.",
+      "In party support ratings, the People Power Party recorded 33% and the Democratic Party recorded 32%, marking the first reversal.",
+      "The decline in approval ratings for the president and ruling party is expected to place a significant burden on future state affairs."
+     ]
+    },
+    {
+     "id": "6b8ef88818f6",
+     "title_ko": "이재명 대통령, 미국 마이애미 도착…트럼프와 4번째 회담",
+     "summary_ko": [
+      "이재명 대통령이 페루 방문을 마치고 미국 마이애미에 도착해 도널드 트럼프 미국 대통령과 네 번째 정상회담을 갖습니다.",
+      "이번 회담에서는 핵추진잠수함 건조와 전시작전통제권 전환 등 주요 안보 현안이 집중적으로 다뤄질 예정입니다.",
+      "양국 정상의 만남이 한미동맹과 안보 협력 강화에 어떠한 전기가 될지 주목됩니다."
+     ],
+     "tags": [
+      "정치",
+      "경제"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/economy_general/2026/12/18/5WRVPALKTJHVXERT4OTUW3UWNU/"
+      },
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261218008051001"
+      },
+      {
+       "name": "한국일보",
+       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE45cmVKTUFGMHZJNnRpcGxXcDFfMUI5T1lkeUZnM2NWNDYtU0dTYkxYeG5ybmg0UXpCZFZ3cEttbmstSzVuLTlWVnRMLVBBUGZuTmRpaEpFMkg3RkthdDFsd1EzZDFNeG12Nmp4OEU0aDlrd1HSAXNBVV95cUxOOXJlSk1BRjB2STZ0aXBsV3AxXzFCOU9ZZHlGZzNjVjQ2LVNHU2JMWHhucm5oNFF6QmRWd3BLbW5rLUs1bi05VlZ0TC1QQVBmbk5kaWhKRTJIN0ZLYXQxbHdRM2QxTXhtdjZqeDhFNGg5a3dR?oc=5"
+      }
+     ],
+     "original_title": "李, 다시 美마이애미 도착… 트럼프와 4번째 회담 갖는다",
+     "published_at": "2026-12-18T12:57+00:00",
+     "figure": {
+      "v": "4번째",
+      "l": "한미정상회담 횟수",
+      "l_en": "Summit Count"
+     },
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "President Lee Arrives in Miami for Fourth Summit with Trump",
+     "summary_en": [
+      "President Lee Jae-myung arrived in Miami, U.S., after visiting Peru, to hold his fourth summit with U.S. President Donald Trump.",
+      "Key security issues such as the construction of nuclear-powered submarines and wartime operational control transition are expected to be discussed.",
+      "Attention is focused on how this meeting will serve as a turning point for strengthening the ROK-U.S. alliance and security cooperation."
+     ]
+    },
     {
      "id": "503c12c0e210",
      "title_ko": "MB \"지금은 싸울 때…이재명 정부 맞서 힘모아 총공격 나서달라\"",
      "summary_ko": [
-      "이명박(MB) 전 대통령이 18일 옛 친이(친이명박)계 인사들과 만나 조희대 대법원장 탄핵 심판..."
+      "이명박 전 대통령이 친이계 인사들과의 만찬에서 이재명 정부에 맞선 강력한 대여투쟁을 당부했습니다.",
+      "이 전 대통령은 조희대 대법원장 탄핵 심판 정국 속에서 당의 단일대오와 총공격을 강조했습니다.",
+      "여권의 지지율 하락세 속에서 야권의 결집과 대정부 공세가 한층 더 거세질 것으로 보입니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치"
+     ],
+     "importance": 7,
      "sources": [
       {
        "name": "연합뉴스",
@@ -274,100 +388,153 @@
      ],
      "original_title": "MB \"지금은 싸울 때…이재명 정부 맞서 힘모아 총공격 나서달라\"",
      "published_at": "2026-12-18T13:26+00:00",
-     "tone": "neutral"
+     "figure": {
+      "v": "20여 명",
+      "l": "만찬 참석 측근",
+      "l_en": "Dinner Attendees"
+     },
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Former President MB Calls for Total Offense Against Lee Jae-myung Govt",
+     "summary_en": [
+      "Former President Lee Myung-bak urged a strong struggle against the Lee Jae-myung government during a dinner with pro-MB figures.",
+      "He emphasized party unity and a total offensive amid the impeachment trial political landscape surrounding Chief Justice Cho Hee-dae.",
+      "The opposition's consolidation and offensive against the government are expected to intensify further amid the ruling bloc's dropping approval ratings."
+     ]
     },
     {
-     "id": "80fb87bdb4eb",
-     "title_ko": "다시 마이애미 돌아온 李대통령... 靑 “트럼프와 골프회동, 계획 없다”",
+     "id": "5cc3063cc499",
+     "title_ko": "'총선 야당 다수 당선' 54%, 여당은 31%…정당 지지도도 엇갈려",
      "summary_ko": [
-      "다시 마이애미 돌아온 李대통령... 靑 “트럼프와 골프회동, 계획 없다”"
+      "여론조사 결과 총선에서 야당이 다수 당선되어야 한다는 응답이 54%를 기록했습니다.",
+      "여당이 다수 당선되어야 한다는 응답은 31%로 나타나 정당 지지도와 함께 희비가 엇갈렸습니다.",
+      "이러한 민심의 향배는 향후 정국 주도권 경쟁과 선거 구도에 큰 영향을 미칠 전망입니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치"
+     ],
+     "importance": 7,
      "sources": [
       {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/politics/politics_general/2026/12/18/KNPDQPYUUBC7FMBXVSW2MDK2DE/"
+       "name": "TV조선뉴스",
+       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBpLTAtTzdOUG1veWU1Mno3ZG1Nb1djaGVTRThlMXhDcnBBRVp1eUU3eG04X0RERm9EYjJJLXhfUmhoR2dEUElGcFA5RV91dEZ0ZUxPckdBZVlkUmVRUGJTTWJVME03RDBHZjROZFBlczhzQWw5N05MY0FrdWZ4Um8?oc=5"
       }
      ],
-     "original_title": "다시 마이애미 돌아온 李대통령... 靑 “트럼프와 골프회동, 계획 없다”",
-     "published_at": "2026-12-18T13:10+00:00",
-     "tone": "neutral"
+     "original_title": "'총선 野 다수 당선' 54%, 與는 31%…정당 지지율도 '희비'",
+     "published_at": "2026-12-18T12:23+00:00",
+     "figure": {
+      "v": "54%",
+      "l": "야당 다수 당선 응답",
+      "l_en": "Opposition Majority Preference"
+     },
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "54% Favor Opposition Majority in General Election, 31% for Ruling Party",
+     "summary_en": [
+      "According to a poll, 54% of respondents favored the opposition winning a majority in the general election.",
+      "Respondents favoring a ruling party majority stood at 31%, showing a divergence alongside party support ratings.",
+      "Public sentiment directions like this are expected to significantly impact future political hegemony and election dynamics."
+     ]
     },
     {
-     "id": "1c69dc7fac26",
-     "title_ko": "IQ 54인데 병무청 황당실수로 현역입대…전역 직전에야 4급 변경",
+     "id": "8ea92f14aed2",
+     "title_ko": "정부, IAEA와 핵잠 진행 상황 점검 및 북핵검증 의견 교환",
      "summary_ko": [
-      "지능지수(IQ) 54인 남성이 병무청의 전산 입력 실수로 1년 이상 현역 군 복무를 한 사실이 18일 알려졌다."
+      "정부는 오스트리아 비엔나에서 국제원자력기구(IAEA)와 제15차 한-IAEA 고위급 정책협의회를 개최했습니다.",
+      "양측은 한국의 핵추진 잠수함 개발 관련 안전조치 진행 상황을 점검하고 북핵 검증 준비태세를 논의했습니다.",
+      "이번 협의를 통해 한국은 비확산 모범국으로서의 투명성을 다지고 향후 긴밀한 공조를 이어갈 방침입니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치"
+     ],
+     "importance": 7,
      "sources": [
       {
        "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261218177100504"
+       "url": "https://www.yna.co.kr/view/AKR20261218175300504"
       }
      ],
-     "original_title": "IQ 54인데 병무청 황당실수로 현역입대…전역 직전에야 4급 변경",
-     "published_at": "2026-12-18T13:08+00:00",
-     "tone": "neutral"
+     "original_title": "정부, IAEA와 핵잠 진행 상황 점검…북핵검증 의견 교환",
+     "published_at": "2026-12-18T12:20+00:00",
+     "figure": {
+      "v": "제15차",
+      "l": "정책협의회 회차",
+      "l_en": "Consultation Session"
+     },
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Govt and IAEA Review Nuclear Submarine Progress and North Korea Denuclearization",
+     "summary_en": [
+      "The South Korean government held the 15th ROK-IAEA High-Level Policy Consultation with the IAEA in Vienna, Austria.",
+      "Both sides reviewed safety safeguard progress regarding South Korea's nuclear submarine development and discussed North Korea denuclearization readiness.",
+      "Through this consultation, South Korea plans to solidify its transparency as a non-proliferation model and continue close cooperation."
+     ]
     },
     {
-     "id": "589da204d635",
-     "title_ko": "한준호 장관 ‘잘할 것’ 26.1%뿐…진보층서도 36.6% 그쳐",
+     "id": "bca4a63c8eb7",
+     "title_ko": "전월세 폭등·여당 폭주에 2030 세대 민심 이탈…'10%대 지지율' 조사도",
      "summary_ko": [
-      "한준호 장관 ‘잘할 것’ 26.1%뿐…진보층서도 36.6% 그쳐"
+      "전월세 가격 폭등과 여당의 정치적 행보에 반발하여 2030 세대의 민심 이탈 현상이 뚜렷해지고 있습니다.",
+      "일부 여론조사에서는 청년층의 지지율이 10%대까지 떨어지는 등 경고음이 커지고 있습니다.",
+      "청년층의 표심 이탈은 향후 선거 결과와 정국 운영에 결정적인 변수로 작용할 것으로 보입니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치",
+      "부동산"
+     ],
+     "importance": 7,
      "sources": [
       {
-       "name": "주간조선",
-       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE8zT3VHalZRZHhFdlJpREVlYXYxak8yMml0dzJodVVWeTE4eHNybDdlRlpHMzBFZVNUN3V0OEthUnZxTjdiYkVncjBfNmVjU09HcGU1Zm80NEFqano1WkRxQ2ZiVGwyMjI4OWtZ?oc=5"
+       "name": "뉴데일리",
+       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBnUjl2WWlQXzAxZUl5My1rc0dVaEFkUHQ2cEVHZjU4ejdFZ3BWa2Nyb1FTU0plZGd1dkxpdTl3YVp2VzA3VXZSUlJ5MXNFOW54X1VNWk5CN2NaMmtiR05wRUNjQXpPRFpsc2xYeTNsdEVRc01GckxwczAzQdIBgAFBVV95cUxNRkc0RlQ4NjVNSGlxTFFlRHZIajQtRk5ZNUxlR0NZc1lBUExWZkw5Ti1GaXp6WDJEN2hDZ0tTSmhQQ3VOTTdrckN1WDRocURwWGQtZUVHTHJ3TGw2US02QkJkdzhQc1NlWFNWZW9OelpBMzZxeF9MTVRnTEszMVBHMw?oc=5"
       }
      ],
-     "original_title": "한준호 장관 ‘잘할 것’ 26.1%뿐…진보층서도 36.6% 그쳐",
-     "published_at": "2026-12-18T13:01+00:00",
-     "tone": "neutral"
-    },
-    {
-     "id": "e2d8a609fbdf",
-     "title_ko": "국민의힘 대전시당, AI정치대학원 1기 수료… 일반 당원까지 교육 확대 추진",
-     "summary_ko": [
-      "국민의힘 대전시당, AI정치대학원 1기 수료… 일반 당원까지 교육 확대 추진"
+     "original_title": "전월세 폭등·與 정치 폭주에 2030 폭발 … '10%대 지지율' 조사도 줄줄이",
+     "published_at": "2026-12-18T11:23+00:00",
+     "figure": {
+      "v": "10%대",
+      "l": "2030 지지율",
+      "l_en": "Youth Approval Range"
+     },
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      1
      ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "타임뉴스",
-       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBUTWc3SEJYd3pOb29JbktxVUN2R1FuQk9JUnBZeHpjNngwWG5ULWJEY1Y0dlNOSGtwOWFqRThqQTBMRjZCZEdkdURoRnp1ZG9mYktrcQ?oc=5"
-      }
-     ],
-     "original_title": "국민의힘 대전시당, AI정치대학원 1기 수료… 일반 당원까지 교육 확대 추진",
-     "published_at": "2026-12-18T12:25+00:00",
-     "tone": "neutral"
-    },
-    {
-     "id": "66237792f3d7",
-     "title_ko": "700년 버틴 영국 ‘귀족 정치’ 무너지나…왕실 ‘발칵’",
-     "summary_ko": [
-      "700년 버틴 영국 ‘귀족 정치’ 무너지나…왕실 ‘발칵’"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "JTBC",
-       "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBvYzZpT0dtNm5aNUJyaVZ6RzhJMWtkRVFyUlM5dkduaEpmMG5MMXgxNlN0UnJvTWxaTFlQMFBmSkJYbDlhdkQxcWJMZW0tYTVyMWh5Rg?oc=5"
-      }
-     ],
-     "original_title": "700년 버틴 영국 ‘귀족 정치’ 무너지나…왕실 ‘발칵’",
-     "published_at": "2026-12-18T12:24+00:00",
-     "tone": "neutral"
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "2030 Generation Backs Away Amid Jeonse Surges and Ruling Party Policy",
+     "summary_en": [
+      "Alienation of the 2030 generation's sentiment is becoming evident due to soaring rent prices and the ruling party's political stance.",
+      "Warning signs are growing as some polls show youth approval ratings dropping to the 10% range.",
+      "The defection of young voters is expected to act as a decisive variable in future election outcomes and governance."
+     ]
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Amid President Lee Jae-myung's approval rating hitting a post-inauguration low, his U.S. visit and political sparring continue."
   },
   "kr_realestate": {
    "label": "부동산",
@@ -634,18 +801,303 @@
   },
   "nz_society": {
    "label": "사회",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "디지털 신임증 도입과 역대 최대 규모 메탐페타민 적발 등 사회 전반의 소식이 이어졌습니다.",
+   "items": [
+    {
+     "id": "06a9d223f820",
+     "title_ko": "뉴질랜드 최초의 공인 디지털 신분증 출시",
+     "summary_ko": [
+      "기존 18+ 카드를 대체하는 70달러짜리 스마트폰 버전 디지털 신분증이 오늘부터 출시되었습니다.",
+      "주류 구매 시 여권이나 운전면허증을 대신해 제시할 수 있는 새로운 공인 신분 증명 수단입니다.",
+      "오클랜드 졸업생들의 일상 속 신분 확인 편의성이 한층 높아질 것으로 기대됩니다."
+     ],
+     "tags": [
+      "사회",
+      "기술"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcWNWMjN3RnZBdTRRUzVCaWptRkxZelR1NG4za2F3Z0dyOFQxZVUxSnlOTFVEM29rMUVITWp5VmxLQnp1UlpMUlN5REpsSUFpLVhGOTFKTUc1R0EyVGlPVW8tT3o1V0g3dkVSaHZXOHdWTmpxQzM5MVkzME00T1ZKX0tNX0cxMGlZRHZ0VFJFbi1RU3dPaFV5MlppbFItcmpkSE0wVHFYeVpDSy1hV0xiOU1mZWxEQVZROEE?oc=5"
+      },
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/18/new-zealands-first-accredited-digital-photo-id-unveiled/"
+      }
+     ],
+     "original_title": "First accredited digital photo ID launches in NZ",
+     "published_at": "2026-12-18T05:36+00:00",
+     "why_it_matters": "오클랜드 생활 중 여권 휴대 부담을 줄여주는 실용적인 신분 확인 대안이 생겼습니다.",
+     "figure": {
+      "v": "70달러",
+      "l": "디지털 신분증 가격",
+      "l_en": "Digital ID price"
+     },
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "First accredited digital photo ID launches in NZ",
+     "summary_en": [
+      "A 70 dollar smartphone version of the former 18+ Card has been launched today as an alternative.",
+      "It offers an option to carry instead of a passport or driver's licence when purchasing alcohol.",
+      "This is expected to increase convenience for daily identification in Auckland."
+     ],
+     "why_it_matters_en": "It provides a practical alternative to carrying a passport for daily identification in Auckland."
+    },
+    {
+     "id": "fb9eeec29e50",
+     "title_ko": "뉴질랜드 사상 최대 781kg 마약 적발",
+     "summary_ko": [
+      "경찰과 세관의 합동 작전으로 거리 가치 1억 3,400만 달러 상당의 메탐페타민이 압수되었습니다.",
+      "화장품 선물 상자에 위장해 태국에서 수입된 이번 밀수 건으로 4명이 체포되었습니다.",
+      "철저한 국제 범죄 수사를 통해 대규모 마약 유통망이 일당과 함께 적발되었습니다."
+     ],
+     "tags": [
+      "치안",
+      "사건사고",
+      "사회"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/18/781kg-of-meth-seized-in-new-zealands-biggest-bust/"
+      },
+      {
+       "name": "Kaniva Tonga News",
+       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNOVFCRUI0MWhuZlE0TUFYbS1DeGRodHNIV282dE82dWM4a3lYNW80Z090N25xR3VVaTZqRjBxQzlBMHNyUFdJTzVjQ3dqaWk4X3E0NkVhMFJPbjlzYWxad09FTXJSVEdBb3p3VVdUcHFIQ04za3RxTHc4UmdZSUNqdHNLUThuTWpBLVlVQllPVHpzQlVwVkdtSEx6b084X1ROS3QyOGlaTWJDZFREblJPMmpVOVRlOHQ0N0NkWXlQcC0tZWc?oc=5"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNZEw5ckY0RmVvOFlGY2V5WWRhN3pURzJnVkNNUHNkNE1FYm9fSjAwQm5JNS1jSXBLeWRJQWlYeWwyME56cEFGbUFnS3UyNmx6eXNkZzg5ZXFjMjllM2NOamtzcnVtWnQ5MnVyZjdBX0JxcG9FV1FCY2ttYXlKdGs4UFVuamg3Qm1RTVVJVFdpNUgzWV9HVGV4M3piazNvMUQ3cXZ6VHo0b24tS0pNNnNYaE14dFZsZkYzZDB6d29pbDdLdUxGSUdFX2lpSWxvTkJvTzM2Y1ZLZC1ZZXAwLVNDcHhIMUtWV1RvMjFzOE5oc0JENzNnWVlQX1gyVjNRaDZjTDFWZQ?oc=5"
+      }
+     ],
+     "original_title": "781kg of meth seized in New Zealand's biggest bust",
+     "published_at": "2026-12-18T12:38+00:00",
+     "why_it_matters": "오클랜드 치안과 직결되는 대규모 마약 조직 사건으로 지역 사회 안전망 점검이 중요합니다.",
+     "figure": {
+      "v": "781kg",
+      "l": "압수된 메탐페타민",
+      "l_en": "Meth seized"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "781kg of meth seized in New Zealand's biggest bust",
+     "summary_en": [
+      "Police and customs seized 781 kilograms of methamphetamine worth 134 million dollars on the street.",
+      "Four people were arrested after drugs were smuggled from Thailand disguised in cosmetic gift boxes.",
+      "This major joint operation successfully disrupted a sophisticated international drug smuggling plot."
+     ],
+     "why_it_matters_en": "This major drug bust highlights ongoing organized crime issues affecting local community safety."
+    },
+    {
+     "id": "29f1d1749a82",
+     "title_ko": "역대 최대 규모 메탐페타민 적발 합동 작전",
+     "summary_ko": [
+      "뉴질랜드 경찰과 세관의 공조로 사상 최대 규모의 메탐페타민 밀수가 적발되었습니다.",
+      "철저한 추적 조사를 통해 대규모 마약류가 국경을 넘어 반입되는 과정이 차단되었습니다.",
+      "당국은 조직적인 마약 밀수 네트워크에 대한 수사를 지속적으로 확대할 방침입니다."
+     ],
+     "tags": [
+      "치안",
+      "사건사고",
+      "사회"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "New Zealand Police",
+       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNSXg3bFVNUTlBZGR5UlF0U3dTM3J0T1l4b1ZfaktqZEM2ajZuMDBZaVloQXRrenhzcHQxZ19kc0o1aVg2TjJXTFBaeGMwY1pEWXpaZ2N0RGNDdC1JbWpYRk9OcGc1SGhFaDVvYzZsd0Q0WlRQWGpTUkdSd0tjRGxJLWQ5WHNETk1tS0dfTFRLbmVGTU5NQWJZSE1fczBmUQ?oc=5"
+      }
+     ],
+     "original_title": "Joint operation nabs largest ever seizure of methamphetamine",
+     "published_at": "2026-12-17T21:02+00:00",
+     "why_it_matters": "국가 간 마약 밀수 차단 성과는 오클랜드의 치안과 사회 안정에 직접적인 영향을 미칩니다.",
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Joint operation nabs largest ever seizure of methamphetamine",
+     "summary_en": [
+      "New Zealand Police and Customs successfully uncovered the largest ever seizure of methamphetamine.",
+      "The joint operation effectively blocked a major smuggling attempt crossing national borders.",
+      "Authorities plan to continue expanding investigations into organized drug trafficking networks."
+     ],
+     "why_it_matters_en": "Successful border crackdowns on drug smuggling directly impact community safety and security."
+    },
+    {
+     "id": "3a98bdbc2f91",
+     "title_ko": "우크라이나 가족, 뉴질랜드 의회에 피난 호소",
+     "summary_ko": [
+      "우크라이나 국적의 기자가 전쟁을 피해 가족과 함께 뉴질랜드로 이주할 수 있게 해달라고 호소했습니다.",
+      "러시아 여권 만료와 신변 위협으로 출국이 좌절된 일가는 의원들에게 도움을 요청했습니다.",
+      "이민 및 난민 수속의 엄격한 규정 속에서 이들의 호소가 정책적 예외를 이끌어낼지 주목됩니다."
+     ],
+     "tags": [
+      "이민",
+      "정치",
+      "사회"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/political/3255481/ukrainian-family-with-one-year-old-write-to-every-mp-in-bid-to-move-to-new-zealand"
+      }
+     ],
+     "original_title": "Ukrainian family with one-year-old write to every MP in bid to move to New Zealand",
+     "published_at": "2026-12-18T04:24+00:00",
+     "why_it_matters": "엄격한 뉴질랜드 비자 및 이민 제도의 예외적 인도주의 사안을 보여주는 사례입니다.",
+     "figure": {
+      "v": "130km",
+      "l": "키이우 북쪽 거리",
+      "l_en": "Distance north of Kyiv"
+     },
+     "radar": 2,
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Ukrainian family with one-year-old write to every MP in bid to move to New Zealand",
+     "summary_en": [
+      "A Ukrainian journalist has written to every New Zealand MP to help his family escape the war.",
+      "Facing expired Russian passports and security risks, the family is pleading for a safe path to New Zealand.",
+      "This highlights the challenging realities of international refugee and migration restrictions."
+     ],
+     "why_it_matters_en": "It illustrates the humanitarian complexities and strict boundaries within New Zealand's migration system."
+    },
+    {
+     "id": "058ad8dbcf98",
+     "title_ko": "겨울·봄 최저 기우 기록한 후 찾아온 엘니뇨",
+     "summary_ko": [
+      "북섬 일부 지역의 5월~11월 강수량이 1979년 이후 최저 수준을 기록했습니다.",
+      "역대 최강급 엘니뇨 현상으로 인해 향후 건조하고 더운 날씨가 이어질 전망입니다.",
+      "농업용수 부족과 산불 위험이 커지면서 오클랜드 등 북부 지역의 물 관리 비상이 예상됩니다."
+     ],
+     "tags": [
+      "사회",
+      "재난"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/18/parts-of-nz-saw-recordlow-winter-and-spring-rain-now-comes-el-nino/"
+      }
+     ],
+     "original_title": "Parts of NZ saw record‑low winter and spring rain - now comes El Niño",
+     "published_at": "2026-12-18T10:52+00:00",
+     "why_it_matters": "오클랜드 생활 용수 공급과 여름철 기후 변화에 직접적인 영향을 미치는 환경 요인입니다.",
+     "figure": {
+      "v": "1979년",
+      "l": "기상 관측 기준 연도",
+      "l_en": "Historical record start"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Parts of NZ saw record-low winter and spring rain - now comes El Niño",
+     "summary_en": [
+      "Parts of New Zealand experienced the lowest winter and spring rainfall since 1979.",
+      "One of the strongest El Niño climate events is expected to bring prolonged dry spells into 2027.",
+      "Increased risks of droughts and wildfires will require careful resource management in northern regions."
+     ],
+     "why_it_matters_en": "Changes in weather patterns and water resilience directly affect daily living conditions in Auckland."
+    },
+    {
+     "id": "bca6a52cd802",
+     "title_ko": "태평양 엘니뇨 대응 뉴질랜드 지원 2,600만 달러 돌파",
+     "summary_ko": [
+      "외교통상부와 뉴질랜드 방위군의 태평양 지역 엘니뇨 대응 지원금이 2,600만 달러에 달했습니다.",
+      "수자원 인프라 강화와 식량 안보 사업을 중심으로 구호 물품과 식수 용기가 전달되었습니다.",
+      "기후 위기를 겪는 태평양 도서국들의 가뭄 극복과 회복력 구축에 기여하고 있습니다."
+     ],
+     "tags": [
+      "사회",
+      "정치"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/pacific/3267432/new-zealand-aid-for-el-nino-surpasses-26-million-as-water-reserves-dry-up"
+      }
+     ],
+     "original_title": "New Zealand aid for El Nino surpasses $26 million as water reserves dry up",
+     "published_at": "2026-12-18T02:44+00:00",
+     "why_it_matters": "뉴질랜드 정부의 대외 원조와 태평양 지역 기후 대응 기조를 파악하는 지표가 됩니다.",
+     "figure": {
+      "v": "2,600만 달러",
+      "l": "총 엘니뇨 대응 지원금",
+      "l_en": "Total El Nino aid"
+     },
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "New Zealand aid for El Nino surpasses $26 million as water reserves dry up",
+     "summary_en": [
+      "New Zealand's response package for El Niño in the Pacific has reached 26 million dollars.",
+      "Efforts by MFAT and the NZDF have delivered water infrastructure and food security supplies.",
+      "This assistance helps vulnerable Pacific island communities combat severe drought conditions."
+     ],
+     "why_it_matters_en": "It reflects New Zealand's ongoing humanitarian and regional commitment to climate resilience."
+    }
+   ],
+   "briefing_en": "Society saw major news including the launch of digital photo IDs and New Zealand's largest methamphetamine bust."
+  },
+  "nz_education": {
+   "label": "교육",
+   "briefing": "온라인 시험 오류 독립 검토와 표절 탐지 서비스 해킹 등 교육계 안전망 점검이 한창입니다.",
    "items": [
     {
      "id": "1a4cbec469e3",
-     "title_ko": "Review into NZQA online exam issues expected to finish by mid-April 2027",
+     "title_ko": "NZQA 온라인 시험 오류 독립 검토 내년 4월 완료",
      "summary_ko": [
-      "NZQA board chair, Kevin Jenkins, said the review was a first step in rebuilding…"
+      "자격인증국(NZQA)은 올해 연말 온라인 시험에서 발생한 오류에 대한 독립 검토를 내년 4월 중순까지 마칠 예정입니다.",
+      "전문가 데비 프랜시스가 기술 제공업체의 준비 상태와 사고 원인을 철저히 조사할 방침입니다.",
+      "2027년 디지털 평가 도입 전 학생과 학교의 신뢰를 회복하는 계기가 될 것으로 기대됩니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "기술"
      ],
-     "importance": 9,
+     "importance": 8,
      "sources": [
       {
        "name": "RNZ",
@@ -658,195 +1110,85 @@
      ],
      "original_title": "Review into NZQA online exam issues expected to finish by mid-April 2027",
      "published_at": "2026-12-18T02:29+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "국가 자격 시험 시스템의 안정성은 현지 교육 품질과 직결되어 유학생들에게도 중요합니다.",
+     "figure": {
+      "v": "2027년 4월",
+      "l": "검토 완료 예정 시기",
+      "l_en": "Review completion target"
+     },
      "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
      "title_en": "Review into NZQA online exam issues expected to finish by mid-April 2027",
      "summary_en": [
-      "NZQA board chair, Kevin Jenkins, said the review was a first step in rebuilding confidence amongst students, whānau, schools and kura."
-     ]
+      "The Qualifications Authority expects the review of online exam problems to finish by mid-April 2027.",
+      "Independent reviewer Debbie Francis will investigate technology performance and NZQA preparedness.",
+      "The inquiry aims to rebuild confidence before relying on the digital platform for future exams."
+     ],
+     "why_it_matters_en": "Systemic reliability in national qualifications directly affects educational standards in New Zealand."
     },
     {
-     "id": "362b5c62825c",
-     "title_ko": "Aucklanders Jiancheng Liang, Zucheng Lin sentenced for social media scam targeting Chinese community in NZ",
+     "id": "4fed6ace659e",
+     "title_ko": "표절 탐지 서비스 해킹으로 최대 900개 학교 영향",
      "summary_ko": [
-      "False fraud reports left victims’ Chinese bank accounts frozen."
+      "표절 탐지 도구의 사이버 해킹 사고로 인해 뉴질랜드 내 수백 개 학교가 보안 점검에 나섰습니다.",
+      "학생들의 과제 제출 데이터와 사용자 정보 유출 여부에 대한 정밀 조사가 진행 중입니다.",
+      "각급 학교들은 개인정보 보호 의무를 재검토하고 보안 조치를 강화하고 있습니다."
      ],
      "tags": [
-      "쇼핑 시즌"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/nz/crime/aucklanders-jiancheng-liang-zucheng-lin-sentenced-for-social-media-scam-targeting-chinese-community-in-nz/6VHSA53T2JACZNZSTHDRN5HUII/"
-      }
-     ],
-     "original_title": "Aucklanders Jiancheng Liang, Zucheng Lin sentenced for social media scam targeting Chinese community in NZ",
-     "published_at": "2026-12-18T06:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "negative",
-     "title_en": "Aucklanders Jiancheng Liang, Zucheng Lin sentenced for social media scam targeting Chinese community in NZ",
-     "summary_en": [
-      "False fraud reports left victims’ Chinese bank accounts frozen."
-     ]
-    },
-    {
-     "id": "8266994c8b1a",
-     "title_ko": "American bid revealed for now-closed Kāpiti Airport",
-     "summary_ko": [
-      "Rossmore Holdings LLC, a family-owned investment company controlled by Oklahoma…"
-     ],
-     "tags": [
-      "주거"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/12/18/american-bid-revealed-for-now-closed-kapiti-airport/"
-      }
-     ],
-     "original_title": "American bid revealed for now-closed Kāpiti Airport",
-     "published_at": "2026-12-18T05:27+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "American bid revealed for now-closed Kāpiti Airport",
-     "summary_en": [
-      "Rossmore Holdings LLC, a family-owned investment company controlled by Oklahoma businesswoman Elizabeth Hagans, already owns commercial property neighbouring the airport."
-     ]
-    },
-    {
-     "id": "e89072cdc0ea",
-     "title_ko": "Mayor ponders 'capital recycling' for city's costly social housing portfolio",
-     "summary_ko": [
-      "Wellington Mayor Andrew Little says selling existing social housing could help…"
-     ],
-     "tags": [
-      "주거"
+      "교육",
+      "기술",
+      "사회"
      ],
      "importance": 8,
      "sources": [
       {
        "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/regional/3268339/mayor-ponders-capital-recycling-for-city-s-costly-social-housing-portfolio"
+       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYnhWYm1YUG5yQms0SXN1bEQ5X3pRZFEybGVyNnBKOUROMTZtZVdLREp3VnJsemh6eG9VbHByUWtGZjB0ZGc4SGZGWVd1YkdPSzBnN3hmV1NacjNOcmFDM0taUmFvVV9SdHFuNFd2bmc1cjlVbG1SZHFLdWhyR083WFdlZ2NwemRKXzlkRkdkbUVJQWhSNklONlA2d3RYWTV5SUJ4MVlGMUVWVENJ?oc=5"
       }
      ],
-     "original_title": "Mayor ponders 'capital recycling' for city's costly social housing portfolio",
-     "published_at": "2026-12-18T04:56+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Mayor ponders 'capital recycling' for city's costly social housing portfolio",
-     "summary_en": [
-      "Wellington Mayor Andrew Little says selling existing social housing could help fund higher-density developments."
-     ]
-    },
-    {
-     "id": "fced46985c73",
-     "title_ko": "Man arrested after 'ferocious' assault left victim with broken back",
-     "summary_ko": [
-      "\"The victim was transported to hospital where he had a number of staples insert…"
-     ],
-     "tags": [
-      "의료",
-      "치안"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/12/18/man-arrested-after-ferocious-assault-left-victim-with-broken-back/"
-      }
-     ],
-     "original_title": "Man arrested after 'ferocious' assault left victim with broken back",
-     "published_at": "2026-12-18T02:21+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "original_title": "Up to 900 schools affected by plagiarism detection service hack",
+     "published_at": "2026-12-17T15:44+00:00",
+     "why_it_matters": "교육 기관의 디지털 보안 수준은 학생 정보 보호와 안정적인 학사 운영에 직결됩니다.",
+     "figure": {
+      "v": "900개",
+      "l": "영향받은 학교 수",
+      "l_en": "Affected schools"
+     },
      "tone": "negative",
-     "title_en": "Man arrested after 'ferocious' assault left victim with broken back",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Up to 900 schools affected by plagiarism detection service hack",
      "summary_en": [
-      "\"The victim was transported to hospital where he had a number of staples inserted in his forehead, and an x-ray confirmed he had fractures to his vertebrae.\""
-     ]
-    },
-    {
-     "id": "3a8a478910bf",
-     "title_ko": "Secrecy surrounds Education Review Office conduct probe after former acting boss quits",
-     "summary_ko": [
-      "Secrecy surrounds Education Review Office conduct probe after former acting bos…"
+      "Up to 900 schools have been affected following a cyber security breach in a plagiarism detection service.",
+      "Investigations are underway to determine if user accounts and data submissions were compromised.",
+      "Affected institutions are reviewing their privacy obligations and strengthening system security."
      ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "The Post NZ",
-       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNUXB0Z1B5RXJKVm14OXVPbnZSSE5ZSHR1VXlZUjRTNFdJazdyTFFtVkVVYlp3ZXp2RnR6bUN2VmFZcjdGcnRCRlZBM2JlTkZNbmtxT3p2U055RTlMUU54czdUeVo3NW10ajBPd3M0cjB4VFlhZGlSaFRfUkwzM1VFeERid0JBRDlkUV9udXNQR21LUHVVWFNkZzhMdnA5c1FhU0x3YWxjWDVMMERNdFZ4cm0xV2xONXNXZVgwMWFJdUFhRmRUaV9KWHV5SQ?oc=5"
-      }
-     ],
-     "original_title": "Secrecy surrounds Education Review Office conduct probe after former acting boss quits",
-     "published_at": "2026-12-18T02:06+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Secrecy surrounds Education Review Office conduct probe after former acting boss quits"
-    },
-    {
-     "id": "750339535421",
-     "title_ko": "Professor Tracey McIntosh to lead Arts and Education",
-     "summary_ko": [
-      "Professor Tracey McIntosh to lead Arts and Education"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "University of Auckland",
-       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZ2Z0UkJ2WFY5R2R0MGxZTzk5ZWRhLVo1cWlHa1VkZU5YeTlrQ0F4emVNTmt0UWxHQzI1UUtpVlZzVGY3Q1lyV0l2MG9aWjNQYVFYWjNpbF9uU3M3VXltQzViY2lsR3d6VkF4RWs0RkN0NE5mS0tFZzZaNm1IZk9nUFgzNzktU0FSSHp0WThyUHN3aE5ncmlpNTREejQ1ZFIzNE9Oekxn?oc=5"
-      }
-     ],
-     "original_title": "Professor Tracey McIntosh to lead Arts and Education",
-     "published_at": "2026-12-16T06:21+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Professor Tracey McIntosh to lead Arts and Education"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
-  },
-  "nz_education": {
-   "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "2230d9206f2d",
-     "title_ko": "Gloriavale families consider education options as Christian school closes",
-     "summary_ko": [
-      "Gloriavale families consider education options as Christian school closes"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 8,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOcVh1YTJyZUJFXzdJdzE4OXBxN3lHSjZmOTd5VW9HMjQtQ0k0YktqR3d3Qjc3U2k3R0hnNWpGZ3ozQjJGekhNcHFybjkwQUFxbXNEYzUySF95dXdFbFhDRmhfRnhndHlnc19nMkU4Y2RoaXVNOE5qQlN2aWFfUEVJbWgydFZQRUU3alVodVlRT05haEpxNmw5SjNJVEJ3S3kzc3U1QjlHNXp6TW9uR3FDd2RqLWVsUkRrQnc?oc=5"
-      }
-     ],
-     "original_title": "Gloriavale families consider education options as Christian school closes",
-     "published_at": "2026-12-17T17:29+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "negative",
-     "title_en": "Gloriavale families consider education options as Christian school closes"
+     "why_it_matters_en": "Cyber security incidents in educational tools highlight digital privacy risks for students."
     },
     {
      "id": "61f9bfbb76d1",
-     "title_ko": "Grief education returns to NZ school curriculum after 20 years",
+     "title_ko": "20년 만에 뉴질랜드 학교 교육과정에 상실 교육 부활",
      "summary_ko": [
-      "Grief education returns to NZ school curriculum after 20 years"
+      "사별과 상실에 대처하는 방법을 가르치는 교육 프로그램이 20년 만에 정규 학교 커리큘럼에 복귀합니다.",
+      "학생들이 감정적 회복력을 기르고 슬픔을 건강하게 극복하도록 돕는 내용을 담고 있습니다.",
+      "청소년 정신 건강 증진과 전인적 성장을 지원하는 방향으로 학교 교육이 개편되고 있습니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -857,136 +1199,372 @@
      ],
      "original_title": "Grief education returns to NZ school curriculum after 20 years",
      "published_at": "2026-12-16T16:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Grief education returns to NZ school curriculum after 20 years"
-    },
-    {
-     "id": "6951fc44388e",
-     "title_ko": "Commonwealth Games Athletes And New Schools Champions Headline Daikin Night Of 5s",
-     "summary_ko": [
-      "Commonwealth Games Athletes And New Schools Champions Headline Daikin Night Of…"
-     ],
-     "tags": [
-      "교육"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Scoop - New Zealand News",
-       "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOeGhqSVVhLVA3SXhvdUd4cVJtUWh4YnNYTks3OTdkT0pkNnh5SFFCa2VZbUY1Y1ZwRG9nVTlhT0l6R0xYdDdha3RsRjhTWjVuOTVJT281czJRa3BzV3ZnSHh1ZVV6dlJqYUVHZ3U1RGdqai1iSllQOHNRV0tCR1NWRkhpWjkyd2l4RVpPZ0dRMkdFcUpvZU9ocnhSRGhRUy1hZFVXRmlDNURTaTNNNGJBcXR1a0VMeWlvZ3lNV2ZDNEJRYTFaVTE5TFJLQQ?oc=5"
-      }
-     ],
-     "original_title": "Commonwealth Games Athletes And New Schools Champions Headline Daikin Night Of 5s",
-     "published_at": "2026-12-18T00:14+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "학교 커리큘럼 변화는 현지 자녀 교육 환경과 정서 지원 정책을 이해하는 데 도움을 줍니다.",
+     "figure": {
+      "v": "20년",
+      "l": "교육 재개까지의 기간",
+      "l_en": "Years since last included"
+     },
      "tone": "positive",
-     "title_en": "Commonwealth Games Athletes And New Schools Champions Headline Daikin Night Of 5s"
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Grief education returns to NZ school curriculum after 20 years",
+     "summary_en": [
+      "Grief and loss education is returning to New Zealand school curricula after a 20-year absence.",
+      "The curriculum aims to help students build emotional resilience and cope with life challenges.",
+      "This update supports holistic student development and youth mental health initiatives."
+     ],
+     "why_it_matters_en": "Curriculum updates provide insight into student welfare policies in local schools."
     },
     {
-     "id": "4fed6ace659e",
-     "title_ko": "Up to 900 schools affected by plagiarism detection service hack",
+     "id": "3b39450a1407",
+     "title_ko": "티마루 교사 조사 착수… 학생 안전 최우선",
      "summary_ko": [
-      "Up to 900 schools affected by plagiarism detection service hack"
+      "티마루 지역의 한 교사가 조사를 받게 되면서 학생 안전이 최우선 과제로 강조되었습니다.",
+      "관련 기관은 철저한 조사를 통해 교육 현장의 신뢰와 안전 기준을 유지할 방침입니다.",
+      "이번 사건은 교원 품위 및 학생 보호 규정에 대한 경각심을 높이고 있습니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
       {
-       "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOYnhWYm1YUG5yQms0SXN1bEQ5X3pRZFEybGVyNnBKOUROMTZtZVdLREp3VnJsemh6eG9VbHByUWtGZjB0ZGc4SGZGWVd1YkdPSzBnN3hmV1NacjNOcmFDM0taUmFvVV9SdHFuNFd2bmc1cjlVbG1SZHFLdWhyR083WFdlZ2NwemRKXzlkRkdkbUVJQWhSNklONlA2d3RYWTV5SUJ4MVlGMUVWVENJ?oc=5"
+       "name": "The Press",
+       "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOanROckxsTHk3V0dpRGk1bzM2YjBMV0R0RUlyYmVpMUhUMlh1M0thcmFWQ0xRaWhGTUFxRzNiX19RNnVDM2NIYTlBNTEtMkJ2MTJBMkJ1dm1UNjd6S3pkdlV5aEJkZE1rRU81NmhPNHhGb2ZFSWVoaGxmdXpRRGU1X1MzSTZMSnZyd1NKbVNCWFc2VUFYMmlkRVNnbi1idS0zNzBJUkEwZw?oc=5"
       }
      ],
-     "original_title": "Up to 900 schools affected by plagiarism detection service hack",
-     "published_at": "2026-12-17T15:44+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Up to 900 schools affected by plagiarism detection service hack"
+     "original_title": "Student safety ‘paramount’: Timaru teacher under investigation",
+     "published_at": "2026-12-16T23:10+00:00",
+     "why_it_matters": "학교 내 학생 안전 및 교원 관리 기준은 교육계 전반의 신뢰성에 영향을 줍니다.",
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Student safety ‘paramount’: Timaru teacher under investigation",
+     "summary_en": [
+      "A Timaru teacher is under investigation, with authorities emphasizing that student safety is paramount.",
+      "Thorough inquiries are being conducted to uphold professional standards and school safety.",
+      "The investigation highlights the strict oversight applied to teacher conduct."
+     ],
+     "why_it_matters_en": "Teacher conduct investigations emphasize the priority placed on student safety in schools."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "The education sector focuses on safety checks with reviews into online exam glitches and plagiarism tool breaches."
   },
   "nz_economy": {
    "label": "경제",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "역대급 렌트비 정체와 유가 하락에도 불구하고 경제 불확실성이 지속되고 있습니다.",
    "items": [
     {
-     "id": "5c0b9df27565",
-     "title_ko": "Two injured, one critically, after vacuum cleaner used to suck up petrol",
+     "id": "5d91ffda90f1",
+     "title_ko": "11월까지 렌트비 상승률 제자리걸음… '세대에 한 번' 수준의 침체",
      "summary_ko": [
-      "Emergency services were called to the marina at Sulphur Point shortly after 1pm…"
+      "11월까지 1년 동안 렌트비 상승률이 0.1%에 그쳐 한 경제학자가 '세대에 한 번' 올까 말한 수준의 침체라고 평가했습니다.",
+      "낮은 인구 증가율과 공실 주택 증가가 맞물려 임대 시장이 정체 국면을 보이고 있습니다.",
+      "신규 임대 시장의 선행 지표가 반등 조짐을 보이고 있으나 당분간 급격한 렌트비 상승은 어려울 전망입니다."
      ],
      "tags": [
-      "생활비"
+      "렌트",
+      "부동산",
+      "경제"
      ],
      "importance": 8,
      "sources": [
       {
-       "name": "Stuff",
-       "url": "https://www.stuff.co.nz/nz-news/361072811/injuries-reported-after-vacuum-cleaner-explodes-boat"
-      },
-      {
-       "name": "NZ Herald",
-       "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPVUxWTkdNNW9ZMXRRaXpjZF9sMkpSU2loOFdHUURlRkRIN0Z1WmRMZlpZek04Tm4zaWxQa2ZyNzByZ2hoMldqT2tRaHJBQVhmUkwxTjVrdko1dW9YV1lRblU5VHhCUlVKdkE0bG13MmhZbndLaWl6bHk4WUx6V1lTUEx6OGNNVzk4WHpJRGVzR2o0b2dSYmRhRGNYZnB6QkVDd2FhTndSWUQtem5OcUQ5SjJ4akFObE1tVDRyb25fQU9xa2M?oc=5"
-      },
-      {
        "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/emergencies_local/3267057/several-people-injured-after-vacuum-cleaner-explosion-on-boat-at-tauranga-marina"
-      },
-      {
-       "name": "1News",
-       "url": "https://www.1news.co.nz/2026/12/18/injuries-reported-after-vacuum-explodes-on-boat-at-tauranga-marina/"
+       "url": "https://www.rnz.co.nz/news/business/3267687/rents-show-once-in-a-generation-weakness"
       }
      ],
-     "original_title": "Two injured, one critically, after vacuum cleaner used to suck up petrol",
-     "published_at": "2026-12-18T07:01+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "negative",
-     "title_en": "Two injured, one critically, after vacuum cleaner used to suck up petrol",
+     "original_title": "Rents show 'once in a generation' weakness",
+     "published_at": "2026-12-18T02:47+00:00",
+     "why_it_matters": "오클랜드 졸업 후 거주 비용 부담을 덜어주는 주거비 안정 요인으로 작용합니다.",
+     "figure": {
+      "v": "0.1%",
+      "l": "연간 렌트비 상승률",
+      "l_en": "Annual rent increase"
+     },
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Rents show 'once in a generation' weakness",
      "summary_en": [
-      "Emergency services were called to the marina at Sulphur Point shortly after 1pm after a vacuum exploded on board a boat."
-     ]
+      "Rents barely moved by 0.1 percent over the year to November, described as a once-in-a-generation weakness.",
+      "Low population growth and a surplus of unlet rental dwellings have kept the market stagnant.",
+      "While new tenancy measures show slight hints of turning, rapid rent increases are unlikely soon."
+     ],
+     "why_it_matters_en": "Stagnant rental prices provide relief for living expenses when securing housing in Auckland."
     },
     {
-     "id": "817bf85b2142",
-     "title_ko": "Business confidence slips slightly in December",
+     "id": "758f4cc1ed39",
+     "title_ko": "연료비 하락으로 가계 생활비 부담 완화",
      "summary_ko": [
-      "The New Zealand economy was closing out the year on a \"relatively even keel\" th…"
+      "미·이란 긴장 완화 여파로 11월 휘발유와 디젤 가격이 각각 7% 이상 하락했습니다.",
+      "반면 식품 물가는 전년 대비 3.2% 상승했으며 양파 가격은 150폭등하는 등 품목별 혼조세를 보였습니다.",
+      "에너지 가격 하락이 전반적인 인플레이션 압력을 다소 완화하는 역할을 했습니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "물가",
+      "경제"
+     ],
+     "importance": 8,
      "sources": [
       {
        "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/business/3267391/business-confidence-slips-slightly-in-december"
+       "url": "https://www.rnz.co.nz/news/business/3266925/falls-in-fuel-prices-help-keep-lid-on-household-costs"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/business/economy/inflation/petrol-and-diesel-prices-fall-in-november-as-food-prices-rise-32/3IV5ASLUJNDTVL42EQEYYCZWUY/"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNa2kxWUJWR0R3cXdtZDBBbXB5MFR6b2xTOF83TXdpbVBLSGh4MUdHelZLTm00MTVVSmVscDhyb3pDaHVDeUlydnlTYlBDcktEUjhySG4yTng0ZG1FY2hXOENfdWVvejdjZmxXVEozWmJCZmZXemItRFQzbVB1OElFYnpnWkphZm5wMEZEYVpHUWtwZkJGdEE?oc=5"
       }
      ],
-     "original_title": "Business confidence slips slightly in December",
-     "published_at": "2026-12-18T02:06+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Business confidence slips slightly in December",
+     "original_title": "Falls in fuel prices help keep lid on household costs",
+     "published_at": "2026-12-18T01:12+00:00",
+     "why_it_matters": "오클랜드 생활 물가와 유류비 변동은 졸업생의 가계 지출 관리에 직접적인 영향을 미칩니다.",
+     "figure": {
+      "v": "3.2%",
+      "l": "연간 식품 물가 상승률",
+      "l_en": "Annual food price rise"
+     },
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Falls in fuel prices help keep lid on household costs",
      "summary_en": [
-      "The New Zealand economy was closing out the year on a \"relatively even keel\" though, ANZ said in its latest business outlook."
-     ]
+      "Fuel prices fell around 7 to 8 percent in November amid easing US-Iran tensions.",
+      "Meanwhile, annual food prices rose 3.2 percent, driven by takeaway meals and soaring onion costs.",
+      "Lower energy costs helped offset broad consumer price pressures during the month."
+     ],
+     "why_it_matters_en": "Fluctuating fuel and food prices directly impact the cost of living for Auckland residents."
+    },
+    {
+     "id": "1f4f3f8dbf34",
+     "title_ko": "고법, 푸드스터프스 합병안 공정거래위원회로 환송",
+     "summary_ko": [
+      "고등법원이 푸드스터프스의 슈퍼마켓 합병 신청 건을 공정거래위원회에 재심토록 판결했습니다.",
+      "푸드스터프스는 당초 원했던 결과가 아니라며 판결에 대한 아쉬움을 나타냈습니다.",
+      "이번 결정으로 대형 유통업체 간 합병 심사가 다시 엄격한 검토 단계를 거치게 되었습니다."
+     ],
+     "tags": [
+      "경제",
+      "물가"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOaDVreGNHRzZxWlVHWUVEcTBPZWRuUm1haXVnLVZlaUxJTTBIZVd1c21ReHRNdUJidXVuTlJDaEpFQzE4alViMW9hVWtzMmNFYXZkYVpiVmF5LVN4M0RtejRRUFNZRVlKMXJIOFZ4MTNLNUoybkdtNlZhdndMSW5nMnc0Ukkwdk9TLVhzZmQ0enNNZmVPLVJzSW5CdnM4YmRkMnVwcnBZZTQwNFI1NVpmQ1Joc0Z1S3dHTUpZVE8wS1RLTENnRlNiVkVaZ1dLcTJDcDAtN1RLZ3FFV3lLeFdsT3pKaGM5bXFUbVFwQVhmWQ?oc=5"
+      },
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/business/3267254/commerce-commission-told-to-reconsider-foodstuffs-merger-application"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQSlBJRFpOa2ZGY1dUSHQ4eGRxZjJRdi1fVndCSXJUSmhfc1k5eGFieWNpWVo0U0Z5bnViYy1MMEdWMHFUVjFDRjNORm9oTVZyd0FZb2h0dVUtM1FvWWpSVkI0WVpNUFJ0RTN0TVRUOW1Fb2NtLTBhV3VmSzUydEoxMjBWUTZwMnB1RnJYcGRQWmNZZldDejF0UDJ1OE5vUjV4U1BtWFhBSHNacmJW?oc=5"
+      }
+     ],
+     "original_title": "High Court sends Foodstuffs merger bid back to Com Com",
+     "published_at": "2026-12-18T02:08+00:00",
+     "why_it_matters": "유통 시장 경쟁 구조 재편은 식품 물가와 소비재 물품 가격에 영향을 줄 수 있습니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "High Court sends Foodstuffs merger bid back to Com Com",
+     "summary_en": [
+      "The High Court has referred Foodstuffs' supermarket merger application back to the Commerce Commission.",
+      "Foodstuffs stated that the referral decision was not the outcome it had sought.",
+      "The ruling means the commission must re-evaluate the proposed supermarket deal."
+     ],
+     "why_it_matters_en": "Supermarket industry competition affects consumer grocery prices across New Zealand."
+    },
+    {
+     "id": "68002b7f2390",
+     "title_ko": "선거 불확실성과 사이버 위협으로 기업·소비자 신뢰도 타격",
+     "summary_ko": [
+      "정치적 불확실성, 기준금리 인상, 환율 하락에 따른 생활비 압박이 경제 심리를 위축시켰습니다.",
+      "다만 오클랜드 지역 경제는 회복 조짐을 보이며 지역 간 격차가 좁혀지는 양상입니다.",
+      "소비자 인플레이션 기대치가 상승한 가운데 연말 경제는 비교적 안정적인 기조를 유지하고 있습니다."
+     ],
+     "tags": [
+      "경제",
+      "금리",
+      "물가"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/business/election-uncertainty-and-cyber-attack-worries-hit-consumer-confidence/premium/EG5NX4HTUFBBPKANJQZWAZOEVQ/"
+      }
+     ],
+     "original_title": "Election uncertainty and cyber attack worries hit business and consumer confidence",
+     "published_at": "2026-12-18T02:20+00:00",
+     "why_it_matters": "오클랜드 중심의 경기 회복 조짐은 졸업 후 취업 시장과 고용 여건에 긍정적인 신호입니다.",
+     "figure": {
+      "v": "4.3%",
+      "l": "소비자 인플레이션 기대치",
+      "l_en": "Consumer inflation outlook"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Election uncertainty and cyber attack worries hit business and consumer confidence",
+     "summary_en": [
+      "Election uncertainty, rate hikes, and living cost pressures weighed on business and consumer sentiment.",
+      "On a positive note, regional indicators showed signs of economic recovery building in Auckland.",
+      "Consumer inflation expectations ticked higher as the economy closed out the year on an even keel."
+     ],
+     "why_it_matters_en": "Improving business sentiment in Auckland can enhance graduate employment opportunities."
+    },
+    {
+     "id": "1ecb7858e196",
+     "title_ko": "오클랜드·웰링턴 대규모 주거용 개발 사업 패스트트랙 지정",
+     "summary_ko": [
+      "오클랜드와 웰링턴의 주요 주거용 개발 프로젝트 두 건이 신속 승인(패스트트랙) 절차에 올랐습니다.",
+      "주택 공급 확대를 목표로 하는 정부 정책에 따라 인허가 절차가 간소화되고 있습니다.",
+      "장기적인 주택 시장 안정과 건설 경기 활성화에 기여할 것으로 기대됩니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제",
+      "주거"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMENSLWtRTDJLNVFucEhTX1BLaS13UEY0eFVhbVBfVEV6VUZ3Z2ZORmJQaFdILW9iR01YVTBIZUhFbmxXUHoyVVFDS0N4UkZsYkVodTdEQTNRMzRkQU5lUEF0Y2FEZ1lURC1WMnVXWTdBRkkyb1hoOFc4VkdKb1RrekNFOXgzYjdBbDlFWXBkRjlBa1k0SjNJWVI4N3lHcDBNcTB1UHZLc1RESURlU1NKMGhDalRCeFI4b0pDa2tPdUw?oc=5"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxQN0tMSlcyUEFUTGFHOUVHd3BfSzJMZjBNVEt5VDVQNkhVNVBwOHlrcGl1V0pTNTVqc0FOd090amxGMVdtUmRveEFLcmJlcV9XQW5OUFlUcENkaUx5ci0tSUhLaHhuemNPclVpX280aGZqUUVJYzNaVlM3dnRGZjV5aThZSmVvMGNmTHc0UU5VZUV6NjYyU1BLV3NpTEI2aWNaUVdmVXVnUW0tM0tJYW9Td1BVUDNCUGN5cVJZNnJENDNBVmNOaEF1NlhjU2dNdG1GYlAxczNoRldhMTF1YktPTmppU0ppcS1rb3lnMERmRDI5Q2ZOOFFtdGY5Sk5LaExr?oc=5"
+      }
+     ],
+     "original_title": "Two more major residential projects fast-tracked for Auckland and Wellington",
+     "published_at": "2026-12-18T01:00+00:00",
+     "why_it_matters": "대규모 주택 공급은 오클랜드의 장기적인 주거 안정과 렌트 시장에 긍정적입니다.",
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Two more major residential projects fast-tracked for Auckland and Wellington",
+     "summary_en": [
+      "Two major residential development projects in Auckland and Wellington have been fast-tracked.",
+      "The initiative aims to accelerate housing supply through streamlined consent procedures.",
+      "This is expected to support long-term housing market stability and construction activity."
+     ],
+     "why_it_matters_en": "Increased residential development helps improve housing supply and stability in Auckland."
+    },
+    {
+     "id": "9112cc698088",
+     "title_ko": "2027년 주목해야 할 부동산 시장의 새로운 주역",
+     "summary_ko": [
+      "첫 주택 매수자와 투자자를 넘어 2027년 부동산 시장에서 주목해야 할 특정 계층이 조명되고 있습니다.",
+      "변화하는 경제 상황과 주택 시장 트렌드에 따라 매수 주체들의 움직임이 재편될 전망입니다.",
+      "향후 부동산 가격과 시장 수요 예측에 중요한 변수로 작용할 것으로 보입니다."
+     ],
+     "tags": [
+      "부동산",
+      "경제"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNMUU0MXV0WkZGeXdYYzU3MFh0YWVycnJzX3NCYUZVZmxvV3k0VXlOZWlkRGJ5eTVSMzBETHBzSS1KYUZwT2tObUNYWm9VUUlIVGY5b25CejkxdHR5R1N5dkpaclM0Q3Z6MS1jT3BMUUZ0WjBKTXdodU5TXzB3NEdsLTZxUlcxQjhoTGY3aXotb29ybWpBMXBLOTNubHpUM3lhVy1seXdn?oc=5"
+      }
+     ],
+     "original_title": "Forget first home buyers and investors; this is the group to watch in 2027",
+     "published_at": "2026-12-16T15:00+00:00",
+     "why_it_matters": "부동산 시장 트렌드는 향후 오클랜드에서의 정착 및 주거 계획 수립에 참고가 됩니다.",
+     "figure": {
+      "v": "2027년",
+      "l": "주목할 전망 연도",
+      "l_en": "Outlook year"
+     },
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Forget first home buyers and investors; this is the group to watch in 2027",
+     "summary_en": [
+      "Market analysts identify a new key demographic group to watch in the 2027 property market.",
+      "Shifting economic conditions are reshaping housing demand and buyer behavior.",
+      "This group's activity will serve as an important indicator for future property trends."
+     ],
+     "why_it_matters_en": "Understanding property market shifts assists in planning long-term housing goals in New Zealand."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Economic uncertainty persists despite historic rental stagnation and falling fuel prices."
   },
   "nz_politics": {
    "label": "정치",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "정부 구성 협상이 지연되는 가운데 정당 간 기싸움이 이어지고 있습니다.",
    "items": [
     {
      "id": "92292eb89abc",
-     "title_ko": "Luxon bristles after Wong says she doesn't need to speak to Peters",
+     "title_ko": "오퍼튜니티당 대표 발언에 럭슨 총리 '지나치다' 지적",
      "summary_ko": [
-      "Opportunity and New Zealand First leaders are still yet to meet, or even have a…"
+      "오퍼튜니티당 치울래 웡 대표가 뉴질랜드 퍼스트당 윈스턴 피터스와 대화할 필요가 없다고 발언한 것을 두고 논란이 일었습니다.",
+      "크리스토퍼 럭슨 총리는 이러한 발언이 협상 과정에서 다소 도를 넘었다고 지적했습니다.",
+      "정부 구성 협상이 진행되는 가운데 각 당 간의 미묘한 기싸움과 복잡한 정치적 역학관계가 드러나고 있습니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치",
+      "이민"
+     ],
+     "importance": 6,
      "sources": [
       {
        "name": "1News",
@@ -999,127 +1577,71 @@
      ],
      "original_title": "Luxon bristles after Wong says she doesn't need to speak to Peters",
      "published_at": "2026-12-18T05:57+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "연정 협상 결과는 향후 새 정부의 이민 정책과 비자 규정 방향을 결정하는 핵심 변수입니다.",
+     "radar": 2,
      "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
      "title_en": "Luxon bristles after Wong says she doesn't need to speak to Peters",
      "summary_en": [
-      "Opportunity and New Zealand First leaders are still yet to meet, or even have a conversation."
-     ]
-    },
-    {
-     "id": "3a98bdbc2f91",
-     "title_ko": "Ukrainian family with one-year-old write to every MP in bid to move to New Zealand",
-     "summary_ko": [
-      "A Ukrainian journalist has written to every New Zealand MP asking to give him a…"
+      "Christopher Luxon criticized Qiulae Wong's remarks that she did not need to speak with Winston Peters.",
+      "The Opportunity and New Zealand First leaders have yet to meet or hold discussions.",
+      "The friction highlights the delicate negotiations required to form a stable coalition government."
      ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/political/3255481/ukrainian-family-with-one-year-old-write-to-every-mp-in-bid-to-move-to-new-zealand"
-      }
-     ],
-     "original_title": "Ukrainian family with one-year-old write to every MP in bid to move to New Zealand",
-     "published_at": "2026-12-18T04:24+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Ukrainian family with one-year-old write to every MP in bid to move to New Zealand",
-     "summary_en": [
-      "A Ukrainian journalist has written to every New Zealand MP asking to give him and his family a way out of their war-torn country - and a new life for their one-year-old…"
-     ]
-    },
-    {
-     "id": "9005b2c33d7f",
-     "title_ko": "'We need to act fast': Council boss on saving Kaitāia mill",
-     "summary_ko": [
-      "All the ingredients are available to save Kaitāia's wood processing works, the…"
-     ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://www.rnz.co.nz/news/business/3260362/we-need-to-act-fast-council-boss-on-saving-kaitaia-mill"
-      }
-     ],
-     "original_title": "'We need to act fast': Council boss on saving Kaitāia mill",
-     "published_at": "2026-12-18T04:07+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "'We need to act fast': Council boss on saving Kaitāia mill",
-     "summary_en": [
-      "All the ingredients are available to save Kaitāia's wood processing works, the chairperson of Northland Regional Council says."
-     ]
+     "why_it_matters_en": "Coalition formation talks directly shape upcoming government immigration and visa policies."
     },
     {
      "id": "e084487ef8e4",
-     "title_ko": "NZ Coalition Talks Stall: Inside the Slow Coalition Deals",
+     "title_ko": "뉴질랜드 연정 협상 지연 속 교착 상태 지속",
      "summary_ko": [
-      "NZ Coalition Talks Stall: Inside the Slow Coalition Deals"
+      "총선 이후 각 정당 간의 연합 정부 구성 협상이 예상보다 길어지며 지연되고 있습니다.",
+      "정책적 이견과 각 당의 레드라인 조율로 인해 합의 도출에 난항을 겪고 있습니다.",
+      "새로운 정부 출범이 지연되면서 주요 정책 집행과 입법 일정에도 차질이 빚어지고 있습니다."
      ],
-     "tags": [],
-     "importance": 5,
+     "tags": [
+      "정치",
+      "이민"
+     ],
+     "importance": 6,
      "sources": [
       {
        "name": "rova",
        "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFB4cWc5UEdncFdYUkhnTXlYRmRGREc0Q24yX3czWElsREpPMjBaNFpWampodU5wTTE0MWJ0dTlmYnZmamxvdGczMWllRi1Ydjc5SHBn?oc=5"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPNS1rZEZnaDFjdjhKVVJuZTNjQWhWS3pQaklDdzdwelpLeXpva0dNWS1jV3NES3NGc3BxQ015SjhDTllneVl3RG5rVlMtY0JpTmdpZzBIWEFhSXl5c3NWZ1RkczRrczlyYWlwWXhOTGFYRkFzM00xakdaMjlmQzE5OFpOYm1VXzIzcEU2OElEQlZPWTQ4NWJDRC1VbzQ?oc=5"
       }
      ],
      "original_title": "NZ Coalition Talks Stall: Inside the Slow Coalition Deals",
      "published_at": "2026-12-18T03:02+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "정치적 협상 지연은 비자 및 이민 관련 정책 발표 시점에 직접적인 영향을 미칩니다.",
+     "radar": 2,
      "tone": "neutral",
-     "title_en": "NZ Coalition Talks Stall: Inside the Slow Coalition Deals"
-    },
-    {
-     "id": "9ecd8883a999",
-     "title_ko": "New 28-bed Great Walk hut opens in Tongariro National Park",
-     "summary_ko": [
-      "Oturere Hut was created with mana whenua Ngāti Hikairo ki Tongariro, as the Ton…"
+     "axes": [
+      2,
+      3,
+      1,
+      1
      ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "Stuff",
-       "url": "https://www.stuff.co.nz/travel/361072857/new-28-bed-great-walk-hut-opens-tongariro-national-park"
-      }
-     ],
-     "original_title": "New 28-bed Great Walk hut opens in Tongariro National Park",
-     "published_at": "2026-12-18T02:59+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "positive",
-     "title_en": "New 28-bed Great Walk hut opens in Tongariro National Park",
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "NZ Coalition Talks Stall: Inside the Slow Coalition Deals",
      "summary_en": [
-      "Oturere Hut was created with mana whenua Ngāti Hikairo ki Tongariro, as the Tongariro Northern Circuit fully reopens following 2025 fire damage."
-     ]
-    },
-    {
-     "id": "68002b7f2390",
-     "title_ko": "Election uncertainty and cyber attack worries hit business and consumer confidence",
-     "summary_ko": [
-      "On the plus side, signs of improvement in Auckland sentiment are emerging."
+      "Coalition talks in New Zealand have stalled as negotiations between parties drag on slowly.",
+      "Policy differences and bottom lines have made reaching a consensus agreement challenging.",
+      "The prolonged process continues to delay the formal establishment of the new government."
      ],
-     "tags": [],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "NZ Herald",
-       "url": "https://www.nzherald.co.nz/business/election-uncertainty-and-cyber-attack-worries-hit-consumer-confidence/premium/EG5NX4HTUFBBPKANJQZWAZOEVQ/"
-      }
-     ],
-     "original_title": "Election uncertainty and cyber attack worries hit business and consumer confidence",
-     "published_at": "2026-12-18T02:20+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "Election uncertainty and cyber attack worries hit business and consumer confidence",
-     "summary_en": [
-      "On the plus side, signs of improvement in Auckland sentiment are emerging."
-     ]
+     "why_it_matters_en": "Delays in government formation affect the timeline of immigration and employment policy updates."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Political tensions continue as coalition formation talks face delays."
   },
   "akl_safety": {
    "label": "치안",
@@ -1683,45 +2205,61 @@
   },
   "nz_immigration": {
    "label": "이민 레이더",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "이민성 규정 변경, 비자 수수료 인상, 무면허 자문 피해 및 이민 항소 승소 등 이민 관련 소식이 이어졌습니다.",
    "items": [
     {
-     "id": "d6183a78e5e7",
-     "title_ko": "Indian nightshift worker refused residence over 24 cents pay shortfall wins appeal",
+     "id": "21b345336713",
+     "title_ko": "이민성 개정 회람 2026-12 발표",
      "summary_ko": [
-      "Indian nightshift worker refused residence over 24 cents pay shortfall wins app…"
+      "뉴질랜드 이민성은 이민 지침과 관련된 개정 회람 제2026-12호를 공식 발표했습니다.",
+      "구체적인 세부 변경 사항은 관련 이민 규정 지침 업데이트를 통해 적용됩니다.",
+      "해당 규정 변경은 향후 비자 심사 및 이민 절차에 영향을 미칠 전망입니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "비자"
      ],
-     "importance": 7,
+     "importance": 8,
      "sources": [
       {
-       "name": "https://awaaz.co.nz/",
-       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdzVScGhjMGEyempHcXlaSWIxNTluVUwyUnFyNVpoQlljV00yNzA3ZXlnSHRFMXFrRUtFMjBqMmgxRlR3dFdJOEVGTUtQSW9RT1pjWW82eXY2VkNtcjVVa05aOEIxS3VHODlJZ2RtUmZOYVVGdHNhNlVsWmZkU0dqc001LVFlSDFKcVRVdy1vcnk3MlRsMkVRcGdoNVppYnFtclEzRGMyWnpfQzUxeFhOVkR3?oc=5"
+       "name": "Immigration New Zealand",
+       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbTB5SXVscVhqVmE4bWJOejdra29PYnVQUmRYTWlPV3lVUlR3Qm8tTFpFRUdsWFZKaGtvN2I5enAtVDRYR1Y3T3A2cFNQZGEyWmg5b19RTXoyMl9fVFJMZWZXRjBNOVpJd2lhWnk3QXVtMUMxLXJCS3Jib2dTWmpIMFhuWlV0aXlHNlVrX2kzeEtPb2R0U2dhelpSTDdQZXdjaFRtSG5ZNlFMbWdYT1F1NklYOW1wXzdZV0lic0tkNE9CTHFT?oc=5"
       }
      ],
-     "original_title": "Indian nightshift worker refused residence over 24 cents pay shortfall wins appeal",
-     "published_at": "2026-12-16T22:25+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 8,
-     "tone": "positive",
-     "pick": "이민 관련도 8/10",
-     "pick_en": "Immigration relevance 8/10",
-     "title_en": "Indian nightshift worker refused residence over 24 cents pay shortfall wins appeal"
+     "original_title": "Amendment Circular No. 2026-12",
+     "published_at": "2026-12-17T20:26+00:00",
+     "why_it_matters": "졸업 후 비자와 영주권을 준비하는 과정에서 이민성 지침의 세부 변경 사항을 확인해야 합니다.",
+     "radar": 9,
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "이민 관련도 9/10 · 내 생활과 직결",
+     "pick_en": "Immigration relevance 9/10 · Directly affects you",
+     "title_en": "Amendment Circular No. 2026-12 Released",
+     "summary_en": [
+      "Immigration New Zealand officially released Amendment Circular No. 2026-12 regarding immigration instructions.",
+      "Specific changes and updates will be applied through the revised immigration instructions.",
+      "These regulatory adjustments are expected to impact future visa processing and immigration procedures."
+     ],
+     "why_it_matters_en": "You need to stay updated on immigration instruction changes as you prepare for post-study visas and residence."
     },
     {
      "id": "c89b45db3d4c",
-     "title_ko": "New Zealand Changes Crew Visa Applications in January 2027",
+     "title_ko": "2027년 1월부터 선원 비자 신청 방식 변경",
      "summary_ko": [
-      "On December 14, 2026, Immigration New Zealand (INZ) announced that, from Januar…",
-      "This change is a return to a pre-COVID process.",
-      "During the COVID-19 pandemic, INZ introduced a temporary process so scanned pap…"
+      "뉴질랜드 이민성은 2027년 1월 18일부터 모든 선원 비자 신청을 온라인 또는 서면으로 접수한다고 밝혔습니다.",
+      "이는 코로나19 팬데믹 이전에 시행되던 방식을 코로나 이전 절차로 되돌리는 조치입니다.",
+      "이메일을 통한 스캔 문서 접수가 종료되며 향후 온라인 포털이나 우편·방문 접수를 이용해야 합니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "비자"
      ],
-     "importance": 9,
+     "importance": 8,
      "sources": [
       {
        "name": "EIG Law (이민 변호사)",
@@ -1734,28 +2272,88 @@
      ],
      "original_title": "New Zealand Changes Crew Visa Applications in January 2027",
      "published_at": "2026-12-17T14:09+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 5,
+     "why_it_matters": "비자 신청 방식과 접수처가 개편되므로 향후 관련 비자 신청 시 변경된 시스템을 확인해야 합니다.",
+     "figure": {
+      "v": "2027년 1월 18일",
+      "l": "시행 일자",
+      "l_en": "Effective Date"
+     },
+     "radar": 9,
      "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "이민 관련도 9/10 · 내 생활과 직결",
+     "pick_en": "Immigration relevance 9/10 · Directly affects you",
      "title_en": "New Zealand Changes Crew Visa Applications in January 2027",
      "summary_en": [
-      "On December 14, 2026, Immigration New Zealand (INZ) announced that, from January 18, 2027, all crew visa applications must be made online or on paper.",
-      "This change is a return to a pre-COVID process.",
-      "During the COVID-19 pandemic, INZ introduced a temporary process so scanned paper visa applications could be submitted by email while offices […] The post New Zealand Ch…"
-     ]
+      "Immigration New Zealand announced that all crew visa applications must be made online or on paper from January 18, 2027.",
+      "This change returns the process to pre-COVID procedures used before the pandemic.",
+      "Email submissions of scanned documents will end, requiring applications through the online portal, mail, or in-person."
+     ],
+     "why_it_matters_en": "As visa application methods and submission channels change, you should check the updated systems for future applications."
+    },
+    {
+     "id": "c5a027e6bb83",
+     "title_ko": "2027년 1월 뉴질랜드 비자 신청 센터 서비스 수수료 인상",
+     "summary_ko": [
+      "2027년 1월 1일부터 일부 국가의 뉴질랜드 비자 신청 센터(VAC) 서비스 수수료가 인상됩니다.",
+      "한국을 포함해 호주, 중국, 미국 등 여러 국가와 지역의 VAC 서비스 수수료가 변경 대상에 포함되었습니다.",
+      "지원자는 비자 신청 전 해당 국가의 정확한 수수료 규정을 미리 확인해야 합니다."
+     ],
+     "tags": [
+      "이민",
+      "비자"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "EIG Law (이민 변호사)",
+       "url": "https://eiglaw.com/new-zealand-vac-service-fee/"
+      }
+     ],
+     "original_title": "New Zealand VAC Service Fee Increases in January 2027",
+     "published_at": "2026-12-17T14:05+00:00",
+     "why_it_matters": "향후 비자 신청 시 변경된 수수료 체계를 확인하여 예산을 미리 준비하는 것이 좋습니다.",
+     "figure": {
+      "v": "2027년 1월 1일",
+      "l": "인상 시기",
+      "l_en": "Effective Date"
+     },
+     "radar": 9,
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "이민 관련도 9/10 · 내 생활과 직결",
+     "pick_en": "Immigration relevance 9/10 · Directly affects you",
+     "title_en": "New Zealand VAC Service Fee Increases in January 2027",
+     "summary_en": [
+      "New Zealand's service fees for Visa Application Centres (VACs) in certain countries will change starting January 1, 2027.",
+      "VAC fee adjustments apply to various countries and territories including South Korea, Australia, China, and the United States.",
+      "Applicants are advised to check the correct and updated fee structures prior to submitting their applications."
+     ],
+     "why_it_matters_en": "You should check the revised fee structures and budget accordingly when applying for visas in the future."
     },
     {
      "id": "870fd3cbb819",
-     "title_ko": "Three declined visas and a character waiver. What unlicensed advice cost Meera",
+     "title_ko": "무면허 이민 자문의 위험성과 비자 거절 사례",
      "summary_ko": [
-      "Meera wanted to make a short visit to her partner in New Zealand.",
-      "It took four applications.",
-      "The post Three declined visas and a character waiver."
+      "방문 비자를 신청한 한 지원자가 무면허 자문의 잘못된 도움으로 세 차례나 비자가 거절되었습니다.",
+      "서류 내용 불일치와 정보 누락 문제로 인해 이민 기록에 타격을 입고 성품 면제까지 요구받았습니다.",
+      "잘못된 이민 자문은 시간과 비용 낭비는 물론 이민 기록에도 부정적인 영향을 미칠 수 있습니다."
      ],
      "tags": [
-      "이민"
+      "이민",
+      "비자"
      ],
-     "importance": 7,
+     "importance": 8,
      "sources": [
       {
        "name": "Visa Matters (이민 자문사)",
@@ -1764,45 +2362,89 @@
      ],
      "original_title": "Three declined visas and a character waiver. What unlicensed advice cost Meera",
      "published_at": "2026-12-18T01:50+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 5,
-     "tone": "neutral",
-     "title_en": "Three declined visas and a character waiver. What unlicensed advice cost Meera",
+     "why_it_matters": "비자 및 영주권 수속 시 공식 자격을 갖춘 전문가를 통해 안전하게 진행해야 불이익을 피할 수 있습니다.",
+     "figure": {
+      "v": "4회",
+      "l": "총 신청 횟수",
+      "l_en": "Total Applications"
+     },
+     "radar": 9,
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "이민 관련도 9/10 · 내 생활과 직결",
+     "pick_en": "Immigration relevance 9/10 · Directly affects you",
+     "title_en": "Three Declined Visas and a Character Waiver: Unlicensed Advice Cost",
      "summary_en": [
-      "Meera wanted to make a short visit to her partner in New Zealand.",
-      "It took four applications.",
-      "The post Three declined visas and a character waiver."
-     ]
+      "An applicant faced three consecutive visa declines after receiving incorrect guidance from unlicensed agents.",
+      "Inconsistent application forms and withheld information resulted in damaged immigration history and a character waiver requirement.",
+      "Relying on unlicensed immigration advice can lead to wasted time, extra costs, and severe immigration complications."
+     ],
+     "why_it_matters_en": "Using qualified and licensed professionals for your visa and residence applications helps prevent costly mistakes."
     },
     {
-     "id": "7d4185d92dc9",
-     "title_ko": "Can climate change make you a refugee? New Zealand sets a precedent, and shows some heart",
+     "id": "d6183a78e5e7",
+     "title_ko": "사소한 임금 차이로 영주권 거절당한 인도인 근로자 항소 승소",
      "summary_ko": [
-      "Can climate change make you a refugee? New Zealand sets a precedent, and shows…"
+      "24센트의 미미한 임금 부족을 이유로 영주권 거절 처분을 받았던 인도인 야간 근무자가 항소에서 승소했습니다.",
+      "이민성의 엄격한 거절 처분에 맞서 진행된 이번 항소 승소로 해당 근로자는 구제받을 길을 열었습니다.",
+      "임금 조건 관련 사소한 행정적 오류가 영주권 심사에 미치는 영향과 법적 구제 가능성을 보여줍니다."
      ],
-     "tags": [],
-     "importance": 4,
+     "tags": [
+      "이민",
+      "영주권",
+      "고용"
+     ],
+     "importance": 8,
      "sources": [
       {
        "name": "https://awaaz.co.nz/",
-       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNQmpDVmlBM3A0QzNHZ3RWMXVEdHFJR1NYR05IU2VYVm1zdlpZSXk3cTBsSnMtVmVna0xHZUJSTDFwaE5JdVNIMjNVNDMtbUNWOXgyOWRTem5DUWNsMlc1SjVGNndRdGtCeTJsNDVaREk3dG9MaEdNb3pvbFZ0c0M4ZTNCTnN4UDhVZnhkXzdvakdPbU1RVVZNalk4a3VYNUdtMjQxSVJ0T19WU0ZTQ0VWRExQdWhnUkRWaVNnNHk5dm9oQQ?oc=5"
+       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdzVScGhjMGEyempHcXlaSWIxNTluVUwyUnFyNVpoQlljV00yNzA3ZXlnSHRFMXFrRUtFMjBqMmgxRlR3dFdJOEVGTUtQSW9RT1pjWW82eXY2VkNtcjVVa05aOEIxS3VHODlJZ2RtUmZOYVVGdHNhNlVsWmZkU0dqc001LVFlSDFKcVRVdy1vcnk3MlRsMkVRcGdoNVppYnFtclEzRGMyWnpfQzUxeFhOVkR3?oc=5"
       }
      ],
-     "original_title": "Can climate change make you a refugee? New Zealand sets a precedent, and shows some heart",
-     "published_at": "2026-12-18T00:11+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 5,
-     "tone": "neutral",
-     "title_en": "Can climate change make you a refugee? New Zealand sets a precedent, and shows some heart"
+     "original_title": "Indian nightshift worker refused residence over 24 cents pay shortfall wins appeal",
+     "published_at": "2026-12-16T22:25+00:00",
+     "why_it_matters": "취업비자 및 영주권 신청 시 고용 계약과 임금 조건의 정확한 준수와 대응의 중요성을 보여줍니다.",
+     "figure": {
+      "v": "24센트",
+      "l": "임금 부족액",
+      "l_en": "Pay Shortfall"
+     },
+     "radar": 9,
+     "tone": "positive",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "이민 관련도 9/10 · 내 생활과 직결",
+     "pick_en": "Immigration relevance 9/10 · Directly affects you",
+     "title_en": "Indian Nightshift Worker Refused Residence Over Pay Shortfall Wins Appeal",
+     "summary_en": [
+      "An Indian nightshift worker whose residence application was declined over a 24-cent pay shortfall has won an appeal.",
+      "The successful appeal overturned Immigration New Zealand's initial decision against the worker.",
+      "This case highlights how minor wage discrepancies impact residence processing and the importance of legal appeals."
+     ],
+     "why_it_matters_en": "It emphasizes the critical need for precise employment terms and wages when applying for work visas and residence."
     },
     {
      "id": "af572cae1bd9",
-     "title_ko": "Issue with Privacy Act requests",
+     "title_ko": "개인정보보호법 관련 정보 공개 청구 처리 문제 발생",
      "summary_ko": [
-      "Issue with Privacy Act requests"
+      "뉴질랜드 이민성에서 개인정보보호법(Privacy Act)에 따른 정보 공개 청구 처리 과정에 문제가 발생했습니다.",
+      "관련 시스템이나 절차상 오류로 인해 청구 처리 지연 등의 불편이 빚어질 수 있습니다.",
+      "이민성은 해당 문제 해결을 위해 대응하고 있으며 진행 상황을 주시해야 합니다."
      ],
-     "tags": [],
-     "importance": 4,
+     "tags": [
+      "이민",
+      "사회"
+     ],
+     "importance": 6,
      "sources": [
       {
        "name": "Immigration New Zealand",
@@ -1811,34 +2453,27 @@
      ],
      "original_title": "Issue with Privacy Act requests",
      "published_at": "2026-12-17T23:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 5,
+     "why_it_matters": "이민성 기록이나 본인 관련 개인정보를 조회할 때 처리 지연 가능성을 염두에 두어야 합니다.",
+     "radar": 7,
      "tone": "neutral",
-     "title_en": "Issue with Privacy Act requests"
-    },
-    {
-     "id": "21b345336713",
-     "title_ko": "Amendment Circular No. 2026-12",
-     "summary_ko": [
-      "Amendment Circular No. 2026-12"
+     "axes": [
+      2,
+      3,
+      2,
+      1
      ],
-     "tags": [],
-     "importance": 4,
-     "sources": [
-      {
-       "name": "Immigration New Zealand",
-       "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbTB5SXVscVhqVmE4bWJOejdra29PYnVQUmRYTWlPV3lVUlR3Qm8tTFpFRUdsWFZKaGtvN2I5enAtVDRYR1Y3T3A2cFNQZGEyWmg5b19RTXoyMl9fVFJMZWZXRjBNOVpJd2lhWnk3QXVtMUMxLXJCS3Jib2dTWmpIMFhuWlV0aXlHNlVrX2kzeEtPb2R0U2dhelpSTDdQZXdjaFRtSG5ZNlFMbWdYT1F1NklYOW1wXzdZV0lic0tkNE9CTHFT?oc=5"
-      }
+     "pick": "이민 관련도 7/10 · 많은 사람에게 영향",
+     "pick_en": "Immigration relevance 7/10 · Affects many people",
+     "title_en": "Issue with Privacy Act Requests at INZ",
+     "summary_en": [
+      "An issue has been identified regarding Privacy Act requests processed by Immigration New Zealand.",
+      "The technical or procedural glitch may cause delays in handling information requests submitted by applicants.",
+      "INZ is working to address the matter while applicants should anticipate potential processing delays."
      ],
-     "original_title": "Amendment Circular No. 2026-12",
-     "published_at": "2026-12-17T20:26+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 5,
-     "tone": "neutral",
-     "title_en": "Amendment Circular No. 2026-12"
+     "why_it_matters_en": "You should account for potential delays if you request your personal immigration records or files from INZ."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Recent immigration updates include INZ regulation changes, visa fee increases, unlicensed advice pitfalls, and a successful immigration appeal."
   }
  },
  "extras": {
@@ -2411,32 +3046,45 @@
     "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/",
     "points": [],
     "ai": false
+   },
+   {
+    "kind": "radar",
+    "text": "이민성 개정 회람 2026-12 발표",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNbTB5SXVscVhqVmE4bWJOejdra29PYnVQUmRYTWlPV3lVUlR3Qm8tTFpFRUdsWFZKaGtvN2I5enAtVDRYR1Y3T3A2cFNQZGEyWmg5b19RTXoyMl9fVFJMZWZXRjBNOVpJd2lhWnk3QXVtMUMxLXJCS3Jib2dTWmpIMFhuWlV0aXlHNlVrX2kzeEtPb2R0U2dhelpSTDdQZXdjaFRtSG5ZNlFMbWdYT1F1NklYOW1wXzdZV0lic0tkNE9CTHFT?oc=5"
+   },
+   {
+    "kind": "radar",
+    "text": "2027년 1월부터 선원 비자 신청 방식 변경",
+    "url": "https://eiglaw.com/new-zealand-changes-crew-visa-applications-in-january-2027/"
+   },
+   {
+    "kind": "radar",
+    "text": "2027년 1월 뉴질랜드 비자 신청 센터 서비스 수수료 인상",
+    "url": "https://eiglaw.com/new-zealand-vac-service-fee/"
+   },
+   {
+    "kind": "radar",
+    "text": "무면허 이민 자문의 위험성과 비자 거절 사례",
+    "url": "https://visamatters.co.nz/three-declined-visas-character-waiver/"
+   },
+   {
+    "kind": "radar",
+    "text": "사소한 임금 차이로 영주권 거절당한 인도인 근로자 항소 승소",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQdzVScGhjMGEyempHcXlaSWIxNTluVUwyUnFyNVpoQlljV00yNzA3ZXlnSHRFMXFrRUtFMjBqMmgxRlR3dFdJOEVGTUtQSW9RT1pjWW82eXY2VkNtcjVVa05aOEIxS3VHODlJZ2RtUmZOYVVGdHNhNlVsWmZkU0dqc001LVFlSDFKcVRVdy1vcnk3MlRsMkVRcGdoNVppYnFtclEzRGMyWnpfQzUxeFhOVkR3?oc=5"
    }
   ],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_health, akl_education, nz_immigration",
+  "degraded_reason": "요약 실패: kr_economy, kr_entertainment, kr_realestate, kr_world, kr_tech, akl_safety, akl_local, akl_life, akl_health, akl_education",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
-   "items": 74,
-   "bad": 71,
+   "items": 70,
+   "bad": 34,
    "redone": [],
    "bad_ids": [
-    "e3e53fa01f39",
-    "7b551e35ea09",
-    "90572d1478aa",
-    "3f11ffd8ced1",
-    "4cf76b75060e",
-    "5cc3063cc499",
     "1d97a987f121",
     "626f65af889e",
     "b9f311fd39a4",
-    "503c12c0e210",
-    "80fb87bdb4eb",
-    "1c69dc7fac26",
-    "589da204d635",
-    "e2d8a609fbdf",
-    "66237792f3d7",
     "03c2605de3df",
     "31c7425ed8c4",
     "529a2ccf7f04",
@@ -2450,9 +3098,102 @@
     "5a1217a510bd",
     "1dd753b9c80a",
     "5775fcac3109",
-    "1a4cbec469e3",
-    "362b5c62825c"
+    "18efb9ad9e38",
+    "4240853335b6",
+    "542982b5470a",
+    "dfeabfc0ac7e",
+    "b88b4f98fc25",
+    "fe92453cfa59",
+    "23ee33c8a29a",
+    "a370c79baa57",
+    "99b2635323b2",
+    "6cd8c716d0d5",
+    "813dddf98843",
+    "caf59ae9b6cd",
+    "743c2e905a4b",
+    "f5ef668efb7d"
    ]
+  },
+  "rank_retries": 1,
+  "reranked": {
+   "at": "2026-12-18T14:42:40+00:00",
+   "rescored": [
+    "nz",
+    "kr"
+   ],
+   "sections": [
+    "nz_society",
+    "nz_education",
+    "nz_economy",
+    "nz_politics",
+    "nz_immigration",
+    "kr_society",
+    "kr_politics"
+   ],
+   "pending": [
+    "akl_education",
+    "akl_health",
+    "akl_life",
+    "akl_local",
+    "akl_property",
+    "akl_safety",
+    "kr_economy",
+    "kr_entertainment",
+    "kr_realestate",
+    "kr_tech",
+    "kr_world"
+   ],
+   "dropped": {},
+   "requests": 5
+  },
+  "repaired": {
+   "summary": [],
+   "insight": false,
+   "requests": 0
   }
+ },
+ "podcast": {
+  "date": "2026-12-19",
+  "title": "12월 19일 오클랜드·뉴질랜드 브리핑",
+  "title_en": "Auckland & NZ briefing, December 19",
+  "intro": "12월 19일 토요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "segments": [
+   {
+    "id": "fb9eeec29e50",
+    "region": "nz",
+    "title": "뉴질랜드 사상 최대 781kg 마약 적발",
+    "text": "이어서 뉴질랜드 전국 소식입니다. 뉴질랜드 사상 최대 781kg 마약 적발. 경찰과 세관의 합동 작전으로 거리 가치 1억 3,400만 달러 상당의 메탐페타민이 압수되었습니다. 화장품 선물 상자에 위장해 태국에서 수입된 이번 밀수 건으로 4명이 체포되었습니다.",
+    "title_en": "781kg of meth seized in New Zealand's biggest bust",
+    "text_en": "Now to news from around New Zealand. 781kg of meth seized in New Zealand's biggest bust. Police and customs seized 781 kilograms of methamphetamine worth 134 million dollars on the street. Four people were arrested after drugs were smuggled from Thailand disguised in cosmetic gift boxes."
+   },
+   {
+    "id": "29f1d1749a82",
+    "region": "nz",
+    "title": "역대 최대 규모 메탐페타민 적발 합동 작전",
+    "text": "역대 최대 규모 메탐페타민 적발 합동 작전. 뉴질랜드 경찰과 세관의 공조로 사상 최대 규모의 메탐페타민 밀수가 적발되었습니다. 철저한 추적 조사를 통해 대규모 마약류가 국경을 넘어 반입되는 과정이 차단되었습니다.",
+    "title_en": "Joint operation nabs largest ever seizure of methamphetamine",
+    "text_en": "Joint operation nabs largest ever seizure of methamphetamine. New Zealand Police and Customs successfully uncovered the largest ever seizure of methamphetamine. The joint operation effectively blocked a major smuggling attempt crossing national borders."
+   },
+   {
+    "id": "1a4cbec469e3",
+    "region": "nz",
+    "title": "NZQA 온라인 시험 오류 독립 검토 내년 4월 완료",
+    "text": "NZQA 온라인 시험 오류 독립 검토 내년 4월 완료. 자격인증국(NZQA)은 올해 연말 온라인 시험에서 발생한 오류에 대한 독립 검토를 내년 4월 중순까지 마칠 예정입니다. 전문가 데비 프랜시스가 기술 제공업체의 준비 상태와 사고 원인을 철저히 조사할 방침입니다.",
+    "title_en": "Review into NZQA online exam issues expected to finish by mi",
+    "text_en": "Review into NZQA online exam issues expected to finish by mid-April 2027. The Qualifications Authority expects the review of online exam problems to finish by mid-April 2027. Independent reviewer Debbie Francis will investigate technology performance and NZQA preparedness."
+   },
+   {
+    "id": "4fed6ace659e",
+    "region": "nz",
+    "title": "표절 탐지 서비스 해킹으로 최대 900개 학교 영향",
+    "text": "표절 탐지 서비스 해킹으로 최대 900개 학교 영향. 표절 탐지 도구의 사이버 해킹 사고로 인해 뉴질랜드 내 수백 개 학교가 보안 점검에 나섰습니다. 학생들의 과제 제출 데이터와 사용자 정보 유출 여부에 대한 정밀 조사가 진행 중입니다.",
+    "title_en": "Up to 900 schools affected by plagiarism detection service h",
+    "text_en": "Up to 900 schools affected by plagiarism detection service hack. Up to 900 schools have been affected following a cyber security breach in a plagiarism detection service. Investigations are underway to determine if user accounts and data submissions were compromised."
+   }
+  ],
+  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
+  "source": "template",
+  "intro_en": "It's Saturday, December 19. Here's today's top news from Auckland and New Zealand.",
+  "outro_en": "That's all for today's briefing. Have a great day."
  }
 }
