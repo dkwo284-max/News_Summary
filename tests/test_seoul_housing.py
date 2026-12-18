@@ -88,3 +88,82 @@ def test_window_resists_one_bulk_month():
     series[months[-4]] = {"n": 400, "v": 25000}     # 직전 3개월 중 한 달: 공공임대 일괄 계약 같은 달
     t = sh.trend(series, months)
     assert t["chg3"] == 0.0 and t["dir"] == "flat"   # 거래 수 가중이면 +60%로 '상승'이 됐을 것
+
+
+# ── 단기 보기 (같은 단지·같은 면적형 비교) ──────────────────
+from datetime import date, timedelta  # noqa: E402
+
+
+def test_deal_date_and_key():
+    it = {"dealYear": "2026", "dealMonth": "12", "dealDay": "3", "aptNm": " 래미안  1차 ", "umdNm": "역삼동", "jibun": "123", "excluUseAr": "84.97"}
+    assert sh.deal_date(it) == date(2026, 12, 3)
+    assert sh.apt_key(it, "11680") == "11680|역삼동|123|래미안 1차|84"          # 면적형 = 전용면적 정수 부분
+    assert sh.apt_key({**it, "aptSeq": "11680-55"}, "11680") == "11680|11680-55|84"   # 단지 일련번호가 있으면 그것으로
+    assert sh.deal_date({"dealYear": "2026", "dealMonth": "2", "dealDay": "30"}) is None
+    assert sh.apt_key({"excluUseAr": "84"}, "11680") is None
+
+
+def test_deal_records_use_same_exclusions():
+    day = {"dealYear": "2026", "dealMonth": "12", "dealDay": "1", "umdNm": "동", "jibun": "1", "aptNm": "가"}
+    trades = [{**day, "dealAmount": "100,000", "excluUseAr": "84"},
+              {**day, "dealAmount": "90,000", "excluUseAr": "84", "cdealType": "O"},        # 해제
+              {**day, "dealAmount": "80,000", "excluUseAr": "84", "dealingGbn": "직거래"},  # 직거래
+              {**day, "dealAmount": "300,000", "excluUseAr": "135"}]                         # 면적 밖
+    rents = [{**day, "deposit": "50,000", "monthlyRent": "0", "excluUseAr": "84"},
+             {**day, "deposit": "10,000", "monthlyRent": "100", "excluUseAr": "84"},
+             {**day, "deposit": "45,000", "monthlyRent": "0", "excluUseAr": "84", "contractType": "갱신"}]
+    recs = sh.deal_records(trades, rents, "11110")
+    assert [r[0] for r in recs] == ["trade", "jeonse", "wolse"]
+    assert recs[0][1] == "11110|동|1|가|84" and recs[0][2] == date(2026, 12, 1) and recs[0][3] == 100000 / 84
+
+
+def test_quick_span_and_ci():
+    asof, ms = sh.quick_span(date(2026, 12, 19))
+    assert asof == date(2026, 12, 18)
+    assert ms == ["202607", "202608", "202609", "202610", "202611", "202612"]   # 주간 흐름 기준 12주의 첫날 7/4가 든 달부터
+    m, lo, hi = sh.med_ci(list(range(1, 31)))
+    assert (m, lo, hi) == (15.5, 10, 21)
+
+
+def _deals(gu, key, when, vals, kind="trade"):
+    return [(kind, f"{gu}|{key}|84", when, v) for v in vals]
+
+
+def test_quick_view_compares_same_complex():
+    asof = date(2026, 12, 18)
+    rec_day, base_day = asof - timedelta(days=3), asof - timedelta(days=60)
+    recs: dict = {}
+    # 종로: 단지 12곳 모두 직전 12주 100 → 최근 4주 106 → +6%, 뚜렷하게 오름
+    recs["11110"] = [d for i in range(12) for d in _deals("11110", f"a{i}", base_day, [100, 100]) + _deals("11110", f"a{i}", rec_day, [106])]
+    # 중구: 오른 단지·내린 단지가 섞임 → 뚜렷하지 않음
+    recs["11140"] = [d for i in range(12) for d in _deals("11140", f"b{i}", base_day, [100]) + _deals("11140", f"b{i}", rec_day, [103 if i % 2 else 97])]
+    # 용산: 단지 3곳뿐 → 판정 없음
+    recs["11170"] = [d for i in range(3) for d in _deals("11170", f"c{i}", base_day, [100]) + _deals("11170", f"c{i}", rec_day, [110])]
+    # 성동: 비싼 단지(200)·싼 단지(50) 값은 그대로인데 최근 4주에 싼 단지 거래가 몰림 → 단순 중간값은 크게 '하락'이지만 같은 단지 비교는 0
+    recs["11200"] = ([d for i in range(10) for d in _deals("11200", f"x{i}", base_day, [200, 200, 200]) + _deals("11200", f"x{i}", rec_day, [200])]
+                     + [d for i in range(10) for d in _deals("11200", f"y{i}", base_day, [50]) + _deals("11200", f"y{i}", rec_day, [50, 50, 50, 50])])
+    q = sh.quick_view(recs, asof)
+    jongno, junggu, yongsan, seongdong = (q["gu"][c]["trade"] for c in ("11110", "11140", "11170", "11200"))
+    assert jongno["m"] == 6.0 and jongno["sig"] == 1 and jongno["n"] == 12 and jongno["c"] == 12
+    assert junggu["sig"] == 0 and junggu["lo"] < 0 < junggu["hi"]
+    assert yongsan["sig"] is None and yongsan["m"] is None and yongsan["n"] == 3
+    assert seongdong["m"] == 0.0 and seongdong["sig"] == 0
+    assert q["summary"]["trade"] == {"up": 1, "down": 0, "unclear": 2, "na": 22}
+    assert q["recent"] == ["2026-11-21", "2026-12-18"] and q["base"] == ["2026-08-29", "2026-11-20"]
+    assert q["seoul"]["trade"]["n"] == 12 + 12 + 3 + 20
+
+
+def test_quick_weekly_line_against_fixed_base():
+    asof = date(2026, 12, 18)
+    q0 = sh.quick_view({}, asof)
+    weeks = q0["weeks"]
+    assert len(weeks) == 12 and weeks[-1] == {"s": "2026-12-12", "e": "2026-12-18", "prov": True}
+    assert [w["prov"] for w in weeks].count(True) == 5                 # 끝난 지 30일이 안 된 주(신고가 더 들어올 수 있음)
+    assert q0["wbase"] == ["2026-07-04", "2026-09-25"]
+    b0 = date(2026, 7, 10)
+    recs = {"11215": [d for i in range(10) for d in _deals("11215", f"k{i}", b0, [100])
+                      + [d2 for w, wk in enumerate(weeks) for d2 in _deals("11215", f"k{i}", date.fromisoformat(wk["e"]), [100 + w])]]}
+    line = sh.quick_view(recs, asof)["line"]["trade"]
+    assert [p["m"] for p in line] == [float(w) for w in range(12)]     # 고정 기준 대비 주마다 1%씩 높아짐
+    assert line[0]["sig"] == 0 and line[-1]["sig"] == 1 and all(p["n"] == 10 for p in line)
+    assert sh.validate_quick(sh.quick_view(recs, asof))                 # 구 하나뿐이면 단기 보기를 싣지 않음
