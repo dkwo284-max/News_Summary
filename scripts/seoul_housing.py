@@ -12,7 +12,9 @@
 - 신고 기한이 계약 후 30일이라 지난달 숫자는 아직 늘어나는 중(잠정)
 - 단기 보기(quick, 매일 갱신): 이번 달까지 최근 6~7개월 거래를 한 건씩 받아, 최근 4주(어제까지 28일) 거래를
   같은 단지·같은 면적형(전용면적 정수 부분)의 직전 12주 거래 중간값과 비교한다. 단지마다 로그 비율의 가운데 값을 내고,
-  구·서울 전체에서 그 가운데 값과 90% 범위(중간값의 순서 통계 구간)를 낸다. 범위가 0을 걸치면 '뚜렷하지 않음'.
+  구·서울 전체에서 그 20% 절사 평균과 90% 범위(Tukey–McLaughlin, 윈저화 분산 + t 분포)를 낸다. 범위가 0을 걸치면
+  '뚜렷하지 않음'. 전세·월세는 같은 단지에서 같은 금액 계약(5억 → 5억)이 많아 단지별 값의 가운데가 0에 붙기 쉬워서,
+  가운데 값 대신 절사 평균으로 오름·내림 쏠림을 잡는다. 단지별로 ±1% 밖에서 오른/내린 단지 수도 함께 낸다.
   어떤 단지가 거래됐는지에 덜 흔들리게 하려는 방식이고, 같은 단지 거래가 없는 단지는 비교에서 빠진다.
   서울 전체 주간 흐름은 최근 12주 각 주를 그 12주보다 앞선 12주(고정 기준)와 같은 방식으로 비교한다.
 
@@ -68,8 +70,12 @@ QUICK_DAYS = 28        # 최근 4주 (어제까지)
 QUICK_BASE = 84        # 비교 기준: 그 앞 12주
 QUICK_WEEKS = 12       # 서울 전체 주간 흐름 주 수
 QUICK_MIN = 8          # 비교된 단지(단지·면적형)가 이보다 적으면 판정하지 않음
-Z90 = 1.645            # 90% 범위
+TRIM = 0.2             # 단지별 변화율의 20% 절사 평균
+SAME = 1.0             # 단지별 변화가 ±1% 안이면 '비슷'
 REPORT_DAYS = 30       # 신고 기한(계약 후 30일) — 이 안의 주는 잠정
+# t 분포 95% 분위수(양쪽 90% 범위), 자유도 1~30
+T95 = (6.314, 2.920, 2.353, 2.132, 2.015, 1.943, 1.895, 1.860, 1.833, 1.812, 1.796, 1.782, 1.771, 1.761, 1.753,
+       1.746, 1.740, 1.734, 1.729, 1.725, 1.721, 1.717, 1.714, 1.711, 1.708, 1.706, 1.703, 1.701, 1.699, 1.697)
 
 
 class ApiError(Exception):
@@ -292,18 +298,33 @@ def quick_span(today: date) -> tuple[date, list[str]]:
     return asof, out
 
 
-def med_ci(xs: list[float]) -> tuple[float, float, float]:
-    """가운데 값과 90% 범위 (중간값의 순서 통계 구간 — 분포 가정 없음)."""
+def t90(df: int) -> float:
+    """양쪽 90% 범위용 t 분위수 (자유도 30 넘으면 코니시–피셔 근사)."""
+    if df <= len(T95):
+        return T95[max(df, 1) - 1]
+    z = 1.6449
+    return z + (z ** 3 + z) / (4 * df)
+
+
+def trim_ci(xs: list[float]) -> tuple[float, float, float]:
+    """20% 절사 평균과 90% 범위 (Tukey–McLaughlin: 윈저화 분산, 자유도 = 남은 개수 − 1)."""
     xs = sorted(xs)
     n = len(xs)
-    h = Z90 * math.sqrt(n) / 2
-    j, k = max(1, math.floor(n / 2 - h)), min(n, math.ceil(1 + n / 2 + h))
-    return statistics.median(xs), xs[j - 1], xs[k - 1]
+    g = int(TRIM * n)
+    core = xs[g:n - g]
+    tm = sum(core) / len(core)
+    win = [xs[g]] * g + core + [xs[n - g - 1]] * g
+    wm = sum(win) / n
+    sw = math.sqrt(sum((x - wm) ** 2 for x in win) / (n - 1))
+    half = t90(len(core) - 1) * sw / ((1 - 2 * TRIM) * math.sqrt(n))
+    return tm, tm - half, tm + half
 
 
 def compare(recs: list[tuple[str, date, float]], lo: date, hi: date, blo: date, bhi: date) -> dict:
     """[lo, hi] 거래를 같은 단지·면적형의 [blo, bhi] 거래 중간값과 비교.
-    단지마다 로그 비율의 가운데 값 → 그 가운데 값(m)과 90% 범위(lo~hi, %) · 비교된 단지 수 n · 그 기간 거래 수 c · sig(1 오름 / -1 내림 / 0 뚜렷하지 않음 / None 판정 없음)."""
+    단지마다 로그 비율의 가운데 값 → 그 20% 절사 평균(m)과 90% 범위(lo~hi, %) · 비교된 단지 수 n · 그 기간 거래 수 c
+    · 단지별로 +1% 넘게 오른 곳 up / ±1% 안 same / −1% 넘게 내린 곳 dn
+    · sig(1 오름 / -1 내림 / 0 뚜렷하지 않음 / None 판정 없음 — 소수 첫째 자리로 반올림한 범위가 0을 걸치는지로 판정)."""
     base: dict[str, list[float]] = defaultdict(list)
     tgt: dict[str, list[float]] = defaultdict(list)
     for k, d, v in recs:
@@ -312,11 +333,13 @@ def compare(recs: list[tuple[str, date, float]], lo: date, hi: date, blo: date, 
         elif lo <= d <= hi:
             tgt[k].append(v)
     ratios = [statistics.median([math.log(v / bm) for v in vs]) for k, vs in tgt.items() if base.get(k) and (bm := statistics.median(base[k])) > 0]
-    out: dict = {"n": len(ratios), "c": sum(len(v) for v in tgt.values()), "keys": len(tgt), "m": None, "lo": None, "hi": None, "sig": None}
+    up, dn = math.log1p(SAME / 100), math.log1p(-SAME / 100)
+    out: dict = {"n": len(ratios), "c": sum(len(v) for v in tgt.values()), "keys": len(tgt), "m": None, "lo": None, "hi": None, "sig": None,
+                 "up": sum(r > up for r in ratios), "same": sum(dn <= r <= up for r in ratios), "dn": sum(r < dn for r in ratios)}
     if len(ratios) >= QUICK_MIN:
-        m, a, b = med_ci(ratios)
-        pc = lambda x: round((math.exp(x) - 1) * 100, 1)  # noqa: E731
-        out.update(m=pc(m), lo=pc(a), hi=pc(b), sig=1 if a > 0 else -1 if b < 0 else 0)
+        pc = lambda x: round((math.exp(x) - 1) * 100, 1) + 0.0  # noqa: E731  (−0.0 → 0.0)
+        m, a, b = (pc(x) for x in trim_ci(ratios))
+        out.update(m=m, lo=a, hi=b, sig=1 if a > 0 else -1 if b < 0 else 0)
     return out
 
 

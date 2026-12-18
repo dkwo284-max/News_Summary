@@ -121,8 +121,11 @@ def test_quick_span_and_ci():
     asof, ms = sh.quick_span(date(2026, 12, 19))
     assert asof == date(2026, 12, 18)
     assert ms == ["202607", "202608", "202609", "202610", "202611", "202612"]   # 주간 흐름 기준 12주의 첫날 7/4가 든 달부터
-    m, lo, hi = sh.med_ci(list(range(1, 31)))
-    assert (m, lo, hi) == (15.5, 10, 21)
+    tm, lo, hi = sh.trim_ci(list(range(1, 21)))          # 20개 중 위아래 4개씩 잘라낸 평균
+    assert tm == 10.5 and abs((tm - lo) - (hi - tm)) < 1e-9
+    # 윈저화 표준편차 sd([5]*5 + 6..15 + [16]*5) = 4.5015, 자유도 11 → t 1.796, 반폭 = 1.796 × 4.1294 / (0.6 × √20)
+    assert abs((hi - tm) - 1.796 * 4.50146 / (0.6 * 20 ** 0.5)) < 1e-3
+    assert sh.t90(5) == 2.015 and abs(sh.t90(60) - 1.671) < 0.002 and abs(sh.t90(10 ** 6) - 1.645) < 0.001
 
 
 def _deals(gu, key, when, vals, kind="trade"):
@@ -151,6 +154,21 @@ def test_quick_view_compares_same_complex():
     assert q["summary"]["trade"] == {"up": 1, "down": 0, "unclear": 2, "na": 22}
     assert q["recent"] == ["2026-11-21", "2026-12-18"] and q["base"] == ["2026-08-29", "2026-11-20"]
     assert q["seoul"]["trade"]["n"] == 12 + 12 + 3 + 20
+    assert (jongno["up"], jongno["same"], jongno["dn"]) == (12, 0, 0) and (junggu["up"], junggu["dn"]) == (6, 6)
+    assert (seongdong["up"], seongdong["same"], seongdong["dn"]) == (0, 20, 0)
+
+
+def test_quick_ties_do_not_hide_a_shift():
+    # 전세처럼 같은 금액 계약이 많아 단지 40%는 그대로(0), 35%는 +3%, 25%는 −3% → 가운데 값은 0이지만 오름 쏠림이 있음
+    asof = date(2026, 12, 18)
+    rec_day, base_day = asof - timedelta(days=3), asof - timedelta(days=60)
+    rows = []
+    for i in range(300):
+        new = 100 if i < 120 else 103 if i < 225 else 97
+        rows += _deals("11680", f"j{i}", base_day, [100, 100], "jeonse") + _deals("11680", f"j{i}", rec_day, [new], "jeonse")
+    j = sh.quick_view({"11680": rows}, asof)["gu"]["11680"]["jeonse"]
+    assert (j["up"], j["same"], j["dn"]) == (105, 120, 75)
+    assert 0.3 < j["m"] < 0.7 and j["lo"] > 0 and j["sig"] == 1
 
 
 def test_quick_weekly_line_against_fixed_base():
