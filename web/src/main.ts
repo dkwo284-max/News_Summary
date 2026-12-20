@@ -48,7 +48,7 @@ const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
 // ── 상태 ──────────────────────────────────────────────────
 const settings: Settings = loadSettings();
 let brief: Brief | null = null;
-type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy";
+type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy" | "stocks";
 type Chip = { key: ChipKey; label: string };
 const NZ_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -58,6 +58,7 @@ const NZ_CHIPS: Chip[] = [
   { key: "nz_politics", label: "정치" },
   { key: "housing", label: "🏠 집값·호주" },
   { key: "buy", label: "🔑 집 사기" },
+  { key: "stocks", label: "📈 NZ 주식" },
 ];
 const AKL_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -680,6 +681,17 @@ function renderMain(): void {
       });
       return;
     }
+    if (tab.id === "nz" && sel === "stocks") {
+      // NZ 주식 요약: 마켓 레이더(Whale_Radar)의 nz.json — 지수·배당 높은 순·1년 수익 상위·다가오는 배당락·세계 경쟁력 (평일 갱신)
+      const slot = h("div", {}, h("p", { class: "muted" }, "NZ 주식 자료를 불러오는 중…"));
+      main.append(slot);
+      void import("./nzstocks").then(async (m) => {
+        const d = await m.loadNzStocks();
+        if (slot.isConnected) slot.replaceChildren(d ? m.nzStocksView(h, d) : h("p", { class: "muted" }, "NZ 주식 자료를 불러오지 못했어요. ",
+          h("a", { href: m.NZ_APP }, "마켓 레이더 NZ 탭에서 보기 ›")));
+      });
+      return;
+    }
     if (tab.id === "nz" && sel === "housing") {
       // 부동산 시장판: 집값·렌트·호주 동조 (housing.json, 월 2회 갱신)
       const slot = h("div", {}, h("p", { class: "muted" }, "부동산 자료를 불러오는 중…"));
@@ -1067,7 +1079,7 @@ const GUIDES: Partial<Record<SectionKey, Guide>> = {
 };
 
 function topicGuide(sel: ChipKey): HTMLElement | null {
-  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" || sel === "buy" ? undefined : GUIDES[sel];
+  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" || sel === "buy" || sel === "stocks" ? undefined : GUIDES[sel];
   if (!g) return null;
   const empty = !(brief?.sections[sel as SectionKey]?.items.length);
   return h("details", { class: "guide", ...(empty ? { open: "" } : {}) },

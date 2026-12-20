@@ -1880,3 +1880,28 @@ small { font-size: max(12px, 80%); }
 .sh-wk .sh-halo { paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
 .sh-qtab { margin-top: 4px; }
 .sh-qtab summary { cursor: pointer; color: var(--accent); font-size: .8rem; font-weight: 600; min-height: 28px; display: inline-flex; align-items: center; }
+
+/* 뉴질랜드 탭 '📈 NZ 주식' 칩 (nzstocks.ts · 자료는 마켓 레이더 nz.json) */
+.nzs-lists { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 720px) { .nzs-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nzs-list { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.nzs-list h3 { margin: 0; font-size: .95rem; }
+.nzs-list > p { margin: 2px 0 6px; font-size: max(12px, .75rem); color: var(--muted); }
+.nzs-list ol { list-style: none; margin: 0; padding: 0; }
+.nzs-row { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+.nzs-row:first-child { border-top: 0; }
+.nzs-list.dates .nzs-row { grid-template-columns: 4.6em minmax(0, 1fr) auto; }
+.nzs-rk { color: var(--muted); font-size: max(12px, .8rem); font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; }
+.nzs-list.dates .nzs-rk { text-align: start; color: var(--text); font-weight: 600; }
+.nzs-nm { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.nzs-nm b { font-size: .9rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nzs-tk { font-weight: 800; margin-inline-end: 6px; }
+.nzs-nm small { font-size: max(12px, .75rem); color: var(--muted); overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+.nzs-v { font-weight: 700; font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.nzs-v small { display: block; font-weight: 500; font-size: max(12px, .72rem); color: var(--muted); }
+.nzs-fq, .nzs-warn { display: inline-block; font-size: max(12px, .7rem); line-height: 1.5; padding: 0 6px; border-radius: 6px; margin-inline-end: 4px; }
+.nzs-fq { background: var(--accent-soft); color: var(--text); }
+.nzs-warn { background: var(--warn-bg); color: var(--warn-text); }
+.nzs-more { display: inline-flex; align-items: center; text-decoration: none; }
+.nzs-note { margin: 10px 0 0; font-size: max(12px, .75rem); color: var(--muted); }
+.nzs-stale { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-text); font-size: .85rem; }

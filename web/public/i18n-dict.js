@@ -2675,5 +2675,11 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "직전 12주에 같은 단지·같은 면적형 거래가 없던 단지(신축 첫 거래 등)는 비교에서 빠져요. 매매는 해제·직거래를, 전월세는 갱신 계약을 빼고, 월세는 보증금에 연 {n}를 적용해 더한 환산 월세로 비교해요.": "Complexes with no deal of the same size in the previous 12 weeks (e.g. first sales in new buildings) are left out. Sales exclude cancelled and direct deals, rentals exclude renewals, and monthly rent adds the deposit at an assumed {n} a year.",
 "직전 12주에 같은 단지·같은 면적형 거래가 없던 단지(신축 첫 거래 등)는 비교에서 빠져요. 매매는 해제·직거래를, 전월세는 갱신 계약을 빼고 비교해요.": "Complexes with no deal of the same size in the previous 12 weeks (e.g. first sales in new buildings) are left out. Sales exclude cancelled and direct deals; rentals exclude renewals."
 });
+window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
+"📈 NZ 주식": "📈 NZ stocks",
+"NZ 주식 자료를 불러오는 중…": "Loading NZ stock data…",
+"NZ 주식 자료를 불러오지 못했어요. ": "Couldn't load NZ stock data. ",
+"마켓 레이더 NZ 탭에서 보기 ›": "Open Market Radar's NZ tab ›"
+});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"매매": 1, "전세": 1, "월세": 1, "종로": 1, "중구": 1, "용산": 1, "성동": 1, "광진": 1, "동대문": 1, "중랑": 1, "성북": 1, "강북": 1, "도봉": 1, "노원": 1, "은평": 1, "서대문": 1, "마포": 1, "양천": 1, "강서": 1, "구로": 1, "금천": 1, "영등포": 1, "동작": 1, "관악": 1, "서초": 1, "강남": 1, "송파": 1, "강동": 1});
 window.I18N_EXACT = Object.assign(window.I18N_EXACT || {}, {"강화": 1, "사기": 1, "빌리기": 1, "변동": 1, "특별": 1, "은행": 1, "가정": 1, "차이": 1, "실적": 1, "검토": 1, "국민": 1, "노동": 1, "녹색": 1, "야당": 1, "여름": 1, "완화": 1, "유지": 1, "주": 1, "혼합": 1});
