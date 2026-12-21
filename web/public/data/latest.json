@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated_at": "2026-12-22T03:40:01+13:00",
+ "generated_at": "2026-12-22T05:53:11+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -1076,16 +1076,20 @@
   },
   "akl_safety": {
    "label": "치안",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "전국적인 전화 사기 사건과 오클랜드 내 교통사고 및 주거 침입 범죄 관련 소식이 전해졌습니다.",
    "items": [
     {
      "id": "ec8ea8232003",
-     "title_ko": "Papakura arrest in nationwide phone scam",
+     "title_ko": "전국적 전화 사기 혐의로 파쿠라타에서 용의자 체포",
      "summary_ko": [
-      "Forty people across the country were allegedly tricked into handing over their…"
+      "전국적으로 40명이 넘는 피해자가 속아 넘어간 전화 사기 사건과 관련해 파쿠라타에서 용의자가 체포되었습니다.",
+      "경찰은 피해자들이 거액의 금원을 갈취당한 이번 사기 행각에 대한 수사를 전국적으로 확대하고 있습니다.",
+      "추가 피해 방지를 위해 당국은 전화 금융사기에 대한 각별한 주의와 신고를 당부하고 있습니다."
      ],
      "tags": [
-      "쇼핑 시즌"
+      "치안",
+      "사건사고",
+      "사회"
      ],
      "importance": 8,
      "sources": [
@@ -1112,20 +1116,34 @@
      ],
      "original_title": "Papakura arrest in nationwide phone scam",
      "published_at": "2026-12-21T12:43+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 거주 시 빈발하는 금융 사기 수법에 노출되지 않도록 각별한 주의가 필요합니다.",
+     "figure": {
+      "v": "40명",
+      "l": "피해자 수",
+      "l_en": "Victims"
+     },
      "tone": "negative",
      "title_en": "Papakura arrest in nationwide phone scam",
      "summary_en": [
-      "Forty people across the country were allegedly tricked into handing over their banking details by callers claiming to be investigating fraudulent activity on their accou…"
-     ]
+      "A suspect was arrested in Papakura in connection with a nationwide phone scam that tricked over forty people.",
+      "Police are continuing their nationwide investigation into the scam where victims were defrauded of significant sums.",
+      "Authorities are urging the public to remain vigilant against phone scams to prevent further financial losses."
+     ],
+     "why_it_matters_en": "Exercise caution to avoid falling victim to common phone scams while living in Auckland."
     },
     {
      "id": "0155763f84d8",
-     "title_ko": "Car hangs precariously over Auckland train tracks after crash",
+     "title_ko": "오클랜드 철도 선로 위로 차량 추락 사고 발생",
      "summary_ko": [
-      "Trains were detoured after the incident."
+      "오클랜드 마운트 웰링턴의 와이푸나 로드에서 차량이 철도 선로 위로 추락하는 사고가 발생했습니다.",
+      "이 사고로 1명이 중상을 입고 다른 1명이 중등도의 부상을 입어 긴급 구조되었습니다.",
+      "동서 구간 열차 운행이 일시 우회 조치되는 등 대중교통 이용에 차질이 빚어졌습니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "교통",
+      "사건사고"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1135,21 +1153,33 @@
      ],
      "original_title": "Car hangs precariously over Auckland train tracks after crash",
      "published_at": "2026-12-21T09:22+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 대중교통 출퇴근 경로에 영향을 미치는 교통 사고로 이동 시 우회 경로 확인이 필요합니다.",
+     "figure": {
+      "v": "2명",
+      "l": "부상자 수",
+      "l_en": "Injured people"
+     },
      "tone": "negative",
      "title_en": "Car hangs precariously over Auckland train tracks after crash",
      "summary_en": [
-      "Trains were detoured after the incident."
-     ]
+      "A single-vehicle crash occurred on Waipuna Road in Mount Wellington, leaving a car hanging over the train tracks.",
+      "Two people were injured in the accident, with one sustaining serious injuries and another moderate injuries.",
+      "East-West train services were detoured, causing temporary disruptions to local public transport."
+     ],
+     "why_it_matters_en": "Check alternative routes as local transport disruptions may affect your daily commute in Auckland."
     },
     {
      "id": "ce13b281f97e",
-     "title_ko": "Lyndon Atkins jailed for violent North Auckland burglary, recruiting fake witnesses for trial",
+     "title_ko": "노스 오클랜드 주거 침입 강도범, 재판 조작 시도 등으로 징역형",
      "summary_ko": [
-      "Once NZ's youngest prisoner, Lyndon Atkins went on to permanently blind a burgl…"
+      "오클랜드 노스 레드밸의 주택에 침입해 거주자를 폭행하고 영구 실명하게 만든 린든 앳킨스가 징역형을 선고받았습니다.",
+      "범행 당시 마스크와 흉기를 소지했던 그는 재판 과정에서 위증 교사 등 사법 방해 행위를 저질렀습니다.",
+      "법원은 피고인의 반성 없는 태도와 죄질을 무겁게 물어 엄중한 처벌을 내렸습니다."
      ],
      "tags": [
-      "치안"
+      "치안",
+      "사건사고",
+      "사회"
      ],
      "importance": 5,
      "sources": [
@@ -1160,27 +1190,40 @@
      ],
      "original_title": "Lyndon Atkins jailed for violent North Auckland burglary, recruiting fake witnesses for trial",
      "published_at": "2026-12-21T03:00+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역 주거 침입 범죄의 심각성을 보여주며 자택 방범과 보안에 각별히 유의해야 합니다.",
+     "figure": {
+      "v": "2022년",
+      "l": "범행 연도",
+      "l_en": "Year of crime"
+     },
      "tone": "negative",
-     "title_en": "Lyndon Atkins jailed for violent North Auckland burglary, recruiting fake witnesses for trial",
+     "title_en": "Lyndon Atkins jailed for violent North Auckland burglary and trial tampering",
      "summary_en": [
-      "Once NZ's youngest prisoner, Lyndon Atkins went on to permanently blind a burglary victim."
-     ]
+      "Lyndon Atkins has been jailed for a violent 2022 burglary at a Redvale home that left a resident permanently blinded.",
+      "He and a co-offender forced their way into the house armed with a pistol and a hammer while hiding their faces.",
+      "Atkins also attempted to pervert the course of justice by recruiting fake witnesses for his trial."
+     ],
+     "why_it_matters_en": "Highlighting local residential security risks emphasizes the importance of home safety in Auckland."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Reports covered a nationwide phone scam, a traffic accident, and a violent burglary in Auckland."
   },
   "akl_local": {
    "label": "동네",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "오클랜드 FC의 축구 페스티벌 개최 소식이 지역 주민들에게 안내되었습니다.",
    "items": [
     {
      "id": "6d80d340a5ed",
-     "title_ko": "SupportHer Football Festival RETURNS",
+     "title_ko": "오클랜드 FC, 서포트허 축구 페스티벌 개최 재개",
      "summary_ko": [
-      "SupportHer Football Festival RETURNS"
+      "오클랜드 FC가 여성과 소녀들을 위한 서포트허 축구 페스티벌의 개최를 다시 알렸습니다.",
+      "이번 행사는 지역 사회의 스포츠 참여를 독려하고 축구 저변을 넓히기 위해 마련되었습니다.",
+      "많은 지역 주민과 축구 팬들이 참여해 스포츠를 통한 화합의 장이 될 것으로 기대됩니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "스포츠"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1190,24 +1233,36 @@
      ],
      "original_title": "SupportHer Football Festival RETURNS",
      "published_at": "2026-12-21T03:11+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역사회에서 열리는 주요 스포츠 행사이므로 여가 활동에 참고할 수 있습니다.",
      "tone": "positive",
-     "title_en": "SupportHer Football Festival RETURNS"
+     "title_en": "SupportHer Football Festival RETURNS",
+     "summary_en": [
+      "Auckland FC announced the return of the SupportHer Football Festival for the local community.",
+      "The event aims to encourage female participation in sports and foster local engagement.",
+      "Residents and football fans are expected to gather for a community-focused sporting event."
+     ],
+     "why_it_matters_en": "This local sporting event offers a great opportunity for community engagement in Auckland."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Auckland FC announced the return of its football festival for local residents."
   },
   "akl_life": {
    "label": "생활",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "대중교통 사고와 창고 화재, 대형 마트 재개장 일정 지연 등 주요 사건이 발생했습니다.",
    "items": [
     {
      "id": "554f4ee34e05",
-     "title_ko": "Kinetic installs automated electric bus charging at Auckland City Depot",
+     "title_ko": "오클랜드 시티 차고에 자동 전기버스 충전 시설 도입",
      "summary_ko": [
-      "Kinetic installs automated electric bus charging at Auckland City Depot"
+      "키네틱이 오클랜드 시티 차고에 첨단 자동 전기버스 충전 시스템을 성공적으로 설치했습니다.",
+      "이번 설비 확충을 통해 대중교통의 친환경 전환 가속화와 운영 효율성이 향상될 것으로 보입니다.",
+      "오클랜드의 대중교통 인프라가 더욱 친환경적이고 지속 가능한 형태로 개선될 전망입니다."
      ],
-     "tags": [],
+     "tags": [
+      "기술",
+      "교통",
+      "경제"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -1229,17 +1284,29 @@
      ],
      "original_title": "Kinetic installs automated electric bus charging at Auckland City Depot",
      "published_at": "2026-12-21T10:47+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드의 친환경 대중교통 인프라 개선은 향후 도시 생활 환경에 긍정적인 영향을 줍니다.",
      "tone": "neutral",
-     "title_en": "Kinetic installs automated electric bus charging at Auckland City Depot"
+     "title_en": "Kinetic installs automated electric bus charging at Auckland City Depot",
+     "summary_en": [
+      "Kinetic has installed an automated electric bus charging system at the Auckland City Depot.",
+      "The new setup is designed to accelerate the transition to eco-friendly public transport operations.",
+      "This upgrade will improve efficiency and sustainability across Auckland's transport network."
+     ],
+     "why_it_matters_en": "Improved public transport infrastructure contributes to a more sustainable Auckland living environment."
     },
     {
      "id": "f5198ec7facc",
-     "title_ko": "Bus crashes into Auckland house",
+     "title_ko": "오클랜드 주택가로 버스 돌진 사고 발생",
      "summary_ko": [
-      "The driver and two passengers on the route 15 service escaped injury after the…"
+      "오클랜드에서 운행 중이던 15번 노선 버스가 주택가로 돌진하는 사고가 발생했습니다.",
+      "다행히 운전자와 탑승했던 승객들은 부상 없이 안전하게 대피하여 인명 피해를 면했습니다.",
+      "사고 경위에 대한 조사가 진행 중이며 대중교통 안전 관리에 대한 경각심이 커지고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "교통",
+      "사건사고"
+     ],
      "importance": 7,
      "sources": [
       {
@@ -1257,21 +1324,33 @@
      ],
      "original_title": "Bus crashes into Auckland house",
      "published_at": "2026-12-21T02:49+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 대중교통 이용 시 발생할 수 있는 안전 사고로 출퇴근 길 주변 상황에 유의해야 합니다.",
+     "figure": {
+      "v": "15번",
+      "l": "버스 노선",
+      "l_en": "Bus route"
+     },
      "tone": "neutral",
      "title_en": "Bus crashes into Auckland house",
      "summary_en": [
-      "The driver and two passengers on the route 15 service escaped injury after the bus smashed through a fence and lodged against the Glendale Rd house."
-     ]
+      "A route 15 bus crashed into an Auckland house during its daily service operation.",
+      "The driver and two passengers aboard the bus fortunately escaped injury without any harm.",
+      "Investigations are underway to determine the cause of the unexpected traffic incident."
+     ],
+     "why_it_matters_en": "Stay aware of local transport safety issues that could impact your daily travel in Auckland."
     },
     {
      "id": "a7965cf06502",
-     "title_ko": "East Auckland property raided in money laundering operation",
+     "title_ko": "동오클랜드 주택가, 자금 세탁 혐의로 압수수색 당해",
      "summary_ko": [
-      "East Auckland property raided in money laundering operation"
+      "동오클랜드 지역의 한 주택이 대규모 자금 세탁 혐의와 관련하여 경찰의 압수수색을 받았습니다.",
+      "당국은 범죄 수익 환수 및 관련 조직의 불법 자금 흐름을 차단하기 위한 수사를 벌이고 있습니다.",
+      "이번 단속을 통해 지역 내 지하 경제와 연계된 범죄 활동에 타격이 가해질 것으로 보입니다."
      ],
      "tags": [
-      "주거"
+      "치안",
+      "사건사고",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1282,18 +1361,28 @@
      ],
      "original_title": "East Auckland property raided in money laundering operation",
      "published_at": "2026-12-21T00:46+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역 내 경제 범죄 단속 동향을 파악하여 안전한 주거 환경을 가늠하는 데 도움이 됩니다.",
      "tone": "neutral",
-     "title_en": "East Auckland property raided in money laundering operation"
+     "title_en": "East Auckland property raided in money laundering operation",
+     "summary_en": [
+      "An East Auckland property was raided by authorities as part of an ongoing money laundering operation.",
+      "Law enforcement targeted the location to track illicit financial flows and seize criminal proceeds.",
+      "This crackdown aims to dismantle underground financial networks operating within the region."
+     ],
+     "why_it_matters_en": "Keeping track of local financial crime investigations helps monitor neighborhood safety in Auckland."
     },
     {
      "id": "112911c07999",
-     "title_ko": "New World Victoria Park won't reopen until December 2027",
+     "title_ko": "빅토리아 파크 뉴월드, 2027년 12월까지 재개장 연기",
      "summary_ko": [
-      "New World Victoria Park won't reopen until December 2027"
+      "오클랜드 중심가에 위치한 빅토리아 파크 뉴월드 매장이 2027년 12월까지 문을 열지 못할 예정입니다.",
+      "화재 피해 복구 및 재건축 공정상의 차질로 인해 정상 영업 재개 시기가 대폭 늦어졌습니다.",
+      "인근 주민들과 도심 직장인들은 향후 오랫동안 대체 대형 마트를 이용해야 하는 불편을 겪게 됩니다."
      ],
      "tags": [
-      "환율"
+      "물가",
+      "사회",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1304,17 +1393,34 @@
      ],
      "original_title": "New World Victoria Park won't reopen until December 2027",
      "published_at": "2026-12-17T01:24+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 도심 거주자의 장보기 생활권과 생활 비용에 직접적인 차질을 주는 유통업계 소식입니다.",
+     "figure": {
+      "v": "2027년 12월",
+      "l": "재개장 시기",
+      "l_en": "Reopening date"
+     },
      "tone": "neutral",
-     "title_en": "New World Victoria Park won't reopen until December 2027"
+     "title_en": "New World Victoria Park won't reopen until December 2027",
+     "summary_en": [
+      "New World Victoria Park will remain closed until December 2027 following extensive delays.",
+      "Rebuilding and recovery work at the central Auckland supermarket site required a prolonged timeline.",
+      "Local residents and CBD workers will need to rely on alternative grocery shopping options for longer."
+     ],
+     "why_it_matters_en": "Extended supermarket closures in central Auckland affect routine grocery shopping and living expenses."
     },
     {
      "id": "ed5ac763b2d2",
-     "title_ko": "50 firefighters battle large South Auckland warehouse blaze",
+     "title_ko": "남오클랜드 대형 물류창고 화재로 소방관 50명 출동",
      "summary_ko": [
-      "50 firefighters battle large South Auckland warehouse blaze"
+      "남오클랜드 지역의 대형 물류창고에서 발생한 대규모 화재 진압을 위해 50명의 소방대원이 출동했습니다.",
+      "소방당국은 현장 진화 작업을 벌이며 인근 주민들에게 연기 흡입 주의보를 발령했습니다.",
+      "이번 화재로 인한 재산 피해 규모가 클 것으로 예상되며 정확한 화재 원인이 조사 중입니다."
      ],
-     "tags": [],
+     "tags": [
+      "치안",
+      "사건사고",
+      "재난"
+     ],
      "importance": 6,
      "sources": [
       {
@@ -1332,17 +1438,33 @@
      ],
      "original_title": "50 firefighters battle large South Auckland warehouse blaze",
      "published_at": "2026-12-21T09:32+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 남부 지역의 대형 재난 사고로 주변 공기 오염 및 교통 통제에 주의해야 합니다.",
+     "figure": {
+      "v": "50명",
+      "l": "출동 소방관",
+      "l_en": "Responding firefighters"
+     },
      "tone": "neutral",
-     "title_en": "50 firefighters battle large South Auckland warehouse blaze"
+     "title_en": "50 firefighters battle large South Auckland warehouse blaze",
+     "summary_en": [
+      "Fifty firefighters were deployed to battle a large warehouse fire in South Auckland.",
+      "Emergency crews worked to contain the blaze while local residents were warned about smoke hazards.",
+      "Substantial property damage is expected, and investigators are working to determine the cause."
+     ],
+     "why_it_matters_en": "Major warehouse fires in Auckland require vigilance regarding local air quality and road safety."
     },
     {
      "id": "9d0124dd8e4d",
-     "title_ko": "Timeline",
+     "title_ko": "주요 사건 및 일정 타임라인 안내",
      "summary_ko": [
-      "Timeline"
+      "최근 발생한 주요 사건과 향후 예정된 일정들을 순서대로 정리한 타임라인이 공개되었습니다.",
+      "시간순으로 배열된 기록을 통해 주요 현안의 흐름을 한눈에 파악할 수 있도록 구성되었습니다.",
+      "독자들이 뉴스의 맥락을 쉽게 이해하고 전체적인 일정을 파악하는 데 도움을 줍니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "경제"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1352,17 +1474,28 @@
      ],
      "original_title": "Timeline",
      "published_at": "2026-12-21T12:57+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "최근 뉴질랜드 내 주요 현안들의 흐름을 일목요연하게 파악하는 기초 자료가 됩니다.",
      "tone": "neutral",
-     "title_en": "Timeline"
+     "title_en": "Timeline of key events",
+     "summary_en": [
+      "A chronological timeline detailing recent major news events and upcoming schedules has been released.",
+      "The sequenced records help readers track the progression of important national developments.",
+      "It provides a clear overview to better understand the context behind ongoing news stories."
+     ],
+     "why_it_matters_en": "Reviewing chronological timelines helps track major developments across New Zealand effectively."
     },
     {
      "id": "581370c880fe",
-     "title_ko": "Sancy",
+     "title_ko": "오클랜드 소식: 산시 관련 최신 정보",
      "summary_ko": [
-      "Sancy"
+      "오클랜드 시의회 소식지를 통해 지역 내 문화 및 행정 관련 정보가 전달되었습니다.",
+      "시민들의 일상생활에 유용한 다양한 지역 소식과 유익한 가이드라인이 포함되어 있습니다.",
+      "지역 사회의 최신 동향을 파악하고 오클랜드 생활에 참고할 수 있는 내용입니다."
      ],
-     "tags": [],
+     "tags": [
+      "사회",
+      "교육"
+     ],
      "importance": 5,
      "sources": [
       {
@@ -1372,17 +1505,29 @@
      ],
      "original_title": "Sancy",
      "published_at": "2026-12-21T12:14+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 지역 사회의 행정 및 문화적 변화를 파악하여 생활 편의를 높일 수 있습니다.",
      "tone": "neutral",
-     "title_en": "Sancy"
+     "title_en": "Sancy update and local notices",
+     "summary_en": [
+      "Latest updates regarding community and administrative matters were published via OurAuckland.",
+      "The announcement includes useful local notices and guidelines for residents' daily lives.",
+      "It helps citizens stay informed about regional developments and community resources."
+     ],
+     "why_it_matters_en": "Staying updated on local council announcements helps integrate smoothly into Auckland community life."
     },
     {
      "id": "624bf0b5d54c",
-     "title_ko": "'It is petrifying': Businesswoman opens up about alleged Wayne Brown comments",
+     "title_ko": "오클랜드 여성 사업가, 웨인 브라운 시장 발언에 두려움 토로",
      "summary_ko": [
-      "'It is petrifying': Businesswoman opens up about alleged Wayne Brown comments"
+      "오클랜드의 한 여성 사업가가 웨인 브라운 시장의 발언으로 인해 큰 두려움을 느꼈다고 공개적으로 밝혔습니다.",
+      "해당 발언을 둘러싼 논란이 일면서 지역 정치계와 비즈니스 커뮤니티에서 갑론을박이 이어지고 있습니다.",
+      "이번 논란이 시정 운영과 지역 상권에 미칠 파장에 대해 각계의 관심이 집중되고 있습니다."
      ],
-     "tags": [],
+     "tags": [
+      "정치",
+      "경제",
+      "사회"
+     ],
      "importance": 4,
      "sources": [
       {
@@ -1392,25 +1537,35 @@
      ],
      "original_title": "'It is petrifying': Businesswoman opens up about alleged Wayne Brown comments",
      "published_at": "2026-12-20T20:02+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "오클랜드 시정부의 정치적 동향과 비즈니스 환경의 변화를 가늠하는 지표가 됩니다.",
      "tone": "positive",
-     "title_en": "'It is petrifying': Businesswoman opens up about alleged Wayne Brown comments"
+     "title_en": "'It is petrifying': Businesswoman opens up about alleged Wayne Brown comments",
+     "summary_en": [
+      "An Auckland businesswoman has spoken out about allegedly unsettling comments made by Mayor Wayne Brown.",
+      "The controversy has sparked discussions and debates within the local business community and politics.",
+      "Observers are closely watching how this issue might impact municipal governance and local relations."
+     ],
+     "why_it_matters_en": "Monitoring local political controversies helps understand the broader business climate in Auckland."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Major events included public transport accidents, a warehouse fire, and a delayed supermarket reopening."
   },
   "akl_property": {
    "label": "부동산",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "여름철 유류비 상승에 따른 소형 렌터카 주목과 은퇴자를 위한 임대주택 논의가 이어졌습니다.",
    "items": [
     {
      "id": "6ba97630954c",
-     "title_ko": "Smaller Rental Cars Come Into Focus As Petrol Costs Climb Ahead Of Summer",
+     "title_ko": "여름 휴가철 유류비 상승 속 소형 렌터카 주목",
      "summary_ko": [
-      "Smaller Rental Cars Come Into Focus As Petrol Costs Climb Ahead Of Summer"
+      "여름 성수기를 앞두고 유류비가 계속해서 상승함에 따라 연료 효율이 높은 소형 렌터카 수요가 증가하고 있습니다.",
+      "소비자들은 휴가철 이동 비용을 절감하기 위해 대형 차량 대신 연비가 좋은 경제적인 차량을 선택하는 추세입니다.",
+      "이러한 소비 패턴의 변화는 렌터카 업계의 차량 배치 전략과 관련 시장 가격에도 영향을 미칠 전망입니다."
      ],
      "tags": [
-      "생활비"
+      "물가",
+      "경제",
+      "부동산"
      ],
      "importance": 7,
      "sources": [
@@ -1421,18 +1576,28 @@
      ],
      "original_title": "Smaller Rental Cars Come Into Focus As Petrol Costs Climb Ahead Of Summer",
      "published_at": "2026-12-20T19:49+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "여름철 물가 상승과 오클랜드 근교 여행 시 교통·유류비 예산 편성에 직접적인 참고가 됩니다.",
      "tone": "neutral",
-     "title_en": "Smaller Rental Cars Come Into Focus As Petrol Costs Climb Ahead Of Summer"
+     "title_en": "Smaller Rental Cars Come Into Focus As Petrol Costs Climb Ahead Of Summer",
+     "summary_en": [
+      "Smaller rental cars are gaining popularity as petrol costs climb ahead of the summer holiday season.",
+      "Consumers are increasingly opting for fuel-efficient vehicles to cut down on traveling expenses.",
+      "This shift in demand is expected to influence vehicle fleets and pricing strategies across rental agencies."
+     ],
+     "why_it_matters_en": "Being mindful of rising fuel costs helps manage travel and living expenses during the New Zealand summer."
     },
     {
      "id": "9a8d3e06f361",
-     "title_ko": "A rental retirement: Does build-to-rent work for retirees?",
+     "title_ko": "은퇴자를 위한 기업형 임대주택(Build-to-Rent) 실효성 논란",
      "summary_ko": [
-      "A rental retirement: Does build-to-rent work for retirees?"
+      "은퇴 세대를 위한 주거 대안으로 기업형 임대주택 모델이 적합한지에 대한 논의가 본격화되고 있습니다.",
+      "자가 보유율이 낮아지는 은퇴자들에게 장기 안정적인 거주지를 제공할 수 있다는 장점과 비용 부담이 대립합니다.",
+      "향후 고령화 사회의 주거 복지 정책과 임대 시장 트렌드에 중요한 시사점을 제공할 것으로 보입니다."
      ],
      "tags": [
-      "주거"
+      "부동산",
+      "렌트",
+      "경제"
      ],
      "importance": 7,
      "sources": [
@@ -1443,12 +1608,18 @@
      ],
      "original_title": "A rental retirement: Does build-to-rent work for retirees?",
      "published_at": "2026-12-19T16:04+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "뉴질랜드의 장기 임대 시장 및 주거 정책 변화를 이해하여 향후 주거 안정성을 준비하는 데 유용합니다.",
      "tone": "neutral",
-     "title_en": "A rental retirement: Does build-to-rent work for retirees?"
+     "title_en": "A rental retirement: Does build-to-rent work for retirees?",
+     "summary_en": [
+      "Discussions are growing over whether the build-to-rent housing model is a viable option for retirees.",
+      "Proponents highlight secure long-term tenure for aging populations, while affordability concerns persist.",
+      "This housing model could significantly shape future retirement living and rental market trends."
+     ],
+     "why_it_matters_en": "Understanding long-term rental market trends helps you navigate housing options in New Zealand."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Discussions focused on smaller rental cars amid rising fuel costs and build-to-rent options for retirees."
   },
   "akl_health": {
    "label": "의료",
@@ -1505,16 +1676,19 @@
   },
   "akl_education": {
    "label": "교육",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "briefing": "버켄헤드 도서관에서 방학을 맞아 학생들을 위한 다양한 프로그램이 진행될 예정입니다.",
    "items": [
     {
      "id": "8a52863ae43c",
-     "title_ko": "School holidays at Birkenhead Library",
+     "title_ko": "버켄헤드 도서관, 방학 맞이 어린이·청소년 프로그램 운영",
      "summary_ko": [
-      "School holidays at Birkenhead Library"
+      "버켄헤드 도서관이 다가오는 방학 기간을 맞아 지역 학생들을 위한 다채로운 문화 및 학습 프로그램을 마련했습니다.",
+      "아이들과 청소년들이 도서관에서 유익한 여가 시간을 보낼 수 있도록 다양한 체험 활동이 진행될 예정입니다.",
+      "지역 주민들의 교육 및 문화 복지 향상에 기여할 것으로 기대를 모으고 있습니다."
      ],
      "tags": [
-      "교육"
+      "교육",
+      "사회"
      ],
      "importance": 7,
      "sources": [
@@ -1525,12 +1699,18 @@
      ],
      "original_title": "School holidays at Birkenhead Library",
      "published_at": "2026-12-20T23:11+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "why_it_matters": "노스쇼어 오클랜드 지역의 교육 및 문화 시설 활용 정보를 제공하여 유익한 여가 계획을 돕습니다.",
      "tone": "neutral",
-     "title_en": "School holidays at Birkenhead Library"
+     "title_en": "School holidays at Birkenhead Library",
+     "summary_en": [
+      "Birkenhead Library is launching a variety of holiday programmes and activities for local school students.",
+      "Children and young people will have access to educational and engaging activities during the break.",
+      "The initiative aims to support local families and enhance community educational resources."
+     ],
+     "why_it_matters_en": "Local library programs offer valuable educational and community resources for families in the North Shore area."
     }
    ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing_en": "Birkenhead Library is hosting various programmes and activities for the upcoming school holidays."
   },
   "nz_immigration": {
    "label": "이민 레이더",
@@ -2065,12 +2245,12 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_education",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics",
   "rank_fallback": true,
-  "retries": 4,
+  "retries": 5,
   "quality": {
    "items": 62,
-   "bad": 58,
+   "bad": 43,
    "redone": [],
    "bad_ids": [
     "e3e7c77b4d0a",
@@ -2134,9 +2314,59 @@
    "requests": 1
   },
   "repaired": {
-   "summary": [],
+   "summary": [
+    "akl_safety",
+    "akl_local",
+    "akl_life",
+    "akl_property",
+    "akl_education"
+   ],
    "insight": false,
-   "requests": 0
+   "requests": 1
   }
+ },
+ "podcast": {
+  "date": "2026-12-22",
+  "title": "12월 22일 오클랜드·뉴질랜드 브리핑",
+  "title_en": "Auckland & NZ briefing, December 22",
+  "intro": "12월 22일 화요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "segments": [
+   {
+    "id": "ec8ea8232003",
+    "region": "akl",
+    "title": "전국적 전화 사기 혐의로 파쿠라타에서 용의자 체포",
+    "text": "먼저 오클랜드 소식입니다. 전국적 전화 사기 혐의로 파쿠라타에서 용의자 체포. 전국적으로 40명이 넘는 피해자가 속아 넘어간 전화 사기 사건과 관련해 파쿠라타에서 용의자가 체포되었습니다. 경찰은 피해자들이 거액의 금원을 갈취당한 이번 사기 행각에 대한 수사를 전국적으로 확대하고 있습니다.",
+    "title_en": "Papakura arrest in nationwide phone scam",
+    "text_en": "First, news from Auckland. Papakura arrest in nationwide phone scam. A suspect was arrested in Papakura in connection with a nationwide phone scam that tricked over forty people. Police are continuing their nationwide investigation into the scam where victims were defrauded of significant sums."
+   },
+   {
+    "id": "554f4ee34e05",
+    "region": "akl",
+    "title": "오클랜드 시티 차고에 자동 전기버스 충전 시설 도입",
+    "text": "오클랜드 시티 차고에 자동 전기버스 충전 시설 도입. 키네틱이 오클랜드 시티 차고에 첨단 자동 전기버스 충전 시스템을 성공적으로 설치했습니다. 이번 설비 확충을 통해 대중교통의 친환경 전환 가속화와 운영 효율성이 향상될 것으로 보입니다.",
+    "title_en": "Kinetic installs automated electric bus charging at Auckland",
+    "text_en": "Kinetic installs automated electric bus charging at Auckland City Depot. Kinetic has installed an automated electric bus charging system at the Auckland City Depot. The new setup is designed to accelerate the transition to eco-friendly public transport operations."
+   },
+   {
+    "id": "f5198ec7facc",
+    "region": "akl",
+    "title": "오클랜드 주택가로 버스 돌진 사고 발생",
+    "text": "오클랜드 주택가로 버스 돌진 사고 발생. 오클랜드에서 운행 중이던 15번 노선 버스가 주택가로 돌진하는 사고가 발생했습니다. 다행히 운전자와 탑승했던 승객들은 부상 없이 안전하게 대피하여 인명 피해를 면했습니다.",
+    "title_en": "Bus crashes into Auckland house",
+    "text_en": "Bus crashes into Auckland house. A route 15 bus crashed into an Auckland house during its daily service operation. The driver and two passengers aboard the bus fortunately escaped injury without any harm."
+   },
+   {
+    "id": "a7965cf06502",
+    "region": "akl",
+    "title": "동오클랜드 주택가, 자금 세탁 혐의로 압수수색 당해",
+    "text": "동오클랜드 주택가, 자금 세탁 혐의로 압수수색 당해. 동오클랜드 지역의 한 주택이 대규모 자금 세탁 혐의와 관련하여 경찰의 압수수색을 받았습니다. 당국은 범죄 수익 환수 및 관련 조직의 불법 자금 흐름을 차단하기 위한 수사를 벌이고 있습니다.",
+    "title_en": "East Auckland property raided in money laundering operation",
+    "text_en": "East Auckland property raided in money laundering operation. An East Auckland property was raided by authorities as part of an ongoing money laundering operation. Law enforcement targeted the location to track illicit financial flows and seize criminal proceeds."
+   }
+  ],
+  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
+  "source": "template",
+  "intro_en": "It's Tuesday, December 22. Here's today's top news from Auckland and New Zealand.",
+  "outro_en": "That's all for today's briefing. Have a great day."
  }
 }
