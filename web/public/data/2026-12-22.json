@@ -1,6 +1,6 @@
 {
  "date": "2026-12-22",
- "generated_at": "2026-12-22T03:19:49+13:00",
+ "generated_at": "2026-12-22T03:40:01+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -821,28 +821,6 @@
      "summary_en": [
       "Armed police are at the scene in Dallington, where a man was found inside a property with significant injuries late on Sunday night."
      ]
-    },
-    {
-     "id": "0d35facd48fb",
-     "title_ko": "AI agents can now do our Christmas shopping. But can we trust them?",
-     "summary_ko": [
-      "AI agents can now do our Christmas shopping. But can we trust them?"
-     ],
-     "tags": [
-      "쇼핑 시즌"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "RNZ",
-       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaFZpTGRHX1ROWGpxejJNNnZfTi1DbXA2OF9RbFp4TzkwaXV2Mkp6SzAwY1JJRC1zQjJPZmhnaXFXbExkcTEyM0tweWl2ZGpPX3p5YlBlbUFlc05ZRVNKano1dVFxS0NHaDJ6NHJkQzZrUkFqNkJpZXRzb0haaEFOWFNBOE9HMW5MdTZiZFpGTlNhQlIyR0FhUlZxbWh4STIyLXRmZnNPTjRGLXZvMnc?oc=5"
-      }
-     ],
-     "original_title": "AI agents can now do our Christmas shopping. But can we trust them?",
-     "published_at": "2026-12-20T06:20+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "tone": "neutral",
-     "title_en": "AI agents can now do our Christmas shopping. But can we trust them?"
     }
    ],
    "error": "gemini run deadline (900s) reached — no response"
@@ -1556,35 +1534,8 @@
   },
   "nz_immigration": {
    "label": "이민 레이더",
-   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
-   "items": [
-    {
-     "id": "dae7e1bd86d5",
-     "title_ko": "2027 Randell Cottage Writer’s Residency Awarded To Tusiata Avia",
-     "summary_ko": [
-      "2027 Randell Cottage Writer’s Residency Awarded To Tusiata Avia"
-     ],
-     "tags": [
-      "이민"
-     ],
-     "importance": 7,
-     "sources": [
-      {
-       "name": "Scoop - New Zealand News",
-       "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORHViZzBZRTJET2ZIUlZOdkN4emx5VnFOMi1ab05ENEZmel9sUk51WXJkUlVfTklJZ3VPNEhkMXpRLW5EUV9sSHZVX1pVY3puc0s0WG1rTHlFUkxjendsQU5WN2gtc202eTlKbjlJOE5XY1h1ZXlYMUNKSDh1ZjQxcGVUTkY4R1R5UWlYTUJWazZIclo1T3ZkbldxWXdLZDZ4ZmR6eG1KQmUzdWllQV8wVXN3?oc=5"
-      }
-     ],
-     "original_title": "2027 Randell Cottage Writer’s Residency Awarded To Tusiata Avia",
-     "published_at": "2026-12-20T22:58+00:00",
-     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
-     "radar": 8,
-     "tone": "positive",
-     "pick": "이민 관련도 8/10",
-     "pick_en": "Immigration relevance 8/10",
-     "title_en": "2027 Randell Cottage Writer’s Residency Awarded To Tusiata Avia"
-    }
-   ],
-   "error": "gemini run deadline (900s) reached — no response"
+   "briefing": "오늘은 이 섹션에 새 소식이 없습니다.",
+   "items": []
   }
  },
  "extras": {
@@ -2114,12 +2065,12 @@
   },
   "alerts": [],
   "degraded": true,
-  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_education, nz_immigration",
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_education",
   "rank_fallback": true,
-  "retries": 0,
+  "retries": 1,
   "quality": {
-   "items": 64,
-   "bad": 60,
+   "items": 62,
+   "bad": 58,
    "redone": [],
    "bad_ids": [
     "e3e7c77b4d0a",
@@ -2153,6 +2104,39 @@
     "25a330606a4d",
     "28e5fa26a8e1"
    ]
+  },
+  "rank_retries": 1,
+  "reranked": {
+   "at": "2026-12-21T14:39:56+00:00",
+   "rescored": [
+    "nz"
+   ],
+   "sections": [
+    "nz_immigration"
+   ],
+   "pending": [
+    "akl_education",
+    "akl_health",
+    "akl_life",
+    "akl_local",
+    "akl_property",
+    "akl_safety",
+    "nz_economy",
+    "nz_education",
+    "nz_politics",
+    "nz_society"
+   ],
+   "dropped": {
+    "nz_society": [
+     "0d35facd48fb"
+    ]
+   },
+   "requests": 1
+  },
+  "repaired": {
+   "summary": [],
+   "insight": false,
+   "requests": 0
   }
  }
 }
