@@ -694,12 +694,12 @@ function renderMain(): void {
       return;
     }
     if (tab.id === "kr" && sel === "krstocks") {
-      // 한국 주식: 국내 상장 비과세 ETF (커버드콜 분배율·수익률, 매매차익 비과세 국내주식형) — kr-etf.json, 손으로 확인해 갱신
+      // 한국 주식: 국내 상장 비과세 ETF (커버드콜 분배율·수익률, 매매차익 비과세 국내주식형) + 일반 주식 — kr-etf.json(세금·보수, 손으로 확인) + kr-stocks.json(수익률·배당, 매주 자동)
       const slot = h("div", {}, h("p", { class: "muted" }, "한국 주식 자료를 불러오는 중…"));
       main.append(slot);
       void import("./krstocks").then(async (m) => {
-        const d = await m.loadKrEtf();
-        if (slot.isConnected) slot.replaceChildren(d ? m.krEtfView(h, d) : h("p", { class: "muted" }, "한국 주식 자료를 불러오지 못했어요."));
+        const [d, st] = await Promise.all([m.loadKrEtf(), m.loadKrStocks()]);
+        if (slot.isConnected) slot.replaceChildren(d ? m.krEtfView(h, d, st) : h("p", { class: "muted" }, "한국 주식 자료를 불러오지 못했어요."));
       });
       return;
     }

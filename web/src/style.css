@@ -1925,3 +1925,5 @@ small { font-size: max(12px, 80%); }
 .krs-tx3 { background: var(--warn-bg); color: var(--warn-text); }
 .krs .nzs-nm small.krs-detail { -webkit-line-clamp: unset; line-clamp: unset; display: block; opacity: .9; }
 .krs-src a { color: inherit; }
+.krs-stocks { margin-top: 18px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.krs-subhead h2 { font-size: 1rem; }

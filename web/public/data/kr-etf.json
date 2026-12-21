@@ -394,6 +394,53 @@
    "name": "파이낸셜뉴스 · 급락장서 갈린 커버드콜 ETF (2026-11-19)",
    "name_en": "Financial News · covered-call ETFs in the sell-off",
    "url": "https://www.fnnews.com/news/202611191824577763"
+  },
+  "mt0805": {
+   "name": "머니투데이 · 국세청 주식 양도소득세 예정신고 안내 (2026-08-05)",
+   "name_en": "Money Today · NTS capital gains tax notice",
+   "url": "https://www.mt.co.kr/economy/2026/08/05/2026080512365544643"
+  },
+  "kbsep": {
+   "name": "KB증권 · 배당소득 분리과세 총정리 (2025-12-31)",
+   "name_en": "KB Securities · separate dividend taxation",
+   "url": "https://kbthink.com/investment/issues/dividend-income-separate-taxation.html"
+  },
+  "yahoo": {
+   "name": "Yahoo Finance 시세·배당 기록 (매주 자동 계산)",
+   "name_en": "Yahoo Finance prices and dividends (weekly)",
+   "url": "https://finance.yahoo.com/quote/005930.KS/"
   }
- }
+ },
+ "stock_tax": [
+  {
+   "ic": "✅",
+   "t": "상장주식을 장내에서 팔 때 생긴 차익",
+   "t_en": "Gains on listed shares sold on the exchange",
+   "v": "비과세",
+   "v_en": "Tax-free",
+   "d": "대주주가 아니면 양도소득세가 없어요(대주주·장외거래는 과세).",
+   "d_en": "No capital gains tax unless you are a major shareholder (or trade off-exchange).",
+   "src": "mt0805"
+  },
+  {
+   "ic": "🧾",
+   "t": "배당금",
+   "t_en": "Dividends",
+   "v": "15.4%",
+   "v_en": "15.4%",
+   "d": "원천징수. 금융소득이 연 2,000만원을 넘으면 종합과세.",
+   "d_en": "Withheld at source; above KRW 20m of financial income a year it is taxed with other income.",
+   "src": "asiae"
+  },
+  {
+   "ic": "🎯",
+   "t": "고배당기업 배당 (2026~2028년)",
+   "t_en": "Dividends from high-payout companies (2026–2028)",
+   "v": "분리과세 14~30%",
+   "v_en": "14–30% separately",
+   "d": "배당성향 40% 이상, 또는 25% 이상이면서 배당을 10% 넘게 늘린 기업의 배당은 종합과세 대신 따로 과세할 수 있어요. 2천만원까지 14%.",
+   "d_en": "Companies paying out 40%+ of profit, or 25%+ while raising dividends 10%+: dividends can be taxed separately, 14% up to KRW 20m.",
+   "src": "kbsep"
+  }
+ ]
 }
