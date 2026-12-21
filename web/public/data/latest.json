@@ -2067,7 +2067,7 @@
   "degraded": true,
   "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_education",
   "rank_fallback": true,
-  "retries": 1,
+  "retries": 2,
   "quality": {
    "items": 62,
    "bad": 58,
@@ -2105,7 +2105,7 @@
     "28e5fa26a8e1"
    ]
   },
-  "rank_retries": 1,
+  "rank_retries": 2,
   "reranked": {
    "at": "2026-12-21T14:39:56+00:00",
    "rescored": [
