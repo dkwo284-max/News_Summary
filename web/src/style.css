@@ -1905,3 +1905,23 @@ small { font-size: max(12px, 80%); }
 .nzs-more { display: inline-flex; align-items: center; text-decoration: none; }
 .nzs-note { margin: 10px 0 0; font-size: max(12px, .75rem); color: var(--muted); }
 .nzs-stale { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-text); font-size: .85rem; }
+
+/* 한국 탭 '📈 한국 주식' 칩 (krstocks.ts · 자료는 data/kr-etf.json) — NZ 주식 칩(nzs-*) 모양을 그대로 쓰고 세금 표시만 추가 */
+.krs-warn { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--warn-bg); color: var(--warn-text); font-size: .85rem; line-height: 1.45; }
+.krs-tax { margin-top: 12px; }
+.krs-taxrow { display: grid; grid-template-columns: 1.6em minmax(0, 1fr) auto; align-items: center; gap: 2px 8px; padding: 7px 0; border-top: 1px solid var(--line); }
+.krs-taxrow:first-child { border-top: 0; }
+.krs-ic { text-align: center; }
+.krs-tt { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.krs-tt b { font-size: .9rem; font-weight: 600; }
+.krs-tt small { font-size: max(12px, .75rem); color: var(--muted); }
+.krs-tv { font-weight: 700; white-space: nowrap; }
+.krs-tv.ok { color: var(--hz-up); }
+.krs .nzs-nm b a { color: inherit; text-decoration: none; }
+.krs .nzs-nm b a:hover { text-decoration: underline; }
+.krs-tx { display: inline-block; font-size: max(12px, .7rem); line-height: 1.5; padding: 0 6px; border-radius: 6px; margin-inline-end: 4px; font-weight: 600; }
+.krs-tx0, .krs-tx1 { background: var(--accent-soft); color: var(--text); }
+.krs-tx2 { background: var(--line); color: var(--text); }
+.krs-tx3 { background: var(--warn-bg); color: var(--warn-text); }
+.krs .nzs-nm small.krs-detail { -webkit-line-clamp: unset; line-clamp: unset; display: block; opacity: .9; }
+.krs-src a { color: inherit; }

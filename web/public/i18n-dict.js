@@ -2677,6 +2677,9 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 });
 window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "📈 NZ 주식": "📈 NZ stocks",
+"📈 한국 주식": "📈 Korean stocks",
+"한국 주식 자료를 불러오는 중…": "Loading Korean stock data…",
+"한국 주식 자료를 불러오지 못했어요.": "Couldn't load Korean stock data.",
 "NZ 주식 자료를 불러오는 중…": "Loading NZ stock data…",
 "NZ 주식 자료를 불러오지 못했어요. ": "Couldn't load NZ stock data. ",
 "마켓 레이더 NZ 탭에서 보기 ›": "Open Market Radar's NZ tab ›"

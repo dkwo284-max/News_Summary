@@ -36,19 +36,20 @@ const TABS: TabDef[] = [
   { id: "kr", icon: "🇰🇷", label: "한국", sections: ["kr_society", "kr_economy", "kr_realestate", "kr_entertainment", "kr_politics"] },
   { id: "trend", icon: "🔥", label: "트렌드", sections: [] },
 ];
-const KR_CHIPS: { key: SectionKey | "all"; label: string }[] = [
+const KR_CHIPS: { key: SectionKey | "all" | "krstocks"; label: string }[] = [
   { key: "all", label: "전체" },
   { key: "kr_society", label: "사회" },
   { key: "kr_economy", label: "경제" },
   { key: "kr_realestate", label: "부동산" },
   { key: "kr_entertainment", label: "연예" },
   { key: "kr_politics", label: "정치" },
+  { key: "krstocks", label: "📈 한국 주식" },
 ];
 
 // ── 상태 ──────────────────────────────────────────────────
 const settings: Settings = loadSettings();
 let brief: Brief | null = null;
-type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy" | "stocks";
+type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy" | "stocks" | "krstocks";
 type Chip = { key: ChipKey; label: string };
 const NZ_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -445,7 +446,7 @@ function sectionBlock(key: SectionKey, showHeading: boolean): HTMLElement | null
 function renderChips(tabId: string): HTMLElement | null {
   let chips: Chip[];
   if (tabId === "kr") {
-    chips = KR_CHIPS.filter((c) => (c.key !== "kr_politics" || settings.showPolitics) && (c.key === "all" || !!brief?.sections[c.key])); // 예전 브리핑엔 부동산 칸 없음
+    chips = KR_CHIPS.filter((c) => (c.key !== "kr_politics" || settings.showPolitics) && (c.key === "all" || c.key === "krstocks" || !!brief?.sections[c.key as SectionKey])); // 예전 브리핑엔 부동산 칸 없음
   } else if (tabId === "akl") {
     if (!brief?.sections.akl_life) return null; // 예전 브리핑(오클랜드 단일 섹션)
     chips = AKL_CHIPS;
@@ -689,6 +690,16 @@ function renderMain(): void {
         const d = await m.loadNzStocks();
         if (slot.isConnected) slot.replaceChildren(d ? m.nzStocksView(h, d) : h("p", { class: "muted" }, "NZ 주식 자료를 불러오지 못했어요. ",
           h("a", { href: m.NZ_APP }, "마켓 레이더 NZ 탭에서 보기 ›")));
+      });
+      return;
+    }
+    if (tab.id === "kr" && sel === "krstocks") {
+      // 한국 주식: 국내 상장 비과세 ETF (커버드콜 분배율·수익률, 매매차익 비과세 국내주식형) — kr-etf.json, 손으로 확인해 갱신
+      const slot = h("div", {}, h("p", { class: "muted" }, "한국 주식 자료를 불러오는 중…"));
+      main.append(slot);
+      void import("./krstocks").then(async (m) => {
+        const d = await m.loadKrEtf();
+        if (slot.isConnected) slot.replaceChildren(d ? m.krEtfView(h, d) : h("p", { class: "muted" }, "한국 주식 자료를 불러오지 못했어요."));
       });
       return;
     }
@@ -1079,7 +1090,7 @@ const GUIDES: Partial<Record<SectionKey, Guide>> = {
 };
 
 function topicGuide(sel: ChipKey): HTMLElement | null {
-  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" || sel === "buy" || sel === "stocks" ? undefined : GUIDES[sel];
+  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" || sel === "buy" || sel === "stocks" || sel === "krstocks" ? undefined : GUIDES[sel];
   if (!g) return null;
   const empty = !(brief?.sections[sel as SectionKey]?.items.length);
   return h("details", { class: "guide", ...(empty ? { open: "" } : {}) },
