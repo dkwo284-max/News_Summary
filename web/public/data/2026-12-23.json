@@ -1,0 +1,2624 @@
+{
+ "date": "2026-12-23",
+ "generated_at": "2026-12-23T03:21:29+13:00",
+ "timezone": "Pacific/Auckland",
+ "sections": {
+  "kr_society": {
+   "label": "사회",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "a1d390411b5d",
+     "title_ko": "[속보] 서울대 학생총회 개의…조희대 탄핵소추 규탄 논의",
+     "summary_ko": [
+      "尹 퇴진 요구 이후 2년 만에 학생총회 1642명 모여 개의 정족수 충족 고려대·연세대 등 4곳은 이미 규탄 결의윤석열 전 대통령의 비상계엄…"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/society/12240707"
+      },
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222181500004"
+      }
+     ],
+     "original_title": "[속보] 서울대 학생총회 개의…조희대 탄핵소추 규탄 논의",
+     "published_at": "2026-12-22T12:55+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "1db38909699f",
+     "title_ko": "고려대 차기 총장에 유병현 법학전문대학원 교수",
+     "summary_ko": [
+      "고려대 차기 총장에 유병현(62) 법학전문대학원 교수가 선임됐다."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222180900004"
+      },
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/national/education/2026/12/22/U2YSXZCGW5BRJGY5NQNBALPI4E/"
+      }
+     ],
+     "original_title": "고려대 차기 총장에 유병현 법학전문대학원 교수",
+     "published_at": "2026-12-22T11:44+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "6c1dfd442685",
+     "title_ko": "“산업 혁신상, 박민우 현대차그룹 사장”…‘2026 자동차인’ 4명은",
+     "summary_ko": [
+      "현대자동차그룹의 소프트웨어 중심 자동차(SDV) 전환을 이끈 박민우 사장과 국내 자동차 산업의 통상 현안 대응에 앞장선 정대진 한국자동차모빌리…"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/business/12239999"
+      },
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222149400003"
+      }
+     ],
+     "original_title": "“산업 혁신상, 박민우 현대차그룹 사장”…‘2026 자동차인’ 4명은",
+     "published_at": "2026-12-22T10:00+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "d824e0884190",
+     "title_ko": "단국대생 1669명 모였지만 정족수 미달…자정까지 총회 개회 대기",
+     "summary_ko": [
+      "단국대생 1669명 모였지만 정족수 미달…자정까지 총회 개회 대기"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/national/national_general/2026/12/22/VJJCDJKNH5GEXFQL6YDRDFP42A/"
+      }
+     ],
+     "original_title": "단국대생 1669명 모였지만 정족수 미달…자정까지 총회 개회 대기",
+     "published_at": "2026-12-22T13:37+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "ff7ab6ca6add",
+     "title_ko": "[부고] 권석윤(한국생명공학연구원장)씨 모친상",
+     "summary_ko": [
+      "▲ 이순희씨 별세, 권석윤(한국생명공학연구원장)씨 모친상 = 22일, 충남 당진시 쉴낙원 당진장례식장 VIP 1호실, 발인 24일 오전 7시."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222182000063"
+      }
+     ],
+     "original_title": "[부고] 권석윤(한국생명공학연구원장)씨 모친상",
+     "published_at": "2026-12-22T13:11+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_economy": {
+   "label": "경제",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "827e9c6b4c87",
+     "title_ko": "에잇퍼센트, AI 플랫폼 운영으로 3개월 연속 흑자… RWA 신사업 확대",
+     "summary_ko": [
+      "핀테크(FinTech·금융과 기술의 합성어) 기업 에잇퍼센트가 인공지능(AI)을 활용해 3개월 연속 영업이익 흑자를 기록했다.",
+      "실물연계자산(RWA·Real World Assets) 사업도 해외로 확대할 계획이다.",
+      "에잇퍼센트는 2024년 하반기부터 AI를 플랫폼 운영에 도입했고, 그 결과 자체 채널 대출 취급액은 전년 대비 55% 증가했다."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/stock-finance/2026/12/22/MI2DOOJRMMYDMMDBMI2WKZLFMQ/"
+      },
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222155600002"
+      }
+     ],
+     "original_title": "에잇퍼센트, AI 플랫폼 운영으로 3개월 연속 흑자… RWA 신사업 확대",
+     "published_at": "2026-12-22T08:42+00:00",
+     "tone": "positive"
+    },
+    {
+     "id": "469e5ee3229c",
+     "title_ko": "KB국민은행, 직원 업무상 배임 혐의 36억원 금융사고",
+     "summary_ko": [
+      "KB국민은행은 직원의 업무상 배임으로 36억원 규모의 금융사고가 발생했다고 22일 공시했다.",
+      "2024년 7월부터 올해 10월까지 발생한 금융사고로, 사고 금액은 35억9842만원이다.",
+      "실제 손실액은 아직 확정되지 않았으며 관련 담보금액은 34억1600만원 규모다."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/stock-finance/2026/12/22/GYYDIYTCGVQTEMDDGVSTKMJZGU/"
+      },
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222149200002"
+      }
+     ],
+     "original_title": "KB국민은행, 직원 업무상 배임 혐의 36억원 금융사고",
+     "published_at": "2026-12-22T08:23+00:00",
+     "tone": "negative"
+    },
+    {
+     "id": "605d5742a270",
+     "title_ko": "공정위, 다우·CJ컨소시엄의 중앙일보 인수 승인",
+     "summary_ko": [
+      "다우·CJ컨소시엄의 중앙일보 경영권 인수가 공정거래위원회의 기업결합 심사를 통과했다."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222147200002"
+      },
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/economy/economy_general/2026/12/22/2A6NNK5FJVHOVKI5SEOLGD4TVI/"
+      }
+     ],
+     "original_title": "공정위, 다우·CJ컨소시엄의 중앙일보 인수 승인",
+     "published_at": "2026-12-22T07:21+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "98570fa215a1",
+     "title_ko": "美, 한국 등 동맹국에 방산 기술이전 문턱 낮춘다…내년 2월 시행",
+     "summary_ko": [
+      "美 국무부, 국제무기거래규정 개정 사전 승인 면제 대상 부품까지 확대 한화 필리조선소도 수혜 기대미국이 한국을 비롯한 주요 동맹국에 대한 방산…",
+      "미국산 부품이.."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/business/12240747"
+      }
+     ],
+     "original_title": "美, 한국 등 동맹국에 방산 기술이전 문턱 낮춘다…내년 2월 시행",
+     "published_at": "2026-12-22T13:02+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_entertainment": {
+   "label": "연예",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "49b37bc761f6",
+     "title_ko": "이승환, \"이혼이나 당하고\" 글 올린 윤서인 상대 손배소 패소",
+     "summary_ko": [
+      "가수 이승환이 자신의 사생활을 비하하는 글을 온라인에 올린 만화가 윤서인 씨를 상대로 제기한 손해배상 소송 1..."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222120700004"
+      },
+      {
+       "name": "경향신문",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5hVXhVWTNjSUo2RUdTWHpwYWRfNS0tNkxiTkRtVmhFNlltV0swbXhFMTNHSWRlX2NMQlQwcHBQenZPRHFLenJOTmZORnQ1WWNxSDNzZ0FyOF9BUdIBX0FVX3lxTE1GZXdrMW5uQjdzUjBoQmhXOXA5RTZYdjhORU5rZUJBZVh2emJDUFZmZWJTNEFxSTlNZFI0S2REdFU2aDVHNjdPdVNCT0ZiVV9Lc0o5VlM5U19ZNDRMV0Jv?oc=5"
+      }
+     ],
+     "original_title": "이승환, \"이혼이나 당하고\" 글 올린 윤서인 상대 손배소 패소",
+     "published_at": "2026-12-22T06:02+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "b3c10ca11111",
+     "title_ko": "에일리·최시훈, 2년 만에 파경…\"이혼 절차 마무리\"",
+     "summary_ko": [
+      "가수 에일리와 배우 출신 사업가 최시훈이 부부가 된 지 2년여 만에 파경을 맞았다."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222036100005"
+      },
+      {
+       "name": "경향신문",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KbkNTSlYySzJFUG9PVHNKUDdJVlhudWxHQW5wUEg1S3RkOW10UGJlMU0wbHRIeFJfNU55bFc0TG9uNzRQdFpRWEpsNDY4bFdValNKZXFZeW1KZ9IBX0FVX3lxTE1HZXNQZVE1a0VmczdPSTU5SUJFQ3BLcVhoei1FNElqZE14aG1CWnY5THhEZ3BqdG9FT0xlaHlrbVZKYUVmYmxld1VLbFVldG1Hd0IzZkQtcTllQ0RfNFJv?oc=5"
+      }
+     ],
+     "original_title": "에일리·최시훈, 2년 만에 파경…\"이혼 절차 마무리\"",
+     "published_at": "2026-12-22T02:29+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "673f52a8671d",
+     "title_ko": "아이들 미연, ‘크리스마스 여신’으로 변신..눈사람 머리도 찰떡이네",
+     "summary_ko": [
+      "아이들 미연이 크리스마스 분위기를 자아냈다.",
+      "22일 미연은 자신의 소셜 미디어에 “크리스마스 머리 추천, 이유: 행복해집미다”라는 글과 함께 여러 장의 사진을 게재했다.",
+      "사진 속 미연은 화이트 미니 원피스를 입고 트리 앞에서 포즈를 취하고 있다."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/entertainments/broadcast/2026/12/22/MRTDOZRTMQ2GEYZWGJSDGNRUGY/"
+      }
+     ],
+     "original_title": "아이들 미연, ‘크리스마스 여신’으로 변신..눈사람 머리도 찰떡이네",
+     "published_at": "2026-12-22T13:51+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "420e67b2ee77",
+     "title_ko": "‘23살 나이차 극복’ 박수홍♥김다예, 벌써 결혼 5주년 “시간이 야속해”",
+     "summary_ko": [
+      "박수홍의 아내 김다예가 결혼 5주년을 자축했다.",
+      "김다예는 22일 개인 채널에 “벌써 결혼 5주년.",
+      "6년차 부부”라는 글과 함께 짧은 영상을 게재했다."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "조선일보",
+       "url": "https://www.chosun.com/entertainments/broadcast/2026/12/22/GUYDSNZVMY2GENJUGYYGEOBXGY/"
+      }
+     ],
+     "original_title": "‘23살 나이차 극복’ 박수홍♥김다예, 벌써 결혼 5주년 “시간이 야속해”",
+     "published_at": "2026-12-22T13:43+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_politics": {
+   "label": "정치",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "e6c83b39da5c",
+     "title_ko": "김부겸 “정치 향한 애정어린 비판 많이 들어…겸손한 정치 하겠다”",
+     "summary_ko": [
+      "김부겸 “정치 향한 애정어린 비판 많이 들어…겸손한 정치 하겠다”"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "한겨레",
+       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBWU1YtcEplN3RpY1hpNWpjdW1DTFBQcWR5b1N5MXZFSjl1dkhwcGszOE9lS2ZxSnNvOEhaZ1NUdXhIa2xqSmdwYXZMMHZ1ZV9YcWJPamMtSzdtaFdKX1E3Y2phN3NDVDlNX0VPQ0hqVlVLd1NP?oc=5"
+      },
+      {
+       "name": "머니투데이",
+       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9nYWNfek5EYmxaR0ZjbE1zQjNRWnNCLUR5VDZwRWRfam5iRzRMbGFMdUpqSldCN1pBQUp4cmNaY2tZYnk0NjhCS1ZWNWxBZmYwZ2NlZjBydHd5b3NpV01aQTYtNUk4VDhVTVlTd9IBckFVX3lxTE1fZDNka2hlZ3l1eG5pb2JaQmxhOURvcWhFNVBpRkRoV0hSbm5va2dTV0Y1MzlkSUFNVzVZN0cyVm5ybzYxVDk0ZHpHZnowcktPN0VIMmNOOG9TUlpueHFwbXNqSjFFamhJcnI0SGRULWlwUQ?oc=5"
+      }
+     ],
+     "original_title": "김부겸 “정치 향한 애정어린 비판 많이 들어…겸손한 정치 하겠다”",
+     "published_at": "2026-12-22T08:20+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "284aafc18247",
+     "title_ko": "‘피습 자작극’ 정이한에 징역 3년 구형…“영구히 정치 떠나겠다”",
+     "summary_ko": [
+      "‘피습 자작극’ 정이한에 징역 3년 구형…“영구히 정치 떠나겠다”"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "주간조선",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA0S1JrUEp3VU1xZ1dxOHVhN0lCeHdNOFBROGlFcnB4UVF0Rng1OEZaQmVDMHdfcFBxazNubjhTNExjRGRrSlpCNWpoZ0JhTDhOVmxVdkFYTmNSeC1DcWJOclJTREEyM3g4RXJr?oc=5"
+      }
+     ],
+     "original_title": "‘피습 자작극’ 정이한에 징역 3년 구형…“영구히 정치 떠나겠다”",
+     "published_at": "2026-12-22T13:45+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "99dc93b31c95",
+     "title_ko": "오세훈 \"총·대선 승리 이어가게 투쟁동력 꺼뜨리지 말아야\"(종합)",
+     "summary_ko": [
+      "오세훈 서울시장은 22일 국민의힘 전직 국회의원 110명이 보수 분열을 경계하며 대통합을 촉구한 성명을..."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222160751001"
+      }
+     ],
+     "original_title": "오세훈 \"총·대선 승리 이어가게 투쟁동력 꺼뜨리지 말아야\"(종합)",
+     "published_at": "2026-12-22T13:22+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "585f86ceb6e2",
+     "title_ko": "李 대통령 \"거시경제 성과, 중소기업·일자리·임금으로 선순환돼야\"",
+     "summary_ko": [
+      "李 대통령 \"거시경제 성과, 중소기업·일자리·임금으로 선순환돼야\""
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "뉴스데일리",
+       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9XUHRGQThidWxLVWVlSlhTUzRMd0dvZkZEY25hWlR3Z2hBN1RoM19ZdlAxVmIxc1k4NXpSZTM1VkNpUDN5dVN6SnlVOVpJTEFKSUMyaHBjV0ZTRmlwVzdHQWZVY25GTldFelA0?oc=5"
+      }
+     ],
+     "original_title": "李 대통령 \"거시경제 성과, 중소기업·일자리·임금으로 선순환돼야\"",
+     "published_at": "2026-12-22T12:37+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "a91506c11eac",
+     "title_ko": "국회의원에게 직접 물었다 ‘후원하고 싶은 의원 1위는?’",
+     "summary_ko": [
+      "국회의원에게 직접 물었다 ‘후원하고 싶은 의원 1위는?’"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "시사IN",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9xMjlGeWFYN1kySHFZQndLaGU3OHF4b3FNSUZZc2RPVVJ4c2lidkZGT2UxQWVKWXZzX3FNZkp4b0xyclhpUFp3YlpwWVExbVhjbnEtOUh4ZzU3eVJrWF9CTVpiVE5LekpEU0E?oc=5"
+      }
+     ],
+     "original_title": "국회의원에게 직접 물었다 ‘후원하고 싶은 의원 1위는?’",
+     "published_at": "2026-12-22T11:29+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_realestate": {
+   "label": "부동산",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "6ca5396612e9",
+     "title_ko": "[부동산 프리즘] 공적주택 119만가구 공급…중산층까지 임대 문턱 낮추고 전월세 부담 완화",
+     "summary_ko": [
+      "[부동산 프리즘] 공적주택 119만가구 공급…중산층까지 임대 문턱 낮추고 전월세 부담 완화"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "https://www.moneystorm.kr/",
+       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBFcXdKMHVCaHkzeEhoNjR5dy1Bd3dneHUxSm5HSXNPeHBnUFh6ZFlMUXZuQkdpc1VyMmt6djBwNU95MnJWdEh5R2VFMml3SWpwLVFDWG1PTUIyWm9tU3FLbGZkSHpZczZUc2c?oc=5"
+      },
+      {
+       "name": "글로벌경제신문",
+       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5maWJzUDAwbVhZTy1zdVZsdnlwRjJkekJmSFRvWTk1MlJyMHRpZzluN2hGbGFVVmxVUmRHczV4akhPYkRZZkFCN3c2MVlwNFBrNXFnbWtJd2o5UmU4dUZxMGVFNVJtVFc4WlJYUtIBcEFVX3lxTE1HUDNDNG01NUJTa24xbTZBU3hoTk96Q2xZNlNlbkg5MXZsQl9JMkRBTkhSaTdxbmZPQUoxTWx5ZjgzVUdzOUkyY203VTU3N2NPQkludG8zeGhPdV83aWJDVFVTVFlJbGdYRVN3aDhRZjU?oc=5"
+      }
+     ],
+     "original_title": "[부동산 프리즘] 공적주택 119만가구 공급…중산층까지 임대 문턱 낮추고 전월세 부담 완화",
+     "published_at": "2026-12-22T06:41+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "4e7fe27d5940",
+     "title_ko": "수도권 주택 소유자 절반 “내년 집값 오른다”",
+     "summary_ko": [
+      "수도권 주택 소유자 절반 “내년 집값 오른다”"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "대한경제",
+       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE95c25Ra0FETVF2MHNEOXk5dHgwTEVmNnZqcVRUeGVsTGVTTU9SdS1PMnd6OEo3bWtkN05lQTVicHRFaHk2SkJTVVdjZHdEcWJNbmFVYjVaVnZ6ZVFRd3V3OWNJcllYQUo4Nk02cFM1UnNUcVE?oc=5"
+      },
+      {
+       "name": "뉴스핌",
+       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBPMVRYYktjMlpaV0FOR21kbTRwQVlSNS1LMUVTVVRZWWZZQnZxVmlNNFVGVUlabjRTLVFvdmtOX0Z0UGRjckd0aVAzNGVSd1RCX0M2NGZwZTEwWVJq?oc=5"
+      }
+     ],
+     "original_title": "수도권 주택 소유자 절반 “내년 집값 오른다”",
+     "published_at": "2026-12-22T05:29+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "fd708848b8f3",
+     "title_ko": "국토부, 외국인 부동산 위법 의심 행위 543건 적발...관계기관 통보",
+     "summary_ko": [
+      "국토부, 외국인 부동산 위법 의심 행위 543건 적발...관계기관 통보"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "도농라이프타임즈",
+       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5YVEpqeGdOY1N6UnJNMEEtUDV3QVZITUk0dTJxVmRlT1dkLU9zZk9uX3k0b2daZTlvMm01R1RnYnFlbDJvR3l4eVZ6cm9raDBTRGY2SmUtLTdzVWRWb2dZLWtESFdGZ3hyYk9Tcg?oc=5"
+      }
+     ],
+     "original_title": "국토부, 외국인 부동산 위법 의심 행위 543건 적발...관계기관 통보",
+     "published_at": "2026-12-22T12:58+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "f8db2d0d048c",
+     "title_ko": "반도체·증시·부동산, 내년 어떻게?…경제부총리에게 듣는다",
+     "summary_ko": [
+      "반도체·증시·부동산, 내년 어떻게?…경제부총리에게 듣는다"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "KBS 뉴스",
+       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9yT2NNdnBUUVB3dEhGSEk5YTZyOWdkME5hSmU5a1Q2Nnd5UmRUTVp2RDZXQ2N4aUtkMWVkTTl1aFQ5MHdSVzQ3WVRGdVVVbjlfemlnemlIejhiQ0FHY0IwMFVIU0VZQQ?oc=5"
+      }
+     ],
+     "original_title": "반도체·증시·부동산, 내년 어떻게?…경제부총리에게 듣는다",
+     "published_at": "2026-12-22T12:36+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_world": {
+   "label": "국제",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "88ca737efc94",
+     "title_ko": "젤렌스키 \"자체 개발 탄도미사일, 러 목표물 타격 첫 성공\"",
+     "summary_ko": [
+      "민경락 특파원 = 우크라이나가 자체 개발한 탄도미사일이 처음으로 실전 타격에 성공했다고 볼로디미르 젤렌스키 우크라이나 대통령이..."
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222176300109"
+      },
+      {
+       "name": "경향신문",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBJOEtJQ292M3o3aGhXRF83VEFRS2lzWTcyWlI2ZDE4S2ZMWWE2dFNlLThLdzh0Y25XZ1U2VjNyNGlsLWtOS0tmbGVvbzBjeXdSeHpVNzBlbWxyUdIBX0FVX3lxTE84RjFidTM2eGVMUjJaT29BVkNnWXBKaFZTWmljT2hfMHFUcXBVRlBVckpwaG1ydTc0THhxMGI5bzdyRFpNanllekdTYTFUMWRsWm92d25VZnlfNjhyU1M4?oc=5"
+      }
+     ],
+     "original_title": "젤렌스키 \"자체 개발 탄도미사일, 러 목표물 타격 첫 성공\"",
+     "published_at": "2026-12-22T11:51+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "ca076bc2b7e1",
+     "title_ko": "세르비아 폭발 사망자 20명으로 늘어…러, 배후설 거듭 부인",
+     "summary_ko": [
+      "김정은 특파원 = 최근 세르비아의 폭발물 제조 공장에서 발생한 대규모 폭발로 인한 사망자가 20명으로 늘어났다고 이비차 다치치..."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261222184900081"
+      }
+     ],
+     "original_title": "세르비아 폭발 사망자 20명으로 늘어…러, 배후설 거듭 부인",
+     "published_at": "2026-12-22T13:58+00:00",
+     "tone": "negative"
+    },
+    {
+     "id": "e8ad210fb027",
+     "title_ko": "트럼프가 끝장낸 ‘아메리칸드림’… 美 이민 72년 만에 ‘마이너스’ [글로벌 인사이트]",
+     "summary_ko": [
+      "트럼프가 끝장낸 ‘아메리칸드림’… 美 이민 72년 만에 ‘마이너스’ [글로벌 인사이트]"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "서울신문",
+       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNcThfb2FScmFjRmJCRkZ5eWJUSnp2anlLTHNYeExaUjQzeWU3S0JYZ1RNWVFwNkJ2M25VYVAtT1V5cVV6NTdnVDlvTWlLVUNhUkJhMUp2T0Y3NHB2TGI5V3R3YVVFbm9SNU5RNWtlWGdtTzBXaDZ1Si1QRkNvZjlhZXdjNUxINm45QVhv?oc=5"
+      }
+     ],
+     "original_title": "트럼프가 끝장낸 ‘아메리칸드림’… 美 이민 72년 만에 ‘마이너스’ [글로벌 인사이트]",
+     "published_at": "2026-12-22T13:07+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "6a67efbcfd5e",
+     "title_ko": "유엔 65년 만에 '임시 사무총장' 체제… 안보리 상임이사국, 차기 총장 합의 무산",
+     "summary_ko": [
+      "유엔 65년 만에 '임시 사무총장' 체제… 안보리 상임이사국, 차기 총장 합의 무산"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "뉴스핌",
+       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE8tYXhtQ1dwZUtsRUs4RHAyTHZUUDhvcU9pOGpJeGx5OG4xZ2g3bElrVE5wUzcydWphajhCNHdKa3J1a0k0R0VRTXpDX2FPMDVZdldaTVI4amdLZ3V5?oc=5"
+      }
+     ],
+     "original_title": "유엔 65년 만에 '임시 사무총장' 체제… 안보리 상임이사국, 차기 총장 합의 무산",
+     "published_at": "2026-12-22T12:26+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "b67865eb48bc",
+     "title_ko": "트럼프, 쿠바 정권도 무너뜨리려 하나",
+     "summary_ko": [
+      "트럼프, 쿠바 정권도 무너뜨리려 하나"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "경향신문",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBoZnlYTzZBV2Z0WGRzMVJuX05hai0xQzFvcW9WREpqd3pBTGIxcUpQbHMwVzUwWVJzYmJnNjhxR3VTamhaSlN2ZE1JdVNzSHdTbnlHY2tvVjhZQQ?oc=5"
+      }
+     ],
+     "original_title": "트럼프, 쿠바 정권도 무너뜨리려 하나",
+     "published_at": "2026-12-22T11:28+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "cfd5903949fd",
+     "title_ko": "트럼프와 첫 정상회담 앞두고…아이젠코트-네타냐후 ‘이란 공습’ 진실 공방",
+     "summary_ko": [
+      "트럼프와 첫 정상회담 앞두고…아이젠코트-네타냐후 ‘이란 공습’ 진실 공방"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "동아일보",
+       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5JUmpqVnhJU3Z5QmNTT1N6WV9udGphWEN4dVVrQzlsVjJlaHNLRjd2cmJLalduWU5rclM2Ul9sT09kQ2xoSkl4NWZEdzNMNWdZbTQyV0JwLTA4RktIbXZnR3hydEZDajllcEhpM0dHYzdyOFE?oc=5"
+      }
+     ],
+     "original_title": "트럼프와 첫 정상회담 앞두고…아이젠코트-네타냐후 ‘이란 공습’ 진실 공방",
+     "published_at": "2026-12-22T11:08+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "792930adf0e8",
+     "title_ko": "미 차기 법사위원장, 트럼프에 \"소유 리조트의 G20 주최 영수증 모두 내놔야\"",
+     "summary_ko": [
+      "미 차기 법사위원장, 트럼프에 \"소유 리조트의 G20 주최 영수증 모두 내놔야\""
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "뉴시스",
+       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8tR3JZQlNLSG5kZGZKZnVDcjY5YmJ2bWk3U1pqX0dLeVg3M3F0ZUxjNHJCOTA0ZmE2cURuV3d4OXRpVXl1UlhDOWRadXlCMmVjdzBqU1FSMElpaGVTTkYwdGxpYmbSAXhBVV95cUxPaWllMFRlUHprNDBuNG1rbUZKVG1SX2dtX0liMDRUbm90TmRJbzhsdFF1bHF1QjBBTEsyUnMwajZLZUtwcXZJMjRmVnA2UUlRbGFZTUxfZ2xDWUo0TFE0N1NpTU9IdTRpSkFaQ3BObThRTFhsNndmQk4?oc=5"
+      }
+     ],
+     "original_title": "미 차기 법사위원장, 트럼프에 \"소유 리조트의 G20 주최 영수증 모두 내놔야\"",
+     "published_at": "2026-12-22T10:49+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "kr_tech": {
+   "label": "기술·과학",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "57bfecdd22b5",
+     "title_ko": "집안 서랍 뒤지는 여고생들…10년 전 아이폰이 뜨는 이유",
+     "summary_ko": [
+      "집안 서랍 뒤지는 여고생들…10년 전 아이폰이 뜨는 이유"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "한국경제",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB4UndyREN0QzNDc1Vrc2ZPY1o3R3JVcUw3ZGNPc1ljWXNVUGE1bFlLRFZocDdMWUp4UHhlTFdfY1ZTRW15a2F4MWRUN2FlRVRYbGxEU0o2VzliZw?oc=5"
+      }
+     ],
+     "original_title": "집안 서랍 뒤지는 여고생들…10년 전 아이폰이 뜨는 이유",
+     "published_at": "2026-12-22T13:25+00:00",
+     "tone": "neutral"
+    },
+    {
+     "id": "609c7c9fed59",
+     "title_ko": "[단독] 베트남 \"닌투언 2호기, 韓이 적합\" 50조 원전 수주 '9부 능선' 넘었다",
+     "summary_ko": [
+      "[단독] 베트남 \"닌투언 2호기, 韓이 적합\" 50조 원전 수주 '9부 능선' 넘었다"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "파이낸셜뉴스",
+       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1EZVdRbEdvT3JyZVM5VHZYUkJ0REdBZTA1WXRwZm93R3UtQ3R6RFhVT3A4UU9GZ00zRHVhT1RxbTFSeTVybVV0RG9YSTU4RmhPSUJROWdwSnZTQQ?oc=5"
+      }
+     ],
+     "original_title": "[단독] 베트남 \"닌투언 2호기, 韓이 적합\" 50조 원전 수주 '9부 능선' 넘었다",
+     "published_at": "2026-12-22T09:20+00:00",
+     "tone": "neutral"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "nz_society": {
+   "label": "사회",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "e85903dc1509",
+     "title_ko": "Live: Insurer FMG takes portal offline, NZ’s largest private radiology provider breached",
+     "summary_ko": [
+      "Christopher Luxon is reassuring Kiwis about the caretaker government’s cyberatt…"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361073890/live-metlifecare-confirm-data-breach-latest-round-cyberattacks"
+      }
+     ],
+     "original_title": "Live: Insurer FMG takes portal offline, NZ’s largest private radiology provider breached",
+     "published_at": "2026-12-22T06:36+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      3,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Live: Insurer FMG takes portal offline, NZ’s largest private radiology provider breached",
+     "summary_en": [
+      "Christopher Luxon is reassuring Kiwis about the caretaker government’s cyberattack preparedness: \"We've got this, we've got it well-managed, we've got it gripped up“"
+     ]
+    },
+    {
+     "id": "b11ad48e596e",
+     "title_ko": "Luxon says NZ has cyber threat 'gripped up' amid global attacks",
+     "summary_ko": [
+      "Luxon announced the result following a caucus meeting in Wellington today, sayi…"
+     ],
+     "tags": [],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/political/3313723/luxon-says-nz-has-cyber-threat-gripped-up-amid-global-attacks"
+      },
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/22/cyber-staffs-leave-cancelled-as-luxon-says-attack-risk-well-managed/"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNZkxYTl9UcUF0RlRsRmtvMm1pcTAtR19qZnN4ZzJ3LXktLVpqRTExQVNjS1N3ekw0QWEyR2U0VzFQSlFaZUJDWTVZaHA2VHdxUzNQN3lNYjNHX3Uwa0FLM0FfWk5wNXNUaV9RLXNwOFFYRnJWdXhPNEV3aGZScHpmdUJfREF5ZXRRSlZ3?oc=5"
+      },
+      {
+       "name": "https://awaaz.co.nz/",
+       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZFhpc2pndVNkdExtell0Yi1CVEtxVS1JUzdUU080azc1ZHd5Yk1uWFF6by11V3JlYjZoSHpTTzZIT0tsNFhjWVNLNE41YVNXQ0x4b2d5MjdVbVdUVlBENGN6Tld0c3R3cC12dXI3QUYzU3hIWDVVY3l0NkJDVzFPeG5NVEtYbmlLd1dyd1BjUFVKeGRQYjd3aG9mYjM?oc=5"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQa0xacWpNR3gtT1U1MjhfMU1zOE5DMGVtczNBZkZGRmxwQTk5X09QVl9aanltSWFfdEJBU1RFTjdJRFlIT0tBRFB3MC1nVVd2X0Zqd2c4UENrUlc5cE5rekJfZ2ZleG1landRcGlTYlU2RndGRkEybzd5NHhCX1kzd3RmS1JVM2JYaWpITy1lelVPaW1yNDd1SW1IRnVrRzlvRWVfVUR0cUFKbmxWSUE2UQ?oc=5"
+      }
+     ],
+     "original_title": "Luxon says NZ has cyber threat 'gripped up' amid global attacks",
+     "published_at": "2026-12-22T06:15+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "radar": 2,
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Luxon says NZ has cyber threat 'gripped up' amid global attacks",
+     "summary_en": [
+      "Luxon announced the result following a caucus meeting in Wellington today, saying Mitchell was \"highly regarded across Parliament\" and would make a \"fantastic deputy lea…"
+     ]
+    },
+    {
+     "id": "af0fa3597f17",
+     "title_ko": "Fire and Emergency braced for wildfire risk of El Niño summer",
+     "summary_ko": [
+      "This summer has already seen uncontrolled blazes creating havoc across the coun…"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/emergencies_national/3314407/fire-and-emergency-braced-for-wildfire-risk-of-el-nino-summer"
+      }
+     ],
+     "original_title": "Fire and Emergency braced for wildfire risk of El Niño summer",
+     "published_at": "2026-12-22T04:38+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Fire and Emergency braced for wildfire risk of El Niño summer",
+     "summary_en": [
+      "This summer has already seen uncontrolled blazes creating havoc across the country."
+     ]
+    },
+    {
+     "id": "73d4d227cce3",
+     "title_ko": "'Outright dangerous': Dirt bike deaths prompt plea to parents before Christmas",
+     "summary_ko": [
+      "'Outright dangerous': Dirt bike deaths prompt plea to parents before Christmas"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMmxvS2NBMXBKNFA4RHQtb1ItVXRvMU5CaVR6T2xzVTV1MDRUazZXSklmZUlKVTZsWUNmcFJsT20zNWN2ZUpfOHlEcFpyY0dQSVk4UkN1bUxweXhITGxya0l6Sm4xVzQzYmdkTm0wRHFCc1JqbmMta0QyZnM3cVdzaWdCdnlFbE9TaFZJRlRWcFkyY0lKN3lXSDgtODh1aDlqZ1VMci1RVFlxLTQ?oc=5"
+      }
+     ],
+     "original_title": "'Outright dangerous': Dirt bike deaths prompt plea to parents before Christmas",
+     "published_at": "2026-12-22T02:19+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "'Outright dangerous': Dirt bike deaths prompt plea to parents before Christmas"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "nz_education": {
+   "label": "교육",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "626520f4ffcb",
+     "title_ko": "NCEA marking runs behind as systems shut down over cybersecurity flaw",
+     "summary_ko": [
+      "Marking is running a couple of days behind, and caretaker education minister Er…"
+     ],
+     "tags": [
+      "교육"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/22/ncea-marking-runs-behind-as-systems-shut-down-over-cybersecurity-flaw/"
+      }
+     ],
+     "original_title": "NCEA marking runs behind as systems shut down over cybersecurity flaw",
+     "published_at": "2026-12-22T11:02+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "NCEA marking runs behind as systems shut down over cybersecurity flaw",
+     "summary_en": [
+      "Marking is running a couple of days behind, and caretaker education minister Erica Stanford says protecting student data had to come first."
+     ]
+    },
+    {
+     "id": "d1fa177eb7e2",
+     "title_ko": "WATCH: NZQA confident NCEA results to be released as planned next month",
+     "summary_ko": [
+      "WATCH: NZQA confident NCEA results to be released as planned next month"
+     ],
+     "tags": [
+      "교육"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOMGpDZFhuSnBldTBVTUt3LTBpRGowalRnRkJnTm4zNmFpejVnWVdxNWdDNV8wQjZNMHlSOGRieTNyWmZKNV9DQVpOb2U0cjc1ZUJmVlB4dXNMTmdkQjM3ZVdzekNIRUhoazVoUDBFS3Y4QlFqU2tRMEwta1dNbjhObENHRnU2M05vQVVnQVA2a29YUklZeklFXzZLa011T3hXM2c?oc=5"
+      }
+     ],
+     "original_title": "WATCH: NZQA confident NCEA results to be released as planned next month",
+     "published_at": "2026-12-22T06:20+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "WATCH: NZQA confident NCEA results to be released as planned next month"
+    },
+    {
+     "id": "4783c688d181",
+     "title_ko": "Year 8 reading falls as officials rate 2030 education goal 'at risk'",
+     "summary_ko": [
+      "Year 8 reading falls as officials rate 2030 education goal 'at risk'"
+     ],
+     "tags": [
+      "교육"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPRkhRWnB6ZzlFckdSR2RwOTdkSTNaUzY0NkYyWmxZYUtUNVNXbS13VldWNnJlckM1TFVraWhqWEJ0Z0w3aGQtUnBCNklDUU9tcG4xbzVramZOWG13dVVhTDUtSndQQ3p4em92S2ctd2EtNXh0OFFCUlpFT2VIX1lnQXpzT1dVOUsxS0QtVENfMHpkbHRDM2l0a2tqNmRDOUxnb0Z1Zk1ETzZidHFTd1Y4MzV3ZUVIMW9rUFExX2Fuakx5QQ?oc=5"
+      }
+     ],
+     "original_title": "Year 8 reading falls as officials rate 2030 education goal 'at risk'",
+     "published_at": "2026-12-22T00:33+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Year 8 reading falls as officials rate 2030 education goal 'at risk'"
+    },
+    {
+     "id": "d4d58ddd9dfe",
+     "title_ko": "The new rules schools face in attendance crackdown next year",
+     "summary_ko": [
+      "The new rules schools face in attendance crackdown next year"
+     ],
+     "tags": [
+      "교육"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQaE1WQlRObVpzTTVZNEdfZmdaZ3M5R2dZNVByc3V4NUY3Rmx0VUJ4Mmx0Tkdmd2Y0N1VJUGp0QmgzQ1U1cjI2VWVmakVZbjl6Ykw5MVpXRHVmZmJwM3dNR2FNbnNmQUYzTmtIeDE4bnhvbkVueDNtMFFhYjlIOUQtakw1QUVtaDNFbmRnWW1OQVdoUXRDNklCYjRDT1VxS1RNS1FiRFZoLThTSEtka0stS1lBUUs5RFYxeG9IZ1RlR1VpOFZTTkkyOC1FMlVWckNHZ2VqbU9sbk9pejBBSlY1aHdnYzExWWVTR3VzdURB?oc=5"
+      }
+     ],
+     "original_title": "The new rules schools face in attendance crackdown next year",
+     "published_at": "2026-12-20T16:14+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "The new rules schools face in attendance crackdown next year"
+    },
+    {
+     "id": "8e588f8df310",
+     "title_ko": "Waikato dropout brings Australian homeschool programme to NZ",
+     "summary_ko": [
+      "More than 100 Kiwi families have signed up for Euka Future Learning so far."
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQVnhpQU1GYkpOS1FjdVdQYlRzNFB5YXEyUFo5TnUtcGp6clJOdHRUVmVnWnVDSHBUWEV0S3Y1dGxGMmUzSXRxVzZrMU5rc1JHU2FhTDFXRnlqcTBQTEhiLXNlbUp1TktDZ0tmb2hBaUhPd1Btc2lPR0t3c0I1Ymg4ajl4TkRacUVSSkZ3MFltUXF2QnJYNnJTU01rcFhHYzd5VlRmUjlCZjdpOFo1bjlERDlhOXB4ODhYWGpfcjhKUTNYU1pJOW9kYTRYWWJoOFVnYzRPUlRYR2RUc1prN1VOa1JGZ3pPZw?oc=5"
+      }
+     ],
+     "original_title": "Waikato dropout brings Australian homeschool programme to NZ",
+     "published_at": "2026-12-22T08:58+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Waikato dropout brings Australian homeschool programme to NZ",
+     "summary_en": [
+      "More than 100 Kiwi families have signed up for Euka Future Learning so far."
+     ]
+    },
+    {
+     "id": "fc1a06d7b2fb",
+     "title_ko": "The invisible risk stalking NZ’s classrooms",
+     "summary_ko": [
+      "The invisible risk stalking NZ’s classrooms"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNVVJtMzJaSXFuQ1l1cEt1T2U2NTlXQ0tKRG16SFhvNEhpaEpTbjRHYkNQaGZxWDFNM0UwanItSGNIakFTdlZ6bk5mUHpmYmxnRHd2bjdDYjdBanpLWkp3YU5XcnFuSlFXeTVhQUI4OVcyQUk3QURKOW5BazZHMWtxTGtLTjVPNDhOcVE?oc=5"
+      }
+     ],
+     "original_title": "The invisible risk stalking NZ’s classrooms",
+     "published_at": "2026-12-21T15:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "The invisible risk stalking NZ’s classrooms"
+    },
+    {
+     "id": "67fdccc3e46b",
+     "title_ko": "Teacher deregistered after grabbing 10-year-old boy, licking his face",
+     "summary_ko": [
+      "Teacher deregistered after grabbing 10-year-old boy, licking his face"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOeDBxWEVSZVlhSU1rUXVlVkZkQ1R1QU5HSGw0N3RtNDAyRFA0czc2S1BSSjZLb3VKSWl6VkJOSEp2d3JmMzlsTk92NjF4LUViVmZLQXFWc1NBVXBQejVQeFJSZ2VVQ0lLcDJpN18tYWJpRDhDRUI2Wl9GcmttUUJQUG83Mmo4bmJuSWpiaU1lU2RWNG1ra2lNTURSbHFMblk5QnZnWVdyLWNORVpoSGpz?oc=5"
+      }
+     ],
+     "original_title": "Teacher deregistered after grabbing 10-year-old boy, licking his face",
+     "published_at": "2026-12-20T20:58+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Teacher deregistered after grabbing 10-year-old boy, licking his face"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "nz_economy": {
+   "label": "경제",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "6378c020d6e9",
+     "title_ko": "‘Oppressive and abusive’: Dotcoms to pay $150k to drivers after ‘serious mistreatment’",
+     "summary_ko": [
+      "Kim and Elizabeth Dotcom have been ordered to pay $160,733.88 after the Employm…"
+     ],
+     "tags": [
+      "고용"
+     ],
+     "importance": 8,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPREwxdHhqbGRCcE5zRXNNNkZqay1nQWVfRkpGdlhUM1hISXJ3LTZPdWVUMWowTFZ6UzRicWZLY0RVRjdtZ25vM2Q2MWV3SnIwbzhZVFNyVGd3dU5VdGh4ampaUDFUd2hMalh1OTg3MGZhd2RkUTRNSldwTVE3Zmg3QVJxd2ZkY3JrYU1BNTVpYVc4OU15WXNybTFlTjM0Z0stcEhDWlNOb1lZQ2otR1ZZTmZaVWVxWmNMYzlvOG5fZkpKSkxXWWU4ZnBBNHVaNVRVTFB5Z1VmeEZBLXVnRXpMbmUzbkZJU213RDRWX2ZJYm5UX1hwcHB3ZGtDOA?oc=5"
+      },
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361073968/kim-dotcom-and-wife-ordered-pay-more-160000-former-drivers"
+      }
+     ],
+     "original_title": "‘Oppressive and abusive’: Dotcoms to pay $150k to drivers after ‘serious mistreatment’",
+     "published_at": "2026-12-22T05:03+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      3
+     ],
+     "pick": "내 생활과 직결 · 할 일·기한이 있음",
+     "pick_en": "Directly affects you · Something to act on",
+     "title_en": "‘Oppressive and abusive’: Dotcoms to pay $150k to drivers after ‘serious mistreatment’",
+     "summary_en": [
+      "Kim and Elizabeth Dotcom have been ordered to pay $160,733.88 after the Employment Court ruled two household drivers were employees."
+     ]
+    },
+    {
+     "id": "c632241927c3",
+     "title_ko": "Caught up in a data breach? What you need to know about compensation",
+     "summary_ko": [
+      "New Zealanders caught up in cyberattacks could be compensated for emotional dis…"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361072690/kiwis-could-get-compensation-emotional-distress-not-just-stolen-money"
+      }
+     ],
+     "original_title": "Caught up in a data breach? What you need to know about compensation",
+     "published_at": "2026-12-21T21:18+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Caught up in a data breach? What you need to know about compensation",
+     "summary_en": [
+      "New Zealanders caught up in cyberattacks could be compensated for emotional distress, but a leading lawyer warns collective legal action could take years."
+     ]
+    },
+    {
+     "id": "1f4f3f8dbf34",
+     "title_ko": "High Court sends Foodstuffs merger bid back to Com Com",
+     "summary_ko": [
+      "High Court sends Foodstuffs merger bid back to Com Com"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOaDVreGNHRzZxWlVHWUVEcTBPZWRuUm1haXVnLVZlaUxJTTBIZVd1c21ReHRNdUJidXVuTlJDaEpFQzE4alViMW9hVWtzMmNFYXZkYVpiVmF5LVN4M0RtejRRUFNZRVlKMXJIOFZ4MTNLNUoybkdtNlZhdndMSW5nMnc0Ukkwdk9TLVhzZmQ0enNNZmVPLVJzSW5CdnM4YmRkMnVwcnBZZTQwNFI1NVpmQ1Joc0Z1S3dHTUpZVE8wS1RLTENnRlNiVkVaZ1dLcTJDcDAtN1RLZ3FFV3lLeFdsT3pKaGM5bXFUbVFwQVhmWQ?oc=5"
+      }
+     ],
+     "original_title": "High Court sends Foodstuffs merger bid back to Com Com",
+     "published_at": "2026-12-18T02:08+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "High Court sends Foodstuffs merger bid back to Com Com"
+    },
+    {
+     "id": "52483043b98c",
+     "title_ko": "NZ Housing Market Crash: Why Falling Prices Are Killing Our Economy",
+     "summary_ko": [
+      "NZ Housing Market Crash: Why Falling Prices Are Killing Our Economy"
+     ],
+     "tags": [
+      "주거",
+      "생활비"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "rova",
+       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1JSnVpMHV2SFc3ZVZXMm1tcnNzOU0zQUVxOXRwZmJGTkpuOXI4dnlmX0w5WFlMZkowR1VCMGhBTUJCVHA5TW1OM3diWjMtTDQzeWVF?oc=5"
+      }
+     ],
+     "original_title": "NZ Housing Market Crash: Why Falling Prices Are Killing Our Economy",
+     "published_at": "2026-12-22T03:14+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "NZ Housing Market Crash: Why Falling Prices Are Killing Our Economy"
+    },
+    {
+     "id": "24df029e707e",
+     "title_ko": "Homeowners urged not to pressure tradespeople to meet unrealistic timeframes",
+     "summary_ko": [
+      "Labourers scrambling to finish work before Christmas shutdowns are prone to lon…"
+     ],
+     "tags": [
+      "의료",
+      "치안"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/business/3307819/homeowners-urged-not-to-pressure-tradespeople-to-meet-unrealistic-timeframes"
+      }
+     ],
+     "original_title": "Homeowners urged not to pressure tradespeople to meet unrealistic timeframes",
+     "published_at": "2026-12-21T15:41+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Homeowners urged not to pressure tradespeople to meet unrealistic timeframes",
+     "summary_en": [
+      "Labourers scrambling to finish work before Christmas shutdowns are prone to longer work hours, missed breaks and project corner cutting, a health and safety advocacy gro…"
+     ]
+    },
+    {
+     "id": "1ecb7858e196",
+     "title_ko": "Two more major residential projects fast-tracked for Auckland and Wellington",
+     "summary_ko": [
+      "Two more major residential projects fast-tracked for Auckland and Wellington"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQMENSLWtRTDJLNVFucEhTX1BLaS13UEY0eFVhbVBfVEV6VUZ3Z2ZORmJQaFdILW9iR01YVTBIZUhFbmxXUHoyVVFDS0N4UkZsYkVodTdEQTNRMzRkQU5lUEF0Y2FEZ1lURC1WMnVXWTdBRkkyb1hoOFc4VkdKb1RrekNFOXgzYjdBbDlFWXBkRjlBa1k0SjNJWVI4N3lHcDBNcTB1UHZLc1RESURlU1NKMGhDalRCeFI4b0pDa2tPdUw?oc=5"
+      }
+     ],
+     "original_title": "Two more major residential projects fast-tracked for Auckland and Wellington",
+     "published_at": "2026-12-17T07:55+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Two more major residential projects fast-tracked for Auckland and Wellington"
+    },
+    {
+     "id": "7ac3767253e7",
+     "title_ko": "Q3 GDP figures expected to show 'gradual' strengthening of the economy",
+     "summary_ko": [
+      "Q3 GDP figures expected to show 'gradual' strengthening of the economy"
+     ],
+     "tags": [],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxOd2g1aGlZN182SmpxNml5QW5qaGJoOENQb2RQOGl6U1M4OTNCMVNxc3R6LVNzdEJIMVJ0enNReDZEdUxjLWJKWHdhaEtkb1IyNVc2ODFlVjkzWlpqUHA3NGhqeHRPbkNXa1VOTHlnRXZZUUpuazczVnVmTEhTYjNqTVFZYmxCVTZ5V1dQYXgzSTJEazFaSk9Eb0ZHWGpPVU9oN3lYd0xveVFQQXladDR2eG0zelQ5Sm0zY09FdG1VMHd6MzZKcW0ydm03cElHOGVpR3Npa0RNMjY5TzZlelhCMENrR1cwa1RpdXBnLXc0REZJUUxBa0VlV0k3Q3FpTnVBX2tpWg?oc=5"
+      }
+     ],
+     "original_title": "Q3 GDP figures expected to show 'gradual' strengthening of the economy",
+     "published_at": "2026-12-16T19:23+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      1
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Q3 GDP figures expected to show 'gradual' strengthening of the economy"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "nz_politics": {
+   "label": "정치",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "4123905c8197",
+     "title_ko": "ACT leader David Seymour dismisses critics of public service overhaul",
+     "summary_ko": [
+      "ACT campaigned on slashing the number of departments from 43 to 19, with each a…"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/political/3308348/act-leader-david-seymour-dismisses-critics-of-public-service-overhaul"
+      },
+      {
+       "name": "1News",
+       "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOdmZNZnBkTzZoQklubTVxMW5lX0NFdm1VMDQ5SklJSTZHR1JEZW5aZmE3U3JlM240aURCb2h6aWlkRkJYUHhwdEEtYTNYb20wU2xubDllT0R5MVVOTzJTbEZqc2gwVDBfRkZ0ZUE2WnVxN2w4bEw4bE9FTUhiQXFybkdpUGg1eGM5ZG14cWFVOXJsXzJodHpRamd4R2NfR0JZallGX1NB?oc=5"
+      },
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPWlNmODN1NEhpQ1VtMzJVNThFbW9qN3MxV19sdm10TkJPa2c2R09rSjdfanBacC1reV9id2ZUcUpQYkpmZFlmTWVSeHZnOEVJdEhpRmNhcGFnQWVrUGE1NFJtYkFOME1naTdHVzIwWUhDZzJSaTh5RWROdDBWZThrc2NJazJWVVlfTjZCc25iQkM0ZWVObWJ0UmI1cC0tUTRpVTBtVFBzX1c5STB2U3FR?oc=5"
+      }
+     ],
+     "original_title": "ACT leader David Seymour dismisses critics of public service overhaul",
+     "published_at": "2026-12-21T19:28+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "radar": 2,
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "ACT leader David Seymour dismisses critics of public service overhaul",
+     "summary_en": [
+      "ACT campaigned on slashing the number of departments from 43 to 19, with each answering to a single minister."
+     ]
+    },
+    {
+     "id": "e8ca5b7a7042",
+     "title_ko": "New docs raise questions about Treasury's oversight of RNZ",
+     "summary_ko": [
+      "Treasury appears to have missed a string of red flags in RNZ's accounts, despit…"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/business/3311534/new-docs-raise-questions-about-treasury-s-oversight-of-rnz"
+      }
+     ],
+     "original_title": "New docs raise questions about Treasury's oversight of RNZ",
+     "published_at": "2026-12-22T00:56+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "New docs raise questions about Treasury's oversight of RNZ",
+     "summary_en": [
+      "Treasury appears to have missed a string of red flags in RNZ's accounts, despite receiving a year's worth of financial reports in which the numbers didn't add up."
+     ]
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_safety": {
+   "label": "치안",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "3f19aa06ab23",
+     "title_ko": "Driver 6 times over limit caught in South Auckland holiday blitz",
+     "summary_ko": [
+      "Police breath tested nearly 33,000 motorists and found 30 children travelling w…"
+     ],
+     "tags": [
+      "치안"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://www.stuff.co.nz/nz-news/361074003/driver-6-times-over-limit-caught-south-auckland-holiday-blitz"
+      }
+     ],
+     "original_title": "Driver 6 times over limit caught in South Auckland holiday blitz",
+     "published_at": "2026-12-22T07:24+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Driver 6 times over limit caught in South Auckland holiday blitz",
+     "summary_en": [
+      "Police breath tested nearly 33,000 motorists and found 30 children travelling with no car seat during the first six days of Operation Popup."
+     ]
+    },
+    {
+     "id": "208871fe616b",
+     "title_ko": "Pets killed, people seriously injured in Auckland dog attacks",
+     "summary_ko": [
+      "Two dogs have been killed and a person seriously injured in three separate atta…"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/community/3314406/pets-killed-people-seriously-injured-in-auckland-dog-attacks"
+      },
+      {
+       "name": "Indianweekender",
+       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPaE5iUTNDUVN5WXhOeUVrclNiRUF5UEREM1NaN3l3U0VzMXNHamFhdzV5b0ZvRnJpREJ0NHFZbGdsLTV6M3V5OGJKRHBtSUtZMS1kVTVoTVBVdFM4RDRyQU9xUXAxLV9VU0RvNzgwVnBhcTB6UTlXVVc2XzQ3TUdDSGxwcjlhN3NNZ2xlbXJ1SUM5T0RnWHlzYdIBqAFBVV95cUxQUGRmbVJNd09uRU9IdzA2SEo4UnV0eXloZGhncmJINzRMVVRKVzR3YkVfXzl1YUZrREVWYVBWWEQzVVJHRzFiUGNselpnWUlYdzU4N3FfOFpwX2xfZUM4cUxOMm9hS05RQk1FSlM1LVNuOHhzbTdGUFpXcnI0RGpJOUY5eEtYTkNHakJsVjV0bVZoMEZDNWF3RHBSVC0xM00wdFc1a3lsdUk?oc=5"
+      },
+      {
+       "name": "OurAuckland",
+       "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBBSzZ4WlpBVHRBZ3M5YTBsdjZQSXd1VjRsTkVaRVJNS2ZyckdnbEpURmlyVGtjZ1dxd0JZaUVfbl9pMkJvZlZhbmZ2M0djeDBPU3JYd19DMGNYOWJOYmJNUVc1QnplRkJic2RwMXA1TExDU25vTXc4ckhvRQ?oc=5"
+      }
+     ],
+     "original_title": "Pets killed, people seriously injured in Auckland dog attacks",
+     "published_at": "2026-12-22T05:50+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      1,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 새로운 전개",
+     "pick_en": "Directly affects you · New development",
+     "title_en": "Pets killed, people seriously injured in Auckland dog attacks",
+     "summary_en": [
+      "Two dogs have been killed and a person seriously injured in three separate attacks in Auckland, where dog attacks occur daily."
+     ]
+    },
+    {
+     "id": "2ee7d0bc0340",
+     "title_ko": "Missing 14-year-old last seen at Auckland bus station",
+     "summary_ko": [
+      "The 14-year-old had previously not been seen for two days."
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "Stuff",
+       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNOXYzTUFicTdzdmVWSVFrQmFJZFo1YUpCb0V3c3hsS2VZVnhTYzZYenBhV2Y0NlY3bkhzSUZtS1VrRUhnTWF1SFFqcjlFR2FoMFQ0WXdLN1Y4SWhaQi1Gb0FxdzdiTC1OSW1fTUw2cHdoRmhTTFg1MDRqWTdZSDNVQXEyQUJWS180cG5NLXF0VWZJSjJzNG1j?oc=5"
+      },
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/crime-and-justice/3310878/missing-auckland-teen-found-safe"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPUEZhV21nM0JVZmRqcS1SYzhCUnhCbW90VVk4dFExMVBwamQ3LTU2WmpOYVZfSVpvX0xjVjQ4RGhxbkR3R3Q5UklwNktGZkZkWU1LbzZ3R2FSRmpIUW5FT2kzcVlDby1vMTZScVdoTGFTWUJ2MTdqRDZlT2wwU3R6b3ZjZlNUN3E2Ujk3YlR3dWFyMXBNa1pqTmttVlN1YnU1VzNNQlQxSWJURVc3c0NQR3hFOGlGWm5kMmY0SjlYSlhtZXQ4b0dMcnlYcmxiQQ?oc=5"
+      }
+     ],
+     "original_title": "Missing 14-year-old last seen at Auckland bus station",
+     "published_at": "2026-12-22T04:05+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Missing 14-year-old last seen at Auckland bus station",
+     "summary_en": [
+      "The 14-year-old had previously not been seen for two days."
+     ]
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_local": {
+   "label": "동네",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "56ef768f0d35",
+     "title_ko": "Wayne Brown's mayoralty hangs in the balance as police complaint laid",
+     "summary_ko": [
+      "Auckland councillors are to consider the mayor’s recent behaviour at an extraor…"
+     ],
+     "tags": [
+      "치안"
+     ],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPbV9qVHhwQVh4OGlNblJ6aEI2RmZQUThJV3ZNRDI5VkNrV0lLTjhybHNRNzZtY011TWF4OGR1b2FYYXZNamN4SFpwRV9MTDcyMzRyc0ZMd29IVlc0OEMwcEZMZXhOZ3hOU2J1cXd0SXFHdFdtbFYwVU1Id1lBT1k4NWxEakpvaXhkQVVSUFd0RUVTQXJhSkNBcUNmdTEtR3ctNnh2SQ?oc=5"
+      },
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/nz/auckland/wayne-brown-fallout-how-many-nz-mayors-have-resigned-and-what-prompted-their-resignations/CPMOZVIRCNA3RGGYSXGJ3ZJB7M/"
+      },
+      {
+       "name": "RNZ",
+       "url": "https://www.rnz.co.nz/news/political/3314405/former-rnz-host-barrister-linda-clark-may-hold-key-to-wayne-brown-conduct-investigation"
+      },
+      {
+       "name": "Newstalk ZB",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNeDFUbE1HNDV2OVQ0RDRVSFdMQ2NvWFp5ckFPdVlGenBKOFc2c3J4M0lCSVBDTVJ0bFRHb3NLN2VJWHlqT0NDaDEycU9LMUpwejN4MUdoOXJSNXlic01yOGNTeHo1M3BNa3ZuWENSSlcwNk9vcmNVZVZYOEhhdzRvalNxaldIQzlaaFdwZ0NSRFAtUGZVNlNHWW9KWFFFbGNQNnExYzVLQmlGSUp6Qkh1SmpDbmlUTDJR?oc=5"
+      }
+     ],
+     "original_title": "Wayne Brown's mayoralty hangs in the balance as police complaint laid",
+     "published_at": "2026-12-22T09:08+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Wayne Brown's mayoralty hangs in the balance as police complaint laid",
+     "summary_en": [
+      "Auckland councillors are to consider the mayor’s recent behaviour at an extraordinary meeting on Wednesday."
+     ]
+    },
+    {
+     "id": "df94f46d87e1",
+     "title_ko": "Auckland Harbour Bridge Summer Works – expect delays",
+     "summary_ko": [
+      "Auckland Harbour Bridge Summer Works – expect delays"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "NZTA Journey Planner",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOc0hYMlA3YkQwazgzNUtxT1duX0lTUlRkUjNCdWQteDlPV3JwODgyRFJsTlQycUg0SEdncnhCWkZ1Ui04N1JGNHA3ZVVZeDdLcHJaRXgzTnBQZnRfeUFxdy1PWUpBdzlVOGJXUWliWHlheURoMjlSZEZnZTJOdVkxMjIxbUJCd0NJTEhMc0lhYnFESEdhRGFNc0ZXei1KUjNIR25DdA?oc=5"
+      }
+     ],
+     "original_title": "Auckland Harbour Bridge Summer Works – expect delays",
+     "published_at": "2026-12-22T02:14+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Auckland Harbour Bridge Summer Works – expect delays"
+    },
+    {
+     "id": "5fae0f0000ca",
+     "title_ko": "Manurewa Local Board: Can it be saved? Report finds mistrust and grudges amid election fraud claims",
+     "summary_ko": [
+      "Claims of stolen election votes still hang like a 'cloud' over the South Auckla…"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://www.nzherald.co.nz/nz/auckland/manurewa-local-board-can-it-be-saved-report-finds-mistrust-and-grudges-amid-election-fraud-claims/premium/F3A6X6T7MFA55D76M2QN2AH5KM/"
+      }
+     ],
+     "original_title": "Manurewa Local Board: Can it be saved? Report finds mistrust and grudges amid election fraud claims",
+     "published_at": "2026-12-22T06:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Manurewa Local Board: Can it be saved? Report finds mistrust and grudges amid election fraud claims",
+     "summary_en": [
+      "Claims of stolen election votes still hang like a 'cloud' over the South Auckland board."
+     ]
+    },
+    {
+     "id": "795ff2daf2b4",
+     "title_ko": "Auckland's Te Ara ki Uta ki Tai shared pathway opens alongside Hobson Bay",
+     "summary_ko": [
+      "Auckland's Te Ara ki Uta ki Tai shared pathway opens alongside Hobson Bay"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "RNZ",
+       "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYTV4YTBIQ0pjczZxdi1QazZDRnZaNkVucDVBSDRhWUtiN01EZTdRVHdmWm5CTG1DRWNjM0k0Sklob2FKMFZiQVJCUVlSWHNCRHAyQU5hYnRoN3RfRnp2YVlTNmhNMDZPT2szMUdZLVVKQWwyaHB5NHdabEEtQ1JvektHUTRuaWtGMTg4UjJSUWdFOUtEUEpzOXJTX25ndW9hRGFkTmVvdUVsd0FLMURUWU90RllIajl0SEE?oc=5"
+      }
+     ],
+     "original_title": "Auckland's Te Ara ki Uta ki Tai shared pathway opens alongside Hobson Bay",
+     "published_at": "2026-12-22T08:14+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Auckland's Te Ara ki Uta ki Tai shared pathway opens alongside Hobson Bay"
+    },
+    {
+     "id": "00eb287c4f53",
+     "title_ko": "As Auckland Winds Down For Christmas, Watercare Keeps Things Flowing",
+     "summary_ko": [
+      "As Auckland Winds Down For Christmas, Watercare Keeps Things Flowing"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "Scoop - New Zealand News",
+       "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQLTB1ZkNYQmVRRE12SVdPMV9mWHM5dWN6OFJ1VC1nb3Mtb3Z1ZDJlN0l0X1RJRXBMTGFZNl9fZS01NnYtckFVSjdxeUJRN2NFcGFZUFU4TktJOEhDbjNCdnczUDE1RVhpUnNxbWloRVRHYTdDTUlteTdlNHZhc3RKbVh3eXFfQ0pRRnpWNXBRLW1TWWFUdGR1N0VkdnJYLUhhYXdJZTlhbXBLVHI0Vll3bnE2N2RxTE9q?oc=5"
+      }
+     ],
+     "original_title": "As Auckland Winds Down For Christmas, Watercare Keeps Things Flowing",
+     "published_at": "2026-12-22T02:41+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "As Auckland Winds Down For Christmas, Watercare Keeps Things Flowing"
+    },
+    {
+     "id": "f8d828bedb20",
+     "title_ko": "Celebrate love at the Auckland Rainbow Parade this February!",
+     "summary_ko": [
+      "Celebrate love at the Auckland Rainbow Parade this February!"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "rova",
+       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUF85UXp2c2YwN0ZKaDFuaGpWcFZNY0FQY05IX3VNeGxFSjlvWlRDYmo0WTQ5VXZxdFRZN2RtdExBaFRqeVdjNjY1THNSYl9QcXJoa3JuT3dmY3pUdUwxeE5oQWFDUUhjNlZwVDVYRmgxV0JiRDFRdWJpaFJ6SC13NElic19sSU1PRWlmYUdZWQ?oc=5"
+      }
+     ],
+     "original_title": "Celebrate love at the Auckland Rainbow Parade this February!",
+     "published_at": "2026-12-20T20:48+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Celebrate love at the Auckland Rainbow Parade this February!"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_life": {
+   "label": "생활",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "17ce323fcb63",
+     "title_ko": "Empty shelves linger at Woolworths as Christmas shopping rush begins",
+     "summary_ko": [
+      "The supermarket giant was hit by a cyber-attack earlier this month, disrupting…"
+     ],
+     "tags": [
+      "쇼핑 시즌"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/22/empty-shelves-linger-at-woolworths-as-christmas-shopping-rush-begins/"
+      }
+     ],
+     "original_title": "Empty shelves linger at Woolworths as Christmas shopping rush begins",
+     "published_at": "2026-12-22T07:03+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Empty shelves linger at Woolworths as Christmas shopping rush begins",
+     "summary_en": [
+      "The supermarket giant was hit by a cyber-attack earlier this month, disrupting its distribution network and forcing the shutdown of its online services."
+     ]
+    },
+    {
+     "id": "eef543c74144",
+     "title_ko": "How Kmart revamped its layout ahead of largest NZ store opening",
+     "summary_ko": [
+      "More than 50,000 products are on offer at the huge 6700 sq metre store in Westg…"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "1News",
+       "url": "https://www.1news.co.nz/2026/12/22/how-kmart-revamped-its-layout-ahead-of-largest-nz-store-opening/"
+      }
+     ],
+     "original_title": "How Kmart revamped its layout ahead of largest NZ store opening",
+     "published_at": "2026-12-21T17:03+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "How Kmart revamped its layout ahead of largest NZ store opening",
+     "summary_en": [
+      "More than 50,000 products are on offer at the huge 6700 sq metre store in Westgate – the first in the country to debut the Plan C+ format."
+     ]
+    },
+    {
+     "id": "012c8188e3af",
+     "title_ko": "All of New Zealand will pay for Auckland Harbour tunnel",
+     "summary_ko": [
+      "All of New Zealand will pay for Auckland Harbour tunnel"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNQjBfLWdIeEhBQTJuYkE3ME11SXJkTnlHNEtya3FMcTktWjVwLWRFREJORTRueC1yVTZuYnlqaTExbmYxazJQUUxsUUNKNEozbFNnNlpJSDJUbGZ3eDByRHBjcHZPRWg0Q0pfRzFoQ2lhVkFLV0pydVNQa1BBWGd0cWktYWt1bHFyNzZqTDFkSlVEM1c4cmtj?oc=5"
+      }
+     ],
+     "original_title": "All of New Zealand will pay for Auckland Harbour tunnel",
+     "published_at": "2026-12-21T15:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "All of New Zealand will pay for Auckland Harbour tunnel"
+    },
+    {
+     "id": "b546b138ce71",
+     "title_ko": "Small Business Project: Christmas time a boon for Auckland photographer",
+     "summary_ko": [
+      "Small Business Project: Christmas time a boon for Auckland photographer"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPY3ZmQ3hXX1JsV2pxN3hSTDJBTXg0MUY0dngzajFkWjNlenZjeHJiNmVlN2hocUNrMlQwelhybW9Xa05wRkhUUGlqNmxWNDY5aHR0SkFGOTdmbl84ZUJQYXhXWWs1cWRtRU43WG9pRWF2b3kxREdJTEVYNzVjYUVlZzN6bFFHYzBwTHBmVXBvSjdJYVh3REpNOVhDWGx3eGhTcG1pSjdSdjlnWnVJaUE?oc=5"
+      }
+     ],
+     "original_title": "Small Business Project: Christmas time a boon for Auckland photographer",
+     "published_at": "2026-12-20T15:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Small Business Project: Christmas time a boon for Auckland photographer"
+    },
+    {
+     "id": "6bc19cefb8f8",
+     "title_ko": "ASB Classic: The curious case of the cracked court, the urgent fix, the ATP report and the grand solution",
+     "summary_ko": [
+      "ASB Classic: The curious case of the cracked court, the urgent fix, the ATP rep…"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPeGNodzg4V3NoTnM0MkVvME9BNVVuNlRrX2hDNlpGdGRmWGdYYXp3aFJQdHN2NmVDOGRCNFlQVFNWT1daQ2ZnUmpld2xrRjFKbDRYY0kwSEh0TExQSjIzWW1sa013THBaS3RDSjkzQ1hPUnpmQ1VXbDdOeFVqejhUSG42N3lyV3lmelptUnNkYUZtaDRrRGs4VkZKMHJlTVFwRnFqTjFzc2U5U1RfNjJIY09fWGVzdnZVc0d1VVVsWExuSWx3bjZsV1FhWU1BLThDTlhUT0JGb1otcVg3aG5oTTVyUlZFM3FTY0NqMlE4UTM2QWx2OVRpaWt1dw?oc=5"
+      }
+     ],
+     "original_title": "ASB Classic: The curious case of the cracked court, the urgent fix, the ATP report and the grand solution",
+     "published_at": "2026-12-18T09:56+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "ASB Classic: The curious case of the cracked court, the urgent fix, the ATP report and the grand solution"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_property": {
+   "label": "부동산",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "3b612de4d969",
+     "title_ko": "Auckland’s property market underperforms the rest of the country",
+     "summary_ko": [
+      "Auckland’s property market underperforms the rest of the country"
+     ],
+     "tags": [
+      "주거"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "The Post NZ",
+       "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQTVFGdUZXcDBFNTlmdmJNamp2eXFMUGt3dmtrb1RnM3M1WnhrMm9DaXExdVZQalhWeXEzMVJ6N1FCMWRsSS0zV08zTVQyQnhaa1o2azhhdWIycC1UMXMzV2RIX3U3eGN6R3RCVnpwaUpJMGszZ19tYW1YS1doTXJiVjUwS1MzVnhmQTI1VGlieU1aSGFzTjZLNXFMdjc?oc=5"
+      },
+      {
+       "name": "Property Noise",
+       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOVXlGS0tKcVVRRDE0R0Y2Vm9YV2ZXa01VREozMC13OEFNQlVNc0dJeHBOZ1NyQXV5TUJhdkExeHZaQ3I2a0VJS2RXWUV5MmtmVlpzcDdMZTNfWmVYZUlhNm54SXpiVVpacndCbTZpY2ZKSEN2amw3a3hhMlFCMmc1ME03VnVzSF9jV0p5c1VHZw?oc=5"
+      }
+     ],
+     "original_title": "Auckland’s property market underperforms the rest of the country",
+     "published_at": "2026-12-22T11:00+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "negative",
+     "axes": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 여러 사람에게 영향",
+     "pick_en": "Directly affects you · Affects a fair number of people",
+     "title_en": "Auckland’s property market underperforms the rest of the country"
+    },
+    {
+     "id": "ae4167603354",
+     "title_ko": "Auckland Council’s harder line on development that outpaces infrastructure",
+     "summary_ko": [
+      "Auckland Council’s harder line on development that outpaces infrastructure"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "OurAuckland",
+       "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOMmFnN2t4elFCNy15U1M1TUN6YUJXZk0zLU9uVVc1STFpTUNCcy1VNUlXekZidERWWFBBWnNUU3dITjVYekc1UWhTOWFOZ2hTMnk5TTNwNmRyQlNDR0JBNk8xT1FmOW9GOHppcXBLdTdLQ0tLSWNPUWJZTDBUYjViZ1pidjBRemgzaW9nVDRxb0VQNjlRZ3JVVHdtUnFnZmUwdENmM3dtVGJ0TTlzZy1MUmQ1LWJTYV9yWjBTeUdhUTR3V0dfY3dhQkZQUWdIR0p5VE1NUzBxcVRTU0swNmZF?oc=5"
+      }
+     ],
+     "original_title": "Auckland Council’s harder line on development that outpaces infrastructure",
+     "published_at": "2026-12-22T00:58+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      2,
+      2
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Auckland Council’s harder line on development that outpaces infrastructure"
+    },
+    {
+     "id": "d0c92568d0af",
+     "title_ko": "Summer Family Visits Turn The Focus To Auckland's Growing Suburbs",
+     "summary_ko": [
+      "Summer Family Visits Turn The Focus To Auckland's Growing Suburbs"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "Scoop - New Zealand News",
+       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTnlKWEVCak4xTkJYNldlVDVOVWhaeFRLMVpVUVMteUQzVENsTnVCSUtQZU1DbDZ6c3FNNmZzVU0tNk9zVERYeGZLRWVReXdWdkJ5SVZEbThTOW1iWU03Wm4tQnlvVFVadjVHNTg3bWZjNVJpOENvamdKQ19SdTVkdUFjMElZVllQZ3JYTFlDek9uQk0zb1prb1lteWZxLWdZU0trTndNN1VYS2t6MElhSUszTmg?oc=5"
+      }
+     ],
+     "original_title": "Summer Family Visits Turn The Focus To Auckland's Growing Suburbs",
+     "published_at": "2026-12-21T19:29+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "Summer Family Visits Turn The Focus To Auckland's Growing Suburbs"
+    },
+    {
+     "id": "60878a72dd6f",
+     "title_ko": "‘I wept and I wept’: Auckland couple rebuild lives after losing uninsured home",
+     "summary_ko": [
+      "‘I wept and I wept’: Auckland couple rebuild lives after losing uninsured home"
+     ],
+     "tags": [],
+     "importance": 6,
+     "sources": [
+      {
+       "name": "NZ Herald",
+       "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNSzliNDEwS1FfNktGUTNDXzdKdnpTQ3hEemQyTF9lOUpWUjFJRjdXcmtJSUpETldfcFkxRUVrQ05iQng0dmh4clRQMkthY1hyNHdrVktjM0x4Y1RLU0dHcEgtT2Nkdnp2bWpJQ1JrSzJMNlhVSUFDb1ZJcV9LM2M3VENMN0c5a01zemM3MmZiX0F3QmhyTS0yRlF2NlJyaHRPTUVhdzdnNkR6NjNnM0RKYmo4RWk4X21tZmFlbnczTW1DcEFnV21WN0lTTllHV3R5VHE0bG1ZTE0?oc=5"
+      }
+     ],
+     "original_title": "‘I wept and I wept’: Auckland couple rebuild lives after losing uninsured home",
+     "published_at": "2026-12-15T20:01+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "‘I wept and I wept’: Auckland couple rebuild lives after losing uninsured home"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_health": {
+   "label": "의료",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "6b95d32339a4",
+     "title_ko": "GP+me: New name, new home for practice with a human touch",
+     "summary_ko": [
+      "GP+me: New name, new home for practice with a human touch"
+     ],
+     "tags": [
+      "의료"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "New Zealand Doctor",
+       "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNRDloaHlpeTA1WXJPNE5mMDE5bnJzczVEcVREcXM3MGdPb3VXaWxQbjkzM1dyWXZaWHNMYXlKVWNINFl3X2d2aFZCNTNDRXFhYTl2ejlYUl9TVndhZUxwakxuQzRpSnEwcGs4SlZiYlM4RkhlenBFQkQyVWV2UV9pOWp2cUh1YmxUQVZWRDVYYVVCejdYb1MyV3c5RFplZw?oc=5"
+      }
+     ],
+     "original_title": "GP+me: New name, new home for practice with a human touch",
+     "published_at": "2026-12-21T19:36+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "GP+me: New name, new home for practice with a human touch"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "akl_education": {
+   "label": "교육",
+   "briefing": "요약 생성에 실패해 원문 정보를 표시합니다.",
+   "items": [
+    {
+     "id": "02acca237875",
+     "title_ko": "Raumati Takaanini - school holiday programme",
+     "summary_ko": [
+      "Raumati Takaanini - school holiday programme"
+     ],
+     "tags": [
+      "교육"
+     ],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "OurAuckland",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcUlMeHc5WlhyOElFNG9PaVczVUlDdC1TQUNzbVA3SXVVWHB6NmZhM2tkaWVGOERtVmphN0U0bnNKOFNuLXIzUUF2UDNNNGtsdml2engxNnZGcG1mUm1MRWNSNDhHZS1uQWNEMHFsMXBiSkozY01mT0pVTFdxRWk0NDBMUGV3QWZKdERUejg4TmpwNDVTOEF5aUwyV3Z3LXBsQ29CSA?oc=5"
+      }
+     ],
+     "original_title": "Raumati Takaanini - school holiday programme",
+     "published_at": "2026-12-22T12:15+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "positive",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Raumati Takaanini - school holiday programme"
+    },
+    {
+     "id": "c29ce0ad2d64",
+     "title_ko": "Tuakau College – rooms for improvement",
+     "summary_ko": [
+      "Tuakau College – rooms for improvement"
+     ],
+     "tags": [],
+     "importance": 5,
+     "sources": [
+      {
+       "name": "https://franklintimes.co.nz/",
+       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE02aV9ETXRWcVhnaXVHOWtCa0hLUXZITVJkaTVoVFVaTUctS3pvMGdXM0VSbFppa05iMmgtYS1nc1dVWGpCQWtlajlZc00takx0MDlfRUdiQXBaU3V2UGFv?oc=5"
+      }
+     ],
+     "original_title": "Tuakau College – rooms for improvement",
+     "published_at": "2026-12-22T07:21+00:00",
+     "why_it_matters": "(AI 요약 없이 RSS 원문 설명을 그대로 표시)",
+     "tone": "neutral",
+     "axes": [
+      2,
+      1,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 새로운 전개",
+     "pick_en": "Relevant to you · New development",
+     "title_en": "Tuakau College – rooms for improvement"
+    }
+   ],
+   "error": "gemini run deadline (900s) reached — no response"
+  },
+  "nz_immigration": {
+   "label": "이민 레이더",
+   "briefing": "오늘은 이 섹션에 새 소식이 없습니다.",
+   "items": []
+  }
+ },
+ "extras": {
+  "nzd_krw": 721.13,
+  "usd_krw": 1338.47,
+  "jpy100_krw": 828.03,
+  "btc_usd": 45312,
+  "auckland_weather": {
+   "max": 23,
+   "min": 14,
+   "desc": "흐림",
+   "code": 3,
+   "rain_chance": 0,
+   "days": [
+    {
+     "date": "2026-12-23",
+     "max": 23,
+     "min": 14,
+     "code": 3,
+     "desc": "흐림",
+     "rain_chance": 0,
+     "uv": 8.75,
+     "wind": 14.5,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      0.6,
+      2.0,
+      4.8,
+      6.7,
+      8.2,
+      8.8,
+      8.7,
+      8.2,
+      7.2,
+      5.8,
+      4.0,
+      2.2,
+      0.8,
+      0.1,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "date": "2026-12-24",
+     "max": 21,
+     "min": 13,
+     "code": 45,
+     "desc": "안개",
+     "rain_chance": 0,
+     "uv": 9.3,
+     "wind": 18.5,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      1.2,
+      2.9,
+      4.8,
+      6.7,
+      8.2,
+      9.1,
+      9.3,
+      8.8,
+      7.8,
+      6.1,
+      4.2,
+      2.4,
+      0.8,
+      0.1,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "date": "2026-12-25",
+     "max": 23,
+     "min": 17,
+     "code": 3,
+     "desc": "흐림",
+     "rain_chance": 12,
+     "uv": 9.35,
+     "wind": 16.1,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      1.2,
+      2.8,
+      4.5,
+      6.4,
+      8.1,
+      9.1,
+      9.3,
+      8.9,
+      7.8,
+      6.2,
+      4.2,
+      2.4,
+      0.9,
+      0.1,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "date": "2026-12-26",
+     "max": 27,
+     "min": 17,
+     "code": 45,
+     "desc": "안개",
+     "rain_chance": 10,
+     "uv": 8.1,
+     "wind": 17.8,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.7,
+      2.0,
+      4.2,
+      5.5,
+      7.0,
+      8.1,
+      7.8,
+      8.1,
+      7.2,
+      5.5,
+      3.2,
+      1.9,
+      0.8,
+      0.1,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "date": "2026-12-27",
+     "max": 23,
+     "min": 19,
+     "code": 2,
+     "desc": "구름 조금",
+     "rain_chance": 10,
+     "uv": 6.7,
+     "wind": 17.0,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      1.2,
+      2.8,
+      4.0,
+      3.9,
+      6.7,
+      6.3,
+      5.5,
+      6.3,
+      5.8,
+      4.7,
+      2.4,
+      1.0,
+      0.6,
+      0.1,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "date": "2026-12-28",
+     "max": 23,
+     "min": 18,
+     "code": 51,
+     "desc": "약한 이슬비",
+     "rain_chance": 20,
+     "uv": 8.05,
+     "wind": 10.1,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.1,
+      0.7,
+      1.8,
+      3.5,
+      6.5,
+      7.8,
+      8.1,
+      6.8,
+      6.2,
+      5.5,
+      4.6,
+      3.5,
+      2.2,
+      1.0,
+      0.1,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "date": "2026-12-29",
+     "max": 24,
+     "min": 18,
+     "code": 80,
+     "desc": "약한 소나기",
+     "rain_chance": 53,
+     "uv": 9.25,
+     "wind": 12.2,
+     "uv_hours": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.2,
+      1.4,
+      2.8,
+      4.3,
+      5.7,
+      6.9,
+      7.9,
+      9.2,
+      8.9,
+      7.8,
+      5.8,
+      4.2,
+      2.5,
+      1.1,
+      0.1,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "uv": 8.75,
+   "wind": 14.5,
+   "rain_hours": []
+  },
+  "policy_rates": {
+   "updated_at": "2026-12-22",
+   "rates": {
+    "NZ": {
+     "name": "뉴질랜드",
+     "label": "OCR",
+     "value": 3.0,
+     "as_of": "2026-12-11",
+     "changed_on": "2026-12-10",
+     "previous": 2.75,
+     "year_ago": 2.25,
+     "source": "BIS"
+    },
+    "KR": {
+     "name": "한국",
+     "label": "기준금리",
+     "value": 3.25,
+     "as_of": "2026-12-07",
+     "changed_on": "2026-11-26",
+     "previous": 3.0,
+     "year_ago": 2.5,
+     "source": "BIS"
+    },
+    "US": {
+     "name": "미국",
+     "label": "연방기금 목표",
+     "value": 4.125,
+     "as_of": "2026-12-22",
+     "changed_on": "2026-12-10",
+     "previous": 3.875,
+     "year_ago": 3.625,
+     "source": "FRED",
+     "range": [
+      4.0,
+      4.25
+     ]
+    }
+   }
+  },
+  "processing_times": {
+   "updated_at": "2026-12-22T14:19+00:00",
+   "items": [
+    {
+     "key": "pswv",
+     "name": "졸업 후 취업비자 (PSWV)",
+     "group": "졸업 후",
+     "p50": "",
+     "p90": "2주",
+     "pct": 80,
+     "sub": "",
+     "note": "80% within 2 weeks",
+     "url": "https://www.immigration.govt.nz/visas/post-study-work-visa/",
+     "as_of": "2026-12-22",
+     "status": "ok",
+     "trend": {
+      "since": "2026-12-17",
+      "prev_p90": "2주",
+      "delta_days": 0
+     }
+    },
+    {
+     "key": "aewv",
+     "name": "고용주 인증 취업비자 (AEWV)",
+     "group": "취업비자",
+     "p50": "3주",
+     "p90": "5.5주",
+     "pct": 80,
+     "sub": "",
+     "note": "Accredited Employer Work Visa (AEWV) | 3 weeks | 5.5 weeks",
+     "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/work-visa-wait-times/",
+     "as_of": "2026-12-22",
+     "status": "ok",
+     "trend": {
+      "since": "2026-12-17",
+      "prev_p90": "5.5주",
+      "delta_days": 0
+     }
+    },
+    {
+     "key": "smc",
+     "name": "숙련 이민 영주권 (SMC)",
+     "group": "영주권",
+     "p50": "4개월",
+     "p90": "5개월",
+     "pct": 80,
+     "sub": "",
+     "note": "Skilled Migrant Category Resident Visa | 4 months | 5 months",
+     "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
+     "as_of": "2026-12-22",
+     "status": "ok",
+     "trend": {
+      "since": "2026-12-17",
+      "prev_p90": "5개월",
+      "delta_days": 0
+     }
+    },
+    {
+     "key": "gl_str",
+     "name": "Green List 즉시 영주권 (Straight to Residence)",
+     "group": "영주권",
+     "p50": "9주",
+     "p90": "4개월",
+     "pct": 80,
+     "sub": "",
+     "note": "Straight to Residence Visa | 9 weeks | 4 months",
+     "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
+     "as_of": "2026-12-22",
+     "status": "ok",
+     "trend": {
+      "since": "2026-12-17",
+      "prev_p90": "4개월",
+      "delta_days": 0
+     }
+    },
+    {
+     "key": "wtr",
+     "name": "취업 후 영주권 (Work to Residence)",
+     "group": "영주권",
+     "p50": "11주",
+     "p90": "4개월",
+     "pct": 80,
+     "sub": "",
+     "note": "Work to Residence Visa | 11 weeks | 4 months",
+     "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
+     "as_of": "2026-12-22",
+     "status": "ok",
+     "trend": {
+      "since": "2026-12-17",
+      "prev_p90": "4개월",
+      "delta_days": 0
+     }
+    },
+    {
+     "key": "pr",
+     "name": "영구 영주권 (Permanent Resident Visa)",
+     "group": "영주권",
+     "p50": "1.5주",
+     "p90": "2주",
+     "pct": 80,
+     "sub": "",
+     "note": "Permanent Resident Visa | 1.5 weeks | 2 weeks",
+     "url": "https://www.immigration.govt.nz/process-to-apply/waiting-for-a-visa/processing-a-visa-application/how-long-it-takes-to-process-an-application/resident-visa-wait-times/",
+     "as_of": "2026-12-22",
+     "status": "ok",
+     "trend": {
+      "since": "2026-12-17",
+      "prev_p90": "2주",
+      "delta_days": 0
+     }
+    },
+    {
+     "key": "citizenship",
+     "name": "시민권 (Grant of Citizenship)",
+     "group": "시민권",
+     "p50": "",
+     "p90": "7개월",
+     "pct": 90,
+     "sub": "95%가 5개월 안에 결과 통보",
+     "note": "within 7 months of submitting their application, 90% of applicants are granted",
+     "url": "https://www.govt.nz/browse/passports-citizenship-and-identity/nz-citizenship/how-to-apply-for-nz-citizenship/application-timeframes/",
+     "as_of": "2026-12-13",
+     "status": "stale",
+     "trend": {
+      "since": "2026-12-14",
+      "prev_p90": "7개월",
+      "delta_days": 0
+     }
+    }
+   ]
+  },
+  "smc_watch": {
+   "checked_date": "2026-12-23",
+   "ok": true,
+   "changed": [],
+   "missing": [],
+   "threshold": 35.0
+  },
+  "inz_watch": {
+   "date": "2026-12-23",
+   "changes": []
+  },
+  "pathways_watch": {
+   "today": [],
+   "missing": []
+  },
+  "living_costs": {
+   "updated_at": "2026-12-22",
+   "rent": {
+    "month": "2026-10",
+    "median": 650.0,
+    "lower": 550.0,
+    "upper": 750.0,
+    "source": "Tenancy Services (신규 임대차 보증금 기준)",
+    "url": "https://www.tenancy.govt.nz/about-tenancy-services/data-and-statistics/rental-bond-data/",
+    "yoy_pct": 0.0
+   },
+   "fuel": {
+    "source": "MBIE 주간 유가 모니터링 (전국 평균 게시 가격)",
+    "url": "https://www.mbie.govt.nz/assets/Data-Files/Energy/Weekly-fuel-price-monitoring",
+    "petrol91": {
+     "date": "2026-12-11",
+     "nzd_per_l": 2.95,
+     "wow_cents": -5.1
+    },
+    "petrol95": {
+     "date": "2026-12-11",
+     "nzd_per_l": 3.14,
+     "wow_cents": -5.6
+    },
+    "diesel": {
+     "date": "2026-12-11",
+     "nzd_per_l": 2.73,
+     "wow_cents": -5.7
+    }
+   }
+  },
+  "weather_alerts": [
+   {
+    "id": "ae5e899b5512",
+    "title_ko": "Heat alert possible as one city forecast to hit 35C on Christmas Eve",
+    "title_en": "Heat alert possible as one city forecast to hit 35C on Christmas Eve",
+    "summary_ko": [
+     "Heat alert possible as one city forecast to hit 35C on Christmas Eve"
+    ],
+    "sources": [
+     {
+      "name": "NZ Herald",
+      "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOblJUUFQyTmxCX3hLczA3Uzl4SnRhX0xPamk1aGg0SF8yMWtPUnZQUE93OE5pQlFfTTlzTU1Ec3lpSDNLbjc5eWhfOWJJVFg5YTV6d29yRWsxZGpVWmNMMEI0UWVxaWFJbWNXSEFPQXE3TTc1WE54LXFtNXBnWGwxekhqOV83a3pYYVIzQmV0ZDZfcG9QbzBjY1UyVkhuSndiTDIxNi1Sc2pqbDJLYjFXQVJZV1FvcS1aUTRvbHp0blpxM0JSaXlOeFZ1cnBoWWc1RmZlb2lMem9tbFRjLWc?oc=5"
+     }
+    ],
+    "original_title": "Heat alert possible as one city forecast to hit 35C on Christmas Eve",
+    "published_at": "2026-12-22T03:56+00:00",
+    "auckland": false
+   },
+   {
+    "id": "7049ca21f8e5",
+    "title_ko": "'Monster' El Niño fuels wildfire risk in Mackenzie",
+    "title_en": "'Monster' El Niño fuels wildfire risk in Mackenzie",
+    "summary_ko": [
+     "'Monster' El Niño fuels wildfire risk in Mackenzie"
+    ],
+    "sources": [
+     {
+      "name": "1News",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNVXZsR2RzUWw2SFNjYTYtWnhRS0VUUV9MN25FbXRrRWhPdy1TZkhqOVFKS3JUOEFHWXc1bmM5TXhRbzg1elZEX0hFMXhkdWJLWWpHZllmaUQtUWdIR05WSEZha2xoaFBCdjhpak5KVmU5V3ZTbU1ZUjk2N3htQnV4VXRlOE9NalVHcU9BeA?oc=5"
+     }
+    ],
+    "original_title": "'Monster' El Niño fuels wildfire risk in Mackenzie",
+    "published_at": "2026-12-22T10:35+00:00",
+    "auckland": false
+   }
+  ]
+ },
+ "meta": {
+  "mode": "gemini",
+  "failed_feeds": [],
+  "feeds_total": 71,
+  "stories_after_dedupe": 1088,
+  "usage": {
+   "provider": "gemini",
+   "requests": 1,
+   "models": {
+    "gemini-flash-lite-latest": {
+     "calls": 1,
+     "input_tokens": 13327,
+     "output_tokens": 28497,
+     "cost_usd": 0.0
+    }
+   },
+   "total_cost_usd": 0.0,
+   "skipped_models": [
+    "gemini-3.8-flash",
+    "gemini-4-hydrogen",
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest"
+   ]
+  },
+  "alerts": [],
+  "degraded": true,
+  "degraded_reason": "요약 실패: kr_society, kr_economy, kr_entertainment, kr_politics, kr_realestate, kr_world, kr_tech, nz_society, nz_education, nz_economy, nz_politics, akl_safety, akl_local, akl_life, akl_property, akl_health, akl_education",
+  "rank_fallback": true,
+  "retries": 0,
+  "quality": {
+   "items": 72,
+   "bad": 67,
+   "redone": [],
+   "bad_ids": [
+    "a1d390411b5d",
+    "1db38909699f",
+    "6c1dfd442685",
+    "d824e0884190",
+    "ff7ab6ca6add",
+    "605d5742a270",
+    "49b37bc761f6",
+    "b3c10ca11111",
+    "e6c83b39da5c",
+    "284aafc18247",
+    "99dc93b31c95",
+    "585f86ceb6e2",
+    "a91506c11eac",
+    "6ca5396612e9",
+    "4e7fe27d5940",
+    "fd708848b8f3",
+    "f8db2d0d048c",
+    "88ca737efc94",
+    "ca076bc2b7e1",
+    "e8ad210fb027",
+    "6a67efbcfd5e",
+    "b67865eb48bc",
+    "cfd5903949fd",
+    "792930adf0e8",
+    "57bfecdd22b5",
+    "609c7c9fed59",
+    "e85903dc1509",
+    "b11ad48e596e",
+    "af0fa3597f17",
+    "73d4d227cce3"
+   ]
+  }
+ }
+}
