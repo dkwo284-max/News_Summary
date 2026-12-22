@@ -1,6 +1,6 @@
 {
  "date": "2026-12-23",
- "generated_at": "2026-12-23T03:41:54+13:00",
+ "generated_at": "2026-12-23T04:06:12+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
@@ -1171,10 +1171,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "뉴질랜드에 거주하는 한국인 유학생 가족의 비자나 취업, 영주권 과정에 직접적인 관련이 없습니다.",
+      "reason": "뉴질랜드 유학생 및 이민 목표에 직접적인 관련이 없는 한반도 안보 관련 뉴스입니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "This has no direct relevance to the visa, employment, or residency process of a Korean international student family living in New Zealand."
+      "reason_en": "This is a security news article regarding the Korean Peninsula that has no direct relevance to New Zealand international students or immigration goals."
      }
     },
     {
@@ -1215,10 +1215,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "중동 지역의 군사적 긴장은 뉴질랜드 현지 생활이나 유학생 가족의 이민 준비에 직접적인 영향을 주지 않습니다.",
+      "reason": "중동 지역 군사 충돌 뉴스로 뉴질랜드 거주 및 이민 준비에 직접적인 영향을 주지 않습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Military tensions in the Middle East do not directly affect daily life in New Zealand or the family's immigration preparation."
+      "reason_en": "This is news about military conflict in the Middle East and does not directly affect living or preparing for immigration in New Zealand."
      }
     },
     {
@@ -1265,10 +1265,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "미국의 이민 정책 변화는 뉴질랜드 이민을 준비하는 한국인 유학생 가족의 비자·영주권 경로와 무관합니다.",
+      "reason": "미국의 이민 정책 변화를 다룬 기사로 뉴질랜드 영주권 및 취업비자 준비 과정과는 무관합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Changes in US immigration policy are unrelated to the visa and residency pathway for a Korean student family targeting New Zealand."
+      "reason_en": "This article covers US immigration policy changes and is unrelated to preparing for New Zealand residence and work visas."
      }
     },
     {
@@ -1313,10 +1313,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "미국과 이스라엘의 외교 및 핵 현안은 뉴질랜드 내 거주 및 취업·영주권 절차와 직접적인 연결 고리가 없습니다.",
+      "reason": "미국과 이스라엘의 대외 정책 및 이란 핵 문제로 뉴질랜드 현지 생활과 이민 절차에 영향이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "US-Israel diplomatic and nuclear issues have no direct link to living, working, or securing residency in New Zealand."
+      "reason_en": "This concerns US-Israel foreign policy and the Iranian nuclear issue, having no impact on local life or immigration procedures in New Zealand."
      }
     }
    ],
@@ -1364,10 +1364,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국의 국가 AI 정책은 뉴질랜드에서 석사 졸업 후 취업과 영주권을 준비하는 유학생의 상황에 영향을 주지 않습니다.",
+      "reason": "한국의 국가 AI 정책 관련 소식으로 뉴질랜드에서 취업과 영주권을 준비하는 유학생에게는 무관합니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Korea's national AI policy does not affect a student preparing for employment and residency after a Master's degree in New Zealand."
+      "reason_en": "This is news regarding South Korea's national AI policy, which is irrelevant to international students preparing for employment and residence in New Zealand."
      }
     },
     {
@@ -1413,10 +1413,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "한국 국내 기업들을 대상으로 한 해킹 취약점 확산 소식은 뉴질랜드 거주 유학생 가족의 이민·생활과 무관합니다.",
+      "reason": "한국 국내 기업과 기관을 대상으로 한 해킹 확산 소식으로 뉴질랜드 체류 및 취업 준비와는 직접적 고리가 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Hacking vulnerabilities affecting Korean domestic companies are unrelated to the immigration and daily life of the family in New Zealand."
+      "reason_en": "This concerns a spread of hacking targeting South Korean domestic companies and institutions, with no direct link to staying and preparing for employment in New"
      }
     },
     {
@@ -1457,10 +1457,10 @@
      ],
      "impact": {
       "level": "none",
-      "reason": "산업계의 AI 해킹 및 보안 관련 우려는 뉴질랜드 현지 취업 시장이나 비자 절차에 직접적인 영향을 미치지 않습니다.",
+      "reason": "AI 기술 발전과 보안 취약점에 대한 산업계 일반 소식으로 뉴질랜드 이민 및 취업비자 일정과는 관련이 없습니다.",
       "actions": [],
       "watch": "",
-      "reason_en": "Industrial AI hacking and security concerns do not directly impact the local New Zealand job market or visa procedures."
+      "reason_en": "This is general industry news about AI advancements and security vulnerabilities, unrelated to New Zealand immigration and work visa timelines."
      }
     }
    ],
@@ -3868,7 +3868,7 @@
   "degraded": true,
   "degraded_reason": "영향 분석 실패",
   "rank_fallback": false,
-  "retries": 1,
+  "retries": 2,
   "quality": {
    "items": 72,
    "bad": 0,
@@ -3895,20 +3895,9 @@
    "requests": 3
   },
   "repaired": {
-   "summary": [
-    "akl_safety",
-    "akl_local",
-    "akl_life",
-    "akl_property",
-    "akl_health",
-    "akl_education",
-    "nz_society",
-    "nz_education",
-    "nz_economy",
-    "nz_politics"
-   ],
+   "summary": [],
    "insight": true,
-   "requests": 3
+   "requests": 1
   }
  },
  "podcast": {
