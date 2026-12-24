@@ -3017,7 +3017,7 @@
        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWmRCQVBDb2pkaVZ1LTU2SWxfUW1kTm9yUk1FdnRiVkFkQVV1aWhvY2xkc1E2VmE2TXBLSkY5ZWpYcl9DMzVTcERNMlZfS1FqVEtmc09raTUwVXdnbUc0Uks5YWxyUzk0Y0c1emo3WG1KVnN2MXI2NUlONHdHN3BOcGRRN2dkVldpTkQxcFh5LXNjVUxVY2xIUEdpTjlLVTlD?oc=5"
       },
       {
-       "name": "https://awaaz.co.nz/",
+       "name": "awaaz.co.nz",
        "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPRC1Od1V6VG51TlpOVVZaZEZQMkxKaDI2OUxzbXNYckNremU1MElLeE41M0tpZklBaHluSnRFN0RwbUtlN2NxV2ozaGF1czRjZ0N5MHNjU2dld0pGUzM5OFNQZTJ0ODhIb0hBMjl2WG9WWGtEWk5aVjZTT2dWZHZLcXB4UGp2YWhORF9yLTVaUHVzSFRmTFE?oc=5"
       },
       {
@@ -3623,7 +3623,7 @@
      "importance": 5,
      "sources": [
       {
-       "name": "https://franklintimes.co.nz/",
+       "name": "Franklin Times",
        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE02aV9ETXRWcVhnaXVHOWtCa0hLUXZITVJkaTVoVFVaTUctS3pvMGdXM0VSbFppa05iMmgtYS1nc1dVWGpCQWtlajlZc00takx0MDlfRUdiQXBaU3V2UGFv?oc=5"
       }
      ],
@@ -4053,6 +4053,28 @@
   "policy_rates": {
    "updated_at": "2026-12-23",
    "rates": {
+    "NZ": {
+     "name": "뉴질랜드",
+     "label": "OCR",
+     "value": 3.0,
+     "as_of": "2026-12-11",
+     "changed_on": "2026-12-10",
+     "previous": 2.75,
+     "year_ago": 2.25,
+     "source": "BIS",
+     "stale": true
+    },
+    "KR": {
+     "name": "한국",
+     "label": "기준금리",
+     "value": 3.25,
+     "as_of": "2026-12-07",
+     "changed_on": "2026-11-26",
+     "previous": 3.0,
+     "year_ago": 2.5,
+     "source": "BIS",
+     "stale": true
+    },
     "US": {
      "name": "미국",
      "label": "연방기금 목표",
@@ -4249,7 +4271,7 @@
   "weather_alerts": [
    {
     "id": "b829e2a08434",
-    "title_ko": "‘Meteorological drought': First coastal area crosses the line as dry spell bites",
+    "title_ko": "가뭄 소식",
     "title_en": "‘Meteorological drought': First coastal area crosses the line as dry spell bites",
     "summary_ko": [
      "‘Meteorological drought': First coastal area crosses the line as dry spell bites"
@@ -4262,11 +4284,12 @@
     ],
     "original_title": "‘Meteorological drought': First coastal area crosses the line as dry spell bites",
     "published_at": "2026-12-22T20:42+00:00",
-    "auckland": false
+    "auckland": false,
+    "rule": true
    },
    {
     "id": "049401377057",
-    "title_ko": "Christchurch could match December record with 36C Christmas Eve scorcher",
+    "title_ko": "크라이스트처치: 더위 36도 예보 (크리스마스이브)",
     "title_en": "Christchurch could match December record with 36C Christmas Eve scorcher",
     "summary_ko": [
      "Christchurch could match December record with 36C Christmas Eve scorcher"
@@ -4279,7 +4302,8 @@
     ],
     "original_title": "Christchurch could match December record with 36C Christmas Eve scorcher",
     "published_at": "2026-12-23T11:24+00:00",
-    "auckland": false
+    "auckland": false,
+    "rule": true
    }
   ]
  },

@@ -73,6 +73,8 @@ WEATHER_ALERT_KEYS = ("id", "title_ko", "title_en", "summary_ko", "summary_en", 
 def pop_hidden(sections: dict, cfg: dict, chosen: dict | None = None) -> list[dict]:
     """hidden: true 섹션(날씨 특보)을 브리핑 섹션에서 빼고, 날씨 카드에 붙일 항목 목록으로 돌려준다.
     auckland: 오클랜드 지역 특보인지 (화면 위 '오클랜드 날씨' 칸의 ⚠️ 표시는 오클랜드 특보만)."""
+    from weather_ko import localize_alert
+
     out: list[dict] = []
     for key, sec in cfg["sections"].items():
         if not sec.get("hidden"):
@@ -80,7 +82,9 @@ def pop_hidden(sections: dict, cfg: dict, chosen: dict | None = None) -> list[di
         akl = {a.id for a in (chosen or {}).get(key, []) if a.is_auckland}
         for it in (sections.pop(key, None) or {}).get("items", []):
             if it.get("sources"):
-                out.append({**{k: it[k] for k in WEATHER_ALERT_KEYS if it.get(k)}, "auckland": it["id"] in akl})
+                # AI 요약이 실패해 제목이 영어로 남은 특보는 규칙으로 만든 한국어 한 줄로 (원문 제목은 함께 보존)
+                out.append(localize_alert({**{k: it[k] for k in WEATHER_ALERT_KEYS if it.get(k)}, "auckland": it["id"] in akl}))
+    out.sort(key=lambda x: not x.get("auckland"))   # 오클랜드 특보를 맨 앞에
     if out:
         log.info("weather alerts → weather card: %s", "; ".join(x["title_ko"][:40] for x in out))
     return out
@@ -132,7 +136,7 @@ def update_processing_only(cfg: dict, data_dir: Path) -> int:
     try:
         from extras import fetch_extras
 
-        brief.setdefault("extras", {}).update({k: v for k, v in fetch_extras(cfg).items() if v is not None})
+        brief.setdefault("extras", {}).update({k: v for k, v in fetch_extras(cfg, data_dir, date.fromisoformat(brief["date"])).items() if v is not None})
     except Exception as e:  # noqa: BLE001
         log.warning("extras refresh failed: %s", e)
     pt = fetch_processing_times(cfg, None, previous)
@@ -276,6 +280,8 @@ def repair_only(cfg: dict, data_dir: Path, cur: dict, local_now, retries: int, a
     (data_dir / f"{today}.json").write_text(body, encoding="utf-8")
     (data_dir / "latest.json").write_text(body, encoding="utf-8")
     for mod, call in (("policy", lambda m: m.update_policy_news(data_dir, local_now.date(), cur)), ("weekly", lambda m: m.write_weekly(data_dir, local_now.date())),
+                      ("recent", lambda m: m.write_recent(data_dir, local_now.date())), ("rule_dates", lambda m: m.write_rule_dates(data_dir, local_now.date())),
+                      ("todos", lambda m: m.write_todos(data_dir, local_now.date())),
                       ("status", lambda m: m.write_status(data_dir, cur))):
         try:
             call(__import__(mod))
@@ -469,7 +475,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_extras and args.fixtures is None:
         from extras import fetch_extras
         from processing import fetch_processing_times, load_previous
-        extras = fetch_extras(cfg)
+        extras = fetch_extras(cfg, data_dir, local_now.date())
         # 이민 레이더 전광판: 비자별 처리 기간 (정규식으로 못 찾으면 AI 요청 1회)
         try:
             from processing import update_history
@@ -622,6 +628,12 @@ def main(argv: list[str] | None = None) -> int:
         write_weekly(out_dir, local_now.date())
     except Exception as e:  # noqa: BLE001
         log.warning("weekly failed: %s", e)
+    # 화면용 가벼운 자료: 최근 14일 기사 목록(recent.json)·앞으로 시행되는 이민 규정 날짜(rule-dates.json)·할 일(todos.json) — AI 없음
+    for mod, fn in (("recent", "write_recent"), ("rule_dates", "write_rule_dates"), ("todos", "write_todos")):
+        try:
+            getattr(__import__(mod), fn)(out_dir, local_now.date())
+        except Exception as e:  # noqa: BLE001
+            log.warning("%s failed: %s", mod, e)
     try:
         from status import write_status
 

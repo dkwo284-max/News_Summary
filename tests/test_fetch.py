@@ -148,3 +148,19 @@ def test_stale_cache_ignored(tmp_path):
     fetch_feed(ok, feed, FIXTURE_NOW - timedelta(hours=60), {"lookback_hours": 24, "max_items_per_feed": 30}, cache_dir=tmp_path)
     items, used, err = fetch_feed(_client({}), feed, FIXTURE_NOW, {"lookback_hours": 24, "max_items_per_feed": 30}, cache_dir=tmp_path)
     assert items == [] and used is None and err
+
+
+def test_outlet_name_cleans_urls_but_keeps_real_names():
+    from common import outlet_name
+    assert outlet_name("https://awaaz.co.nz/") == "awaaz.co.nz" and outlet_name("www.howickpost.co.nz") == "howickpost.co.nz"
+    assert outlet_name("https://franklintimes.co.nz/") == "Franklin Times" and outlet_name("m.news.sbs.co.kr") == "SBS 뉴스"
+    assert outlet_name("www.dt.co.kr") == "디지털타임스" and outlet_name("futurefive.co.nz") == "FutureFive"
+    for real in ("Interest.co.nz", "Vietnam.vn", "Times.co.nz", "awaaz.co.nz", "한국무역협회-KITA.NET", "NZ Herald", "Investing.com 한국어"):
+        assert outlet_name(real) == real
+
+
+def test_parse_feed_uses_clean_outlet_name():
+    rss = """<rss><channel><item><title>Work visa change - https://awaaz.co.nz/</title><link>https://news.google.com/rss/articles/x</link>
+<source url="https://awaaz.co.nz">https://awaaz.co.nz/</source><pubDate>Thu, 15 Oct 2026 20:00:00 GMT</pubDate></item></channel></rss>"""
+    g = parse_feed(rss, {**FEED, "google_news": True}, FIXTURE_NOW, 24, 30)
+    assert g[0].source == "awaaz.co.nz" and g[0].title == "Work visa change"

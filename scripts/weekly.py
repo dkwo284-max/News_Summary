@@ -9,6 +9,8 @@ import re
 from datetime import date, timedelta
 from pathlib import Path
 
+from common import outlet_name
+
 GROUPS = [("akl", "오클랜드", ("akl_", "nz_auckland")), ("nz", "뉴질랜드", ("nz_society", "nz_education", "nz_economy", "nz_politics", "nz_national")),
           ("imm", "이민 레이더", ("nz_immigration",)), ("kr", "한국", ("kr_society", "kr_economy", "kr_realestate", "kr_entertainment")),
           ("world", "세계", ("kr_world", "kr_tech"))]  # 한국 정치는 제외(앱에서 켠 사람만 봄)
@@ -53,7 +55,7 @@ def build_weekly(data_dir: Path, today: date, span: int = 7) -> dict | None:
                         continue
                     k = _keys(it.get("title_ko", ""), it.get("original_title", ""))
                     src = (it.get("sources") or [{}])[0]
-                    row = {"title_ko": it["title_ko"], "url": src.get("url", ""), "source": src.get("name", ""), "date": b["date"], "section": sec["label"],
+                    row = {"title_ko": it["title_ko"], "url": src.get("url", ""), "source": outlet_name(src.get("name", "")), "date": b["date"], "section": sec["label"],
                            "importance": it.get("importance", 0), "impact": (it.get("impact") or {}).get("level", ""), "days": 1,
                            "steps": [{"date": b["date"], "title_ko": it["title_ko"], "url": src.get("url", "")}]}
                     for ks, ex in seen:
@@ -152,7 +154,8 @@ def build_monthly(data_dir: Path, today: date, span: int = 30) -> dict | None:
     # 기준금리: 방향만 (렌트·환율에 간접 영향이라 좋고 나쁨을 단정하지 않는다)
     na, nz = ends(lambda e: (((e.get("policy_rates") or {}).get("rates") or {}).get("NZ") or {}).get("value"))
     if na is not None and nz is not None:
-        add("ocr", "🏦 NZ 기준금리", f"{na}%", f"{nz}%", "flat" if na == nz else "info", "" if na == nz else "인하는 대출·렌트 부담 완화 쪽, 환율에는 약세 요인")
+        add("ocr", "🏦 NZ 기준금리", f"{na}%", f"{nz}%", "flat" if na == nz else "info",
+            "" if na == nz else "올라서 대출 이자 부담은 커지는 쪽, 뉴질랜드달러에는 강세 요인" if nz > na else "내려서 대출 이자 부담은 줄어드는 쪽, 뉴질랜드달러에는 약세 요인")
     # 이민 정책: 영향 높은 소식과 알림 건수
     seen, high = set(), []
     for b in briefs:

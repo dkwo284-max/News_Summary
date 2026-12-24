@@ -108,3 +108,10 @@ def test_monthly_summary_judges_from_the_family_view(tmp_path):
     assert by["fx"]["verdict"] == "good" and by["fuel"]["verdict"] == "bad" and by["ocr"]["verdict"] == "flat"   # 환율 하락은 유리, 유가 상승은 불리
     assert m["good"] == 1 and m["bad"] == 1 and m["immigration"]["n_high"] == 3 and m["immigration"]["n_alerts"] == 1
     assert build_monthly(tmp_path, date(2026, 1, 1)) is None
+    # 기준금리 설명은 오른 때와 내린 때가 달라야 한다
+    last = tmp_path / f"{t.isoformat()}.json"
+    b = json.loads(last.read_text(encoding="utf-8"))
+    for v, word in ((3.0, "올라서"), (2.5, "내려서")):
+        b["extras"]["policy_rates"]["rates"]["NZ"]["value"] = v
+        last.write_text(json.dumps(b), encoding="utf-8")
+        assert word in {r["key"]: r for r in build_monthly(tmp_path, t)["rows"]}["ocr"]["note"]

@@ -2,6 +2,9 @@
 오클랜드 날씨(Open-Meteo), 뉴질랜드·한국·미국 기준금리(BIS·FRED). 모두 API 키 불필요."""
 from __future__ import annotations
 
+from datetime import date
+from pathlib import Path
+
 import httpx
 
 from common import log
@@ -87,7 +90,8 @@ def fetch_weather(client: httpx.Client, w: dict) -> dict | None:
         return None
 
 
-def fetch_extras(cfg: dict) -> dict:
+def fetch_extras(cfg: dict, data_dir: Path | None = None, today: date | None = None) -> dict:
+    """data_dir 를 주면 이번에 못 받은 나라의 기준금리를 지난 브리핑 값으로 채운다(기준일 표시)."""
     ex = cfg["extras"]
     with httpx.Client(timeout=15) as client:
         out = {
@@ -98,10 +102,11 @@ def fetch_extras(cfg: dict) -> dict:
             "auckland_weather": fetch_weather(client, ex["weather"]),
         }
     try:
-        from rates import fetch_rates
+        from rates import fetch_rates, fill_missing
 
         with httpx.Client(timeout=40, follow_redirects=True) as client:
-            out["policy_rates"] = fetch_rates(client)
+            got = fetch_rates(client, today)
+        out["policy_rates"] = fill_missing(got, data_dir, today or date.today()) if data_dir else got
     except Exception as e:  # noqa: BLE001
         log.warning("policy rates failed: %s", e)
     return out

@@ -305,3 +305,47 @@ def test_check_ai_rejects_invented_numbers():
            "items": [{"id": "nz0", "ko": "ASB: 2030년까지 15% 하락", "dir": "down"}]}
     r = ho.check_ai(bad, d, items)
     assert "commentary" not in r and r["items"] == {}
+
+
+CB_M = """REF_AREA,TIME_PERIOD,OBS_VALUE
+NZ,2025-12,2.25
+NZ,2026-08,2.5
+NZ,2026-09,2.75
+NZ,2026-10,2.75
+NZ,2026-11,2.75
+AU,2025-12,3.6
+AU,2026-10,4.6
+AU,2026-11,4.85
+"""
+CB_D = """REF_AREA,TIME_PERIOD,OBS_VALUE
+NZ,2026-11-27,2.75
+NZ,2026-12-09,2.75
+NZ,2026-12-10,3.0
+NZ,2026-12-11,3.0
+NZ,2026-12-12,NaN
+AU,2026-11-30,4.85
+AU,2026-12-11,4.85
+"""
+
+
+def test_rates_use_daily_value_for_the_current_month():
+    """달 중간에 오른 금리(12월 10일 3.0%)가 월말 자료가 나올 때까지 옛값(2.75%)으로 남지 않는다."""
+    d = hz.build({"bis_cbpol": CB_M, "bis_cbpol_d": CB_D})
+    nz, au = d["rates"]["nz"], d["rates"]["au"]
+    assert nz["value"] == 3.0 and nz["previous"] == 2.75 and nz["changed"] == "2026-12" and nz["changed_on"] == "2026-12-10"
+    assert nz["as_of"] == "2026-12-11" and nz["month"] == "2026-12" and nz["year_ago"] == 2.25
+    assert au["value"] == 4.85 and au["month"] == "2026-12" and "changed_on" not in au and au["changed"] == "2026-11"
+    assert d["rates"]["series"][-1] == {"m": "2026-12", "nz": 3.0, "au": 4.85}
+    assert any("OCR 3.00%" in f for f in hz.ho.facts(d))                    # AI 에게 주는 숫자도 최신
+
+
+def test_rates_fall_back_to_the_daily_brief_then_month_end():
+    brief = {"NZ": {"value": 3.0, "as_of": "2026-12-11", "changed_on": "2026-12-10", "previous": 2.75}, "KR": {"value": 3.25, "as_of": "2026-12-07"}}
+    d = hz.build({"bis_cbpol": CB_M, "brief_rates": brief})
+    assert d["rates"]["nz"]["value"] == 3.0 and d["rates"]["nz"]["as_of"] == "2026-12-11" and d["rates"]["au"]["value"] == 4.85
+    old = hz.build({"bis_cbpol": CB_M})
+    assert old["rates"]["nz"]["value"] == 2.75 and "as_of" not in old["rates"]["nz"]
+    assert "일별 정책금리 없음 — 월말 값만" in old["warnings"]
+    # 브리핑 값이 일별 자료보다 오래되면 쓰지 않는다
+    stale = hz.build({"bis_cbpol": CB_M, "bis_cbpol_d": CB_D, "brief_rates": {"NZ": {"value": 2.75, "as_of": "2026-12-04"}}})
+    assert stale["rates"]["nz"]["value"] == 3.0

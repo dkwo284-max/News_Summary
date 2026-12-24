@@ -8,7 +8,7 @@ def test_update_processing_only(cfg, tmp_path, monkeypatch):
     monkeypatch.setattr("processing.fetch_processing_times",
                         lambda cfg, llm, prev: {"updated_at": "x", "items": [{"key": "smc", "p90": "3.5개월"}]})
     called = []
-    monkeypatch.setattr("extras.fetch_extras", lambda cfg: {"nzd_krw": None, "btc_usd": 100000})
+    monkeypatch.setattr("extras.fetch_extras", lambda cfg, data_dir=None, today=None: {"nzd_krw": None, "btc_usd": 100000})
     monkeypatch.setattr("korean_gp.update_korean_gp", lambda cfg, d: called.append("gp"))
     monkeypatch.setattr("areas.update_areas", lambda cfg, d, today: called.append(("areas", today.isoformat())))
     monkeypatch.setattr("incidents.update_incidents", lambda secs, cfg, d, today: called.append("incidents"))

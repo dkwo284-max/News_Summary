@@ -18,7 +18,7 @@ from urllib.parse import urlsplit
 import feedparser
 import httpx
 
-from common import Article, log
+from common import Article, log, outlet_name
 
 TAG_RE = re.compile(r"<[^>]+>")
 # "(서울=연합뉴스) 홍길동 기자 = " 같은 기사 머리 바이라인
@@ -86,7 +86,7 @@ def parse_feed(raw: bytes | str, feed: dict, now: datetime, lookback_hours: int,
         domain = _host(link)
         if google:
             title, publisher = _split_google_title(title, entry)
-            source_name = publisher or source_name
+            source_name = outlet_name(publisher or source_name)
             src = entry.get("source")
             domain = _host(src.get("href", "")) if isinstance(src, dict) else ""
         desc = BYLINE_RE.sub("", clean_text(entry.get("summary") or entry.get("description"), 400))

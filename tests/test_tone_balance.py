@@ -220,3 +220,15 @@ def test_pop_hidden_moves_weather_to_alerts(cfg):
     alerts = pop_hidden(sections, cfg, {"nz_weather": [a, b]})
     assert "nz_weather" not in sections and [x["title_ko"] for x in alerts] == ["오클랜드 호우 주의보", "남섬 강풍 경보"]
     assert [x["auckland"] for x in alerts] == [True, False] and alerts[0]["sources"][0]["url"].startswith("https://")
+
+
+def test_pop_hidden_translates_english_alert_and_puts_auckland_first(cfg):
+    """AI 요약이 실패해 영어로 남은 특보: 규칙으로 만든 한국어 제목 + 원문 보존, 오클랜드가 맨 앞."""
+    a = art("w1", "Orange wind warnings for South Island", kind="weather")
+    b = art("w2", "Heavy rain watch for Auckland", section="nz_auckland", kind="weather")
+    b.is_auckland = True
+    item = lambda x: {"id": x.id, "title_ko": x.title, "summary_ko": ["-"], "tags": [], "importance": 6,
+                      "sources": [{"name": "RNZ", "url": f"https://rnz.co.nz/{x.id}"}], "original_title": x.title}
+    alerts = pop_hidden({"nz_weather": {"label": "기상 특보", "briefing": "", "items": [item(a), item(b)]}}, cfg, {"nz_weather": [a, b]})
+    assert [x["title_ko"] for x in alerts] == ["오클랜드: 폭우 주의보", "남섬: 바람 경보"]
+    assert all(x["rule"] and x["original_title"] for x in alerts) and alerts[0]["auckland"] is True

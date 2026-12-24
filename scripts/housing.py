@@ -3,7 +3,7 @@
 자료 (모두 공개, 사람이 브라우저로 보는 공개 페이지·통계 파일만 씀):
 - BIS 주거용 부동산 가격 (WS_SPP, 분기): 뉴질랜드·호주 명목·실질 지수와 1년 변화 → 동조(상관·시차)·고점 대비
 - OECD 주택가격 (분기): 소득 대비·렌트 대비 집값 (장기 평균 = 100)
-- BIS 정책금리 (WS_CBPOL, 월말): OCR·호주 기준금리
+- BIS 정책금리 (WS_CBPOL): OCR·호주 기준금리. 추이는 월말 값, 이번 달은 일별 자료의 가장 최근 값 (달 중간에 바뀐 금리가 바로 보이게)
 - Tenancy Services 렌트 보증금 (월간, 지역별): 새 임대차 주간 렌트 중간값
 - QV House Price Index 공개 페이지·월간 보고서: 전국 평균 집값·3개월 변화, 오클랜드 분기 변화 (보고서 문장에서 숫자만)
 - ABS Total Value of Dwellings (분기): 호주 주요 도시 기존 주택 거래 중간값
@@ -27,7 +27,7 @@ import math
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -41,6 +41,7 @@ UA = "Mozilla/5.0 (compatible; DailyBriefBot/1.0; +https://github.com/dkwo284-ma
 URL = {
     "bis_spp": "https://stats.bis.org/api/v1/data/WS_SPP/Q.NZ+AU.N+R.628+771/all?startPeriod=2000&format=csv",
     "bis_cbpol": "https://stats.bis.org/api/v1/data/WS_CBPOL/M.NZ+AU/all?startPeriod=2012&format=csv",
+    "bis_cbpol_d": "https://stats.bis.org/api/v1/data/WS_CBPOL/D.NZ+AU/all?startPeriod={start}&format=csv",   # 최근 3개월, 일별
     "oecd": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/"
             "NZL+AUS.Q.HPI_YDH_AVG+HPI_RPI_AVG.?startPeriod=2000-Q1&format=csvfilewithlabels",
     "oecd_all": "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/"
@@ -421,6 +422,26 @@ def build_sync(spp: dict) -> dict:
     return out
 
 
+def extend_cbpol(monthly: dict[str, list[tuple[str, float]]], daily: dict[str, list[tuple[str, float]]]) -> tuple[dict, dict]:
+    """월말 금리에 아직 월말 값이 없는 달을 일별 자료의 가장 최근 값으로 잇는다. → (이은 자료, {나라: {as_of, changed_on}}).
+    as_of 는 일별 자료의 마지막 날, changed_on 은 그 일별 자료 안에서 지금 값으로 바뀐 첫날."""
+    out, meta = {c: list(v) for c, v in monthly.items()}, {}
+    for c, pts in daily.items():
+        if not pts:
+            continue
+        last = out.get(c, [])[-1][0] if out.get(c) else ""
+        by: dict[str, float] = {}
+        for d, v in pts:
+            by[d[:7]] = v
+        out.setdefault(c, []).extend((m, v) for m, v in sorted(by.items()) if m > last)
+        if pts[-1][0][:7] < last:   # 일별 자료가 월말 값보다 오래되면 날짜는 붙이지 않음
+            continue
+        cur = pts[-1][1]
+        flip = next((i for i in range(len(pts) - 1, 0, -1) if pts[i - 1][1] != cur), None)
+        meta[c] = {"as_of": pts[-1][0], **({"changed_on": pts[flip][0]} if flip is not None else {})}
+    return out, meta
+
+
 def rate_summary(pts: list[tuple[str, float]]) -> dict | None:
     if not pts:
         return None
@@ -491,8 +512,17 @@ def build(raw: dict, prev: dict | None = None) -> dict:
             warn.append("OECD 소득·렌트 대비 집값 없음")
 
     if raw.get("bis_cbpol"):
-        cb = parse_cbpol(raw["bis_cbpol"])
-        out["rates"] = {"nz": rate_summary(cb.get("NZ", [])), "au": rate_summary(cb.get("AU", [])),
+        daily = parse_cbpol(raw["bis_cbpol_d"]) if raw.get("bis_cbpol_d") else {}
+        # 일별 자료를 못 받았으면 매일 브리핑에 실린 뉴질랜드 값이라도 쓴다 (더 최근일 때만)
+        for c, r in (raw.get("brief_rates") or {}).items():
+            if c in ("NZ", "AU") and r.get("as_of") and r.get("value") is not None and r["as_of"] > (daily.get(c) or [("", 0)])[-1][0]:
+                pts = [(r["changed_on"], r["value"])] if r.get("changed_on") and r["changed_on"] < r["as_of"] else []
+                daily[c] = [p for p in daily.get(c, []) if not pts or p[0] < pts[0][0]] + pts + [(r["as_of"], r["value"])]
+        cb, dmeta = extend_cbpol(parse_cbpol(raw["bis_cbpol"]), daily)
+        if not daily:
+            warn.append("일별 정책금리 없음 — 월말 값만")
+        out["rates"] = {"nz": {**(rate_summary(cb.get("NZ", [])) or {}), **dmeta.get("NZ", {})} or None,
+                        "au": {**(rate_summary(cb.get("AU", [])) or {}), **dmeta.get("AU", {})} or None,
                         "series": [{"m": m, "nz": v, "au": dict(cb.get("AU", [])).get(m)} for m, v in cb.get("NZ", []) if m >= "2015"]}
     else:
         warn.append("정책금리 없음")
@@ -632,6 +662,7 @@ def fetch_all() -> dict:
 
         get("bis_spp", URL["bis_spp"])
         get("bis_cbpol", URL["bis_cbpol"])
+        get("bis_cbpol_d", URL["bis_cbpol_d"].format(start=(datetime.now(timezone.utc) - timedelta(days=100)).date().isoformat()))
         get("oecd", URL["oecd"])
         if not raw.get("oecd") or "HPI_YDH_AVG" not in raw["oecd"]:
             get("oecd", URL["oecd_all"])
@@ -668,9 +699,18 @@ def fetch_all() -> dict:
     return raw
 
 
+def brief_rates(data_dir: Path) -> dict:
+    """매일 브리핑(latest.json)에 실린 기준금리 — 일별 BIS 를 못 받았을 때의 예비 값."""
+    try:
+        ex = json.loads((data_dir / "latest.json").read_text(encoding="utf-8")).get("extras") or {}
+        return (ex.get("policy_rates") or {}).get("rates") or {}
+    except (OSError, ValueError):
+        return {}
+
+
 def load_raw(d: Path) -> dict:
     """개발용: 탐색 때 받아 둔 파일 이름 그대로."""
-    names = {"bis_spp": "bis_spp.csv", "bis_cbpol": "bis_cbpol.csv", "oecd": "oecd_hp.csv", "qv": "qv.html",
+    names = {"bis_spp": "bis_spp.csv", "bis_cbpol": "bis_cbpol.csv", "bis_cbpol_d": "bis_cbpol_d.csv", "oecd": "oecd_hp.csv", "qv": "qv.html",
              "qv_report": "qv_article.html", "abs_page": "abs_latest.html"}
     raw: dict = {}
     for k, n in names.items():
@@ -724,6 +764,8 @@ def add_ai(data: dict, no_ai: bool) -> None:
 def main(argv: list[str] | None = None) -> int:
     argv = sys.argv[1:] if argv is None else argv
     raw = load_raw(Path(argv[argv.index("--raw") + 1])) if "--raw" in argv else fetch_all()
+    if "--raw" not in argv:
+        raw["brief_rates"] = brief_rates(OUT.parent)
     try:
         prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     except ValueError:

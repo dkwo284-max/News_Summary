@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,23 @@ def tz(cfg: dict) -> ZoneInfo:
 
 def now_local(cfg: dict) -> datetime:
     return datetime.now(timezone.utc).astimezone(tz(cfg))
+
+
+# 구글 뉴스가 언론사 이름 자리에 주소를 넣어 줄 때 쓰는 이름 (이름이 확실한 곳만 — 모르면 짧은 주소로)
+OUTLETS = {"franklintimes.co.nz": "Franklin Times", "futurefive.co.nz": "FutureFive", "dt.co.kr": "디지털타임스", "decenter.kr": "디센터",
+           "news.sbs.co.kr": "SBS 뉴스", "sbs.co.kr": "SBS", "nzherald.co.nz": "NZ Herald", "stuff.co.nz": "Stuff", "rnz.co.nz": "RNZ", "1news.co.nz": "1News"}
+
+
+def outlet_name(name: str) -> str:
+    """언론사 이름이 'https://awaaz.co.nz/' 처럼 주소로 오면 이름(아는 곳) 또는 짧은 주소로 바꾼다. 'Interest.co.nz' 같은 진짜 이름은 그대로."""
+    raw = (name or "").strip()
+    host = re.sub(r"^(?:www\d?|m)\.", "", re.sub(r"^https?://", "", raw, flags=re.I), flags=re.I).split("/")[0].strip()
+    if not re.fullmatch(r"[\w-]+(?:\.[\w-]+)+", host, re.A):
+        return raw
+    known = OUTLETS.get(host.lower())
+    if raw == host:   # 접두사가 없던 이름: 아는 소문자 주소만 바꾼다
+        return known if known and host == host.lower() else raw
+    return known or host.lower()
 
 
 @dataclass
