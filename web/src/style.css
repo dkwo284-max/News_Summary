@@ -1201,14 +1201,14 @@ body.has-player { padding-bottom: 76px; }
 
 /* 이민 알림 더 보기 · 머리 부분의 날씨·환율 줄 */
 .alert-more { margin-top: 8px; border: 0; background: none; color: inherit; font-weight: 700; font-size: .85rem; padding: 6px 0; min-height: 36px; cursor: pointer; text-decoration: underline; }
-.extras { -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); padding-right: 24px; }
+.extras { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); padding-right: 28px; }
 
 /* 주말 나들이 상단: 탭 + 한 줄 */
 .lhead-slim { padding-top: 10px; padding-bottom: 8px; }
 .lhead-src { margin-top: 6px; font-size: .78rem; color: var(--muted); }
 .lhead-src > summary { cursor: pointer; padding: 4px 0; min-height: 28px; }
 .lhead-src .board-note { margin: 4px 0 0; }
-.lview-bar { -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); padding-right: 20px; }
+.lview-bar { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); padding-right: 24px; }
 
 /* ── 최소 크기: 글자 12px, 누르는 곳 높이 36px (휴대폰에서 읽기·누르기 쉽게) ── */
 .cal-dd, .cal-free, .sec-label, .impact-badge, .cal-d small, .num-tile small, .alert-kind, .press,

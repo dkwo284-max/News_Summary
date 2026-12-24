@@ -25,10 +25,11 @@ export interface Incident {
 export const REGION_KO: Record<string, string> = { central: "도심", west: "서부", south: "남부", east: "동부", north: "북부(노스쇼어)" };
 /** 지도에 점으로 찍어도 되는가 (거리·건물까지 확인된 사건). 예전 기록(확실도 없음)은 좌표가 있으면 점으로 본다 */
 export const pinned = (e: Incident) => !!e.latlon && (e.precision ?? "exact") === "exact";
-/** 사건 위치를 한 줄로: 확실도에 맞춰 표현을 달리한다 */
-export function placeLabel(e: { location: string; suburb: string; precision?: string; region?: string }): string {
-  if (e.precision === "suburb") return EN ? `Around ${e.suburb || e.location} (suburb only)` : `${e.suburb || e.location} 일대 (동네까지만 확인)`;
-  if (e.precision === "region") return `오클랜드 ${REGION_KO[e.region ?? ""] ?? ""} (구체 위치 미공개)`;
+/** 사건 위치를 한 줄로: 확실도에 맞춰 표현을 달리한다. short = 기사 카드처럼 좁은 곳에서 괄호 설명을 뺀 모양 */
+export function placeLabel(e: { location: string; suburb: string; precision?: string; region?: string }, short = false): string {
+  const at = e.suburb || e.location;
+  if (e.precision === "suburb") return EN ? `Around ${at}${short ? "" : " (suburb only)"}` : `${at} 일대${short ? "" : " (동네까지만 확인)"}`;
+  if (e.precision === "region") return `오클랜드 ${REGION_KO[e.region ?? ""] ?? ""}${short ? "" : " (구체 위치 미공개)"}`;
   if (e.precision === "none") return "위치 미공개";
   return e.suburb || e.location;
 }

@@ -116,7 +116,7 @@ function placeOf(h: H, it: Item): HTMLElement | null {
   const inc = it.incident;
   if (!inc || !(inc.suburb || inc.location || inc.precision)) return null;
   const el = (text: string, title: string, sure = true) => h("span", { class: `nc-place${sure ? "" : " muted"}`, title }, `📍 ${text}`);
-  if (inc.precision) return el(placeLabel(inc), inc.location || "기사 원문에 구체적인 장소가 없어요", inc.precision === "exact");
+  if (inc.precision) return el(placeLabel(inc, true), inc.precision === "exact" ? inc.location : `${placeLabel(inc)}${inc.location ? ` · ${inc.location}` : ""}`, inc.precision === "exact");
   if (!vaguePlace(inc.location)) return el(inc.suburb || inc.location, inc.location);
   if (!/^(auckland( central)?)?$/i.test(inc.suburb)) return el(inc.suburb, inc.location);
   return el("위치 미공개", "기사에 구체적인 장소가 없어요", false);
