@@ -1,0 +1,36 @@
+name: Trip climate averages
+
+# 1년에 한 번(또는 수동): '이달의 여행지' 34곳의 최근 10년 달별 평균 기온·비 온 날을 Open-Meteo 과거 날씨에서 계산해
+# web/public/data/trips-climate.json 으로 저장합니다. 글과 별점(trips.json)은 사람이 적는 파일이라 여기서 고치지 않습니다.
+# 평균은 거의 안 바뀌고 AI 를 쓰지 않습니다. 매일 도는 실행에는 들어 있지 않습니다. 한 곳에 12초씩 쉬어 7~8분쯤 걸립니다.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "전부 다시 받기(true). 비우면 빠진 곳만"
+        default: ""
+  schedule:
+    - cron: "41 4 9 1 *"
+
+permissions:
+  contents: write
+
+jobs:
+  climate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q httpx
+      - run: python scripts/trips.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+      - name: Commit
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/public/data/trips-climate.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: trip climate averages"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

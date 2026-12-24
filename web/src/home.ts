@@ -238,6 +238,11 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
     calSlot.append(...[g, c].filter((x): x is HTMLElement => !!x));
   }).catch(() => undefined);
 
+  //    🧭 이달(하순이면 다음 달)에 가기 좋은 여행지 — 그림이 들어 있어 따로 받는다
+  const tripSlot = h("div", { class: "home-slot" });
+  b.append(tripSlot);
+  void import("./trips").then((x) => x.tripCard(h)).then((c) => { if (tripSlot.isConnected) tripSlot.append(c); }).catch(() => undefined);
+
   // 8) 주간 날씨 · 오늘 치안
   const wx = weatherCard(h, brief, ctx.liveWx);
   if (wx) b.append(wx);

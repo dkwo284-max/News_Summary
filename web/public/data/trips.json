@@ -1,0 +1,1681 @@
+{
+ "updated": "2026-12-25",
+ "until": "2027-12-31",
+ "note": "별점(최고·좋음·보통·쉬는 철)은 공식 관광 안내와 환경보호부(DOC) 등의 계절 설명을 읽고 이 앱이 매긴 거예요. 공식 등급이 아니에요. 공식 페이지는 검색 결과로 확인했고, 날짜와 운영은 바뀔 수 있으니 떠나기 전에 링크에서 다시 확인하세요.",
+ "note_en": "The ratings (best, good, fair, off season) are this app's own reading of official tourism and DOC seasonal advice, not an official grade. Official pages were checked through search results. Dates and services change, so check the links before you go.",
+ "months": {
+  "1": {
+   "s": "한여름",
+   "t": "바다와 섬이 가장 좋은 달",
+   "t_en": "The month for beaches and islands",
+   "d": "물이 따뜻하고 낮이 길어요. 학교 방학이라 인기 있는 곳은 숙소부터 잡아야 해요.",
+   "d_en": "Warm water and long days. It is school holidays, so book rooms first in popular places.",
+   "todo": ["그레이트워크(밀포드·루트번·케플러) 걷기 철은 4월 30일까지예요. 남은 자리는 DOC 예약 화면에서 봐요."],
+   "todo_en": ["The Great Walks season (Milford, Routeburn, Kepler) runs to 30 April. Check DOC for remaining spaces."],
+   "pic": "coromandel",
+   "s_en": "Midsummer"
+  },
+  "2": {
+   "s": "늦여름",
+   "t": "물은 그대로, 사람은 줄어드는 달",
+   "t_en": "Still warm, with fewer people",
+   "d": "방학이 끝나 한산해지는데 바다는 아직 따뜻해요. 와이탕이 데이 연휴와 아르데코 축제 주말만 붐벼요.",
+   "d_en": "Schools are back but the sea is still warm. Only Waitangi weekend and the Art Deco Festival are busy.",
+   "todo": ["3월 말 부활절 연휴에 갈 곳은 지금 숙소를 잡아요."],
+   "todo_en": ["Book now for Easter at the end of March."],
+   "pic": "bay-of-islands",
+   "s_en": "Late summer"
+  },
+  "3": {
+   "s": "초가을",
+   "t": "걷기와 운전에 좋은 달",
+   "t_en": "Made for walking and driving",
+   "d": "여름 인파가 빠지고 날은 아직 따뜻해요. 부활절 연휴는 미리 잡아요.",
+   "d_en": "The summer crowds have gone and it is still warm. Book Easter ahead.",
+   "todo": ["단풍을 보려면 4월 말~5월 초 퀸스타운 항공권을 지금 봐요."],
+   "todo_en": ["For autumn colours, look at Queenstown flights for late April and early May now."],
+   "pic": "abel-tasman",
+   "s_en": "Early autumn"
+  },
+  "4": {
+   "s": "가을 절정",
+   "t": "금빛 단풍의 달",
+   "t_en": "Golden leaves",
+   "d": "애로우타운과 센트럴 오타고가 금빛으로 물들고 웰링턴은 바람이 가장 약해요.",
+   "d_en": "Arrowtown and Central Otago turn gold, and Wellington is at its calmest.",
+   "todo": ["그레이트워크와 통가리로 여름 걷기 철이 이달 말에 끝나요."],
+   "todo_en": ["The Great Walks and the easy Tongariro season end this month."],
+   "pic": "wanaka",
+   "s_en": "Peak autumn"
+  },
+  "5": {
+   "s": "늦가을",
+   "t": "온천 김이 오르는 달",
+   "t_en": "Steam over the hot pools",
+   "d": "성수기 사이의 한산한 달이에요. 온천과 별, 금빛 정원을 골라요.",
+   "d_en": "A quiet month between peaks. Choose hot pools, stars and golden gardens.",
+   "todo": ["다음 시즌(11월~) 그레이트워크 예약이 보통 5월에 열려요. 밀포드 트랙을 걷고 싶다면 날짜를 챙겨요."],
+   "todo_en": ["Bookings for next season's Great Walks usually open in May. Note the date if you want the Milford Track."],
+   "pic": "hanmer",
+   "s_en": "Late autumn"
+  },
+  "6": {
+   "s": "초겨울",
+   "t": "별과 고래의 달",
+   "t_en": "Stars and whales",
+   "d": "밤이 1년 중 가장 길어요. 마타리키 연휴에 별을 보러 가기 좋아요.",
+   "d_en": "The longest nights of the year. The Matariki weekend is perfect for stargazing.",
+   "todo": ["스키장은 보통 6월 중순부터 열지만 눈이 모자라면 늦어져요.", "7월 방학에 스키를 타려면 숙소를 이달에 잡아요."],
+   "todo_en": ["Ski fields usually open from mid-June, later if snow is short.", "Book rooms this month for the July ski holidays."],
+   "pic": "stewart",
+   "s_en": "Early winter"
+  },
+  "7": {
+   "s": "한겨울",
+   "t": "눈과 온천의 달",
+   "t_en": "Snow and hot pools",
+   "d": "스키장이 열리고 온천이 제맛이에요. 2주 방학에는 산과 숙소가 붐벼요.",
+   "d_en": "The ski fields are open and hot pools are at their best. The two-week school holidays are busy.",
+   "todo": ["산길은 아침에 얼어요. 체인을 챙기고 도로 상황을 먼저 봐요."],
+   "todo_en": ["Mountain roads ice over in the morning: carry chains and check road conditions."],
+   "pic": "tranzalpine",
+   "s_en": "Midwinter"
+  },
+  "8": {
+   "s": "늦겨울",
+   "t": "하늘이 맑은 남섬의 달",
+   "t_en": "Clear skies in the south",
+   "d": "남섬 서쪽이 1년 중 가장 건조한 때예요. 방학이 끝나 어디든 한산해요.",
+   "d_en": "The driest time on the South Island's west side, and quiet everywhere once school is back.",
+   "todo": ["벚꽃을 보려면 9월 말 크라이스트처치 일정을 지금 잡아요."],
+   "todo_en": ["For cherry blossom, plan a late-September trip to Christchurch now."],
+   "pic": "west-coast",
+   "s_en": "Late winter"
+  },
+  "9": {
+   "s": "초봄",
+   "t": "벚꽃과 봄 스키의 달",
+   "t_en": "Blossom and spring skiing",
+   "d": "꽃이 피기 시작하는데 산에는 아직 눈이 있어요. 하루에 봄과 겨울을 다 만나요.",
+   "d_en": "Flowers are opening while snow is still on the mountains: two seasons in one day.",
+   "todo": ["3학기 방학이 이달 말에 시작돼요. 항공권은 그 전 주가 여유로워요."],
+   "todo_en": ["The school holidays start late this month, so the week before is easier."],
+   "pic": "cromwell",
+   "s_en": "Early spring"
+  },
+  "10": {
+   "s": "봄",
+   "t": "꽃과 새의 달",
+   "t_en": "Flowers and birds",
+   "d": "정원이 가장 화사하고 새들이 둥지를 틀어요. 날씨가 자주 바뀌니 겉옷을 챙겨요.",
+   "d_en": "Gardens are at their brightest and birds are nesting. The weather changes fast, so pack a jacket.",
+   "todo": ["여름 성수기(12월 말~1월) 숙소와 렌터카는 지금이 마지막 기회예요."],
+   "todo_en": ["Now is the time to book rooms and cars for the late December to January peak."],
+   "pic": "taranaki",
+   "s_en": "Spring"
+  },
+  "11": {
+   "s": "늦봄",
+   "t": "루핀이 피고 산길이 열리는 달",
+   "t_en": "Lupins bloom and the mountain tracks open",
+   "d": "그레이트워크와 통가리로 걷기 철이 시작돼요. 방학 전이라 한산해요.",
+   "d_en": "The Great Walks and Tongariro seasons begin, and it is quiet before the holidays.",
+   "todo": ["테카포 루핀은 이달 말부터예요. 날짜는 해마다 1~2주 달라져요."],
+   "todo_en": ["Tekapo's lupins start late this month; the timing shifts by a week or two each year."],
+   "pic": "mt-cook",
+   "s_en": "Late spring"
+  },
+  "12": {
+   "s": "초여름",
+   "t": "붉은 포후투카와의 달",
+   "t_en": "Pōhutukawa in red",
+   "d": "북쪽 해안에는 포후투카와, 남섬 호숫가에는 루핀이 피어요. 방학 전 중순까지가 한산해요.",
+   "d_en": "Pōhutukawa on the northern coast, lupins by the southern lakes. It is quietest before the school holidays start.",
+   "todo": ["성탄절 당일은 쉬는 곳이 많아요. 25일 일정은 미리 확인해요."],
+   "todo_en": ["Many places close on Christmas Day, so check plans for the 25th."],
+   "pic": "bay-of-islands",
+   "s_en": "Early summer"
+  }
+ },
+ "picks": {
+  "1": ["bay-of-islands", "mt-cook", "taranaki", "goat-island"],
+  "2": ["napier", "abel-tasman", "coromandel", "dunedin"],
+  "3": ["milford", "cape-reinga", "wanaka", "waiheke"],
+  "4": ["queenstown", "hobbiton", "wellington", "stewart"],
+  "5": ["rotorua", "queenstown", "tekapo", "hobbiton"],
+  "6": ["tekapo", "kaikoura", "west-coast", "waitomo"],
+  "7": ["queenstown", "ruapehu", "rotorua", "hanmer"],
+  "8": ["milford", "tranzalpine", "kaikoura", "waitomo"],
+  "9": ["christchurch", "wanaka", "wellington", "tiritiri"],
+  "10": ["christchurch", "hobbiton", "muriwai", "tiritiri"],
+  "11": ["tekapo", "tongariro", "oamaru", "taranaki"],
+  "12": ["coromandel", "tekapo", "taranaki", "cromwell"]
+ },
+ "events": [
+  {
+   "from": "2026-11-01",
+   "to": "2027-04-30",
+   "place": "milford",
+   "title": "밀포드·루트번 트랙 걷기 철",
+   "title_en": "Milford and Routeburn Track season",
+   "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/milford-track/"
+  },
+  {
+   "from": "2026-12-19",
+   "to": "2027-01-24",
+   "place": "taranaki",
+   "title": "뉴플리머스 빛 축제 (무료)",
+   "title_en": "New Plymouth Festival of Lights (free)",
+   "u": "https://www.npdc.govt.nz/council/news/2026/november/summer-set-to-shine-as-tsb-festival-of-lights-unveils-new-programme/"
+  },
+  {
+   "from": "2027-02-06",
+   "to": "2027-02-06",
+   "place": "bay-of-islands",
+   "title": "와이탕이 데이 축제 (무료)",
+   "title_en": "Waitangi Day festival (free)",
+   "u": "https://www.waitangi.org.nz/whats-on/waitangi-day"
+  },
+  {
+   "from": "2027-02-18",
+   "to": "2027-02-21",
+   "place": "napier",
+   "title": "네이피어 아르데코 축제",
+   "title_en": "Napier Art Deco Festival",
+   "u": "https://www.hawkesbaynz.com/see-and-do/art-design-and-culture/the-art-deco-guide/napier-art-deco-festival/"
+  },
+  {
+   "from": "2027-03-12",
+   "to": "2027-03-13",
+   "place": "wanaka",
+   "title": "와나카 A&P 쇼",
+   "title_en": "Wānaka A&P Show",
+   "u": "https://www.wanakashow.co.nz/"
+  },
+  {
+   "from": "2027-03-13",
+   "to": "2027-03-13",
+   "place": "west-coast",
+   "title": "호키티카 와일드푸드 축제",
+   "title_en": "Hokitika Wildfoods Festival",
+   "u": "https://westlanddc.govt.nz/notices-news-and-events/hokitika-wildfoods-festival-2027-date-confirmed/"
+  },
+  {
+   "from": "2027-04-15",
+   "to": "2027-04-18",
+   "place": "queenstown",
+   "title": "애로우타운 가을 축제",
+   "title_en": "Arrowtown Autumn Festival",
+   "u": "https://arrowtownautumnfestival.co.nz/"
+  },
+  {
+   "from": "2027-06-12",
+   "to": "2027-10-10",
+   "place": "wanaka",
+   "title": "카드로나 스키 시즌",
+   "title_en": "Cardrona ski season",
+   "u": "https://cardrona-treblecone.com/mountains/opening-hours",
+   "tentative": true
+  },
+  {
+   "from": "2027-06-26",
+   "to": "2027-09-26",
+   "place": "wanaka",
+   "title": "트레블콘 스키 시즌",
+   "title_en": "Treble Cone ski season",
+   "u": "https://cardrona-treblecone.com/mountains/opening-hours",
+   "tentative": true
+  },
+  {
+   "from": "2027-09-16",
+   "to": "2027-10-03",
+   "place": "wellington",
+   "title": "월드 오브 웨어러블아트 (WOW)",
+   "title_en": "World of WearableArt (WOW)",
+   "u": "https://www.wellingtonnz.com/visit/events/world-of-wearableart-show"
+  },
+  {
+   "from": "2027-10-29",
+   "to": "2027-11-07",
+   "place": "taranaki",
+   "title": "타라나키 가든 축제",
+   "title_en": "Taranaki Garden Festival",
+   "u": "https://www.scoop.co.nz/stories/CU2602/S00249/call-to-dig-in-for-landmark-garden-celebration.htm"
+  }
+ ],
+ "places": [
+  {
+   "id": "waiheke",
+   "orig": "Waiheke Island",
+   "name": "와이헤케 섬",
+   "name_en": "Waiheke Island",
+   "short": "와이헤케 섬",
+   "short_en": "Waiheke",
+   "area": "오클랜드",
+   "area_en": "Auckland",
+   "island": "N",
+   "ll": [-36.795, 175.05],
+   "lab": "R",
+   "scene": "vine",
+   "themes": ["beach", "food"],
+   "go": {"by": "boat", "min": 40, "t": "오클랜드 다운타운에서 배로 약 40분", "t_en": "About 40 min by ferry from downtown Auckland"},
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "해변과 버스 여행이라 유모차도 다니기 좋아요",
+   "kids_t_en": "Beaches and buses, easy with a pram",
+   "m": "333321112223",
+   "one": "배로 40분, 해변과 포도밭이 있는 섬",
+   "one_en": "An island of beaches and vineyards, 40 minutes by ferry",
+   "why": [
+    {"m": [12, 1, 2], "t": "오네로아·오네탕이 해변에서 물놀이하기 좋은 한여름이에요", "t_en": "High summer for swimming at Oneroa and Onetangi beaches"},
+    {"m": [3, 4], "t": "여름보다 덜 붐비고 날이 온화해서 해변과 와이너리를 함께 즐기기 좋아요", "t_en": "Milder and less crowded than summer, good for beaches and wineries together"}
+   ],
+   "warn": [
+    {"m": [12, 1, 2], "t": "가장 붐비는 때라 배는 출발 60분 전에 가 있으라고 안내해요", "t_en": "Peak season: the ferry company suggests arriving 60 minutes early"},
+    {"m": [6, 7, 8], "t": "일부 와이너리와 식당은 겨울에 영업시간을 줄여요", "t_en": "Some wineries and restaurants keep shorter hours in winter"}
+   ],
+   "tip": "자리를 정하지 않고 온 순서대로 타는 배예요. 돌아오는 배 시간도 함께 확인해요",
+   "tip_en": "Boarding is first come, first served, so check the return sailings too",
+   "links": [{"n": "배 시간·요금", "n_en": "Ferry times and fares", "u": "https://www.fullers.co.nz/destinations-and-experiences/destinations/waiheke-island/"}],
+   "src": [
+    {"n": "Fullers360", "u": "https://www.fullers.co.nz/fullers360-blog/auckland-things-to-do/anzac-weekend_-2026/"},
+    {"n": "Tourism New Zealand", "u": "https://www.newzealand.com/au/waiheke-island/"}
+   ],
+   "maps": "Waiheke Island Ferry Terminal, Auckland",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "tiritiri",
+   "orig": "Tiritiri Matangi Island",
+   "name": "티리티리 마탕이 새 섬",
+   "name_en": "Tiritiri Matangi Island",
+   "short": "티리티리 마탕이",
+   "short_en": "Tiritiri",
+   "area": "오클랜드",
+   "area_en": "Auckland",
+   "island": "N",
+   "ll": [-36.6, 174.89],
+   "lab": "R",
+   "scene": "bird",
+   "themes": ["wildlife", "walk"],
+   "go": {"by": "boat", "min": 75, "t": "다운타운에서 배로 약 75~80분 · 걸프하버에서 25분", "t_en": "75–80 min by ferry from downtown, 25 min from Gulf Harbour"},
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "자원봉사 해설 산책(1시간~2시간 30분)이 있어 초등생에게 좋아요",
+   "kids_t_en": "Volunteer-guided walks (1 to 2.5 hours) suit school-age children",
+   "m": "222222223332",
+   "one": "타카헤와 코카코를 가까이 보는 보호구역 섬",
+   "one_en": "A predator-free sanctuary where you can meet takahē and kōkako",
+   "why": [
+    {"m": [9, 10, 11], "t": "짝짓기와 둥지 철이라 새소리가 가장 풍성해요", "t_en": "Courtship and nesting season, when the birdsong is at its richest"},
+    {"m": [6, 7, 8], "t": "꽃이 적은 겨울에는 설탕물 먹이통에 히히와 종소리새가 모여요", "t_en": "In winter hihi and bellbirds gather at the sugar-water feeders"}
+   ],
+   "warn": [
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "배는 보통 수~일요일만 떠요. 월·화요일은 공휴일이 아니면 쉬어요", "t_en": "Ferries normally run Wednesday to Sunday only, not on Mondays or Tuesdays unless it is a public holiday"},
+    {"m": [11, 12, 1, 2, 3, 4], "t": "인기가 많아 일찍 매진돼요", "t_en": "Sailings book out well ahead"}
+   ],
+   "tip": "섬에서는 음식을 팔지 않아 도시락이 필요해요. 가방은 꼭 닫히는 것으로 들고, 벌레와 씨앗이 없는지 확인해요",
+   "tip_en": "No food is sold on the island, so bring lunch. Bags must close fully, and check them for pests and seeds",
+   "links": [
+    {"n": "방문 안내", "n_en": "Plan your trip", "u": "https://tiritirimatangi.org.nz/plan-your-trip/"},
+    {"n": "배 예약", "n_en": "Ferry booking", "u": "https://www.exploregroup.co.nz/auckland/tiritiri-matangi-island/"}
+   ],
+   "src": [
+    {"n": "Supporters of Tiritiri Matangi", "u": "https://tiritirimatangi.org.nz/plan-your-trip/"},
+    {"n": "DOC", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/tiritiri-matangi-island/things-to-do/tiritiri-matangi-island-walks/"}
+   ],
+   "maps": "Tiritiri Matangi Island",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "muriwai",
+   "orig": "Muriwai gannet colony",
+   "name": "무리와이 가넷 서식지",
+   "name_en": "Muriwai gannet colony",
+   "short": "무리와이",
+   "short_en": "Muriwai",
+   "area": "오클랜드",
+   "area_en": "Auckland",
+   "island": "N",
+   "ll": [-36.835, 174.425],
+   "lab": "L",
+   "scene": "gannet",
+   "themes": ["wildlife", "walk"],
+   "go": {"by": "car", "min": 40, "t": "오클랜드 서쪽으로 차로 약 40분", "t_en": "About 40 min west of Auckland by car"},
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "짧은 산책로라 아이와도 좋아요. 절벽이라 손을 잡아 주세요",
+   "kids_t_en": "A short track that suits children; hold hands near the cliffs",
+   "m": "332100122333",
+   "one": "검은 모래 해변 절벽에 가넷 1,200쌍이 둥지를 트는 곳",
+   "one_en": "About 1,200 pairs of gannets nest on the cliffs above a black-sand beach",
+   "why": [
+    {"m": [10, 11, 12, 1, 2], "t": "시 공원 안내가 권하는 때예요. 11월부터 새끼가 깨어나요", "t_en": "The window the council park page recommends; chicks hatch from November"}
+   ],
+   "warn": [
+    {"m": [5, 6], "t": "가넷이 떠나고 없는 때예요", "t_en": "The gannets have left the colony"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "모투타라 로드 쪽 입구는 안전 문제로 닫혔다고 안내돼 있어요. 마우카티아 베이 쪽으로 가요", "t_en": "The Motutara Road entrance has been listed as closed for safety; use the Maukatia Bay side"}
+   ],
+   "tip": "해 질 무렵 서쪽 바다로 지는 해와 함께 보면 좋아요",
+   "tip_en": "Go late in the day for sunset over the Tasman Sea",
+   "links": [{"n": "공원 안내", "n_en": "Park page", "u": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/find-park-beach/park-detail/220.html"}],
+   "src": [
+    {"n": "Auckland Council", "u": "https://ourauckland.aucklandcouncil.govt.nz/news/2026/12/four-walks-to-rediscover-this-summer/"},
+    {"n": "Tourism New Zealand", "u": "https://www.newzealand.com/nz/feature/muriwai-gannet-colony/"}
+   ],
+   "maps": "Muriwai Gannet Colony",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "goat-island",
+   "orig": "Goat Island Marine Reserve",
+   "name": "고트 아일랜드 해양보호구역",
+   "name_en": "Goat Island Marine Reserve",
+   "short": "고트 아일랜드",
+   "short_en": "Goat Island",
+   "area": "오클랜드 북쪽 레이",
+   "area_en": "Leigh, north of Auckland",
+   "island": "N",
+   "ll": [-36.27, 174.795],
+   "lab": "L",
+   "scene": "reef",
+   "themes": ["beach", "wildlife"],
+   "go": {"by": "car", "min": 90, "t": "오클랜드에서 차로 약 1시간 30분", "t_en": "About 1 h 30 min by car from Auckland"},
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "얕은 물에서도 도미가 보여요. 구명조끼나 튜브를 챙겨요",
+   "kids_t_en": "You can see snapper even in shallow water; bring flotation",
+   "m": "332211111123",
+   "one": "해변에서 바로 큰 도미를 만나는 스노클 명소",
+   "one_en": "Snorkel with big snapper straight off the beach",
+   "why": [{"m": [12, 1, 2], "t": "물이 따뜻하고, 여름에는 방어 떼가 작은 물고기를 쫓아 들어와요", "t_en": "Warm water, and in summer kingfish come in to hunt smaller fish"}],
+   "warn": [
+    {"m": [2, 3, 4], "t": "해변이 붐비는 때예요. 아침 일찍이 좋아요", "t_en": "The beach gets crowded; go early"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "동·북동풍이 20노트를 넘거나 너울이 1m를 넘는 날은 물에 들어가지 말라고 안내해요", "t_en": "DOC advises staying out of the water in east or north-east winds over 20 knots or swells over a metre"}
+   ],
+   "tip": "웻수트를 입으면 따뜻하고 몸도 잘 떠요. 처음이면 안내인이 있는 스노클을 해요",
+   "tip_en": "A wetsuit keeps you warm and afloat; join a guided snorkel if it is your first time",
+   "links": [
+    {"n": "DOC 안내", "n_en": "DOC page", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"}
+   ],
+   "src": [
+    {"n": "DOC", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/auckland/places/cape-rodney-okakari-point-marine-reserve-goat-island/"},
+    {"n": "DOC 2", "u": "https://www.doc.govt.nz/Documents/getting-involved/students-and-teachers/marine-reserves/visiting-cape-rodney-marine-reserve.pdf"}
+   ],
+   "maps": "Goat Island Marine Reserve",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "cape-reinga",
+   "orig": "Cape Reinga / Te Rerenga Wairua",
+   "name": "케이프 레잉가·테파키 모래언덕",
+   "name_en": "Cape Reinga and Te Paki dunes",
+   "short": "케이프 레잉가",
+   "short_en": "Cape Reinga",
+   "area": "노스랜드 끝",
+   "area_en": "Far North",
+   "island": "N",
+   "ll": [-34.43, 172.68],
+   "lab": "L",
+   "scene": "dune",
+   "themes": ["beach", "walk"],
+   "go": {"by": "car", "min": 360, "t": "오클랜드에서 카이타이아까지 약 4시간 30분, 거기서 1시간 30분 더", "t_en": "About 4 h 30 min to Kaitaia, then 1 h 30 min more"},
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "모래썰매는 아이들이 가장 좋아해요. 차 타는 시간이 길어요",
+   "kids_t_en": "Children love the sand sledding; it is a long drive",
+   "m": "223321111222",
+   "one": "두 바다가 만나는 북쪽 끝과 높이 150m 모래언덕",
+   "one_en": "The northern tip where two seas meet, and dunes up to 150 m high",
+   "why": [{"m": [3, 4], "t": "따뜻한 날이 이어지는데 여름 인파는 빠진 때예요", "t_en": "Still warm, with the summer crowds gone"}],
+   "warn": [
+    {"m": [6, 7, 8, 9], "t": "북섬 겨울은 비가 가장 많은 철이에요", "t_en": "Winter is the wettest season in the north"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "90마일 비치는 사륜구동과 물때 확인이 필요하고 렌터카는 들어갈 수 없어요", "t_en": "Ninety Mile Beach needs a 4WD and the right tide, and rental cars are not allowed"}
+   ],
+   "tip": "직접 운전이 부담되면 파이히아·카이타이아에서 떠나는 하루 버스 투어가 있어요",
+   "tip_en": "Day coach tours leave from Paihia and Kaitaia if you would rather not drive",
+   "links": [{"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.newzealand.com/nz/cape-reinga/"}],
+   "src": [
+    {"n": "Tourism New Zealand", "u": "https://www.newzealand.com/nz/cape-reinga/"},
+    {"n": "Tourism New Zealand 2", "u": "https://www.newzealand.com/nz/feature/ninety-mile-beach/"},
+    {"n": "Tourism New Zealand 3", "u": "https://www.newzealand.com/au/north-island/"}
+   ],
+   "maps": "Cape Reinga Lighthouse",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "bay-of-islands",
+   "orig": "Bay of Islands",
+   "name": "베이 오브 아일랜즈",
+   "name_en": "Bay of Islands",
+   "short": "베이 오브 아일랜즈",
+   "short_en": "Bay of Islands",
+   "area": "노스랜드 파이히아·러셀",
+   "area_en": "Paihia and Russell, Northland",
+   "island": "N",
+   "ll": [-35.28, 174.09],
+   "lab": "R",
+   "scene": "bay",
+   "themes": ["beach", "cruise", "wildlife"],
+   "go": {"by": "car", "min": 190, "t": "오클랜드에서 차로 약 3시간 10분", "t_en": "About 3 h 10 min by car from Auckland"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "배로 섬과 돌고래를 보고 해변에서 놀아요",
+   "kids_t_en": "Island and dolphin cruises, plus easy beaches",
+   "m": "333221111223",
+   "one": "섬 사이로 배를 타고 돌고래를 만나는 바다",
+   "one_en": "Cruise between the islands and look for dolphins",
+   "why": [
+    {"m": [12, 1, 2, 3], "t": "바닷물이 20~22도로 1년 중 가장 따뜻해요", "t_en": "The sea is at its warmest, 20 to 22 °C"},
+    {"m": [2], "t": "2월 6일 와이탕이 데이에는 새벽 5시 예배부터 무료 축제가 열려요", "t_en": "Waitangi Day on 6 February: a free festival that starts with a 5 am dawn service"},
+    {"m": [3, 4, 5], "t": "날은 아직 따뜻한데 여름보다 덜 붐벼요", "t_en": "Still warm, but quieter than summer"}
+   ],
+   "warn": [
+    {"m": [12, 1], "t": "학교 방학과 겹쳐 숙소와 배를 먼저 잡아야 해요", "t_en": "School holidays: book rooms and cruises first"},
+    {"m": [2], "t": "와이탕이 데이 당일에는 조약 기념지 전시관이 문을 닫아요", "t_en": "The Treaty Grounds buildings are closed on Waitangi Day itself"}
+   ],
+   "tip": "러셀은 파이히아에서 사람만 타는 배로 건너가면 편해요",
+   "tip_en": "Hop on the passenger ferry from Paihia to Russell",
+   "links": [
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://bay-of-islands.co.nz/things-to-do/dolphin-watching/"},
+    {"n": "와이탕이 조약 기념지", "n_en": "Waitangi Treaty Grounds", "u": "https://www.waitangi.org.nz/whats-on/waitangi-day"}
+   ],
+   "src": [
+    {"n": "Bay of Islands", "u": "https://bay-of-islands.co.nz/things-to-do/dolphin-watching/"},
+    {"n": "Waitangi Treaty Grounds", "u": "https://www.waitangi.org.nz/whats-on/waitangi-day"},
+    {"n": "Tourism New Zealand", "u": "https://www.newzealand.com/us/feature/bay-of-islands-to-taupo-journey/"}
+   ],
+   "maps": "Paihia Wharf",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "poor-knights",
+   "orig": "Poor Knights Islands",
+   "name": "푸어나이츠 제도",
+   "name_en": "Poor Knights Islands",
+   "short": "푸어나이츠",
+   "short_en": "Poor Knights",
+   "area": "노스랜드 투투카카",
+   "area_en": "Tutukaka, Northland",
+   "island": "N",
+   "ll": [-35.47, 174.74],
+   "lab": "R",
+   "scene": "arch",
+   "themes": ["beach", "wildlife", "cruise"],
+   "go": {"by": "car", "min": 150, "t": "투투카카까지 차로 약 2시간 30분, 거기서 배", "t_en": "About 2 h 30 min by car to Tutukaka, then a boat"},
+   "stay": 1,
+   "kids": 1,
+   "kids_t": "먼바다라 배멀미가 있을 수 있어요. 수영이 되는 아이에게 맞아요",
+   "kids_t_en": "Open sea, so seasickness is possible; best for children who can swim",
+   "m": "333221111123",
+   "one": "바다 동굴과 아치 사이에서 스노클·다이빙",
+   "one_en": "Snorkel and dive among sea caves and arches",
+   "why": [{"m": [12, 1, 2, 3], "t": "바닷물이 20~23도로 스노클하기 가장 좋아요", "t_en": "The water is 20 to 23 °C, the best time to snorkel"}],
+   "warn": [
+    {"m": [6, 7, 8, 9], "t": "물속은 가장 맑지만 물이 차가워 다이버에게 맞는 철이에요", "t_en": "Visibility is best but the water is cold: a season for divers"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "섬에 내릴 수는 없고 바다에서만 즐겨요", "t_en": "Landing on the islands is not allowed"}
+   ],
+   "tip": "먼바다로 나가는 배예요. 날씨로 취소될 때를 생각해 하루 여유를 둬요",
+   "tip_en": "It is an open-sea trip, so keep a spare day in case the weather stops it",
+   "links": [{"n": "투어 안내", "n_en": "Trips", "u": "https://www.diving.co.nz/"}],
+   "src": [{"n": "Dive! Tutukaka", "u": "https://www.diving.co.nz/"}],
+   "maps": "Tutukaka Marina",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "coromandel",
+   "orig": "Coromandel Peninsula",
+   "name": "코로만델",
+   "name_en": "Coromandel Peninsula",
+   "short": "코로만델",
+   "short_en": "Coromandel",
+   "area": "커시드럴 코브·핫워터비치",
+   "area_en": "Cathedral Cove and Hot Water Beach",
+   "island": "N",
+   "ll": [-36.83, 175.79],
+   "lab": "R",
+   "scene": "cove",
+   "themes": ["beach", "spa", "flower"],
+   "go": {"by": "car", "min": 155, "t": "휘티앙아까지 차로 약 2시간 35분~3시간 20분", "t_en": "2 h 35 min to 3 h 20 min by car to Whitianga"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "모래를 파서 온천 만들기는 아이들이 좋아해요. 뜨거운 물에 데지 않게 확인해요",
+   "kids_t_en": "Digging a hot pool is a hit with children; test the water first, it can scald",
+   "m": "333221111223",
+   "one": "바위 아치 해변과 모래를 파면 온천이 나오는 해변",
+   "one_en": "A rock-arch cove, and a beach where you dig your own hot pool",
+   "why": [
+    {"m": [12, 1], "t": "해안길을 따라 포후투카와가 붉게 피어요", "t_en": "Pōhutukawa bloom red along the coast"},
+    {"m": [1, 2, 3], "t": "물이 따뜻해 커시드럴 코브에서 물놀이하기 좋아요", "t_en": "Warm water for swimming at Cathedral Cove"}
+   ],
+   "warn": [
+    {"m": [12, 1], "t": "좁은 해안길과 주차장이 붐벼요", "t_en": "Narrow coastal roads and full car parks"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "핫워터비치는 간조 앞뒤 2시간에만 되고, 바위 양쪽 50m는 물살이 위험해 수영하면 안 돼요", "t_en": "Hot Water Beach works for two hours either side of low tide; never swim within 50 m of the rocks"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "주황·빨강 호우 특보가 내리면 커시드럴 코브 길이 닫혀요", "t_en": "The Cathedral Cove track closes under orange or red rain warnings"}
+   ],
+   "tip": "커시드럴 코브도 간조 때 가장 넓어요. 간조 시각 하나로 두 해변을 묶어요",
+   "tip_en": "Cathedral Cove is also widest at low tide, so plan both beaches around it",
+   "links": [
+    {"n": "커시드럴 코브 (DOC)", "n_en": "Cathedral Cove (DOC)", "u": "https://www.doc.govt.nz/news/media-releases/2026-media-releases/mautohe-cathedral-cove-to-reopen-caution-urged/"},
+    {"n": "핫워터비치", "n_en": "Hot Water Beach", "u": "https://thecoromandel.com/explore/hot-water-beach/"}
+   ],
+   "src": [
+    {"n": "DOC", "u": "https://www.doc.govt.nz/news/media-releases/2026-media-releases/mautohe-cathedral-cove-to-reopen-caution-urged/"},
+    {"n": "The Coromandel", "u": "https://thecoromandel.com/explore/hot-water-beach/"},
+    {"n": "The Coromandel 2", "u": "https://thecoromandel.com/pohutukawafest/"}
+   ],
+   "maps": "Hahei, Coromandel",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "hobbiton",
+   "orig": "Hobbiton Movie Set",
+   "name": "호비튼 영화 마을",
+   "name_en": "Hobbiton Movie Set",
+   "short": "호비튼",
+   "short_en": "Hobbiton",
+   "area": "와이카토 마타마타",
+   "area_en": "Matamata, Waikato",
+   "island": "N",
+   "ll": [-37.87, 175.68],
+   "lab": "L",
+   "scene": "hobbit",
+   "themes": ["flower", "city"],
+   "go": {"by": "car", "min": 130, "t": "오클랜드에서 차로 약 2시간 10분", "t_en": "About 2 h 10 min by car from Auckland"},
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "걷기 쉬운 정원 길이라 유아도 괜찮아요",
+   "kids_t_en": "Easy garden paths, fine for little ones",
+   "m": "222332222332",
+   "one": "동그란 문과 정원이 있는 반지의 제왕 마을",
+   "one_en": "The round doors and gardens of the Shire",
+   "why": [
+    {"m": [10, 11], "t": "봄꽃이 정원을 채우는 때예요", "t_en": "Spring flowers fill the gardens"},
+    {"m": [4, 5], "t": "나뭇잎이 금빛으로 물들어요. 5월부터는 예약도 쉬워져요", "t_en": "The trees turn gold, and from May tickets are easier to get"},
+    {"m": [6, 7, 8], "t": "아침 안개가 깔려 이야기 속 같고, 보통 1주 전이면 예약돼요", "t_en": "Morning mist makes it look like the story, and a week ahead is usually enough"}
+   ],
+   "warn": [
+    {"m": [11, 12, 1, 2, 3, 4], "t": "몇 주 전에 매진되기도 해요. 날짜를 정하면 표부터 사요", "t_en": "Tours can sell out weeks ahead: buy tickets first"},
+    {"m": [12], "t": "성탄절 당일은 쉬어요", "t_en": "Closed on Christmas Day"}
+   ],
+   "tip": "가이드 투어로만 들어갈 수 있어요. 와이토모와 1시간 15분 거리라 묶기 좋아요",
+   "tip_en": "Guided tours only. Waitomo is 1 h 15 min away, so the two combine well",
+   "links": [{"n": "예약·안내", "n_en": "Tickets", "u": "https://www.hobbitontours.com/"}],
+   "src": [
+    {"n": "Hobbiton", "u": "https://www.hobbitontours.com/shire-diaries/the-shire-through-the-seasons/"},
+    {"n": "Tourism New Zealand", "u": "https://traveltrade.newzealand.com/news/lord-of-the-rings-trip-new-zealand/"}
+   ],
+   "maps": "Hobbiton Movie Set Tours",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "waitomo",
+   "orig": "Waitomo Glowworm Caves",
+   "name": "와이토모 반딧불 동굴",
+   "name_en": "Waitomo Glowworm Caves",
+   "short": "와이토모",
+   "short_en": "Waitomo",
+   "area": "와이카토",
+   "area_en": "Waikato",
+   "island": "N",
+   "ll": [-38.26, 175.1],
+   "lab": "L",
+   "scene": "cave",
+   "themes": ["star", "wildlife", "cruise"],
+   "go": {"by": "car", "min": 150, "t": "오클랜드에서 차로 약 2시간 30분", "t_en": "About 2 h 30 min by car from Auckland"},
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "배를 타고 어둠 속 반딧불을 봐요. 어두운 곳을 무서워하면 미리 말해 주세요",
+   "kids_t_en": "A quiet boat ride in the dark under the glowworms",
+   "m": "222223332222",
+   "one": "배를 타고 올려다보는 반딧불 천장",
+   "one_en": "A silent boat ride under a ceiling of glowworms",
+   "why": [
+    {"m": [6, 7, 8], "t": "동굴 안은 1년 내내 온도가 같아서 춥고 비 오는 겨울 나들이로 좋아요", "t_en": "The cave stays the same temperature all year, so it is ideal on a cold wet day"}
+   ],
+   "warn": [{"m": [12, 1, 2, 3], "t": "여름과 방학에는 일찍 매진되니 예약하고 가요", "t_en": "Book ahead in summer and school holidays"}],
+   "tip": "반딧불 동굴 안에서는 사진과 동영상을 찍을 수 없어요. 찍고 싶다면 루아쿠리 동굴 투어를 골라요",
+   "tip_en": "No photos or video inside the Glowworm Caves; the Ruakuri Cave tour allows cameras",
+   "links": [{"n": "예약·안내", "n_en": "Tickets", "u": "https://www.waitomo.com/"}],
+   "src": [
+    {"n": "Waitomo", "u": "https://www.waitomo.com/plan/driving-times-to-waitomo"},
+    {"n": "Waitomo 2", "u": "https://www.waitomo.com/discover/more/frequently-asked-questions"}
+   ],
+   "maps": "Waitomo Glowworm Caves",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "rotorua",
+   "orig": "Rotorua",
+   "name": "로토루아",
+   "name_en": "Rotorua",
+   "short": "로토루아",
+   "short_en": "Rotorua",
+   "area": "베이 오브 플렌티",
+   "area_en": "Bay of Plenty",
+   "island": "N",
+   "ll": [-38.14, 176.25],
+   "lab": "L",
+   "scene": "geyser",
+   "themes": ["spa", "walk", "city"],
+   "go": {"by": "car", "min": 180, "t": "오클랜드에서 차로 약 3시간", "t_en": "About 3 h by car from Auckland"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "간헐천·온천·레드우드 숲까지 아이와 할 것이 가장 많은 곳 중 하나예요",
+   "kids_t_en": "Geysers, hot pools and redwoods: plenty for children",
+   "m": "222233332222",
+   "one": "간헐천과 온천, 마오리 문화가 모인 곳",
+   "one_en": "Geysers, hot pools and Māori culture",
+   "why": [
+    {"m": [5, 6, 7, 8], "t": "쌀쌀할수록 김이 오르는 온천이 제맛이에요. 온천은 3~8월이 인기예요", "t_en": "Cold air and rising steam: hot pools are most popular from March to August"}
+   ],
+   "warn": [{"m": [7], "t": "7월 방학에는 숙소와 체험을 먼저 잡아요", "t_en": "Book rooms and activities ahead for the July school holidays"}],
+   "tip": "레드우드 숲 나무 다리는 1년 내내 밤에도 열어서 비가 갠 저녁에 가기 좋아요",
+   "tip_en": "The Redwoods Treewalk opens in the evening all year",
+   "links": [{"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.rotoruanz.com/"}],
+   "src": [
+    {"n": "RotoruaNZ", "u": "https://www.rotoruanz.com/visit/plan-your-trip/getting-here-and-getting-around"},
+    {"n": "RotoruaNZ 2", "u": "https://www.rotoruanz.com/visit/stories-articles/july-2026/rotorua-after-dark-steam,-forest-firelight"}
+   ],
+   "maps": "Rotorua i-SITE",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "taupo",
+   "orig": "Taupō",
+   "name": "타우포·후카 폭포",
+   "name_en": "Taupō and Huka Falls",
+   "short": "타우포",
+   "short_en": "Taupō",
+   "area": "북섬 한가운데",
+   "area_en": "Central North Island",
+   "island": "N",
+   "ll": [-38.67, 176.08],
+   "lab": "L",
+   "scene": "falls",
+   "themes": ["beach", "spa", "walk"],
+   "go": {"by": "car", "min": 210, "t": "오클랜드에서 차로 약 3시간 30분", "t_en": "About 3 h 30 min by car from Auckland"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "호수 해변이 무료라 아이와 물놀이하기 좋아요",
+   "kids_t_en": "The lake beaches are free, good for a paddle with children",
+   "m": "332222222223",
+   "one": "바다 같은 호수와 하늘색 폭포, 무료 온천 물길",
+   "one_en": "A lake like a sea, sky-blue falls and a free hot stream",
+   "why": [
+    {"m": [12, 1, 2], "t": "호수 해변에서 무료로 수영하기 좋은 때예요", "t_en": "The time to swim from the free lake beaches"},
+    {"m": [6, 7, 8], "t": "오투무헤케 무료 온천 물길과 겨울 후카 폭포를 한산하게 즐겨요", "t_en": "The free Ōtumuheke hot stream and Huka Falls, without the crowds"}
+   ],
+   "warn": [{"m": [12, 1], "t": "학교 방학이라 호숫가 숙소를 먼저 잡아요", "t_en": "School holidays: book lakeside rooms first"}],
+   "tip": "통가리로와 루아페후 스키장으로 가는 길목이라 하루 쉬어 가기 좋아요",
+   "tip_en": "A good overnight stop on the way to Tongariro and the ski fields",
+   "links": [{"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.lovetaupo.com/"}],
+   "src": [{"n": "Love Taupō", "u": "https://www.lovetaupo.com/en/discover/our-stories/top-10-ways-to-enjoy-taupo-year-round/"}],
+   "maps": "Huka Falls",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "tongariro",
+   "orig": "Tongariro Alpine Crossing",
+   "name": "통가리로 알파인 크로싱",
+   "name_en": "Tongariro Alpine Crossing",
+   "short": "통가리로",
+   "short_en": "Tongariro",
+   "area": "통가리로 국립공원",
+   "area_en": "Tongariro National Park",
+   "island": "N",
+   "ll": [-39.14, 175.64],
+   "lab": "L",
+   "scene": "volcano",
+   "themes": ["walk"],
+   "go": {"by": "car", "min": 270, "t": "오클랜드에서 차로 약 4시간 30분~5시간", "t_en": "4 h 30 min to 5 h by car from Auckland"},
+   "stay": 2,
+   "kids": 0,
+   "kids_t": "19.4km를 7~8시간 걷는 높은 체력의 길이라 어린아이와는 무리예요",
+   "kids_t_en": "19.4 km in 7 to 8 hours, high fitness needed: not for young children",
+   "m": "333310000133",
+   "one": "에메랄드빛 화산 호수를 넘는 하루 걷기",
+   "one_en": "A one-day walk over volcanoes and emerald lakes",
+   "why": [{"m": [11, 12, 1, 2, 3, 4], "t": "눈이 녹아 걸을 수 있는 철이에요. 환경보호부는 10월 말~5월 중순을 권해요", "t_en": "Snow-free season: DOC recommends late October to mid-May"}],
+   "warn": [
+    {"m": [5, 6, 7, 8, 9, 10], "t": "5월부터 10월 말까지는 전문가용 겨울 코스예요. 아이젠·피켈·헬멧이 필요하고 가이드를 권해요", "t_en": "From May to late October it is graded Expert: crampons, ice axe and helmet, and a guide is advised"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "산 날씨가 나쁘면 걷지 말라고 안내해요. 예약(무료)도 권해요", "t_en": "Do not go in bad weather. DOC asks walkers to make a free booking"}
+   ],
+   "tip": "걷는 철에는 출발점 주차가 4시간까지예요. 끝나는 곳에 차를 두고 셔틀로 출발점에 가요. 날씨 예비일도 하루 둬요",
+   "tip_en": "In season, parking at the start is limited to 4 hours, so park at the finish and take a shuttle. Keep a spare day for weather",
+   "links": [{"n": "DOC 안내·예약", "n_en": "DOC page and booking", "u": "https://www.doc.govt.nz/tongariroalpinecrossing"}],
+   "src": [
+    {"n": "DOC", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/central-north-island/places/tongariro-national-park/things-to-do/tracks/tongariro-alpine-crossing/"}
+   ],
+   "maps": "Mangatepopo Car Park, Tongariro",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "ruapehu",
+   "orig": "Mt Ruapehu ski fields",
+   "name": "루아페후 스키장",
+   "name_en": "Mt Ruapehu ski fields",
+   "short": "루아페후",
+   "short_en": "Mt Ruapehu",
+   "area": "와카파파·투로아",
+   "area_en": "Whakapapa and Tūroa",
+   "island": "N",
+   "ll": [-39.25, 175.54],
+   "lab": "L",
+   "scene": "ski",
+   "themes": ["snow"],
+   "go": {"by": "car", "min": 270, "t": "오클랜드에서 차로 약 4시간 30분~5시간", "t_en": "4 h 30 min to 5 h by car from Auckland"},
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "와카파파에 초보 전용 구역(해피밸리)이 있어요",
+   "kids_t_en": "Whakapapa has a learners' area, Happy Valley",
+   "m": "000001332200",
+   "one": "비행기 없이 갈 수 있는 북섬의 눈 산",
+   "one_en": "Snow you can drive to from Auckland",
+   "why": [{"m": [7, 8], "t": "눈이 쌓이는 한겨울이에요. 2026년 시즌은 7월 4일부터로 안내됐어요", "t_en": "Mid-winter snow. The 2026 season was announced from 4 July"}],
+   "warn": [
+    {"m": [11, 12, 1, 2, 3, 4, 5], "t": "눈이 없는 철이에요. 이때는 통가리로 걷기가 좋아요", "t_en": "No snow: walk the Tongariro Crossing instead"},
+    {"m": [6], "t": "개장일은 눈에 따라 바뀌어요. 문 열기 전일 수 있어요", "t_en": "Opening depends on snow and may be later than planned"},
+    {"m": [7, 8, 9, 10], "t": "산길은 얼 수 있어요. 체인을 챙기고 아침에 도로 상황을 확인해요", "t_en": "The mountain roads can ice over: carry chains and check the morning road report"}
+   ],
+   "tip": "2027년 개장일은 아직 발표 전이에요. 보통 7월 초부터 10월까지로 잡으면 돼요",
+   "tip_en": "2027 dates are not out yet; early July to October is a fair guide",
+   "links": [{"n": "와카파파", "n_en": "Whakapapa", "u": "https://www.whakapapa.com/"}, {"n": "투로아", "n_en": "Tūroa", "u": "https://www.pureturoa.nz/"}],
+   "src": [
+    {"n": "Whakapapa", "u": "https://www.whakapapa.com/"},
+    {"n": "Pure Tūroa", "u": "https://www.pureturoa.nz/"},
+    {"n": "Visit Ruapehu", "u": "https://www.visitruapehu.com/see-do/ski/whakapapa-ski-area-and-happy-valley"}
+   ],
+   "maps": "Whakapapa Ski Area",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "taranaki",
+   "orig": "New Plymouth and Taranaki Maunga",
+   "name": "뉴플리머스·타라나키산",
+   "name_en": "New Plymouth and Taranaki",
+   "short": "타라나키",
+   "short_en": "Taranaki",
+   "area": "타라나키",
+   "area_en": "Taranaki",
+   "island": "N",
+   "ll": [-39.06, 174.07],
+   "lab": "L",
+   "scene": "mountain",
+   "themes": ["flower", "city", "walk"],
+   "go": {"by": "car", "min": 270, "t": "오클랜드에서 차로 약 4시간 30분 · 비행기 50분", "t_en": "About 4 h 30 min by car, or a 50 min flight"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "빛 축제는 무료이고 공원이라 유모차도 괜찮아요",
+   "kids_t_en": "The lights festival is free and pram-friendly",
+   "m": "322211111233",
+   "one": "완벽한 원뿔 산과 밤이 빛나는 공원",
+   "one_en": "A perfect cone of a mountain, and a park lit up at night",
+   "why": [
+    {"m": [12, 1], "t": "푸케쿠라 공원 빛 축제가 1월 24일까지 37일 동안 밤마다 무료로 열려요", "t_en": "The free Festival of Lights fills Pukekura Park for 37 nights, until 24 January"},
+    {"m": [11], "t": "가든 축제(10월 29일~11월 7일) 때 예쁜 개인 정원들이 문을 열어요", "t_en": "Private gardens open for the garden festival, 29 October to 7 November"}
+   ],
+   "warn": [{"m": [5, 6, 7, 8, 9], "t": "산 위는 눈과 얼음이에요. 낮은 곳의 산책로만 걸어요", "t_en": "Snow and ice higher up: keep to the lower walks"}],
+   "tip": "산은 구름에 자주 가려요. 보이면 그때 바로 사진을 찍어요",
+   "tip_en": "The mountain often hides in cloud, so take the photo the moment you see it",
+   "links": [
+    {"n": "빛 축제", "n_en": "Festival of Lights", "u": "https://www.npdc.govt.nz/council/news/2026/november/summer-set-to-shine-as-tsb-festival-of-lights-unveils-new-programme/"},
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.taranaki.co.nz/visit/getting-here"}
+   ],
+   "src": [
+    {"n": "New Plymouth District Council", "u": "https://www.npdc.govt.nz/council/news/2026/november/summer-set-to-shine-as-tsb-festival-of-lights-unveils-new-programme/"},
+    {"n": "Taranaki", "u": "https://www.taranaki.co.nz/visit/getting-here"}
+   ],
+   "maps": "Pukekura Park, New Plymouth",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "napier",
+   "orig": "Napier and Hawke's Bay",
+   "name": "네이피어·호크스베이",
+   "name_en": "Napier and Hawke's Bay",
+   "short": "네이피어",
+   "short_en": "Napier",
+   "area": "호크스베이",
+   "area_en": "Hawke's Bay",
+   "island": "N",
+   "ll": [-39.49, 176.92],
+   "lab": "R",
+   "scene": "deco",
+   "themes": ["city", "food", "wildlife"],
+   "go": {"by": "car", "min": 300, "t": "오클랜드에서 차로 약 5시간", "t_en": "About 5 h by car from Auckland"},
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "바닷가 길이 평평해 아이와 걷거나 자전거 타기 좋아요",
+   "kids_t_en": "Flat seafront paths for walking and cycling with children",
+   "m": "332211112233",
+   "one": "아르데코 거리와 포도밭, 바다 끝의 가넷",
+   "one_en": "Art Deco streets, vineyards and gannets on the cape",
+   "why": [
+    {"m": [2], "t": "아르데코 축제(2월 18~21일)에 온 도시가 1930년대로 돌아가요", "t_en": "The Art Deco Festival, 18 to 21 February, takes the whole city back to the 1930s"},
+    {"m": [11, 12, 1, 2], "t": "케이프 키드내퍼스 가넷을 보기 가장 좋은 때예요", "t_en": "The best months to see the Cape Kidnappers gannets"}
+   ],
+   "warn": [
+    {"m": [2], "t": "축제 주말 숙소는 아주 일찍 차요. 날짜를 정하면 숙소부터 잡아요", "t_en": "Rooms for the festival weekend go very early, so book them first"},
+    {"m": [2, 3, 4], "t": "포도 수확 철이라 와이너리 시음은 예약하고 가요", "t_en": "Harvest season: book winery tastings"}
+   ],
+   "tip": "가넷 해변길은 간조 때만 걸을 수 있어요. 투어는 8월~4월에 있어요",
+   "tip_en": "The beach walk to the gannets works only at low tide; tours run August to April",
+   "links": [
+    {"n": "아르데코 축제", "n_en": "Art Deco Festival", "u": "https://www.hawkesbaynz.com/see-and-do/art-design-and-culture/the-art-deco-guide/napier-art-deco-festival/"},
+    {"n": "가넷 (DOC)", "n_en": "Gannets (DOC)", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/cape-kidnappers-gannet-reserve/"}
+   ],
+   "src": [
+    {"n": "Hawke's Bay Tourism", "u": "https://www.hawkesbaynz.com/see-and-do/art-design-and-culture/the-art-deco-guide/napier-art-deco-festival/"},
+    {"n": "DOC", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/hawkes-bay/places/cape-kidnappers-gannet-reserve/"}
+   ],
+   "maps": "Marine Parade, Napier",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "wellington",
+   "orig": "Wellington",
+   "name": "웰링턴",
+   "name_en": "Wellington",
+   "short": "웰링턴",
+   "short_en": "Wellington",
+   "area": "수도",
+   "area_en": "The capital",
+   "island": "N",
+   "ll": [-41.29, 174.78],
+   "lab": "R",
+   "scene": "capital",
+   "themes": ["city", "food"],
+   "go": {"by": "fly", "min": 65, "t": "오클랜드에서 비행기로 약 1시간 5분", "t_en": "About 1 h 5 min by air from Auckland"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "테파파 박물관과 케이블카로 비 오는 날도 하루가 가요",
+   "kids_t_en": "Te Papa and the cable car fill a day, even in rain",
+   "m": "223321113222",
+   "one": "테파파 박물관과 카페, 항구의 수도",
+   "one_en": "Te Papa, coffee and a harbour capital",
+   "why": [
+    {"m": [3, 4], "t": "1년 중 바람이 가장 약하고 맑은 날이 많은 때예요", "t_en": "The calmest and clearest time of the year"},
+    {"m": [9], "t": "월드 오브 웨어러블아트 공연이 9월 16일~10월 3일에 열려요", "t_en": "The World of WearableArt show runs 16 September to 3 October"}
+   ],
+   "warn": [{"m": [6, 7], "t": "비가 많은 달이에요. 실내 위주로 짜요", "t_en": "The wettest months: plan indoor days"}],
+   "tip": "공연 기간 주말은 항공권과 숙소가 빨리 차요",
+   "tip_en": "Flights and rooms fill quickly on show weekends",
+   "links": [
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.wellingtonnz.com/visit/plan-your-trip/your-guide-to-autumn-in-wellington"},
+    {"n": "WOW 공연", "n_en": "WOW show", "u": "https://www.wellingtonnz.com/visit/events/world-of-wearableart-show"}
+   ],
+   "src": [
+    {"n": "WellingtonNZ", "u": "https://www.wellingtonnz.com/visit/plan-your-trip/your-guide-to-autumn-in-wellington"},
+    {"n": "WellingtonNZ (WOW)", "u": "https://www.wellingtonnz.com/visit/events/world-of-wearableart-show"}
+   ],
+   "maps": "Te Papa Tongarewa, Wellington",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "abel-tasman",
+   "orig": "Abel Tasman National Park",
+   "name": "아벨 타스만 국립공원",
+   "name_en": "Abel Tasman National Park",
+   "short": "아벨 타스만",
+   "short_en": "Abel Tasman",
+   "area": "넬슨·카이테리테리",
+   "area_en": "Nelson and Kaiteriteri",
+   "island": "S",
+   "ll": [-40.93, 172.97],
+   "lab": "L",
+   "scene": "golden",
+   "themes": ["beach", "walk", "cruise"],
+   "go": {
+    "by": "fly",
+    "min": 85,
+    "then": {"by": "car", "min": 80},
+    "t": "넬슨까지 비행기 약 1시간 25분, 거기서 차로 약 1시간 20분",
+    "t_en": "About 1 h 25 min by air to Nelson, then about 1 h 20 min by car"
+   },
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "물이 잔잔한 금빛 해변이라 아이와 놀기 좋아요",
+   "kids_t_en": "Calm golden beaches, great with children",
+   "m": "333321112223",
+   "one": "수상택시로 들어가 금빛 해변을 걷는 곳",
+   "one_en": "Ride in by water taxi and walk back along golden beaches",
+   "why": [
+    {"m": [12, 1, 2], "t": "바닷물이 16~19도로 1년 중 가장 따뜻해요", "t_en": "The sea is at its warmest, 16 to 19 °C"},
+    {"m": [3, 4], "t": "현지 운영사가 날씨와 한산함의 균형이 가장 좋다고 꼽는 때예요", "t_en": "Local operators call this the best balance of weather and space"},
+    {"m": [6, 7, 8], "t": "물은 12도로 차지만 바람이 잔잔하고 맑아 걷기에 조용해요", "t_en": "The water is 12 °C, but the days are calm and clear for walking"}
+   ],
+   "warn": [{"m": [12, 1], "t": "가장 붐벼요. 수상택시·카약·숙소를 먼저 잡아요", "t_en": "The busiest time: book water taxis, kayaks and rooms first"}],
+   "tip": "수상택시로 들어가 한 구간만 걸어 나오면 하루로 충분해요",
+   "tip_en": "Take the water taxi in and walk one section back: a perfect day",
+   "links": [{"n": "지역·배편 안내", "n_en": "Transport and trips", "u": "https://www.abeltasman.co.nz/"}],
+   "src": [
+    {"n": "Wilsons Abel Tasman", "u": "https://www.abeltasman.co.nz/blog/abel-tasman-weather-when-is-the-best-time-to-visit/"},
+    {"n": "Wilsons Abel Tasman 2", "u": "https://www.abeltasman.co.nz/abel-tasman-national-park/abel-tasman-national-park-getting-here/driving-times/"}
+   ],
+   "maps": "Kaiteriteri Beach",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "kaikoura",
+   "orig": "Kaikōura",
+   "name": "카이코우라",
+   "name_en": "Kaikōura",
+   "short": "카이코우라",
+   "short_en": "Kaikōura",
+   "area": "캔터베리 북쪽",
+   "area_en": "North Canterbury",
+   "island": "S",
+   "ll": [-42.4, 173.68],
+   "lab": "R",
+   "scene": "whale",
+   "themes": ["wildlife", "cruise"],
+   "go": {"by": "fly", "min": 85, "then": {"km": 180}, "t": "크라이스트처치까지 비행기, 거기서 북쪽으로 약 180km", "t_en": "Fly to Christchurch, then about 180 km north"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "고래 배는 만 3세부터 탈 수 있어요. 물개는 해안에서도 보여요",
+   "kids_t_en": "The whale boat takes children from age 3; seals can be seen from the shore",
+   "m": "322223332223",
+   "one": "산과 바다 사이에서 고래를 만나는 마을",
+   "one_en": "Whales between the mountains and the sea",
+   "why": [
+    {"m": [6, 7, 8], "t": "혹등고래가 지나가는 철이고 뒤로 눈 덮인 산이 서요. 향유고래는 1년 내내 있어요", "t_en": "Humpbacks pass by under snowy mountains; sperm whales are here all year"},
+    {"m": [11, 12, 1, 2], "t": "바위에서 새끼 물개가 놀고, 돌고래가 연안 가까이 와요", "t_en": "Seal pups play on the rocks and dolphins come close inshore"}
+   ],
+   "warn": [
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "배는 바다 사정에 따라 취소돼요. 고래 투어는 모두 3시간 15분쯤 잡아요", "t_en": "Boats depend on the sea; allow about 3 h 15 min for the whale tour"},
+    {"m": [12], "t": "성탄절 당일은 쉬어요", "t_en": "No tours on Christmas Day"}
+   ],
+   "tip": "첫 배를 예약해 두면 취소돼도 뒤 시간으로 옮기기 쉬워요",
+   "tip_en": "Book the first boat so there is room to move if it is cancelled",
+   "links": [{"n": "고래 투어", "n_en": "Whale Watch", "u": "https://whalewatch.co.nz/"}, {"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.kaikoura.co.nz/"}],
+   "src": [
+    {"n": "Whale Watch Kaikōura", "u": "https://whalewatch.co.nz/our-nature/kaikoura-marine-life/whales/"},
+    {"n": "Kaikōura", "u": "https://www.kaikoura.co.nz/what-to-do-in-kaikoura/kaikoura-a-destination-for-all-seasons/10-things-to-do-in-kaikoura-this-winter"},
+    {"n": "Tourism New Zealand", "u": "https://www.newzealand.com/us/kaikoura/"}
+   ],
+   "maps": "Whale Watch Kaikoura",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "tranzalpine",
+   "orig": "TranzAlpine train",
+   "name": "트랜즈알파인 기차",
+   "name_en": "TranzAlpine train",
+   "short": "트랜즈알파인",
+   "short_en": "TranzAlpine",
+   "area": "크라이스트처치~그레이머스",
+   "area_en": "Christchurch to Greymouth",
+   "island": "S",
+   "ll": [-42.94, 171.56],
+   "lab": "L",
+   "scene": "train",
+   "themes": ["cruise", "snow"],
+   "go": {"by": "fly", "min": 85, "t": "크라이스트처치까지 비행기 약 1시간 25분, 기차역에서 출발", "t_en": "About 1 h 25 min by air to Christchurch, then board the train"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "앉아서 풍경을 보는 여행이라 아이와도 편해요",
+   "kids_t_en": "Sit back and watch the view: easy with children",
+   "m": "122223332221",
+   "one": "남알프스를 가로지르는 관광 기차",
+   "one_en": "A scenic train across the Southern Alps",
+   "why": [{"m": [6, 7, 8], "t": "눈 덮인 남알프스를 창밖으로 보는 때예요", "t_en": "The season for snowy Southern Alps outside the window"}],
+   "warn": [
+    {"m": [12], "t": "성탄절 당일은 쉬어요", "t_en": "No train on Christmas Day"},
+    {"m": [3], "t": "2027년 부활절 연휴(3월 26~29일)에는 쉬는 날이 있어요", "t_en": "Some days off over Easter 2027 (26 to 29 March)"}
+   ],
+   "tip": "그레이머스에서 바로 돌아오거나, 웨스트코스트 빙하로 이어 가요",
+   "tip_en": "Return the same day, or carry on from Greymouth to the glaciers",
+   "links": [{"n": "시간표·예약", "n_en": "Timetable and booking", "u": "https://www.greatjourneysnz.com/scenic-trains/tranzalpine-train/timetable/"}],
+   "src": [
+    {"n": "Great Journeys NZ", "u": "https://www.greatjourneysnz.com/scenic-trains/tranzalpine-train/timetable/"},
+    {"n": "West Coast", "u": "https://westcoast.co.nz/visit/discover/ideas-and-inspiration/west-coast-winter-holiday/"}
+   ],
+   "maps": "Christchurch Railway Station",
+   "checked": "2026-12-25",
+   "notice": {
+    "t": "2026년 12월 11일부터 오티라 근처 선로가 망가져 크라이스트처치~아서스패스만 기차로 가고 그 뒤는 버스로 잇는다고 안내돼 있어요. 언제 다시 다니는지는 확인하지 못했어요.",
+    "t_en": "Since 11 December 2026 track damage near Otira means trains run only between Christchurch and Arthur's Pass, with a bus for the rest. We could not confirm when it will reopen.",
+    "u": "https://www.greatjourneysnz.com/scenic-trains/tranzalpine-train/timetable/"
+   }
+  },
+  {
+   "id": "hanmer",
+   "orig": "Hanmer Springs",
+   "name": "핸머 스프링스",
+   "name_en": "Hanmer Springs",
+   "short": "핸머 온천",
+   "short_en": "Hanmer",
+   "area": "캔터베리 북쪽 산골",
+   "area_en": "North Canterbury",
+   "island": "S",
+   "ll": [-42.52, 172.83],
+   "lab": "R",
+   "scene": "pool",
+   "themes": ["spa", "snow"],
+   "go": {
+    "by": "fly",
+    "min": 85,
+    "then": {"by": "car", "min": 90},
+    "t": "크라이스트처치까지 비행기, 거기서 차로 약 1시간 30분~1시간 45분",
+    "t_en": "Fly to Christchurch, then 1 h 30 min to 1 h 45 min by car"
+   },
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "아이용 물놀이 풀이 있어 가족에게 인기예요",
+   "kids_t_en": "Children's pools make it a family favourite",
+   "m": "222223332222",
+   "one": "눈 산을 보며 몸을 담그는 온천 마을",
+   "one_en": "A hot-pool village with snowy mountain views",
+   "why": [{"m": [6, 7, 8], "t": "눈 덮인 산을 보며 온천을 하는 한겨울이 제철이에요", "t_en": "Mid-winter soaks with snow on the peaks"}],
+   "warn": [{"m": [12], "t": "성탄절 당일은 쉬어요", "t_en": "Closed on Christmas Day"}],
+   "tip": "크라이스트처치에서 카이코우라로 가는 길에 하루 넣기 좋아요",
+   "tip_en": "Easy to add between Christchurch and Kaikōura",
+   "links": [{"n": "온천 안내", "n_en": "Hot pools", "u": "https://hanmersprings.co.nz/"}],
+   "src": [{"n": "Hanmer Springs", "u": "https://hanmersprings.co.nz/"}],
+   "maps": "Hanmer Springs Thermal Pools",
+   "checked": "2026-12-25",
+   "notice": {
+    "t": "일부 풀(캐스케이드)이 보수 중이라고 안내돼 있어요. 가기 전에 확인하세요.",
+    "t_en": "The Cascade pools were listed as closed for maintenance. Check before you go.",
+    "u": "https://hanmersprings.co.nz/"
+   }
+  },
+  {
+   "id": "west-coast",
+   "orig": "Franz Josef, Fox Glacier and Hokitika",
+   "name": "웨스트코스트 빙하·호키티카",
+   "name_en": "West Coast glaciers and Hokitika",
+   "short": "웨스트코스트",
+   "short_en": "West Coast",
+   "area": "프란츠요셉·폭스·호키티카",
+   "area_en": "Franz Josef, Fox and Hokitika",
+   "island": "S",
+   "ll": [-43.39, 170.18],
+   "lab": "L",
+   "scene": "glacier",
+   "themes": ["walk", "snow", "food"],
+   "go": {
+    "by": "fly",
+    "min": 115,
+    "then": {"by": "car", "min": 280},
+    "t": "퀸스타운에서 차로 약 4시간 40분 · 크라이스트처치에서 약 5시간",
+    "t_en": "About 4 h 40 min by car from Queenstown, or 5 h from Christchurch"
+   },
+   "stay": 2,
+   "kids": 1,
+   "kids_t": "계곡 전망길은 아이와도 되지만 차 타는 시간이 길어요",
+   "kids_t_en": "Valley walks work for children, but the drives are long",
+   "m": "223223332222",
+   "one": "우림 바로 뒤에 빙하가 있는 바닷가",
+   "one_en": "Glaciers just behind a rainforest coast",
+   "why": [
+    {"m": [6, 7, 8], "t": "1년 중 가장 건조하고 하늘이 안정된 철이에요. 산이 또렷이 보여요", "t_en": "The driest, most settled season, when the mountains stand out clearly"},
+    {"m": [3], "t": "호키티카 와일드푸드 축제가 3월 13일(토)에 열려요", "t_en": "The Hokitika Wildfoods Festival is on Saturday 13 March"}
+   ],
+   "warn": [
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "빙하 위는 안내인이 있는 헬기 투어로만 올라가요. 날씨에 따라 취소되니 하루 여유를 둬요", "t_en": "You can only get onto the ice by guided helicopter hike. Flights depend on the weather, so keep a spare day"}
+   ],
+   "tip": "호키티카 협곡의 파란 물은 비가 안 온 맑은 날에만 보여요. 큰비 뒤에는 회색이에요",
+   "tip_en": "Hokitika Gorge is only that blue on a clear day without rain; after heavy rain it turns grey",
+   "links": [
+    {"n": "빙하 마을 안내", "n_en": "Glacier Country", "u": "https://www.glaciercountry.co.nz/glacier-country/getting-here/"},
+    {"n": "호키티카 협곡 (DOC)", "n_en": "Hokitika Gorge (DOC)", "u": "https://www.doc.govt.nz/hokitika-gorge-walk"}
+   ],
+   "src": [
+    {"n": "West Coast", "u": "https://westcoast.co.nz/visit/discover/ideas-and-inspiration/west-coast-winter-holiday/"},
+    {"n": "Westland District Council", "u": "https://westlanddc.govt.nz/notices-news-and-events/hokitika-wildfoods-festival-2027-date-confirmed/"},
+    {"n": "Glacier Country", "u": "https://www.glaciercountry.co.nz/glacier-country/getting-here/"}
+   ],
+   "maps": "Franz Josef Glacier",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "christchurch",
+   "orig": "Christchurch",
+   "name": "크라이스트처치",
+   "name_en": "Christchurch",
+   "short": "크라이스트처치",
+   "short_en": "Christchurch",
+   "area": "캔터베리",
+   "area_en": "Canterbury",
+   "island": "S",
+   "ll": [-43.53, 172.62],
+   "lab": "R",
+   "scene": "blossom",
+   "themes": ["flower", "city"],
+   "go": {"by": "fly", "min": 85, "t": "오클랜드에서 비행기로 약 1시간 25분", "t_en": "About 1 h 25 min by air from Auckland"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "공원과 놀이터가 넓어 아이와 걷기 편해요",
+   "kids_t_en": "Wide parks and playgrounds",
+   "m": "222211123322",
+   "one": "벚꽃 터널과 정원의 도시",
+   "one_en": "A city of gardens and cherry blossom",
+   "why": [
+    {"m": [9, 10], "t": "해글리 공원 하퍼 애비뉴 벚꽃이 9월 중순부터 10월 초까지 피어요", "t_en": "Cherry blossom on Harper Avenue by Hagley Park, mid-September to early October"},
+    {"m": [8, 9], "t": "8월 말부터 보태닉 가든에 수선화가 피어요", "t_en": "Daffodils bloom in the Botanic Gardens from late August"}
+   ],
+   "warn": [{"m": [9, 10], "t": "벚꽃 절정은 1~2주뿐이에요. 떠나기 전에 개화 소식을 확인해요", "t_en": "Peak bloom lasts only one or two weeks: check before you fly"}],
+   "tip": "아카로아·핸머·카이코우라·테카포로 가는 출발점이에요",
+   "tip_en": "The gateway to Akaroa, Hanmer, Kaikōura and Tekapo",
+   "links": [{"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.christchurchnz.com/visit/things-to-do/get-inspired/spring-flowers-in-christchurch"}],
+   "src": [{"n": "ChristchurchNZ", "u": "https://www.christchurchnz.com/visit/things-to-do/get-inspired/spring-flowers-in-christchurch"}],
+   "maps": "Harper Avenue, Christchurch",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "akaroa",
+   "orig": "Akaroa",
+   "name": "아카로아",
+   "name_en": "Akaroa",
+   "short": "아카로아",
+   "short_en": "Akaroa",
+   "area": "뱅크스 반도",
+   "area_en": "Banks Peninsula",
+   "island": "S",
+   "ll": [-43.8, 172.97],
+   "lab": "R",
+   "scene": "dolphin",
+   "themes": ["wildlife", "cruise"],
+   "go": {
+    "by": "fly",
+    "min": 85,
+    "then": {"by": "car", "min": 90},
+    "t": "크라이스트처치까지 비행기, 거기서 차로 약 1시간 30분",
+    "t_en": "Fly to Christchurch, then about 1 h 30 min by car"
+   },
+   "stay": 0,
+   "kids": 2,
+   "kids_t": "항구 안을 도는 배라 덜 흔들려요",
+   "kids_t_en": "The cruise stays in a sheltered harbour",
+   "m": "333211111223",
+   "one": "작은 헥터돌고래가 사는 프랑스풍 항구 마을",
+   "one_en": "A French-flavoured harbour village with tiny Hector's dolphins",
+   "why": [{"m": [12, 1, 2, 3], "t": "헥터돌고래가 항구에 가장 많이 모이는 여름이에요", "t_en": "Summer brings the most Hector's dolphins into the harbour"}],
+   "warn": [
+    {"m": [5, 6, 7, 8, 9], "t": "돌고래와 수영하는 투어는 10월 1일~4월 30일에만 있어요. 이때는 배에서 봐요", "t_en": "Dolphin swims run only from 1 October to 30 April; the rest of the year you watch from the boat"},
+    {"m": [12, 1, 2], "t": "산길이 구불구불하고 막혀요. 성수기에는 2시간을 잡아요", "t_en": "The road is winding and busy: allow 2 hours in peak season"}
+   ],
+   "tip": "프랑스 이주민이 만든 마을이라 빵집과 카페를 함께 들러요",
+   "tip_en": "French settlers founded the village, so leave time for the bakery",
+   "links": [
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://akaroa.com/"},
+    {"n": "돌고래 수영", "n_en": "Dolphin swims", "u": "https://www.blackcat.co.nz/swimming-with-dolphins/"}
+   ],
+   "src": [{"n": "Akaroa", "u": "https://akaroa.com/maps-planning/"}, {"n": "Black Cat Cruises", "u": "https://www.blackcat.co.nz/swimming-with-dolphins/"}],
+   "maps": "Akaroa Main Wharf",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "tekapo",
+   "orig": "Lake Tekapo / Takapō",
+   "name": "테카포 호수",
+   "name_en": "Lake Tekapo",
+   "short": "테카포",
+   "short_en": "Tekapo",
+   "area": "매켄지",
+   "area_en": "Mackenzie",
+   "island": "S",
+   "ll": [-44.0, 170.48],
+   "lab": "R",
+   "scene": "lupin",
+   "themes": ["star", "flower", "snow"],
+   "sky": true,
+   "go": {"by": "fly", "min": 85, "then": {"by": "car", "min": 180}, "t": "크라이스트처치까지 비행기, 거기서 차로 약 3시간", "t_en": "Fly to Christchurch, then about 3 h by car"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "별 투어는 코스마다 나이가 달라요. 크레이터는 만 5세부터, 정상 천문대는 만 10세부터예요",
+   "kids_t_en": "Star tours have age limits: 5 and over for the Crater, 10 and over for the Summit",
+   "m": "222233332233",
+   "one": "청록 호수와 루핀, 그리고 은하수",
+   "one_en": "A turquoise lake, lupins and the Milky Way",
+   "why": [
+    {"m": [6, 7, 8], "t": "밤이 길고 공기가 맑아 별이 가장 잘 보이는 때예요", "t_en": "Long nights and crisp air: the best stargazing of the year"},
+    {"m": [11, 12], "t": "호숫가 루핀이 11월 말~12월에 절정이에요", "t_en": "Lupins peak around the lake from late November through December"},
+    {"m": [3, 4, 5], "t": "가을은 별 보기 두 번째로 좋은 철이에요", "t_en": "Autumn is the second-best season for stars"}
+   ],
+   "warn": [
+    {"m": [11, 12], "t": "루핀은 토종 새의 강변 터를 뒤덮는 외래종이에요. 꺾거나 씨를 옮기지 말아요", "t_en": "Lupins are weeds that choke braided rivers: do not pick them or spread seed"},
+    {"m": [6, 7, 8], "t": "밤길이 얼어요. 별을 볼 때는 아주 따뜻하게 입어요", "t_en": "Roads can ice over at night; dress very warmly"}
+   ],
+   "tip": "보름달 앞뒤에는 별이 잘 안 보여요. 아래 '달 없는 밤'에 맞춰 잡아요",
+   "tip_en": "Avoid the full moon: use the dark-night dates below",
+   "links": [
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.mackenzienz.com/seasons-and-climate/"},
+    {"n": "별 투어", "n_en": "Stargazing", "u": "https://www.darkskyproject.co.nz/"}
+   ],
+   "src": [
+    {"n": "Dark Sky Project", "u": "https://www.darkskyproject.co.nz/our-story/blog/best-time-of-year-for-stargazing-in-lake-tekapo-your-complete-guide/"},
+    {"n": "Mackenzie", "u": "https://www.mackenzienz.com/seasons-and-climate/"},
+    {"n": "Discover New Zealand", "u": "https://www.discovernewzealand.com/blog/where-and-when-to-see-lupins-nz"}
+   ],
+   "maps": "Lake Tekapo",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "mt-cook",
+   "orig": "Aoraki / Mount Cook",
+   "name": "아오라키 마운트쿡",
+   "name_en": "Aoraki / Mount Cook",
+   "short": "마운트쿡",
+   "short_en": "Mt Cook",
+   "area": "매켄지 끝",
+   "area_en": "Mackenzie",
+   "island": "S",
+   "ll": [-43.72, 170.1],
+   "lab": "L",
+   "scene": "alps",
+   "themes": ["walk", "star"],
+   "sky": true,
+   "go": {
+    "by": "fly",
+    "min": 85,
+    "then": {"by": "car", "min": 250},
+    "t": "테카포에서 차로 약 1시간 10분 더 (크라이스트처치에서는 4시간 넘게)",
+    "t_en": "About 1 h 10 min beyond Lake Tekapo (over 4 h from Christchurch)"
+   },
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "후커밸리는 왕복 3시간, 누구나 걸을 수 있는 등급이에요",
+   "kids_t_en": "The Hooker Valley Track is 3 h return, graded for all fitness levels",
+   "m": "333221111233",
+   "one": "뉴질랜드에서 가장 높은 산과 빙하 호수",
+   "one_en": "New Zealand's highest mountain and its glacier lakes",
+   "why": [
+    {"m": [11, 12, 1, 2, 3], "t": "걷기 좋은 철이에요. 후커밸리는 2026년 7월 새 다리가 놓여 끝까지 다시 열렸어요", "t_en": "Walking season. The Hooker Valley Track is open to the end again, with a new bridge since July 2026"},
+    {"m": [12, 1, 2], "t": "마운트쿡 릴리가 피고 태즈먼 호수에 빙산이 떠요", "t_en": "Mount Cook lilies bloom and icebergs float on Tasman Lake"}
+   ],
+   "warn": [
+    {"m": [6, 7, 8, 9], "t": "길이 얼고 태즈먼 호수도 얼어요. 아이젠이 필요할 수 있어요", "t_en": "Tracks ice over and Tasman Lake freezes; you may need micro-spikes"},
+    {"m": [11, 12, 1, 2, 3], "t": "숙소가 적은 마을이라 방을 가장 먼저 잡아요", "t_en": "The village has few rooms, so book those first"}
+   ],
+   "tip": "산이 안 보이는 날도 많아 하루 여유를 두거나 테카포에 묵으며 맑은 날 올라가요",
+   "tip_en": "Clouds often hide the peak: keep a spare day, or stay in Tekapo and go up when it clears",
+   "links": [{"n": "후커밸리 (DOC)", "n_en": "Hooker Valley (DOC)", "u": "https://www.doc.govt.nz/hooker-valley-track"}],
+   "src": [{"n": "DOC", "u": "https://www.doc.govt.nz/hooker-valley-track"}, {"n": "Mackenzie", "u": "https://www.mackenzienz.com/getting-here-and-around/"}],
+   "maps": "Hooker Valley Track",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "oamaru",
+   "orig": "Ōamaru Blue Penguin Colony",
+   "name": "오아마루 펭귄",
+   "name_en": "Ōamaru blue penguins",
+   "short": "오아마루",
+   "short_en": "Ōamaru",
+   "area": "와이타키",
+   "area_en": "Waitaki",
+   "island": "S",
+   "ll": [-45.11, 170.98],
+   "lab": "R",
+   "ly": -45.0,
+   "scene": "penguin",
+   "themes": ["wildlife", "city"],
+   "go": {
+    "by": "fly",
+    "min": 110,
+    "then": {"by": "car", "min": 90},
+    "t": "더니든까지 비행기, 거기서 차로 약 1시간 30분",
+    "t_en": "Fly to Dunedin, then about 1 h 30 min by car"
+   },
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "앉아서 보는 관람석이 있어요. 밤이라 따뜻하게 입혀요",
+   "kids_t_en": "There is seating; it is a night show, so wrap up warm",
+   "m": "221111112233",
+   "one": "해가 지면 바다에서 줄지어 돌아오는 쇠푸른펭귄",
+   "one_en": "Little blue penguins waddle home from the sea at dusk",
+   "why": [{"m": [11, 12], "t": "하룻밤에 약 250마리가 돌아오는 절정이에요", "t_en": "The peak: about 250 penguins come home each night"}],
+   "warn": [
+    {"m": [3, 4, 5, 6, 7, 8], "t": "하룻밤 20~50마리로 적은 때예요", "t_en": "Quieter months, with 20 to 50 penguins a night"},
+    {"m": [10, 11, 12, 1, 2, 3], "t": "예약하고 가요. 해 지는 시각에 맞춰 저녁 7~9시에 시작하고, 밤 8시 30분~11시에 끝나요", "t_en": "Book ahead. It follows sunset: it starts between 7 pm and 9 pm and ends between 8.30 pm and 11 pm"}
+   ],
+   "tip": "저녁 관람 때는 카메라와 휴대폰 촬영이 금지예요. 낮에는 플래시 없이 찍을 수 있어요",
+   "tip_en": "No photos or filming at the evening viewing. By day you may take photos without a flash",
+   "links": [{"n": "예약·시작 시각", "n_en": "Tickets and times", "u": "https://www.penguins.co.nz/visit/evening-viewing/"}],
+   "src": [
+    {"n": "Ōamaru Penguins", "u": "https://www.penguins.co.nz/visit/evening-viewing/"},
+    {"n": "Tourism New Zealand", "u": "https://www.newzealand.com/us/feature/oamaru-blue-penguin-colony/"},
+    {"n": "Waitaki", "u": "https://www.waitakinz.com/about/getting-here"}
+   ],
+   "maps": "Oamaru Blue Penguin Colony",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "dunedin",
+   "orig": "Dunedin and Otago Peninsula",
+   "name": "더니든·오타고 반도",
+   "name_en": "Dunedin and Otago Peninsula",
+   "short": "더니든",
+   "short_en": "Dunedin",
+   "area": "오타고",
+   "area_en": "Otago",
+   "island": "S",
+   "ll": [-45.78, 170.73],
+   "lab": "R",
+   "scene": "albatross",
+   "themes": ["wildlife", "city"],
+   "go": {"by": "fly", "min": 110, "t": "오클랜드에서 비행기로 약 1시간 50분", "t_en": "About 1 h 50 min by air from Auckland"},
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "관찰소 안에서 보는 투어라 아이와도 편해요",
+   "kids_t_en": "You watch from an observatory, so it is easy with children",
+   "m": "332222221122",
+   "one": "날개폭 3m 알바트로스와 스코틀랜드풍 도시",
+   "one_en": "Albatross with three-metre wings, and a Scottish city",
+   "why": [
+    {"m": [1, 2], "t": "로열 알바트로스 새끼가 깨어나는 때예요(1월 중순~2월 초)", "t_en": "Royal albatross chicks hatch from mid-January to early February"},
+    {"m": [3, 4, 5, 6, 7, 8], "t": "둥지에서 새끼가 자라는 모습을 볼 수 있어요", "t_en": "Watch the chicks grow on the nest"}
+   ],
+   "warn": [
+    {"m": [9, 10], "t": "새끼가 떠나서 10월에는 못 볼 수도 있어요", "t_en": "The chicks leave in September, so you may see none in October"},
+    {"m": [12], "t": "성탄절 당일은 쉬어요", "t_en": "Closed on Christmas Day"}
+   ],
+   "tip": "오아마루 펭귄(차로 1시간 30분)과 묶으면 하루에 두 새를 봐요",
+   "tip_en": "Combine with the Ōamaru penguins, 1 h 30 min away",
+   "links": [{"n": "알바트로스 센터", "n_en": "Royal Albatross Centre", "u": "https://albatross.org.nz/"}],
+   "src": [
+    {"n": "Royal Albatross Centre", "u": "https://albatross.org.nz/royal-albatross/"},
+    {"n": "DOC", "u": "https://www.doc.govt.nz/nature/native-animals/birds/birds-a-z/albatrosses/royal-albatross-toroa/"}
+   ],
+   "maps": "Royal Albatross Centre",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "cromwell",
+   "orig": "Cromwell and Central Otago",
+   "name": "크롬웰·센트럴 오타고",
+   "name_en": "Cromwell and Central Otago",
+   "short": "크롬웰",
+   "short_en": "Cromwell",
+   "area": "센트럴 오타고",
+   "area_en": "Central Otago",
+   "island": "S",
+   "ll": [-45.05, 169.2],
+   "lab": "R",
+   "ly": -45.12,
+   "scene": "cherry",
+   "themes": ["food", "flower"],
+   "go": {"by": "fly", "min": 115, "then": {"by": "car", "min": 45}, "t": "퀸스타운까지 비행기, 거기서 차로 45분~1시간", "t_en": "Fly to Queenstown, then 45 min to 1 h by car"},
+   "stay": 1,
+   "kids": 2,
+   "kids_t": "직접 따는 과수원이 있어 아이들이 좋아해요",
+   "kids_t_en": "Pick-your-own orchards are a hit with children",
+   "m": "322321112223",
+   "one": "체리 따기와 금빛 포도밭",
+   "one_en": "Pick-your-own cherries and golden vineyards",
+   "why": [
+    {"m": [12, 1], "t": "체리 따기 체험이 11월 말부터 2월 초까지 열려요", "t_en": "Pick-your-own cherries run from late November to early February"},
+    {"m": [4, 5], "t": "포플러와 포도밭이 금빛으로 물들어요", "t_en": "Poplars and vineyards turn gold"}
+   ],
+   "warn": [
+    {"m": [9], "t": "알렉산드라 꽃 축제는 보통 9월 하순이에요. 2027년 날짜는 확인하지 못했어요", "t_en": "The Alexandra Blossom Festival is usually in late September; we could not confirm the 2027 dates"}
+   ],
+   "tip": "체리는 날씨에 따라 끝나는 날이 달라요. 과수원에 그날 열었는지 확인해요",
+   "tip_en": "The season depends on the weather, so check the orchard is open that day",
+   "links": [{"n": "체리 따기", "n_en": "Pick your own", "u": "https://www.centralotagonz.com/wine-and-food/stories/pick-your-own-summerfruit/"}],
+   "src": [
+    {"n": "Central Otago", "u": "https://www.centralotagonz.com/wine-and-food/stories/pick-your-own-summerfruit/"},
+    {"n": "Tourism New Zealand", "u": "https://traveltrade.newzealand.com/us/news/autumn-new-zealand/"}
+   ],
+   "maps": "Cromwell",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "wanaka",
+   "orig": "Wānaka",
+   "name": "와나카",
+   "name_en": "Wānaka",
+   "short": "와나카",
+   "short_en": "Wānaka",
+   "area": "오타고",
+   "area_en": "Otago",
+   "island": "S",
+   "ll": [-44.7, 169.13],
+   "lab": "L",
+   "ly": -44.6,
+   "scene": "tree",
+   "themes": ["beach", "snow", "walk"],
+   "go": {
+    "by": "fly",
+    "min": 115,
+    "then": {"by": "car", "min": 75},
+    "t": "퀸스타운까지 비행기, 거기서 차로 약 1시간 15분",
+    "t_en": "Fly to Queenstown, then about 1 h 15 min by car"
+   },
+   "stay": 2,
+   "kids": 2,
+   "kids_t": "겨울에는 카드로나에 5세 미만 전용 연습 자리와 돌봄 센터가 있어요",
+   "kids_t_en": "In winter Cardrona has its own learning spot and childcare for under-fives",
+   "m": "333322223222",
+   "one": "호수 속 나무와 산, 봄 스키의 마을",
+   "one_en": "The tree in the lake, mountains and spring skiing",
+   "why": [
+    {"m": [9], "t": "봄 스키 철이에요. 하루에 스키와 호수, 자전거를 다 할 수 있어요", "t_en": "Spring skiing: ski, bike and play on the lake in one day"},
+    {"m": [4], "t": "호숫가 포플러가 금빛으로 물들어 사진이 가장 예뻐요", "t_en": "Golden poplars line the lake, the best month for photos"},
+    {"m": [12, 1, 2], "t": "호수에서 수영하고 카약 타기 좋은 여름이에요", "t_en": "Summer swimming and kayaking on the lake"},
+    {"m": [3], "t": "3월 12~13일에 양과 말이 나오는 와나카 A&P 쇼가 열려요", "t_en": "The Wānaka A&P Show, with sheep and horses, is on 12 and 13 March"}
+   ],
+   "warn": [
+    {"m": [10, 11], "t": "로이스픽 트랙은 새끼 양 철이라 10월 1일~11월 10일에 닫혀요", "t_en": "Roys Peak Track closes for lambing from 1 October to 10 November"},
+    {"m": [6, 7, 8, 9], "t": "크라운 레인지 고갯길은 눈과 얼음에 체인이 필요할 수 있어요", "t_en": "You may need chains over the Crown Range"}
+   ],
+   "tip": "퀸스타운보다 조용해서 여기 묵으며 양쪽을 오가도 좋아요",
+   "tip_en": "Quieter than Queenstown, and a good base for both",
+   "links": [
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.wanaka.co.nz/about-wanaka/guides-and-information/weather-and-seasons/"},
+    {"n": "로이스픽 (DOC)", "n_en": "Roys Peak (DOC)", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/things-to-do/roys-peak-track/"}
+   ],
+   "src": [
+    {"n": "Lake Wānaka", "u": "https://www.wanaka.co.nz/about-wanaka/guides-and-information/weather-and-seasons/"},
+    {"n": "DOC", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/otago/places/wanaka-area/things-to-do/roys-peak-track/"},
+    {"n": "Wānaka A&P Show", "u": "https://www.wanakashow.co.nz/"}
+   ],
+   "maps": "That Wanaka Tree",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "queenstown",
+   "orig": "Queenstown and Arrowtown",
+   "name": "퀸스타운·애로우타운",
+   "name_en": "Queenstown and Arrowtown",
+   "short": "퀸스타운",
+   "short_en": "Queenstown",
+   "area": "오타고",
+   "area_en": "Otago",
+   "island": "S",
+   "ll": [-45.03, 168.66],
+   "lab": "L",
+   "ly": -45.1,
+   "scene": "lake",
+   "themes": ["snow", "flower", "city", "cruise"],
+   "go": {"by": "fly", "min": 115, "t": "오클랜드에서 비행기로 약 1시간 55분", "t_en": "About 1 h 55 min by air from Auckland"},
+   "stay": 3,
+   "kids": 2,
+   "kids_t": "곤돌라·호수 증기선·초보 스키장까지 아이와 할 것이 많아요",
+   "kids_t_en": "Gondola, lake steamer and beginner slopes",
+   "m": "332332332223",
+   "one": "호수와 설산, 금빛 애로우타운",
+   "one_en": "Lake, snowy peaks and golden Arrowtown",
+   "why": [
+    {"m": [4, 5], "t": "애로우타운 단풍이 4월 말~5월 초에 절정이고, 여름·겨울보다 한산하고 싸요", "t_en": "Arrowtown's autumn colours peak in late April and early May, with fewer people and lower prices"},
+    {"m": [7, 8], "t": "코로넷픽과 리마커블스가 모두 여는 스키 철이에요", "t_en": "Ski season, with Coronet Peak and The Remarkables both open"},
+    {"m": [12, 1, 2], "t": "낮이 길어 호수와 산을 하루에 다 즐겨요", "t_en": "Long days for the lake and the mountains"}
+   ],
+   "warn": [
+    {"m": [12, 1, 7, 8], "t": "1년 중 가장 붐비고 비싼 때예요", "t_en": "The busiest and most expensive times of the year"},
+    {"m": [5], "t": "단풍은 5월 초면 져요. 첫째 주 안에 가요", "t_en": "The leaves are gone soon after early May: go in the first week"},
+    {"m": [6], "t": "눈이 모자라면 스키장 개장이 늦어져요", "t_en": "Ski fields can open late if there is not enough snow"}
+   ],
+   "tip": "애로우타운 가을 축제는 2027년 4월 15~18일이에요",
+   "tip_en": "The Arrowtown Autumn Festival is on 15 to 18 April 2027",
+   "links": [
+    {"n": "지역 안내", "n_en": "Visitor page", "u": "https://www.queenstownnz.co.nz/stories/post/the-best-time-to-visit-queenstown/"},
+    {"n": "가을 축제", "n_en": "Autumn Festival", "u": "https://arrowtownautumnfestival.co.nz/"}
+   ],
+   "src": [
+    {"n": "Destination Queenstown", "u": "https://www.queenstownnz.co.nz/stories/post/the-best-time-to-visit-queenstown/"},
+    {"n": "Arrowtown", "u": "https://www.arrowtown.com/plan-your-visit/arrowtown-in-autumn/"},
+    {"n": "Arrowtown Autumn Festival", "u": "https://arrowtownautumnfestival.co.nz/"}
+   ],
+   "maps": "Queenstown",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "milford",
+   "orig": "Milford Sound / Piopiotahi",
+   "name": "밀포드 사운드",
+   "name_en": "Milford Sound",
+   "short": "밀포드",
+   "short_en": "Milford",
+   "area": "피오르드랜드",
+   "area_en": "Fiordland",
+   "island": "S",
+   "ll": [-44.67, 167.92],
+   "lab": "L",
+   "scene": "fiord",
+   "themes": ["cruise", "walk", "snow"],
+   "go": {
+    "by": "fly",
+    "min": 115,
+    "then": {"by": "car", "min": 255},
+    "t": "퀸스타운에서 차로 약 4시간 15분 · 테아나우에서 2시간~2시간 15분",
+    "t_en": "About 4 h 15 min by car from Queenstown, or 2 h to 2 h 15 min from Te Anau"
+   },
+   "stay": 2,
+   "kids": 1,
+   "kids_t": "퀸스타운에서 당일이면 차만 8시간이 넘어요. 아이와는 테아나우 1박이 편해요",
+   "kids_t_en": "A day trip from Queenstown is over 8 hours on the road; with children, stay in Te Anau",
+   "m": "223322332222",
+   "one": "절벽에서 폭포가 바다로 떨어지는 피오르",
+   "one_en": "A fiord where waterfalls drop straight into the sea",
+   "why": [
+    {"m": [3, 4], "t": "맑은 날이 여름보다 자주 오고 사람은 줄어요. 길도 겨울 통제 철 전이에요", "t_en": "Settled days are more frequent than in summer, crowds thin out, and the road is not yet in its winter season"},
+    {"m": [7, 8], "t": "비가 덜 오는 철이라 눈 산과 파란 하늘을 볼 때가 많고, 8월이 가장 한산해요", "t_en": "The drier season: snowy peaks and blue skies, and August is the quietest month"},
+    {"m": [12, 1, 2], "t": "비가 가장 많이 와서 폭포가 제일 세차요. 비 오는 날이 더 멋진 곳이에요", "t_en": "The wettest months, so the waterfalls are at their fullest. It is a place that is better in the rain"},
+    {"m": [11, 12, 1, 2, 3, 4], "t": "밀포드 트랙 걷기 철이에요(11월 1일~4월 30일, 예약 필수)", "t_en": "Milford Track walking season (1 November to 30 April, booking required)"}
+   ],
+   "warn": [
+    {"m": [5, 6, 7, 8, 9, 10, 11], "t": "밀포드 로드(94번 국도)는 눈사태 위험으로 닫히는 날이 있어요(연평균 약 8일). 체인을 챙기고 떠나기 전에 도로 상황을 확인해요", "t_en": "The Milford Road (SH94) can close for avalanche risk, about 8 days a year. Carry chains and check the road first"},
+    {"m": [12, 1, 2], "t": "호머 터널 신호에서 20분까지 기다릴 수 있어요. 배는 예약하고 가요", "t_en": "Waits of up to 20 minutes at the Homer Tunnel; book your cruise"},
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "1년에 182일 비가 와요. 우비는 어느 달이든 챙겨요", "t_en": "It rains 182 days a year: pack a raincoat in any month"}
+   ],
+   "tip": "늘 흐르는 폭포는 둘뿐이에요(레이디 보웬·스털링). 나머지는 비가 온 뒤에 생겨요",
+   "tip_en": "Only two falls flow all the time, Lady Bowen and Stirling; the rest appear after rain",
+   "links": [
+    {"n": "도로 상황 (NZTA)", "n_en": "Road status (NZTA)", "u": "https://www.nzta.govt.nz/projects/sh94-milford-road/important-travel-tips"},
+    {"n": "날씨·배편", "n_en": "Weather and cruises", "u": "https://www.milford-sound.co.nz/about/milford-sound-weather/"},
+    {"n": "밀포드 트랙 (DOC)", "n_en": "Milford Track (DOC)", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/milford-track/"}
+   ],
+   "src": [
+    {"n": "Milford Sound", "u": "https://www.milford-sound.co.nz/about/milford-sound-weather/"},
+    {"n": "Visit Fiordland", "u": "https://www.fiordland.org.nz/plan/seasons/"},
+    {"n": "NZTA", "u": "https://www.nzta.govt.nz/projects/sh94-milford-road/faqs"},
+    {"n": "RealNZ", "u": "https://www.realnz.com/en/blog/best-time-to-visit-milford-sound-a-season-by-season-guide/"}
+   ],
+   "maps": "Milford Sound Visitor Terminal",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "doubtful",
+   "orig": "Doubtful Sound and Te Anau",
+   "name": "다웃풀 사운드·테아나우",
+   "name_en": "Doubtful Sound and Te Anau",
+   "short": "다웃풀",
+   "short_en": "Doubtful",
+   "area": "피오르드랜드",
+   "area_en": "Fiordland",
+   "island": "S",
+   "ll": [-45.41, 167.72],
+   "lab": "L",
+   "scene": "deep",
+   "themes": ["cruise", "walk"],
+   "go": {
+    "by": "fly",
+    "min": 115,
+    "then": {"by": "car", "min": 120},
+    "t": "퀸스타운에서 테아나우까지 차로 약 2시간, 마나포우리에서 배와 버스",
+    "t_en": "About 2 h by car from Queenstown to Te Anau, then boat and bus from Manapōuri"
+   },
+   "stay": 2,
+   "kids": 1,
+   "kids_t": "배와 버스를 갈아타는 하루 일정이라 조금 큰 아이에게 맞아요",
+   "kids_t_en": "A full day of boats and buses, better for older children",
+   "m": "222222222222",
+   "one": "밀포드보다 깊고 조용한 피오르",
+   "one_en": "Deeper and quieter than Milford",
+   "why": [
+    {"m": [7, 8], "t": "가장 한적한 때예요", "t_en": "The quietest time"},
+    {"m": [11, 12, 1, 2, 3, 4], "t": "테아나우에서 떠나는 케플러 트랙 걷기 철이에요(10월 27일~4월 30일)", "t_en": "Walking season on the Kepler Track from Te Anau (27 October to 30 April)"}
+   ],
+   "warn": [
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "호수 배와 고갯길 버스로만 갈 수 있어 투어 예약이 꼭 필요해요", "t_en": "You can only get there by lake boat and bus, so a tour booking is essential"}
+   ],
+   "tip": "밀포드 로드가 닫힌 날의 대안이 돼요",
+   "tip_en": "A good plan B when the Milford Road is closed",
+   "links": [
+    {"n": "투어 안내", "n_en": "Tours", "u": "https://www.realnz.com/en/blog/best-time-to-visit-doubtful-sound/"},
+    {"n": "케플러 트랙 (DOC)", "n_en": "Kepler Track (DOC)", "u": "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/things-to-do/tracks/kepler-track/"}
+   ],
+   "src": [
+    {"n": "RealNZ", "u": "https://www.realnz.com/en/blog/best-time-to-visit-doubtful-sound/"},
+    {"n": "Visit Fiordland", "u": "https://www.fiordland.org.nz/plan/getting-to-fiordland/"}
+   ],
+   "maps": "Manapouri Visitor Centre",
+   "checked": "2026-12-25"
+  },
+  {
+   "id": "stewart",
+   "orig": "Stewart Island / Rakiura",
+   "name": "스튜어트섬",
+   "name_en": "Stewart Island / Rakiura",
+   "short": "스튜어트섬",
+   "short_en": "Stewart Is.",
+   "area": "남쪽 끝",
+   "area_en": "The far south",
+   "island": "S",
+   "ll": [-46.9, 168.13],
+   "lab": "L",
+   "scene": "kiwi",
+   "themes": ["wildlife", "star", "walk"],
+   "sky": true,
+   "go": {
+    "by": "fly",
+    "min": 120,
+    "then": {"by": "boat", "min": 60},
+    "t": "인버카길까지 비행기 약 2시간, 블러프에서 배로 약 1시간",
+    "t_en": "About 2 h by air to Invercargill, then about 1 h by ferry from Bluff"
+   },
+   "stay": 3,
+   "kids": 0,
+   "kids_t": "야생 키위 투어는 만 15세부터예요. 어린아이와는 낮 산책과 새 섬(울바) 위주로 짜요",
+   "kids_t_en": "Wild kiwi tours are for ages 15 and over; with children, plan day walks and Ulva Island instead",
+   "m": "333322222233",
+   "one": "야생 키위와 오로라를 노리는 남쪽 끝 섬",
+   "one_en": "Wild kiwi, and a chance of the southern lights",
+   "why": [
+    {"m": [10, 11, 12, 1, 2, 3, 4], "t": "밤에 야생 키위를 찾는 투어가 있는 철이에요", "t_en": "The season for night tours to find wild kiwi"},
+    {"m": [3, 4], "t": "키위 투어와 오로라 철이 겹치는 때예요", "t_en": "Kiwi tours and aurora season overlap"},
+    {"m": [5, 6, 7, 8, 9], "t": "밤이 길어 오로라를 볼 기회가 많아요", "t_en": "Long nights give more chances of an aurora"}
+   ],
+   "warn": [
+    {"m": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], "t": "차는 배에 실을 수 없어 블러프에 세워요. 바다가 거칠면 배가 쉬어요", "t_en": "Cars cannot go on the ferry, so park in Bluff. Rough seas can stop sailings"},
+    {"m": [3, 4, 5, 6, 7, 8, 9], "t": "오로라는 태양 활동에 달려 있어 보인다는 보장이 없어요", "t_en": "Auroras depend on the sun, so they are never guaranteed"}
+   ],
+   "tip": "오클랜드~인버카길 직항은 매일 있지 않아요. 운항 요일을 확인해요",
+   "tip_en": "Direct Auckland to Invercargill flights do not run every day",
+   "links": [
+    {"n": "키위 투어·배편", "n_en": "Kiwi tours and ferry", "u": "https://www.realnz.com/en/blog/kiwi-spotting-on-stewart-island/"},
+    {"n": "오로라 안내", "n_en": "Southern lights", "u": "https://southlandnz.com/blog/post/southern-lights/"}
+   ],
+   "src": [
+    {"n": "RealNZ", "u": "https://www.realnz.com/en/blog/kiwi-spotting-on-stewart-island/"},
+    {"n": "Southland", "u": "https://southlandnz.com/blog/post/southern-lights/"},
+    {"n": "Air New Zealand", "u": "https://www.airnewzealand.co.nz/flights/en-nz/flights-from-auckland-to-invercargill"}
+   ],
+   "maps": "Oban, Stewart Island",
+   "checked": "2026-12-25"
+  }
+ ]
+}

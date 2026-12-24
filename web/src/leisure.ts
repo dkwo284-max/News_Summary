@@ -222,12 +222,15 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const osm = osmData?.facilities ?? {};
   /** 운영 시간(opening_hours 형식): OpenStreetMap 값 우선, 없으면 공식 페이지에서 읽어 검증한 값 */
   const hoursOf = (f: Facility) => osm[f.id]?.hours || f.details?.hours_osm || undefined;
-  // 화면을 네 갈래로: 오늘 뭐 하지(기본) · 지도·전체 목록 · 회원권·비용 · 낚시·안전 규칙
-  type View = "today" | "map" | "member" | "rules";
-  const VIEWS: { key: View; label: string }[] = [{ key: "today", label: "✨ 오늘 뭐 하지" }, { key: "map", label: "🗺️ 지도·전체 목록" }, { key: "member", label: "💳 회원권·비용" }, { key: "rules", label: "🎣 낚시·안전 규칙" }];
+  // 화면을 다섯 갈래로: 오늘 뭐 하지(기본) · 이달의 여행지(trips.ts) · 지도·전체 목록 · 회원권·비용 · 낚시·안전 규칙
+  type View = "today" | "trip" | "map" | "member" | "rules";
+  const VIEWS: { key: View; label: string }[] = [{ key: "today", label: "✨ 오늘 뭐 하지" }, { key: "trip", label: "🧭 이달의 여행지" }, { key: "map", label: "🗺️ 지도·전체 목록" }, { key: "member", label: "💳 회원권·비용" }, { key: "rules", label: "🎣 낚시·안전 규칙" }];
   const views = Object.fromEntries(VIEWS.map((v) => [v.key, h("div", { class: "lview" })])) as unknown as Record<View, HTMLElement>;
   const viewBar = h("div", { class: "lview-bar", role: "tablist", "aria-label": "레저 화면" });
-  let view: View = (() => { try { const v = localStorage.getItem("daily-brief:leisure-view") as View | null; return v && VIEWS.some((x) => x.key === v) ? v : "today"; } catch { return "today"; } })();
+  let view: View = (() => {
+    if (!o.compact && location.hash.startsWith("#trip")) return "trip";   // 뉴스 앱 홈 카드나 공유 링크로 바로 들어온 때
+    try { const v = localStorage.getItem("daily-brief:leisure-view") as View | null; return v && VIEWS.some((x) => x.key === v) ? v : "today"; } catch { return "today"; }
+  })();
   const pickerBox = h("div", {});
   const weekendBox = h("div", {});
   const pref = <T extends string>(key: string, def: T, ok: readonly T[]): T => { try { const v = localStorage.getItem(`daily-brief:leisure-${key}`) as T | null; return v && ok.includes(v) ? v : def; } catch { return def; } };
@@ -324,14 +327,14 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   views.today.append(lifeBox, pickerBox, weekendBox, today, favBox);
   views.map.append(controls, settingsBox, h("div", { class: "leisure-mapbar" }, sizeBtn), stage, legend, cmpBox, listBox, missBox);
   views.member.append(golfBox, costBox);
+  const tripSlot = h("div", { class: "home-slot" });
+  const about = h("details", { class: "lhead-src" }, h("summary", {}, `시설 ${facilities.length}곳 · 요금 확인 ${facilities.filter((f) => f.fees.length || f.free).length}곳 · 운영 시간 확인 ${facilities.filter((f) => hoursOf(f) || f.details?.hours).length}곳 · 자료 기준`),
+    h("p", { class: "board-note" }, "요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요."));
   if (o.compact) root.append(h("section", { class: "hood-card lhead" }, h("h2", {}, "🏖️ 이번 주말 뭐 하지?"),
     h("p", { class: "board-note" }, "주말 코스와 오늘 날씨만 보여 드려요. 지도·요금·회원권 비교·낚시 규칙은 '주말 나들이' 앱에 있어요."),
-    h("a", { class: "chip", href: "./leisure.html", style: "display:inline-block;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), lifeBox, pickerBox, weekendBox, today);
+    h("a", { class: "chip", href: "./leisure.html", style: "display:inline-block;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), lifeBox, pickerBox, weekendBox, tripSlot, today);
   // 상단은 화면 전환 탭 + 한 줄 요약만. 자료 설명은 눌러서 펼침(앱 제목이 이미 '주말 나들이'라 큰 제목은 생략)
-  else root.append(h("section", { class: "hood-card lhead lhead-slim" }, viewBar,
-    h("details", { class: "lhead-src" }, h("summary", {}, `시설 ${facilities.length}곳 · 요금 확인 ${facilities.filter((f) => f.fees.length || f.free).length}곳 · 운영 시간 확인 ${facilities.filter((f) => hoursOf(f) || f.details?.hours).length}곳 · 자료 기준`),
-      h("p", { class: "board-note" }, "요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요."))),
-    views.today, views.map, views.member, views.rules);
+  else root.append(h("section", { class: "hood-card lhead lhead-slim" }, viewBar, about), views.today, views.trip, views.map, views.member, views.rules);
 
   // ── 지도 ──
   type Leaflet = typeof import("leaflet");
@@ -833,6 +836,16 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     for (const x of VIEWS) views[x.key].hidden = x.key !== v;
     viewBar.replaceChildren(...VIEWS.map((x) => { const b = h("button", { type: "button", class: "chip", role: "tab", "aria-selected": String(x.key === v), "aria-pressed": String(x.key === v) }, x.label); b.addEventListener("click", () => showView(x.key)); return b; }));
     if (v === "map") setTimeout(() => { map?.invalidateSize(); drawMap(); }, 60);
+    about.hidden = v === "trip";   // 시설 요금 자료 설명이라 여행지 화면에서는 감춘다
+    if (v !== "trip" && location.hash.startsWith("#trip")) history.replaceState(null, "", location.pathname + location.search);
+    if (v === "trip" && !o.compact && !views.trip.childElementCount) {
+      views.trip.append(h("p", { class: "muted", role: "status" }, "여행지 정보를 불러오는 중…"));
+      void import("./trips").then((x) => x.tripsView(h)).then((el) => views.trip.replaceChildren(el)).catch(() => {
+        const again = h("button", { type: "button", class: "chip" }, "다시 불러오기");
+        again.addEventListener("click", () => { views.trip.replaceChildren(); showView("trip"); });
+        views.trip.replaceChildren(h("section", { class: "hood-card" }, h("p", { class: "muted" }, "여행지 정보를 불러오지 못했어요. 인터넷 연결을 확인해 주세요."), again));
+      });
+    }
   }
 
   function inView(f: Facility): boolean {
@@ -988,6 +1001,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     h("div", { class: "hood-links" }, o.link("https://safeswim.org.nz", "🌊 Safeswim 수질·안전"), o.link("https://www.metservice.com/towns-cities/locations/auckland", "🌤️ MetService 오클랜드"))));
   showView(view);
   renderAll();
+  if (o.compact) void import("./trips").then((x) => x.tripCard(h, "hood-card")).then((el) => tripSlot.append(el)).catch(() => undefined);
   void forecast(h, today, origin(), (days) => {
     const d0 = days[0];
     rainy = !!d0 && (d0.rain >= 50 || d0.temp < 14 || d0.gust >= 30);
