@@ -599,7 +599,7 @@ def collect(key: str, store: Store, today: date, meter: Meter) -> tuple[list[str
                 meter.why = "하루 한도 초과"
             return job, None, str(e), st
 
-    with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as client:
+    with httpx.Client(timeout=40, headers={"User-Agent": "open-data-reader/1.0"}) as client:
         with ThreadPoolExecutor(max_workers=6) as ex:
             for name, jobs in plan(store, today):
                 ok = bad = 0
@@ -653,7 +653,7 @@ def main() -> int:
     import httpx
     for attempt in range(3):   # 접속 지연(ConnectTimeout 등)은 잠깐 뒤 풀리는 일이 많아 1분 쉬고 다시
         try:
-            with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as c:
+            with httpx.Client(timeout=40, headers={"User-Agent": "open-data-reader/1.0"}) as c:
                 for api in API:
                     fetch_all(c, key, api, "11110", qmonths[-1])
             break

@@ -239,7 +239,7 @@ def main() -> int:
     y1 = date.today().year - 1
     y0 = y1 - ERA_YEARS + 1
     had = json.loads(OUT.read_text(encoding="utf-8")).get("places", {}) if OUT.exists() else {}
-    with httpx.Client(timeout=httpx.Timeout(60, connect=15), headers={"User-Agent": "daily-brief/1.0"}) as c:
+    with httpx.Client(timeout=httpx.Timeout(60, connect=15), headers={"User-Agent": "open-data-reader/1.0"}) as c:
         ids = sorted({p["rain"] for p in doc["places"] if "rain" in p})
         with ThreadPoolExecutor(8) as ex:   # 관측소 기록을 못 받으면 여기서 실패로 끝나고 지난 파일이 그대로 남는다
             obs = dict(zip(ids, ex.map(lambda s: station(gsod(c, s, y1 - YEARS + 1, y1)), ids)))
