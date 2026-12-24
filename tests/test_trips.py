@@ -71,12 +71,61 @@ def test_monthly_skips_months_with_missing_rain_and_missing_values():
     assert out["mm"][2] == 20 and out["wet"][2] == 5 and out["hi"][6] == 20.0
 
 
+def _run(monkeypatch, out, answers, *argv):
+    """인터넷 없이 main() 을 돌린다. answers(순서, 좌표) 가 값을 주거나 오류를 낸다. 받으려고 부른 횟수를 돌려준다"""
+    calls = []
+
+    def fake(_c, ll, y0, y1):
+        calls.append(ll)
+        return answers(len(calls), ll) or _daily([y0, y1])
+    monkeypatch.setattr(trips, "OUT", out)
+    monkeypatch.setattr(trips, "fetch", fake)
+    monkeypatch.setattr(trips.time, "sleep", lambda _s: None)
+    monkeypatch.setattr(sys, "argv", ["trips.py", *argv])
+    assert trips.main() == 0
+    return len(calls)
+
+
+def _busy(from_call):
+    def answers(n, _ll):
+        if n >= from_call:
+            raise RuntimeError("바쁨")
+    return answers
+
+
+def test_run_keeps_progress_and_next_run_fills_the_rest(monkeypatch, tmp_path):
+    out, n = tmp_path / "c.json", len(DOC["places"])
+    assert _run(monkeypatch, out, _busy(11)) == 12              # 10곳 받고, 두 번 이어서 막히면 멈춘다
+    first = json.loads(out.read_text(encoding="utf-8"))
+    assert len(first["places"]) == 10 and list(first["places"]) == [p["id"] for p in DOC["places"][:10]]
+    assert _run(monkeypatch, out, lambda *_: None) == n - 10    # 다음 실행은 빠진 곳만
+    assert len(json.loads(out.read_text(encoding="utf-8"))["places"]) == n
+    assert _run(monkeypatch, out, lambda *_: None) == 0         # 다 있으면 받지 않는다
+    assert _run(monkeypatch, out, lambda *_: None, "--force") == n
+
+
+def test_new_year_keeps_old_values_marked_until_replaced(monkeypatch, tmp_path):
+    out, n = tmp_path / "c.json", len(DOC["places"])
+    _run(monkeypatch, out, lambda *_: None)
+    d = json.loads(out.read_text(encoding="utf-8"))
+    d["years"] = [d["years"][0] - 1, d["years"][1] - 1]         # 지난해 1월에 만든 파일이라고 치면
+    out.write_text(json.dumps(d), encoding="utf-8")
+    assert _run(monkeypatch, out, _busy(4)) == 5                # 3곳만 새로 받고 막힘
+    d2 = json.loads(out.read_text(encoding="utf-8"))
+    assert len(d2["places"]) == n and sum("y" in w for w in d2["places"].values()) == n - 3
+    assert all(w["y"] == d["years"][1] for w in d2["places"].values() if "y" in w)
+    assert _run(monkeypatch, out, lambda *_: None) == n - 3     # 표시된 곳만 다시 받고, 표시가 지워진다
+    assert not any("y" in w for w in json.loads(out.read_text(encoding="utf-8"))["places"].values())
+
+
 def test_climate_file_matches_places_when_present():
     f = ROOT / "web/public/data/trips-climate.json"
     if not f.exists():
         return
     c = json.loads(f.read_text(encoding="utf-8"))
-    for p in DOC["places"]:
+    by = {p["id"]: p for p in DOC["places"]}
+    assert set(c["places"]) <= set(by)   # 아직 못 받은 곳이 있을 수는 있다(다음 실행이 채운다)
+    for p in (by[i] for i in c["places"]):
         w = c["places"][p["id"]]
         assert w["ll"] == p["ll"] and all(len(w[k]) == 12 for k in ("hi", "lo", "mm", "wet")), p["id"]
         assert all(a > b for a, b in zip(w["hi"], w["lo"])) and all(0 <= n <= 31 for n in w["wet"]), p["id"]

@@ -2,7 +2,8 @@ name: Trip climate averages
 
 # 1년에 한 번(또는 수동): '이달의 여행지' 34곳의 최근 10년 달별 평균 기온·비 온 날을 Open-Meteo 과거 날씨에서 계산해
 # web/public/data/trips-climate.json 으로 저장합니다. 글과 별점(trips.json)은 사람이 적는 파일이라 여기서 고치지 않습니다.
-# 평균은 거의 안 바뀌고 AI 를 쓰지 않습니다. 매일 도는 실행에는 들어 있지 않습니다. 한 곳에 12초씩 쉬어 7~8분쯤 걸립니다.
+# 평균은 거의 안 바뀌고 AI 를 쓰지 않습니다. 매일 도는 실행에는 들어 있지 않습니다. 한 곳에 12초씩 쉬고, 무료 한도에 걸리면 1분씩 기다립니다.
+# 28분이 지나거나 계속 막히면 받은 곳까지만 저장하고 끝냅니다. 다시 돌리면(force 비움) 빠진 곳만 받습니다.
 on:
   workflow_dispatch:
     inputs:
@@ -14,6 +15,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # 저장 뒤 Pages 배포(deploy.yml) 호출
 
 jobs:
   climate:
@@ -33,4 +35,10 @@ jobs:
           git add web/public/data/trips-climate.json
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "data: trip climate averages"
-          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
+          ok=""
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && ok=1 && break; sleep 5; done
+          [ -n "$ok" ] || { echo "push 실패"; exit 1; }
+          # 봇 커밋은 배포를 스스로 시작하지 못한다 → deploy.yml 을 직접 부른다
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/deploy.yml/dispatches" -f ref=main || echo "deploy dispatch failed (다음 배포 때 반영)"
+        env:
+          GH_TOKEN: ${{ github.token }}

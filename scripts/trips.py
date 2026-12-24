@@ -23,6 +23,7 @@ SRC, OUT = DATA / "trips.json", DATA / "trips-climate.json"
 API = "https://archive-api.open-meteo.com/v1/archive"
 YEARS = 10
 DAILY = "temperature_2m_max,temperature_2m_min,precipitation_sum"
+BUDGET = 28 * 60   # 초. Actions 제한(40분) 안에서 끝내고, 못 받은 곳은 다음 실행이 이어받는다
 WET_MM = 1.0   # 비 온 날: 하루 1mm 이상 (기상청들이 쓰는 기준)
 THEMES = {"beach", "walk", "wildlife", "flower", "star", "snow", "spa", "cruise", "city", "food"}
 BY = {"car", "fly", "boat"}
@@ -173,29 +174,47 @@ def main() -> int:
     y1 = date.today().year - 1
     y0 = y1 - YEARS + 1
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    same = old.get("years") == [y0, y1] and "--force" not in sys.argv
-    places = {}
-    failed = []
-    with httpx.Client(timeout=120, headers={"User-Agent": "daily-brief/1.0"}) as c:
-        for p in doc["places"]:
-            keep = (old.get("places") or {}).get(p["id"])
-            if same and keep and keep.get("ll") == p["ll"]:
-                places[p["id"]] = keep
+    had, had_y = old.get("places") or {}, (old.get("years") or [0, 0])[1]
+    places: dict[str, dict] = {}
+    failed: list[str] = []
+    t0, busy = time.monotonic(), 0
+
+    def save() -> None:
+        """한 곳 받을 때마다 저장한다. 도중에 멈춰도 받은 곳은 남고, 다음 실행은 빠진 곳만 받는다."""
+        out = {"years": [y0, y1], "wet_mm": WET_MM, "source": "Open-Meteo 과거 날씨(ERA5 재분석, CC BY 4.0)", "checked": date.today().isoformat(),
+               "places": {p["id"]: places[p["id"]] for p in doc["places"] if p["id"] in places}}
+        OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    todo = []
+    for p in doc["places"]:   # 지난 값부터 깔아 둔다. 다른 해까지의 값이면 y(마지막 해)를 붙여 다음 실행이 다시 받게 한다
+        keep = had.get(p["id"])
+        if keep and keep.get("ll") == p["ll"]:
+            y = keep.get("y", had_y)
+            places[p["id"]] = {k: v for k, v in keep.items() if k != "y"} | ({} if y == y1 else {"y": y})
+            if y == y1 and "--force" not in sys.argv:
                 continue
+        todo.append(p)
+    with httpx.Client(timeout=120, headers={"User-Agent": "daily-brief/1.0"}) as c:
+        for i, p in enumerate(todo):
+            if busy >= 2 or time.monotonic() - t0 > BUDGET:   # 계속 바쁘거나 시간이 다 되면 나머지는 다음 실행에
+                failed += [x["id"] for x in todo[i:]]
+                print("여기서 멈춤 — 나머지는 다음 실행에:", *[x["id"] for x in todo[i:]], flush=True)
+                break
             try:
                 places[p["id"]] = {"ll": p["ll"], **monthly(fetch(c, p["ll"], y0, y1))}
                 print("✓", p["id"], places[p["id"]]["hi"], places[p["id"]]["wet"], flush=True)
+                busy = 0
+                save()
             except Exception as e:   # 한 곳이 안 되면 지난 값을 두고 다음 곳으로
                 print("✗", p["id"], e, flush=True)
                 failed.append(p["id"])
-                if keep:
-                    places[p["id"]] = keep
-            time.sleep(12)
+                busy += 1
+            if i < len(todo) - 1:
+                time.sleep(12)
     if not places:
         return 1
-    out = {"years": [y0, y1], "wet_mm": WET_MM, "source": "Open-Meteo 과거 날씨(ERA5 재분석, CC BY 4.0)", "checked": date.today().isoformat(), "places": places}
-    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"{len(places)}곳 저장 ({y0}~{y1})", "실패:" if failed else "", *failed)
+    save()
+    print(f"{len(places)}곳 저장 ({y0}~{y1})", "못 받은 곳:" if failed else "", *failed)
     return 0
 
 
