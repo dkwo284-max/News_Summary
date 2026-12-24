@@ -1,48 +1,54 @@
-from datetime import datetime
+import json
+from datetime import date, timedelta
 
 import pytest
 
 import seoul_housing as sh
 
-TRADE_XML = """<?xml version="1.0" encoding="UTF-8"?><response><header><resultCode>000</resultCode><resultMsg>OK</resultMsg></header>
+DAY = "<umdNm>동</umdNm><jibun>1</jibun><dealYear>2026</dealYear><dealMonth>11</dealMonth><dealDay>3</dealDay>"
+TRADE_XML = f"""<?xml version="1.0" encoding="UTF-8"?><response><header><resultCode>000</resultCode><resultMsg>OK</resultMsg></header>
 <body><items>
-<item><aptNm>가</aptNm><dealAmount>84,000</dealAmount><excluUseAr>84</excluUseAr><dealYear>2026</dealYear><dealMonth>11</dealMonth><cdealType></cdealType></item>
-<item><aptNm>나</aptNm><dealAmount>   42,000</dealAmount><excluUseAr>59.9</excluUseAr><cdealType> </cdealType></item>
-<item><aptNm>다</aptNm><dealAmount>99,000</dealAmount><excluUseAr>84</excluUseAr><cdealType>O</cdealType></item>
-<item><aptNm>라</aptNm><dealAmount>30,000</dealAmount><excluUseAr>84</excluUseAr><dealingGbn>직거래</dealingGbn></item>
-<item><aptNm>마</aptNm><dealAmount>300,000</dealAmount><excluUseAr>135</excluUseAr><dealingGbn>중개거래</dealingGbn></item>
-</items><numOfRows>1000</numOfRows><pageNo>1</pageNo><totalCount>5</totalCount></body></response>"""
+<item><aptNm>가</aptNm><dealAmount>84,000</dealAmount><excluUseAr>84</excluUseAr><floor>7</floor>{DAY}<cdealType></cdealType></item>
+<item><aptNm>나</aptNm><dealAmount>   42,000</dealAmount><excluUseAr>59.9</excluUseAr>{DAY}<cdealType> </cdealType></item>
+<item><aptNm>다</aptNm><dealAmount>99,000</dealAmount><excluUseAr>84</excluUseAr>{DAY}<cdealType>O</cdealType></item>
+<item><aptNm>라</aptNm><dealAmount>30,000</dealAmount><excluUseAr>84</excluUseAr>{DAY}<dealingGbn>직거래</dealingGbn></item>
+<item><aptNm>마</aptNm><dealAmount>300,000</dealAmount><excluUseAr>135</excluUseAr>{DAY}<dealingGbn>중개거래</dealingGbn></item>
+<item><aptNm>바</aptNm><dealAmount>50,000</dealAmount><excluUseAr>84</excluUseAr><umdNm>동</umdNm></item>
+</items><numOfRows>1000</numOfRows><pageNo>1</pageNo><totalCount>6</totalCount></body></response>"""
 
-RENT_XML = """<response><header><resultCode>000</resultCode></header><body><items>
-<item><deposit>50,000</deposit><monthlyRent>0</monthlyRent><excluUseAr>84</excluUseAr></item>
-<item><deposit>10,000</deposit><monthlyRent>150</monthlyRent><excluUseAr>84</excluUseAr></item>
-<item><deposit>3,000</deposit><monthlyRent>60</monthlyRent><excluUseAr>42</excluUseAr></item>
-<item><deposit>5,000</deposit><monthlyRent>118</monthlyRent><excluUseAr>59</excluUseAr><contractType>신규</contractType></item>
-<item><deposit>45,000</deposit><monthlyRent>0</monthlyRent><excluUseAr>84</excluUseAr><contractType>갱신</contractType></item>
-<item><deposit>52,000</deposit><monthlyRent>0</monthlyRent><excluUseAr>84</excluUseAr><contractType>신규</contractType></item>
+RENT_XML = f"""<response><header><resultCode>000</resultCode></header><body><items>
+<item><aptNm>가</aptNm><deposit>50,000</deposit><monthlyRent>0</monthlyRent><excluUseAr>84</excluUseAr>{DAY}</item>
+<item><aptNm>가</aptNm><deposit>10,000</deposit><monthlyRent>150</monthlyRent><excluUseAr>84</excluUseAr>{DAY}</item>
+<item><aptNm>가</aptNm><deposit>3,000</deposit><monthlyRent>60</monthlyRent><excluUseAr>42</excluUseAr>{DAY}</item>
+<item><aptNm>나</aptNm><deposit>5,000</deposit><monthlyRent>118</monthlyRent><excluUseAr>59</excluUseAr>{DAY}<contractType>신규</contractType></item>
+<item><aptNm>나</aptNm><deposit>45,000</deposit><monthlyRent>0</monthlyRent><excluUseAr>84</excluUseAr>{DAY}<contractType>갱신</contractType></item>
+<item><aptNm>나</aptNm><deposit>52,000</deposit><monthlyRent>0</monthlyRent><excluUseAr>84</excluUseAr>{DAY}<contractType>신규</contractType></item>
 </items><totalCount>6</totalCount></body></response>"""
 
 
-def test_parse_and_aggregate():
+def test_parse_rows_and_level():
     t, n = sh.parse_xml(TRADE_XML)
     r, _ = sh.parse_xml(RENT_XML)
-    assert n == 5 and len(t) == 5
+    assert n == 6 and len(t) == 6
     st = sh.Counter()
-    agg = sh.aggregate(t, r, st)
-    # 해제(O)·직거래·135㎡ 제외, ㎡당 1000·701.2 → 중간값 850.6 × 84
-    assert agg["trade"]["n"] == 2 and agg["trade"]["v"] == round((1000 + 42000 / 59.9) / 2 * 84)
-    # 갱신 계약·42㎡ 제외: 전세는 신규 50,000·52,000 → 51,000
-    assert agg["jeonse"] == {"n": 2, "v": 51000}
-    assert agg["wolse"]["n"] == 2
-    assert st == {"cancel": 1, "direct": 1, "size": 2, "renew": 1}
+    tr, rr = sh.trade_rows(t, st), sh.rent_rows(r, st)
+    assert tr[0] == ["동", "1", "가", 84.0, 20261103, 84000, 7] and tr[1][-1] is None     # 층이 없으면 None
+    assert len(tr) == 3 and len(rr) == 5 and st == {"cancel": 1, "direct": 1, "bad": 1, "renew": 1}
+    k = sh.by_kind(tr, rr)
+    # 135㎡는 '지금 값'에서 빠짐: ㎡당 1000·701.2 → 가운데 850.6 × 84
+    assert sh.level(k["trade"], ["202611"]) == {"202611": {"n": 2, "v": round((1000 + 42000 / 59.9) / 2 * 84)}}
+    # 전세는 갱신 계약을 뺀 50,000·52,000 → 51,000
+    assert sh.level(k["jeonse"], ["202611"])["202611"] == {"n": 2, "v": 51000}
+    assert sh.level(k["trade"], ["202610"]) == {}
 
 
-def test_wolse_median():
+def test_wolse_adds_deposit():
     r, _ = sh.parse_xml(RENT_XML)
-    # 환산 월세 = 월세 + 보증금×5%/12: (150 + 10,000×0.05/12)/84㎡, (118 + 5,000×0.05/12)/59㎡ → 84㎡ 환산 중간값 (42㎡는 면적 밖)
+    w = sh.by_kind([], sh.rent_rows(r))["wolse"]
+    # 환산 월세 = 월세 + 보증금×5%/12, 84㎡ 환산 중간값 (42㎡는 면적 밖)
     a = 150 + 10000 * 0.05 / 12
     b = (118 + 5000 * 0.05 / 12) / 59 * 84
-    assert sh.CONV == 0.05 and sh.aggregate([], r)["wolse"]["v"] == round((a + b) / 2, 1)
+    assert sh.CONV == 0.05 and sh.level(w, ["202611"], wolse=True)["202611"]["v"] == round((a + b) / 2, 1)
 
 
 def test_parse_errors():
@@ -53,26 +59,10 @@ def test_parse_errors():
         sh.parse_xml("Unauthorized")
 
 
-def test_months_back_skips_current_month():
-    ms = sh.months_back(datetime(2026, 1, 15), 15)
-    assert ms[-1] == "202512" and ms[0] == "202410" and len(ms) == 15
-
-
-def test_trend_and_build():
-    months = sh.months_back(datetime(2026, 12, 15), 15)
-    series = {m: {"n": 20, "v": 100000} for m in months}
-    for m in months[-3:]:
-        series[m] = {"n": 20, "v": 103000}
-    t = sh.trend(series, months)
-    assert t["chg3"] == 3.0 and t["yoy"] == 3.0 and t["dir"] == "up" and t["n3"] == 60
-    thin = {m: {"n": 2, "v": 1} for m in months}
-    assert sh.trend(thin, months)["dir"] is None            # 거래가 너무 적으면 판정 안 함
-    monthly = {c: {m: {"trade": series[m], "jeonse": series[m]} for m in months} for c, _ in sh.GU}
-    d = sh.build(monthly, months, "2026-12-15T09:00+09:00")
-    assert d["rules"] == sh.RULES and d["area"] == list(sh.AREA) and d["conv"] == sh.CONV
-    assert d["summary"]["trade"]["up"] == 25 and d["summary"]["wolse"] == {"up": 0, "down": 0, "flat": 0}
-    assert d["gu"][0]["ko"] == "종로구" and len(d["gu"][0]["trade"]["series"]) == 15 and not sh.validate(d)
-    assert sh.validate({"gu": []})
+def test_month_lists():
+    ms = sh.months_to(date(2026, 1, 15), 15)
+    assert ms[-1] == "202601" and ms[0] == "202411" and len(ms) == 15
+    assert sh.months_since("202001", date(2026, 12, 23))[0] == "202001" and len(sh.months_since("202001", date(2026, 12, 23))) == 84
 
 
 def test_normalize_key_accepts_encoding_or_decoding():
@@ -83,44 +73,90 @@ def test_normalize_key_accepts_encoding_or_decoding():
 
 def test_window_resists_one_bulk_month():
     """한 달에 몰린 일괄 계약(거래 수 많고 값이 동떨어진 달)이 3개월 묶음을 끌고 가지 않는다."""
-    months = sh.months_back(datetime(2026, 12, 15), 15)
-    series = {m: {"n": 100, "v": 50000} for m in months}
-    series[months[-4]] = {"n": 400, "v": 25000}     # 직전 3개월 중 한 달: 공공임대 일괄 계약 같은 달
-    t = sh.trend(series, months)
-    assert t["chg3"] == 0.0 and t["dir"] == "flat"   # 거래 수 가중이면 +60%로 '상승'이 됐을 것
+    s3 = {"202610": {"n": 100, "v": 50000}, "202611": {"n": 400, "v": 25000}, "202612": {"n": 100, "v": 50000}}
+    assert sh.window(s3, ["202610", "202611", "202612"]) == (50000, 600)
+    assert sh.window({"202612": {"n": 3, "v": 1}}, ["202610", "202611", "202612"]) == (None, 3)   # 거래가 너무 적으면 값을 내지 않음
+
+
+def test_regions_do_not_overlap():
+    assert len(sh.GU) == 25 and len(sh.GG) == 12 and len(set(sh.MAIN)) == 37
+    assert not set(sh.MAIN) & set(sh.REST) and set(c for c, _ in sh.GG) < set(sh.REGION["경기"])
+
+
+# ── 받은 거래 모아 두기 ──────────────────────────────────
+
+def test_store_keeps_months_and_survives_bad_file(tmp_path):
+    st = sh.Store(tmp_path)
+    row = ["동", "1", "가", 84.0, 20261103, 84000, 7]
+    for m in ("202609", "202611", "202612"):
+        st.put("trade", "11680", m, [row], "2026-12-24")
+    assert st.save() == 1
+    st = sh.Store(tmp_path)
+    assert st.rows("trade", "11680") == [row] * 3 and st.rows("trade", "11680", {"202611"}) == [row]
+    assert st.covered("trade", "11680", ["202609", "202610", "202611", "202612"]) == ["202611", "202612"]   # 빈 달 앞에서 멈춤
+    st.prune("trade", "11680", {"202612"})
+    assert st.at("trade", "11680", "202609") is None and st.at("trade", "11680", "202612") == "2026-12-24"
+    (tmp_path / "trade-11680.json.gz").write_bytes(b"broken")
+    assert sh.Store(tmp_path).rows("trade", "11680") == []
+
+
+def test_plan_fetches_fresh_months_daily_and_rotates_old_ones(tmp_path):
+    today, st = date(2026, 12, 24), sh.Store(tmp_path)
+    first = dict(sh.plan(st, today))
+    assert len(first["최근 달"]) == 37 * 4 * 2 and first["최근 달"][0] == ("trade", "11110", "202612")
+    assert len(first["2020년부터"]) == 37 * (84 - 15) and first["2020년부터"][0] == ("trade", "11110", "202509")
+    for jobs in first.values():
+        for api, c, m in jobs:
+            st.put(api, c, m, [], today.isoformat())
+    assert all(not v for v in dict(sh.plan(st, today)).values())             # 같은 날 다시 돌리면 받을 것이 없음
+    nxt = dict(sh.plan(st, today + timedelta(days=1)))
+    assert len(nxt["최근 달"]) == 37 * 4 * 2 and len(nxt["금액대 표"]) == len(sh.REST) * 4
+    assert not nxt["1년"] and not nxt["2020년부터"] and not nxt["다시 받기"]
+    later = dict(sh.plan(st, today + timedelta(days=31)))["다시 받기"]
+    assert 100 < len(later) < 250                                            # 한꺼번에 몰리지 않게 나눠서
+
+
+def test_collect_stops_on_quota_and_keeps_old_rows(tmp_path, monkeypatch):
+    today, st = date(2026, 12, 24), sh.Store(tmp_path)
+    old = ["동", "1", "가", 84.0, 20261203, 1, 1]
+    st.put("trade", "11110", "202612", [old], "2026-12-23")
+    calls = []
+
+    def fake(client, key, api, c, m, meter=None):
+        calls.append((api, c, m))
+        meter.tick()
+        raise sh.ApiError("resultCode 22 LIMITED_NUMBER_OF_SERVICE_REQUESTS_EXCEEDS_ERROR")
+
+    monkeypatch.setattr(sh, "fetch_all", fake)
+    pytest.importorskip("httpx")
+    meter = sh.Meter()
+    warn, _, done = sh.collect("k", st, today, meter)
+    assert meter.why == "하루 한도 초과" and len(calls) <= 12 and done["2020년부터"][1:] == (0, 0)
+    assert st.rows("trade", "11110") == [old] and warn                        # 어제 받은 것은 그대로
+    assert not sh.is_quota("resultCode 30 SERVICE_KEY") and sh.is_quota("HTTP 429")
 
 
 # ── 단기 보기 (같은 단지·같은 면적형 비교) ──────────────────
-from datetime import date, timedelta  # noqa: E402
 
-
-def test_deal_date_and_key():
-    it = {"dealYear": "2026", "dealMonth": "12", "dealDay": "3", "aptNm": " 래미안  1차 ", "umdNm": "역삼동", "jibun": "123", "excluUseAr": "84.97"}
-    assert sh.deal_date(it) == date(2026, 12, 3)
-    assert sh.apt_key(it, "11680") == "11680|역삼동|123|래미안 1차|84"          # 면적형 = 전용면적 정수 부분
-    assert sh.apt_key({**it, "aptSeq": "11680-55"}, "11680") == "11680|11680-55|84"   # 단지 일련번호가 있으면 그것으로
+def test_deal_date():
+    assert sh.deal_date({"dealYear": "2026", "dealMonth": "12", "dealDay": "3"}) == date(2026, 12, 3)
     assert sh.deal_date({"dealYear": "2026", "dealMonth": "2", "dealDay": "30"}) is None
-    assert sh.apt_key({"excluUseAr": "84"}, "11680") is None
 
 
-def test_deal_records_use_same_exclusions():
-    day = {"dealYear": "2026", "dealMonth": "12", "dealDay": "1", "umdNm": "동", "jibun": "1", "aptNm": "가"}
-    trades = [{**day, "dealAmount": "100,000", "excluUseAr": "84"},
-              {**day, "dealAmount": "90,000", "excluUseAr": "84", "cdealType": "O"},        # 해제
-              {**day, "dealAmount": "80,000", "excluUseAr": "84", "dealingGbn": "직거래"},  # 직거래
-              {**day, "dealAmount": "300,000", "excluUseAr": "135"}]                         # 면적 밖
-    rents = [{**day, "deposit": "50,000", "monthlyRent": "0", "excluUseAr": "84"},
-             {**day, "deposit": "10,000", "monthlyRent": "100", "excluUseAr": "84"},
-             {**day, "deposit": "45,000", "monthlyRent": "0", "excluUseAr": "84", "contractType": "갱신"}]
-    recs = sh.deal_records(trades, rents, "11110")
-    assert [r[0] for r in recs] == ["trade", "jeonse", "wolse"]
-    assert recs[0][1] == "11110|동|1|가|84" and recs[0][2] == date(2026, 12, 1) and recs[0][3] == 100000 / 84
+def test_deal_records_key_and_area():
+    k = {"trade": [("역삼동", "123", "래미안 1차", 84.97, 20261201, 100000, 5), ("역삼동", "123", "래미안 1차", 135.0, 20261201, 300000, 5),
+                   ("역삼동", "123", "래미안 1차", 84.97, 20260101, 90000, 5)],
+         "jeonse": [("역삼동", "123", "래미안 1차", 84.97, 20261202, 50000, 5)], "wolse": []}
+    recs = sh.deal_records(k, "11680", {"202612"})                            # 135㎡·다른 달은 빠짐
+    assert [r[0] for r in recs] == ["trade", "jeonse"]
+    assert recs[0][1] == "11680|역삼동|123|래미안 1차|84" and recs[0][2] == date(2026, 12, 1) and recs[0][3] == 100000 / 84.97
 
 
 def test_quick_span_and_ci():
     asof, ms = sh.quick_span(date(2026, 12, 19))
     assert asof == date(2026, 12, 18)
     assert ms == ["202607", "202608", "202609", "202610", "202611", "202612"]   # 주간 흐름 기준 12주의 첫날 7/4가 든 달부터
+    assert sh.quick_span(date(2027, 1, 1))[1][-1] == "202612"                   # 1일에는 아직 새 달 거래를 세지 않음
     tm, lo, hi = sh.trim_ci(list(range(1, 21)))          # 20개 중 위아래 4개씩 잘라낸 평균
     assert tm == 10.5 and abs((tm - lo) - (hi - tm)) < 1e-9
     # 윈저화 표준편차 sd([5]*5 + 6..15 + [16]*5) = 4.5015, 자유도 11 → t 1.796, 반폭 = 1.796 × 4.1294 / (0.6 × √20)
@@ -151,7 +187,7 @@ def test_quick_view_compares_same_complex():
     assert junggu["sig"] == 0 and junggu["lo"] < 0 < junggu["hi"]
     assert yongsan["sig"] is None and yongsan["m"] is None and yongsan["n"] == 3
     assert seongdong["m"] == 0.0 and seongdong["sig"] == 0
-    assert q["summary"]["trade"] == {"up": 1, "down": 0, "unclear": 2, "na": 22}
+    assert q["summary"]["trade"] == {"up": 1, "down": 0, "unclear": 2, "na": 22}      # 서울 25개 구만
     assert q["recent"] == ["2026-11-21", "2026-12-18"] and q["base"] == ["2026-08-29", "2026-11-20"]
     assert q["seoul"]["trade"]["n"] == 12 + 12 + 3 + 20
     assert (jongno["up"], jongno["same"], jongno["dn"]) == (12, 0, 0) and (junggu["up"], junggu["dn"]) == (6, 6)
@@ -185,3 +221,20 @@ def test_quick_weekly_line_against_fixed_base():
     assert [p["m"] for p in line] == [float(w) for w in range(12)]     # 고정 기준 대비 주마다 1%씩 높아짐
     assert line[0]["sig"] == 0 and line[-1]["sig"] == 1 and all(p["n"] == 10 for p in line)
     assert sh.validate_quick(sh.quick_view(recs, asof))                 # 구 하나뿐이면 단기 보기를 싣지 않음
+
+
+def test_quick_whole_is_seoul_only():
+    asof = date(2026, 12, 18)
+    rec_day, base_day = asof - timedelta(days=3), asof - timedelta(days=60)
+    mk = lambda gu, v: [d for i in range(12) for d in _deals(gu, f"a{i}", base_day, [100]) + _deals(gu, f"a{i}", rec_day, [v])]  # noqa: E731
+    q = sh.quick_view({"11110": mk("11110", 105), "41135": mk("41135", 120)}, asof)
+    assert q["seoul"]["trade"]["m"] == 5.0 and q["seoul"]["trade"]["n"] == 12
+    assert q["gu"]["41135"]["trade"]["m"] == 20.0 and q["summary"]["trade"]["up"] == 1
+
+
+def test_committed_json_matches_rules():
+    """저장소에 있는 화면용 자료가 지금 규칙으로 만든 것인지 (규칙 판이 다르면 화면이 옛 뜻으로 읽음)."""
+    d = json.loads(sh.OUT.read_text(encoding="utf-8"))
+    if d.get("rules") != sh.RULES:
+        pytest.skip("아직 새 규칙으로 만들기 전")
+    assert not sh.validate(d) and len(d["gu"]) == 25 and len(d["gg"]) == 12

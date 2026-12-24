@@ -1,0 +1,5 @@
+# 집값 계산(kr_index.py · nz_prices.py)에만 필요 — 다른 작업은 requirements.txt 만 씀
+-r requirements-dev.txt
+numpy>=2,<3
+scipy>=1.14,<2
+openpyxl>=3.1

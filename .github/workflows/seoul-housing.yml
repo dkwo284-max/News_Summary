@@ -1,11 +1,10 @@
-name: Seoul apartments by district (MOLIT actual transactions)
+name: Korean apartments by district (MOLIT actual transactions)
 
-# 한국 탭 '부동산' 칩용: 국토교통부 아파트 매매·전월세 실거래가(공공데이터포털)로 서울 25개 구의
-# 매매·전세·월세 흐름(전용 84㎡ 환산 중간값, 최근 3개월 vs 직전 3개월·1년 전)을 만들어
-# web/public/data/seoul-housing.json 저장 후 Pages 배포. 매일: '최근 4주' 단기 보기(같은 단지·같은 면적형 직전 12주 대비,
-# 서울 전체 주간 흐름)는 신고가 날마다 들어와서 매일 갱신해야 의미가 있음.
-# 키: secrets.DATA_GO_KR_KEY (없으면 건너뜀). 이번 달까지 최근 6~7개월은 거래별로 다시 받고(구 25 × 달 7 × 매매·전월세 = 약 350요청),
-# 그 앞 달의 달별 값은 지난 파일에서 재사용.
+# 한국 탭 '부동산' 칩용: 국토교통부 아파트 매매·전월세 실거래가(공공데이터포털)로 서울 25개 구 + 경기 12곳의 지도
+# (고점 대비 · 1년 · 3개월 · 최근 4주 · 언제 가격)와 서울·경기·부산 금액대별 표를 만들어 web/public/data/seoul-housing.json 저장 후 Pages 배포.
+# 계산은 전부 같은 집끼리 비교(scripts/kr_index.py). 신고가 날마다 들어와서 매일 갱신.
+# 키: secrets.DATA_GO_KR_KEY (없으면 건너뜀). 받은 거래는 Actions 캐시(kr-deals-…)에 모아 두고 하루 약 500~700번만 부름.
+# 캐시가 없으면(처음이거나 7일 넘게 멈췄을 때) 2020년부터 다시 받느라 약 4,200번 부름 — 한도에 걸리면 받은 만큼 저장하고 다음 날 이어서 받음.
 on:
   schedule:
     - cron: "41 21 * * *"   # 매일 한국 06:41 (뉴질랜드 10:41, 서머타임)
@@ -14,6 +13,8 @@ on:
     branches: [main]
     paths:
       - "scripts/seoul_housing.py"
+      - "scripts/kr_index.py"
+      - "requirements-housing.txt"
       - ".github/workflows/seoul-housing.yml"
 
 permissions:
@@ -27,17 +28,31 @@ concurrency:
 jobs:
   seoul:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
+    env:
+      HOUSING_CACHE: ${{ github.workspace }}/.cache/kr-deals
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install -q -r requirements-dev.txt
-      - run: python -m pytest -q tests/test_seoul_housing.py
+      - run: pip install -q -r requirements-housing.txt
+      - run: python -m pytest -q tests/test_seoul_housing.py tests/test_kr_index.py
+      - name: Restore deals
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache/kr-deals
+          key: kr-deals-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: kr-deals-v1-
       - name: Build
         env:
           DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
         run: python scripts/seoul_housing.py
+      - name: Save deals
+        if: always() && hashFiles('.cache/kr-deals/*.gz') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .cache/kr-deals
+          key: kr-deals-v1-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}

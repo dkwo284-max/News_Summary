@@ -1,35 +1,40 @@
-"""서울 25개 구 아파트 매매·전세·월세 흐름 (국토교통부 실거래가 공개 자료, 공공데이터포털).
+"""서울 25개 구 + 경기 12곳 아파트 매매·전세·월세 (국토교통부 실거래가 공개 자료, 공공데이터포털).
 
-한국 탭 '부동산' 칩 위 시장판용. 구·월마다 실거래를 받아 '전용 84㎡로 환산한 중간값'을 만들고,
-최근 3개월을 직전 3개월·1년 전 같은 3개월과 비교해 오르는지 내리는지 판정한다.
+한국 탭 '부동산' 칩용. 값 변화는 전부 '같은 집끼리' 견준다 — 달마다 팔린 집이 달라서 거래 중간값을 앞뒤로 견주면
+'어떤 집이 팔렸는지'가 달라진 것까지 값 변화로 잡히기 때문. 계산은 kr_index.py.
 
+- 3개월·1년 변화: 최근 3개월 묶음을 앞 3개월·1년 전 같은 3개월과 비교(이번 달 포함, 90% 범위가 0을 걸치면 '뚜렷하지 않음')
+- 고점 대비: 구마다 거래액이 큰 단지 5곳의 최근 거래 ÷ 2020년 뒤 최고 실거래가 / 언제 가격: 매매 지수가 지금과 같았던 달
+- 금액대별 한 달 변화: 서울 · 경기 전체 · 부산
 - 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제·직거래는 뺌
-- 전세: 아파트 전월세 실거래가 공개 자료 (getRTMSDataSvcAptRent) 중 월세 0원
-- 월세: 같은 자료 중 월세 > 0. 보증금이 클수록 월세가 낮아 금액만 비교하면 반전세 비중에 흔들리므로
-  보증금 × 연 5% ÷ 12를 더한 '환산 월세'로 비교 (전환율은 비교용 가정값)
-- 전월세는 갱신 계약을 뺌(5% 상한이라 시세보다 늦게 움직임). 전용 50~100㎡만 씀(아주 작거나 큰 집은 ㎡당 값이 달라
-  84㎡ 환산이 흔들림). 3개월 묶음은 달별 중간값의 가운데 값 — 한 달에 몰린 일괄 계약(공공임대 등)에 덜 흔들림
-- 신고 기한이 계약 후 30일이라 지난달 숫자는 아직 늘어나는 중(잠정)
-- 단기 보기(quick, 매일 갱신): 이번 달까지 최근 6~7개월 거래를 한 건씩 받아, 최근 4주(어제까지 28일) 거래를
-  같은 단지·같은 면적형(전용면적 정수 부분)의 직전 12주 거래 중간값과 비교한다. 단지마다 로그 비율의 가운데 값을 내고,
-  구·서울 전체에서 그 20% 절사 평균과 90% 범위(Tukey–McLaughlin, 윈저화 분산 + t 분포)를 낸다. 범위가 0을 걸치면
-  '뚜렷하지 않음'. 전세·월세는 같은 단지에서 같은 금액 계약(5억 → 5억)이 많아 단지별 값의 가운데가 0에 붙기 쉬워서,
-  가운데 값 대신 절사 평균으로 오름·내림 쏠림을 잡는다. 단지별로 ±1% 밖에서 오른/내린 단지 수도 함께 낸다.
-  어떤 단지가 거래됐는지에 덜 흔들리게 하려는 방식이고, 같은 단지 거래가 없는 단지는 비교에서 빠진다.
-  서울 전체 주간 흐름은 최근 12주 각 주를 그 12주보다 앞선 12주(고정 기준)와 같은 방식으로 비교한다.
+- 전세·월세: 아파트 전월세 실거래가 공개 자료 (getRTMSDataSvcAptRent), 갱신 계약은 뺌(5% 상한이라 시세보다 늦게 움직임).
+  월세는 보증금 × 연 5% ÷ 12를 더한 '환산 월세'로 비교 (전환율은 비교용 가정값)
+- '지금 값'만 거래 중간값: 전용 50~100㎡ 거래를 84㎡로 환산한 달별 중간값 세 개의 가운데 값
+- 신고 기한이 계약 후 30일이라 이번 달과 지난달 숫자는 아직 늘어나는 중(잠정)
+- 단기 보기(quick, 매일 갱신): 최근 4주(어제까지 28일) 거래를 같은 단지·같은 면적형(전용면적 정수 부분)의 직전 12주
+  거래 중간값과 비교한다. 단지마다 로그 비율의 가운데 값을 내고, 구·서울 전체에서 그 20% 절사 평균과
+  90% 범위(Tukey–McLaughlin, 윈저화 분산 + t 분포)를 낸다. 전세·월세는 같은 단지에서 같은 금액 계약(5억 → 5억)이 많아
+  단지별 값의 가운데가 0에 붙기 쉬워서, 가운데 값 대신 절사 평균으로 오름·내림 쏠림을 잡는다. 단지별로 ±1% 밖에서
+  오른/내린 단지 수도 함께 낸다. 서울 전체 주간 흐름은 최근 12주 각 주를 그 12주보다 앞선 12주(고정 기준)와 같은 방식으로 비교한다.
+
+받은 거래는 필요한 칸만 HOUSING_CACHE 폴더에 모아 둔다(Actions 캐시에 보관, 저장소에는 안 올림). 이번 달과 앞 석 달은 날마다,
+그 앞 달은 30일마다 다시 받는다(늦게 들어오는 해제 신고). 한도에 걸리면 받은 만큼만 저장하고 다음 날 이어서 받는다.
 
 키: 환경변수 DATA_GO_KR_KEY (GitHub Secret). 키나 요청 주소는 로그에 남기지 않는다.
 출력: web/public/data/seoul-housing.json
 """
 from __future__ import annotations
 
+import gzip
 import json
 import math
 import os
 import statistics
 import sys
+import threading
 import time
 import xml.etree.ElementTree as ET
+import zlib
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
@@ -38,6 +43,7 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "public" / "data" / "seoul-housing.json"
+CACHE = Path(os.environ.get("HOUSING_CACHE") or ROOT / ".cache" / "kr-deals")
 
 API = {
     "trade": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
@@ -56,15 +62,39 @@ GU = [
     ("11500", "강서구"), ("11530", "구로구"), ("11545", "금천구"), ("11560", "영등포구"), ("11590", "동작구"),
     ("11620", "관악구"), ("11650", "서초구"), ("11680", "강남구"), ("11710", "송파구"), ("11740", "강동구"),
 ]
+# 서울 남쪽·동쪽에 붙은 경기 12곳
+GG = [
+    ("41210", "광명시"), ("41290", "과천시"), ("41173", "안양시 동안구"), ("41430", "의왕시"), ("41450", "하남시"),
+    ("41131", "성남시 수정구"), ("41133", "성남시 중원구"), ("41135", "성남시 분당구"), ("41465", "용인시 수지구"),
+    ("41111", "수원시 장안구"), ("41115", "수원시 팔달구"), ("41117", "수원시 영통구"),
+]
+AREAS = GU + GG
+# 금액대별 표에만 쓰는 나머지 경기 시·구와 부산 (자료가 없는 옛 코드는 0건으로 지나감)
+GG_REST = ("41113 41115 41150 41171 41192 41194 41196 41220 41250 41271 41273 41281 41285 41287 41310 41360 41370 41390 41410 41461 41463 "
+           "41480 41500 41550 41570 41591 41593 41595 41597 41610 41630 41650 41670 41800 41820 41830").split()
+BUSAN = "26110 26140 26170 26200 26230 26260 26290 26320 26350 26380 26410 26440 26470 26500 26530 26710".split()
+REGION = {
+    "서울": [c for c, _ in GU],
+    "경기": sorted({c for c, _ in GG} | set(GG_REST)),
+    "부산": BUSAN,
+}
+MAIN = [c for c, _ in AREAS]
+REST = [c for r in ("경기", "부산") for c in REGION[r] if c not in MAIN]
 KINDS = ("trade", "jeonse", "wolse")
-N_MONTHS = 15          # 최근 3개월 + 1년 전 같은 3개월을 비교하려면 15개월
-REFETCH = 3            # 신고가 계속 들어오는 최근 달은 매번 다시 받음
-MIN_N = 10             # 비교 구간 거래가 이보다 적으면 판정하지 않음
-FLAT = 0.5             # ±0.5% 안은 '보합'
+FIRST = "202001"       # 매매 지수·고점의 첫 달
+N_MONTHS = 15          # 이번 달까지 15개월 (1년 전 3개월 묶음까지)
+N_BANDS = 9            # 금액대별 표: 기준 달 + 8개월
+FRESH = 4              # 신고·해제가 계속 들어오는 이번 달과 앞 석 달은 날마다 다시 받음
+ROTATE = 30            # 그 앞 달은 이 날수마다 한 번씩 다시 받음
+MAX_CALLS = 7000       # 하루에 부를 최대 횟수 (공공데이터포털 개발 계정 한도 안)
+MAX_MIN = 35           # 받기에 쓰는 최대 시간(분). 남은 것은 다음 날
+MIN_N = 10             # 3개월 거래가 이보다 적으면 '지금 값'을 내지 않음
+NEED = 60              # 같은 집 비교에 필요한 최소 거래 (15개월)
 STD_AREA = 84          # 전용 84㎡ 환산
-AREA = (50, 100)       # 전용 50~100㎡(59·74·84㎡형)만 씀
+AREA = (50, 100)       # '지금 값'과 단기 보기는 전용 50~100㎡(59·74·84㎡형)만 씀
 CONV = 0.05            # 월세 비교용 보증금 환산율(연, 가정값)
-RULES = 3              # 집계 규칙 판. 바뀌면 지난 파일의 달별 값은 버리고 15개월을 새로 받음
+RULES = 4              # 집계 규칙 판 (4 = 같은 집끼리 비교)
+STORE_V = 1            # 모아 둔 거래 줄의 모양. 바뀌면 전부 새로 받음
 # 단기 보기 (같은 단지 비교)
 QUICK_DAYS = 28        # 최근 4주 (어제까지)
 QUICK_BASE = 84        # 비교 기준: 그 앞 12주
@@ -82,7 +112,7 @@ class ApiError(Exception):
     pass
 
 
-# ── 파싱·집계 (순수 함수) ─────────────────────────────────
+# ── 파싱 (순수 함수) ─────────────────────────────────────
 
 def _num(s: str | None) -> float | None:
     if s is None:
@@ -116,71 +146,95 @@ def parse_xml(text: str) -> tuple[list[dict], int]:
     return items, total
 
 
-def trade_value(it: dict, stats: Counter | None = None) -> float | None:
-    """매매 1건 → ㎡당 가격(만원). 해제·직거래·면적 밖은 None (stats에 뺀 까닭을 셈)."""
+def deal_date(it: dict) -> date | None:
+    """계약일 (dealYear·dealMonth·dealDay)."""
+    y, m, d = (_num(_pick(it, *ns)) for ns in (("dealYear", "년"), ("dealMonth", "월"), ("dealDay", "일")))
+    if not (y and m and d):
+        return None
+    try:
+        return date(int(y), int(m), int(d))
+    except ValueError:
+        return None
+
+
+def _home(it: dict) -> list | None:
+    """[법정동, 지번, 단지명, 전용면적, 계약일 YYYYMMDD] — 하나라도 없으면 None (지번은 빈칸 허용)."""
+    area, d = _num(_pick(it, "excluUseAr", "전용면적")), deal_date(it)
+    nm = " ".join((_pick(it, "aptNm", "아파트") or "").split())
+    if not (area and d and nm):
+        return None
+    return [(_pick(it, "umdNm", "법정동") or "").strip(), (_pick(it, "jibun", "지번") or "").strip(), nm, round(area, 2),
+            d.year * 10000 + d.month * 100 + d.day]
+
+
+def trade_rows(items: list[dict], stats: Counter | None = None) -> list[list]:
+    """매매 → [법정동, 지번, 단지명, 전용면적, 계약일, 금액(만원), 층]. 해제·직거래는 뺌 (stats에 뺀 까닭을 셈)."""
     st = stats if stats is not None else Counter()
-    if (_pick(it, "cdealType", "해제여부") or "").strip().upper() in ("O", "Y"):
-        st["cancel"] += 1
-        return None
-    if "직거래" in (_pick(it, "dealingGbn", "거래유형") or ""):
-        st["direct"] += 1
-        return None
-    amt, area = _num(_pick(it, "dealAmount", "거래금액")), _num(_pick(it, "excluUseAr", "전용면적"))
-    if not amt or not area:
-        return None
-    if not AREA[0] <= area <= AREA[1]:
-        st["size"] += 1
-        return None
-    return amt / area
-
-
-def rent_values(it: dict, stats: Counter | None = None) -> tuple[str, float] | None:
-    """전월세 1건 → ('jeonse', ㎡당 보증금) 또는 ('wolse', ㎡당 환산 월세 = 월세 + 보증금×CONV/12) (만원).
-    갱신 계약·면적 밖은 None."""
-    st = stats if stats is not None else Counter()
-    dep, mon = _num(_pick(it, "deposit", "보증금액")), _num(_pick(it, "monthlyRent", "월세금액")) or 0
-    area = _num(_pick(it, "excluUseAr", "전용면적"))
-    if not area:
-        return None
-    if "갱신" in (_pick(it, "contractType", "계약구분") or ""):
-        st["renew"] += 1
-        return None
-    if not AREA[0] <= area <= AREA[1]:
-        st["size"] += 1
-        return None
-    if mon > 0:
-        return "wolse", (mon + (dep or 0) * CONV / 12) / area
-    return ("jeonse", dep / area) if dep else None
-
-
-def aggregate(trades: list[dict], rents: list[dict], stats: Counter | None = None) -> dict[str, dict]:
-    """한 구·한 달 → {kind: {n, v}} (v = 전용 84㎡ 환산 중간값, 만원)."""
-    vals: dict[str, list[float]] = {k: [] for k in KINDS}
-    for it in trades:
-        v = trade_value(it, stats)
-        if v:
-            vals["trade"].append(v)
-    for it in rents:
-        r = rent_values(it, stats)
-        if r:
-            vals[r[0]].append(r[1])
-    out = {}
-    for k, xs in vals.items():
-        if xs:
-            out[k] = {"n": len(xs), "v": round(statistics.median(xs) * STD_AREA, 1 if k == "wolse" else 0)}
+    out = []
+    for it in items:
+        if (_pick(it, "cdealType", "해제여부") or "").strip().upper() in ("O", "Y"):
+            st["cancel"] += 1
+            continue
+        if "직거래" in (_pick(it, "dealingGbn", "거래유형") or ""):
+            st["direct"] += 1
+            continue
+        hm, amt, fl = _home(it), _num(_pick(it, "dealAmount", "거래금액")), _num(_pick(it, "floor", "층"))
+        if hm and amt:
+            out.append([*hm, int(amt), None if fl is None else int(fl)])
+        else:
+            st["bad"] += 1
     return out
 
 
-def months_back(today: datetime, n: int) -> list[str]:
-    """이번 달(진행 중)은 빼고 지난달까지 n개월, 오래된 순 'YYYYMM'."""
-    y, m = today.year, today.month
+def rent_rows(items: list[dict], stats: Counter | None = None) -> list[list]:
+    """전월세 → [법정동, 지번, 단지명, 전용면적, 계약일, 보증금(만원), 월세(만원), 층]. 갱신 계약은 뺌."""
+    st = stats if stats is not None else Counter()
     out = []
-    for _ in range(n):
-        m -= 1
-        if m == 0:
-            y, m = y - 1, 12
-        out.append(f"{y}{m:02d}")
-    return out[::-1]
+    for it in items:
+        if "갱신" in (_pick(it, "contractType", "계약구분") or ""):
+            st["renew"] += 1
+            continue
+        hm, dep, mon = _home(it), _num(_pick(it, "deposit", "보증금액")) or 0, _num(_pick(it, "monthlyRent", "월세금액")) or 0
+        fl = _num(_pick(it, "floor", "층"))
+        if hm and (dep or mon):
+            out.append([*hm, int(dep), int(mon), None if fl is None else int(fl)])
+        else:
+            st["bad"] += 1
+    return out
+
+
+def by_kind(trades: list[list], rents: list[list]) -> dict[str, list[tuple]]:
+    """모아 둔 줄 → {종류: [(법정동, 지번, 단지명, 전용면적, 계약일, 금액, 층)]}. 월세 금액 = 월세 + 보증금 × CONV ÷ 12."""
+    out: dict[str, list[tuple]] = {"trade": [tuple(r) for r in trades], "jeonse": [], "wolse": []}
+    for dong, jb, nm, area, d, dep, mon, fl in rents:
+        if mon > 0:
+            out["wolse"].append((dong, jb, nm, area, d, mon + dep * CONV / 12, fl))
+        else:
+            out["jeonse"].append((dong, jb, nm, area, d, dep, fl))
+    return out
+
+
+# ── 달 목록 · 지금 값 ─────────────────────────────────────
+
+def months_to(end: date, n: int) -> list[str]:
+    """end 가 든 달까지 n개월, 오래된 순 'YYYYMM'."""
+    k = end.year * 12 + end.month - 1
+    return [f"{i // 12}{i % 12 + 1:02d}" for i in range(k - n + 1, k + 1)]
+
+
+def months_since(first: str, end: date) -> list[str]:
+    return months_to(end, (end.year - int(first[:4])) * 12 + end.month - int(first[4:]) + 1)
+
+
+def level(rows: list[tuple], months: list[str], wolse: bool = False) -> dict[str, dict]:
+    """달마다 {n: 거래 수, v: 전용 84㎡ 환산 중간값(만원)} — 전용 50~100㎡ 거래만."""
+    vals: dict[str, list[float]] = defaultdict(list)
+    mset = set(months)
+    for _, _, _, area, d, price, _ in rows:
+        m = str(d // 100)
+        if m in mset and AREA[0] <= area <= AREA[1]:
+            vals[m].append(price / area)
+    return {m: {"n": len(x), "v": round(statistics.median(x) * STD_AREA, 1 if wolse else 0)} for m, x in vals.items()}
 
 
 def window(series: dict[str, dict], months: list[str]) -> tuple[float | None, int]:
@@ -193,40 +247,61 @@ def window(series: dict[str, dict], months: list[str]) -> tuple[float | None, in
     return statistics.median([p["v"] for p in pts]), n
 
 
-def pct(a: float | None, b: float | None) -> float | None:
-    return round((a / b - 1) * 100, 1) if a and b else None
+# ── 구마다: 같은 집끼리 견준 변화 ───────────────────────────
+
+def trend(rows: list[tuple], D, months: list[str], ix_months: list[str], asof: date, kind: str) -> tuple[dict, dict | None]:
+    """한 구·한 종류. D = kr_index.load(rows), ix_months: 지수를 낼 달(오래된 순, 마지막 15개월 이상). 돌려줌: (화면용, 매매 지수 원본)."""
+    import kr_index as K
+    lv = level(rows, months, kind == "wolse")
+    now, n3 = window(lv, months[-3:])
+    x = K.index(D, ix_months, asof, need=NEED) if len(rows) >= NEED else None
+    ix = x["ix"][-len(months):] if x else [None] * len(months)
+    nd = 1 if kind == "wolse" else 0
+    t = {"now": round(now, 1) if now is not None else None, "n3": n3,
+         "chg3": x and x["chg3"], "chg3r": x and x["chg3r"], "yoy": x and x["yoy"], "yoyr": x and x["yoyr"],
+         "dir": K.sign(x["chg3r"]) if x else None,
+         # 흐름: 지금 값에 지수를 곱한 값 (팔린 집이 달라져서 생기는 출렁임이 없음)
+         "series": [[m, round(now * i / 100, nd) if now is not None and i is not None else None, lv.get(m, {}).get("n", 0)] for m, i in zip(months, ix)]}
+    return t, x
 
 
-def trend(series: dict[str, dict], months: list[str]) -> dict:
-    """최근 3개월 vs 직전 3개월, vs 1년 전 같은 3개월."""
-    r3, p3, y3 = months[-3:], months[-6:-3], months[-15:-12]
-    rv, rn = window(series, r3)
-    pv, _ = window(series, p3)
-    yv, _ = window(series, y3) if len(months) >= 15 else (None, 0)
-    c3 = pct(rv, pv)
-    return {"now": round(rv, 1) if rv is not None else None, "n3": rn, "chg3": c3, "yoy": pct(rv, yv),
-            "dir": None if c3 is None else "up" if c3 > FLAT else "down" if c3 < -FLAT else "flat"}
-
-
-def build(monthly: dict[str, dict[str, dict]], months: list[str], updated: str) -> dict:
-    """monthly: {구코드: {YYYYMM: {kind: {n, v}}}} → 화면용 JSON."""
-    gus, summary = [], {k: {"up": 0, "down": 0, "flat": 0} for k in KINDS}
-    for code, ko in GU:
-        per = monthly.get(code, {})
+def build(store: "Store", asof: date, updated: str) -> dict:
+    """모아 둔 거래 → 화면용 JSON (단기 보기는 따로 붙임)."""
+    import kr_index as K
+    months, full = months_to(asof, N_MONTHS), months_since(FIRST, asof)
+    out: dict[str, list] = {"gu": [], "gg": []}
+    price: dict[str, dict] = {}
+    for code, ko in AREAS:
+        rows = by_kind(store.rows("trade", code), store.rows("rent", code, set(months)))
+        have = store.covered("trade", code, full)          # 이번 달부터 빈 달 없이 거슬러 올라간 달들
         g: dict = {"code": code, "ko": ko}
         for k in KINDS:
-            series = {m: per[m][k] for m in months if k in per.get(m, {})}
-            t = trend(series, months)
-            t["series"] = [[m, series[m]["v"], series[m]["n"]] if m in series else [m, None, 0] for m in months]
-            g[k] = t
-            if t["dir"]:
-                summary[k][t["dir"]] += 1
-        gus.append(g)
+            D = K.load(rows[k], asof)
+            g[k], x = trend(rows[k], D, months, have if k == "trade" and len(have) > len(months) else months, asof, k)
+            if k == "trade" and x and have == full:
+                price[code] = {"ix": x["ix"], "peak": x["peak"], "when": K.when(x["ix"], full, x["peak"], x["chg3r"]), "lead": K.leads(D, asof), "rec": K.records(D, asof)}
+        out["gu" if code[:2] == "11" else "gg"].append(g)
+    summary = {k: {"up": 0, "down": 0, "flat": 0} for k in KINDS}
+    for g in out["gu"]:
+        for k in KINDS:
+            if g[k]["dir"]:
+                summary[k][g[k]["dir"]] += 1
+    # 금액대별 한 달 변화: 받은 달이 다 차 있는 지역만
+    bm = months_to(asof, N_BANDS)
+    reg = {}
+    for name, codes in REGION.items():
+        if sum(store.at("trade", c, m) is not None for c in codes for m in bm) < 0.97 * len(codes) * len(bm):
+            continue
+        ds = [K.load(r, asof) for c in codes if (r := [tuple(x) for x in store.rows("trade", c, set(bm))])]
+        b = K.bands(K.merge(ds), K.BANDS[name], bm, asof) if ds else None
+        if b:
+            reg[name] = b
     return {
-        "updated": updated, "rules": RULES, "area": list(AREA), "conv": CONV,
+        "updated": updated, "rules": RULES, "asof": asof.isoformat(), "area": list(AREA), "conv": CONV,
         "months": months, "recent": months[-3:], "prev": months[-6:-3], "provisional": months[-1],
         "unit": {"trade": "만원 (전용 84㎡ 환산)", "jeonse": "만원 (전용 84㎡ 환산 보증금)", "wolse": "만원/월 (전용 84㎡ 환산, 보증금 연 5% 환산 포함)"},
-        "flat_band": FLAT, "min_n": MIN_N, "gu": gus, "summary": summary,
+        "flat_band": 0, "min_n": MIN_N, **out, "summary": summary,
+        "price": {"first": FIRST, "areas": price}, "bands": {"months": bm, "reg": reg},
         "sources": [{"label": "국토교통부 아파트 매매 실거래가 (공공데이터포털)", "url": SRC["trade"]},
                     {"label": "국토교통부 아파트 전월세 실거래가 (공공데이터포털)", "url": SRC["rent"]}],
     }
@@ -234,68 +309,30 @@ def build(monthly: dict[str, dict[str, dict]], months: list[str], updated: str) 
 
 def validate(d: dict) -> list[str]:
     errs = []
-    have = sum(1 for g in d.get("gu", []) if g["trade"]["now"] is not None)
-    if have < 20:
-        errs.append(f"매매 숫자가 있는 구가 {have}곳뿐")
-    if sum(1 for g in d.get("gu", []) if g["jeonse"]["now"] is not None) < 20:
-        errs.append("전세 숫자가 있는 구가 20곳 미만")
+    for k, f, what in (("trade", "now", "매매 값"), ("trade", "chg3", "매매 3개월 변화"), ("jeonse", "now", "전세 값")):
+        have = sum(1 for g in d.get("gu", []) if g[k][f] is not None)
+        if have < 20:
+            errs.append(f"{what}이 있는 구가 {have}곳뿐")
     return errs
 
 
 # ── 단기 보기: 같은 단지·같은 면적형 비교 (순수 함수) ─────────
 
-def deal_date(it: dict) -> date | None:
-    """계약일 (dealYear·dealMonth·dealDay)."""
-    y, m, d = (_num(_pick(it, *ns)) for ns in (("dealYear", "년"), ("dealMonth", "월"), ("dealDay", "일")))
-    if not (y and m and d):
-        return None
-    try:
-        return date(int(y), int(m), int(d))
-    except ValueError:
-        return None
-
-
-def apt_key(it: dict, gu: str) -> str | None:
-    """같은 단지·같은 면적형 묶음 열쇠: 구 | 단지(일련번호, 없으면 법정동·지번·단지명) | 전용면적 정수 부분(84.97 → 84)."""
-    area = _num(_pick(it, "excluUseAr", "전용면적"))
-    if not area:
-        return None
-    seq = (_pick(it, "aptSeq") or "").strip()
-    if seq:
-        apt = seq
-    else:
-        nm = " ".join((_pick(it, "aptNm", "아파트") or "").split())
-        if not nm:
-            return None
-        apt = f"{(_pick(it, 'umdNm', '법정동') or '').strip()}|{(_pick(it, 'jibun', '지번') or '').strip()}|{nm}"
-    return f"{gu}|{apt}|{int(area)}"
-
-
-def deal_records(trades: list[dict], rents: list[dict], gu: str) -> list[tuple[str, str, date, float]]:
-    """한 구·한 달 거래 → [(종류, 단지 열쇠, 계약일, ㎡당 값)]. 빼는 거래(해제·직거래·갱신·면적 밖)는 3개월 집계와 같다."""
+def deal_records(kinds: dict[str, list[tuple]], gu: str, months: set[str]) -> list[tuple[str, str, date, float]]:
+    """한 구의 거래 → [(종류, 묶음 열쇠, 계약일, ㎡당 값)]. 열쇠: 구 | 법정동 | 지번 | 단지명 | 전용면적 정수 부분(84.97 → 84). 전용 50~100㎡만."""
     out: list[tuple[str, str, date, float]] = []
-    for it in trades:
-        v = trade_value(it)
-        d, k = (deal_date(it), apt_key(it, gu)) if v else (None, None)
-        if d and k:
-            out.append(("trade", k, d, v))
-    for it in rents:
-        r = rent_values(it)
-        d, k = (deal_date(it), apt_key(it, gu)) if r else (None, None)
-        if r and d and k:
-            out.append((r[0], k, d, r[1]))
+    for kind, rows in kinds.items():
+        for dong, jb, nm, area, d, price, _ in rows:
+            if str(d // 100) in months and AREA[0] <= area <= AREA[1]:
+                out.append((kind, f"{gu}|{dong}|{jb}|{nm}|{int(area)}", date(d // 10000, d // 100 % 100, d % 100), price / area))
     return out
 
 
 def quick_span(today: date) -> tuple[date, list[str]]:
-    """(기준일 = 어제, 받아야 할 달 'YYYYMM' 목록 — 주간 흐름의 고정 기준 12주 첫날이 든 달부터 이번 달까지)."""
+    """(기준일 = 어제, 받아야 할 달 'YYYYMM' 목록 — 주간 흐름의 고정 기준 12주 첫날이 든 달부터 기준일이 든 달까지)."""
     asof = today - timedelta(days=1)
     first = asof - timedelta(days=7 * QUICK_WEEKS - 1 + QUICK_BASE)
-    out, y, m = [], first.year, first.month
-    while (y, m) <= (today.year, today.month):
-        out.append(f"{y}{m:02d}")
-        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
-    return asof, out
+    return asof, months_since(f"{first.year}{first.month:02d}", asof)
 
 
 def t90(df: int) -> float:
@@ -344,22 +381,25 @@ def compare(recs: list[tuple[str, date, float]], lo: date, hi: date, blo: date, 
 
 
 def quick_view(recs: dict[str, list[tuple[str, str, date, float]]], asof: date) -> dict:
-    """recs: {구코드: [(종류, 단지 열쇠, 계약일, 값)]} → 화면용 'quick' (구별 최근 4주 · 서울 전체 최근 4주 · 서울 전체 주간 흐름)."""
+    """recs: {구코드: [(종류, 단지 열쇠, 계약일, 값)]} → 화면용 'quick' (구별 최근 4주 · 서울 전체 최근 4주 · 서울 전체 주간 흐름).
+    summary 는 서울 25개 구만 센다."""
     rlo, rhi = asof - timedelta(days=QUICK_DAYS - 1), asof
     blo, bhi = rlo - timedelta(days=QUICK_BASE), rlo - timedelta(days=1)
     weeks = [(asof - timedelta(days=7 * k + 6), asof - timedelta(days=7 * k)) for k in range(QUICK_WEEKS)][::-1]   # 오래된 주 → 최근 주
     wblo, wbhi = weeks[0][0] - timedelta(days=QUICK_BASE), weeks[0][0] - timedelta(days=1)
-    per: dict[str, dict[str, list]] = {c: {k: [] for k in KINDS} for c, _ in GU}
+    seoul_codes = {c for c, _ in GU}
+    per: dict[str, dict[str, list]] = {c: {k: [] for k in KINDS} for c, _ in AREAS}
     seoul: dict[str, list] = {k: [] for k in KINDS}
     for c, rows in recs.items():
         for kind, key, d, v in rows:
             if c in per and kind in seoul:
                 per[c][kind].append((key, d, v))
-                seoul[kind].append((key, d, v))
+                if c in seoul_codes:
+                    seoul[kind].append((key, d, v))
     gu, summary = {}, {k: {"up": 0, "down": 0, "unclear": 0, "na": 0} for k in KINDS}
-    for c, _ in GU:
+    for c, _ in AREAS:
         gu[c] = {k: compare(per[c][k], rlo, rhi, blo, bhi) for k in KINDS}
-        for k in KINDS:
+        for k in KINDS if c in seoul_codes else ():
             s = gu[c][k]["sig"]
             summary[k]["na" if s is None else "up" if s == 1 else "down" if s == -1 else "unclear"] += 1
     iso = date.isoformat
@@ -382,22 +422,129 @@ def validate_quick(q: dict) -> list[str]:
     return errs
 
 
+# ── 받은 거래 모아 두기 ─────────────────────────────────────
+
+class Store:
+    """{api}-{구코드}.json.gz = {"v": 줄 모양 판, "m": {"YYYYMM": {"at": 받은 날, "rows": [...]}}}. 파일이 없거나 깨졌으면 빈 것으로 본다."""
+
+    def __init__(self, root: Path):
+        self.root, self.d, self.dirty = Path(root), {}, set()
+
+    def _get(self, api: str, code: str) -> dict:
+        k = (api, code)
+        if k not in self.d:
+            p = self.root / f"{api}-{code}.json.gz"
+            try:
+                x = json.loads(gzip.decompress(p.read_bytes())) if p.exists() else {}
+            except (OSError, EOFError, ValueError, zlib.error):
+                x = {}
+            self.d[k] = x["m"] if isinstance(x, dict) and x.get("v") == STORE_V else {}
+        return self.d[k]
+
+    def at(self, api: str, code: str, ym: str) -> str | None:
+        return self._get(api, code).get(ym, {}).get("at")
+
+    def rows(self, api: str, code: str, months: set[str] | None = None) -> list[list]:
+        return [r for m, x in sorted(self._get(api, code).items()) if months is None or m in months for r in x["rows"]]
+
+    def covered(self, api: str, code: str, months: list[str]) -> list[str]:
+        """마지막 달부터 빈 달 없이 거슬러 올라간 달들 (오래된 순)."""
+        d, n = self._get(api, code), 0
+        while n < len(months) and months[-1 - n] in d:
+            n += 1
+        return months[len(months) - n:]
+
+    def put(self, api: str, code: str, ym: str, rows: list[list], at: str) -> None:
+        self._get(api, code)[ym] = {"at": at, "rows": rows}
+        self.dirty.add((api, code))
+
+    def prune(self, api: str, code: str, keep: set[str]) -> None:
+        d = self._get(api, code)
+        for m in [m for m in d if m not in keep]:
+            del d[m]
+            self.dirty.add((api, code))
+
+    def save(self) -> int:
+        self.root.mkdir(parents=True, exist_ok=True)
+        n = len(self.dirty)
+        for api, code in self.dirty:
+            p = self.root / f"{api}-{code}.json.gz"
+            tmp = p.with_suffix(".tmp")
+            tmp.write_bytes(gzip.compress(json.dumps({"v": STORE_V, "m": self.d[api, code]}, ensure_ascii=False, separators=(",", ":")).encode(), 5))
+            tmp.replace(p)
+        self.dirty.clear()
+        return n
+
+
+def spans(today: date) -> dict[str, list[str]]:
+    """쓰는 달: 매매 전체(full) · 전월세와 1년 비교(short) · 금액대 표(band)."""
+    asof, qm = quick_span(today)
+    return {"full": months_since(FIRST, asof), "short": sorted(set(months_to(asof, N_MONTHS)) | set(qm)), "band": months_to(asof, N_BANDS)}
+
+
+def plan(store: Store, today: date) -> list[tuple[str, list[tuple[str, str, str]]]]:
+    """받을 것을 급한 순서로 묶음: [(이름, [(api, 구코드, 달)])]. 오늘 이미 받은 달은 건너뜀."""
+    td, sp = today.isoformat(), spans(today)
+    full, short, band = sp["full"], sp["short"], sp["band"]
+    fresh = short[-FRESH:]
+    old = lambda api, c, m: (store.at(api, c, m) or "") < td   # noqa: E731
+    main, rest = MAIN, REST
+    a = [(api, c, m) for m in fresh[::-1] for c in main for api in API if old(api, c, m)]
+    b = [(api, c, m) for m in short[::-1] if m not in fresh for c in main for api in API if store.at(api, c, m) is None]
+    e = [("trade", c, m) for m in band[::-1] for c in rest if (old("trade", c, m) if m in fresh else store.at("trade", c, m) is None)]
+    f = [("trade", c, m) for c in main for m in full[::-1] if m not in short and store.at("trade", c, m) is None]
+    # 돌아가며 다시 받기: 받은 지 오래된 달부터, 하루에 전체의 1/ROTATE 남짓
+    keep = [("trade", c, m) for c in main for m in full if m not in fresh] + [("rent", c, m) for c in main for m in short if m not in fresh] \
+        + [("trade", c, m) for c in rest for m in band if m not in fresh]
+    lim = (today - timedelta(days=ROTATE)).isoformat()
+    g = sorted((j for j in keep if (store.at(*j) or td) <= lim), key=lambda j: store.at(*j))[:math.ceil(len(keep) / ROTATE * 1.5)]
+    return [("최근 달", a), ("1년", b), ("금액대 표", e), ("2020년부터", f), ("다시 받기", g)]
+
+
 # ── 수집 ────────────────────────────────────────────────────
 
-def fetch_all(client, key: str, api: str, lawd: str, ym: str) -> list[dict]:
+class Meter:
+    """부른 횟수와 멈춤 표시 (여러 실이 같이 씀)."""
+
+    def __init__(self, max_calls: int = MAX_CALLS, max_min: float = MAX_MIN):
+        self.n, self.why, self.max_calls = 0, "", max_calls
+        self.end = time.monotonic() + max_min * 60
+        self.lock = threading.Lock()
+
+    def tick(self) -> None:
+        with self.lock:
+            self.n += 1
+
+    def stop(self) -> str:
+        if not self.why:
+            if self.n >= self.max_calls:
+                self.why = f"하루 횟수 {self.max_calls} 도달"
+            elif time.monotonic() > self.end:
+                self.why = "시간 다 됨"
+        return self.why
+
+
+def is_quota(msg: str) -> bool:
+    """하루 한도 초과 (공공데이터포털 결과 코드 22, HTTP 429)."""
+    return "resultCode 22" in msg or "HTTP 429" in msg or "LIMITED_NUMBER" in msg
+
+
+def fetch_all(client, key: str, api: str, lawd: str, ym: str, meter: Meter | None = None) -> list[dict]:
     items: list[dict] = []
     page = 1
     while True:
         last: Exception | None = None
         for attempt in range(3):
             try:
+                if meter:
+                    meter.tick()
                 r = client.get(API[api], params={"serviceKey": key, "LAWD_CD": lawd, "DEAL_YMD": ym, "pageNo": page, "numOfRows": 1000})
                 if r.status_code != 200:
                     raise ApiError(f"HTTP {r.status_code}")
                 got, total = parse_xml(r.text)
                 break
             except ApiError as e:
-                if "resultCode" in str(e) or "HTTP 401" in str(e) or "HTTP 403" in str(e):
+                if "resultCode" in str(e) or "HTTP 401" in str(e) or "HTTP 403" in str(e) or "HTTP 429" in str(e):
                     raise  # 키·권한·한도 오류는 재시도해도 같음
                 last = e
             except Exception as e:  # noqa: BLE001  (네트워크 오류: 메시지에 주소가 섞이므로 종류만 남김)
@@ -411,38 +558,46 @@ def fetch_all(client, key: str, api: str, lawd: str, ym: str) -> list[dict]:
         page += 1
 
 
-def collect(key: str, months: list[str], prev: dict, qmonths: list[str] = ()) -> tuple[dict, list[str], Counter, dict]:
-    """15개월 달별 집계 + 단기 보기용 거래별 기록(qmonths: 이번 달까지 최근 6~7개월 — 매번 다시 받음)."""
+def collect(key: str, store: Store, today: date, meter: Meter) -> tuple[list[str], Counter, dict[str, tuple[int, int, int]]]:
+    """plan() 순서대로 받아 store 에 넣는다. 돌려줌: (경고, 뺀 거래 수, 묶음마다 (할 일, 받음, 실패))."""
     import httpx
-    old = prev.get("monthly", {}) if prev.get("rules") == RULES else {}   # 규칙이 바뀌었으면 전부 새로 받음
-    keep = set(months[:-REFETCH]) - set(qmonths)
-    monthly: dict[str, dict[str, dict]] = {c: {m: v for m, v in old.get(c, {}).items() if m in keep} for c, _ in GU}
-    mset, qset = set(months), set(qmonths)
-    jobs = [(c, m) for c, _ in GU for m in sorted(mset | qset) if m not in monthly[c]]
     warn: list[str] = []
     stats: Counter = Counter()
-    recs: dict[str, list] = {c: [] for c, _ in GU}
+    done: dict[str, tuple[int, int, int]] = {}
 
     def one(job):
-        c, m = job
+        api, c, m = job
+        if meter.stop():
+            return job, None, None, Counter()
         st: Counter = Counter()
         try:
-            t, r = fetch_all(client, key, "trade", c, m), fetch_all(client, key, "rent", c, m)
-            return c, m, (aggregate(t, r, st) if m in mset else None), (deal_records(t, r, c) if m in qset else []), None, st
+            items = fetch_all(client, key, api, c, m, meter)
+            return job, (trade_rows if api == "trade" else rent_rows)(items, st), None, st
         except ApiError as e:
-            return c, m, None, [], str(e), st
+            if is_quota(str(e)):
+                meter.why = "하루 한도 초과"
+            return job, None, str(e), st
 
     with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as client:
         with ThreadPoolExecutor(max_workers=6) as ex:
-            for c, m, agg, rec, err, st in ex.map(one, jobs):
-                stats.update(st)
-                if err:
-                    warn.append(err)
-                    continue
-                if agg is not None:
-                    monthly[c][m] = agg
-                recs[c] += rec
-    return monthly, warn, stats, recs
+            for name, jobs in plan(store, today):
+                ok = bad = 0
+                for (api, c, m), rows, err, st in ex.map(one, jobs):
+                    stats.update(st)
+                    if rows is not None:
+                        store.put(api, c, m, rows, today.isoformat())
+                        ok += 1
+                    elif err:
+                        warn.append(err)
+                        bad += 1
+                done[name] = (len(jobs), ok, bad)
+                store.save()
+    sp = spans(today)
+    for c in MAIN + REST:   # 더 안 쓰는 달은 지움
+        store.prune("trade", c, set(sp["full"] if c in MAIN else sp["band"]))
+        store.prune("rent", c, set(sp["short"]))
+    store.save()
+    return warn, stats, done
 
 
 def normalize_key(raw: str) -> str:
@@ -452,57 +607,76 @@ def normalize_key(raw: str) -> str:
     return unquote(key) if "%" in key else key
 
 
+def report(d: dict) -> None:
+    """실행 기록에 남기는 확인용 숫자."""
+    P = d["price"]["areas"]
+    for g in d["gu"] + d["gg"]:
+        t, p = g["trade"], P.get(g["code"])
+        r = lambda x: "–" if x is None else f"{x[0]:+}~{x[1]:+}"   # noqa: E731
+        print(f"  {g['ko']}: 3개월 {t['chg3']} ({r(t['chg3r'])}) · 1년 {t['yoy']} · 전세 {g['jeonse']['chg3']} · 월세 {g['wolse']['chg3']}"
+              + (f" · 고점 {p['peak']['m']} {p['peak']['v']} · {p['when']['st']} {p['when']['m'] or ''} · 대장 {(p['lead'] or {}).get('v')} ({len((p['lead'] or {}).get('list', []))}곳)"
+                 f" · 신고가 {p['rec']['hi']}/{p['rec']['n']}" if p and p["when"] and p["rec"] else " · 2020년부터 모으는 중"))
+    for name, b in d["bands"]["reg"].items():
+        print(f"  금액대 {name}: 전체 {b['rows'][0]['d']} · 거래 {b['n']}건")
+
+
 def main() -> int:
     key = normalize_key(os.environ.get("DATA_GO_KR_KEY", ""))
     if not key:
         print("DATA_GO_KR_KEY 없음 — 건너뜀", file=sys.stderr)
         return 0
     kst = datetime.now(timezone(timedelta(hours=9)))
-    months = months_back(kst, N_MONTHS)
-    asof, qmonths = quick_span(kst.date())
-    try:
-        prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
-    except ValueError:
-        prev = {}
+    today = kst.date()
+    asof, qmonths = quick_span(today)
     # 먼저 한 번만 불러 보고(키 승인·활용신청 확인), 안 되면 바로 멈춤
     import httpx
     for attempt in range(3):   # 접속 지연(ConnectTimeout 등)은 잠깐 뒤 풀리는 일이 많아 1분 쉬고 다시
         try:
             with httpx.Client(timeout=40, headers={"User-Agent": "daily-brief-seoul-housing"}) as c:
                 for api in API:
-                    fetch_all(c, key, api, "11110", months[-1])
+                    fetch_all(c, key, api, "11110", qmonths[-1])
             break
         except ApiError as e:
-            if "resultCode" in str(e) or "HTTP 40" in str(e) or attempt == 2:
+            if "resultCode" in str(e) or "HTTP 4" in str(e) or attempt == 2:
                 print(f"invalid: 첫 호출 실패 — {e} (공공데이터포털 활용신청 승인·키를 확인)", file=sys.stderr)
                 return 1
             print(f"warn: 첫 호출 실패 — {e}, 60초 뒤 다시", file=sys.stderr)
             time.sleep(60)
-    monthly, warn, st, recs = collect(key, months, prev, qmonths)
+    store, meter = Store(CACHE), Meter()
+    t0 = time.monotonic()
+    warn, st, done = collect(key, store, today, meter)
+    print(f"받기: {meter.n}번 · {time.monotonic() - t0:.0f}초 · " + " · ".join(f"{k} {ok}/{n}" + (f"(실패 {bad})" if bad else "") for k, (n, ok, bad) in done.items())
+          + (f" · 멈춤: {meter.why}" if meter.why else ""), file=sys.stderr)
     for w in warn[:10]:
         print("warn:", w, file=sys.stderr)
-    data = build(monthly, months, kst.isoformat(timespec="minutes"))
-    data["monthly"] = monthly
+    n, ok, _ = done["최근 달"]
+    if n and ok < 0.8 * n:
+        print(f"invalid: 최근 달을 {ok}/{n}만 받음 — 지난 파일을 그대로 둠", file=sys.stderr)
+        return 1
+    data = build(store, asof, kst.isoformat(timespec="minutes"))
     data["warnings"] = sorted({w.split(":")[-1].strip() for w in warn})[:5]
     errs = validate(data)
     if errs:
         print("invalid:", "; ".join(errs), file=sys.stderr)
         return 1
     # 단기 보기는 덧붙임: 모자라면 빼고(화면에서 버튼이 숨음) 나머지는 그대로 저장
+    qs = set(qmonths)
+    recs = {c: deal_records(by_kind(store.rows("trade", c, qs), store.rows("rent", c, qs)), c, qs) for c, _ in AREAS}
     q = quick_view(recs, asof)
     qerr = validate_quick(q)
     if qerr:
         print("warn:", "; ".join(qerr), "— 단기 보기는 이번에 뺌", file=sys.stderr)
     else:
         data["quick"] = q
-        qs = q["seoul"]
-        print("quick: " + " · ".join(f"{k} {qs[k]['m']}% ({qs[k]['lo']}~{qs[k]['hi']}, 단지 {qs[k]['n']})" for k in KINDS)
+        s4 = q["seoul"]
+        print("quick: " + " · ".join(f"{k} {s4[k]['m']}% ({s4[k]['lo']}~{s4[k]['hi']}, 단지 {s4[k]['n']})" for k in KINDS)
               + f" · 거래 {sum(len(v) for v in recs.values())}건 · {q['recent'][0]}~{q['recent'][1]}", file=sys.stderr)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    report(data)
     s = data["summary"]
-    print(f"seoul-housing.json: {OUT.stat().st_size // 1024}KB, 매매 상승 {s['trade']['up']} 하락 {s['trade']['down']}, "
-          f"전세 상승 {s['jeonse']['up']} 하락 {s['jeonse']['down']}, 실패 {len(warn)}건 · 새로 받은 달에서 뺀 거래: "
-          f"해제 {st['cancel']} · 직거래 {st['direct']} · 갱신 {st['renew']} · 면적 밖 {st['size']}")
+    print(f"seoul-housing.json: {OUT.stat().st_size // 1024}KB, 서울 매매 오름 {s['trade']['up']} 내림 {s['trade']['down']}, 전세 오름 {s['jeonse']['up']} 내림 {s['jeonse']['down']}, "
+          f"고점 자료 {len(data['price']['areas'])}/{len(AREAS)}곳, 실패 {len(warn)}건 · 새로 받은 달에서 뺀 거래: "
+          f"해제 {st['cancel']} · 직거래 {st['direct']} · 갱신 {st['renew']} · 빈칸 {st['bad']}")
     return 0
 
 
