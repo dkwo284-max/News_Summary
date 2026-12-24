@@ -442,6 +442,35 @@ def extend_cbpol(monthly: dict[str, list[tuple[str, float]]], daily: dict[str, l
     return out, meta
 
 
+def prev_cbpol(rates: dict, daily: dict[str, list[tuple[str, float]]]) -> dict[str, list[tuple[str, float]]]:
+    """월말 금리를 못 받았을 때 쓰는 지난 파일의 월별 추이.
+    마지막 달이 아직 월말이 아니던 값(as_of 의 달)이고 더 최근 일별 값이 있으면, 그 달은 비워서 새 값이 들어가게 한다."""
+    out = {}
+    for c in ("NZ", "AU"):
+        k = c.lower()
+        pts = [(r["m"], r[k]) for r in rates.get("series") or [] if r.get("m") and r.get(k) is not None]
+        seen, new = (rates.get(k) or {}).get("as_of") or "", (daily.get(c) or [("", 0)])[-1][0]
+        if pts and pts[-1][0] == seen[:7] and new > seen:
+            pts.pop()
+        if pts:
+            out[c] = pts
+    return out
+
+
+def rate_dates(summary: dict, meta: dict, *older: dict) -> dict:
+    """금리 요약에 as_of·changed_on 을 붙인다. 일별 자료 안에 바뀐 날이 없으면 브리핑·지난 파일의 날짜를 쓴다 (값과 바뀐 달이 모두 같을 때만)."""
+    out = {**summary, **meta}
+    for o in older:
+        if o.get("value") != out.get("value"):
+            continue
+        day = o.get("changed_on") or ""
+        if day and day[:7] == out.get("changed"):
+            out.setdefault("changed_on", day)
+        if (o.get("as_of") or "")[:7] == out.get("month"):
+            out.setdefault("as_of", o["as_of"])
+    return out
+
+
 def rate_summary(pts: list[tuple[str, float]]) -> dict | None:
     if not pts:
         return None
@@ -488,9 +517,15 @@ def build(raw: dict, prev: dict | None = None) -> dict:
     warn: list[str] = []
     out: dict = {"updated": datetime.now(timezone.utc).isoformat(timespec="minutes")}
 
+    def keep(region: str, key: str) -> bool:
+        """이번에 못 받은 칸을 지난 값으로 채운다 (stale 표시). 채웠으면 True"""
+        old = (prev.get(region) or {}).get(key)
+        if (out.get(region) or {}).get(key) or not old:
+            return False
+        out.setdefault(region, {})[key] = {**old, "stale": True}
+        return True
+
     spp = parse_bis_spp(raw["bis_spp"]) if raw.get("bis_spp") else {}
-    if not spp:
-        warn.append("BIS 집값 지수 없음")
     for c in ("NZ", "AU"):
         s = spp.get(c, {})
         if s.get("N628"):
@@ -501,6 +536,14 @@ def build(raw: dict, prev: dict | None = None) -> dict:
                 "hist": [[q, round(v, 1)] for q, v in s["N628"] if q >= "2005"],
             }
     out["sync"] = build_sync(spp) if spp else {}
+    kept = [keep("nz", "index"), keep("au", "index")]
+    if not out["sync"].get("series") and (prev.get("sync") or {}).get("series"):
+        out["sync"] = {**prev["sync"], "stale": True}
+        kept.append(True)
+    if any(kept):
+        warn.append("BIS 집값 지수 접속 실패 — 지난 값 유지")
+    elif not spp:
+        warn.append("BIS 집값 지수 없음")
 
     if raw.get("oecd"):
         oe = parse_oecd(raw["oecd"])
@@ -508,21 +551,29 @@ def build(raw: dict, prev: dict | None = None) -> dict:
             v = valuation(oe, c)
             if v:
                 out.setdefault(k, {})["valuation"] = v
-        if not oe:
-            warn.append("OECD 소득·렌트 대비 집값 없음")
+    if any([keep("nz", "valuation"), keep("au", "valuation")]):
+        warn.append("OECD 소득·렌트 대비 집값 접속 실패 — 지난 값 유지")
+    elif raw.get("oecd") and not (out.get("nz", {}).get("valuation") or out.get("au", {}).get("valuation")):
+        warn.append("OECD 소득·렌트 대비 집값 없음")
 
-    if raw.get("bis_cbpol"):
-        daily = parse_cbpol(raw["bis_cbpol_d"]) if raw.get("bis_cbpol_d") else {}
-        # 일별 자료를 못 받았으면 매일 브리핑에 실린 뉴질랜드 값이라도 쓴다 (더 최근일 때만)
-        for c, r in (raw.get("brief_rates") or {}).items():
-            if c in ("NZ", "AU") and r.get("as_of") and r.get("value") is not None and r["as_of"] > (daily.get(c) or [("", 0)])[-1][0]:
-                pts = [(r["changed_on"], r["value"])] if r.get("changed_on") and r["changed_on"] < r["as_of"] else []
-                daily[c] = [p for p in daily.get(c, []) if not pts or p[0] < pts[0][0]] + pts + [(r["as_of"], r["value"])]
-        cb, dmeta = extend_cbpol(parse_cbpol(raw["bis_cbpol"]), daily)
+    daily = parse_cbpol(raw["bis_cbpol_d"]) if raw.get("bis_cbpol_d") else {}
+    brief, old_rates = raw.get("brief_rates") or {}, prev.get("rates") or {}
+    # 일별 자료를 못 받았으면 매일 브리핑에 실린 뉴질랜드 값이라도 쓴다 (더 최근일 때만)
+    for c, r in brief.items():
+        if c in ("NZ", "AU") and r.get("as_of") and r.get("value") is not None and r["as_of"] > (daily.get(c) or [("", 0)])[-1][0]:
+            pts = [(r["changed_on"], r["value"])] if r.get("changed_on") and r["changed_on"] < r["as_of"] else []
+            daily[c] = [p for p in daily.get(c, []) if not pts or p[0] < pts[0][0]] + pts + [(r["as_of"], r["value"])]
+    monthly = parse_cbpol(raw["bis_cbpol"]) if raw.get("bis_cbpol") else {}
+    if not monthly.get("NZ"):
+        monthly = prev_cbpol(old_rates, daily)
+        if monthly:
+            warn.append("월말 정책금리 접속 실패 — 지난 추이에 최근 값만 이음")
+    if monthly.get("NZ"):
+        cb, dmeta = extend_cbpol(monthly, daily)
         if not daily:
             warn.append("일별 정책금리 없음 — 월말 값만")
-        out["rates"] = {"nz": {**(rate_summary(cb.get("NZ", [])) or {}), **dmeta.get("NZ", {})} or None,
-                        "au": {**(rate_summary(cb.get("AU", [])) or {}), **dmeta.get("AU", {})} or None,
+        one = {c: rate_dates(rate_summary(cb.get(c, [])) or {}, dmeta.get(c, {}), brief.get(c) or {}, old_rates.get(c.lower()) or {}) or None for c in ("NZ", "AU")}
+        out["rates"] = {"nz": one["NZ"], "au": one["AU"],
                         "series": [{"m": m, "nz": v, "au": dict(cb.get("AU", [])).get(m)} for m, v in cb.get("NZ", []) if m >= "2015"]}
     else:
         warn.append("정책금리 없음")
@@ -554,8 +605,7 @@ def build(raw: dict, prev: dict | None = None) -> dict:
             out.setdefault("nz", {})["qv"] = qv
         else:
             warn.append("QV 페이지 형식이 바뀜 (평균 집값 없음)")
-    if not out.get("nz", {}).get("qv") and prev.get("nz", {}).get("qv"):
-        out.setdefault("nz", {})["qv"] = {**prev["nz"]["qv"], "stale": True}
+    if keep("nz", "qv"):
         warn.append("QV 접속 실패 — 지난 값 유지")
 
     if raw.get("abs_page"):
@@ -569,7 +619,10 @@ def build(raw: dict, prev: dict | None = None) -> dict:
         ab.pop("xlsx", None)
         if ab.get("mean_price") and ab.get("mean_change") is not None and ab["mean_price"] - ab["mean_change"] > 0:
             ab["mean_change_pct"] = _r(ab["mean_change"] / (ab["mean_price"] - ab["mean_change"]) * 100)
-        out.setdefault("au", {})["abs"] = ab
+        if ab.get("mean_price") or ab.get("cities"):
+            out.setdefault("au", {})["abs"] = ab
+    if keep("au", "abs"):
+        warn.append("호주 통계청 접속 실패 — 지난 값 유지")
 
     # ── 3단계: 모기지 금리·공식 전망·기관 전망·신호등·규칙 해설
     if raw.get("mortgage"):
@@ -601,9 +654,14 @@ def build(raw: dict, prev: dict | None = None) -> dict:
             warn.append("재무부 전망 표 형식이 바뀜")
     else:
         warn.append("재무부 전망 없음")
+    old_look = prev.get("outlook") or {}
+    if not outlook.get("official") and old_look.get("official"):
+        outlook["official"] = {**ho.mark_past({**old_look["official"]}, out["updated"][:10]), "stale": True}
     for reg in ("nz", "au"):
         if raw.get(f"fc_{reg}"):
             outlook[reg] = ho.parse_forecast_feed(raw[f"fc_{reg}"], reg)
+        elif old_look.get(reg):   # 못 받으면 지난 제목을 그대로 (날짜가 함께 보임)
+            outlook[reg] = old_look[reg]
     out["outlook"] = outlook
     out["signals"] = ho.signals(out)
     out["commentary"] = {"rule": ho.rule_commentary(out)}
@@ -627,6 +685,9 @@ def build(raw: dict, prev: dict | None = None) -> dict:
         out["sources"].append({"label": f"NZ Treasury {outlook['official'].get('name', '')}", "url": outlook["official"]["url"]})
     out["warnings"] = warn
     return out
+
+
+FRESH = ("bis_spp", "bis_cbpol", "oecd", "bond", "qv", "abs_page", "mortgage")   # 하나라도 새로 받아야 파일을 고친다
 
 
 def validate(d: dict) -> list[str]:
@@ -770,6 +831,9 @@ def main(argv: list[str] | None = None) -> int:
         prev = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else None
     except ValueError:
         prev = None
+    if not any(raw.get(k) for k in FRESH):
+        print("invalid: 이번에 받은 자료가 하나도 없음 — 지난 파일을 그대로 둠", file=sys.stderr)
+        return 1
     data = build(raw, prev)
     add_ai(data, "--no-ai" in argv or "--raw" in argv)
     errs = validate(data)

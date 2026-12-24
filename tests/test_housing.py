@@ -349,3 +349,55 @@ def test_rates_fall_back_to_the_daily_brief_then_month_end():
     # 브리핑 값이 일별 자료보다 오래되면 쓰지 않는다
     stale = hz.build({"bis_cbpol": CB_M, "bis_cbpol_d": CB_D, "brief_rates": {"NZ": {"value": 2.75, "as_of": "2026-12-04"}}})
     assert stale["rates"]["nz"]["value"] == 3.0
+
+
+# ── 바깥 서버가 멈춘 날 (2026-12-23~24 BIS 503) ────────────
+
+PREV = {
+    "sync": {"series": [{"q": "2026-Q2", "nz": -0.7, "au": 8.3}], "corr_5y": 0.4, "corr_10y": 0.6},
+    "nz": {"index": {"hist": [["2026-Q2", 120.0]], "yoy": -0.7}, "valuation": {"income": {"v": 123.5}}},
+    "au": {"index": {"hist": [["2026-Q2", 180.0]], "yoy": 8.3}, "valuation": {"income": {"v": 110.0}}, "abs": {"mean_price": 1050200.0, "quarter": "2026-Q3"}},
+    "rates": {"nz": {"value": 2.75, "month": "2026-11", "changed": "2026-09", "previous": 2.5}, "au": {"value": 4.85, "month": "2026-11", "changed": "2026-11", "previous": 4.6},
+              "series": [{"m": "2025-12", "nz": 2.25, "au": 3.6}, {"m": "2026-08", "nz": 2.5, "au": 4.6}, {"m": "2026-09", "nz": 2.75, "au": 4.6},
+                         {"m": "2026-10", "nz": 2.75, "au": 4.6}, {"m": "2026-11", "nz": 2.75, "au": 4.85}]},
+    "outlook": {"official": {"years": [2026, 2027], "kinds": ["forecast", "forecast"], "name": "HYEFU"}, "nz": [{"title": "t", "date": "2026-12-01"}]},
+}
+BRIEF = {"NZ": {"value": 3.0, "as_of": "2026-12-11", "changed_on": "2026-12-10", "previous": 2.75}}
+
+
+def test_build_keeps_last_values_when_sources_are_down():
+    d = hz.build({}, PREV)
+    assert hz.validate(d) == []                                             # 지난 값으로도 올릴 수 있다
+    assert d["nz"]["index"]["stale"] and d["au"]["index"]["yoy"] == 8.3 and d["sync"]["stale"] and d["sync"]["corr_10y"] == 0.6
+    assert d["nz"]["valuation"]["income"]["v"] == 123.5 and d["au"]["abs"]["mean_price"] == 1050200.0
+    assert d["outlook"]["official"]["stale"] and d["outlook"]["nz"][0]["title"] == "t"
+    for w in ("BIS 집값 지수 접속 실패 — 지난 값 유지", "호주 통계청 접속 실패 — 지난 값 유지", "OECD 소득·렌트 대비 집값 접속 실패 — 지난 값 유지"):
+        assert w in d["warnings"]
+    assert "stale" not in PREV["nz"]["index"] and "stale" not in PREV["outlook"]["official"]      # 지난 파일은 건드리지 않음
+    fresh = hz.build({"bis_spp": BIS}, PREV)                                # 다시 받으면 새 값
+    assert "stale" not in fresh["nz"]["index"] and "stale" not in fresh["sync"] and not any("BIS 집값" in w for w in fresh["warnings"])
+
+
+def test_rates_continue_from_the_last_file_when_bis_is_down():
+    """BIS 가 통째로 멈춰도 브리핑의 최신 OCR(3.0%)이 집값 화면에 이어진다."""
+    d = hz.build({"brief_rates": BRIEF}, PREV)
+    nz, au = d["rates"]["nz"], d["rates"]["au"]
+    assert (nz["value"], nz["previous"], nz["changed_on"], nz["as_of"], nz["month"], nz["year_ago"]) == (3.0, 2.75, "2026-12-10", "2026-12-11", "2026-12", 2.25)
+    assert au["value"] == 4.85 and au["month"] == "2026-11" and "as_of" not in au
+    assert d["rates"]["series"][-1] == {"m": "2026-12", "nz": 3.0, "au": None} and len(d["rates"]["series"]) == 6
+    # 다음 실행: 아직 월말이 아니던 값은 더 최근 값으로 바뀌고, 새 값이 없으면 날짜까지 그대로 이어진다
+    again = hz.build({"brief_rates": {"NZ": {"value": 3.25, "as_of": "2026-12-18", "changed_on": "2026-12-17"}}}, d)
+    assert again["rates"]["nz"]["value"] == 3.25 and again["rates"]["nz"]["changed_on"] == "2026-12-17" and len(again["rates"]["series"]) == 6
+    same = hz.build({}, d)
+    assert same["rates"]["nz"] == nz and same["rates"]["series"] == d["rates"]["series"]
+    # BIS 가 돌아오면 월말·일별 자료가 다시 기준
+    back = hz.build({"bis_cbpol": CB_M, "bis_cbpol_d": CB_D, "brief_rates": BRIEF}, d)
+    assert back["rates"]["nz"]["value"] == 3.0 and back["rates"]["au"]["month"] == "2026-12" and not any("정책금리" in w for w in back["warnings"])
+
+
+def test_main_keeps_the_file_when_nothing_was_fetched(tmp_path, monkeypatch):
+    f = tmp_path / "housing.json"
+    f.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(hz, "OUT", f)
+    monkeypatch.setattr(hz, "fetch_all", lambda: {})
+    assert hz.main([]) == 1 and f.read_text(encoding="utf-8") == "{}"

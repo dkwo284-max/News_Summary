@@ -2450,7 +2450,13 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "인버카길": "Invercargill"
 });
 window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
-"QV 접속 실패 — 지난 값 유지": "QV unreachable — keeping the previous figures"
+"QV 접속 실패 — 지난 값 유지": "QV unreachable — keeping the previous figures",
+"BIS 집값 지수 접속 실패 — 지난 값 유지": "BIS house price index unreachable — keeping the previous figures",
+"OECD 소득·렌트 대비 집값 접속 실패 — 지난 값 유지": "OECD price-to-income and price-to-rent unreachable — keeping the previous figures",
+"월말 정책금리 접속 실패 — 지난 추이에 최근 값만 이음": "BIS policy rates unreachable — previous series plus the latest known value",
+"호주 통계청 접속 실패 — 지난 값 유지": "Australian Bureau of Statistics unreachable — keeping the previous figures",
+"렌트 보증금 접속 실패 — 지난 값 유지": "Tenancy bond data unreachable — keeping the previous figures",
+"일별 정책금리 없음 — 월말 값만": "No daily policy rates — month-end values only"
 });
 window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "이번 갱신에서 QV 사이트 접속이 막혀 지난 값을 보여 드려요. 다른 도시 숫자는 QV 접속이 되는 다음 갱신(매달 6·20일) 때 들어와요.": "QV blocked access during this update, so these are the previous figures. Other cities will appear at the next update QV allows (the 6th and 20th of each month)."
