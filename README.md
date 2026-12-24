@@ -334,6 +334,8 @@ python scripts/main.py --dry-run
 cd web && npm install && npm run dev           # http://localhost:5173 (web/public/data 의 JSON 사용)
 ```
 
+화면을 고쳤으면 `cd web && npm run build && node check-width.mjs` 로 폰에서 화면 크기가 변하지 않는지 확인합니다(모든 탭의 버튼을 눌러 보며 화면보다 넓은 조각·누르면 크기가 바뀌는 버튼·16px 보다 작은 입력 칸을 찾음, Playwright 필요). 폭·언어·글자 크기를 바꿔 보려면 `node check-width.mjs 360 en 1.3`, 나들이 페이지는 마지막에 `/leisure.html`.
+
 `--dry-run` 결과를 화면에서 보려면 `out/dry-run/*.json` 을 `web/public/data/` 로 복사한 뒤 `npm run dev` 를 실행하세요.
 
 | 옵션 | 설명 |

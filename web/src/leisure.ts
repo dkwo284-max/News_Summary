@@ -671,7 +671,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
 
   function visitSelect(f: Facility): HTMLElement {
     const v = visits[f.id];
-    const sel = h("select", { class: "lc-visit", "aria-label": `${f.name} 다녀온 곳 기록` }) as HTMLSelectElement;
+    const sel = h("select", { "aria-label": `${f.name} 다녀온 곳 기록` }) as HTMLSelectElement;
     for (const [val, label] of STAR_OPTS) {
       if (val === "x" && !v) continue;
       sel.append(h("option", { value: val }, val === "" && v ? `✅ ${v.d.slice(5).replace("-", "/")} ${"★".repeat(v.s)}` : label));
@@ -683,7 +683,8 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       visits = saveVisit(f.id, x === "x" ? null : { d: nzDate(), s: +x });
       renderAll();
     });
-    return sel;
+    // 보이는 글자는 작게 두고, 실제 선택 칸(16px)은 투명하게 위에 덮는다 → 아이폰이 누를 때 화면을 확대하지 않음
+    return h("span", { class: "lc-visit" }, h("span", { "aria-hidden": "true" }, sel.options[0]?.textContent ?? ""), sel);
   }
 
   function card(f: Facility): HTMLElement {
