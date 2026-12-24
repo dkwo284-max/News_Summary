@@ -136,6 +136,38 @@ def test_collect_stops_on_quota_and_keeps_old_rows(tmp_path, monkeypatch):
     assert not sh.is_quota("resultCode 30 SERVICE_KEY") and sh.is_quota("HTTP 429")
 
 
+class FakeClient:
+    """정해 둔 상태 코드를 차례로 돌려주는 가짜 접속."""
+
+    def __init__(self, *codes):
+        self.codes, self.n = list(codes), 0
+
+    def get(self, url, params):
+        self.n += 1
+        code = self.codes.pop(0) if len(self.codes) > 1 else self.codes[0]
+        body = "<response><header><resultCode>000</resultCode></header><body><totalCount>0</totalCount></body></response>"
+        return type("R", (), {"status_code": code, "text": body if code == 200 else f"too many requests {params['serviceKey']}"})()
+
+
+def test_http_429_waits_then_goes_on(monkeypatch):
+    """한꺼번에 몰려 429가 나오면 쉬었다 이어 가고, 세 번 쉬어도 같으면 하루 한도로 본다. 메시지에 키가 남지 않는다."""
+    monkeypatch.setattr(sh, "WAITS", (0.01, 0.01, 0.01))
+    m, c = sh.Meter(per_sec=1000), FakeClient(429, 429, 200)
+    assert sh.fetch_all(c, "SECRET", "trade", "11110", "202612", m) == [] and c.n == 3 and m.held == 2 and not m.stop()
+    m, c = sh.Meter(per_sec=1000), FakeClient(429)
+    with pytest.raises(sh.ApiError) as e:
+        sh.fetch_all(c, "SECRET", "trade", "11110", "202612", m)
+    assert sh.is_quota(str(e.value)) and "SECRET" not in str(e.value) and c.n == 4
+
+
+def test_meter_spaces_out_calls():
+    import time
+    m, t = sh.Meter(per_sec=100), time.monotonic()
+    for _ in range(11):
+        m.tick()
+    assert m.n == 11 and time.monotonic() - t >= 0.095
+
+
 # ── 단기 보기 (같은 단지·같은 면적형 비교) ──────────────────
 
 def test_deal_date():

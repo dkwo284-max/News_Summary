@@ -58,6 +58,18 @@ def test_ground_floor_and_outliers_are_handled():
     assert abs(x["chg3"]) < 0.8 and abs(x["yoy"]) < 0.8
 
 
+def test_homes_that_rose_at_different_speeds_do_not_bend_the_last_year():
+    """오래전에 많이 오른 집(A)과 거의 안 오른 집(B). 최근 2년은 둘 다 그대로인데 팔리는 집이 A에서 B로 옮겨 감 — 7년을 한꺼번에 넣으면 내린 것으로 나온다."""
+    price = lambda h, t: 50000 * 1.015 ** min(t, 60) if h < 20 else 100000  # noqa: E731
+    pick = lambda t, r: r.randrange(20) if r.random() < (.85 if 60 < t < 76 else .5 if t <= 60 else .15) else r.randrange(20, 40)  # noqa: E731
+    D = K.load(deals(price, per_month=40, pick=pick), LAST)
+    x = K.index(D, MONTHS, LAST)
+    assert abs(x["yoy"]) < 0.8 and abs(x["chg3"]) < 0.6
+    t = [MONTHS.index(str(K.ymd(d))[:7].replace("-", "")) for d in D.d]
+    b, _, _ = K.fit(D.u, K.np.array(t), D.y, len(MONTHS))
+    assert (b[-3:].mean() - b[-15:-12].mean()) < -0.08                             # 한꺼번에 넣었을 때의 가짜 내림
+
+
 def path(points):
     """(달 차례, 값) 꺾은선 → 달마다 값"""
     out = []
@@ -143,7 +155,7 @@ def test_build_from_store(tmp_path, monkeypatch):
             if code == "11350" and m == "202105":
                 continue                                          # 빈 달: 고점·언제 가격은 아직 못 냄
             st.put("trade", code, m, by[m], "2026-12-24")
-            st.put("rent", code, m, [["동", "1", "가", 84.0, int(m) * 100 + 1 + i, 50000, 0, 5] for i in range(8)], "2026-12-24")
+            st.put("rent", code, m, [["동", str(i), "가", 84.0, int(m) * 100 + 1 + i, 50000, 0, 5] for i in range(12)], "2026-12-24")
     d = sh.build(st, LAST, "2026-12-24T09:00+09:00")
     gn, nw = d["gu"]
     assert gn["trade"]["dir"] == "up" and abs(gn["trade"]["chg3"] - 3) < .7 and abs(nw["trade"]["chg3"] - 3) < .7

@@ -3,7 +3,8 @@
 한국 탭 '부동산' 칩용. 값 변화는 전부 '같은 집끼리' 견준다 — 달마다 팔린 집이 달라서 거래 중간값을 앞뒤로 견주면
 '어떤 집이 팔렸는지'가 달라진 것까지 값 변화로 잡히기 때문. 계산은 kr_index.py.
 
-- 3개월·1년 변화: 최근 3개월 묶음을 앞 3개월·1년 전 같은 3개월과 비교(이번 달 포함, 90% 범위가 0을 걸치면 '뚜렷하지 않음')
+- 3개월·1년 변화: 최근 3개월 묶음을 앞 3개월·1년 전 같은 3개월과 비교(이번 달 포함, 90% 범위가 0을 걸치면 '뚜렷하지 않음').
+  두 시기 둘레(6개월)에 팔린 같은 집끼리만 견줌
 - 고점 대비: 구마다 거래액이 큰 단지 5곳의 최근 거래 ÷ 2020년 뒤 최고 실거래가 / 언제 가격: 매매 지수가 지금과 같았던 달
 - 금액대별 한 달 변화: 서울 · 경기 전체 · 부산
 - 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제·직거래는 뺌
@@ -88,6 +89,8 @@ FRESH = 4              # 신고·해제가 계속 들어오는 이번 달과 앞
 ROTATE = 30            # 그 앞 달은 이 날수마다 한 번씩 다시 받음
 MAX_CALLS = 7000       # 하루에 부를 최대 횟수 (공공데이터포털 개발 계정 한도 안)
 MAX_MIN = 35           # 받기에 쓰는 최대 시간(분). 남은 것은 다음 날
+PER_SEC = 9            # 1초에 부르는 최대 횟수 (한꺼번에 몰리면 HTTP 429)
+WAITS = (5, 20, 60)    # HTTP 429를 받으면 모두 이만큼(초) 쉬고 다시. 세 번 쉬어도 같으면 하루 한도로 봄
 MIN_N = 10             # 3개월 거래가 이보다 적으면 '지금 값'을 내지 않음
 NEED = 60              # 같은 집 비교에 필요한 최소 거래 (15개월)
 STD_AREA = 84          # 전용 84㎡ 환산
@@ -504,16 +507,25 @@ def plan(store: Store, today: date) -> list[tuple[str, list[tuple[str, str, str]
 # ── 수집 ────────────────────────────────────────────────────
 
 class Meter:
-    """부른 횟수와 멈춤 표시 (여러 실이 같이 씀)."""
+    """부른 횟수·속도와 멈춤 표시 (여러 실이 같이 씀)."""
 
-    def __init__(self, max_calls: int = MAX_CALLS, max_min: float = MAX_MIN):
-        self.n, self.why, self.max_calls = 0, "", max_calls
+    def __init__(self, max_calls: int = MAX_CALLS, max_min: float = MAX_MIN, per_sec: float = PER_SEC):
+        self.n, self.why, self.max_calls, self.gap, self.held = 0, "", max_calls, 1 / per_sec, 0
         self.end = time.monotonic() + max_min * 60
-        self.lock = threading.Lock()
+        self.next, self.lock = 0.0, threading.Lock()
 
     def tick(self) -> None:
+        """한 번 부르기 전에: 횟수를 세고, 앞 호출과 간격이 벌어질 때까지 기다림."""
         with self.lock:
             self.n += 1
+            at = self.next = max(self.next + self.gap, time.monotonic())
+        time.sleep(max(0.0, at - time.monotonic()))
+
+    def hold(self, sec: float) -> None:
+        """HTTP 429: 모든 실이 sec 초 뒤에 이어서 부름."""
+        with self.lock:
+            self.held += 1
+            self.next = max(self.next, time.monotonic() + sec)
 
     def stop(self) -> str:
         if not self.why:
@@ -534,11 +546,18 @@ def fetch_all(client, key: str, api: str, lawd: str, ym: str, meter: Meter | Non
     page = 1
     while True:
         last: Exception | None = None
-        for attempt in range(3):
+        busy = 0
+        for attempt in range(3 + len(WAITS)):
             try:
                 if meter:
                     meter.tick()
                 r = client.get(API[api], params={"serviceKey": key, "LAWD_CD": lawd, "DEAL_YMD": ym, "pageNo": page, "numOfRows": 1000})
+                if r.status_code == 429:
+                    if not meter or busy >= len(WAITS):   # 쉬어도 같으면 하루 한도
+                        raise ApiError(f"HTTP 429 {' '.join(r.text.replace(key, '***').split())[:80]}")
+                    meter.hold(WAITS[busy])
+                    busy += 1
+                    continue
                 if r.status_code != 200:
                     raise ApiError(f"HTTP {r.status_code}")
                 got, total = parse_xml(r.text)
@@ -549,7 +568,9 @@ def fetch_all(client, key: str, api: str, lawd: str, ym: str, meter: Meter | Non
                 last = e
             except Exception as e:  # noqa: BLE001  (네트워크 오류: 메시지에 주소가 섞이므로 종류만 남김)
                 last = ApiError(type(e).__name__)
-            time.sleep(2 * (attempt + 1))
+            if attempt - busy >= 2:
+                raise ApiError(f"{api} {lawd} {ym}: {last}")
+            time.sleep(2 * (attempt - busy + 1))
         else:
             raise ApiError(f"{api} {lawd} {ym}: {last}")
         items += got
@@ -645,7 +666,7 @@ def main() -> int:
     store, meter = Store(CACHE), Meter()
     t0 = time.monotonic()
     warn, st, done = collect(key, store, today, meter)
-    print(f"받기: {meter.n}번 · {time.monotonic() - t0:.0f}초 · " + " · ".join(f"{k} {ok}/{n}" + (f"(실패 {bad})" if bad else "") for k, (n, ok, bad) in done.items())
+    print(f"받기: {meter.n}번 · {time.monotonic() - t0:.0f}초" + (f" · 몰려서 쉼 {meter.held}번" if meter.held else "") + " · " + " · ".join(f"{k} {ok}/{n}" + (f"(실패 {bad})" if bad else "") for k, (n, ok, bad) in done.items())
           + (f" · 멈춤: {meter.why}" if meter.why else ""), file=sys.stderr)
     for w in warn[:10]:
         print("warn:", w, file=sys.stderr)

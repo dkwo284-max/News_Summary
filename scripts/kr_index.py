@@ -6,6 +6,9 @@
     log(금액) = 집 고정값 + 층 묶음(1층 · 2~3층 · 4층 이상) + 달
 
 - 한 번만 팔린 집은 달의 효과에 거의 보태지 못하고, 두 번 이상 팔린 집이 값을 정한다(반복 매매 지수와 같은 생각).
+- 화면 숫자는 전부 '지금과 그때'의 비교라서, 그때마다 지금 둘레와 그때 둘레(앞뒤 6개월까지)의 거래만으로 견준다(versus).
+  7년 치를 한꺼번에 넣으면 집마다 오른 속도가 달라 1년 변화가 평균 1.3%p 낮게, 가까운 거래만 이어 붙이면 5년 변화가 6%p 높게 나왔다
+  (2026-12 점검: 단지를 반으로 나눠 한쪽으로 계산하고, 다른 쪽에서 두 시기에 모두 팔린 집을 직접 견줌. 37곳 × 끝 달 8개).
 - 동떨어진 거래(잔차가 4×MAD 밖: 가족 사이 거래·입력 실수 등)는 두 번 걸러 낸다.
 - 화면 값은 3개월 묶음(거래 건수 가중). 마지막 달은 신고가 덜 들어온 진행 중인 달.
 - 90% 범위는 집 단위로 다시 뽑아(부트스트랩) 구한다. 범위가 0을 걸치면 '뚜렷하지 않음'.
@@ -21,10 +24,14 @@ from datetime import date, timedelta
 import numpy as np
 import scipy.sparse as sp
 
+from price_when import when  # noqa: F401  (seoul_housing.py 가 K.when 으로 씀)
+
 E = date(2000, 1, 1).toordinal()
 BOOT = 60              # 90% 범위를 구할 때 다시 뽑는 횟수
 TRIM = 4.0             # 잔차가 이 배수 × MAD 밖이면 뺌
 WIN_MIN = 15           # 3개월 묶음에 거래가 이보다 적으면 비움
+NEAR = 6               # 두 시기를 견줄 때 3개월 묶음 둘레로 더 쓰는 달 수
+LINK = 10              # 두 시기에 모두 팔린 집이 이보다 적으면 견주지 않음
 LEAD_N, LEAD_MIN = 5, 3   # 대장 단지 5곳, 3곳 이상일 때만 값
 LEAD_AREA = (59, 85)
 BANDS = {   # 금액대(억 원). 마지막은 그 이상
@@ -160,15 +167,25 @@ def fit(u, t, y, T: int, boot: int = 0, seed: int = 1):
     return b, np.array(bs).reshape(-1, T), cnt
 
 
-def smooth(b, c):
-    """3개월 묶음 (거래 건수 가중)."""
-    o = np.full(len(b), np.nan)
-    bb, cc = np.nan_to_num(b), np.where(np.isfinite(b), c, 0)
-    for i in range(2, len(b)):
-        w = cc[i - 2:i + 1]
-        if w.sum() >= WIN_MIN:
-            o[i] = (bb[i - 2:i + 1] * w).sum() / w.sum()
-    return o
+def versus(u, t, y, e: int, m: int, boot: int = 0):
+    """같은 집끼리 견준 log(e 달 값 ÷ m 달 값)과 다시 뽑은 값들. 값은 그 달까지 3개월 묶음(거래 건수 가중).
+    t 는 오름차순. 두 묶음과 그 둘레 NEAR개월의 거래만 쓴다. 거래나 이어 주는 집이 모자라면 (None, 빈 배열)."""
+    a, z = np.searchsorted(t, [e - 2 - NEAR, e + 1])
+    b0, b1 = np.searchsorted(t, [m - 2 - NEAR, min(m + NEAR, e) + 1])
+    if len(np.intersect1d(u[a:z], u[b0:b1])) < LINK:
+        return None, np.empty(0)
+    s = np.arange(min(a, b0), z) if b1 >= a else np.r_[b0:b1, a:z]
+    ms, tt = np.unique(t[s], return_inverse=True)
+    b, bs, cnt = fit(u[s], tt, y[s], len(ms), boot)
+
+    def win(x, i):
+        w = np.where((ms >= i - 2) & (ms <= i) & np.isfinite(x), cnt, 0)
+        return (np.nan_to_num(x) * w).sum() / w.sum() if w.sum() >= WIN_MIN else np.nan
+    d = win(b, e) - win(b, m)
+    if not np.isfinite(d):
+        return None, np.empty(0)
+    x = np.array([win(r, e) - win(r, m) for r in bs])
+    return float(d), x[np.isfinite(x)]
 
 
 def pc(x) -> float:
@@ -185,58 +202,26 @@ def index(D: Deals, months: list[str], last: date, need: int = 300, boot: int = 
     sel = np.flatnonzero((D.d >= mo[0]) & (D.d <= day(last)))
     if len(sel) < need:
         return None
-    y = D.y[sel] - floor_adj(D, sel)
+    sel = sel[np.argsort(D.d[sel], kind="stable")]
+    y, u = D.y[sel] - floor_adj(D, sel), D.u[sel]
     t = np.searchsorted(mo, D.d[sel], side="right") - 1
-    T = len(months)
-    b, bs, cnt = fit(D.u[sel], t, y, T, boot)
-    sm = smooth(b, cnt)
-    c = T - 1
-    if not np.isfinite(sm[c]):
+    c = len(months) - 1
+    if (t >= c - 2).sum() < WIN_MIN:
         return None
-    SB = np.array([smooth(x, cnt) for x in bs]).reshape(-1, T)
+    v = [None] * 2 + [versus(u, t, y, c, m)[0] for m in range(2, c)] + [0.0]     # 첫 두 달은 3개월 묶음이 안 됨
 
-    def change(i):
-        if i < 0 or not np.isfinite(sm[i]):
+    def change(m):
+        if m < 2 or v[m] is None:
             return None, None
-        x = SB[:, c] - SB[:, i]
-        x = x[np.isfinite(x)]
-        return pc(sm[c] - sm[i]), [pc(q) for q in np.percentile(x, [5, 95])] if len(x) >= 20 else None
+        x = versus(u, t, y, c, m, boot)[1]
+        return pc(v[m]), [pc(q) for q in np.percentile(x, [5, 95])] if len(x) >= 20 else None
 
-    out = {"ix": [None if not np.isfinite(x) else round(float(np.exp(x - sm[c])) * 100, 1) for x in sm], "n3": int(cnt[-3:].sum())}
-    out["chg3"], out["chg3r"] = change(T - 4)
-    out["yoy"], out["yoyr"] = change(T - 13)
-    pk = int(np.nanargmax(sm))
-    with np.errstate(all="ignore"):
-        x = SB[:, c] - np.nanmax(SB, axis=1)   # 고점 자리도 다시 뽑을 때마다 새로 찾는다
-    out["peak"] = {"m": months[pk], "v": pc(sm[c] - sm[pk]), "r": [pc(q) for q in np.nanpercentile(x, [5, 95])]}
-    return out
-
-
-def when(ix: list, months: list[str], peak: dict | None = None, rise: list | None = None) -> dict | None:
-    """'지금 값은 언제 가격인가': 고점으로 올라가던 길에서 지금 값과 같았던 달.
-    st new = 신고점 갱신 중(마지막 달이 고점이고 3개월 오름이 뚜렷), near = 고점과 거의 같음(오차 안이거나 1% 안), below = 그 아래."""
-    v = [(i, a) for i, a in enumerate(ix) if a is not None]
-    if len(v) < 24 or ix[-1] is None:
-        return None
-    pk = max(v, key=lambda q: q[1])[0]
-    fall = round(10000 / ix[pk] - 100, 1)
-    if pk == len(ix) - 1:
-        st = "new" if rise is None or rise[0] > 0 else "near"
-    else:
-        st = "near" if fall > -1 or (peak and peak["r"][1] >= 0) else "below"
-    k = pk
-    while k >= 0 and (ix[k] is None or ix[k] > 100):
-        k -= 1
-    m = None
-    if 0 <= k < pk:
-        j = next(i for i in range(k + 1, pk + 1) if ix[i] is not None)
-        m = k if abs(ix[k] - 100) <= abs(ix[j] - 100) else j
-    lo = min((q for q in v if q[0] >= pk), key=lambda q: q[1])
-    # early: 2020년 첫 자료보다도 낮은 값(언제 가격인지 말할 수 없음)
-    out = {"st": st, "m": months[m] if st == "below" and m is not None else None, "early": st == "below" and m is None}
-    out["low"], out["up"] = months[lo[0]], round(10000 / lo[1] - 100, 1)
-    # 고점 뒤 바닥에서 1% 넘게 오른 상태면 '~까지 올라옴', 아니면 '~으로 되돌아감'
-    out["dir"] = None if st != "below" else "up" if out["up"] >= 1 else "down"
+    out = {"ix": [None if x is None else round(float(np.exp(-x)) * 100, 1) for x in v], "n3": int((t >= c - 2).sum())}
+    out["chg3"], out["chg3r"] = change(c - 3)
+    out["yoy"], out["yoyr"] = change(c - 12)
+    pk = min((m for m in range(2, c + 1) if v[m] is not None), key=lambda m: v[m])
+    pv, pr = change(pk) if pk < c else (0.0, [0.0, 0.0])
+    out["peak"] = {"m": months[pk], "v": pv, "r": pr or [pv, pv]}
     return out
 
 

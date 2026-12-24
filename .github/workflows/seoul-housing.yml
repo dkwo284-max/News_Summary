@@ -4,7 +4,8 @@ name: Korean apartments by district (MOLIT actual transactions)
 # (고점 대비 · 1년 · 3개월 · 최근 4주 · 언제 가격)와 서울·경기·부산 금액대별 표를 만들어 web/public/data/seoul-housing.json 저장 후 Pages 배포.
 # 계산은 전부 같은 집끼리 비교(scripts/kr_index.py). 신고가 날마다 들어와서 매일 갱신.
 # 키: secrets.DATA_GO_KR_KEY (없으면 건너뜀). 받은 거래는 Actions 캐시(kr-deals-…)에 모아 두고 하루 약 500~700번만 부름.
-# 캐시가 없으면(처음이거나 7일 넘게 멈췄을 때) 2020년부터 다시 받느라 약 4,200번 부름 — 한도에 걸리면 받은 만큼 저장하고 다음 날 이어서 받음.
+# 캐시가 없으면(처음이거나 7일 넘게 멈췄을 때) 2020년부터 다시 받느라 약 4,200번 부름(초당 9번까지, 약 8분).
+# HTTP 429(몰림)는 쉬었다 이어 가고, 하루 한도에 걸리면 받은 만큼 저장하고 다음 날 이어서 받음.
 on:
   schedule:
     - cron: "41 21 * * *"   # 매일 한국 06:41 (뉴질랜드 10:41, 서머타임)
@@ -14,6 +15,7 @@ on:
     paths:
       - "scripts/seoul_housing.py"
       - "scripts/kr_index.py"
+      - "scripts/price_when.py"
       - "requirements-housing.txt"
       - ".github/workflows/seoul-housing.yml"
 
