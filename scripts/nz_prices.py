@@ -3,7 +3,7 @@
 뉴질랜드 탭 '집값·호주' 칩의 집값 지도와 가격대별 표용. 같은 자료의 공개 엑셀(Property and Sales data download)을 받아
 전국·지역·시군(Territorial Authority)·오클랜드 로컬보드의 3개월 묶음 지수로 고점 대비·1년·3개월 변화와 '언제 가격'을 낸다.
 
-- 엑셀에는 'Monthly' 와 '3-Month rolling' 두 계열이 섞여 있다. 3개월 묶음만 쓴다(작은 시군은 한 달 값이 거의 비어 있음).
+- 엑셀에는 한 달·3개월 묶음·12개월 묶음 계열이 섞여 있다. 지수는 3개월 묶음만 쓴다(작은 시군은 한 달 값이 거의 비어 있음).
 - 발표할 때마다 1980년부터 전체를 다시 계산하므로 지난 파일과 이어 붙이거나 빼지 않고 새 파일로 통째로 바꾼다.
 - 중간 매매가는 최근 12개월 묶음(작은 시군도 나옴).
 - 사이트가 자동 접속을 막거나 새 파일이 없으면 지난 파일을 그대로 둔다(화면에 자료 달이 나옴). 막힌 것을 돌아가지 않는다.
@@ -77,26 +77,20 @@ def num(v) -> float | None:
 
 # ── 엑셀 읽기 ─────────────────────────────────────────────
 
-WANT = {   # 칸 이름 → 머리글이 이 낱말을 모두 담고, 뒤 낱말은 담지 않음
-    "stat": (("stat",), ()), "type": (("area", "type"), ()), "area": (("area",), ("type", "code", "id")), "period": (("period",), ()),
-    "q": (("quartile",), ("lower", "upper", "price")), "hpi": (("hpi",), ("change", "annual", "used")), "index": (("index",), ("change", "annual")),
-    "sales": (("sales",), ("used", "median")), "used": (("used",), ()), "med": (("median",), ("change",)), "lq": (("lower",), ()), "uq": (("upper",), ()),
-}
+Q = {"all": "all quartiles", "1": "quartile 1", "2": "quartile 2", "3": "quartile 3", "4": "quartile 4"}   # 가격대(1 = 가장 싼 넷 중 하나)
 
 
 def columns(row) -> dict[str, int]:
-    """머리글 줄 → {칸: 자리}. 필요한 칸이 없으면 빈 것."""
+    """머리글 줄 → {칸: 자리}. 지수 시트는 가격대마다 칸이 따로다(house_price_index_all_quartiles, …_quartile_1~4). 쓸 시트가 아니면 빈 것."""
     names = [re.sub(r"[^a-z0-9]+", " ", str(c or "").lower()).strip() for c in row]
-    out = {}
-    for k, (inc, exc) in WANT.items():
-        for i, n in enumerate(names):
-            if n and all(w in n for w in inc) and not any(w in n for w in exc):
-                out[k] = i
-                break
-    if "hpi" not in out and "index" in out:
-        out["hpi"] = out["index"]
-    out.pop("index", None)
-    return out if {"stat", "type", "area", "period"} <= set(out) and ("hpi" in out or "med" in out) else {}
+
+    def at(*inc: str, no: tuple = ("change",)) -> int | None:
+        return next((i for i, n in enumerate(names) if all(w in n for w in inc) and not any(w in n for w in no)), None)
+
+    c = {"stat": at("stat"), "type": at("area type"), "area": at("area", no=("type", "code")), "period": at("period"), "used": at("used", "all quartiles"),
+         "lq": at("lower quartile"), "med": at("median"), "uq": at("upper quartile"), **{q: at("price index", w) for q, w in Q.items()}}
+    c = {k: i for k, i in c.items() if i is not None}
+    return c if {"stat", "type", "area", "period"} <= set(c) and ("all" in c or {"lq", "med", "uq"} <= set(c)) else {}
 
 
 def read_rows(sheets) -> dict:
@@ -117,13 +111,14 @@ def read_rows(sheets) -> dict:
             k, p = area_key(str(g("type") or ""), str(g("area") or "")), period(g("period"))
             if not k or not p:
                 continue
-            if "hpi" in c and stat == ROLL and (h := num(g("hpi"))):
-                q = str(g("q") if "q" in c else "All").strip().lower()
-                q = "all" if q in ("all", "", "none", "total") else (re.search(r"[1-4]", q) or [q])[0]
-                out["hpi"].setdefault((k, q), {})[p] = h
-                if q == "all" and (n := num(g("used"))):
-                    out["used"].setdefault(k, {})[p] = int(n)
-            if "med" in c and (m := num(g("med"))):
+            if "all" in c:
+                if stat == ROLL:
+                    for q in Q:
+                        if h := num(g(q)):
+                            out["hpi"].setdefault((k, q), {})[p] = h
+                    if n := num(g("used")):
+                        out["used"].setdefault(k, {})[p] = int(n)
+            elif m := num(g("med")):
                 out["sales"].setdefault((stat, k), {})[p] = (num(g("lq")), m, num(g("uq")))
     return out
 
@@ -233,7 +228,7 @@ def main() -> int:
     if ("nz", "all") not in raw["hpi"]:
         print(f"invalid: {file} 에서 지수를 찾지 못함 — 엑셀 모양:", file=sys.stderr)
         for name, rows in workbook(x.content):
-            print(" ", name, [list(r)[:12] for _, r in zip(range(4), rows)], file=sys.stderr)
+            print(" ", name, [[c for c in r if c is not None] for _, r in zip(range(3), rows)], file=sys.stderr)
         return 1
     d = build(raw, file, datetime.now(timezone.utc).date().isoformat())
     errs = validate(d)

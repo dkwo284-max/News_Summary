@@ -7,8 +7,11 @@ import pytest
 
 import nz_prices as N
 
-HPI = ("stat_type", "area_type", "area", "value_quartile", "period", "house_price_index_hpi", "annual_change", "sales_used")
-SALES = ("stat_type", "area_type", "area", "period", "sales", "lower_quartile_price", "median_price", "upper_quartile_price")
+QS = ("all_quartiles", "quartile_1", "quartile_2", "quartile_3", "quartile_4")       # 아래 머리글은 2026년 9월판 엑셀 그대로
+BASE = ("stat_type", "area_type", "area", "period")
+HPI = (*BASE, *(f"residential_sales_used_for_HPI_{q}" for q in QS), *(f"house_price_index_{q}" for q in QS), *(f"house_price_index_{q}_annual_change" for q in QS))
+SALES = (*BASE, "residential_sales", "lower_quartile_sale_price", "median_sale_price", "upper_quartile_sale_price")
+MIX = (*BASE, "median_sale_price", "composition_quartile_1_low_percent", "composition_quartile_2_percent")
 MONTHS = N.month_range("201001", "202605")
 
 
@@ -19,17 +22,17 @@ def curve(i, tilt=0.0):
 
 def book(areas, months=MONTHS, monthly=True):
     """[(종류, 이름, 기울기)] → 엑셀과 같은 두 시트의 줄."""
-    h, s = [("House Price Index",), (None,), HPI], [("Sales",), SALES]
+    h, s, x = [HPI], [SALES], [MIX]
     for kind, name, tilt in areas:
         for i, m in enumerate(months):
             d = datetime(int(m[:4]), int(m[4:]), 1)
-            for q in ("All", "1", "2", "3", "4"):
-                h.append(("3-Month rolling", kind, name, q, d, curve(i, tilt), 0.1, 30))
-                if monthly:
-                    h.append(("Monthly", kind, name, q, d, 99999, 0.1, 10))
+            h.append(("3-Month rolling", kind, name, d, 30, 8, 8, 7, 7, *(curve(i, tilt + j / 10) for j in range(5)), *[0.1] * 5))
+            if monthly:
+                h.append(("Monthly", kind, name, d, 10, *[None] * 4, 99999, *[None] * 9))
+        x.append(("12-Month rolling", kind, name, datetime(2026, 5, 1), 1, 0.5, 0.5))
         s.append(("12-Month rolling", kind, name, datetime(2026, 5, 1), 100, 700000, 800000.0, 990000))
         s.append(("3-Month rolling", kind, name, datetime(2026, 5, 1), 30, 710000, 810000, 1010000))
-    return [("House Price Index", h), ("Sales", s)]
+    return [("Instructions", [(None,) * 5, (None, "Property and Sales Statistics data extract")]), ("Sales", s), ("Sales composition", x), ("House Price Index", h)]
 
 
 FULL = [("National", "New Zealand", 0), ("Region", "Auckland", 1), ("Region", "Wellington", 2), ("Region", "Waikato", 0), ("Territorial Authority", "Auckland", 1),
@@ -53,10 +56,10 @@ def test_period(v, want):
 
 def test_columns():
     c = N.columns(HPI)
-    assert (c["hpi"], c["used"], c["q"]) == (5, 7, 3)       # 연간 변화율 칸을 지수로 잘못 읽지 않음
+    assert [c[q] for q in N.Q] == [9, 10, 11, 12, 13] and c["used"] == 4      # 거래 건수나 연간 변화율 칸을 지수로 잘못 읽지 않음
     c = N.columns(SALES)
-    assert (c["lq"], c["med"], c["uq"], c["sales"]) == (5, 6, 7, 4)
-    assert N.columns(("Property and Sales data",)) == {} and N.columns(("area", "period")) == {}
+    assert (c["lq"], c["med"], c["uq"]) == (5, 6, 7)
+    assert N.columns(MIX) == {} and N.columns(("Property and Sales data",)) == {} and N.columns(("area", "period")) == {}
 
 
 def test_reads_only_the_rolling_series():
