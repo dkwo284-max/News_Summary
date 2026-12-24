@@ -160,12 +160,18 @@ def test_http_429_waits_then_goes_on(monkeypatch):
     assert sh.is_quota(str(e.value)) and "SECRET" not in str(e.value) and c.n == 4
 
 
-def test_meter_spaces_out_calls():
-    import time
-    m, t = sh.Meter(per_sec=100), time.monotonic()
+def test_meter_spaces_out_calls(monkeypatch):
+    """가짜 시계로 잰다 (다른 검사가 time.sleep 을 꺼 둔 채 함께 돌아도 결과가 같게)."""
+    now = [100.0]
+    monkeypatch.setattr(sh, "time", type("Clock", (), {
+        "monotonic": staticmethod(lambda: now[0]), "sleep": staticmethod(lambda s: now.__setitem__(0, now[0] + s))}))
+    m = sh.Meter(per_sec=10)
     for _ in range(11):
         m.tick()
-    assert m.n == 11 and time.monotonic() - t >= 0.095
+    assert m.n == 11 and now[0] == pytest.approx(101.0)                       # 첫 번째는 바로, 그다음은 0.1초 간격
+    m.hold(5)
+    m.tick()
+    assert now[0] == pytest.approx(106.1)                                     # 429 뒤에는 5초 쉬었다가 다시 0.1초 간격
 
 
 # ── 단기 보기 (같은 단지·같은 면적형 비교) ──────────────────
