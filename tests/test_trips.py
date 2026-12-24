@@ -4,6 +4,9 @@ import re
 import sys
 from pathlib import Path
 
+import httpx
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import trips  # noqa: E402
@@ -28,6 +31,7 @@ def test_check_catches_mistakes():
     assert "없는 곳" in broken(lambda d: d["picks"].update({"7": ["nowhere", *d["picks"]["7"][:3]]}))
     assert "영어가 없어요" in broken(lambda d: d["places"][0].update(tip_en=""))
     assert "행사 날짜" in broken(lambda d: d["events"][0].update(to="2020-01-01"))
+    assert "관측소 번호" in broken(lambda d: d["places"][0].update(rain="00000"))
     assert "go 값" in broken(lambda d: d["places"][0].update(go={"by": "horse", "min": 10}))
     assert "한글 출처" in broken(lambda d: d["places"][0]["src"][0].update(n="환경보호부"))
 
@@ -40,82 +44,103 @@ def test_months_with_top_or_zero_score_are_explained():
         assert {m for m in range(1, 13) if p["m"][m - 1] == "0"} <= warn, p["id"]
 
 
-def _daily(years, month_days=None):
-    """날마다 최고 20·최저 10, 매달 1~5일에 비 4mm (6일은 0.4mm 라 '비 온 날'이 아님)"""
+def _obs(years, **fix):
+    """관측소 기록처럼 생긴 하루 줄: 날마다 최고 68°F(20°C)·최저 50°F(10°C), 매달 1~5일에 비 0.20인치(5mm), 6일은 0.03인치(0.8mm 라 '비 온 날'이 아님)"""
     from datetime import date, timedelta
-    t, hi, lo, mm = [], [], [], []
-    d = date(years[0], 1, 1)
+    out, d = [], date(years[0], 1, 1)
     while d.year <= years[-1]:
-        t.append(d.isoformat())
-        hi.append(20.0 + (d.month == 1) * 4)
-        lo.append(10.0)
-        mm.append(4.0 if d.day <= 5 else 0.4 if d.day == 6 else 0.0)
+        p = "0.20" if d.day <= 5 else "0.03" if d.day == 6 else "0.00"
+        out.append({"DATE": d.isoformat(), "LATITUDE": "-45.0", "LONGITUDE": "168.7", "MAX": " 68.0", "MIN": " 50.0", "PRCP": p, "PRCP_ATTRIBUTES": "G", **fix})
         d += timedelta(days=1)
-    return {"time": t, "temperature_2m_max": hi, "temperature_2m_min": lo, "precipitation_sum": mm}
+    return out
+
+
+def test_station_counts_days_with_1mm_or_more():
+    out = trips.station(_obs([2021, 2024]))
+    assert out["hi"] == [20.0] * 12 and out["lo"] == [10.0] * 12 and out["wet"] == [5] * 12
+    assert out["years"] == [2021, 2024] and out["ll"] == [-45.0, 168.7]
+
+
+def test_station_skips_missing_and_part_day_values():
+    rows = _obs([2020, 2025])
+    for r in rows:
+        if r["DATE"][:7] == "2025-03":
+            r.update(PRCP="99.99", PRCP_ATTRIBUTES=" ")          # 값 없음
+        if r["DATE"][:7] == "2025-07":
+            r.update(PRCP="0.50", PRCP_ATTRIBUTES="A")           # 6시간 치만 있는 날은 세지 않는다
+        if r["DATE"] == "2024-01-01":
+            r.update(MAX="9999.9")
+    out = trips.station(rows)
+    assert out["wet"] == [5] * 12 and out["hi"][0] == 20.0
+    with pytest.raises(ValueError, match="관측이 모자라요"):
+        trips.station(_obs([2024, 2025]))                          # 2년 치로는 평균을 내지 않는다
+
+
+def test_station_drops_years_with_a_broken_gauge():
+    rows = _obs([2018, 2023])
+    for r in rows:
+        if r["DATE"][:4] == "2022" and r["DATE"][8:] not in ("01",):
+            r["PRCP"] = "0.00"                                     # 우량계가 멈춘 해: 비 온 날이 다른 해의 5분의 1
+    out = trips.station(rows)
+    assert out["wet"] == [5] * 12 and out["years"] == [2018, 2023]
 
 
 def test_monthly_averages():
-    out = trips.monthly(_daily([2024, 2025]))
-    assert out["hi"] == [24.0] + [20.0] * 11 and out["lo"] == [10.0] * 12
-    assert out["wet"] == [5] * 12 and out["mm"] == [20] * 12
+    from datetime import date, timedelta
+    t = [(date(2024, 1, 1) + timedelta(days=i)).isoformat() for i in range(731)]
+    hi = [None if d == "2024-07-01" else 24.0 if d[5:7] == "01" else 20.0 for d in t]
+    assert trips.monthly({"time": t, "temperature_2m_max": hi, "temperature_2m_min": [10.0] * 731}) == {"hi": [24.0] + [20.0] * 11, "lo": [10.0] * 12}
 
 
-def test_monthly_skips_months_with_missing_rain_and_missing_values():
-    d = _daily([2024, 2025])
-    for i, t in enumerate(d["time"]):
-        if t.startswith("2025-03") and int(t[8:]) > 10:
-            d["precipitation_sum"][i] = None      # 2025년 3월은 열흘 치만 있음 → 합계에서 뺀다
-        if t == "2024-07-01":
-            d["temperature_2m_max"][i] = None
-    out = trips.monthly(d)
-    assert out["mm"][2] == 20 and out["wet"][2] == 5 and out["hi"][6] == 20.0
+def test_get_waits_and_tries_again(monkeypatch):
+    naps, answers = [], [httpx.ConnectTimeout("끊김"), httpx.Response(429), httpx.Response(200, text="ok")]
+
+    class Client:
+        def get(self, _url, **_kw):
+            a = answers.pop(0)
+            if isinstance(a, Exception):
+                raise a
+            return a
+    monkeypatch.setattr(trips.time, "sleep", naps.append)
+    assert trips.get(Client(), "https://a.b/c").text == "ok" and naps == [5, 65]
+    answers += [httpx.ConnectTimeout("끊김")] * 5
+    with pytest.raises(RuntimeError, match="a.b"):
+        trips.get(Client(), "https://a.b/c")
 
 
-def _run(monkeypatch, out, answers, *argv):
-    """인터넷 없이 main() 을 돌린다. answers(순서, 좌표) 가 값을 주거나 오류를 낸다. 받으려고 부른 횟수를 돌려준다"""
-    calls = []
+def _run(monkeypatch, out, bad=(), *argv):
+    """인터넷 없이 main() 을 돌린다. bad 에 있는 곳은 ERA5 가 안 된다. ERA5 를 부른 곳을 돌려준다"""
+    calls, by = [], {tuple(p["ll"]): p["id"] for p in DOC["places"]}
 
-    def fake(_c, ll, y0, y1):
-        calls.append(ll)
-        return answers(len(calls), ll) or _daily([y0, y1])
+    def era5(_c, ll, _y0, _y1):
+        calls.append(by[tuple(ll)])
+        if calls[-1] in bad:
+            raise RuntimeError("바쁨")
+        return {"hi": [15.0] * 12, "lo": [5.0] * 12}
     monkeypatch.setattr(trips, "OUT", out)
-    monkeypatch.setattr(trips, "fetch", fake)
+    monkeypatch.setattr(trips, "gsod", lambda _c, _s, y0, y1: _obs([y1 - 3, y1]))
+    monkeypatch.setattr(trips, "era5", era5)
     monkeypatch.setattr(trips.time, "sleep", lambda _s: None)
     monkeypatch.setattr(sys, "argv", ["trips.py", *argv])
     assert trips.main() == 0
-    return len(calls)
-
-
-def _busy(from_call):
-    def answers(n, _ll):
-        if n >= from_call:
-            raise RuntimeError("바쁨")
-    return answers
+    return calls
 
 
 def test_run_keeps_progress_and_next_run_fills_the_rest(monkeypatch, tmp_path):
-    out, n = tmp_path / "c.json", len(DOC["places"])
-    assert _run(monkeypatch, out, _busy(11)) == 12              # 10곳 받고, 두 번 이어서 막히면 멈춘다
-    first = json.loads(out.read_text(encoding="utf-8"))
-    assert len(first["places"]) == 10 and list(first["places"]) == [p["id"] for p in DOC["places"][:10]]
-    assert _run(monkeypatch, out, lambda *_: None) == n - 10    # 다음 실행은 빠진 곳만
-    assert len(json.loads(out.read_text(encoding="utf-8"))["places"]) == n
-    assert _run(monkeypatch, out, lambda *_: None) == 0         # 다 있으면 받지 않는다
-    assert _run(monkeypatch, out, lambda *_: None, "--force") == n
-
-
-def test_new_year_keeps_old_values_marked_until_replaced(monkeypatch, tmp_path):
-    out, n = tmp_path / "c.json", len(DOC["places"])
-    _run(monkeypatch, out, lambda *_: None)
-    d = json.loads(out.read_text(encoding="utf-8"))
-    d["years"] = [d["years"][0] - 1, d["years"][1] - 1]         # 지난해 1월에 만든 파일이라고 치면
-    out.write_text(json.dumps(d), encoding="utf-8")
-    assert _run(monkeypatch, out, _busy(4)) == 5                # 3곳만 새로 받고 막힘
-    d2 = json.loads(out.read_text(encoding="utf-8"))
-    assert len(d2["places"]) == n and sum("y" in w for w in d2["places"].values()) == n - 3
-    assert all(w["y"] == d["years"][1] for w in d2["places"].values() if "y" in w)
-    assert _run(monkeypatch, out, lambda *_: None) == n - 3     # 표시된 곳만 다시 받고, 표시가 지워진다
-    assert not any("y" in w for w in json.loads(out.read_text(encoding="utf-8"))["places"].values())
+    out, era = tmp_path / "c.json", [p["id"] for p in DOC["places"] if "temp" not in p]
+    assert _run(monkeypatch, out, era[1:3]) == era                 # 관측소와 높이가 다른 곳만 ERA5 를 부른다
+    c = json.loads(out.read_text(encoding="utf-8"))
+    assert len(c["places"]) == len(DOC["places"]) - 2 and not set(era[1:3]) & set(c["places"])
+    assert "wet" not in c["places"].get("hanmer", {}) and c["places"]["milford"]["wet"] == [5] * 12
+    assert _run(monkeypatch, out) == era[1:3]                      # 다음 실행은 빠진 곳만
+    assert _run(monkeypatch, out) == [] and _run(monkeypatch, out, (), "--force") == era
+    c = json.loads(out.read_text(encoding="utf-8"))
+    for w in c["places"].values():
+        w["era"] = w.get("era", 0) - 1                             # 지난해 1월에 만든 파일이라고 치면
+    out.write_text(json.dumps(c), encoding="utf-8")
+    assert _run(monkeypatch, out, era[:1]) == era                  # 해가 바뀌면 다시 받고, 안 된 곳은 지난 값을 둔다
+    c = json.loads(out.read_text(encoding="utf-8"))
+    assert len(c["places"]) == len(DOC["places"]) and _run(monkeypatch, out) == era[:1]
 
 
 def test_climate_file_matches_places_when_present():
@@ -124,12 +149,15 @@ def test_climate_file_matches_places_when_present():
         return
     c = json.loads(f.read_text(encoding="utf-8"))
     by = {p["id"]: p for p in DOC["places"]}
-    assert set(c["places"]) <= set(by)   # 아직 못 받은 곳이 있을 수는 있다(다음 실행이 채운다)
-    for p in (by[i] for i in c["places"]):
-        w = c["places"][p["id"]]
-        assert w["ll"] == p["ll"] and all(len(w[k]) == 12 for k in ("hi", "lo", "mm", "wet")), p["id"]
-        assert all(a > b for a, b in zip(w["hi"], w["lo"])) and all(0 <= n <= 31 for n in w["wet"]), p["id"]
-        assert max(w["hi"][0], w["hi"][1]) > max(w["hi"][5], w["hi"][6]), f"{p['id']}: 남반구라 1~2월이 6~7월보다 더워야 한다"
+    assert {p["id"] for p in DOC["places"] if "temp" in p} <= set(c["places"]) <= set(by)   # ERA5 가 안 돼 빠진 곳은 다음 실행이 채운다
+    for i, w in c["places"].items():
+        p = by[i]
+        assert w["ll"] == p["ll"] and len(w["hi"]) == len(w["lo"]) == 12 and ("era" in w) == ("temp" not in p), i
+        assert all(a > b for a, b in zip(w["hi"], w["lo"])), i
+        assert max(w["hi"][0], w["hi"][1]) > max(w["hi"][5], w["hi"][6]), f"{i}: 남반구라 1~2월이 6~7월보다 더워야 한다"
+        assert w.get("rain") == p.get("rain") and ("wet" in w) == ("rain" in p), i
+        if "wet" in w:
+            assert len(w["wet"]) == 12 and all(0 <= n <= 31 for n in w["wet"]) and w["rain"] in c["stations"], i
 
 
 def test_screen_uses_own_dictionary_words():

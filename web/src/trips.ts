@@ -1,6 +1,6 @@
 // 🧭 이달의 여행지 — 달을 고르면 그달에 가기 좋은 뉴질랜드 여행지를 그림 카드 · 지도 · 1년 표로 보여 준다.
 // - 글과 별점: data/trips.json (공식 안내를 읽고 사람이 적은 것 — 모양은 scripts/trips.py --check 가 검사)
-// - 평균 기온 · 비 온 날: data/trips-climate.json (scripts/trips.py 가 1년에 한 번 계산). 없어도 화면은 그대로 뜬다
+// - 평균 기온 · 비 온 날: data/trips-climate.json (scripts/trips.py 가 1년에 한 번, 가까운 관측소 기록으로). 없어도 화면은 그대로 뜬다
 // - 방학 · 연휴는 calendar.ts, 그림은 trip-art.ts, 지도 모양은 nz-map.ts. AI 없음. ❤ 저장은 이 기기에만
 // - 주소: leisure.html#trip-7 (달) · #trip-7-milford (달과 곳)
 import { loadCalendar, type CalEvent } from "./calendar";
@@ -15,12 +15,14 @@ interface Place {
   id: string; orig: string; name: string; short: string; area: string; island: "N" | "S"; ll: [number, number]; lab: "L" | "R"; ly?: number;
   scene: string; themes: string[]; sky?: boolean; go: Leg & { then?: Leg | { km: number }; t: string }; stay: 0 | 1 | 2 | 3; kids: 0 | 1 | 2; kids_t: string;
   m: string; one: string; why: Span[]; warn: Span[]; tip: string; links: { n: string; u: string }[]; src: { n: string; u: string }[]; maps: string; checked: string;
-  notice?: { t: string; u: string };
+  notice?: { t: string; u: string }; rain_t?: string;
 }
 interface Month { s: string; t: string; d: string; todo: string[]; pic: string }
 interface Fair { from: string; to: string; place: string; title: string; u: string; tentative?: boolean }
 interface Trips { updated: string; note: string; months: Record<string, Month>; picks: Record<string, string[]>; events: Fair[]; places: Place[] }
-interface Climate { years: [number, number]; wet_mm: number; places: Record<string, { hi: number[]; lo: number[]; mm: number[]; wet: number[] }> }
+/** rain = 비 온 날을 센 관측소(없으면 wet 도 없음), era = 기온이 관측이 아니라 ERA5 계산값인 곳. years = ERA5 평균의 범위(관측소는 저마다 stations 에) */
+interface Avg { hi: number[]; lo: number[]; wet?: number[]; rain?: string; km?: number; era?: number }
+interface Climate { years: [number, number]; stations: Record<string, { n: string; n_en: string; years: [number, number] }>; places: Record<string, Avg> }
 
 // ── 말 ── (영어 화면이면 문장을 바로 영어로 쓴다. trips.json 의 xxx_en 은 i18n.js 가 바꿔 준다)
 const T = (ko: string, en: string): string => (EN ? en : ko);
@@ -120,11 +122,24 @@ export function breaks(ev: CalEvent[], y: number, m: number): { kind: "school" |
 
 const art = (h: H, p: Place, m: number, cls = "tv-pic"): HTMLElement => h("span", { class: cls }, tripScene(p.scene, m));
 const mark = (h: H, s: number, word = true): HTMLElement => h("span", { class: `tv-mk r${s}` }, h("i", { "aria-hidden": "true" }, SYM[s]), word ? WORD[s] : h("span", { class: "sr-only" }, WORD[s]));
-/** "13~24° · 비 8일" (평균 날씨 파일이 있을 때만) */
+/** "13~24°C · 비 8일" (평균 날씨 파일이 있을 때만. 가까운 관측소가 없는 곳은 기온만) */
 function weather(c: Climate | null, p: Place, m: number): string {
   const w = c?.places[p.id];
   if (!w) return "";
-  return T(`${Math.round(w.lo[m - 1])}~${Math.round(w.hi[m - 1])}°C · 비 ${Math.round(w.wet[m - 1])}일`, `${Math.round(w.lo[m - 1])}–${Math.round(w.hi[m - 1])}°C · ${Math.round(w.wet[m - 1])} wet days`);
+  const lo = Math.round(w.lo[m - 1]), hi = Math.round(w.hi[m - 1]);
+  return T(`${lo}~${hi}°C`, `${lo}–${hi}°C`) + (w.wet ? T(` · 비 ${w.wet[m - 1]}일`, ` · ${w.wet[m - 1]} wet days`) : "");
+}
+/** 1년 흐름 그림 아래의 설명: 무엇을 그렸고 어디에서 잰 값인지 */
+function basis(c: Climate, p: Place, w: Avg): string {
+  const st = w.rain ? c.stations[w.rain] : null, era = c.years, far = w.km ? T(`(${w.km}km)`, ` (${w.km} km away)`) : "";
+  const at = st ? T(`${st.n} 관측소${far}의 ${st.years[0]}~${st.years[1]}년 기록`, `${st.n_en} weather station${far}, ${st.years[0]}–${st.years[1]}`) : "";
+  const calc = T(`기온은 이곳 높이에 맞춰 계산한 ${era[0]}~${era[1]}년 평균(Open-Meteo·ERA5)이라 낮 기온이 실제보다 1~2°C 낮은 편이에요.`,
+    `Temperatures are modelled for this altitude, ${era[0]}–${era[1]} (Open-Meteo, ERA5); real daytime highs tend to be 1–2°C warmer.`);
+  return T("막대는 하루 평균 최저~최고 기온(°C)", "Bars: average daily low to high (°C).") + (w.wet ? T(", 파란 숫자는 한 달에 비가 1mm 이상 온 날이에요. ", " Blue numbers: days a month with 1 mm of rain or more. ") : T("이에요. ", " "))
+    + (st && w.era == null ? T(`${at}이에요(NOAA).`, `Measured at ${at} (NOAA).`)
+      : st ? `${calc} ${T(`비는 ${at}이에요(NOAA).`, `Rain was measured at ${at} (NOAA).`)}`
+        : `${calc} ${T("가까운 관측소가 없어서 비 온 날은 적지 않았어요.", "No weather station is close by, so wet days are left out.")}`)
+    + (p.rain_t ? ` ${p.rain_t}` : "");
 }
 
 // ── 홈 · 레저 탭의 작은 카드 ──
@@ -464,24 +479,27 @@ export async function tripsView(h: H): Promise<HTMLElement> {
   /** 12달 줄: 누르면 그 달로. 평균 날씨가 있으면 기온 막대와 비 온 날을 아래에 붙인다 */
   function yearStrip(p: Place): HTMLElement {
     const w = c?.places[p.id];
-    const lo = w ? Math.min(...w.lo) : 0, hi = w ? Math.max(...w.hi) : 1, wet = w ? Math.max(...w.wet) : 1, pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
+    const lo = w ? Math.min(...w.lo) : 0, hi = w ? Math.max(...w.hi) : 1, wet = Math.max(...(w?.wet ?? [1])), pct = (v: number) => ((v - lo) / (hi - lo)) * 100;
     const strip = h("div", { class: "tv-strip" }, ...cols.map((k) => {
       const s = score(p, k), i = k - 1;
       const b = btn(`tv-cell r${s}`, () => setMonth(k), h("b", {}, EN ? MON[i] : String(k)), h("i", { "aria-hidden": "true" }, SYM[s]));
       b.setAttribute("aria-pressed", String(k === m));
       b.setAttribute("aria-label", `${mon(k)} ${WORD[s]}${w ? `, ${weather(c, p, k)}` : ""}`);
       if (w) {
-        const bar = h("span", { class: "tv-temp" }, h("em", {}, `${Math.round(w.hi[i])}`), h("s"), h("em", {}, `${Math.round(w.lo[i])}`)), rain = h("span", { class: "tv-rain" }, h("s"), h("em", {}, `${Math.round(w.wet[i])}`));
+        const bar = h("span", { class: "tv-temp" }, h("em", {}, `${Math.round(w.hi[i])}`), h("s"), h("em", {}, `${Math.round(w.lo[i])}`));
         bar.style.setProperty("--a", `${100 - pct(w.hi[i])}%`);
         bar.style.setProperty("--b", `${pct(w.lo[i])}%`);
-        rain.style.setProperty("--w", `${Math.round((w.wet[i] / wet) * 22)}px`);
-        b.append(bar, rain);
+        b.append(bar);
+        if (w.wet) {
+          const rain = h("span", { class: "tv-rain" }, h("s"), h("em", {}, `${w.wet[i]}`));
+          rain.style.setProperty("--w", `${Math.round((w.wet[i] / wet) * 22)}px`);
+          b.append(rain);
+        }
       }
       return b;
     }));
     return h("div", { class: "tv-stripbox" }, h("h3", {}, T("1년 흐름", "Through the year")), strip,
-      h("p", { class: "board-note" }, w && c ? T(`막대는 하루 평균 최저~최고 기온(°C), 파란 숫자는 한 달에 비 온 날이에요. ${c.years[0]}~${c.years[1]}년 평균(Open-Meteo·ERA5). 넓은 지역 평균이라 산과 피오르의 실제 비는 더 많아요.`,
-        `Bars: average daily low to high (°C). Blue numbers: rainy days in the month. ${c.years[0]}–${c.years[1]} averages (Open-Meteo, ERA5). They cover a wide area, so mountains and fiords get more rain than shown.`) : T("달을 누르면 그 달의 설명으로 바뀌어요.", "Tap a month to see how it compares.")));
+      h("p", { class: "board-note" }, w && c ? basis(c, p, w) : T("달을 누르면 그 달의 설명으로 바뀌어요.", "Tap a month to see how it compares.")));
   }
 
   // 앞으로 7일 예보 (이번 달을 볼 때만)
