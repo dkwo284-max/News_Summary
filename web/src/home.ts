@@ -288,9 +288,11 @@ function foldGroup(h: H, ctx: HomeCtx, all: Row[]): HTMLElement {
     tz.set({ v: `${Math.round(t.world.score)} ${t.world.level}`, d: d == null ? "" : `${d === 0 ? "변동 없음" : `${d > 0 ? "▲" : "▼"}${Math.abs(d)}`} · 7일`, g: s.length > 2 ? spark(s.slice(-31), "세계 군사 긴장도 최근 한 달") : null });
   }).catch(() => tz.drop());
 
-  const won = brief.extras?.nzd_krw;
+  // 환율을 못 받은 날에는 마지막으로 받은 값을 날짜와 함께 (빈칸으로 두지 않는다)
+  const last = fx[fx.length - 1], won = brief.extras?.nzd_krw ?? last?.[1];
   const trend = foldRow(h, "📈 추이", "💱 NZD/KRW", () => trendBody(h, ctx));
-  trend.set({ v: won ? `${won.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}원` : "", d: fx.length > 2 ? seriesDelta(fx, 1) : "", g: fx.length > 2 ? spark(fx.map((x) => x[1]), "NZD/KRW 최근 한 달") : null });
+  trend.set({ v: won ? `${won.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}원` : "",
+    d: !brief.extras?.nzd_krw && last ? `지난 값 ${+last[0].slice(5, 7)}. ${+last[0].slice(8, 10)}.` : fx.length > 2 ? seriesDelta(fx, 1) : "", g: fx.length > 2 ? spark(fx.map((x) => x[1]), "NZD/KRW 최근 한 달") : null });
 
   let week: Promise<Weekly | null> | null = null;
   const weekly = () => (week ??= getJSON<Weekly>("./data/weekly.json"));
