@@ -1,4 +1,5 @@
 // 치안 지도: 뉴스에 보도된 오클랜드 사건(data/incidents.json) + 경찰 공식 통계(data/crime-stats.json).
+import { EN } from "./ui";
 type H = <K extends keyof HTMLElementTagNameMap>(
   tag: K,
   attrs?: Record<string, string>,
@@ -26,7 +27,7 @@ export const REGION_KO: Record<string, string> = { central: "도심", west: "서
 export const pinned = (e: Incident) => !!e.latlon && (e.precision ?? "exact") === "exact";
 /** 사건 위치를 한 줄로: 확실도에 맞춰 표현을 달리한다 */
 export function placeLabel(e: { location: string; suburb: string; precision?: string; region?: string }): string {
-  if (e.precision === "suburb") return `${e.suburb || e.location} 일대 (동네까지만 확인)`;
+  if (e.precision === "suburb") return EN ? `Around ${e.suburb || e.location} (suburb only)` : `${e.suburb || e.location} 일대 (동네까지만 확인)`;
   if (e.precision === "region") return `오클랜드 ${REGION_KO[e.region ?? ""] ?? ""} (구체 위치 미공개)`;
   if (e.precision === "none") return "위치 미공개";
   return e.suburb || e.location;

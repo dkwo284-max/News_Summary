@@ -132,8 +132,8 @@ export function trendView(h: H, t: Trends): HTMLElement {
         g.length ? googleList(h, g, geo) : h("p", { class: "muted" }, "검색어 자료를 아직 받지 못했어요."),
         h("p", { class: "board-note" }, "Google Trends 기준 · 'n일째'는 하루 두 번 확인해 연속으로 보인 날 수 · 설명은 관련 기사 제목을 바탕으로 AI가 쓴 한 줄이라 틀릴 수 있어요 (회색 글씨는 기사 제목 그대로).")),
       h("section", { class: "home-card tr-sec" }, h("h3", {}, "🎬 넷플릭스 이번 주 Top 10"), netflixList(h, t.netflix[geo])),
-      h("section", { class: "home-card tr-sec" }, h("h3", {}, "▶️ YouTube 인기 영상"), youtubeList(h, t.youtube?.[geo]),
-        t.youtube?.[geo]?.length ? h("p", { class: "board-note" }, "YouTube 인기 차트(음악·영화·게임 중심) 기준") : null),
+      t.youtube?.[geo]?.length ? h("section", { class: "home-card tr-sec" }, h("h3", {}, "▶️ YouTube 인기 영상"), youtubeList(h, t.youtube?.[geo]),
+        h("p", { class: "board-note" }, "YouTube 인기 차트(음악·영화·게임 중심) 기준")) : null,
       geo === "KR" ? boxList(h, t.boxoffice) : null].filter((x): x is HTMLElement => x != null));
   };
   root.append(

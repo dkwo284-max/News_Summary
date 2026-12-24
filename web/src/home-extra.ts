@@ -4,6 +4,7 @@ import { loadIncidents, pinned, placeLabel } from "./crimemap";
 import { km, loadGP } from "./gpmap";
 import type { Brief, Item, SectionKey, WeatherAlert } from "./types";
 import { prepPair, type Guide, type Guides } from "./prep";
+import { EN } from "./ui";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 export interface Row { it: Item; key: SectionKey; tab: string }
@@ -67,7 +68,9 @@ export function threadsCard(h: H, brief: Brief, rows: Row[], week: WeekThread[] 
 
 // ── 주간 날씨 ──
 const WICON = (c: number) => (c <= 1 ? "☀️" : c === 2 ? "🌤" : c === 3 ? "☁️" : c <= 48 ? "🌫" : c <= 67 ? "🌧" : c <= 77 ? "❄️" : c <= 82 ? "🌦" : "⛈");
-export const UV = (u: number) => (u < 3 ? "낮음" : u < 6 ? "보통" : u < 8 ? "높음" : u < 11 ? "매우 높음" : "위험");
+const uvStep = (u: number) => (u < 3 ? 0 : u < 6 ? 1 : u < 8 ? 2 : u < 11 ? 3 : 4);
+const uvKo = (u: number) => ["낮음", "보통", "높음", "매우 높음", "위험"][uvStep(u)];   // 말풍선 문장은 사전이 통째로 옮긴다
+export const UV = (u: number) => (EN ? ["Low", "Moderate", "High", "Very high", "Extreme"][uvStep(u)] : uvKo(u));
 /** 자외선 색: 러닝·야외 활동 좋음(초록, UV 1 이하) → 노랑(4~5) → 주황(7) → 외출 자제(빨강, 9 이상), 값에 따라 이어지는 그라데이션 (색상환 각도) */
 export const uvHue = (u: number) => Math.max(0, Math.min(135, 135 - (Math.round(u) - 1) * 17));
 /** 야외 활동 한마디 */
@@ -77,7 +80,7 @@ export function uvPill(h: H, u: number | null | undefined): HTMLElement | null {
   if (u == null) return null;
   return h("span", { class: "uvp", style: `--uvh:${uvHue(u)}` }, " · ", h("b", {}, `UV ${Math.round(u)}`));
 }
-export const uvTitle = (u: number | null | undefined) => (u == null ? "" : ` · 자외선 ${Math.round(u)} (${UV(u)}) · ${uvAdvice(u)}`);
+export const uvTitle = (u: number | null | undefined) => (u == null ? "" : ` · 자외선 ${Math.round(u)} (${uvKo(u)}) · ${uvAdvice(u)}`);
 /** [13,14,15,19] → "13~16시, 19~20시" */
 export function hourRanges(hs: number[]): string {
   const out: string[] = [];
@@ -98,15 +101,20 @@ function nzNow(): { date: string; hour: number } {
 }
 const H0 = 6, H1 = 20; // 시간대 그래프 범위(6~20시) — 그 밖은 자외선이 거의 0
 
+/** 경보·주의보라고 나온 것만 특보로 본다 (가뭄·더위 기사 같은 날씨 소식은 아님) */
+export const isWarning = (x: WeatherAlert): boolean => /경보|주의보|특보/.test(x.title_ko) || /\b(warnings?|watch(es)?|alerts?)\b/i.test(x.title_en ?? "");
+
 /** 기상 특보 한 줄: 뉴스 목록 대신 날씨 카드에. 오클랜드 특보가 먼저, 나머지는 '외 N건'을 눌러 펼친다. */
 export function weatherAlerts(h: H, list: WeatherAlert[]): HTMLElement | null {
   const items = [...list].filter((x) => x.title_ko && x.sources?.length).sort((x, y) => Number(!!y.auckland) - Number(!!x.auckland));
   if (!items.length) return null;
-  const line = (x: WeatherAlert) => h("span", { class: "wxa-line" }, h("b", {}, x.auckland ? "오클랜드 특보" : "기상 특보"), " ",
-    h("a", { href: safe(x.sources[0].url), target: "_blank", rel: "noopener noreferrer", title: (x.summary_ko ?? []).join(" ") }, `${x.title_ko} ↗`));
+  // 특보가 아닌 기사는 '날씨 소식'. 규칙으로 옮긴 제목에는 영어 원문을 붙인다
+  const line = (x: WeatherAlert) => h("span", { class: "wxa-line" }, h("b", {}, x.auckland ? (isWarning(x) ? "오클랜드 특보" : "오클랜드 날씨") : isWarning(x) ? "기상 특보" : "날씨 소식"), " ",
+    h("a", { href: safe(x.sources[0].url), target: "_blank", rel: "noopener noreferrer", title: (x.summary_ko ?? []).join(" ") }, `${x.title_ko} ↗`),
+    x.rule && x.title_en && x.title_en !== x.title_ko ? h("small", { class: "wxa-en", lang: "en" }, x.title_en) : null);
   const [first, ...rest] = items;
-  if (!rest.length) return h("div", { class: `wxa${first.auckland ? " akl" : ""}`, role: "note" }, h("span", { class: "wxa-i", "aria-hidden": "true" }, "⚠️"), line(first));
-  return h("div", { class: `wxa${first.auckland ? " akl" : ""}`, role: "note" }, h("span", { class: "wxa-i", "aria-hidden": "true" }, "⚠️"),
+  if (!rest.length) return h("div", { class: `wxa${first.auckland ? " akl" : ""}`, role: "note" }, h("span", { class: "wxa-i", "aria-hidden": "true" }, isWarning(first) ? "⚠️" : "🌦"), line(first));
+  return h("div", { class: `wxa${first.auckland ? " akl" : ""}`, role: "note" }, h("span", { class: "wxa-i", "aria-hidden": "true" }, isWarning(first) ? "⚠️" : "🌦"),
     h("details", { class: "wxa-more" }, h("summary", {}, line(first), h("span", { class: "wxa-n" }, ` 외 ${rest.length}건 ▾`)),
       ...rest.map((x) => h("p", {}, line(x)))));
 }
@@ -118,6 +126,7 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
   const days = w.days;
   const lo = Math.min(...days.map((d) => d.min)), hi = Math.max(...days.map((d) => d.max)), span = Math.max(1, hi - lo);
   const dow = (d: string) => "일월화수목금토"[new Date(d + "T00:00:00").getDay()];
+  const dowCell = (d: string) => (EN ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(d + "T00:00:00").getDay()] : dow(d));   // 한 글자 요일(월)은 사전이 "달"로 읽는다
   const chips: string[] = [];
   if (w.rain_hours?.length) chips.push(`☔ 비 올 가능성 높은 시간 ${hourRanges(w.rain_hours)}`);
   else if (w.rain_chance != null) chips.push(w.rain_chance >= 50 ? `☔ 강수 확률 ${w.rain_chance}%` : "☂️ 오늘은 비 걱정 적음");
@@ -133,7 +142,8 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
   const summary = (hrs: (number | null)[]) => {
     const vals = hrs.map((v) => v ?? 0), peak = Math.max(...vals), at = vals.indexOf(peak);
     const strong = vals.map((v, i) => (v >= 6 ? i : -1)).filter((i) => i >= 0);
-    return { peak, at, txt: `최고 ${Math.round(peak)} (${at}시)` + (strong.length ? ` · 6 이상 ${hourRanges(strong)} — 그늘·선크림·모자` : " · 종일 6 미만") };
+    return { peak, at, txt: EN ? `peak ${Math.round(peak)} at ${at}:00` + (strong.length ? ` · 6+ at ${hourRanges(strong).replace(/~/g, "–").replace(/시/g, ":00")} — shade, sunscreen, hat` : " · below 6 all day")
+      : `최고 ${Math.round(peak)} (${at}시)` + (strong.length ? ` · 6 이상 ${hourRanges(strong)} — 그늘·선크림·모자` : " · 종일 6 미만") };
   };
 
   function nowView(): void {
@@ -189,7 +199,7 @@ export function weatherCard(h: H, brief: Brief, liveWx?: () => LiveWx | null): H
   const strip = h("div", { class: "wx", role: "group", "aria-label": "요일을 누르면 그날 시간대별 자외선" }, ...days.map((d, i) => {
     const c = h("div", { class: `wx-d${i === 0 ? " today" : ""}`, role: "button", tabindex: "0", "aria-pressed": "false", "data-date": d.date,
       title: `${md(d.date)} ${d.desc} ${d.min}~${d.max}° 강수 ${d.rain_chance ?? "?"}%${uvTitle(d.uv)} — 누르면 시간대별 자외선` },
-      h("span", { class: "wx-w" }, i === 0 ? "오늘" : dow(d.date)), h("span", { class: "wx-i", "aria-hidden": "true" }, WICON(d.code)),
+      h("span", { class: "wx-w" }, i === 0 ? "오늘" : dowCell(d.date)), h("span", { class: "wx-i", "aria-hidden": "true" }, WICON(d.code)),
       h("span", { class: "wx-bar", "aria-hidden": "true" }, h("i", { style: `top:${((hi - d.max) / span * 100).toFixed(1)}%;bottom:${((d.min - lo) / span * 100).toFixed(1)}%` })),
       h("span", { class: "wx-t" }, h("b", {}, `${d.max}°`), ` ${d.min}°`), h("span", { class: `wx-r${(d.rain_chance ?? 0) >= 50 ? " wet" : ""}` }, d.rain_chance != null ? `${d.rain_chance}%` : ""),
       h("span", { class: `wx-uv${d.uv != null ? " uvc" : ""}`, style: d.uv != null ? `--uvh:${uvHue(d.uv)}` : "" }, d.uv != null ? `UV ${Math.round(d.uv)}` : ""));
@@ -305,9 +315,9 @@ export async function safetyCard(h: H, brief: Brief, suburbs: string[], goTab: (
       loose.length ? ` · 위치가 불확실한 사건 ${loose.length}건은 거리 계산에서 제외` : ""),
     h("ul", { class: "safe-list" }, ...rows.slice(0, 5).map(({ e, near }) => {
       const pct = near ? Math.max(4, Math.min(100, 100 - (near.d / 30) * 100)) : 0;
-      return h("li", {}, h("span", { class: `sev sev-${e.severity}` }, e.crime || "사건"), h("span", { class: "safe-t" }, a(h, e.url, e.title_ko), h("small", { class: "muted" }, ` ${e.suburb || ""}`)),
+      return h("li", {}, h("span", { class: "safe-t" }, h("span", { class: `sev sev-${e.severity}` }, e.crime || "사건"), " ", a(h, e.url, e.title_ko), h("small", { class: "muted" }, ` ${e.suburb || ""}`)),
         near ? h("span", { class: "safe-d", title: `${near.s} 기준 직선 거리` }, h("i", { "aria-hidden": "true" }, h("b", { style: `width:${pct.toFixed(0)}%` })), `${near.d.toFixed(near.d < 10 ? 1 : 0)}km`) : null);
-    }), ...loose.slice(0, 4).map((e) => h("li", {}, h("span", { class: `sev sev-${e.severity}` }, e.crime || "사건"), h("span", { class: "safe-t" }, a(h, e.url, e.title_ko)),
+    }), ...loose.slice(0, 4).map((e) => h("li", {}, h("span", { class: "safe-t" }, h("span", { class: `sev sev-${e.severity}` }, e.crime || "사건"), " ", a(h, e.url, e.title_ko)),
       h("span", { class: "safe-d muted" }, placeLabel(e))))), go,
     h("p", { class: "board-note" }, "거리는 관심 동네 중심에서 사건 위치까지의 직선 거리예요(막대가 길수록 가까움). 위치는 기사에 나온 지명 기준입니다."));
 }
@@ -334,7 +344,8 @@ export function quickRead(h: H, brief: Brief, rows: Row[], top: Row[]): HTMLElem
   const w = brief.extras?.auckland_weather;
   const head = [w ? `${WICON((w as { code?: number }).code ?? 3)} ${w.desc} ${w.min}~${w.max}°${w.rain_chance != null ? ` · 비 ${w.rain_chance}%` : ""}` : "",
     brief.extras?.nzd_krw ? `💱 ${brief.extras.nzd_krw.toLocaleString("ko-KR")}원` : ""].filter(Boolean).join("  ·  ");
-  const alerts = brief.meta?.alerts ?? [];
+  // 핵심 3에 이미 들어 있는 이민 알림은 되풀이하지 않는다
+  const alerts = (brief.meta?.alerts ?? []).filter((x) => !top.some((t) => t.it.sources.some((s) => s.url === x.url)));
   const body = h("div", { class: "quick" });
   if (head) body.append(h("p", { class: "quick-head" }, head));
   if (alerts.length) body.append(h("p", { class: "quick-alert" }, `🚨 ${alerts[0].text}${alerts.length > 1 ? ` 외 ${alerts.length - 1}건` : ""}`));

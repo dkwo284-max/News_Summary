@@ -1,12 +1,14 @@
 // 홈 화면: 오늘 핵심 3 · 내게 영향 큰 소식 · 탭별 새 소식 · 추이 그래프 · 최근 7일 정리 · 저장한 기사. AI 없음 (이미 만들어진 브리핑·데이터 파일만 읽는다).
-import { costsCard, numbersCard, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, UV, type LiveWx, type Monthly, type Topics, type WeekThread } from "./home-extra";
+import { costsCard, numbersCard, pairs, pairsCard, quickRead, safetyCard, threadsCard, topicsHeat, weatherCard, monthlyCard, UV, type LiveWx, type Monthly, type Topics, type WeekThread } from "./home-extra";
 import { closeSavedView, localSaved, moveLocalToCode, openSavedByCode, removeSavedByCode, savedViewing } from "./saved";
 import { calendarCard, loadCalendar, seasonGuides } from "./calendar";
 import { canListen, loadPodAudio, startAudio, startListening, type PodAudio, type Track } from "./listen";
 import { loadTension, tensionHomeCard } from "./tension";
 import { loadGuides } from "./prep";
+import { coreCard, foldRow, goodBad, pickTop, seriesDelta, sinceCard, todayMap, todoCard } from "./today";
 import { procDays } from "./tracker";
 import type { Brief, Item, SectionKey } from "./types";
+import { md, sourceName } from "./ui";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
@@ -24,10 +26,16 @@ export interface HomeCtx {
   rerender: () => void;
   /** 최신 브리핑을 볼 때만: 실시간 날씨(지금 자외선·시간대별 자외선) */
   liveWx?: () => LiveWx | null;
+  /** 한 달 추이 (recent.json): 환율·휘발유 [[날짜, 값], …] 오래된 순 */
+  series: Record<string, [string, number][]>;
+  /** 지난번에 본 브리핑 날짜 (최신 브리핑을 볼 때만, 처음 쓰는 기기면 null) */
+  since: string | null;
+  latest: boolean;
+  /** 팔로우한 이슈 (오늘 관련 기사가 있으면 펼쳐 둠) */
+  follow?: HTMLElement | null;
 }
 
 const safe = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
-const IMPACT = { high: "영향 높음", medium: "영향 보통", low: "영향 낮음", none: "" } as const;
 const NS = "http://www.w3.org/2000/svg";
 
 /** 작은 추이 선 그래프 (SVG). values 는 오래된 순. 마지막 점을 강조한다. */
@@ -68,8 +76,6 @@ const sectionLabel = (b: Brief, key: SectionKey) => {
   const l = b.sections[key]?.label ?? "";
   return (key === "kr_world" || key === "kr_tech") ? `세계 ${l}` : key.startsWith("kr_") ? `한국 ${l}` : key.startsWith("akl_") ? `오클랜드 ${l}` : ["nz_auckland", "nz_immigration"].includes(key) ? l : `뉴질랜드 ${l}`;
 };
-
-let onWeekly: ((w: Weekly) => void) | null = null;
 
 type Row = { it: Item; key: SectionKey; tab: string };
 const ORD = ["첫 번째", "두 번째", "세 번째"];
@@ -144,8 +150,10 @@ export function listenTracks(ctx: HomeCtx, all: Row[], top: Row[]): Track[] {
 
 export function homeView(h: H, ctx: HomeCtx): HTMLElement {
   const { brief } = ctx;
-  const root = h("div", { class: "home" });
-  const all: { it: Item; key: SectionKey; tab: string }[] = [];
+  // 넓은 화면에서는 두 단(a 왼쪽 · b 오른쪽), 휴대폰에서는 a 다음에 b 가 이어진다
+  const a = h("div", { class: "hm-col" }), b = h("div", { class: "hm-col" });
+  const root = h("div", { class: "home" }, a, b);
+  const all: Row[] = [];
   const seen = new Set<string>();
   for (const t of ctx.tabs) {
     for (const key of ctx.sections(t)) {
@@ -156,131 +164,88 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
       }
     }
   }
-  const link = (it: Item, text: string) => (it.sources[0] ? h("a", { href: safe(it.sources[0].url), target: "_blank", rel: "noopener noreferrer" }, text) : text);
+  const { top, rest } = pickTop(all, brief.meta?.alerts ?? [], ctx.fresh);
+  const topRows = top.map((t) => t.row).filter((x): x is Row => !!x);
 
-  // 0) 3분 읽기 전환 + 오늘의 숫자
+  // 1) 듣기 · 3분 읽기 (반 칸씩)
   let quick = false;
   try { quick = localStorage.getItem("daily-brief:quick") === "1"; } catch { /* 무시 */ }
-  const qb = h("button", { type: "button", class: "quick-btn", "aria-pressed": String(quick) }, quick ? "📖 전체 보기" : "⚡ 3분 읽기");
+  const qb = h("button", { type: "button", "aria-pressed": String(quick), title: quick ? "핵심만 모은 요약이에요" : "바쁜 날엔 핵심만 3분 안에" }, quick ? "📖 전체 보기" : "⚡ 3분 읽기");
   qb.addEventListener("click", () => { try { localStorage.setItem("daily-brief:quick", quick ? "0" : "1"); } catch { /* 무시 */ } ctx.rerender(); });
-  const qbar = h("div", { class: "quick-bar" }, qb, h("small", { class: "muted" }, quick ? "핵심만 모은 요약이에요." : "바쁜 날엔 핵심만 3분 안에."));
-  // 🎧 오늘의 오클랜드·뉴질랜드 5분 브리핑(1인 앵커 대본을 폰 음성으로) — 맨 위 큰 버튼
-  // 배포 때 만든 음성 파일(MP3)이 있으면 그걸로(화면 꺼져도 계속 재생), 없으면 폰 음성으로
+  // 🎧 오늘의 오클랜드·뉴질랜드 5분 브리핑: 배포 때 만든 음성 파일(MP3)이 있으면 그걸로(화면 꺼져도 계속 재생), 없으면 폰 음성으로.
+  // 대본이 없는 날(옛 브리핑)은 핵심 → 영향 큰 소식 → 탭별 브리핑 순서로 읽어 준다
   const pod = podcastTracks(brief);
+  const pb = h("button", { type: "button", title: "오늘 오클랜드·뉴질랜드 소식을 읽어 드려요 · 잠금 화면에서도 조작" }, pod.length ? "🎧 5분 듣기" : "🎧 듣기");
+  pb.hidden = !canListen();
   if (pod.length) {
-    const sub = h("small", {}, `소식 ${pod.length - 2}개 · ${brief.podcast?.source === "ai" ? "앵커 브리핑" : "요약 읽기"} · 잠금 화면에서도 조작`);
-    const pb = h("button", { type: "button", class: "pod-btn" }, h("span", { class: "pod-ico", "aria-hidden": "true" }, "🎧"),
-      h("span", {}, h("b", {}, "오늘 오클랜드·뉴질랜드 5분 듣기"), sub));
     let file: PodAudio | null = null;
     const name = brief.podcast?.title || "오클랜드·뉴질랜드 브리핑";
     const tts = () => { if (canListen()) startListening(pod, name); };
     const ready = brief.podcast ? loadPodAudio(brief.date) : Promise.resolve(null);
     void ready.then((m) => {
       file = m;
-      if (m) { sub.textContent = `소식 ${m.chapters.length - 2}개 · 앵커 음성 ${Math.round(m.duration / 60) || 1}분 · 화면 꺼져도 계속 재생`; pb.hidden = false; }
+      if (m) { pb.textContent = `🎧 ${Math.round(m.duration / 60) || 1}분 듣기`; pb.title = `소식 ${m.chapters.length - 2}개 · 화면이 꺼져도 계속 재생`; pb.hidden = false; }
     });
-    pb.hidden = !canListen();
     pb.addEventListener("click", async () => { const m = file ?? (await ready); if (m) startAudio(m, name, tts); else tts(); });
-    root.append(pb);
-  }
-  root.append(qbar);
-
-  // 1) 오늘 핵심 3
-  const score = (x: { it: Item }) => x.it.importance * 10 + (x.it.impact?.level === "high" ? 18 : x.it.impact?.level === "medium" ? 6 : 0) + (ctx.fresh(x.it) ? 4 : 0);
-  const top = [...all].filter((x) => !x.it.carried_from).sort((a, b) => score(b) - score(a)).slice(0, 3);
-  if (!pod.length && canListen()) {   // 위 '5분 듣기'와 겹치므로, 그 대본이 없는 날(옛 브리핑)에만
-    const lb = h("button", { type: "button", class: "quick-btn listen-btn", title: "오늘 핵심 → 내게 영향 큰 소식 → 탭별 브리핑 순서로 읽어 줘요" }, "🎧 듣기");
-    lb.addEventListener("click", () => startListening(listenTracks(ctx, all, top)));
-    qbar.insertBefore(lb, qbar.children[1] ?? null);
-  }
+  } else pb.addEventListener("click", () => startListening(listenTracks(ctx, all, topRows)));
+  a.append(h("div", { class: "hm-two" }, pb, qb));
   if (quick) {
-    root.append(quickRead(h, brief, all, top));
+    root.classList.add("quick-on");
+    a.append(quickRead(h, brief, all, topRows));
     return root;
   }
+
+  // 2) 오늘 핵심 3 (이민 알림 포함) · 3) 오늘 기사 한눈에
+  if (top.length) a.append(coreCard(h, { date: brief.date, top, rest, label: (k) => sectionLabel(brief, k), goTab: ctx.goTab }));
+  const map = todayMap(h, all, ctx.tabs, ctx.goTab);
+  if (map) a.append(map);
+
+  // 4) 접힌 카드: 펼치지 않아도 값과 작은 추이가 보인다
+  a.append(foldGroup(h, ctx, all));
+
+  // 5) 내게 영향 큰 소식 · 팔로우한 이슈
   const todo = (it: Item) => (it.impact?.actions?.[0] ? h("p", { class: "todo" }, `👉 ${it.impact.actions[0]}`) : null);
-  const press = (it: Item) => (it.sources.length >= 2 ? h("span", { class: "press", title: it.sources.map((s) => s.name).join(", ") }, `📰 ${it.sources.length}곳 보도`) : null);
-  if (top.length) {
-    root.append(h("section", { class: "home-card hm-primary", "aria-labelledby": "hm-top" }, h("h2", { id: "hm-top" }, "⭐ 오늘 핵심 3"),
-      h("ol", { class: "hm-top" }, ...top.map(({ it, key, tab }, i) => {
-        const go = h("button", { type: "button", class: "link-btn" }, "탭에서 보기");
-        go.addEventListener("click", () => ctx.goTab(tab));
-        return h("li", {}, h("span", { class: "hm-rank", "aria-hidden": "true" }, String(i + 1)),
-          h("div", {}, h("div", { class: "hm-meta" }, h("span", { class: "sec-label" }, sectionLabel(brief, key)),
-            it.impact && it.impact.level !== "none" ? h("span", { class: `impact-badge ${it.impact.level}` }, IMPACT[it.impact.level]) : null, press(it)),
-            h("strong", {}, link(it, it.title_ko)), h("p", {}, it.summary_ko[0] ?? ""), todo(it), go));
-      }))));
+  const high = all.filter((x) => x.it.impact?.level === "high" && !topRows.some((t) => t.it.id === x.it.id)).slice(0, 5);
+  if (high.length) {
+    a.append(h("section", { class: "home-card", "aria-labelledby": "hm-high" }, h("h2", { id: "hm-high" }, "🎯 내게 영향 큰 소식"),
+      h("ul", { class: "sn-l" }, ...high.map(({ it, key }) => h("li", {},
+        h("div", { class: "nc-mt" }, h("span", { class: "sec-label" }, sectionLabel(brief, key)), it.sources[0]?.name ? h("span", { class: "nc-place", "data-noi18n": "" }, sourceName(it.sources[0].name)) : null),
+        it.sources[0] ? h("a", { href: safe(it.sources[0].url), target: "_blank", rel: "noopener noreferrer" }, it.title_ko) : h("span", {}, it.title_ko),
+        it.impact?.reason ? h("p", { class: "sn-w" }, it.impact.reason) : null, todo(it))))));
+  }
+  if (ctx.follow) a.append(ctx.follow);
+
+  // 6) 챙길 일 · 지난 방문 이후 (최신 브리핑을 볼 때만)
+  if (ctx.latest) {
+    const tdSlot = h("div", { class: "home-slot" });
+    a.append(tdSlot);
+    void todoCard(h).then((c) => { if (c && tdSlot.isConnected) tdSlot.append(c); }).catch(() => undefined);
+    const hiddenTabs = new Set(Object.keys(brief.sections).filter((k) => !ctx.tabs.some((t) => ctx.sections(t).includes(k as SectionKey))));
+    const sn = ctx.since && ctx.recent ? sinceCard(h, { brief, recent: ctx.recent, since: ctx.since, all, skip: new Set([...topRows, ...high].map((x) => x.it.id)),
+      visible: (k, it) => !hiddenTabs.has(k) && !ctx.hidden(it, k), label: sectionLabel }) : null;
+    if (sn) a.append(sn);
   }
 
-  // 1-1) 🧭 시즌 생활 안내(일정 7일 전~다음 날) · 📅 앞으로 4주 일정 + D-day — 따로 받는 파일이라 늦게 채움
+  const nums = numbersCard(h, all);
+  if (nums) a.append(nums);
+
+  // 7) 🧭 시즌 생활 안내(일정 7일 전~다음 날) · 📅 앞으로 4주 일정 + D-day — 따로 받는 파일이라 늦게 채움
   const calSlot = h("div", { class: "home-slot" });
-  root.append(calSlot);
+  b.append(calSlot);
   void loadCalendar().then((ev) => {
     if (!calSlot.isConnected) return;
     const g = seasonGuides(h, ev), c = calendarCard(h, ev);
     calSlot.append(...[g, c].filter((x): x is HTMLElement => !!x));
-    if (!calSlot.childElementCount) calSlot.remove();
-  }).catch(() => calSlot.remove());
+  }).catch(() => undefined);
 
-  // 2) 내게 영향 큰 소식
-  const high = all.filter((x) => x.it.impact?.level === "high" && !top.some((t) => t.it.id === x.it.id)).slice(0, 5);
-  if (high.length) {
-    root.append(h("section", { class: "home-card", "aria-labelledby": "hm-high" }, h("h2", { id: "hm-high" }, "🎯 내게 영향 큰 소식"),
-      h("ul", { class: "hm-list" }, ...high.map(({ it, key }) => h("li", {}, h("span", { class: "sec-label" }, sectionLabel(brief, key)), " ", h("strong", {}, link(it, it.title_ko)),
-        it.impact?.reason ? h("small", { class: "muted" }, ` — ${it.impact.reason}`) : null, todo(it))))));
-  }
-
-  // 오늘의 숫자·세계 긴장도는 핵심 3·영향 큰 소식 다음(카드 위계: 가장 중요한 것 먼저)
-  const nums = numbersCard(h, all);
-  if (nums) root.append(nums);
-  const tz = h("div", {});   // 🌐 세계 군사 긴장도 (따로 받는 파일이라 늦게 채움)
-  root.append(tz);
-  void loadTension().then((t) => { if (t && tz.isConnected) tz.replaceWith(tensionHomeCard(h, t, ctx.goTab)); else tz.remove(); });
-
-  // 2-1) 이어지는 이슈 · 주간 날씨 · 생활비 · 두 나라 같은 주제 · 오늘 치안
-  const thrSlot = h("div", { class: "home-slot" });
-  const thr0 = threadsCard(h, brief, all);
-  if (thr0) thrSlot.append(thr0);
-  root.append(thrSlot);
-  const monSlot = h("div", { class: "home-slot" });
-  onWeekly = (w) => {
-    const c = threadsCard(h, brief, all, w.threads);
-    if (c) thrSlot.replaceChildren(c);
-    const mc = monthlyCard(h, w.monthly);
-    if (mc) monSlot.replaceChildren(mc);
-  };
-  for (const c of [weatherCard(h, brief, ctx.liveWx), costsCard(h, brief, ctx.recent)]) if (c) root.append(c);
-  // 같은 주제, 두 나라: 기사 짝(부동산·안보 먼저) + 각국 비상 대비 지침(한국 vs 뉴질랜드, 따로 받는 파일이라 늦게 채움)
-  const pairSlot = h("div", { class: "home-slot" });
-  const p0 = pairsCard(h, all);
-  if (p0) pairSlot.append(p0);
-  root.append(pairSlot);
-  void loadGuides().then((g) => { const c = g && pairsCard(h, all, g, ctx.goSecurity); if (c && pairSlot.isConnected) pairSlot.replaceChildren(c); });
+  // 8) 주간 날씨 · 오늘 치안
+  const wx = weatherCard(h, brief, ctx.liveWx);
+  if (wx) b.append(wx);
   const safeSlot = h("div", { class: "home-slot" });
-  root.append(monSlot, safeSlot);
+  b.append(safeSlot);
   void safetyCard(h, brief, ctx.suburbs, ctx.goSafety).then((c) => { if (c) safeSlot.append(c); }).catch(() => undefined);
 
-  // 3) 탭별 새 소식 타일
-  root.append(h("section", { class: "home-card", "aria-labelledby": "hm-tabs" }, h("h2", { id: "hm-tabs" }, "📚 탭별 오늘 소식"),
-    h("div", { class: "hm-tiles" }, ...ctx.tabs.filter((t) => t.sections.length).map((t) => {
-      const items = all.filter((x) => x.tab === t.id);
-      const fresh = items.filter((x) => ctx.fresh(x.it)).length;
-      const b = h("button", { type: "button", class: "hm-tile" }, h("span", { class: "hm-ic", "aria-hidden": "true" }, t.icon), h("span", { class: "hm-n" }, String(items.length)),
-        h("span", { class: "hm-l" }, t.label), h("small", {}, fresh ? `새 소식 ${fresh}` : "지난·반복"));
-      b.addEventListener("click", () => ctx.goTab(t.id));
-      return b;
-    }))));
-
-  // 4) 추이 (환율·비자 처리 기간) — 비동기
-  const trend = h("section", { class: "home-card", "aria-labelledby": "hm-trend" }, h("h2", { id: "hm-trend" }, "📈 추이"), h("p", { class: "muted" }, "불러오는 중…"));
-  root.append(trend);
-  void fillTrend(h, trend, ctx);
-
-  // 5) 최근 7일 정리 — 비동기
-  const weekly = h("section", { class: "home-card", "aria-labelledby": "hm-week" }, h("h2", { id: "hm-week" }, "📅 최근 7일 정리"), h("p", { class: "muted" }, "불러오는 중…"));
-  root.append(weekly);
-  void fillWeekly(h, weekly);
-
-  // 6) 저장한 기사 — 사람별 숫자 4자리 코드로 따로 (볼 때·삭제할 때 코드를 물어봄)
+  // 9) 저장한 기사 (넓은 화면은 왼쪽 단 끝, 휴대폰은 맨 아래) — 사람별 숫자 4자리 코드로 따로 (볼 때·삭제할 때 코드를 물어봄)
   {
     const v = savedViewing(), local = localSaved();
     const body: (HTMLElement | null)[] = [];
@@ -292,7 +257,7 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
         const x = h("button", { type: "button", class: "link-btn", "aria-label": `${s.title} 저장 삭제` }, "삭제");
         x.addEventListener("click", async () => { if (await removeSavedByCode(s.id)) ctx.rerender(); });
         return h("li", {}, h("small", { class: "muted" }, `${s.date.slice(5).replace("-", "/")} ${s.section} · `), h("a", { href: safe(s.url), target: "_blank", rel: "noopener noreferrer" }, s.title), " ", x);
-      })) : h("p", { class: "muted" }, "아직 저장한 기사가 없어요. 기사 아래 🔖 저장을 누르고 이 코드를 넣으면 여기에 모여요."));
+      })) : h("p", { class: "muted" }, "아직 저장한 기사가 없어요. 기사 아래 책갈피를 누르고 이 코드를 넣으면 여기에 모여요."));
     } else {
       const open = h("button", { type: "button", class: "quick-btn" }, "🔢 내 코드로 보기");
       open.addEventListener("click", async () => { if (await openSavedByCode()) ctx.rerender(); });
@@ -303,45 +268,59 @@ export function homeView(h: H, ctx: HomeCtx): HTMLElement {
       mv.addEventListener("click", async () => { if (await moveLocalToCode()) ctx.rerender(); });
       body.push(h("p", { class: "muted" }, `코드 없이 이 기기에만 저장된 기사 ${local.length}개가 있어요 · `, mv));
     }
-    root.append(h("section", { class: "home-card saved-card", "aria-labelledby": "hm-saved" },
+    a.append(h("section", { class: "home-card saved-card", "aria-labelledby": "hm-saved" },
       h("h2", { id: "hm-saved" }, v ? `🔖 저장한 기사 ${v.list.length}` : "🔖 저장한 기사"), ...body));
   }
-  foldCards(root);
   return root;
 }
 
-// 홈 길이 줄이기: 보조 카드는 제목 한 줄로 접어 두고, 누르면 펼침(펼친 상태는 이 기기에 기억).
-// 카드 내용이 나중에 채워져도(replaceChildren) 섹션의 class 는 그대로라 접힘이 유지된다.
-const FOLD = ["🌐 세계 군사 긴장도", "🧵 이어지는 이슈", "💸 생활비 한눈에", "🇰🇷↔🇳🇿 같은 주제", "🗓 한 달 변화", "📈 추이", "📅 최근 7일 정리"];
-const FOLD_KEY = "daily-brief:open-cards";
-function foldCards(root: HTMLElement): void {
-  let open: string[] = [];
-  try { open = JSON.parse(localStorage.getItem(FOLD_KEY) || "[]") as string[]; } catch { /* 무시 */ }
-  const tag = (): void => {
-    root.querySelectorAll<HTMLElement>("section.home-card").forEach((sec) => {
-      const h2 = sec.querySelector(":scope > h2");
-      const name = FOLD.find((f) => (h2?.textContent || "").trim().startsWith(f));
-      if (!h2 || !name) return;
-      if (!sec.dataset.fold) { sec.dataset.fold = name; sec.classList.add("fold"); sec.classList.toggle("open", open.includes(name)); }
-      h2.setAttribute("role", "button"); h2.setAttribute("tabindex", "0"); h2.setAttribute("aria-expanded", String(sec.classList.contains("open")));
-    });
-  };
-  tag();
-  new MutationObserver(tag).observe(root, { childList: true, subtree: true });
-  const toggle = (sec: HTMLElement): void => {
-    const on = sec.classList.toggle("open"), name = sec.dataset.fold || "";
-    open = on ? [...new Set([...open, name])] : open.filter((x) => x !== name);
-    try { localStorage.setItem(FOLD_KEY, JSON.stringify(open)); } catch { /* 무시 */ }
-    sec.querySelector(":scope > h2")?.setAttribute("aria-expanded", String(on));
-  };
-  root.addEventListener("click", (e) => { const h2 = (e.target as HTMLElement).closest("section.fold > h2"); if (h2 && !(e.target as HTMLElement).closest("a,button")) toggle(h2.parentElement as HTMLElement); });
-  root.addEventListener("keydown", (e) => { const h2 = (e.target as HTMLElement).closest("section.fold > h2"); if (h2 && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggle(h2.parentElement as HTMLElement); } });
+/** 접힌 카드 묶음. 줄은 바로 그려 자리를 잡아 두고, 따로 받는 파일의 값은 도착하면 채운다(자료가 없으면 그 줄만 뺀다).
+ *  이름(key)은 예전 접힘 기억과 같게 두어 펼쳐 둔 카드가 그대로 펼쳐진다 */
+function foldGroup(h: H, ctx: HomeCtx, all: Row[]): HTMLElement {
+  const { brief } = ctx;
+  const spark = (vals: number[], label: string) => sparkline(vals, { w: 92, h: 26, label });
+  const fx = ctx.series.nzd_krw ?? [], fuel = ctx.series.petrol91 ?? [];
+
+  const tz = foldRow(h, "🌐 세계 군사 긴장도", "🌐 군사 긴장도", async () => { const t = await loadTension(); return t ? tensionHomeCard(h, t, ctx.goTab) : null; });
+  void loadTension().then((t) => {
+    if (!t) { tz.drop(); return; }
+    const s = t.world.series.map((x) => x.s), d = s.length > 7 ? Math.round(s[s.length - 1] - s[s.length - 8]) : null;
+    tz.set({ v: `${Math.round(t.world.score)} ${t.world.level}`, d: d == null ? "" : `${d === 0 ? "변동 없음" : `${d > 0 ? "▲" : "▼"}${Math.abs(d)}`} · 7일`, g: s.length > 2 ? spark(s.slice(-31), "세계 군사 긴장도 최근 한 달") : null });
+  }).catch(() => tz.drop());
+
+  const won = brief.extras?.nzd_krw;
+  const trend = foldRow(h, "📈 추이", "💱 NZD/KRW", () => trendBody(h, ctx));
+  trend.set({ v: won ? `${won.toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}원` : "", d: fx.length > 2 ? seriesDelta(fx, 1) : "", g: fx.length > 2 ? spark(fx.map((x) => x[1]), "NZD/KRW 최근 한 달") : null });
+
+  let week: Promise<Weekly | null> | null = null;
+  const weekly = () => (week ??= getJSON<Weekly>("./data/weekly.json"));
+  const mon = foldRow(h, "🗓 한 달 변화", "🗓 한 달 변화", async () => monthlyCard(h, (await weekly())?.monthly));
+  const thr = foldRow(h, "🧵 이어지는 이슈", "🧵 이어지는 이슈", async () => threadsCard(h, brief, all, (await weekly())?.threads));
+  const wk = foldRow(h, "📅 최근 7일 정리", "📅 최근 7일", async () => weeklyBody(h, await weekly()));
+  void weekly().then((w) => {
+    const m = w?.monthly;
+    if (m?.rows?.length) mon.set({ v: `${m.rows.length}개 항목`, g: goodBad(h, m.good, m.bad) }); else mon.drop();
+    const t = threadsCard(h, brief, all, w?.threads), last = t?.querySelector(".thr-line li.now");
+    if (t && last) thr.set({ v: `${t.querySelectorAll(".thr").length}개`, d: last.querySelector("a, span:last-child")?.textContent ?? "" }); else thr.drop();
+    if (w) wk.set({ v: `${md(w.from)}~${md(w.to)}`, d: "주요 기사·주제 흐름" }); else wk.drop();
+  });
+
+  const costs = costsCard(h, brief, ctx.recent);
+  const cost = foldRow(h, "💸 생활비 한눈에", "⛽ 휘발유 91", () => costs);
+  const f = brief.extras?.living_costs?.fuel?.petrol91;
+  if (costs) cost.set(f ? { v: `$${f.nzd_per_l.toFixed(2)}/L`, d: fuel.length > 2 ? seriesDelta(fuel, 0, 100, "센트") : "", g: fuel.length > 2 ? spark(fuel.map((x) => x[1]), "휘발유 91 최근 한 달") : null } : { v: "생활비 한눈에" });
+
+  // 같은 주제, 두 나라: 기사 짝(부동산·안보 먼저) + 각국 비상 대비 지침(한국 vs 뉴질랜드)
+  const ps = pairs(all);
+  const pair = foldRow(h, "🇰🇷↔🇳🇿 같은 주제", "🇰🇷🇳🇿 같은 주제", async () => pairsCard(h, all, await loadGuides(), ctx.goSecurity));
+  pair.set({ v: `${ps.length}쌍`, d: ps.map((p) => p.topic).join("·") });
+  return h("section", { class: "home-card pvs", "aria-label": "값만 먼저 보기" }, tz.el, trend.el, mon.el, costs ? cost.el : null, thr.el, ps.length ? pair.el : null, wk.el);
 }
 
-async function fillTrend(h: H, box: HTMLElement, ctx: HomeCtx): Promise<void> {
+async function trendBody(h: H, ctx: HomeCtx): Promise<HTMLElement> {
   const rows: HTMLElement[] = [];
-  const recent = [...(ctx.recent ?? [])].sort((a, b) => a.date.localeCompare(b.date));
-  const fx = recent.map((b) => b.extras?.nzd_krw).filter((v): v is number => typeof v === "number");
+  const fx = ctx.series.nzd_krw?.length ? ctx.series.nzd_krw.map((x) => x[1])
+    : [...(ctx.recent ?? [])].sort((x, y) => x.date.localeCompare(y.date)).map((x) => x.extras?.nzd_krw).filter((v): v is number => typeof v === "number");
   const row = (label: string, now: string, delta: string, cls: string, svg: SVGElement) =>
     h("li", { class: "trend-row" }, h("span", { class: "tr-l" }, label), h("span", { class: "tr-v" }, now, h("small", { class: cls }, delta)), svg);
   if (fx.length >= 2) {
@@ -361,7 +340,7 @@ async function fillTrend(h: H, box: HTMLElement, ctx: HomeCtx): Promise<void> {
   // 변동이 있는 항목을 먼저 보여주고, 변동 없는 비자는 접어 둔다
   const moving = rows.filter((r) => !/변동 없음/.test(r.textContent ?? ""));
   const flat = rows.filter((r) => /변동 없음/.test(r.textContent ?? ""));
-  box.replaceChildren(h("h2", { id: "hm-trend" }, "📈 추이"),
+  return h("div", {},
     rows.length ? h("ul", { class: "trend" }, ...moving) : h("p", { class: "muted" }, "추이를 그릴 만큼 기록이 쌓이지 않았어요."),
     ...(flat.length ? [h("details", {}, h("summary", {}, `변동 없는 처리 기간 ${flat.length}개`), h("ul", { class: "trend" }, ...flat))] : []),
     h("p", { class: "board-note" }, "환율은 최근 브리핑 값, 처리 기간은 INZ 공식 안내 기록이에요. 오를수록(▲) 길어졌다는 뜻이에요."));
@@ -378,14 +357,8 @@ interface Weekly {
   fx: { first: number; last: number } | null;
 }
 
-async function fillWeekly(h: H, box: HTMLElement): Promise<void> {
-  const w = await getJSON<Weekly>("./data/weekly.json");
-  if (!w) {
-    box.replaceChildren(h("h2", { id: "hm-week" }, "📅 최근 7일 정리"), h("p", { class: "muted" }, "아직 정리가 없어요 (내일 브리핑부터 만들어져요)."));
-    return;
-  }
-  onWeekly?.(w);
-  const md = (d: string) => d.slice(5).replace("-", "/");
+function weeklyBody(h: H, w: Weekly | null): HTMLElement | null {
+  if (!w) return null;
   const parts: (Node | null)[] = [h("p", { class: "muted" }, `${md(w.from)} ~ ${md(w.to)} (${w.days}일치 브리핑)`)];
   if (w.processing.length) parts.push(h("p", {}, h("strong", {}, "⏱ 처리 기간 변화 "), w.processing.map((p) => `${p.name.replace(/\s*\(.*\)/, "")} ${p.from}→${p.to}`).join(" · ")));
   if (w.fx) parts.push(h("p", {}, h("strong", {}, "💱 환율 "), `${w.fx.first.toLocaleString("ko-KR")} → ${w.fx.last.toLocaleString("ko-KR")}원 (${w.fx.last - w.fx.first >= 0 ? "+" : ""}${(w.fx.last - w.fx.first).toFixed(1)})`));
@@ -398,8 +371,7 @@ async function fillWeekly(h: H, box: HTMLElement): Promise<void> {
       h("ul", { class: "hm-list" }, ...g.items.map((i) => h("li", {}, h("small", { class: "muted" }, `${md(i.date)} · `), h("a", { href: safe(i.url), target: "_blank", rel: "noopener noreferrer" }, i.title_ko),
         i.days > 1 ? h("small", { class: "muted" }, ` · ${i.days}일 보도`) : null, i.impact === "high" ? h("span", { class: "impact-badge high" }, "영향 높음") : null)))));
   }
-  const heat = topicsHeat(h, w.topics);
-  box.replaceChildren(h("h2", { id: "hm-week" }, "📅 최근 7일 정리"), ...parts.filter((x): x is Node => x != null), ...(heat ? [heat] : []));
+  return h("div", {}, ...parts.filter((x): x is Node => x != null), topicsHeat(h, w.topics));
 }
 
 // ── 데이터 상태 ──

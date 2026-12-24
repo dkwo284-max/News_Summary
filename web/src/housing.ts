@@ -4,7 +4,8 @@ import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
-interface Rate { value: number; month: string; year_ago?: number | null; changed?: string; previous?: number }
+/** as_of: 일별 자료의 마지막 날, changed_on: 지금 값으로 바뀐 날 (없으면 월말 자료뿐) */
+interface Rate { value: number; month: string; year_ago?: number | null; changed?: string; previous?: number; as_of?: string; changed_on?: string }
 interface Index { quarter: string; peak_quarter: string; from_peak: number | null; yoy: number | null; yoy_real: number | null; real_from_peak: number | null; hist: [string, number][] }
 interface Val { q: string; v: number; hist: [string, number][] }
 interface Region { name: string; ko: string; month: string; median: number; yoy: number | null; lodged_yoy: number | null; hist: number[]; hist60?: [string, number][]; code?: string; trend?: Record<"rent" | "lodged", Trend> }
@@ -218,7 +219,7 @@ export function housingView(h: H, d: Housing): HTMLElement {
       akl.from_peak != null ? `2021년 고점보다 약 ${Math.abs(akl.from_peak)}% 낮음 (QV 감정평가사)` : undefined) : null,
     rentA ? tile(h, `오클랜드 주간 렌트 (${+rentA.month.slice(5)}월 신규 계약)`, `$${rentA.median}`, ["1년 전보다 ", chg(h, rentA.yoy)],
       rentA.lodged_yoy != null ? ["새 임대차 건수 ", chg(h, rentA.lodged_yoy), " (최근 3개월, 1년 전 대비)"] : undefined) : null,
-    ocr ? tile(h, "기준금리 OCR", `${ocr.value.toFixed(2)}%`, ocr.previous != null && ocr.changed ? `${+ocr.changed.slice(5)}월 ${ocr.value > ocr.previous ? "인상" : "인하"} · 이전 ${ocr.previous.toFixed(2)}%` : "",
+    ocr ? tile(h, "기준금리 OCR", `${ocr.value.toFixed(2)}%`, ocr.previous != null && ocr.changed ? `${ocr.changed_on ? `${+ocr.changed_on.slice(5, 7)}월 ${+ocr.changed_on.slice(8)}일` : `${+ocr.changed.slice(5)}월`} ${ocr.value > ocr.previous ? "인상" : "인하"} · 이전 ${ocr.previous.toFixed(2)}%` : "",
       rba ? `호주 ${rba.value.toFixed(2)}% · 차이 ${(rba.value - ocr.value).toFixed(2)}%p` : undefined) : null,
   ].filter(Boolean) as HTMLElement[];
   root.append(h("section", { class: "costs" },
@@ -283,7 +284,7 @@ export function housingView(h: H, d: Housing): HTMLElement {
   if (d.rates?.series?.length) {
     const r = d.rates.series;
     root.append(h("section", { class: "costs" },
-      h("div", { class: "board-head" }, h("h2", {}, "🏦 기준금리: 뉴질랜드 OCR vs 호주"), h("span", { class: "board-meta" }, `${r[r.length - 1].m} 월말, BIS`)),
+      h("div", { class: "board-head" }, h("h2", {}, "🏦 기준금리: 뉴질랜드 OCR vs 호주"), h("span", { class: "board-meta" }, d.rates.nz?.as_of ? `${d.rates.nz.as_of} 기준, BIS` : `${r[r.length - 1].m} 월말, BIS`)),
       lineChart(h, r.map((p) => p.m), [
         { key: "nz", name: "뉴질랜드", cls: "s-nz", pts: r.map((p) => p.nz) },
         { key: "au", name: "호주", cls: "s-au", pts: r.map((p) => p.au) }], { label: "기준금리 추이", unit: "%", fmt: (v) => `${v.toFixed(2)}%` }),
@@ -516,7 +517,8 @@ function mortTrend(h: H, m: Mortgage, rates?: Housing["rates"]): HTMLElement | n
   const x = hs.map((r) => String(r[0]));
   const ser = rates?.series ?? [], lastM = ser[ser.length - 1]?.m ?? "";
   const ocrAt = (d: string): number | null => {
-    const s = ser.find((p) => p.m === d.slice(0, 7));
+    const s = ser.find((p) => p.m === d.slice(0, 7)), c = rates?.nz?.changed_on;
+    if (c && c.slice(0, 7) === d.slice(0, 7) && d < c && rates?.nz?.previous != null) return rates.nz.previous;   // 그 달 안에서 바뀌기 전 날짜
     return s ? s.nz : rates?.nz && d.slice(0, 7) > lastM ? rates.nz.value : null;
   };
   const months = new Set(x.map((q) => q.slice(0, 7))).size;
@@ -538,8 +540,8 @@ function mortTrend(h: H, m: Mortgage, rates?: Housing["rates"]): HTMLElement | n
     },
     xLabel: (q) => q.replace(/-/g, ".") });
   return h("div", {}, h("h4", { class: "hz-h4" }, T("1년 고정 금리 vs 기준금리", "1-year fixed vs OCR")), fig,
-    h("p", { class: "board-note" }, T(`${since}부터 한 달에 두 번 기록 (${hs.length}번). OCR은 그 달 말 값이에요.${gapKo}`,
-      `Logged twice a month from ${since} (${hs.length} entries). OCR is the month-end value.${gapEn}`)));
+    h("p", { class: "board-note" }, T(`${since}부터 한 달에 두 번 기록 (${hs.length}번). OCR은 달마다 마지막 값, 이번 달은 가장 최근 값이에요.${gapKo}`,
+      `Logged twice a month from ${since} (${hs.length} entries). OCR is the last value of each month; this month shows the latest.${gapEn}`)));
 }
 
 const DIR: Record<string, [string, string]> = { up: ["▲", "오름"], down: ["▼", "내림"], mixed: ["◇", "엇갈림"], flat: ["–", "보합"] };

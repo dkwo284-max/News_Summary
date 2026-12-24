@@ -36,29 +36,27 @@
       addEventListener("unhandledrejection", function (e) { var r = e.reason; window.__dbErr.push("Promise: " + (r && (r.message || r)) ); });
     </script>
     <script>window.I18N_CFG = { key: "daily-brief:lang", title: "Daily Brief" };</script>
-    <script src="./i18n-dict.js?v=16"></script>
+    <script src="./i18n-dict.js?v=18"></script>
     <script src="./i18n.js?v=6"></script>
   </head>
-  <body>
+  <body class="has-tabs">
     <a class="skip" href="#main">본문으로 건너뛰기</a>
-    <header class="top">
-      <div class="top-row">
-        <div>
-          <h1 class="brand">Daily Brief</h1>
+    <header class="top" id="top">
+      <div class="top-in">
+        <div class="top-id">
+          <h1 class="brand" id="brand">Daily Brief</h1>
           <p class="when" id="when">불러오는 중…</p>
+          <select id="date-select" class="date-cover" aria-label="날짜 선택" title="다른 날 브리핑 보기" disabled></select>
         </div>
-        <span class="lang-slot" data-i18n-slot></span>
-        <button class="icon-btn" id="settings-btn" aria-label="설정" aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.4 7.4 0 0 0-1.7-1L15 3.5h-4L10.7 6a7.4 7.4 0 0 0-1.7 1l-2.4-1-2 3.4L6.6 11a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7.4 7.4 0 0 0 1.7 1l.3 2.5h4l.3-2.5a7.4 7.4 0 0 0 1.7-1l2.4 1 2-3.4-2-1.6ZM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z" transform="translate(-1 0)"/></svg>
-        </button>
-      </div>
-      <div class="extras" id="extras" aria-live="polite"></div>
-      <div class="tools">
-        <label class="sr-only" for="date-select">날짜 선택</label>
-        <select id="date-select" class="date-select"></select>
-        <label class="sr-only" for="search">검색</label>
-        <input id="search" class="search" type="search" placeholder="오늘 브리핑에서 검색" autocomplete="off" />
-        <button type="button" class="icon-btn search-btn" id="search-btn" aria-label="검색 열기" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <div class="search-row" id="search-row">
+          <label class="sr-only" for="search">검색</label>
+          <input id="search" class="search" type="search" placeholder="오늘 브리핑에서 검색" autocomplete="off" />
+        </div>
+        <div class="top-btns">
+          <button type="button" class="icon-btn search-btn" id="search-btn" aria-label="검색 열기" aria-expanded="false" aria-controls="search-row"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg></button>
+          <button type="button" class="icon-btn" id="settings-btn" aria-label="보기 설정" title="보기 설정" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M4 7h9m5 0h2M4 17h2m5 0h9" /><circle cx="15.5" cy="7" r="2.4" /><circle cx="8.5" cy="17" r="2.4" /></svg></button>
+        </div>
+        <div class="extras" id="extras" aria-live="polite"></div>
       </div>
     </header>
     <nav class="tabs" role="tablist" aria-label="지역" id="tabs"></nav>
@@ -70,7 +68,18 @@
 
     <dialog id="settings" aria-labelledby="settings-title">
       <form method="dialog" class="settings">
-        <h2 id="settings-title">설정</h2>
+        <h2 id="settings-title">보기 설정</h2>
+        <div class="switch-row">
+          <span><strong>화면 언어</strong><small>기사 제목·요약까지 영어로 바뀝니다.</small></span>
+          <span class="lang-slot" data-i18n-slot></span>
+        </div>
+        <fieldset>
+          <legend>기사 카드</legend>
+          <div class="seg" id="opt-card">
+            <label><input type="radio" name="cardmode" value="compact" />간단히</label>
+            <label><input type="radio" name="cardmode" value="full" />자세히</label>
+          </div>
+        </fieldset>
         <label class="switch-row">
           <span>
             <strong>정치 뉴스 보기</strong>

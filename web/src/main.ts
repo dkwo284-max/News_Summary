@@ -1,18 +1,22 @@
 import "./style.css";
+import "./app.css";
 import { immNumbersCard, incidentPinsCard, laneOf, LANES, scheduleCard, visaChips, visaTags, weeklyCard } from "./diverse";
 import { applySettings, loadSettings, saveSettings, type Settings } from "./settings";
+import { EN, fmtDay, icon, nzToday, safeUrl } from "./ui";
 import { fetchLive, loadLive, type LiveData } from "./live";
-import { uvPill, uvTitle } from "./home-extra";
+import { isWarning, uvPill, uvTitle } from "./home-extra";
 import { headerPill, importFromHash, renderEditor, visaCard } from "./visa";
 import { gpSection, loadGP } from "./gpmap";
-import { loadIncidents, safetyAlert, safetySection, placeLabel, vaguePlace } from "./crimemap";
+import { articleCard } from "./card";
+import { loadIncidents, safetyAlert, safetySection } from "./crimemap";
 import { loadTension, worldView } from "./tension";
 import { loadGuides, loadPrepNews, prepGuidesCard } from "./prep";
 import { loadTrends, trendView } from "./trend";
 import { findHits, importWatchFromHash, loadAreas, loadWatch, mentions, neighbourhoodView, renderWatchEditor, type Hit } from "./areas";
-import { isSavedNow, toggleSavedByCode } from "./saved";
-import { EDU_OTHER, EDU_TOPICS, buildSeen, eduTopic, followUpdates, isFollowed, isOld, loadFollows, loadNewOnly, saveNewOnly, toggleFollow, unfollow, type SeenIndex, englishPanel, englishUrl, setEnglishUrl } from "./news-tools";
+import { EDU_OTHER, EDU_TOPICS, buildSeen, eduTopic, followUpdates, isOld, loadFollows, loadNewOnly, saveNewOnly, unfollow, type SeenIndex, englishUrl, setEnglishUrl } from "./news-tools";
 import { homeView, statusPanel } from "./home";
+import { decisionCard, ruleTimeline, type RuleDate } from "./immtime";
+import { alertPoints, noteVisit } from "./today";
 import { trackerCard } from "./tracker";
 import { compareCard } from "./hood-compare";
 import type { PolicyData, PolicyNews } from "./policy";
@@ -23,18 +27,19 @@ interface TabDef {
   id: string;
   icon: string;
   label: string;
+  en: string;   // 영어 화면의 짧은 이름 (아래 탭 줄은 한 칸이 45px 안팎)
   sections: SectionKey[];
 }
 
 const TABS: TabDef[] = [
-  { id: "home", icon: "🏠", label: "홈", sections: [] },
-  { id: "akl", icon: "🏙️", label: "오클랜드", sections: ["akl_safety", "akl_local", "akl_life", "akl_property", "akl_health", "akl_education", "nz_auckland"] },
-  { id: "nz", icon: "🇳🇿", label: "뉴질랜드", sections: ["nz_society", "nz_education", "nz_economy", "nz_politics", "nz_national"] },
-  { id: "leisure", icon: "🏌️", label: "레저", sections: [] },
-  { id: "imm", icon: "🛂", label: "이민", sections: ["nz_immigration"] },
-  { id: "world", icon: "🌐", label: "세계", sections: ["kr_world", "kr_tech"] },
-  { id: "kr", icon: "🇰🇷", label: "한국", sections: ["kr_society", "kr_economy", "kr_realestate", "kr_entertainment", "kr_politics"] },
-  { id: "trend", icon: "🔥", label: "트렌드", sections: [] },
+  { id: "home", icon: "🏠", label: "홈", en: "Home", sections: [] },
+  { id: "akl", icon: "🏙️", label: "오클랜드", en: "Auckland", sections: ["akl_safety", "akl_local", "akl_life", "akl_property", "akl_health", "akl_education", "nz_auckland"] },
+  { id: "nz", icon: "🇳🇿", label: "뉴질랜드", en: "NZ", sections: ["nz_society", "nz_education", "nz_economy", "nz_politics", "nz_national"] },
+  { id: "leisure", icon: "🏌️", label: "레저", en: "Leisure", sections: [] },
+  { id: "imm", icon: "🛂", label: "이민", en: "Visas", sections: ["nz_immigration"] },
+  { id: "world", icon: "🌐", label: "세계", en: "World", sections: ["kr_world", "kr_tech"] },
+  { id: "kr", icon: "🇰🇷", label: "한국", en: "Korea", sections: ["kr_society", "kr_economy", "kr_realestate", "kr_entertainment", "kr_politics"] },
+  { id: "trend", icon: "🔥", label: "트렌드", en: "Trends", sections: [] },
 ];
 const KR_CHIPS: { key: SectionKey | "all" | "krstocks"; label: string }[] = [
   { key: "all", label: "전체" },
@@ -49,7 +54,8 @@ const KR_CHIPS: { key: SectionKey | "all" | "krstocks"; label: string }[] = [
 // ── 상태 ──────────────────────────────────────────────────
 const settings: Settings = loadSettings();
 let brief: Brief | null = null;
-type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy" | "stocks" | "krstocks";
+type ChipKey = SectionKey | "all" | "hood" | "leisure" | "car" | "tension" | "housing" | "buy" | "stocks" | "krstocks" | ImmKey;
+type ImmKey = "news" | "mine" | "times" | "paths" | "rules" | "stats";
 type Chip = { key: ChipKey; label: string };
 const NZ_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
@@ -72,8 +78,17 @@ const AKL_CHIPS: Chip[] = [
   { key: "car", label: "🚗 자동차" },
   { key: "akl_education", label: "교육" },
 ];
+// 이민 탭: 21화면 길이로 이어지던 것을 여섯 칸으로 나눔
+const IMM_CHIPS: Chip[] = [
+  { key: "news", label: EN ? "News" : "소식" },
+  { key: "mine", label: "내 일정" },
+  { key: "times", label: "처리 기간" },
+  { key: "paths", label: "영주권 경로" },
+  { key: "rules", label: "규정 변경" },
+  { key: "stats", label: "통계·정당" },
+];
 // 탭별로 선택한 카테고리 칩
-const chipState: Record<string, ChipKey> = { kr: "all", nz: "all", akl: "all", world: "all" };
+const chipState: Record<string, ChipKey> = { kr: "all", nz: "all", akl: "all", world: "all", imm: "news" };
 const WORLD_CHIPS: Chip[] = [
   { key: "all", label: "전체" },
   { key: "kr_world", label: "국제" },
@@ -101,11 +116,10 @@ let cardMode: "compact" | "full" = (() => { try { return localStorage.getItem(CA
 let searchPast = false; // 검색에 지난 30일 브리핑 포함
 let pastCache: Brief[] | null = null;
 let seenIdx: SeenIndex | null = null; // 지금 보는 브리핑 이전 3일치 기사 (새 소식 판단용)
+let since: string | null = null; // 지난번에 본 브리핑 날짜 (처음 쓰는 기기면 null)
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const main = $<HTMLElement>("main");
-
-const IMPACT_LABEL = { high: "높음", medium: "보통", low: "낮음", none: "없음" } as const;
 
 // ── 유틸 ──────────────────────────────────────────────────
 function h<K extends keyof HTMLElementTagNameMap>(
@@ -122,16 +136,17 @@ function h<K extends keyof HTMLElementTagNameMap>(
   return el;
 }
 
-const safeUrl = (u: string) => (/^https?:\/\//i.test(u) ? u : "#");
-
-// 생성 시각은 브리핑 기준 타임존(예: Asia/Seoul)으로 표시
+// 생성 시각은 브리핑 기준 타임존(뉴질랜드)으로. 기기 시간대가 다르면 어느 시각인지 함께 적는다
 function fmtTime(iso: string, timeZone?: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return iso;
+  const o = { hour: "numeric", minute: "2-digit" } as const;
+  const here = d.toLocaleTimeString("ko-KR", o);
   try {
-    return d.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit", timeZone, timeZoneName: "short" });
+    const t = d.toLocaleTimeString("ko-KR", { ...o, timeZone });
+    return t === here ? t : `뉴질랜드 ${t}`;
   } catch {
-    return d.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit" });
+    return here;
   }
 }
 
@@ -140,16 +155,7 @@ function fmtDateLabel(date: string): string {
   return d.toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric", weekday: "short" });
 }
 
-function relTime(iso?: string | null): string {
-  if (!iso) return "";
-  const diff = (Date.now() - new Date(iso).getTime()) / 60000;
-  if (!Number.isFinite(diff) || diff < 0) return "";
-  if (diff < 60) return `${Math.max(1, Math.round(diff))}분 전`;
-  if (diff < 60 * 36) return `${Math.round(diff / 60)}시간 전`;
-  return `${Math.round(diff / 1440)}일 전`;
-}
-
-function visibleSections(tab: TabDef): SectionKey[] {
+function visibleSections(tab: Pick<TabDef, "sections">): SectionKey[] {
   return tab.sections.filter((k) => k !== "kr_politics" || settings.showPolitics);
 }
 
@@ -177,6 +183,7 @@ async function loadBrief(date?: string): Promise<void> {
     brief = null;
   }
   main.removeAttribute("aria-busy");
+  if (brief && viewingLatest) since = noteVisit(brief.date);   // '지난 방문 이후' 목록의 기준 날짜
   seenIdx = null;
   renderAll();
   autoRefreshLive();
@@ -185,12 +192,23 @@ async function loadBrief(date?: string): Promise<void> {
   if (cur) void recentBriefs().then((r) => {
     if (brief !== cur) return;
     seenIdx = buildSeen(cur, r);
+    renderHeader(); // 탭 이름 옆 '새 소식 N'
     renderTabs(); // 이민 탭 숫자(새 소식 수)
     if (!query) renderMain();
   }).catch(() => undefined);
 }
 
 // ── 렌더링 ────────────────────────────────────────────────
+const tabName = (t: TabDef): HTMLElement => h("span", EN ? { "data-noi18n": "" } : {}, EN ? t.en : t.label);
+/** 이 탭의 '새 소식' 수 (지난 3일 브리핑·반복 보도·지난 소식 제외). 지난 브리핑을 받기 전에는 모름(null) */
+function freshCount(tab: TabDef): number | null {
+  if (!brief || !seenIdx || !tab.sections.length) return null;
+  const ids = new Set<string>();
+  return visibleSections(tab).flatMap((k) => (brief!.sections[k]?.items ?? []).filter((it) => !eduHidden(it, k)))
+    .filter((it) => (ids.has(it.id) ? false : (ids.add(it.id), true))).filter((it) => !isOld(it, seenIdx)).length;
+}
+
+/** 머리 부분: 홈은 날짜가 제목이고 날씨·환율 한 줄이 붙는다. 다른 탭은 탭 이름이 제목. 제목을 누르면 날짜를 고른다(투명한 select) */
 function renderHeader(): void {
   const when = $<HTMLParagraphElement>("when");
   const extras = $<HTMLDivElement>("extras");
@@ -199,7 +217,21 @@ function renderHeader(): void {
     when.textContent = "브리핑을 불러오지 못했습니다";
     return;
   }
-  when.textContent = `${fmtDateLabel(brief.date)} · ${fmtTime(brief.generated_at, brief.timezone)} 생성`;
+  const tab = TABS.find((t) => t.id === settings.tab) ?? TABS[0], home = tab.id === "home";
+  const caret = h("span", { class: "top-caret", "aria-hidden": "true" }, icon("down"));
+  $("brand").replaceChildren(...(home ? [fmtDay(brief.date), caret] : [tabName(tab)]));
+  const parts: (Node | string)[] = home ? [h("span", {}, `${fmtTime(brief.generated_at, brief.timezone)} 생성`)] : [h("span", {}, fmtDay(brief.date)), caret];
+  if (!viewingLatest) {
+    const back = h("button", { type: "button", class: "when-back" }, "오늘 브리핑으로 ›");
+    back.addEventListener("click", () => { const sel = $<HTMLSelectElement>("date-select"); if (sel.options.length) sel.selectedIndex = 0; void loadBrief(); });
+    parts.push(" · ", h("span", { class: "when-old" }, "지난 브리핑"), " ", back);
+  } else if (home && brief.date < nzToday()) parts.push(" · ", h("span", {}, "오늘 브리핑은 준비 중"));
+  else if (!home) {
+    const n = freshCount(tab);
+    if (n) parts.push(" · ", h("span", {}, `새 소식 ${n}`));
+  }
+  when.replaceChildren(...parts);
+  if (!home) return;
   // 최신 브리핑을 볼 때는 새로고침한 실시간 값이 있으면 그것을, 아니면 브리핑 생성 시점 값을 보여준다
   const useLive = viewingLatest && live != null;
   const fx = useLive && live!.fx != null ? live!.fx : brief.extras?.nzd_krw;
@@ -213,7 +245,7 @@ function renderHeader(): void {
   const lw = useLive ? live!.weather : null;
   const w = brief.extras?.auckland_weather;
   // 오클랜드 기상 특보가 있으면 날씨 칸 아이콘을 ⚠️ 로 (다른 지역 특보는 홈 날씨 카드에만)
-  const aklAlerts = (brief.extras?.weather_alerts ?? []).filter((x) => x.auckland);
+  const aklAlerts = (brief.extras?.weather_alerts ?? []).filter((x) => x.auckland && isWarning(x));
   const wxIcon = aklAlerts.length ? "⚠️ " : "🌤 ";
   const wxWarn = aklAlerts.length ? ` · 기상 특보: ${aklAlerts.map((x) => x.title_ko).join(" / ")}` : "";
   const wxCls = `pill wxp${aklAlerts.length ? " wx-warn" : ""}`;
@@ -269,28 +301,19 @@ function renderTabs(): void {
   nav.replaceChildren(
     ...TABS.map((t) => {
       const selected = settings.tab === t.id;
+      const ic = h("span", { class: "tab-icon", "aria-hidden": "true" }, t.icon);
+      const label = h("span", { class: "tab-label", ...(EN ? { "data-noi18n": "" } : {}) }, EN ? t.en : t.label);
       const btn = h("button", {
-        class: "tab",
-        role: "tab",
-        id: `tab-${t.id}`,
+        class: "tab", role: "tab", id: `tab-${t.id}`,
         title: t.id === "imm" ? "이민 레이더" : t.label,
-        "aria-selected": String(selected),
-        "aria-controls": "main",
-        tabindex: selected ? "0" : "-1",
-      }, h("span", { class: "tab-icon", "aria-hidden": "true" }, t.icon));
-      const label = h("span", { class: "tab-label" }, t.label);
-      if (t.id === "imm" && brief) {
-        // 탭 숫자 = 이 탭의 '새 소식' 수 (탭 안 '오늘 한눈에'와 같은 기준: 지난 3일 브리핑·반복 보도·지난 소식 제외).
-        // 지난 브리핑을 받기 전에는 표시하지 않고, 받은 뒤 다시 그린다.
-        if (seenIdx) {
-          const ids = new Set<string>();
-          const n = t.sections.flatMap((k) => (brief!.sections[k]?.items ?? []).filter((it) => !eduHidden(it, k)))
-            .filter((it) => (ids.has(it.id) ? false : (ids.add(it.id), true)))
-            .filter((it) => !isOld(it, seenIdx)).length;
-          if (n) label.append(h("span", { class: "badge", title: `새 소식 ${n}건`, "aria-label": `새 소식 ${n}건` }, String(n)));
-        }
+        "aria-selected": String(selected), "aria-controls": "main", tabindex: selected ? "0" : "-1",
+      }, ic, label);
+      // 이민 탭의 빨간 숫자 = 새 소식 수 (지난 브리핑을 받기 전에는 표시하지 않고, 받은 뒤 다시 그린다)
+      const n = t.id === "imm" ? freshCount(t) : null;
+      if (n) {
+        ic.append(h("b", { class: "tab-badge" }, String(n)));
+        btn.append(h("span", { class: "sr-only" }, `새 소식 ${n}건`));
       }
-      btn.append(label);
       btn.addEventListener("click", () => selectTab(t.id));
       btn.addEventListener("keydown", (e) => {
         const i = TABS.findIndex((x) => x.id === t.id);
@@ -306,106 +329,23 @@ function renderTabs(): void {
 }
 
 function selectTab(id: string): void {
+  closeSearch();   // 검색 중에 탭을 누르면 검색을 닫고 그 탭으로
   settings.tab = id;
   saveSettings(settings);
+  renderHeader();
   renderTabs();
   renderMain();
   window.scrollTo({ top: 0 });
 }
 
-function card(item: Item, region: "kr" | "nz", sectionLabel?: string): HTMLElement {
-  const title = h("h3", { class: "card-title" }, item.title_ko);
-  const meta = h("div", { class: "card-meta" });
-  if (sectionLabel) meta.append(h("span", { class: "sec-label" }, sectionLabel));
-  if (region === "nz" && item.tone === "positive") meta.append(h("span", { class: "good", title: "개장·개통·성과·지원 확대처럼 반가운 소식" }, "🌱 좋은 소식"));
-  if (item.importance >= 8) meta.append(h("span", { class: "hot", title: `중요도 ${item.importance}/10` }, `중요 ${item.importance}`));
-  if (item.sources.length >= 2) meta.append(h("span", { class: "press", title: item.sources.map((s) => s.name).join(", ") }, `📰 ${item.sources.length}곳 보도`));
-  const near = mentions(item, [...watch.suburbs, ...watch.schools]);
-  if (near.length) meta.append(h("span", { class: "near" }, `📍 ${near.join(", ")}`));
-  // 치안 기사: 사건이 난 지역을 한눈에 (주택 침입·강도는 특히 지역이 중요)
-  if (item.incident && (item.incident.suburb || item.incident.location || item.incident.precision)) {
-    // 구체적인 장소가 없는 기사는 "Auckland Central" 처럼 추측한 동네를 보여 주지 않는다
-    const vague = vaguePlace(item.incident.location);
-    if (item.incident.precision) meta.append(h("span", { class: `place${item.incident.precision === "exact" ? "" : " muted"}`, title: item.incident.location || "기사 원문에 구체적인 장소가 없어요" }, `📍 ${placeLabel(item.incident)}`));
-    else if (!vague) meta.append(h("span", { class: "place", title: item.incident.location }, `📍 ${item.incident.suburb || item.incident.location}`));
-    else if (!/^(auckland( central)?)?$/i.test(item.incident.suburb)) meta.append(h("span", { class: "place", title: item.incident.location }, `📍 ${item.incident.suburb}`));
-    else meta.append(h("span", { class: "place muted", title: "기사에 구체적인 장소가 없어요" }, "📍 위치 미공개"));
-  }
-  if (item.carried_from) meta.append(h("span", { class: "carried", title: "오늘은 새 소식이 없어 최근 소식을 보여줍니다" }, `지난 소식 · ${fmtDateShort(item.carried_from)}`));
-  if (item.id && (brief?.sections.akl_education?.items.some((x) => x.id === item.id) || brief?.sections.nz_education?.items.some((x) => x.id === item.id))) {
-    const tp = eduTopic(item);
-    meta.append(h("span", { class: "edu-badge", style: `--c:${tp.color}` }, `${tp.icon} ${tp.label}`));
-  }
-  const rt = relTime(item.published_at);
-  if (rt) meta.append(h("span", {}, rt));
-
-  const summary = h("ul", { class: "summary" }, ...item.summary_ko.map((s) => h("li", {}, s)));
-  const compact = cardMode === "compact";
-  const art = h("article", { class: `card${item.impact && item.impact.level !== "none" ? ` imp-${item.impact.level}` : ""}${item.importance >= 9 ? " hero" : ""}${compact ? " compact" : ""}` }, meta, title, summary);
-  if (item.impact && item.impact.level !== "none") meta.append(h("span", { class: `impact-badge ${item.impact.level}` }, `영향 ${IMPACT_LABEL[item.impact.level]}`));
-
-  const imp = item.impact;
-  if (imp && imp.level !== "none") {
-    // 내게 미치는 영향: 영향도·이유·할 일·지켜볼 것 (이유가 없으면 이민자 관점 문장)
-    const box = h("div", { class: `why impact-${imp.level}` },
-      h("span", { class: "why-label" }, "내게 미치는 영향 ", h("span", { class: `impact-badge ${imp.level}` }, IMPACT_LABEL[imp.level])),
-      h("p", {}, imp.reason || item.why_it_matters || ""));
-    if (imp.actions.length) box.append(h("ul", { class: "impact-actions", "aria-label": "할 일" }, ...imp.actions.map((x) => h("li", {}, x))));
-    if (imp.watch) box.append(h("p", { class: "impact-watch" }, h("strong", {}, "지켜볼 것 "), imp.watch));
-    art.append(box);
-  } else if (imp) {
-    art.append(h("p", { class: "impact-none" }, `내 상황 영향 거의 없음${imp.reason ? ` · ${imp.reason}` : ""}`));
-  } else if (region === "nz" && item.why_it_matters) {
-    art.append(h("div", { class: "why" }, h("span", { class: "why-label" }, "이민자 관점"), h("p", {}, item.why_it_matters)));
-  }
-  if (item.timeline?.length) {
-    // 이 이슈의 흐름: 지난 브리핑의 같은 이슈 보도 (오래된 순) + 이번에 달라진 점
-    const list = h("ol", { class: "timeline" },
-      ...item.timeline.map((t) => h("li", {}, h("span", { class: "tl-date" }, fmtDateShort(t.date)),
-        /^https?:/.test(t.url) ? h("a", { href: safeUrl(t.url), target: "_blank", rel: "noopener noreferrer" }, t.title_ko) : t.title_ko)),
-      h("li", { class: "tl-now" }, h("span", { class: "tl-date" }, "오늘"), item.title_ko));
-    art.append(h("details", { class: "thread" },
-      h("summary", {}, `🧵 이 이슈의 흐름 ${item.timeline.length + 1}건`, item.changed ? h("span", { class: "tl-changed" }, `달라진 점: ${item.changed}`) : null),
-      list));
-  }
-  if (item.original_title && item.original_title !== item.title_ko) {
-    art.append(h("p", { class: "orig", lang: region === "nz" ? "en" : "ko" }, item.original_title));
-    if (region === "nz" && /[A-Za-z]{3,}/.test(item.original_title)) art.append(englishPanel(item.original_title, item.title_ko));
-  }
-  // 고른 이유: AI 가 매긴 4축(관련·범위·새로움·쓸모) 중 강한 축 — 왜 이 기사가 실렸는지
-  if (item.pick) art.append(h("p", { class: "pick" }, h("span", { class: "pick-label" }, "고른 이유"), item.pick));
-  const foot = h("div", { class: "card-foot" });
-  if (item.tags.length) foot.append(h("ul", { class: "tags", "aria-label": "태그" }, ...item.tags.map((t) => h("li", {}, `#${t}`))));
-  const fol = h("button", { type: "button", class: "follow-btn", "aria-pressed": String(isFollowed(item)) }, isFollowed(item) ? "📌 팔로우 중" : "📌 팔로우");
-  fol.addEventListener("click", () => {
-    const on = toggleFollow(item, brief?.date ?? "");
-    fol.setAttribute("aria-pressed", String(on));
-    fol.textContent = on ? "📌 팔로우 중" : "📌 팔로우";
-  });
-  const sv = h("button", { type: "button", class: "follow-btn", "aria-pressed": String(isSavedNow(item.id)) }, isSavedNow(item.id) ? "🔖 저장됨" : "🔖 저장");
-  sv.addEventListener("click", async () => {   // 숫자 4자리 코드를 받아 그 사람 목록에 저장/삭제
-    const on = await toggleSavedByCode(item, brief?.date ?? "", sectionLabel ?? "");
-    if (on == null) return;
-    sv.setAttribute("aria-pressed", String(on));
-    sv.textContent = on ? "🔖 저장됨" : "🔖 저장";
-  });
-  foot.append(
-    h("div", { class: "sources" }, ...item.sources.map((s) =>
-      h("a", { href: safeUrl(s.url), target: "_blank", rel: "noopener noreferrer" }, `${s.name} ↗`),
-    ), fol, sv),
-  );
-  art.append(foot);
-  if (compact) {
-    const more = h("button", { type: "button", class: "card-more", "aria-expanded": "false" }, "자세히 ▾");
-    more.addEventListener("click", () => {
-      const open = art.classList.toggle("compact");
-      more.setAttribute("aria-expanded", String(!open));
-      more.textContent = open ? "자세히 ▾" : "접기 ▴";
-    });
-    art.append(more);
-  }
-  return art;
+/** 오늘의 이민 알림에 오른 기사인가 (같은 기사를 위에 따로 또 보여 주지 않고 카드에 표시만) */
+const isAlert = (it: Item): boolean => !!brief?.meta?.alerts?.some((a) => it.sources.some((s) => s.url && s.url === a.url));
+function card(item: Item, region: "kr" | "nz", label?: string): HTMLElement {
+  const edu = !!item.id && (["akl_education", "nz_education"] as const).some((k) => brief?.sections[k]?.items.some((x) => x.id === item.id));
+  return articleCard(h, item, { region, label, edu, date: brief?.date ?? "", alert: isAlert(item), near: mentions(item, [...watch.suburbs, ...watch.schools]), open: cardMode === "full" });
 }
+/** 기사 카드 묶음: 휴대폰은 한 줄, 넓은 화면은 두 단 */
+const cards = (items: Item[], region: "kr" | "nz"): HTMLElement => h("div", { class: "cards" }, ...items.map((it) => card(it, region)));
 
 function sectionBlock(key: SectionKey, showHeading: boolean): HTMLElement | null {
   if (!brief) return null;
@@ -423,9 +363,9 @@ function sectionBlock(key: SectionKey, showHeading: boolean): HTMLElement | null
   const shown = newOnly ? base.filter((it) => !isOld(it, seenIdx)) : base;
   const hidden = base.length - shown.length;
   if (newOnly && sec.items.length && !shown.length) wrap.append(h("p", { class: "empty" }, `오늘 처음 나온 소식이 없어요 (지난 소식 ${hidden}건 숨김).`));
-  // 이민 레이더는 최신 기사가 맨 위(발행 시각 내림차순, 시각이 없는 기사는 뒤로 — 같으면 선별 순서 유지)
+  // 이민 레이더는 오늘의 알림에 오른 기사, 그다음 최신 기사 순(발행 시각 내림차순, 시각이 없는 기사는 뒤로 — 같으면 선별 순서 유지)
   const items = key === "nz_immigration"
-    ? [...shown].sort((x, y) => (y.published_at ? Date.parse(y.published_at) : -Infinity) - (x.published_at ? Date.parse(x.published_at) : -Infinity))
+    ? [...shown].sort((x, y) => +isAlert(y) - +isAlert(x) || (y.published_at ? Date.parse(y.published_at) : -Infinity) - (x.published_at ? Date.parse(x.published_at) : -Infinity))
     : shown;
   if (key === "nz_immigration" && items.length) {
     const chips = visaChips(h, items, visaFilter, (k) => { visaFilter = k; renderMain(); });
@@ -436,9 +376,9 @@ function sectionBlock(key: SectionKey, showHeading: boolean): HTMLElement | null
       const li = fit.filter((it) => laneOf(it) === ln.key);
       if (!li.length) continue;
       wrap.append(h("h3", { class: "lane-title" }, ln.label, h("small", { class: "muted" }, ` ${li.length}건 · ${ln.note}`)));
-      for (const item of li) wrap.append(card(item, region));
+      wrap.append(cards(li, region));
     }
-  } else for (const item of items) wrap.append(card(item, region));
+  } else if (items.length) wrap.append(cards(items, region));
   if (newOnly && hidden && shown.length) wrap.append(h("p", { class: "muted hidden-note" }, `지난 브리핑에 나온 소식 ${hidden}건은 숨겼어요.`));
   return wrap;
 }
@@ -453,20 +393,33 @@ function renderChips(tabId: string): HTMLElement | null {
   } else if (tabId === "world") {
     if (!brief?.sections.kr_world) return null; // 예전 브리핑(세계 뉴스 섹션 없음 → 안보만)
     chips = WORLD_CHIPS;
+  } else if (tabId === "imm") {
+    chips = IMM_CHIPS;
   } else {
     // 예전 브리핑(뉴질랜드 단일 섹션)에는 칩을 보여주지 않음
     if (!brief?.sections.nz_society) return null;
     chips = NZ_CHIPS;
   }
-  if (!chips.some((c) => c.key === chipState[tabId])) chipState[tabId] = "all";
-  return h("div", { class: "chips", role: "group", "aria-label": "카테고리" }, ...chips.map((c) => {
-    const b = h("button", { class: "chip", "aria-pressed": String(chipState[tabId] === c.key) }, c.label);
-    b.addEventListener("click", () => {
-      chipState[tabId] = c.key;
-      renderMain();
-    });
+  if (!chips.some((c) => c.key === chipState[tabId])) chipState[tabId] = chips[0].key;
+  const count = tabId === "imm" ? new Set(visibleSections(TABS.find((t) => t.id === "imm")!).flatMap((k) => (brief?.sections[k]?.items ?? []).map((it) => it.id))).size : 0;
+  const row = h("div", { class: "chips tabchips", role: "group", "aria-label": "카테고리" }, ...chips.map((c) => {
+    const b = h("button", { type: "button", class: "chip", "aria-pressed": String(chipState[tabId] === c.key) }, h("span", {}, c.label), c.key === "news" && count ? ` ${count}` : null);
+    b.addEventListener("click", () => pickChip(tabId, c.key));
     return b;
   }));
+  // 다시 그려도 고른 칩이 보이게 (칩 줄은 옆으로 밀리는 줄)
+  requestAnimationFrame(() => {
+    const on = row.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (on) row.scrollLeft = Math.max(0, on.offsetLeft - 48);
+  });
+  return row;
+}
+/** 칩을 누르면 그 칸의 맨 위부터 (칩 줄은 화면 위에 붙어 있어 아래쪽을 읽다가도 바로 바꿀 수 있다) */
+function pickChip(tabId: string, key: ChipKey): void {
+  chipState[tabId] = key;
+  renderMain();
+  const y = main.offsetTop - (getComputedStyle($("tabs")).position === "sticky" ? $("tabs").offsetHeight : 0);
+  if (window.scrollY > y) window.scrollTo({ top: y });
 }
 
 function renderSearch(): void {
@@ -486,13 +439,13 @@ function renderSearch(): void {
   const pastBtn = h("button", { type: "button", class: "chip", "aria-pressed": String(searchPast) }, "🗂 지난 30일까지 검색");
   pastBtn.addEventListener("click", () => { searchPast = !searchPast; renderMain(); });
   main.append(h("div", { class: "chips" }, pastBtn), h("p", { class: "result-count", role: "status" }, `‘${query}’ 오늘 브리핑 검색 결과 ${hits.length}건`));
-  for (const { item, key } of hits) {
+  main.append(h("div", { class: "cards" }, ...hits.map(({ item, key }) => {
     // 검색 결과에서는 '사회'처럼 같은 이름이 두 나라에 있으므로 나라를 붙여 표시
-    const label = brief.sections[key].label;
+    const label = brief!.sections[key].label;
     const tagged = (key === "kr_world" || key === "kr_tech") ? `세계 ${label}` : key.startsWith("kr_") ? `한국 ${label}` : key.startsWith("akl_") ? `오클랜드 ${label}`
       : ["nz_auckland", "nz_immigration"].includes(key) ? label : `뉴질랜드 ${label}`;
-    main.append(card(item, key.startsWith("kr_") ? "kr" : "nz", tagged));
-  }
+    return card(item, key.startsWith("kr_") ? "kr" : "nz", tagged);
+  })));
   if (searchPast) {
     const slot = h("section", { class: "past-hits" }, h("p", { class: "muted" }, "지난 브리핑을 불러오는 중…"));
     main.append(slot);
@@ -542,7 +495,7 @@ function degradedBanner(): HTMLElement | null {
   return h("section", { class: "degraded", role: "status" }, h("strong", {}, "⚠️ AI 요약 일부 실패 "), msg);
 }
 
-// 오늘 한눈에: 지금 탭의 새 소식·영향 높음·팔로우 업데이트 수 + '새 소식만' 토글
+// 목록 위 한 줄: 지금 칸의 새 소식·지난 소식·영향 높음 수 + '새 소식만' 토글
 function overview(keys: SectionKey[]): HTMLElement | null {
   if (!brief) return null;
   const ids = new Set<string>();
@@ -550,24 +503,14 @@ function overview(keys: SectionKey[]): HTMLElement | null {
   if (!items.length) return null;
   const fresh = items.filter((it) => !isOld(it, seenIdx)).length;
   const high = items.filter((it) => it.impact?.level === "high").length;
-  const fu = followUpdates(brief).reduce((n, f) => n + f.items.length, 0);
-  const tile = (n: number | string, label: string, cls = "") => h("div", { class: `ov-tile ${cls}` }, h("span", { class: "ov-n" }, String(n)), h("span", { class: "ov-l" }, label));
-  const tog = h("button", { type: "button", class: "chip ov-toggle", "aria-pressed": String(newOnly) }, newOnly ? "🆕 새 소식만 보는 중" : "🆕 새 소식만 보기");
+  const tog = h("button", { type: "button", class: "chip ov-toggle", "aria-pressed": String(newOnly) }, "🆕 새 소식만");
   tog.addEventListener("click", () => {
     newOnly = !newOnly;
     saveNewOnly(newOnly);
     renderMain();
   });
-  // 새 소식 비율 막대 (새 소식 / 전체)
-  const bar = h("div", { class: "ov-bar", role: "img", "aria-label": `전체 ${items.length}건 중 새 소식 ${fresh}건` },
-    h("i", { style: `width:${Math.round((fresh / items.length) * 100)}%` }));
-  return h("section", { class: "overview", "aria-label": "오늘 한눈에" },
-    h("div", { class: "ov-tiles" },
-      tile(fresh, seenIdx ? "새 소식" : "새 소식(확인 중)", "ov-new"),
-      tile(items.length - fresh, "지난·반복"),
-      tile(high, "영향 높음", high ? "ov-high" : ""),
-      fu ? tile(fu, "팔로우 업데이트", "ov-follow") : null),
-    bar, tog);
+  return h("section", { class: "ovl", "aria-label": "오늘 한눈에" },
+    h("p", {}, seenIdx ? h("b", {}, `새 소식 ${fresh}`) : h("span", {}, "새 소식 확인 중"), items.length - fresh ? h("span", {}, `지난 소식 ${items.length - fresh}`) : null, high ? h("b", { class: "hi" }, `영향 높음 ${high}`) : null), tog);
 }
 
 // 팔로우한 이슈: 오늘 브리핑에 나온 관련 기사
@@ -620,8 +563,21 @@ function eduTopicBar(keys: SectionKey[]): HTMLElement | null {
   return h("section", { class: "edu-bar" }, dist, chips, hb);
 }
 
+/** 직접 만든 화면(지도·표·그래프)이 들어가는 칩 — 기사 목록이 아니라서 넓은 화면에서도 한 단으로 */
+const CUSTOM = new Set<ChipKey>(["hood", "leisure", "car", "tension", "housing", "buy", "stocks", "krstocks"]);
+
+/** 따로 받는 자료로 만드는 카드의 자리. 그사이 다른 화면으로 옮겼으면 버린다 */
+function lazy(load: () => Promise<(Node | null)[]>): HTMLElement {
+  const slot = h("div", { class: "slot" }, h("p", { class: "muted" }, "불러오는 중…"));
+  void load().then((els) => { if (slot.isConnected) slot.replaceChildren(...els.filter((x): x is Node => !!x)); })
+    .catch(() => { if (slot.isConnected) slot.replaceChildren(h("p", { class: "muted" }, "자료를 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.")); });
+  return slot;
+}
+
 function renderMain(): void {
   main.replaceChildren();
+  const wide = !!query || settings.tab === "home" || settings.tab === "imm" || (["akl", "nz", "world", "kr"].includes(settings.tab) && !CUSTOM.has(chipState[settings.tab]));
+  main.classList.toggle("wide", wide);   // 넓은 화면에서 두 단으로 펼칠 화면인가
   if (!brief) {
     main.append(h("div", { class: "empty-state" },
       h("p", {}, "아직 표시할 브리핑이 없습니다."),
@@ -635,18 +591,14 @@ function renderMain(): void {
   const tab = TABS.find((t) => t.id === settings.tab) ?? TABS[0];
   main.setAttribute("aria-labelledby", `tab-${tab.id}`);
   const banner = degradedBanner();
-  if (banner) main.append(banner);
   if (tab.id === "home") {
-    const al = alertBanner(brief.meta?.alerts ?? []);
-    if (al) main.append(al);
-    main.append(homeView(h, { brief, recent, tabs: TABS, sections: visibleSections, fresh: (it) => !isOld(it, seenIdx), hidden: eduHidden, goTab: selectTab, rerender: renderMain, suburbs: watch.suburbs,
+    if (banner) main.append(banner);
+    main.append(homeView(h, { brief, recent, series, since: viewingLatest ? since : null, latest: viewingLatest, follow: followSection(),
+      tabs: TABS, sections: visibleSections, fresh: (it) => !isOld(it, seenIdx), hidden: eduHidden, goTab: selectTab, rerender: renderMain, suburbs: watch.suburbs,
       liveWx: () => (viewingLatest && live?.weather ? live.weather : null),
       goSafety: () => { chipState.akl = "akl_safety"; selectTab("akl"); },
       goSecurity: () => { chipState.world = "tension"; selectTab("world"); } }));
-    const fs = followSection();
-    if (fs) main.append(fs);
-    if (!recent) { const cur = brief; void recentBriefs().then(() => { if (brief === cur && settings.tab === "home" && !query) renderMain(); }).catch(() => undefined); }
-    return;
+    return;   // 지난 14일치를 받으면 loadBrief 가 한 번 더 그린다
   }
   if (tab.id === "leisure") {
     void renderLeisure();
@@ -671,6 +623,7 @@ function renderMain(): void {
   if (tab.id === "kr" || tab.id === "nz" || tab.id === "akl" || tab.id === "world") {
     const chips = renderChips(tab.id);
     if (chips) main.append(chips);
+    if (banner) main.append(banner);
     const sel = chipState[tab.id];
     if (tab.id === "nz" && sel === "buy") {
       // 집 사기 가이드: 단계별 체크리스트·처음 현금·매년 비용·bright-line (home-buying.json, 손으로 확인해 갱신)
@@ -722,7 +675,7 @@ function renderMain(): void {
         if (slot.isConnected) slot.replaceChildren(d ? m.seoulView(h, d) : h("p", { class: "muted" }, "서울 구별 실거래 시세는 준비 중이에요."));
       });
     }
-    if (sel !== "hood" && sel !== "leisure" && sel !== "car" && sel !== "tension") {
+    if (!CUSTOM.has(sel)) {
       const ov = overview((sel === "all" ? visibleSections(tab) : [sel as SectionKey]).filter((k) => brief!.sections[k]));
       if (ov) main.append(ov);
       const fs = followSection();
@@ -822,79 +775,10 @@ function renderMain(): void {
       main.append(h("h2", { class: "sec-title world-sec-title" }, "🛡 안보"), ...securityBlocks());
     }
   } else {
-    if (tab.id === "imm") {
-      const alerts = alertBanner(brief.meta?.alerts ?? []);
-      if (alerts) main.append(alerts);
-      // 이민 뉴스를 맨 위로: 오늘 한눈에 · 팔로우한 이슈 · 기사 목록 (그 아래에 내 비자·처리 기간·SMC·변경 이력·정책)
-      const ov = overview(visibleSections(tab));
-      if (ov) main.append(ov);
-      const fs = followSection();
-      if (fs) main.append(fs);
-      for (const k of visibleSections(tab)) {
-        const block = sectionBlock(k, false);
-        if (block) main.append(block);
-      }
-      main.append(visaCard(h, openSettings));
-      // 이민 단계 트래커: 최근 2주 브리핑을 받으면 관련 소식까지 채운다
-      const tslot = h("div", {}, trackerCard(h, brief, null, openSettings));
-      main.append(tslot);
-      const cur = brief;
-      void recentBriefs().then((r) => {
-        if (tslot.isConnected && brief === cur) tslot.replaceChildren(trackerCard(h, cur, r.filter((b) => b.date !== cur.date), openSettings));
-      }).catch(() => undefined);
-      const board = processingBoard();
-      if (board) main.append(board);
-      // 🧭 영주권 경로 비교(SMC 6점·그린리스트 1·2단계): 처리 기간 막대·추이·흐름·규정 체크·변경 이력 (AI 없음)
-      const pwslot = h("div", {});
-      main.append(pwslot);
-      const cur4 = brief;
-      void Promise.all([getJSON<import("./pathways").Pathways>("./data/pathways.json"),
-        getJSON<Record<string, { date: string; p50: string; p90: string }[]>>("./data/processing-history.json").catch(() => null), import("./pathways")])
-        .then(([d, hist, m]) => { if (pwslot.isConnected && brief === cur4) pwslot.replaceChildren(m.pathwaysCard(h, d, hist)); }).catch(() => undefined);
-      // 숙련 이민(SMC) 한눈에: INZ 공식 원문 요건·임금 기준·점수표·변경 기록 (매일 아침 확인, AI 없음)
-      const sslot = h("div", {});
-      main.append(sslot);
-      const cur3 = brief;
-      void getJSON<import("./smc").SmcData>("./data/smc.json").then((d) => import("./smc").then((m) => {
-        if (sslot.isConnected && brief === cur3) sslot.replaceChildren(m.smcCard(h, d, cur3.extras?.processing_times as never));
-      })).catch(() => undefined);
-      // INZ 규정 변경 이력: 공식 페이지 숫자·문장을 매일 어제와 비교해 '이전 → 이후'로 누적
-      const islot = h("div", {});
-      main.append(islot);
-      void getJSON<import("./inzlog").InzLog>("./data/inz-changes.json").then((d) => import("./inzlog").then((m) => {
-        if (islot.isConnected && brief === cur3) islot.replaceChildren(m.inzLogCard(h, d));
-      })).catch(() => undefined);
-      // 이번 주 이민 숫자(최근 7일 기사 속 수치 + 처리 기간 변화) · 주간 규정 변화 요약(일요일엔 펼침)
-      const nslot = h("div", {}), wslot = h("div", {});
-      main.append(nslot, wslot);
-      const cur2 = brief;
-      void Promise.all([recentBriefs().catch(() => [] as Brief[]), loadWeekly(), loadPolicy()]).then(([r, w, pol]) => {
-        if (brief !== cur2) return;
-        const wk = w as { processing?: unknown[] } | null;
-        const nc = immNumbersCard(h, [cur2, ...r.filter((b) => b.date !== cur2.date)], (wk?.processing ?? []) as never);
-        if (nc && nslot.isConnected) nslot.replaceWith(nc);
-        const wc = weeklyCard(h, "imm", w as never, pol[1] as never);
-        if (wc && wslot.isConnected) wslot.replaceWith(wc);
-      }).catch(() => undefined);
-      // 이민자·유학생 추이: 연도별 비교 + 매달 최근 12개월 누적 (Stats NZ·ENZ, AI 없음)
-      const mslot = h("div", {});
-      main.append(mslot);
-      void Promise.all([getJSON<import("./migration").MigData>("./data/migration.json"), loadPolicy()]).then(([d, pol]) => import("./migration").then((m) => {
-        if (mslot.isConnected && brief === cur3) mslot.replaceChildren(m.migrationCard(h, d, pol[0]?.timeline));
-      })).catch(() => undefined);
-      // 정당 이민 정책 추적 (큐레이션 JSON + 자동 모은 기사, AI 없음)
-      const pslot = h("div", {});
-      main.append(pslot);
-      void loadPolicy().then(([d, n]) => {
-        if (d && pslot.isConnected) void import("./policy").then((m) => { if (pslot.isConnected) pslot.replaceChildren(m.policyPanel(h, d, n)); });
-      });
-    }
-    if (tab.id !== "imm") {
-      for (const k of visibleSections(tab)) {
-        const block = sectionBlock(k, false);
-        if (block) main.append(block);
-      }
-    }
+    const chips = renderChips(tab.id);
+    if (chips) main.append(chips);
+    if (banner) main.append(banner);
+    immBlocks(chipState.imm as ImmKey);
   }
   const failed = brief.meta?.failed_feeds ?? [];
   if (failed.length) {
@@ -902,6 +786,62 @@ function renderMain(): void {
       h("summary", {}, `수집 실패한 피드 ${failed.length}개`),
       h("ul", {}, ...failed.map((f) => h("li", {}, f.name ? `${f.name} (${f.id})` : f.id)))));
   }
+}
+
+// ── 이민 탭 여섯 칸 (모두 공식 자료·기사에서 규칙으로 만든 카드, AI 없음) ──
+const loadRules = () => lazy(async () => [ruleTimeline(h, (await getJSON<{ items: RuleDate[] }>("./data/rule-dates.json")).items)]);
+const decisions = (): HTMLElement | null => decisionCard(h, brief?.extras?.processing_times?.items ?? []);
+function immBlocks(sel: ImmKey): void {
+  const cur = brief!, before = (r: Brief[]) => r.filter((b) => b.date !== cur.date);
+  const box = h("div", { class: sel === "news" ? "imm" : "imm stack" });
+  main.append(box);
+  const add = (...els: (Node | null)[]) => box.append(...els.filter((x): x is Node => !!x));
+  if (sel === "news") {
+    // 기사 목록이 먼저, 그 아래에 앞으로 시행되는 규정과 결정 예상일. 기사로 이어지는 알림은 그 카드에 '🚨 알림'으로 붙어 있어 여기서는 뺀다
+    const urls = new Set((cur.sections.nz_immigration?.items ?? []).flatMap((it) => it.sources.map((x) => x.url)));
+    add(alertBanner((cur.meta?.alerts ?? []).filter((x) => !urls.has(x.url))), overview(["nz_immigration"]), followSection(), sectionBlock("nz_immigration", false),
+      h("div", { class: "cols" }, loadRules(), decisions()));
+  } else if (sel === "mine") {
+    // 비자 만료·신청 시점 + 이민 단계 트래커 (최근 2주 브리핑을 받으면 관련 소식까지 채운다)
+    const slot = h("div", {}, trackerCard(h, cur, recent && before(recent), openSettings));
+    add(h("div", { class: "cols" }, visaCard(h, openSettings), slot));
+    if (!recent) void recentBriefs().then((r) => { if (slot.isConnected) slot.replaceChildren(trackerCard(h, cur, before(r), openSettings)); }).catch(() => undefined);
+  } else if (sel === "times") {
+    add(decisions(), processingBoard());
+  } else if (sel === "paths") {
+    // 🧭 영주권 경로 비교(SMC 6점·그린리스트 1·2단계): 처리 기간 막대·추이·흐름·규정 체크·변경 이력
+    add(lazy(async () => {
+      const [d, hist, m] = await Promise.all([getJSON<import("./pathways").Pathways>("./data/pathways.json"),
+        getJSON<Record<string, { date: string; p50: string; p90: string }[]>>("./data/processing-history.json").catch(() => null), import("./pathways")]);
+      return [m.pathwaysCard(h, d, hist)];
+    }));
+    // 숙련 이민(SMC) 한눈에: INZ 공식 원문 요건·임금 기준·점수표·변경 기록 (매일 아침 확인)
+    add(lazy(async () => {
+      const [d, m] = await Promise.all([getJSON<import("./smc").SmcData>("./data/smc.json"), import("./smc")]);
+      return [m.smcCard(h, d, cur.extras?.processing_times as never)];
+    }));
+  } else if (sel === "rules") {
+    add(loadRules());
+    // 이번 주 규정 변화 요약 · INZ 규정 변경 이력: 공식 페이지 숫자·문장을 매일 어제와 비교해 '이전 → 이후'로 누적
+    add(lazy(async () => { const [w, pol] = await Promise.all([loadWeekly(), loadPolicy()]); return [weeklyCard(h, "imm", w as never, pol[1] as never)]; }));
+    add(lazy(async () => { const [d, m] = await Promise.all([getJSON<import("./inzlog").InzLog>("./data/inz-changes.json"), import("./inzlog")]); return [m.inzLogCard(h, d)]; }));
+  } else {
+    // 이번 주 이민 숫자(최근 7일 기사 속 수치 + 처리 기간 변화) · 이민자·유학생 추이(Stats NZ·ENZ) · 정당 이민 정책 추적
+    add(lazy(async () => {
+      const [r, w] = await Promise.all([recentBriefs().catch(() => [] as Brief[]), loadWeekly()]);
+      return [immNumbersCard(h, [cur, ...before(r)], ((w as { processing?: unknown[] } | null)?.processing ?? []) as never)];
+    }));
+    add(lazy(async () => { const [d, pol, m] = await Promise.all([getJSON<import("./migration").MigData>("./data/migration.json"), loadPolicy(), import("./migration")]); return [m.migrationCard(h, d, pol[0]?.timeline)]; }));
+    add(lazy(async () => { const [[d, n], m] = await Promise.all([loadPolicy(), import("./policy")]); return [d ? m.policyPanel(h, d, n) : null]; }));
+  }
+}
+/** '누적 변경 이력 보기' 링크(알림·SMC 카드)는 규정 변경 칸을 열고 그 자리로 간다 */
+function openInzHistory(): void {
+  chipState.imm = "rules";
+  selectTab("imm");
+  let n = 0;
+  const go = () => { const el = document.getElementById("inz-history"); if (el) el.scrollIntoView(); else if (n++ < 40) setTimeout(go, 100); };
+  go();
 }
 
 function fmtDateShort(iso: string): string {
@@ -967,7 +907,7 @@ function processingBoard(): HTMLElement | null {
   return board;
 }
 
-// 이민 알림: 처리 기간 급변·레이더 9점 이상 기사
+// 이민 알림 가운데 오늘 기사와 이어지지 않는 것 (처리 기간 급변·SMC/INZ 규정 변경)
 function alertBanner(alerts: Alert[]): HTMLElement | null {
   if (!alerts.length) return null;
   // 2건만 먼저 보이고 나머지는 '더 보기'
@@ -975,10 +915,7 @@ function alertBanner(alerts: Alert[]): HTMLElement | null {
     h("span", { class: "alert-kind" }, a.kind === "processing" ? "처리 기간" : a.kind === "smc" ? "SMC 규정" : a.kind === "inz" ? "INZ 규정" : "중요 뉴스"),
     a.url ? h("a", { href: safeUrl(a.url), target: "_blank", rel: "noopener noreferrer" }, a.text) : a.text,
     a.ai ? h("span", { class: "alert-ai" }, "AI 요약") : null,
-    a.points?.length ? h("ul", { class: "alert-points" }, ...a.points.map((p) => {
-      const m = p.match(/^(유리|불리|영향): (.*)$/);
-      return m ? h("li", {}, h("span", { class: `alert-tag ${m[1] === "유리" ? "gain" : m[1] === "불리" ? "loss" : ""}` }, m[1]), " ", m[2]) : h("li", {}, p);
-    })) : null,
+    alertPoints(h, a),
     a.kind === "inz" ? h("a", { class: "alert-hist", href: "#inz-history" }, "누적 변경 이력 보기") : null);
   const ul = h("ul", {}, ...alerts.slice(0, 2).map(item));
   let more: HTMLElement | null = null;
@@ -1007,7 +944,7 @@ function ratesBoard(): HTMLElement | null {
     const now = r.range ? `${pct(r.range[0])}~${pct(r.range[1])}` : pct(r.value);
     return h("tr", {},
       h("th", { scope: "row" }, `${flag[c]} ${r.name}`, h("small", { class: "rate-label" }, r.label)),
-      h("td", {}, h("strong", {}, now)),
+      h("td", {}, h("strong", {}, now), r.stale ? h("small", { class: "rate-date" }, `지난 값 ${fmtDateShort(r.as_of)}`) : null),
       h("td", {}, r.changed_on && r.previous != null ? h("span", {}, diff(r.value, r.previous), h("small", { class: "rate-date" }, fmtDateShort(r.changed_on))) : "—"),
       h("td", {}, r.year_ago != null ? h("span", {}, pct(r.year_ago), " ", diff(r.value, r.year_ago)) : "—"));
   });
@@ -1090,7 +1027,7 @@ const GUIDES: Partial<Record<SectionKey, Guide>> = {
 };
 
 function topicGuide(sel: ChipKey): HTMLElement | null {
-  const g = sel === "all" || sel === "hood" || sel === "leisure" || sel === "car" || sel === "tension" || sel === "housing" || sel === "buy" || sel === "stocks" || sel === "krstocks" ? undefined : GUIDES[sel];
+  const g = GUIDES[sel as SectionKey];
   if (!g) return null;
   const empty = !(brief?.sections[sel as SectionKey]?.items.length);
   return h("details", { class: "guide", ...(empty ? { open: "" } : {}) },
@@ -1100,14 +1037,21 @@ function topicGuide(sel: ChipKey): HTMLElement | null {
       h("span", { class: "guide-desc" }, l.desc)))));
 }
 
-// 📍 내 동네: 최근 2주 브리핑에서 관심 동네·학교가 나온 기사를 모으고, 동네별 렌트·집값과 함께 보여준다
+// 지난 14일치: 홈·이민 탭은 제목·중요도만 든 가벼운 파일(recent.json) 하나로 충분하다. 추이(환율·휘발유) 31일치도 여기 들어 있다
 let recent: Brief[] | null = null;
-async function recentBriefs(): Promise<Brief[]> {
-  if (recent) return recent;
-  const dates = (await loadIndex()).slice(0, 14);
-  const got = await Promise.all(dates.map((d) => getJSON<Brief>(`./data/${d}.json`).catch(() => null)));
-  recent = got.filter((b): b is Brief => !!b);
-  return recent;
+let series: Record<string, [string, number][]> = {};
+let recentLoad: Promise<Brief[]> | null = null;
+function recentBriefs(): Promise<Brief[]> {
+  return (recentLoad ??= getJSON<{ briefs: Brief[]; series?: typeof series }>("./data/recent.json").then((r) => {
+    series = r.series ?? {};
+    for (const b of r.briefs) for (const sec of Object.values(b.sections)) for (const it of sec.items) { it.summary_ko ??= []; it.tags ??= []; }
+    return r.briefs;
+  }).catch(fullBriefs).then((r) => (recent = r)).catch((e: unknown) => { recentLoad = null; throw e; }));
+}
+/** 요약까지 든 14일치 (내 동네처럼 본문에서 이름을 찾을 때만) */
+let fullLoad: Promise<Brief[]> | null = null;
+function fullBriefs(): Promise<Brief[]> {
+  return (fullLoad ??= loadIndex().then((dates) => Promise.all(dates.slice(0, 14).map((d) => getJSON<Brief>(`./data/${d}.json`).catch(() => null)))).then((got) => got.filter((b): b is Brief => !!b)));
 }
 
 const extLink = (url: string, label: string) => h("a", { href: safeUrl(url), target: "_blank", rel: "noopener noreferrer" }, label);
@@ -1151,11 +1095,12 @@ async function renderLeisure(): Promise<void> {
   holder.removeAttribute("aria-busy");
 }
 
+// 📍 내 동네: 최근 2주 브리핑에서 관심 동네·학교가 나온 기사를 모으고, 동네별 렌트·집값과 함께 보여준다
 async function renderHood(): Promise<void> {
   const holder = h("div", { "aria-busy": "true" }, h("p", { class: "muted" }, "내 동네 정보를 불러오는 중…"));
   main.append(holder);
   const names = [...watch.suburbs, ...watch.schools];
-  const [areas, briefs, gp, inc] = await Promise.all([loadAreas(), names.length ? recentBriefs() : Promise.resolve([] as Brief[]), loadGP(), loadIncidents()]);
+  const [areas, briefs, gp, inc] = await Promise.all([loadAreas(), names.length ? fullBriefs() : Promise.resolve([] as Brief[]), loadGP(), loadIncidents()]);
   if (chipState.akl !== "hood" || settings.tab !== "akl" || !holder.isConnected) return;
   const hits: Hit[] = names.length ? findHits(briefs, names) : [];
   const fx = (viewingLatest && live?.fx) || brief?.extras.nzd_krw;
@@ -1256,33 +1201,44 @@ function initSettings(): void {
   }
 }
 
-// 카드 보기 전환(간단히/자세히) — 도구 줄 맨 뒤 버튼
-// 작은 화면: 검색창은 돋보기를 눌렀을 때만 펼침 (검색어가 있으면 펼친 채로)
+// 검색: 돋보기를 누르면 제목 자리에 검색창이 열린다. 다시 누르면(✕) 검색을 닫고 원래 화면으로
+function searchMode(on: boolean): void {
+  const btn = $("search-btn");
+  $("top").classList.toggle("searching", on);
+  btn.setAttribute("aria-expanded", String(on));
+  btn.setAttribute("aria-label", on ? "검색 닫기" : "검색 열기");
+  btn.replaceChildren(icon(on ? "close" : "find"));
+}
+function closeSearch(): void {
+  const inp = $<HTMLInputElement>("search");
+  if (!query && !inp.value && !$("top").classList.contains("searching")) return;
+  query = "";
+  inp.value = "";
+  searchMode(false);
+}
 function initSearchToggle(): void {
-  const tools = document.querySelector(".tools"), btn = document.getElementById("search-btn"), inp = document.getElementById("search") as HTMLInputElement | null;
-  if (!tools || !btn || !inp) return;
-  const set = (on: boolean) => { tools.classList.toggle("searching", on); btn.setAttribute("aria-expanded", String(on)); btn.setAttribute("aria-label", on ? "검색 닫기" : "검색 열기"); };
-  btn.addEventListener("click", () => { const on = !tools.classList.contains("searching"); set(on); if (on) inp.focus(); else if (inp.value) { inp.value = ""; inp.dispatchEvent(new Event("input")); } });
-  inp.addEventListener("blur", () => { if (!inp.value) set(false); });
-  if (inp.value) set(true);
+  const btn = $("search-btn"), inp = $<HTMLInputElement>("search");
+  btn.addEventListener("pointerdown", (e) => e.preventDefault());   // 입력 칸의 blur 가 먼저 닫아 버려 다시 열리는 것을 막음
+  btn.addEventListener("click", () => {
+    if ($("top").classList.contains("searching")) { closeSearch(); renderMain(); }
+    else { searchMode(true); inp.focus(); }
+  });
+  inp.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeSearch(); renderMain(); btn.focus(); } });
+  inp.addEventListener("blur", () => { if (!inp.value) searchMode(false); });
+  if (inp.value) searchMode(true);
 }
 
+// 기사 카드 보기 방식(간단히/자세히) — 보기 설정 안
 function initCardMode(): void {
-  const tools = document.querySelector(".tools");
-  if (!tools) return;
-  const btn = h("button", { type: "button", class: "icon-btn mode-btn", id: "card-mode", "aria-label": "카드 보기 방식 바꾸기" });
-  const paint = () => {
-    btn.textContent = cardMode === "compact" ? "☰ 간단히" : "▤ 자세히";
-    btn.title = cardMode === "compact" ? "지금은 제목·한 줄 요약만 보여요 (누르면 자세히)" : "지금은 모든 내용을 보여요 (누르면 간단히)";
-  };
-  paint();
-  btn.addEventListener("click", () => {
-    cardMode = cardMode === "compact" ? "full" : "compact";
-    try { localStorage.setItem(CARD_MODE_KEY, cardMode); } catch { /* 무시 */ }
-    paint();
-    renderMain();
+  document.querySelectorAll<HTMLInputElement>('input[name="cardmode"]').forEach((r) => {
+    r.checked = r.value === cardMode;
+    r.addEventListener("change", () => {
+      if (!r.checked) return;
+      cardMode = r.value === "full" ? "full" : "compact";
+      try { localStorage.setItem(CARD_MODE_KEY, cardMode); } catch { /* 무시 */ }
+      renderMain();
+    });
   });
-  tools.append(btn);
 }
 
 // 데이터 상태: 푸터의 접이식 패널 (열 때 status.json 을 읽는다)
@@ -1310,6 +1266,7 @@ async function init(): Promise<void> {
   applySettings(settings);
   if (importFromHash()) {
     settings.tab = "imm"; // 설정 링크로 들어오면 비자 일정을 바로 보여줌
+    chipState.imm = "mine";
     saveSettings(settings);
   }
   if (importWatchFromHash()) {
@@ -1326,6 +1283,9 @@ async function init(): Promise<void> {
       history.replaceState(null, "", location.pathname + location.search);
     }
   }
+  document.addEventListener("click", (e) => {
+    if ((e.target as Element).closest?.('a[href="#inz-history"]')) { e.preventDefault(); openInzHistory(); }
+  });
   initSearch();
   initSettings();
   initOffline();

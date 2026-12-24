@@ -102,21 +102,30 @@ function gauge(score: number, size = 180): string {
 function dayChart(h: H, vals: { d: string; s: number }[], sel: string | null, onPick: (d: string) => void, hh = 150): HTMLElement {
   const box = h("div", { class: "tz-dc" });
   if (vals.length < 2) return box;
-  const w = 640, pad = { l: 26, r: 8, t: 8, b: 20 }, iw = w - pad.l - pad.r, ih = hh - pad.t - pad.b, n = vals.length;
-  const x = (i: number) => pad.l + (i / (n - 1)) * iw, y = (s: number) => pad.t + ih - (Math.max(0, Math.min(100, s)) / 100) * ih;
-  const bands = [...LV].reverse().map((b, i, arr) => { const top = i < arr.length - 1 ? arr[i + 1].min : 100;
-    return `<rect x="${pad.l}" y="${y(top)}" width="${iw}" height="${y(b.min) - y(top)}" fill="${b.color}" opacity=".09"/>`; }).join("");
-  const pts = vals.map((p, i) => `${x(i).toFixed(1)},${y(p.s).toFixed(1)}`).join(" ");
-  const ticks = [0, Math.floor(n / 2), n - 1].map((i) => `<text x="${x(i)}" y="${hh - 4}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" font-size="10" fill="currentColor" opacity=".6">${md(vals[i].d)}</text>`).join("");
-  const yl = [30, 50, 65, 80].map((s) => `<text x="${pad.l - 4}" y="${y(s) + 3}" text-anchor="end" font-size="9" fill="currentColor" opacity=".5">${s}</text>`).join("");
+  const pad = { l: 24, r: 8, t: 8, b: 20 }, ih = hh - pad.t - pad.b, n = vals.length;
+  const y = (s: number) => pad.t + ih - (Math.max(0, Math.min(100, s)) / 100) * ih;
   const si = sel ? vals.findIndex((p) => p.d === sel) : -1, cur = si >= 0 ? si : n - 1, cp = vals[cur];
-  const cw = iw / (n - 1);
-  const hits = vals.map((p, i) => `<rect data-d="${p.d}" x="${(x(i) - cw / 2).toFixed(1)}" y="${pad.t}" width="${cw.toFixed(1)}" height="${ih}" fill="transparent" style="cursor:pointer"><title>${md(p.d)} · ${Math.round(p.s)}점</title></rect>`).join("");
-  box.innerHTML = `<svg viewBox="0 0 ${w} ${hh}" preserveAspectRatio="none" style="width:100%;height:${hh}px;touch-action:manipulation">${bands}${yl}
-    ${si >= 0 ? `<line x1="${x(si)}" x2="${x(si)}" y1="${pad.t}" y2="${pad.t + ih}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>` : ""}
-    <polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-    <circle cx="${x(cur)}" cy="${y(cp.s)}" r="${si >= 0 ? 5.5 : 4}" fill="${lv(cp.s).color}" stroke="var(--surface)" stroke-width="2"/>${ticks}${hits}</svg>
-    <div class="tz-dc-nav"><button type="button" data-step="-1" aria-label="하루 전">◀</button><span>${si >= 0 ? `${md(cp.d)} · ${Math.round(cp.s)}점` : "그래프를 눌러 날짜를 고르세요"}</span><button type="button" data-step="1" aria-label="다음 날">▶</button></div>`;
+  const plot = h("div", { class: "tz-dc-plot", style: `height:${hh}px` });
+  // 칸의 실제 너비에 맞춰 그리고, 너비가 바뀌면(돌리기·창 크기) 다시 그린다
+  const draw = (w: number): void => {
+    const iw = w - pad.l - pad.r, cw = iw / (n - 1), x = (i: number) => pad.l + i * cw;
+    const bands = [...LV].reverse().map((b, i, arr) => { const top = i < arr.length - 1 ? arr[i + 1].min : 100;
+      return `<rect x="${pad.l}" y="${y(top)}" width="${iw}" height="${y(b.min) - y(top)}" fill="${b.color}" opacity=".09"/>`; }).join("");
+    const pts = vals.map((p, i) => `${x(i).toFixed(1)},${y(p.s).toFixed(1)}`).join(" ");
+    const ticks = [0, Math.floor(n / 2), n - 1].map((i) => `<text x="${x(i).toFixed(1)}" y="${hh - 4}" text-anchor="${i === 0 ? "start" : i === n - 1 ? "end" : "middle"}" font-size="11" fill="currentColor" opacity=".7">${md(vals[i].d)}</text>`).join("");
+    const yl = [30, 50, 65, 80].map((s) => `<text x="${pad.l - 5}" y="${y(s) + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity=".6">${s}</text>`).join("");
+    const hits = vals.map((p, i) => `<rect data-d="${p.d}" x="${(x(i) - cw / 2).toFixed(1)}" y="${pad.t}" width="${cw.toFixed(1)}" height="${ih}" fill="transparent" style="cursor:pointer"><title>${md(p.d)} · ${Math.round(p.s)}점</title></rect>`).join("");
+    plot.innerHTML = `<svg viewBox="0 0 ${w} ${hh}" width="${w}" height="${hh}" style="display:block;touch-action:manipulation">${bands}${yl}
+      ${si >= 0 ? `<line x1="${x(si)}" x2="${x(si)}" y1="${pad.t}" y2="${pad.t + ih}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 3" opacity=".7"/>` : ""}
+      <polyline points="${pts}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="${x(cur)}" cy="${y(cp.s)}" r="${si >= 0 ? 5.5 : 4}" fill="${lv(cp.s).color}" stroke="var(--surface)" stroke-width="2"/>${ticks}${hits}</svg>`;
+  };
+  let last = 340;
+  draw(last);
+  if (typeof ResizeObserver !== "undefined") new ResizeObserver(([e]) => { const w = Math.round(e.contentRect.width); if (w > 120 && w !== last) { last = w; draw(w); } }).observe(plot);
+  const nav = h("div", { class: "tz-dc-nav" });
+  nav.innerHTML = `<button type="button" data-step="-1" aria-label="하루 전">◀</button><span>${si >= 0 ? `${md(cp.d)} · ${Math.round(cp.s)}점` : "그래프를 눌러 날짜를 고르세요"}</span><button type="button" data-step="1" aria-label="다음 날">▶</button>`;
+  box.append(plot, nav);
   box.addEventListener("click", (e) => {
     const t = e.target as Element, hit = t.closest("[data-d]"), st = t.closest("[data-step]");
     if (hit) onPick((hit as HTMLElement).dataset.d!);

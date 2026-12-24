@@ -1,5 +1,5 @@
 /* Daily Brief service worker — 오프라인에서도 마지막 브리핑을 볼 수 있게 한다. */
-const VERSION = "v2";
+const VERSION = "v3";
 const SHELL = `shell-${VERSION}`;
 const RUNTIME = `runtime-${VERSION}`;
 const DATA = "data"; // 버전과 무관하게 유지: 업데이트 후에도 마지막 브리핑 보존
@@ -13,9 +13,9 @@ self.addEventListener("install", (event) => {
     (async () => {
       const shell = await caches.open(SHELL);
       await shell.addAll(SHELL_URLS);
-      // 첫 설치 때 최신 브리핑도 미리 받아둠 (실패해도 설치는 계속)
+      // 첫 설치 때 최신 브리핑과 홈에 쓰는 가벼운 파일(지난 14일 제목·규정 시행일·챙길 일)도 미리 받아둠 (실패해도 설치는 계속)
       const data = await caches.open(DATA);
-      await Promise.allSettled(["./data/latest.json", "./data/index.json"].map((u) => data.add(new URL(u, scope).href)));
+      await Promise.allSettled(["./data/latest.json", "./data/index.json", "./data/recent.json", "./data/rule-dates.json", "./data/todos.json"].map((u) => data.add(new URL(u, scope).href)));
       await self.skipWaiting();
     })(),
   );

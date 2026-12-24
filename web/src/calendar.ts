@@ -53,6 +53,10 @@ function holidays(y: number): CalEvent[] {
   add(x1, "크리스마스", D(y, 12, 25), "closed"); add(x2, "박싱데이", D(y, 12, 26));
   return out;
 }
+/** 전국 공휴일 날짜 (오클랜드 기념일 제외) — 이민성 근무일 어림 계산에 씀 */
+export function nationalHolidays(...years: number[]): Set<string> {
+  return new Set(years.flatMap((y) => holidays(y)).filter((e) => !e.title.includes("오클랜드만")).map((e) => e.date));
+}
 function shopping(y: number): CalEvent[] {
   const bf = addD(nthWeekday(y, 11, 4, 4), 1);
   return [

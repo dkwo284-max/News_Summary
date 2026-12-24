@@ -34,6 +34,8 @@ export interface WeatherAlert {
   original_title?: string;
   published_at?: string | null;
   auckland?: boolean;
+  rule?: boolean;      // AI 번역이 실패해 규칙으로 옮긴 제목 (영어 원문을 함께 보여 준다)
+  title_en?: string;
 }
 
 export interface Section {
@@ -141,6 +143,7 @@ export interface PolicyRate {
   year_ago?: number;
   range?: [number, number];
   source: string;
+  stale?: boolean;      // 오늘 값을 못 받아 지난 값을 그대로 둔 것 (as_of 기준)
 }
 export interface PolicyRates {
   updated_at: string;
