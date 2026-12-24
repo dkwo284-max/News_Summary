@@ -32,6 +32,7 @@ TRIM = 4.0             # 잔차가 이 배수 × MAD 밖이면 뺌
 WIN_MIN = 15           # 3개월 묶음에 거래가 이보다 적으면 비움
 NEAR = 6               # 두 시기를 견줄 때 3개월 묶음 둘레로 더 쓰는 달 수
 LINK = 10              # 두 시기에 모두 팔린 집이 이보다 적으면 견주지 않음
+WIDE = (12.0, 20.0)    # 3개월·1년 변화의 90% 범위 폭(%p)이 이보다 넓으면 값을 비움 (한 단지 안에서도 계약마다 값이 크게 다른 곳: 공공임대·일괄 계약 등)
 LEAD_N, LEAD_MIN = 5, 3   # 대장 단지 5곳, 3곳 이상일 때만 값
 LEAD_AREA = (59, 85)
 BANDS = {   # 금액대(억 원). 마지막은 그 이상
@@ -197,7 +198,8 @@ def sign(r) -> str | None:
 
 
 def index(D: Deals, months: list[str], last: date, need: int = 300, boot: int = BOOT) -> dict | None:
-    """달별 지수(지금 = 100)와 3개월·1년 변화, 고점. months: 'YYYYMM' 오래된 순, 마지막은 진행 중인 달."""
+    """달별 지수(지금 = 100)와 3개월·1년 변화, 고점. months: 'YYYYMM' 오래된 순, 마지막은 진행 중인 달.
+    거래가 적거나 값이 너무 흔들려 믿기 어려우면 None."""
     mo = np.array([month_start(m) for m in months])
     sel = np.flatnonzero((D.d >= mo[0]) & (D.d <= day(last)))
     if len(sel) < need:
@@ -219,6 +221,8 @@ def index(D: Deals, months: list[str], last: date, need: int = 300, boot: int = 
     out = {"ix": [None if x is None else round(float(np.exp(-x)) * 100, 1) for x in v], "n3": int((t >= c - 2).sum())}
     out["chg3"], out["chg3r"] = change(c - 3)
     out["yoy"], out["yoyr"] = change(c - 12)
+    if any(r and r[1] - r[0] > w for r, w in zip((out["chg3r"], out["yoyr"]), WIDE)):
+        return None
     pk = min((m for m in range(2, c + 1) if v[m] is not None), key=lambda m: v[m])
     pv, pr = change(pk) if pk < c else (0.0, [0.0, 0.0])
     out["peak"] = {"m": months[pk], "v": pv, "r": pr or [pv, pv]}

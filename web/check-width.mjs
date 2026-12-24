@@ -47,7 +47,7 @@ const sweep = async (limit) => {
   if (matchMedia("(pointer: coarse)").matches) for (const e of document.querySelectorAll('select, textarea, input:not([type="checkbox"]):not([type="radio"]):not([type="range"])')) if (seen(e) && parseFloat(getComputedStyle(e).fontSize) < 16) tiny.push(`${e.tagName.toLowerCase()} ${e.id || nm(e)} ${getComputedStyle(e).fontSize}`);
   for (let e; n < limit && (e = next()); n++) {
     const t = txt(e), k = nm(e), a = e.getBoundingClientRect();
-    if (e.tagName === "SELECT") for (const x of [...e.options].slice(0, 6)) { e.value = x.value; e.dispatchEvent(new Event("change", { bubbles: true })); await wait(40); } else e.click();
+    if (e.tagName === "SELECT") for (const x of [...e.options].slice(0, 6)) { e.value = x.value; e.dispatchEvent(new Event("change", { bubbles: true })); await wait(40); } else if (e.click) e.click(); else e.dispatchEvent(new MouseEvent("click", { bubbles: true }));   // 지도 조각(SVG)은 click() 이 없음
     await wait(70); o = over(); if (o && o !== last) out.push([`'${t}' 누르면`, o]); last = o;
     if (e.isConnected && seen(e) && e.tagName !== "SELECT" && txt(e) === t) { const z = e.getBoundingClientRect(), dw = Math.abs(z.width - a.width), dh = Math.abs(z.height - a.height); if ((dw > .3 && dw < 12) || (dh > .3 && dh < 6)) size.push([k, `'${t}' 폭 ${(z.width - a.width).toFixed(1)} 높이 ${(z.height - a.height).toFixed(1)}`]); }
     document.querySelector("dialog[open]")?.close();

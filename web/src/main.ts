@@ -667,12 +667,12 @@ function renderMain(): void {
       return;
     }
     if (tab.id === "kr" && sel === "kr_realestate") {
-      // 서울 25개 구 아파트 매매·전세·월세 흐름 (seoul-housing.json, 국토부 실거래가, 주 2회) — 기사 위에
+      // 서울·경기 37곳 아파트값 지도 + 금액대별 한 달 변화 (seoul-housing.json, 국토부 실거래가, 매일) — 기사 위에
       const slot = h("div", {});
       main.append(slot);
       void import("./seoul").then(async (m) => {
-        const d = await m.loadSeoul();
-        if (slot.isConnected) slot.replaceChildren(d ? m.seoulView(h, d) : h("p", { class: "muted" }, "서울 구별 실거래 시세는 준비 중이에요."));
+        const [d, shp] = await m.loadSeoul();
+        if (slot.isConnected) slot.replaceChildren(d ? m.seoulView(h, d, shp) : h("p", { class: "muted" }, "서울 구별 실거래 시세는 준비 중이에요."));
       });
     }
     if (!CUSTOM.has(sel)) {

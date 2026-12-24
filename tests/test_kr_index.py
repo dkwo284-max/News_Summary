@@ -46,6 +46,16 @@ def test_index_follows_a_steady_rise():
     assert K.index(K.load(deals(lambda h, t: 1, per_month=1), LAST), MONTHS, LAST) is None   # 거래가 너무 적음
 
 
+def test_unreliable_area_is_left_blank(monkeypatch):
+    """한 단지 안에서도 최근 석 달 계약이 제각각(반값부터 두 배까지)이면 90% 범위가 너무 넓어져, 값을 내지 않고 비운다."""
+    r = random.Random(8)
+    rows = deals(lambda h, t: 200 * (r.choice([.5, 1, 1.6, 2.2]) if t >= len(MONTHS) - 3 else 1), per_month=8)
+    assert K.index(K.load(rows, LAST), MONTHS, LAST) is None
+    monkeypatch.setattr(K, "WIDE", (999.0, 999.0))
+    x = K.index(K.load(rows, LAST), MONTHS, LAST)          # 규칙이 없으면 이런 값이 화면에 나옴
+    assert x["chg3"] > 10 and x["chg3r"][1] - x["chg3r"][0] > 30
+
+
 def test_ground_floor_and_outliers_are_handled():
     """1층은 8% 싸고, 거래의 3%는 동떨어진 값. 최근에 1층이 많이 팔려도 값이 내린 것으로 보지 않는다."""
     r, rows = random.Random(5), []

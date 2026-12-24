@@ -1,6 +1,7 @@
 // 부동산 시장판: 뉴질랜드·오클랜드 집값·렌트, 호주와의 동조 (자료: housing.json, scripts/housing.py)
 import { sparkline } from "./home";
 import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
+import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
@@ -197,9 +198,12 @@ export function housingSummary(h: H, d: Housing, onMore: () => void): HTMLElemen
   ].filter(Boolean) as HTMLElement[];
   const more = h("button", { type: "button", class: "hz-more" }, "집값·전망·신호등·계산기 전체 보기 →");
   more.addEventListener("click", onMore);
+  const whenSlot = h("div", {});
+  void loadNzPrices().then((p) => { const l = p && nzWhenLine(h, p); if (l) whenSlot.replaceWith(l); });
   return h("section", { class: "costs hz-sum", "aria-labelledby": "hz-sum-t" },
     h("div", { class: "board-head" }, h("h2", { id: "hz-sum-t" }, "🏠 부동산 시장 한눈에"), h("span", { class: "board-meta" }, qv?.month ? `QV ${qv.month}` : "")),
     h("div", { class: "hz-tiles" }, ...tiles),
+    whenSlot,
     d.signals?.length ? h("p", { class: "hz-p" }, "🚦 사는 사람 기준 신호: ", sigCount(d.signals)) : null,
     commentaryBox(h, d), more);
 }
@@ -227,6 +231,10 @@ export function housingView(h: H, d: Housing): HTMLElement {
     commentaryBox(h, d),
     h("div", { class: "hz-tiles hz-4" }, ...tiles),
     qv?.summary ? h("p", { class: "board-note" }, "QV 요약(원문): ", qv.summary, " ", qv.report_url ? ext(h, qv.report_url, "월간 보고서 ↗") : null) : null));
+  // ①-2 집값 지도 (정부 지수, 시·군과 오클랜드 구역) — 다른 파일이라 받는 대로 끼워 넣음
+  const mapSlot = h("div", {});
+  root.append(mapSlot);
+  void Promise.all([loadNzPrices(), loadNzShapes()]).then(([p, s]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s)); });
   for (const sec of [signalsSection(h, d), outlookSection(h, d), calcSection(h, d)]) if (sec) root.append(sec);
 
   // ② 호주와의 동조
