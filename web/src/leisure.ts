@@ -17,12 +17,17 @@ type Kind = "golf" | "sailing" | "kayak" | "fishing" | "kids" | "swim" | "sports
 type SpotType = "ramp" | "pier" | "beach" | "playground" | "splash" | "gym" | "studio" | "tennis" | "basketball" | "outgym" | "skate";
 interface Fee { label: string; kind: string; amount: number; period: string; quote?: string; source?: string }
 interface Rating { v: number; n?: number; asof?: string }
+/** 금액이 없는 까닭(scripts/leisure.py 의 page_says): ask=있지만 금액은 문의, none=공식 요금표에 없음, zero=없다고 적힘 */
+interface Says { adult?: string; joining?: string; joining_quote?: string; family?: string; family_quote?: string }
+/** 공식 페이지를 자동으로 읽지 못해 검색 결과에 나온 그 페이지의 값으로 채운 곳(leisure-manual.json 의 web). says·status 는 그중 판단·가입 상태도 검색으로 본 것인지 */
+interface Web { date: string; url?: string; note?: string; note_en?: string; says?: string[]; status?: boolean }
 /** 공식 페이지에서 더는 확인되지 않는 요금: 마지막으로 확인한 값과 날짜 (scripts/leisure.py 의 remember_last) */
 interface LastFee { label: string; amount: number; period: string; date: string }
 interface Facility {
   id: string; kind: Kind; name: string; area?: string; ll: [number, number] | null; home?: string; gmaps: string;
   fees: Fee[]; status?: string; status_quote?: string; season?: string; note?: string; checked?: string; rating?: Rating; src?: string[];
   ages?: Age[]; indoor?: boolean; free?: boolean; chain?: boolean; brand?: string | null; details?: Details; last?: Record<string, LastFee>; unread?: string;
+  tel?: string; mail?: string; says?: Says; web?: Web;
 }
 interface OsmData { updated_at: string; facilities: Record<string, OsmInfo> }
 interface Change { date: string; id: string; name: string; field: string; old: number | string; new: number | string }
@@ -103,8 +108,8 @@ const PERIOD: Record<string, string> = { year: "/년", season: "/시즌", month:
 const PERIOD_EN: Record<string, string> = { year: "/year", season: "/season", month: "/month", week: "/week", day: "/day", hour: "/hour", round: "/round", once: " (once)", person: "/person" };
 const STATUS: Record<string, string> = { open: "가입 가능", waitlist: "대기 명단", closed: "신규 마감", unknown: "미확인" };
 const STATUS_EN: Record<string, string> = { open: "open to new members", waitlist: "waitlist", closed: "closed to new members", unknown: "not confirmed" };
-const FIELD: Record<string, string> = { adult: "성인 연회비", couple: "커플 연회비", family: "가족 연회비", joining: "입회비", greenfee18: "방문자 18홀", status: "가입 상태" };
-const FIELD_EN: Record<string, string> = { adult: "annual fee", couple: "couple fee", family: "family fee", joining: "joining fee", greenfee18: "visitor 18 holes" };
+const FIELD: Record<string, string> = { adult: "성인 연회비", couple: "커플 연회비", family: "가족 연회비", joining: "입회비", joining_family: "가족 입회비", greenfee18: "방문자 18홀", status: "가입 상태" };
+const FIELD_EN: Record<string, string> = { adult: "annual fee", couple: "couple fee", family: "family fee", joining: "joining fee", joining_family: "family joining fee", greenfee18: "visitor 18 holes" };
 const RATING_KEY = "daily-brief:leisure-ratings";
 const WX_KEY = "daily-brief:leisure-wx";
 
@@ -142,14 +147,15 @@ const yearly = (f: Facility, kind: string): number | null => {
   return x && (x.period === "year" || x.period === "season") ? x.amount : null;
 };
 /** 대표 연회비가 정회원(18홀·7일)이 아닐 때 금액 아래에 적을 이름 */
-const PART: [RegExp, string, string][] = [[/week.?day|mid.?week|\b[45].?days?\b/i, "평일 회원", "weekdays only"], [/9.?hole/i, "9홀 회원", "9 holes only"], [/off.?peak/i, "한산한 시간만", "off-peak only"]];
+const PART: [RegExp, string, string][] = [[/week.?day|mid.?week|\b[45].?days?\b/i, "평일 회원", "weekdays only"], [/9.?hole/i, "9홀 회원", "9 holes only"], [/off.?peak/i, "한산한 시간만", "off-peak only"], [/season.?(?:pass|ticket)/i, "시즌권", "season pass"]];
 interface Price { amount: number; part: string; old: string }
 /** 표에 적을 요금: 지금 확인된 값, 없으면 이전에 확인한 값. 정회원이 아니거나(part) 언제 값인지 불확실하면(old) 그렇다고 함께 적는다 */
 function priceOf(f: Facility, kind: string): Price | null {
   const x = feeOf(f, kind);
-  if (x && (kind === "joining" || x.period === "year" || x.period === "season")) {
+  if (x && (kind.startsWith("joining") || x.period === "year" || x.period === "season")) {
     const p = kind === "adult" ? PART.find(([re]) => re.test(x.label)) : undefined;
     const y = [...(f.season ?? "").matchAll(/20\d\d/g)].map((m) => m[0]).sort().pop() ?? /(20\d\d)년 기준/.exec(f.note ?? "")?.[1];
+    if (x.source === "web" && f.web) return { amount: x.amount, part: p ? T(p[1], p[2]) : "", old: T(`검색 확인 ${md(f.web.date)}`, `from search, ${md(f.web.date)}`) };
     return { amount: x.amount, part: p ? T(p[1], p[2]) : "", old: !f.checked ? T("연도 미확인", "year unknown") : y && +y < new Date().getFullYear() - 1 ? T(`${y}년 기준`, `as of ${y}`)
       : unreadSince(f) ? T(`이전 값 ${md(f.checked)}`, `earlier, ${md(f.checked)}`) : "" };
   }
@@ -174,6 +180,10 @@ const ENTRY_KINDS = new Set(["child", "adult_entry", "lesson", "family_pass", "t
 /** 카드에 붙일 가격 배지: 무료 / $N~ (입장·수강 기준 최저가) / 연 $N (골프·클럽) / 요금 미확인 */
 export function priceBadge(f: Facility): { text: string; cls: string } {
   if (f.kind === "walk" || f.free) return { text: "무료", cls: "free" };
+  if (f.kind === "golf") {             // 골프장은 연습 공·카트 대여료가 아니라 연회비로 적는다
+    const p = priceOf(f, "adult");
+    return p ? { text: `연 $${num(p.amount)}`, cls: "" } : { text: T("연회비 문의", "Ask for the fee"), cls: "na" };
+  }
   const note = f.note ?? "";
   if (f.fees.some((x) => x.kind === "adult_entry" && x.amount === 0)) return { text: "전 연령 무료", cls: "free" };
   if (/(어린이|16세).{0,24}무료/.test(note) && !/않|참여하지|다르/.test(note)) return { text: "어린이 무료", cls: "free" };
@@ -221,12 +231,12 @@ export function describeChange(c: Change): string {
   return `${c.name}: ${FIELD[c.field] ?? c.field} $${num(+c.old)} → $${num(+c.new)}${pct}`;
 }
 
-/** 가입 유형별 N년 총비용: 연회비(해당 유형) × 햇수 + 입회비 1회(성인 1인 입회비 기준) */
-export function totalCost(f: Facility, household: "adult" | "couple" | "family", years: number): { yearly: number; total: number; joining: number } | null {
+/** 가입 유형별 N년 총비용: 연회비(해당 유형) × 햇수 + 입회비 1회(가족 입회비가 따로 있으면 그 금액, 없으면 성인 1인 입회비) */
+export function totalCost(f: Facility, household: "adult" | "couple" | "family", years: number): { yearly: number; total: number; joining: number; kind: string } | null {
   const y = yearly(f, household);
   if (y == null) return null;
-  const joining = feeOf(f, "joining")?.amount ?? 0;
-  return { yearly: y, joining, total: y * years + joining };
+  const kind = household === "family" && feeOf(f, "joining_family") ? "joining_family" : "joining", joining = feeOf(f, kind)?.amount ?? 0;
+  return { yearly: y, joining, total: y * years + joining, kind };
 }
 
 function whenConnected(el: HTMLElement): Promise<boolean> {
@@ -487,32 +497,70 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   function facilityDetail(f: Facility, inTable = false): HTMLElement {
     const d = h("div", { class: "gp-info leisure-detail" });
     const ki = kindInfo(f.kind), dd = distF(f), r = ratingOf(f);
-    if (!inTable) d.append(h("strong", {}, `${ki.icon} ${f.name}`));
+    const golf = f.kind === "golf";
+    if (!inTable || golf) d.append(h("strong", {}, `${ki.icon} ${f.name}`));      // 골프 표에는 이름을 짧게 적으므로 펼치면 전체 이름
     d.append(h("div", { class: "muted" }, `${f.area ?? ""}${dd != null ? T(` · ${base || "와이테마타역"}에서 ${dd.toFixed(1)}km`, ` · ${dd.toFixed(1)}km from ${base || "Waitematā Station"}`) : T(" · 지도 위치 미확인", " · map location unconfirmed")}${r ? ` · ★${r.v.toFixed(1)}${r.n ? ` (${r.n.toLocaleString("ko-KR")}건)` : ""}${r.asof ? ` ${r.asof}` : ""}` : ""}`));
     const row = (x: Fee) => h("li", {}, h("strong", {}, money(x.amount, x.period)), ` ${x.label}`,
       x.source === "manual" ? h("small", { class: "muted" }, " (직접 입력)") : null,
+      x.source === "web" && f.web ? h("small", { class: "muted" }, T(` (공식 페이지 값, 검색 결과로 확인 ${f.web.date})`, ` (from the official page, seen in search results ${f.web.date})`)) : null,
       x.quote && x.source !== "manual" ? h("small", { class: "muted fee-quote" }, `원문: “${x.quote}”`) : null);
     const main = f.fees.filter((x) => x.kind !== "other"), extra = f.fees.filter((x) => x.kind === "other");
+    if (golf) d.append(...joinLine(f), familyLine(f), linksOf(f));
     if (!f.fees.length) d.append(h("p", { class: "muted" }, f.kind === "walk" ? "무료 코스예요 (주차·화장실·조석은 현장·공식 안내 확인)." : "요금을 자동으로 읽지 못했어요. 공식 사이트·전화로 확인하세요."));
+    if (f.web?.note) d.append(h("p", {}, `ℹ️ ${T(f.web.note, f.web.note_en ?? f.web.note)}`));
+    else if (golf && !priceOf(f, "adult")) d.append(h("p", {}, f.says?.adult === "ask" ? T("ℹ️ 클럽이 연회비를 공개하지 않고 문의하라고 안내해요.", "ℹ️ The club doesn't publish its annual fee and asks you to get in touch.")
+      : T("ℹ️ 공식 페이지에서 연회비 금액을 찾지 못했어요. 전화나 메일로 물어보세요.", "ℹ️ We couldn't find the annual fee on the official page. Phone or email the club.")));
     if (main.length) d.append(h("ul", { class: "leisure-fees" }, ...main.map(row)));
-    if (extra.length) d.append(h("details", {}, h("summary", {}, T(`기타·다른 회원 유형 요금 ${extra.length}개`, `Other membership prices (${extra.length})`)), h("ul", { class: "leisure-fees" }, ...extra.map(row))));
-    const last = Object.entries(f.last ?? {});
+    if (extra.length) d.append(h("details", main.length ? {} : { open: "" }, h("summary", {}, T(`기타·다른 회원 유형 요금 ${extra.length}개`, `Other membership prices (${extra.length})`)), h("ul", { class: "leisure-fees" }, ...extra.map(row))));
+    const last = Object.entries(f.last ?? {}).filter(([k, x]) => feeOf(f, k)?.amount !== x.amount);      // 검색으로 다시 확인한 금액과 같으면 두 번 적지 않는다
     if (last.length) d.append(h("p", { class: "muted" }, T("지금은 공식 페이지에서 확인되지 않는 이전 값: ", "Earlier values no longer found on the official page: "),
       last.map(([k, x]) => `${isEN() ? FIELD_EN[k] ?? k : FIELD[k] ?? k} ${money(x.amount)} (${x.date})`).join(" · ")));
     const meta = [f.season ? `적용 시즌: ${f.season}` : "", f.status ? T(`상태: ${statusText(f)}`, `Status: ${f.kind === "golf" && f.status === "closed" ? statusText(f) : STATUS_EN[f.status] ?? f.status}`) : "",
       f.checked ? T(`확인일 ${f.checked}`, `checked ${f.checked}`) + (unreadSince(f) ? T(` (${md(unreadSince(f))}에는 페이지에서 금액을 찾지 못함)`, ` (no prices found on the page on ${md(unreadSince(f))})`) : "") : "확인 전"].filter(Boolean).join(" · ");
-    d.append(h("p", { class: "muted" }, meta, f.status_quote ? h("small", { class: "muted fee-quote" }, T(`가입 상태 원문: “${f.status_quote}”`, `Status, from the site: “${f.status_quote}”`)) : null));
+    d.append(h("p", { class: "muted" }, meta, f.status_quote ? h("small", { class: "muted fee-quote" }, T(`가입 상태 원문: “${f.status_quote}”`, `Status, from the site: “${f.status_quote}”`) + (f.web?.status ? seen(f) : "")) : null));
     if (f.note) d.append(h("p", {}, `ℹ️ ${f.note}`));
     const hist = (data?.changes ?? []).filter((c) => c.id === f.id);
     if (hist.length) d.append(h("div", { class: "leisure-hist" }, h("b", {}, "변경 기록"), ...hist.slice(-4).map((c) => h("div", {}, describeChange(c).replace(`${f.name}: `, ""), h("small", { class: "muted" }, ` (${c.date})`)))));
-    if (f.kind === "golf") d.append(breakEven(f));
+    if (golf) d.append(breakEven(f));
     d.append(ratingForm(f));
-    const links = h("div", { class: "hood-links" }, o.link(f.gmaps, "🗺️ 구글 지도·리뷰"));
+    if (!golf) d.append(linksOf(f));
+    return d;
+  }
+
+  /** 공식 사이트·요금 페이지·지도, 골프장은 전화와 메일까지 */
+  function linksOf(f: Facility): HTMLElement {
+    const links = h("div", { class: "hood-links" }), map = o.link(f.gmaps, "🗺️ 구글 지도·리뷰");
+    if (f.kind !== "golf") links.append(map);
     if (f.home) links.append(o.link(f.home, "🌐 공식 사이트"));
     for (const [url, label] of pageLinks(f)) links.append(o.link(url, label));
+    if (f.tel) links.append(h("a", { href: `tel:+64${f.tel.replace(/\D/g, "").replace(/^0/, "")}` }, `☎ ${f.tel}`));
+    if (f.mail) links.append(h("a", { href: `mailto:${f.mail}` }, `✉ ${f.mail}`));
+    if (f.kind === "golf") links.append(map);
     if (f.kind === "fishing") links.append(o.link("https://www.mpi.govt.nz/fishing-aquaculture/recreational-fishing/fishing-rules/auckland-kermadec-fishing-rules", "📋 낚시 규칙"));
-    d.append(links);
-    return d;
+    return links;
+  }
+
+  /** 검색 결과로만 본 내용에 붙이는 말 */
+  const seen = (f: Facility): string => (f.web ? T(` (검색 확인 ${md(f.web.date)})`, ` (from search, ${md(f.web.date)})`) : "");
+  /** 입회비가 있다고 적혀 있지만 금액이 없는 곳 */
+  function joinLine(f: Facility): HTMLElement[] {
+    if (f.says?.joining !== "ask" || priceOf(f, "joining")) return [];
+    const q = f.says.joining_quote;
+    return [h("p", { class: "golf-family" }, T("🎫 입회비가 있어요. 금액은 공식 페이지에 없으니 클럽에 물어보세요.", "🎫 There is a joining fee. The amount isn't on the official page, so ask the club."),
+      q ? h("small", { class: "muted fee-quote" }, T(`원문: “${q}”`, `From the site: “${q}”`)) : null)];
+  }
+
+  /** 골프장의 가족 회원권을 한 문장으로. 없으면 성인 2명이 따로 가입할 때의 합을 적어 견줄 수 있게 한다 */
+  function familyLine(f: Facility): HTMLElement {
+    const fam = priceOf(f, "family"), couple = priceOf(f, "couple"), one = priceOf(f, "adult"), join = priceOf(f, "joining"), s = f.says?.family;
+    const j = priceOf(f, "joining_family"), once = (p: Price | null, n = 1) => (p ? T(` + 입회비 $${num(p.amount * n)}`, ` + $${num(p.amount * n)} joining fee`) : "");
+    const text = fam ? T(`가족 회원권은 연 $${num(fam.amount)}${once(j)}.`, `Family membership: $${num(fam.amount)} a year${once(j)}.`)
+      : couple ? T(`부부 회원권은 연 $${num(couple.amount)}${once(j)}.`, `Couple membership: $${num(couple.amount)} a year${once(j)}.`)
+      : s === "ask" ? T("가족 회원권이 있어요. 요금은 공식 페이지에 없으니 클럽에 물어보세요.", "Family membership is available. The price isn't on the official page, so ask the club.")
+      : s === "none" ? T(`공식 요금표에 가족·부부 회원권이 없어요${f.web?.says?.includes("family") ? seen(f) : ""}.`, `The official price list has no family or couple membership${f.web?.says?.includes("family") ? seen(f) : ""}.`)
+      : T("가족 회원권이 있는지 확인하지 못했어요. 클럽에 물어보세요.", "We couldn't confirm whether there is a family membership. Ask the club.");
+    const two = one && !one.part ? T(` 성인 2명이 따로 가입하면 연 $${num(one.amount * 2)}${once(join, 2)}.`, ` Two adults joining separately: $${num(one.amount * 2)} a year${once(join, 2)}.`) : "";
+    return h("p", { class: "golf-family" }, `👪 ${text}${two}`, s === "ask" && f.says?.family_quote ? h("small", { class: "muted fee-quote" }, T(`원문: “${f.says.family_quote}”`, `From the site: “${f.says.family_quote}”`)) : null);
   }
 
   function spotDetail(s: Spot): HTMLElement {
@@ -619,14 +667,15 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   // '회원권' 화면과 뉴스 앱 레저 탭이 같이 쓴다. 지도 화면에서 고른 나이·종류 필터와 상관없이 늘 모든 클럽을 보여 준다.
   const clubs = facilities.filter((f) => f.kind === "golf");
   const opened = new Set<string>();   // 표에서 펼쳐 둔 클럽
-  let moreClubs = false;              // 연회비를 확인하지 못한 클럽까지 보기
 
   /** 수집기가 읽은 페이지 두 개까지. 주소로 알 수 있는 이름을 붙이고, 요금과 무관한 페이지는 뺀다 */
   function pageLinks(f: Facility): [string, string][] {
     const priced = f.fees.length > 0 || Object.keys(f.last ?? {}).length > 0, out: [string, string][] = [];
-    for (const url of f.src ?? []) {
+    const bare = (u: string) => u.replace(/^https?:\/\/(?:www\.)?/, "").replace(/[?#].*$/, "").replace(/\/$/, "");
+    for (const url of [f.web?.url, ...(f.src ?? []).filter((u) => bare(u) !== bare(f.web?.url ?? ""))]) {
+      if (!url) continue;
       const p = url.replace(/^https?:\/\/[^/]+/, "");
-      if (url === f.home || /privacy|contact|donate|hotel|member-home|^\/plan$/i.test(p)) continue;
+      if (bare(url) === bare(f.home ?? "") || /privacy|contact|donate|hotel|member-home|^\/plan$/i.test(p)) continue;
       const name = /green-?fee|visitors/i.test(p) ? T("⛳ 그린피 페이지", "⛳ Green fees page") : /book|tee-?time/i.test(p) ? T("📄 예약 페이지", "📄 Booking page")
         : /form\b|sign-?up/i.test(p) ? T("📄 가입 신청서", "📄 Application form")
         : /member|join|categor|subscri|regist/i.test(p) ? T("📄 가입 안내 페이지", "📄 Joining page")
@@ -661,11 +710,35 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
 
   const statusTag = (f: Facility): HTMLElement | null => (f.status === "waitlist" || f.status === "closed" ? h("small", { class: "tag" }, statusText(f)) : null);
 
+  const says = (ko: string, en: string, sub?: [string, string]): HTMLElement => h("td", { class: "say" }, T(ko, en), sub ? h("small", {}, T(sub[0], sub[1])) : null);
+  /** 연회비·입회비 칸. 금액이 없으면 까닭을 적는다: 문의(페이지에서 금액을 찾지 못함) · 있음(입회비가 있다고만 적힘) · 없음(없다고 적힘) · 안내 없음(요금표에 입회비 이야기가 없음) */
+  function feeCell(f: Facility, kind: "adult" | "joining"): HTMLElement {
+    const p = priceOf(f, kind), s = f.says?.[kind];
+    return p ? priceCell(p) : s === "zero" ? says("없음", "None") : s === "none" ? says("안내 없음", "Not listed")
+      : s === "ask" && kind === "joining" ? says("있음", "Yes", ["금액 문의", "ask for price"]) : says("문의", "Ask");
+  }
+  /** 가족 칸: 가족(없으면 부부) 회원권의 연회비와 입회비, 있음(요금은 문의), 없음(공식 요금표에 없음), 문의(확인 못 함) */
+  function familyCell(f: Facility): HTMLElement {
+    const fam = priceOf(f, "family"), p = fam ?? priceOf(f, "couple"), j = priceOf(f, "joining_family"), s = f.says?.family;
+    if (!p) return s === "ask" ? says("있음", "Yes", ["요금 문의", "ask for price"]) : s === "none" ? says("없음", "None") : says("문의", "Ask");
+    const td = priceCell(p);
+    if (!fam) td.append(h("small", {}, T("부부", "couple")));
+    if (j) td.append(h("small", {}, T(`입회비 $${num(j.amount)}`, `joining $${num(j.amount)}`)));
+    return td;
+  }
+  /** 공식 사이트 링크: 좁은 화면은 이름 아래에 '공식 사이트', 넓은 화면은 따로 칸에 주소 */
+  function siteLink(f: Facility, wideCell: boolean): HTMLElement | null {
+    if (!f.home) return wideCell ? h("span", { class: "muted" }, "—") : null;
+    const a = o.link(f.home, wideCell ? f.home.replace(/^https?:\/\/(?:www\.)?/, "").replace(/\/.*$/, "") : T("공식 사이트 ↗", "Website ↗"));
+    a.className = wideCell ? "golf-site" : "golf-site narrow";
+    a.setAttribute("aria-label", T(`${f.name} 공식 사이트`, `${f.name} website`));
+    return a;
+  }
+
   function golfRow(f: Facility): HTMLElement {
-    const d = distF(f), site = f.home ? o.link(f.home, "🌐") : h("span", { class: "muted" }, "—");
-    if (f.home) site.setAttribute("aria-label", T(`${f.name} 공식 사이트`, `${f.name} official site`));
-    return h("tr", {}, h("th", { scope: "row" }, clubName(f, "golf", 4, f.name), h("small", { class: "muted" }, [f.area, d != null ? `${d.toFixed(1)}km` : ""].filter(Boolean).join(" · ")), statusTag(f)),
-      priceCell(priceOf(f, "adult")), priceCell(priceOf(f, "joining")), h("td", { class: "wide" }, site));
+    const d = distF(f), name = f.name.replace(/ Golf Club$| \(공공 코스\)$/, "");
+    return h("tr", {}, h("th", { scope: "row" }, clubName(f, "golf", 5, name), h("small", { class: "muted" }, [f.area, d != null ? `${d.toFixed(1)}km` : ""].filter(Boolean).join(" ·\u00a0")), statusTag(f), siteLink(f, false)),
+      feeCell(f, "adult"), feeCell(f, "joining"), familyCell(f), h("td", { class: "wide" }, siteLink(f, true)));
   }
 
   const golfTable = h("div", { class: "table-wrap" });
@@ -678,14 +751,15 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     golfKrw.disabled = !o.fx;
     golfKrw.addEventListener("change", () => { krw = golfKrw.checked; renderAll(); });
     const body = [h("div", { class: "leisure-row" }, sel, h("label", { class: "leisure-krw", for: "golf-krw" }, golfKrw, T(" 원화로도 보기", " Show in won too"))), golfTable,
-      h("p", { class: "board-note" }, T("연회비는 성인 1인 정회원(18홀·7일) 기준이고, 다른 회원 종류이거나 언제 값인지 불확실하면 금액 아래에 적었어요. 클럽 이름을 누르면 전체 요금과 손익분기 계산이 바로 아래에 열려요. “—”는 공식 페이지에서 확인하지 못한 항목이에요. 입회 심사나 대기 명단이 있는 곳이 많으니 가입 전에 클럽에 꼭 확인하세요.",
-        "Annual fees are for one adult with full (18-hole, 7-day) membership; other membership types or prices of uncertain date are marked under the amount. Tap a club to open all its prices and a break-even calculator below it. “—” means we couldn't confirm it on the official page. Many clubs have joining checks or waitlists, so confirm with the club before you join.")
-        + (data?.updated_at ? T(` 자료 갱신 ${data.updated_at}`, ` Data updated ${data.updated_at}`) : ""))];
+      h("p", { class: "board-note" }, T("연회비는 성인 1인 정회원(18홀·7일) 기준이에요. 클럽 이름을 누르면 전체 요금·연락처·손익분기 계산이 열려요.", "Annual fees are for one adult with full (18-hole, 7-day) membership. Tap a club for all its prices, contact details and a break-even calculator."), h("br"),
+        T("문의: 공식 페이지에서 금액을 찾지 못함 · 없음: 공식 요금표에 없음 · 검색 확인: 공식 페이지의 값을 검색 결과로만 봄", "Ask: no price found on the official page · None: not on the official price list · From search: the official page's price, seen only in search results"), h("br"),
+        T("입회 심사·추천인·대기 명단이 있는 곳이 있으니 가입 전에 클럽에 꼭 확인하세요.", "Some clubs have joining checks, need nominators or have a waitlist, so confirm with the club before you join.") + (data?.updated_at ? T(` 자료 갱신 ${data.updated_at}`, ` Data updated ${data.updated_at}`) : ""))];
     if (!o.compact) return h("section", { class: "hood-card" }, h("h2", {}, T(`⛳ 골프장 회원권 (${clubs.length}곳)`, `⛳ Golf memberships (${clubs.length} clubs)`)), ...body);
     const full = clubs.map((f) => priceOf(f, "adult")).filter((p): p is Price => !!p && !p.part && !p.old).map((p) => p.amount);
     const lo = num(Math.min(...full)), hi = num(Math.max(...full));
+    const fams = clubs.filter((f) => priceOf(f, "family") || priceOf(f, "couple") || f.says?.family === "ask").length;
     const det = h("details", { class: "hood-card golf-fold" }, h("summary", {}, h("b", {}, T("⛳ 골프장 회원권", "⛳ Golf memberships")),
-      h("small", {}, full.length ? T(`정회원 연 $${lo}~${hi} (${full.length}곳 기준)`, `Full membership $${lo}–${hi} a year (${full.length} clubs)`) : T(`${clubs.length}곳`, `${clubs.length} clubs`))), ...body,
+      h("small", {}, full.length ? T(`${clubs.length}곳 · 정회원 연 $${lo}~${hi} · 가족 회원권 ${fams}곳`, `${clubs.length} clubs · full membership $${lo}–${hi} a year · family membership at ${fams}`) : T(`${clubs.length}곳`, `${clubs.length} clubs`))), ...body,
       h("a", { class: "link-btn", href: "./leisure.html#member" }, T("요트 클럽과 함께 여러 해 비용 비교 ›", "Compare multi-year costs with yacht clubs ›")));
     det.open = pref("golf", "shut", ["open", "shut"] as const) === "open";
     det.addEventListener("toggle", () => savePref("golf", det.open ? "open" : "shut"));
@@ -698,15 +772,9 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     golfKrw.checked = krw;
     const val = (f: Facility): number => (sort === "fee" ? priceOf(f, "adult")?.amount : distF(f)) ?? Number.POSITIVE_INFINITY;
     const items = [...clubs].sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : val(a) - val(b)));
-    const known = items.filter((f) => priceOf(f, "adult")), rest = items.filter((f) => !priceOf(f, "adult"));
-    const body = h("tbody", {}, ...known.map(golfRow));
-    if (rest.length) {
-      const more = h("button", { type: "button", class: "link-btn", "aria-expanded": String(moreClubs) }, moreClubs ? T("연회비를 확인하지 못한 곳 접기", "Hide clubs without a confirmed fee") : T(`연회비를 확인하지 못한 ${rest.length}곳도 보기`, `Show ${rest.length} clubs without a confirmed fee`));
-      more.addEventListener("click", () => { moreClubs = !moreClubs; renderGolf(); golfTable.querySelector<HTMLElement>(".club-more button")?.focus({ preventScroll: true }); });
-      body.append(h("tr", { class: "club-more" }, h("td", { colspan: "4" }, more)), ...(moreClubs ? rest.map(golfRow) : []));
-    }
+    const body = h("tbody", {}, ...items.map(golfRow));
     golfTable.replaceChildren(h("table", { class: "hood-table leisure-table golf-table" }, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "클럽"), h("th", { scope: "col" }, "연회비", h("small", {}, "성인 1인")),
-      h("th", { scope: "col" }, "입회비"), h("th", { scope: "col", class: "wide" }, "사이트"))), body));
+      h("th", { scope: "col" }, "입회비", h("small", {}, T("1회", "once"))), h("th", { scope: "col" }, T("가족", "Family"), h("small", {}, T("회원권", "plan"))), h("th", { scope: "col", class: "wide" }, "사이트"))), body));
   }
 
   // ── 가입 비용 비교 ──
@@ -729,17 +797,18 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
           h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "클럽"), h("th", { scope: "col", class: "wide" }, "연회비"), h("th", { scope: "col", class: "wide" }, "입회비"), h("th", { scope: "col" }, `${years}년 총액`))),
           h("tbody", {}, ...rows.map(({ f, c }) => {
             const ch = last(f.id);
-            const fee = priceOf(f, household), join = c.joining ? priceOf(f, "joining") : null;
+            const fee = priceOf(f, household), join = c.joining ? priceOf(f, c.kind) : null;
             return h("tr", {}, h("th", { scope: "row" }, clubName(f, "cost", 4, `${kindInfo(f.kind).icon} ${f.name}`),
               h("small", { class: "muted narrow" }, T("연 ", "Annual ") + priceText(fee) + (join ? T(" + 입회비 ", " + joining ") + priceText(join) : "")), statusTag(f), ch ? h("small", { class: "tag" }, `${typeof ch.old === "number" && typeof ch.new === "number" ? (ch.new >= ch.old ? "▲" : "▼") : "변경"} ${ch.date}`) : null),
               wide(priceCell(fee)), wide(priceCell(join)), h("td", {}, h("b", {}, `$${num(c.total)}`), won(c.total)));
           }))))
         : h("p", { class: "muted" }, "선택한 가입 유형의 요금이 확인된 클럽이 아직 없어요."),
-      h("p", { class: "board-note" }, "총액 = 연회비 × 기간 + 입회비 1회(성인 1인 입회비 기준 — 커플·가족 입회비는 클럽마다 달라 문의가 필요해요). 입회비가 “—”인 곳은 확인되지 않아 총액에 넣지 않았어요. 물가·요금 인상, 카트·라운드·행사 비용은 빼고, 대기 명단이면 가입까지 시간이 걸려요.")));
+      h("p", { class: "board-note" }, T("총액 = 연회비 × 기간 + 입회비 1회(가족 입회비가 따로 있으면 그 금액, 없으면 성인 1인 입회비). 입회비가 “—”인 곳은 확인되지 않아 총액에 넣지 않았어요. 물가·요금 인상, 카트·라운드·행사 비용은 빼고, 대기 명단이면 가입까지 시간이 걸려요.",
+        "Total = annual fee × years + one joining fee (the family joining fee where there is one, otherwise one adult's). Clubs showing “—” have no confirmed joining fee, so it isn't in the total. Price rises, carts, rounds and events aren't included, and a waitlist means joining takes time."))));
   }
 
   // ── 카드 ──
-  const feeOrder = ["adult", "couple", "family", "lesson", "child", "family_pass", "adult_entry", "social", "joining", "tour", "berth", "hire", "student", "junior", "greenfee18", "greenfee9", "other"];
+  const feeOrder = ["adult", "couple", "family", "lesson", "child", "family_pass", "adult_entry", "social", "joining", "joining_family", "tour", "berth", "hire", "student", "junior", "greenfee18", "greenfee9", "other"];
   const feeRank = (x: Fee) => (feeOrder.includes(x.kind) ? feeOrder.indexOf(x.kind) : feeOrder.length);
   const changedRecently = (id: string) => (data?.changes ?? []).some((c) => c.id === id && Date.now() - new Date(c.date).getTime() < 120 * 86400000);
 
@@ -776,7 +845,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
 
   function card(f: Facility): HTMLElement {
     const d = distF(f), pb = priceBadge(f), ki = kindInfo(f.kind);
-    const top = [...f.fees].sort((a, b) => feeRank(a) - feeRank(b)).slice(0, 2).map((x) => `${x.label.replace(/\s*\(.*?\)\s*/g, " ").trim().slice(0, 26)} ${money(x.amount, x.period)}`);
+    const top = f.fees.filter((x) => f.kind !== "golf" || ["adult", "joining", "greenfee18"].includes(x.kind)).sort((a, b) => feeRank(a) - feeRank(b)).slice(0, 2).map((x) => `${x.label.replace(/\s*\(.*?\)\s*/g, " ").trim().slice(0, 26)} ${money(x.amount, x.period)}`);
     const name = h("button", { type: "button", class: "lc-name" }, f.name);
     name.addEventListener("click", () => select({ fac: f.id }));
     const star = h("button", { type: "button", class: "lc-star", "aria-pressed": String(favs.includes(f.id)), "aria-label": `${f.name} 즐겨찾기`, title: "즐겨찾기" }, favs.includes(f.id) ? "★" : "☆");

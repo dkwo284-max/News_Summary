@@ -221,6 +221,7 @@ def script_prices(html: str, text: str) -> list[str]:
     have = {re.sub(r"[$,\s]|\.00$", "", m) for m in MONEY.findall(text)}
     out: list[str] = []
     for body in re.findall(r"(?is)<script\b[^>]*>(.*?)</script>", html):
+        body = re.sub(r"\\u00(3[cCeE]|26|27|22)", lambda m: chr(int(m.group(1), 16)), body)      # "\\u003e$145 per year" → ">$145 per year"
         for m in re.finditer(r"\$\s?\d[\d,]{2,}(?:\.\d{2})?", body):
             if re.sub(r"[$,\s]|\.00$", "", m.group()) in have:
                 continue
@@ -275,9 +276,16 @@ def _pdf_to_text(data: bytes) -> str:
         return ""
 
 
+# 페이지 대신 사람인지 확인하는 화면이 온 경우. 우회하지 않는다: 읽지 못한 것으로 보고 이전 값을 그대로 두며, 이번 실행에서는 그 사이트를 더 열지 않는다
+BOT_CHECK = re.compile(r"request is being verified|checking your browser|verify(?:ing)? (?:that )?you are (?:a )?human|enable javascript and cookies to continue", re.I)
+BLOCKED: set[str] = set()
+
+
 def fetch_page(client: httpx.Client, url: str) -> tuple[str, str]:
     """(글, 원본 HTML). 실패하면 빈 값."""
     r = None
+    if urlparse(url).netloc in BLOCKED:
+        return "", ""
     for attempt in range(2):
         try:
             r = client.get(url)
@@ -297,7 +305,12 @@ def fetch_page(client: httpx.Client, url: str) -> tuple[str, str]:
     ctype = r.headers.get("content-type", "")
     if "pdf" in ctype or url.lower().split("?")[0].endswith(".pdf"):
         return _pdf_to_text(r.content), ""
-    return _html_to_text(r.text), r.text
+    text = _html_to_text(r.text)
+    if len(text) < 500 and BOT_CHECK.search(text):
+        BLOCKED.add(urlparse(url).netloc)
+        log.warning("leisure: 확인 화면만 와서 읽지 못함 %s", url)
+        return "", ""
+    return text, r.text
 
 
 def link_rank(words: str) -> int:
@@ -501,8 +514,8 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
                 f["kind"] = "other"
     else:
         for f in out:
-            if f["kind"] == "adult" and (NOT_PLAYING.search(f["label"]) or (f["amount"] < 300 and re.search(r"\bhandicap\b", f.get("quote") or "", re.I))):
-                f["kind"] = "other"
+            if f["kind"] == "adult" and (NOT_PLAYING.search(f["label"]) or (f["period"] in ("year", "season") and f["amount"] < 300)):
+                f["kind"] = "other"             # 연 $300이 안 되는 것은 핸디캡 등록·제휴 회원이거나 공공 코스에서 활동하는 클럽의 회비라, 라운드가 들어 있는 연회비가 아니다
             elif f["kind"] == "joining":
                 whole = WHOLE_JOINING.search(f.get("quote") or "")
                 if whole:                       # "$300 (that's a $500 Joining Fee less the $200 Application Fee)" → 전체 입회비는 500
@@ -715,6 +728,8 @@ def clean_note(note: str, text: str, today: str) -> str:
     m = re.match(r"\s*((?:19|20)\d\d)(?:\s*/\s*(?:20)?\d\d)?년 기준[\s,.:·-]*", note)
     if m and (m.group(1) not in text or int(m.group(1)) >= int(today[:4]) - 1):
         note = note[m.end():]
+    if re.fullmatch(r"[\d\s/~–-]+(?:년도?|시즌|기준|적용|\s)*\.?", note) and int(max(re.findall(r"20\d\d", note) or ["0"])) >= int(today[:4]) - 1:
+        return ""          # 지금 '2026/2027 시즌'이라고만 적은 메모는 시즌 칸과 겹친다. 오래된 해는 남긴다
     return note.strip()[:80]
 
 
@@ -739,6 +754,7 @@ def still_there(fee: dict, text: str) -> bool:
 
 
 CLOSED_WORDS = re.compile(r"clos|\bfull\b|not (?:currently |presently )?(?:be )?(?:accept|tak|open|avail)|no (?:new|longer|vacanc)|unable to|suspend|paus|on hold|capacity", re.I)
+OPEN_WORDS = re.compile(r"\bopen|accept|welcom|\bjoin|appl(?:y|ic)|regist|sign[\s-]*up|enrol|availab|interested|encourag|vacanc|\bspaces?\b|new members?|enquir|\bbecom\w*|invit", re.I)
 WAIT_WORDS = re.compile(r"wait(?:ing)?[\s-]*list|wait to join|register (?:your |an )?interest|expressions? of interest", re.I)
 # 일부 회원만 이야기하는 문장(주니어·평일·9홀 등)과, 그래도 성인 정회원까지 말한다고 볼 수 있는 말
 SOME_ONLY = re.compile(r"\b(?:junior|youth|student|child(?:ren)?|weekday|mid[\s-]?week|(?:9|nine)[\s-]hole|off[\s-]peak|social|country|corporate)s?\b", re.I)
@@ -764,7 +780,7 @@ def clean_status(row: dict, text: str) -> tuple[str, str]:
     need = {"closed": CLOSED_WORDS, "waitlist": WAIT_WORDS}.get(st)
     if need and (not need.search(q) or (SOME_ONLY.search(q) and not ADULT_WORDS.search(q))):   # 주니어·평일 회원만 마감인 문장은 정회원 가입 상태가 아니다
         return "unknown", ""
-    if st == "open" and WAIT_WORDS.search(q) and not re.search(r"\bno\s+wait", q, re.I):   # '관심 등록을 남기세요'는 가입을 받는다는 근거가 아니다
+    if st == "open" and (not OPEN_WORDS.search(q) or (WAIT_WORDS.search(q) and not re.search(r"\bno\s+wait", q, re.I))):   # '2027 Membership & Subscriptions' 같은 제목이나 '관심 등록을 남기세요'는 가입을 받는다는 근거가 아니다
         return "unknown", ""
     if need and ONE_KIND.search(q) and "adult" not in whose(text, q, row.get("fees") or []):
         return "unknown", ""
@@ -1056,6 +1072,9 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
     for f in facilities:  # 이전 실행 값도 같은 규칙으로 정리(여러 번 적용해도 결과가 같다)
         f["fees"] = normalize_primary(f.get("fees", []), f["kind"])
     facilities = [merge_manual(f, manual) for f in facilities]
+    for f in facilities:
+        if (f.get("web") or {}).get("note") and f["id"] not in own_note:
+            f["note"] = ""            # 같은 내용을 두 번 적지 않게, 직접 확인해 적은 메모만 보여 준다
     facilities = [f for f in facilities if not f.get("hide")]
     cutoff = date.fromisoformat(today).toordinal() - 400
     history = [c for c in old.get("changes", []) if date.fromisoformat(c["date"]).toordinal() >= cutoff] + changes

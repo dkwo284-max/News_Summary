@@ -822,8 +822,8 @@
     "family": "none",
     "joining": "none"
    },
-   "note": "코스 공식 사이트(chamberlainpark.co.nz)는 12월 25일에 열리지 않아(보안 인증서 오류) 링크는 이 코스에서 활동하는 클럽 사이트로 걸었어요. 금액은 검색 결과에 나온 그 사이트의 2026년 요금표예요. 시즌권에는 핸디캡 등록비(연 $145)가 들어 있지 않아요.",
-   "note_en": "The course's own site (chamberlainpark.co.nz) didn't open on 25 December (security certificate error), so the link goes to the club based here. Prices are from that site's 2026 price list as shown in search results. The season pass doesn't include handicap registration ($145 a year).",
+   "note": "코스 공식 사이트(chamberlainpark.co.nz)는 12월 25일에 열리지 않아(보안 인증서 오류) 링크는 이 코스에서 활동하는 클럽 사이트로 걸었어요. 금액은 검색 결과에 나온 코스 사이트의 2026년 요금표예요. 시즌권에는 클럽 회비(핸디캡 등록 포함, 연 $145)가 들어 있지 않아요.",
+   "note_en": "The course's own site (chamberlainpark.co.nz) didn't open on 25 December (security certificate error), so the link goes to the club based here. Prices are from the course site's 2026 price list as shown in search results. The season pass doesn't include club membership with a handicap ($145 a year).",
    "fees": [
     {
      "label": "Full Adult Season Pass (7 days)",
@@ -858,6 +858,21 @@
    "url": "https://www.northshoregolfclub.co.nz/membership-types",
    "note": "공식 ‘Membership types’ 페이지에 2027년 요금(2026년 10월 개정)이 있지만, 눌러야 펼쳐지는 표라 금액을 자동으로 읽지 못했어요. 페이지를 직접 열어 보세요. 라운드마다 코스 이용료 $6(18홀)가 따로 있어요.",
    "note_en": "The official “Membership types” page has the 2027 prices (updated October 2026), but they sit in fold-out sections we can't read automatically, so please open the page. A $6 course fee applies per 18 holes."
+  }
+ },
+ "g-raggc": {
+  "web": {
+   "date": "2026-12-25",
+   "url": "https://raggc.com/membership/why-become-a-member",
+   "says": {
+    "adult": "ask",
+    "joining": "ask",
+    "family": "none"
+   },
+   "status": "waitlist",
+   "status_quote": "Our waitlist for 2027 is now open for applications.",
+   "note": "연회비와 입회비는 ‘POA(문의)’라고만 적혀 있어요. 신청할 때 추천인 6명이 필요하고, 돌려받지 못하는 접수비 $1,000은 입회하면 입회비에서 빼 줘요. 회원의 가족·배우자가 골프를 처음 시작할 때 2년까지 쓰는 Transitional 회원이 따로 있어요.",
+   "note_en": "The annual and joining fees are listed only as “POA” (price on application). You need six referees, and the non-refundable $1,000 administration fee is credited towards the joining fee if you're accepted. There is a Transitional category, limited to two years, for new golfers who are partners or family of current members."
   }
  }
 }

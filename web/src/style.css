@@ -575,10 +575,18 @@ legend { font-weight: 700; margin-bottom: 6px; }
 .leisure-table .club-open > td { white-space: normal; text-align: left; padding: 10px 6px 14px; background: rgba(127,127,127,.07); }
 .leisure-table .club-open > td > * { width: 0; min-width: 100%; }   /* 펼친 내용이 위 칸들의 너비를 바꾸지 않게 */
 .leisure-table .club-open small { display: inline; } .leisure-table .club-open .fee-quote { display: block; }
-.leisure-table .club-more > td { text-align: left; padding: 4px 3px; white-space: normal; } .club-more button { white-space: normal; text-align: left; }
 /* 골프 표: 줄이 늘거나 원화를 켜도 칸이 움직이지 않게 너비를 정해 둔다(이름 칸이 나머지) */
-.golf-table th:nth-child(2) { width: 23%; } .golf-table th:nth-child(3) { width: 19%; } .golf-table th:nth-child(4) { width: 12%; }
-@media (max-width: 559.98px) { .golf-table th:nth-child(2) { width: 28%; } .golf-table th:nth-child(3) { width: 23%; } .golf-table td small { white-space: normal; } }
+.golf-table th:nth-child(2) { width: 17%; } .golf-table th:nth-child(3) { width: 14%; } .golf-table th:nth-child(4) { width: 17%; } .golf-table th:nth-child(5) { width: 27%; }
+.golf-table td.say { color: var(--muted); }
+.golf-family { margin: 8px 0; }
+.golf-table td.wide { white-space: normal; }
+.golf-site { color: var(--accent); font-weight: 400; font-size: .75rem; overflow-wrap: anywhere; }
+.golf-table .golf-site.narrow { display: none; }
+@media (max-width: 559.98px) {
+  .golf-table th:nth-child(2) { width: 22%; } .golf-table th:nth-child(3) { width: 20%; } .golf-table th:nth-child(4) { width: 21%; }
+  .golf-table th, .golf-table td.say, .golf-table td small { white-space: normal; word-break: keep-all; }
+  .golf-table .golf-site.narrow { display: inline-flex; align-items: center; min-height: 28px; }
+}
 /* 뉴스 앱 레저 탭: 요금 범위가 보이는 한 줄로 접어 둔 골프장 회원권 */
 .golf-fold > summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 10px; min-height: 44px; list-style: none; cursor: pointer; }
 .golf-fold > summary::-webkit-details-marker { display: none; }

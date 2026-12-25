@@ -528,7 +528,16 @@ def test_joining_fee_without_amount_and_ask_us_sentences():
     assert "adult" not in leisure.page_says([_fee("adult", 2000, "Full")], ask)
     cheap = leisure.normalize_primary([_fee("adult", 140, "Annual fee", "Handicap included in $140 annual fee")], "golf")
     assert cheap[0]["kind"] == "other"                                                              # 핸디캡만 주는 클럽 회비는 정회원 연회비가 아니다
+    assert leisure.normalize_primary([_fee("adult", 145, "Annual fee", "$145 per year")], "golf")[0]["kind"] == "other"
+    assert leisure.normalize_primary([_fee("adult", 145, "Annual fee", "$145 per year")], "sailing")[0]["kind"] == "adult"   # 골프장만의 규칙
     assert leisure.normalize_primary([_fee("adult", 1730, "Full", "Full $1,730 handicap included")], "golf")[0]["kind"] == "adult"
+
+
+def test_a_heading_is_not_proof_that_joining_is_open():
+    t = "202/2027 Membership & Subscriptions. REGISTER NOW. Interested in joining? If you are interested in becoming a part of the club, please phone us."
+    q = lambda s: leisure.clean_status({"status": "open", "status_quote": s}, t)[0]  # noqa: E731
+    assert q("202/2027 Membership & Subscriptions") == "unknown"
+    assert q("REGISTER NOW") == q("Interested in joining?") == q("If you are interested in becoming a part of the club") == "open"
 
 
 def test_open_waitlist_is_a_waitlist():
@@ -598,8 +607,48 @@ def test_a_new_official_address_is_not_a_price_change():
     assert [c["new"] for c in leisure.detect_changes({**new, "checked": "2026-12-25"}, again, "2027-09-10")] == [1800]
 
 
+def test_note_that_is_only_a_season_is_dropped():
+    assert leisure.clean_note("2026/2027 시즌", "2026/2027", "2026-12-25") == leisure.clean_note("2026/27 시즌 기준.", "2026/27", "2026-12-25") == ""
+    assert leisure.clean_note("2명의 현회원 추천 필요", "", "2026-12-25") == "2명의 현회원 추천 필요"
+    assert leisure.clean_note("2022년 기준", "2022 fees", "2026-12-25") == "2022년 기준"                    # 오래된 요금표라는 표시는 남는다
+
+
 def test_note_keeps_only_a_really_old_year():
     assert leisure.clean_note("2017년 기준", "2022 Membership Structure", "2026-12-25") == ""              # 글에 없는 연도
     assert leisure.clean_note("2026/2027년 기준", "2026/2027 fees", "2026-12-25") == ""                    # 지금 요금표
     assert leisure.clean_note("2026년 기준 30세 미만 입회비 면제", "2026 fees", "2026-12-25") == "30세 미만 입회비 면제"
     assert leisure.clean_note("2022년 기준, 전화 문의", "2022 fees", "2026-12-25") == "2022년 기준, 전화 문의"
+
+
+def test_a_bot_check_page_is_not_read_and_old_values_stay():
+    """확인 화면이 대신 오면 읽지 못한 것으로 보고, 같은 사이트를 더 열지 않는다. 요금·판단·확인일은 이전 그대로."""
+    asked: list[str] = []
+
+    def handler(request):
+        if "nominatim" in request.url.host:
+            return httpx.Response(200, json=[])
+        asked.append(request.url.path)
+        return httpx.Response(200, text="<html><body><p>Please wait while your request is being verified...</p></body></html>", headers={"content-type": "text/html"})
+
+    old = {"id": "g-a", "kind": "golf", "name": "A", "ll": [-36.8, 174.7], "checked": "2026-12-01", "text_hash": "x", "status": "waitlist", "status_quote": "Waitlist is open.",
+           "fees": [_fee("greenfee18", 200.0, "Visitor", period="round")], "says": {"adult": "ask", "family": "none"}}
+    src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "home": "https://a.nz", "pages": ["https://a.nz/m", "https://a.nz/n"]}]}
+    leisure.time.sleep = lambda s: None
+    leisure.BLOCKED.clear()
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        out = leisure.build(src, {}, {"facilities": [old]}, client, lambda n: (_ for _ in ()).throw(AssertionError("AI")), "2026-12-26", force=True)
+    leisure.BLOCKED.clear()
+    got = out["facilities"][0]
+    assert asked == ["/m"] and out["new_changes"] == []
+    assert (got["says"], got["status"], got["checked"], len(got["fees"])) == (old["says"], "waitlist", "2026-12-01", 1) and "unread" not in got
+
+
+def test_script_text_escapes_and_double_notes():
+    html = '<script>self.push("\\u003cp\\u003e$145 per year\\u003c/p\\u003e")</script>'
+    assert leisure.script_prices(html, "") == ["$145 per year"]
+    src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A"}, {"id": "g-b", "kind": "golf", "name": "B", "note": "손으로 적은 안내"}]}
+    web = {"web": {"date": "2026-12-25", "note": "직접 확인한 메모"}}
+    old = {"facilities": [{"id": i, "kind": "golf", "name": i, "ll": [-36.8, 174.7], "fees": [], "note": "AI 메모"} for i in ("g-a", "g-b")]}
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=[]))) as client:
+        out = leisure.build(src, {"g-a": web, "g-b": web}, old, client, lambda n: None, "2026-12-26")
+    assert [f["note"] for f in out["facilities"]] == ["", "손으로 적은 안내"]
