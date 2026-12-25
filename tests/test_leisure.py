@@ -46,6 +46,21 @@ def test_discover_links_same_site_and_fee_words():
     assert leisure.discover_links(html, "https://club.nz/") == ["https://club.nz/membership", "https://club.nz/green-fees"]
 
 
+def test_golf_reads_membership_pages_before_booking_pages():
+    menu = ["tee-booking", "tee-booking?ComeFromCat=1397", "program-book?ComeFromCat=1397", "green-fees?ComeFromCat=1398", "tee-booking?ComeFromCat=1398",
+            "categories-and-options?ComeFromCat=1399", "online-membership-form?ComeFromCat=1399", "online-membership-form"]
+    html = "".join(f'<a href="/{m}">x</a>' for m in menu)
+    got = leisure.discover_links(html, "https://club.nz/", member_first=True)
+    assert got == ["https://club.nz/categories-and-options?ComeFromCat=1399", "https://club.nz/green-fees?ComeFromCat=1398", "https://club.nz/online-membership-form?ComeFromCat=1399"]
+    assert leisure.discover_links(html, "https://club.nz/")[0] == "https://club.nz/tee-booking"      # 다른 시설은 예전 순서 그대로
+
+    leisure.time.sleep = lambda s: None
+    pages = {"/": html, "/categories-and-options": "<p>Full Playing $1,325</p>", "/green-fees": "<p>Visitor $60</p>"}
+    with httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, text=pages.get(r.url.path, "booking"), headers={"content-type": "text/html"}))) as client:
+        text, used = leisure.collect_text(client, {"kind": "golf", "home": "https://club.nz/"})
+    assert "Full Playing $1,325" in text and used[1].startswith("https://club.nz/categories-and-options")
+
+
 def test_focus_keeps_fee_lines_when_long():
     lines = [f"filler line {i}" for i in range(400)] + ["Full membership $1,885"] + [f"more filler {i}" for i in range(400)]
     out = leisure.focus("\n".join(lines), 500)

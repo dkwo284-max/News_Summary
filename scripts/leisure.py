@@ -171,10 +171,19 @@ def fetch_page(client: httpx.Client, url: str) -> tuple[str, str]:
     return _html_to_text(r.text), r.text
 
 
-def discover_links(html: str, base: str, limit: int = 3) -> list[str]:
-    """홈페이지에서 요금·회원 관련 링크를 최대 limit 개 찾는다(같은 사이트만)."""
+def link_rank(words: str) -> int:
+    """회원권을 보는 곳(골프·요트)에서 먼저 읽을 순서: 회원 종류 → 요금 → 그 밖, 예약·신청서·매장 페이지는 뒤로."""
+    later = re.search(r"form\b|sign-?up|book|tee[ -]?time|my-|member-home|corporate|pro-?shop|gift|voucher", words, re.I)
+    return (3 if later else 0) + (0 if re.search(r"categor|member|subscri|package", words, re.I) else 1 if re.search(r"fee|pric|rate|cost", words, re.I) else 2)
+
+
+def discover_links(html: str, base: str, limit: int = 3, member_first: bool = False) -> list[str]:
+    """홈페이지에서 요금·회원 관련 링크를 최대 limit 개 찾는다(같은 사이트만).
+    member_first 면 나온 순서 대신 link_rank 순서로 고른다(예약 링크가 먼저 나와 요금 페이지를 놓치지 않게)."""
     host = urlparse(base).netloc
     out: list[str] = []
+    rank: dict[str, int] = {}
+    seen: set[str] = set()
     for m in re.finditer(r'(?is)<a\s[^>]*href=["\']([^"\'#]+)["\'][^>]*>(.*?)</a>', html or ""):
         href, label = m.group(1), re.sub(r"<[^>]+>", " ", m.group(2))
         url = urljoin(base, href)
@@ -183,11 +192,14 @@ def discover_links(html: str, base: str, limit: int = 3) -> list[str]:
         if SKIP_LINKS.search(label) or SKIP_LINKS.search(urlparse(url).path):
             continue
         if LINK_WORDS.search(label) or LINK_WORDS.search(urlparse(url).path):
-            if url not in out:
+            page = re.sub(r"[?&]ComeFromCat=\d+", "", url) if member_first else url    # 메뉴 번호만 다른 같은 페이지
+            if page not in seen:
+                seen.add(page)
                 out.append(url)
-        if len(out) >= limit:
+                rank[url] = link_rank(f"{label} {urlparse(url).path}")
+        if len(out) >= limit and not member_first:
             break
-    return out
+    return sorted(out, key=rank.__getitem__)[:limit] if member_first else out
 
 
 def focus(text: str, limit: int) -> str:
@@ -215,12 +227,13 @@ def collect_text(client: httpx.Client, fac: dict) -> tuple[str, list[str]]:
     pages = list(fac.get("pages") or [])
     chunks, used = [], []
     home_html = ""
+    member_first = fac.get("kind") in ("golf", "sailing")
     if not pages and fac.get("home"):
         text, home_html = fetch_page(client, fac["home"])
         if text:
             chunks.append(f"[{fac['home']}]\n{focus(text, PAGE_CHARS // 2)}")
             used.append(fac["home"])
-        pages = discover_links(home_html, fac["home"])
+        pages = discover_links(home_html, fac["home"], member_first=member_first)
     explicit = bool(fac.get("pages"))
     for url in pages[:3]:
         text, _ = fetch_page(client, url)
@@ -233,7 +246,7 @@ def collect_text(client: httpx.Client, fac: dict) -> tuple[str, list[str]]:
         if text:
             chunks.append(f"[{fac['home']}]\n{focus(text, PAGE_CHARS // 2)}")
             used.append(fac["home"])
-        for url in discover_links(home_html, fac["home"])[:2]:
+        for url in discover_links(home_html, fac["home"], member_first=member_first)[:2]:
             text, _ = fetch_page(client, url)
             if text:
                 chunks.append(f"[{url}]\n{focus(text, PAGE_CHARS)}")
@@ -684,6 +697,8 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                     log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠 (%s)", fac["id"], fee_hints(client, fac, text, used))
                     continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
                 fac.pop("unread", None)
+                if not fees or (fac["kind"] == "golf" and not any(f["kind"] == "adult" for f in fees)):
+                    log.info("leisure: %s 연회비를 찾지 못함 (%s)", fac["id"], fee_hints(client, fac, text, used))
                 fac["fees"] = fees
                 status, squote = clean_status(row, text)
                 if row.get("status") in ("closed", "waitlist") or (status == "unknown" and row.get("status") not in (None, "", "unknown")):
