@@ -42,7 +42,8 @@ STATUS = ["open", "waitlist", "closed", "unknown"]
 BATCH = 3             # AI 한 번에 보내는 시설 수(작게 보내야 과부하·한도에 덜 걸림)
 PAGE_CHARS = 5000     # 페이지당 AI 에 보내는 최대 글자
 FACILITY_CHARS = 8000
-LINK_WORDS = re.compile(r"member|subscri|fee|rate|green|price|pricing|join|categor|cost|admission|entry|ticket|casual|visit|hours|opening|book|timetable|plan", re.I)
+_FEE, _RATE = r"(?<!cof)fee", r"(?<![a-z])rates?(?![a-z])"     # coffee, curated·corporate 속의 글자는 요금이 아니다
+LINK_WORDS = re.compile(rf"member|subscri|{_FEE}|{_RATE}|green|price|pricing|join|categor|cost|admission|entry|ticket|casual|visit|hours|opening|book|timetable|plans\b", re.I)
 DETAIL_KEYS = ("booking", "parking", "bring", "busy", "hours", "hours_osm")
 FILL_RETRY_DAYS = 30  # 읽었는데 운영 시간이 없던 곳은 30일 뒤에 한 번 더 시도
 BOOKING = ["required", "recommended", "walkin", "unknown"]  # Gemini 스키마는 빈 문자열 enum 을 받지 않는다
@@ -174,7 +175,7 @@ def fetch_page(client: httpx.Client, url: str) -> tuple[str, str]:
 def link_rank(words: str) -> int:
     """회원권을 보는 곳(골프·요트)에서 먼저 읽을 순서: 회원 종류 → 요금 → 그 밖, 예약·신청서·매장 페이지는 뒤로."""
     later = re.search(r"form\b|sign-?up|book|tee[ -]?time|my-|member-home|corporate|pro-?shop|gift|voucher", words, re.I)
-    return (3 if later else 0) + (0 if re.search(r"categor|member|subscri|package", words, re.I) else 1 if re.search(r"fee|pric|rate|cost", words, re.I) else 2)
+    return (3 if later else 0) + (0 if re.search(r"categor|member|subscri|package", words, re.I) else 1 if re.search(rf"{_FEE}|pric|{_RATE}|cost", words, re.I) else 2)
 
 
 def discover_links(html: str, base: str, limit: int = 3, member_first: bool = False) -> list[str]:

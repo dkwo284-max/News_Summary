@@ -44,6 +44,8 @@ def test_discover_links_same_site_and_fee_words():
     html = ('<a href="/membership">Membership</a><a href="/about">About</a><a href="https://other.com/fees">Fees</a>'
             '<a href="/green-fees">Green fees</a><a href="/img/logo.png">Join</a>')
     assert leisure.discover_links(html, "https://club.nz/") == ["https://club.nz/membership", "https://club.nz/green-fees"]
+    other = "".join(f'<a href="/{p}">x</a>' for p in ("plan", "explore/hotel-curated-by-fable", "corporate-days", "our-coffee", "rates-2026", "fee-schedule"))
+    assert leisure.discover_links(other, "https://club.nz/") == ["https://club.nz/rates-2026", "https://club.nz/fee-schedule"]
 
 
 def test_golf_reads_membership_pages_before_booking_pages():
