@@ -346,6 +346,11 @@ def test_page_without_any_price_keeps_old_values_and_old_check_date():
     prev = {"text_hash": "old", "fees": [_fee("adult", 2130.0, "7 Days", "7 Days | $2,130 +")]}
     fac, changes = _reread("Please contact the office for prices.", {"fees": []}, prev)
     assert fac["fees"][0]["amount"] == 2130.0 and fac["checked"] == "2026-11-13" and fac["text_hash"] == "old" and changes == []
+    assert fac["unread"] == "2026-12-21"      # 화면은 '이전 값 11/13'으로 표시
+    again, _ = _reread("7 Days | $2,130 +", {"fees": prev["fees"]}, {**fac})      # 다시 읽히면 표시를 지운다
+    assert "unread" not in again and again["checked"] == "2026-12-21"
+    same, _ = _reread("7 Days | $2,130 +", {"fees": []}, {**fac, "text_hash": "same"})      # 요금을 확인했던 글로 돌아온 경우
+    assert "unread" not in same and same["checked"] == "2026-12-21"
 
 
 def test_picking_another_membership_type_is_not_a_price_change():

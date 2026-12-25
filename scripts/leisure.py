@@ -578,6 +578,13 @@ def clean_details(d: dict | None, text: str) -> dict:
     return out
 
 
+def fee_hints(client: httpx.Client, fac: dict, text: str, used: list[str]) -> str:
+    """요금을 못 읽었을 때 사람이 페이지 주소를 고칠 수 있게 남기는 단서: 읽은 주소, 글 속 금액, 홈페이지의 회원·요금 링크."""
+    money = [m.strip() for m in re.findall(r"[^\n$]{0,40}\$\s?\d[\d,.]*", text)][:10]
+    links = discover_links(fetch_page(client, fac["home"])[1], fac["home"], 30) if fac.get("home") else []
+    return f"읽은 주소 {used} | 글 속 금액 {money or '없음'} | 홈페이지 링크 {links}"
+
+
 def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, today: str, only: set[str] | None = None,
           seed_hashes: bool = False, refresh_details: bool = False, fill: int = 0, osm_hours: set[str] | None = None,
           force: bool = False) -> dict:
@@ -618,7 +625,7 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                "note": s.get("note") or prev.get("note", ""), "checked": prev.get("checked", ""), "src": prev.get("src", []),
                "text_hash": prev.get("text_hash", ""), "ages": s.get("ages"), "indoor": s.get("indoor"),
                "free": s.get("free") or None, "chain": s.get("chain") or None, "brand": s.get("brand")}
-        for k in ("details", "details_tried", "last", "status_quote"):
+        for k in ("details", "details_tried", "last", "status_quote", "unread"):
             if k in prev:
                 fac[k] = prev[k]
         if s.get("season"):
@@ -636,6 +643,7 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
         h = text_hash(text)
         if prev.get("text_hash") == h and prev.get("fees") and not force and not (refresh_details and "details" not in prev) and s["id"] not in fill_ids:
             fac["checked"] = today        # 페이지가 그대로라 이전에 읽은 값이 여전히 유효
+            fac.pop("unread", None)
             unchanged += 1
         elif seed_hashes and prev.get("fees") and not prev.get("text_hash"):
             fac["text_hash"] = h          # 이미 읽어 둔 값의 지문만 기록(AI 없음) — 다음부터 바뀐 페이지만 AI 로
@@ -672,8 +680,10 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                 fac["details"] = clean_details(row.get("details"), text)   # 빈 dict 라도 남겨 '이미 읽음'을 표시
                 fac["details_tried"] = today
                 if before["fees"] and not fees:
-                    log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠", fac["id"])
+                    fac["unread"] = today     # 화면이 지금 값과 구분해 '이전 값'으로 보여 준다
+                    log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠 (%s)", fac["id"], fee_hints(client, fac, text, used))
                     continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
+                fac.pop("unread", None)
                 fac["fees"] = fees
                 status, squote = clean_status(row, text)
                 if row.get("status") in ("closed", "waitlist") or (status == "unknown" and row.get("status") not in (None, "", "unknown")):

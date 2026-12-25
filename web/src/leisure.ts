@@ -22,7 +22,7 @@ interface LastFee { label: string; amount: number; period: string; date: string 
 interface Facility {
   id: string; kind: Kind; name: string; area?: string; ll: [number, number] | null; home?: string; gmaps: string;
   fees: Fee[]; status?: string; status_quote?: string; season?: string; note?: string; checked?: string; rating?: Rating; src?: string[];
-  ages?: Age[]; indoor?: boolean; free?: boolean; chain?: boolean; brand?: string | null; details?: Details; last?: Record<string, LastFee>;
+  ages?: Age[]; indoor?: boolean; free?: boolean; chain?: boolean; brand?: string | null; details?: Details; last?: Record<string, LastFee>; unread?: string;
 }
 interface OsmData { updated_at: string; facilities: Record<string, OsmInfo> }
 interface Change { date: string; id: string; name: string; field: string; old: number | string; new: number | string }
@@ -102,6 +102,7 @@ const CBD: [number, number] = WAITEMATA.ll;   // 기준을 고르지 않았을 �
 const PERIOD: Record<string, string> = { year: "/년", season: "/시즌", month: "/월", week: "/주", day: "/일", hour: "/시간", round: "/라운드", once: " (1회)", person: "/인" };
 const PERIOD_EN: Record<string, string> = { year: "/year", season: "/season", month: "/month", week: "/week", day: "/day", hour: "/hour", round: "/round", once: " (once)", person: "/person" };
 const STATUS: Record<string, string> = { open: "가입 가능", waitlist: "대기 명단", closed: "신규 마감", unknown: "미확인" };
+const STATUS_EN: Record<string, string> = { open: "open to new members", waitlist: "waitlist", closed: "closed to new members", unknown: "not confirmed" };
 const FIELD: Record<string, string> = { adult: "성인 연회비", couple: "커플 연회비", family: "가족 연회비", joining: "입회비", greenfee18: "방문자 18홀", status: "가입 상태" };
 const FIELD_EN: Record<string, string> = { adult: "annual fee", couple: "couple fee", family: "family fee", joining: "joining fee", greenfee18: "visitor 18 holes" };
 const RATING_KEY = "daily-brief:leisure-ratings";
@@ -149,12 +150,17 @@ function priceOf(f: Facility, kind: string): Price | null {
   if (x && (kind === "joining" || x.period === "year" || x.period === "season")) {
     const p = kind === "adult" ? PART.find(([re]) => re.test(x.label)) : undefined;
     const y = [...(f.season ?? "").matchAll(/20\d\d/g)].map((m) => m[0]).sort().pop() ?? /(20\d\d)년 기준/.exec(f.note ?? "")?.[1];
-    return { amount: x.amount, part: p ? T(p[1], p[2]) : "", old: !f.checked ? T("연도 미확인", "year unknown") : y && +y < new Date().getFullYear() - 1 ? T(`${y}년 기준`, `as of ${y}`) : "" };
+    return { amount: x.amount, part: p ? T(p[1], p[2]) : "", old: !f.checked ? T("연도 미확인", "year unknown") : y && +y < new Date().getFullYear() - 1 ? T(`${y}년 기준`, `as of ${y}`)
+      : unreadSince(f) ? T(`이전 값 ${md(f.checked)}`, `earlier, ${md(f.checked)}`) : "" };
   }
   const l = f.last?.[kind];
   return l && Date.now() - new Date(l.date).getTime() < 400 * 86400000 ? { amount: l.amount, part: "", old: T(`이전 값 ${md(l.date)}`, `earlier, ${md(l.date)}`) } : null;
 }
 const md = (d: string): string => d.slice(5).replace("-", "/");
+/** 마지막으로 확인한 뒤에 다시 읽었지만 공식 페이지에서 금액을 찾지 못한 날 */
+const unreadSince = (f: Facility): string => (f.unread && f.checked && f.unread > f.checked ? f.unread : "");
+/** 골프장의 가입 상태는 성인 정회원 기준이라 '마감'은 정회원이라고 적는다(평일·9홀 회원은 받을 수도 있음) */
+const statusText = (f: Facility): string => (f.status === "closed" && f.kind === "golf" ? T("정회원 마감", "Full membership closed") : STATUS[f.status ?? ""] ?? f.status ?? "");
 const kindInfo = (k: Kind) => KINDS.find((x) => x.key === k) ?? KINDS[0];
 const DEFAULT_AGES: Record<Kind, Age[]> = {
   golf: ["teen", "adult"], sailing: ["kid", "teen", "adult", "family"], kayak: ["teen", "adult", "family"], fishing: ["kid", "teen", "adult", "family"],
@@ -492,7 +498,8 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const last = Object.entries(f.last ?? {});
     if (last.length) d.append(h("p", { class: "muted" }, T("지금은 공식 페이지에서 확인되지 않는 이전 값: ", "Earlier values no longer found on the official page: "),
       last.map(([k, x]) => `${isEN() ? FIELD_EN[k] ?? k : FIELD[k] ?? k} ${money(x.amount)} (${x.date})`).join(" · ")));
-    const meta = [f.season ? `적용 시즌: ${f.season}` : "", f.status ? `상태: ${STATUS[f.status] ?? f.status}` : "", f.checked ? T(`확인일 ${f.checked}`, `checked ${f.checked}`) : "확인 전"].filter(Boolean).join(" · ");
+    const meta = [f.season ? `적용 시즌: ${f.season}` : "", f.status ? T(`상태: ${statusText(f)}`, `Status: ${f.kind === "golf" && f.status === "closed" ? statusText(f) : STATUS_EN[f.status] ?? f.status}`) : "",
+      f.checked ? T(`확인일 ${f.checked}`, `checked ${f.checked}`) + (unreadSince(f) ? T(` (${md(unreadSince(f))}에는 페이지에서 금액을 찾지 못함)`, ` (no prices found on the page on ${md(unreadSince(f))})`) : "") : "확인 전"].filter(Boolean).join(" · ");
     d.append(h("p", { class: "muted" }, meta, f.status_quote ? h("small", { class: "muted fee-quote" }, T(`가입 상태 원문: “${f.status_quote}”`, `Status, from the site: “${f.status_quote}”`)) : null));
     if (f.note) d.append(h("p", {}, `ℹ️ ${f.note}`));
     const hist = (data?.changes ?? []).filter((c) => c.id === f.id);
@@ -635,7 +642,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const priceText = (p: Price | null): string => (p ? `$${num(p.amount)}${p.part || p.old ? ` (${[p.part, p.old].filter(Boolean).join(", ")})` : ""}` : "—");
   const wide = (td: HTMLElement): HTMLElement => { td.classList.add("wide"); return td; };   // 넓은 화면에서만 따로 보이는 칸
 
-  const statusTag = (f: Facility): HTMLElement | null => (f.status === "waitlist" || f.status === "closed" ? h("small", { class: "tag" }, STATUS[f.status]) : null);
+  const statusTag = (f: Facility): HTMLElement | null => (f.status === "waitlist" || f.status === "closed" ? h("small", { class: "tag" }, statusText(f)) : null);
 
   function golfRow(f: Facility): HTMLElement {
     const d = distF(f), site = f.home ? o.link(f.home, "🌐") : h("span", { class: "muted" }, "—");
@@ -767,7 +774,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       h("div", { class: "lc-meta" }, `${f.area ?? ""}${d != null ? ` · ${d.toFixed(1)}km` : ""}`),
       h("div", { class: "lc-badges" }, h("span", { class: `pb ${pb.cls}` }, pb.text), h("span", { class: "pb io" }, isIndoor(f) ? "🏠 실내" : "🌳 야외"),
         f.season ? h("span", { class: "pb io", title: f.season }, `🗓 ${f.season.replace(/\(.*?\)/g, "").trim().slice(0, 14)}`) : null,
-        f.status && f.status !== "open" && f.status !== "unknown" ? h("span", { class: "pb warn" }, STATUS[f.status]) : null,
+        f.status && f.status !== "open" && f.status !== "unknown" ? h("span", { class: "pb warn" }, statusText(f)) : null,
         changedRecently(f.id) ? h("span", { class: "pb warn" }, "변경됨") : null),
       hoursLine(f),
       extraLine(f),
@@ -1017,7 +1024,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
           row("거리", (f) => { const d = distF(f); return d != null ? `${d.toFixed(1)}km` : "—"; }),
           row("연령", (f) => agesOf(f).map((a) => AGE_SHORT[a]).join(" ")),
           row("실내/야외", (f) => (isIndoor(f) ? "🏠 실내" : "🌳 야외")),
-          row("상태", (f) => (f.status && f.status !== "unknown" ? STATUS[f.status] : "미확인")),
+          row("상태", (f) => (f.status && f.status !== "unknown" ? statusText(f) : "미확인")),
           row("확인일", (f) => f.checked || "확인 전")))),
       clear));
   }
