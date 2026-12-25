@@ -501,7 +501,7 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
                 f["kind"] = "other"
     else:
         for f in out:
-            if f["kind"] == "adult" and NOT_PLAYING.search(f["label"]):
+            if f["kind"] == "adult" and (NOT_PLAYING.search(f["label"]) or (f["amount"] < 300 and re.search(r"\bhandicap\b", f.get("quote") or "", re.I))):
                 f["kind"] = "other"
             elif f["kind"] == "joining":
                 whole = WHOLE_JOINING.search(f.get("quote") or "")
@@ -544,10 +544,28 @@ JOIN_WORDS = re.compile(r"join(?:ing|er'?s?)?\s+(?:fee|cost)|entrance\s+fee|entr
 NO_JOIN = re.compile(r"\b(?:no|nil|zero)\s+(?:joining|entrance|entry)\s+fees?\b|\b(?:joining|entrance|entry)\s+fees?\s*(?:is|are|[:|–-])?\s*(?:nil|none|waived|free|\$0(?![\d.,]))", re.I)
 
 
+JOIN_LINE = re.compile(r"\b(?:joining|joiner'?s|entrance)\s+fees?\b", re.I)
+ASK_US = re.compile(r"\bPOA\b|\bprice on (?:application|request)\b|\b(?:phone|call|e-?mail|contact)\b[^.\n]{0,40}\bto discuss\b[^.\n]{0,60}\bmembership", re.I)
+
+
+def joining_line(text: str) -> str:
+    """입회비가 있다고 적은 문장 하나('입회비 없음'은 뺀다). 금액이 적혀 있지 않을 때 화면이 '있음 · 금액 문의'라고 적는 근거.
+    바로 옆이나 다음 줄에 금액이 있으면 적힌 금액을 못 읽은 것이므로 뺀다."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        for s in re.split(r"(?<=[.!?])\s+", line):
+            m = JOIN_LINE.search(s)
+            if m and not NO_JOIN.search(s):
+                if MONEY.search(s[max(0, m.start() - 12): m.end() + 40]) or re.match(r"\W*\d", (lines[i + 1:] or [""])[0]):
+                    continue
+                return re.sub(r"\s+", " ", s[max(0, m.start() - 60): m.end() + 90]).strip(" |")
+    return ""
+
+
 def page_says(fees: list[dict], text: str) -> dict[str, str]:
     """금액이 없는 칸을 '모름'과 구분한다(골프). 회원 종류를 여럿 적어 둔 요금표에서만 '없음'이라고 본다. 모르면 적지 않는다.
     - family: fee(금액 있음) · ask(회원권은 있는데 금액은 안 적힘, family_quote 가 그 문장) · none(요금표에 가족·부부 회원권이 없음)
-    - joining: zero(입회비가 없다고 적힘) · none(요금표에 입회비 이야기가 없음)
+    - joining: zero(입회비가 없다고 적힘) · none(요금표에 입회비 이야기가 없음) · ask(입회비는 있는데 금액이 안 적힘, joining_quote 가 그 문장)
     - adult: ask(요금은 문의하라고 적힘)"""
     says: dict[str, str] = {}
     fees = [f for f in fees if f.get("source") not in ("web", "manual")]
@@ -567,22 +585,42 @@ def page_says(fees: list[dict], text: str) -> dict[str, str]:
         nil = next((s for s in re.split(r"(?<=[.!?])\s+|\n", text) if NO_JOIN.search(s) and not GROUP_LABEL.search(s)), "")
         if nil or not JOIN_WORDS.search(text):
             says["joining"] = "zero" if nil else "none"
-    if not adult and re.search(r"\bPOA\b|\bprice on (?:application|request)\b", "\n".join(pages)):
+    if "joining" not in says and not any(f["kind"] == "joining" for f in fees) and (line := joining_line(text)):
+        says["joining"], says["joining_quote"] = "ask", line
+    if not adult and ASK_US.search("\n".join(pages)):
         says["adult"] = "ask"
     return says
 
 
+def without_web(fac: dict) -> dict:
+    """검색 결과로 채운 값(요금·판단·가입 상태)을 뺀 시설. 수집기가 읽은 값끼리만 견주고, 다시 채울 때도 늘 같은 데서 시작한다."""
+    web = fac.get("web") or {}
+    fac = {**fac, "fees": [f for f in fac.get("fees", []) if f.get("source") != "web"]}
+    fac.pop("web", None)
+    if web.get("says"):
+        fac["says"] = {k: v for k, v in (fac.get("says") or {}).items() if k not in web["says"]}
+    if web.get("status"):
+        fac["status"], fac["status_quote"] = "unknown", ""
+    return fac
+
+
 def fill_from_web(fac: dict, web: dict | None) -> dict:
     """공식 페이지를 수집기가 읽지 못한 칸만, 웹 검색에 나온 그 페이지의 값(leisure-manual.json 의 web)으로 채운다.
-    값마다 source=web 과 본 날짜를 붙여 화면이 '검색으로 본 값'이라고 적는다. 페이지가 읽히면 저절로 빠진다."""
-    fac["fees"] = [f for f in fac.get("fees", []) if f.get("source") != "web"]
-    fac.pop("web", None)
+    값마다 source=web 과 본 날짜를 붙여 화면이 '검색으로 본 값'이라고 적는다. 대표 요금이 다 읽히면 통째로 저절로 빠진다.
+    요금(fees) 말고 판단(says)·가입 상태(status, status_quote)·메모(note, note_en)도 적을 수 있고, 수집기가 읽은 판단이 있으면 그쪽을 쓴다."""
+    fac, web = without_web(fac), web or {}
     have = {f["kind"] for f in fac["fees"]}
-    add = [{**f, "source": "web"} for f in (web or {}).get("fees", []) if f["kind"] == "other" or f["kind"] not in have]
-    if any(f["kind"] != "other" for f in add):
-        fac["fees"] += add
-        fac["web"] = {"date": web["date"], "url": web["url"]}
-    return fac
+    add = [{**f, "source": "web"} for f in web.get("fees", []) if f["kind"] == "other" or f["kind"] not in have]
+    if not web or not (any(f["kind"] in WATCH_KINDS for f in add) if web.get("fees") else "adult" not in have):
+        return fac
+    fac["fees"] = fac["fees"] + add
+    mark = {k: web[k] for k in ("date", "url", "note", "note_en") if web.get(k)}
+    says = {k: v for k, v in (web.get("says") or {}).items() if k not in (fac.get("says") or {})}
+    if says:
+        fac["says"], mark["says"] = {**(fac.get("says") or {}), **says}, sorted(says)
+    if web.get("status") in STATUS and fac.get("status") in (None, "", "unknown"):
+        fac["status"], fac["status_quote"], mark["status"] = web["status"], web.get("status_quote", ""), True
+    return {**fac, "web": mark}
 
 
 def merge_manual(fac: dict, manual: dict) -> dict:
@@ -713,11 +751,16 @@ def _words(s: str | None) -> str:
     return re.sub(r"[^a-z0-9가-힣]+", " ", (s or "").lower()).strip()
 
 
+WAITLIST_OPEN = re.compile(r"wait(?:ing)?[\s-]*list\b[^.!?]{0,30}\bopen\b|\bjoin (?:our|the) wait(?:ing)?[\s-]*list", re.I)
+
+
 def clean_status(row: dict, text: str) -> tuple[str, str]:
     """가입 상태도 요금처럼 근거 문장이 공식 페이지에 실제로 있을 때만 쓴다. (상태, 근거 문장)"""
     st, q = row.get("status"), re.sub(r"\s+", " ", str(row.get("status_quote") or "")).strip()[:160]
     if st not in STATUS or st == "unknown" or len(_words(q)) < 8 or _words(q) not in _words(text):
         return "unknown", ""
+    if st == "open" and WAITLIST_OPEN.search(q) and not re.search(r"\b(?:no|not|without)\b[^.!?]{0,30}wait", q, re.I):   # '대기 명단을 받기 시작했다'는 바로 가입이 아니다
+        st = "waitlist"
     need = {"closed": CLOSED_WORDS, "waitlist": WAIT_WORDS}.get(st)
     if need and (not need.search(q) or (SOME_ONLY.search(q) and not ADULT_WORDS.search(q))):   # 주니어·평일 회원만 마감인 문장은 정회원 가입 상태가 아니다
         return "unknown", ""
@@ -916,7 +959,7 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
             geocache.setdefault(geo, None)
         elif not geocache.get(geo):  # 못 찾은 곳(null)은 다음 실행에서 다시 시도
             geocache[geo] = locate(client, s)
-        prev = {**prev, "fees": [f for f in prev.get("fees", []) if f.get("source") != "web"]} if prev else prev   # 검색으로 채운 값은 읽은 값이 아니다
+        prev = without_web(prev) if prev else prev   # 검색으로 채운 값은 읽은 값이 아니다
         prevs[s["id"]] = prev
         fac = {"id": s["id"], "kind": s["kind"], **fixed_fields(s), "ll": geocache.get(geo),
                "fees": prev.get("fees", []), "status": prev.get("status", "unknown"), "season": prev.get("season", ""),

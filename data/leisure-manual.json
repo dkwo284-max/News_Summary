@@ -1,5 +1,5 @@
 {
- "_설명": "손으로 적는 값. 시설 id 별로 평점(rating)·직접 확인한 요금(fees)·메모(note)·상태(status)·숨김(hide)을 적으면 자동 수집값보다 우선합니다. 평점은 구글 지도에서 직접 보고 적고 기준 시점(asof)을 남기세요(분기에 한 번쯤 갱신). 요금 항목 kind: adult·couple·family·junior·student·social·joining·greenfee18·greenfee9·hire·tour·berth·other, period: year·season·month·week·day·hour·round·once·person. 연령 태그(ages: baby 0~4 · kid 5~12 · teen 13~17 · adult · family)와 실내 여부(indoor: true/false)도 시설별로 고칠 수 있어요. 공식 페이지를 수집기가 읽지 못하는 곳은 web 에 {date, url, fees} 를 적으면 빈칸만 채우고(화면에 \"검색 확인\"으로 표시) 페이지가 읽히면 저절로 빠집니다. says 는 {adult:\"ask\"}처럼 금액 대신 적을 말(ask=요금은 문의, none=요금표에 없음)입니다.",
+ "_설명": "손으로 적는 값. 시설 id 별로 평점(rating)·직접 확인한 요금(fees)·메모(note)·상태(status)·숨김(hide)을 적으면 자동 수집값보다 우선합니다. 평점은 구글 지도에서 직접 보고 적고 기준 시점(asof)을 남기세요(분기에 한 번쯤 갱신). 요금 항목 kind: adult·couple·family·junior·student·social·joining·greenfee18·greenfee9·hire·tour·berth·other, period: year·season·month·week·day·hour·round·once·person. 연령 태그(ages: baby 0~4 · kid 5~12 · teen 13~17 · adult · family)와 실내 여부(indoor: true/false)도 시설별로 고칠 수 있어요. 공식 페이지를 수집기가 읽지 못하는 곳은 web 에 {date, url, fees} 를 적으면 빈칸만 채우고(화면에 \"검색 확인\"으로 표시) 페이지가 읽히면 저절로 빠집니다. web 안에는 가입 상태(status·status_quote), 메모(note·note_en), 판단(says)도 적을 수 있어요. says 는 {family:\"none\"}처럼 금액 대신 적을 말(ask=있지만 요금은 문의, none=요금표에 없음)입니다.",
  "_예시": {
   "g-pupuke": {
    "rating": {
@@ -17,26 +17,6 @@
    ],
    "checked": "2026-11-05",
    "note": "입회비 별도"
-  }
- },
- "g-pupuke": {
-  "web": {
-   "date": "2026-12-25",
-   "url": "https://www.pupuke.co.nz/membership",
-   "fees": [
-    {
-     "label": "Full Playing",
-     "kind": "adult",
-     "amount": 2080,
-     "period": "year"
-    },
-    {
-     "label": "Joining fee",
-     "kind": "joining",
-     "amount": 500,
-     "period": "once"
-    }
-   ]
   }
  },
  "w-albanypool": {
@@ -686,5 +666,198 @@
   "fees": [],
   "checked": "2026-11-09",
   "note": "실내 클라이밍(하네스 대여·안전 교육 포함). 요금 페이지의 표 구조가 복잡해 자동으로 읽은 금액이 항목과 어긋나 보여서, 정확한 금액은 공식 General Admission 페이지에서 확인하세요."
+ },
+ "g-muriwai": {
+  "web": {
+   "date": "2026-12-25",
+   "url": "https://www.muriwaigolfclub.co.nz/membership-types",
+   "status": "closed",
+   "status_quote": "This category is now full.",
+   "note": "7일·6일·평일·9홀 회원은 정원이 차서 새로 받지 않는다고 적혀 있어요. 오후 3시부터 치는 Off Peak(연 $1,093)에는 마감 표시가 없어요.",
+   "note_en": "The 7-day, 6-day, weekday and 9-hole categories are marked full. Off Peak (play after 3pm, $1,093 a year) isn't.",
+   "says": {
+    "family": "none"
+   },
+   "fees": [
+    {
+     "label": "Full Playing (7 days, incl. Members Credit)",
+     "kind": "adult",
+     "amount": 2191,
+     "period": "year"
+    },
+    {
+     "label": "Entry fee (one-off)",
+     "kind": "joining",
+     "amount": 1500,
+     "period": "once"
+    },
+    {
+     "label": "6 Day (not Saturday)",
+     "kind": "other",
+     "amount": 1790,
+     "period": "year"
+    },
+    {
+     "label": "Weekday",
+     "kind": "other",
+     "amount": 1551,
+     "period": "year"
+    },
+    {
+     "label": "9 Hole",
+     "kind": "other",
+     "amount": 975,
+     "period": "year"
+    },
+    {
+     "label": "9 Hole entry fee",
+     "kind": "other",
+     "amount": 1000,
+     "period": "once"
+    },
+    {
+     "label": "Off Peak Full Playing (after 3pm)",
+     "kind": "other",
+     "amount": 1093,
+     "period": "year"
+    },
+    {
+     "label": "Junior 17–18",
+     "kind": "junior",
+     "amount": 488,
+     "period": "year"
+    },
+    {
+     "label": "Junior 14–16",
+     "kind": "other",
+     "amount": 256,
+     "period": "year"
+    },
+    {
+     "label": "Social (non-playing)",
+     "kind": "social",
+     "amount": 40,
+     "period": "year"
+    }
+   ]
+  }
+ },
+ "g-huapai": {
+  "web": {
+   "date": "2026-12-25",
+   "url": "https://www.huapaigolf.co.nz/categories-and-fees",
+   "says": {
+    "family": "none"
+   },
+   "note": "라운드마다 코스 이용료 $5(18홀)가 따로 있어요. 회비는 매달 나눠 낼 수 있어요(연 수수료 $50).",
+   "note_en": "A $5 course fee applies per 18 holes. Subscriptions can be paid monthly (a $50 yearly charge).",
+   "fees": [
+    {
+     "label": "Plus (7 days)",
+     "kind": "adult",
+     "amount": 2130,
+     "period": "year"
+    },
+    {
+     "label": "6 Days (Sunday to Friday)",
+     "kind": "other",
+     "amount": 1880,
+     "period": "year"
+    },
+    {
+     "label": "5 Days (Monday to Friday)",
+     "kind": "other",
+     "amount": 1700,
+     "period": "year"
+    },
+    {
+     "label": "9-Hole Plus",
+     "kind": "other",
+     "amount": 1095,
+     "period": "year"
+    },
+    {
+     "label": "Pay & Play",
+     "kind": "other",
+     "amount": 720,
+     "period": "year"
+    },
+    {
+     "label": "Intermediate Extra (31–33)",
+     "kind": "other",
+     "amount": 1680,
+     "period": "year"
+    },
+    {
+     "label": "Intermediate Plus (21–30)",
+     "kind": "other",
+     "amount": 1255,
+     "period": "year"
+    },
+    {
+     "label": "Intermediate (18–20)",
+     "kind": "other",
+     "amount": 625,
+     "period": "year"
+    },
+    {
+     "label": "Junior (12–17)",
+     "kind": "junior",
+     "amount": 325,
+     "period": "year"
+    },
+    {
+     "label": "Social (non-playing)",
+     "kind": "social",
+     "amount": 45,
+     "period": "year"
+    }
+   ]
+  }
+ },
+ "g-chamberlain": {
+  "web": {
+   "date": "2026-12-25",
+   "says": {
+    "family": "none",
+    "joining": "none"
+   },
+   "note": "코스 공식 사이트(chamberlainpark.co.nz)는 12월 25일에 열리지 않아(보안 인증서 오류) 링크는 이 코스에서 활동하는 클럽 사이트로 걸었어요. 금액은 검색 결과에 나온 그 사이트의 2026년 요금표예요. 시즌권에는 핸디캡 등록비(연 $145)가 들어 있지 않아요.",
+   "note_en": "The course's own site (chamberlainpark.co.nz) didn't open on 25 December (security certificate error), so the link goes to the club based here. Prices are from that site's 2026 price list as shown in search results. The season pass doesn't include handicap registration ($145 a year).",
+   "fees": [
+    {
+     "label": "Full Adult Season Pass (7 days)",
+     "kind": "adult",
+     "amount": 800,
+     "period": "year"
+    },
+    {
+     "label": "Senior (65+) Season Pass (7 days)",
+     "kind": "other",
+     "amount": 650,
+     "period": "year"
+    },
+    {
+     "label": "Adult / Senior entry (9 or 18 holes)",
+     "kind": "greenfee18",
+     "amount": 35,
+     "period": "round"
+    },
+    {
+     "label": "Junior entry (16 and under)",
+     "kind": "other",
+     "amount": 25,
+     "period": "round"
+    }
+   ]
+  }
+ },
+ "g-northshore": {
+  "web": {
+   "date": "2026-12-25",
+   "url": "https://www.northshoregolfclub.co.nz/membership-types",
+   "note": "공식 ‘Membership types’ 페이지에 2027년 요금(2026년 10월 개정)이 있지만, 눌러야 펼쳐지는 표라 금액을 자동으로 읽지 못했어요. 페이지를 직접 열어 보세요. 라운드마다 코스 이용료 $6(18홀)가 따로 있어요.",
+   "note_en": "The official “Membership types” page has the 2027 prices (updated October 2026), but they sit in fold-out sections we can't read automatically, so please open the page. A $6 course fee applies per 18 holes."
+  }
  }
 }

@@ -200,8 +200,8 @@
    "id": "g-akarana",
    "kind": "golf",
    "name": "Akarana Golf Club",
-   "area": "Auckland",
-   "geo": "Akarana Golf Club, Auckland",
+   "area": "Mt Roskill",
+   "geo": "Akarana Golf Club, Dominion Road, Mount Roskill, Auckland",
    "home": "https://www.akaranagolf.co.nz",
    "pages": [
     "https://www.akaranagolf.co.nz/membership-types",
@@ -212,13 +212,14 @@
     "adult"
    ],
    "indoor": false,
-   "tel": "09 621 0024"
+   "tel": "09 621 0024",
+   "geo2": "1388 Dominion Road, Mount Roskill, Auckland"
   },
   {
    "id": "g-maungakiekie",
    "kind": "golf",
    "name": "Maungakiekie Golf Club",
-   "area": "Auckland",
+   "area": "Mt Roskill",
    "geo": "Maungakiekie Golf Club, Auckland",
    "home": "https://www.maungakiekiegolf.co.nz",
    "pages": [
@@ -253,8 +254,8 @@
    "id": "g-raggc",
    "kind": "golf",
    "name": "Royal Auckland & Grange Golf Club",
-   "area": "Otahuhu",
-   "geo": "Royal Auckland Golf Club, Otahuhu, Auckland",
+   "area": "Papatoetoe",
+   "geo": "Royal Auckland and Grange Golf Club, Papatoetoe, Auckland",
    "home": "https://raggc.com",
    "ages": [
     "teen",
@@ -267,7 +268,8 @@
     "https://raggc.com/visitors"
    ],
    "tel": "09 975 6330",
-   "mail": "admin@raggc.com"
+   "mail": "admin@raggc.com",
+   "geo2": "57 Grange Road, Papatoetoe, Auckland"
   },
   {
    "id": "g-pakuranga",
@@ -291,8 +293,8 @@
    "id": "g-windross",
    "kind": "golf",
    "name": "Windross Farm Golf Club",
-   "area": "Manurewa",
-   "geo": "Windross Farm Golf Club, Auckland",
+   "area": "Ardmore",
+   "geo": "Windross Farm Golf Course, Ardmore, Auckland",
    "home": "https://www.windrossfarm.co.nz",
    "ages": [
     "teen",
@@ -303,13 +305,14 @@
     "https://www.windrossfarm.co.nz/membership",
     "https://www.windrossfarm.co.nz/visitors"
    ],
-   "mail": "office@windrossfarm.co.nz"
+   "mail": "office@windrossfarm.co.nz",
+   "geo2": "237 Alfriston-Ardmore Road, Ardmore, Auckland"
   },
   {
    "id": "g-pukekohe",
    "kind": "golf",
    "name": "Pukekohe Golf Club",
-   "area": "Pukekohe",
+   "area": "Karaka",
    "geo": "Pukekohe Golf Club, Auckland",
    "home": "https://www.pukekohegolf.co.nz",
    "pages": [
@@ -346,16 +349,17 @@
    "name": "Chamberlain Park (공공 코스)",
    "area": "Mt Albert",
    "geo": "Chamberlain Park Golf Course, Auckland",
-   "home": "http://www.chamberlainpark.co.nz",
-   "note": "오클랜드 시의회 공공 코스. 코스 규모·요금이 바뀌어 왔으니 방문 전 확인하세요.",
+   "home": "https://www.chamberlainparkgolfclub.co.nz",
+   "note": "오클랜드 시의회 공공 코스라 회원이 아니어도 칠 수 있어요. 코스 규모·요금이 바뀌어 왔으니 방문 전 확인하세요.",
    "ages": [
     "teen",
     "adult"
    ],
    "indoor": false,
    "pages": [
-    "http://www.chamberlainpark.co.nz/membership/",
-    "http://www.chamberlainpark.co.nz/fees/"
+    "https://www.chamberlainparkgolfclub.co.nz/",
+    "https://www.chamberlainpark.co.nz/membership/",
+    "https://www.chamberlainpark.co.nz/fees/"
    ],
    "tel": "09 815 4999"
   },

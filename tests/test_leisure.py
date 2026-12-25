@@ -495,6 +495,49 @@ def test_values_seen_in_search_only_fill_blanks_and_leave_when_the_page_is_read(
     assert "web" not in got and out["new_changes"] == [] and got["tel"] == "09 111 1111"            # 검색 값 2,080 → 2,150 은 요금 변경이 아니다
 
 
+def test_status_and_notes_seen_in_search_also_leave_when_the_page_is_read():
+    web = {"date": "2026-12-25", "url": "https://a.nz/m", "note": "7일 회원은 마감", "note_en": "Full", "status": "closed", "status_quote": "This category is now full.",
+           "says": {"family": "none"}, "fees": [_fee("adult", 2191, "Full Playing"), _fee("other", 1093, "Off Peak")]}
+    manual = {"g-a": {"web": web}}
+    base = {"id": "g-a", "status": "unknown", "fees": [_fee("greenfee18", 120.0, "Affiliate 18 Holes", period="round")]}
+    fac = leisure.merge_manual(dict(base), manual)
+    assert (fac["status"], fac["says"], fac["web"]) == ("closed", {"family": "none"}, {"date": "2026-12-25", "url": "https://a.nz/m", "note": "7일 회원은 마감", "note_en": "Full", "says": ["family"], "status": True})
+    assert leisure.merge_manual(dict(fac), manual) == fac                                           # 여러 번 적용해도 같다
+    bare = leisure.without_web(fac)
+    assert bare["status"] == "unknown" and bare["says"] == {} and bare["fees"] == base["fees"] and "web" not in bare
+    mine = leisure.merge_manual({**base, "status": "open", "says": {"family": "ask"}}, manual)      # 수집기가 읽은 판단이 먼저
+    assert (mine["status"], mine["says"]["family"]) == ("open", "ask") and "status" not in mine["web"] and "says" not in mine["web"]
+    read = leisure.merge_manual({**fac, "fees": fac["fees"][:1] + [_fee("adult", 2300.0, "Full Playing")]}, manual)
+    assert "web" not in read and read["status"] == "unknown" and len(read["fees"]) == 2             # 연회비가 읽히면 통째로 빠진다
+    note = {"g-a": {"web": {"date": "2026-12-25", "url": "https://a.nz/m", "note": "눌러야 펼쳐지는 표"}}}
+    assert leisure.merge_manual(dict(base), note)["web"]["note"] == "눌러야 펼쳐지는 표"               # 금액 없이 메모만: 연회비가 비어 있을 때만
+    assert "web" not in leisure.merge_manual({**base, "fees": [_fee("adult", 2300.0, "Full")]}, note)
+
+
+def test_joining_fee_without_amount_and_ask_us_sentences():
+    page = "[https://a.nz/playinginfo]\n202/2027 Membership & Subscriptions\nJoining Fee- New Members (Exempt Under 30 years and Women membership)\nFull Membership $815\nJunior $150\nSecondary $740"
+    fees = [_fee("adult", 815, "Full Membership"), _fee("junior", 150, "Junior"), _fee("other", 740, "Secondary")]
+    says = leisure.page_says(fees, page)
+    assert says["joining"] == "ask" and says["joining_quote"] == "Joining Fee- New Members (Exempt Under 30 years and Women membership)"
+    assert "joining" not in leisure.page_says(fees + [_fee("joining", 200, "Joining Fee", period="once")], page)
+    assert leisure.joining_line("Juniors pay no joining fee. Entry fee for the twilight is $5.") == ""
+    assert leisure.joining_line("Joining fee $500") == leisure.joining_line("$500 joining fee") == leisure.joining_line("Joining fee\n$500") == ""   # 적힌 금액을 못 읽은 것
+    assert leisure.joining_line("- $1,000 administration fee, credited to the entrance fee on election.").endswith("credited to the entrance fee on election.")
+    ask = "[https://a.nz/club-membership]\nPlease phone or email us to discuss the best membership option for you.\nHandicap & Affiliated $185"
+    assert leisure.page_says([_fee("other", 185, "Handicap & Affiliated Membership")], ask) == {"adult": "ask"}
+    assert "adult" not in leisure.page_says([_fee("adult", 2000, "Full")], ask)
+    cheap = leisure.normalize_primary([_fee("adult", 140, "Annual fee", "Handicap included in $140 annual fee")], "golf")
+    assert cheap[0]["kind"] == "other"                                                              # 핸디캡만 주는 클럽 회비는 정회원 연회비가 아니다
+    assert leisure.normalize_primary([_fee("adult", 1730, "Full", "Full $1,730 handicap included")], "golf")[0]["kind"] == "adult"
+
+
+def test_open_waitlist_is_a_waitlist():
+    t = "Our waitlist for 2027 is now open for applications. We have no waiting list. Memberships are open now."
+    q = lambda s: leisure.clean_status({"status": "open", "status_quote": s}, t)[0]  # noqa: E731
+    assert q("Our waitlist for 2027 is now open for applications.") == "waitlist"
+    assert q("We have no waiting list.") != "waitlist" and q("Memberships are open now.") == "open"
+
+
 def test_addresses_and_contacts_update_without_reading_pages():
     old = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "home": "https://old.nz", "fees": [_fee("adult", 100.0, "Full")], "tel": "09 000 0000", "checked": "2026-11-01"}]}
     src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "area": "Albany", "home": "https://new.nz", "tel": "09 415 9924", "mail": "admin@a.nz"}]}
