@@ -700,19 +700,20 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                 fees = carry_over(before["fees"], normalize_primary(clean_fees(row.get("fees", []), text), fac["kind"]), text, same)
                 fac["details"] = clean_details(row.get("details"), text)   # 빈 dict 라도 남겨 '이미 읽음'을 표시
                 fac["details_tried"] = today
-                if before["fees"] and not fees:
-                    fac["unread"] = today     # 화면이 지금 값과 구분해 '이전 값'으로 보여 준다
-                    log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠 (%s)", fac["id"], fee_hints(client, fac, text, used))
-                    continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
-                fac.pop("unread", None)
-                if not fees or (fac["kind"] == "golf" and not any(f["kind"] == "adult" for f in fees)):
-                    log.info("leisure: %s 연회비를 찾지 못함 (%s)", fac["id"], fee_hints(client, fac, text, used))
-                fac["fees"] = fees
                 status, squote = clean_status(row, text)
                 if row.get("status") in ("closed", "waitlist") or (status == "unknown" and row.get("status") not in (None, "", "unknown")):
                     log.info("leisure: %s 가입 상태 %s → %s “%s” | 앞뒤 글: %s", fac["id"], row["status"], status,
                              str(row.get("status_quote") or "")[:160], around(text, str(row.get("status_quote") or "")))
                 fac["status"], fac["status_quote"] = settle_status(before, status, squote, text, same)
+                if before["fees"] and not fees:
+                    fac["unread"] = today     # 화면이 지금 값과 구분해 '이전 값'으로 보여 준다
+                    log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠 (%s)", fac["id"], fee_hints(client, fac, text, used))
+                    changes += detect_changes(before, fac, today, text, same)     # 요금은 그대로 두었으니 가입 상태만 견준다
+                    continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
+                fac.pop("unread", None)
+                if not fees or (fac["kind"] == "golf" and not any(f["kind"] == "adult" for f in fees)):
+                    log.info("leisure: %s 연회비를 찾지 못함 (%s)", fac["id"], fee_hints(client, fac, text, used))
+                fac["fees"] = fees
                 if fac["id"] not in own_note:
                     fac["note"] = str(row.get("note") or "")[:80]    # 메모도 지금 글에서 다시 쓴다(지난 일정이 계속 남지 않게)
                 fac["season"] = before["season"] if same and before["season"] else str(row.get("season", ""))[:60]

@@ -387,6 +387,13 @@ def test_page_without_any_price_keeps_old_values_and_old_check_date():
     assert "unread" not in again and again["checked"] == "2026-12-21"
     same, _ = _reread("7 Days | $2,130 +", {"fees": []}, {**fac, "text_hash": "same"})      # 요금을 확인했던 글로 돌아온 경우
     assert "unread" not in same and same["checked"] == "2026-12-21"
+    # 금액이 없는 글에서도 가입 상태는 그 글의 문장으로 다시 판단한다
+    was = {**prev, "status": "open", "status_quote": "New members are welcome"}
+    shut = "Membership is currently closed to new members."
+    fac, changes = _reread(shut, {"fees": [], "status": "closed", "status_quote": shut}, was)
+    assert fac["status"] == "closed" and [(c["field"], c["new"]) for c in changes] == [("status", "closed")] and fac["fees"][0]["amount"] == 2130.0
+    fac, changes = _reread("Please register your expression of interest", {"fees": [], "status": "open", "status_quote": "register your expression of interest"}, was)
+    assert fac["status"] == "unknown" and changes == []
 
 
 def test_picking_another_membership_type_is_not_a_price_change():
