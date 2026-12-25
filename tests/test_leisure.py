@@ -292,6 +292,9 @@ def test_status_needs_a_sentence_from_the_official_page():
     assert ok("closed", "") == ("unknown", "") and leisure.clean_status({"status": "closed"}, page) == ("unknown", "")
     junior = "Junior memberships are currently closed. Please email us to go on the waitlist."
     assert leisure.clean_status({"status": "waitlist", "status_quote": junior}, junior) == ("unknown", "")      # 주니어만 해당하는 문장
+    page2 = "Weekday Category   $1419\nThis category is now full. 9 Hole Category $891 This category is now full."
+    assert leisure.around(page2, "This category is now full.").count("Weekday Category $1419 This category is now full.") >= 1
+    assert " ⋯ " in leisure.around(page2, "this category is now full.") and leisure.around(page2, "") == "(글에서 찾지 못함)"
     both = "Full and junior memberships are currently closed."
     assert leisure.clean_status({"status": "closed", "status_quote": both}, both)[0] == "closed"
 
