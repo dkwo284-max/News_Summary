@@ -180,7 +180,7 @@ def test_normalize_primary_keeps_one_adult_and_demotes_the_rest():
     out = leisure.normalize_primary(fees, "golf")
     kinds = {f["label"]: f["kind"] for f in out}
     assert kinds["Full Playing (7 day)"] == "adult" and kinds["6 Day Membership"] == "other" and kinds["Weekday"] == "other"
-    assert kinds["Joining fee"] == "joining" and kinds["Family joining"] == "other"
+    assert kinds["Joining fee"] == "joining" and kinds["Family joining"] == "joining_family"
     again = {f["label"]: f["kind"] for f in leisure.normalize_primary(out, "golf")}
     assert again == kinds   # 여러 번 적용해도 같다
     cheap = leisure.normalize_primary([{"label": "Joining fee (social)", "kind": "joining", "amount": 125, "period": "once"},
@@ -416,3 +416,87 @@ def test_representative_skips_renewal_veteran_and_special_prices():
     assert [f["kind"] for f in out] == ["other"]      # 월요일 행사 요금으로 손익분기를 계산하지 않게
     out = leisure.normalize_primary([_fee("greenfee18", 50, "Affiliate 18 Holes Members Guest", "", "round"), _fee("greenfee18", 65, "Affiliate Adult 18 Holes", "", "round")], "golf")
     assert [f["kind"] for f in out] == ["other", "greenfee18"]
+
+
+# ── 골프: 가족 회원권·입회비가 "없는 것"과 "모르는 것"을 구분하는지 ──
+
+def test_family_line_means_a_membership_not_relatives_or_events():
+    assert leisure.family_line("Family memberships are available for up to two adults and three children. Enquire.").startswith("Family memberships are available")
+    assert leisure.family_line("Join us!\nFamily Play Membership | $7,250") == "Family Play Membership | $7,250"
+    assert leisure.family_line("Memberships for couples start in May")
+    for t in ("New golfers who are family members or partners of current members", "Family golf day every Sunday", "Friends and family rates apply",
+              "Parklands Social Club family membership (12 months) $25", "One membership per household"):
+        assert leisure.family_line(t) == "", t
+
+
+def test_page_says_tells_none_from_unknown():
+    page = "[https://a.nz/membership]\nFull Playing $2,000\nWeekday $1,500\n9 Hole $900\nJunior $300\nJoining fee $500"
+    fees = [_fee("adult", 2000, "Full Playing"), _fee("other", 1500, "Weekday"), _fee("other", 900, "9 Hole"), _fee("joining", 500, "Joining fee", period="once")]
+    assert leisure.page_says(fees, page) == {"family": "none"}                                     # 회원 종류를 다 적은 표에 가족이 없음
+    assert leisure.page_says(fees[:1], "[https://a.nz/join]\nFull Playing $2,000") == {}           # 한 종류만 읽었으면 모름
+    no_join = [f for f in fees if f["kind"] != "joining"]
+    assert leisure.page_says(no_join, page.replace("Joining fee $500", "")) == {"family": "none", "joining": "none"}
+    assert leisure.page_says(no_join, page) == {"family": "none"}                                   # 입회비 이야기는 있는데 못 읽은 것 → 없다고 하지 않는다
+    assert leisure.page_says(no_join, page.replace("Joining fee $500", "No joining fee for new members."))["joining"] == "zero"
+    assert "joining" not in leisure.page_says(no_join, page.replace("Joining fee $500", "Juniors pay no joining fee."))
+    says = leisure.page_says(fees, page + "\nFamily memberships are available, please enquire.")
+    assert says["family"] == "ask" and "please enquire" in says["family_quote"]
+    assert leisure.page_says(fees + [_fee("family", 3500, "Family")], page)["family"] == "fee"
+    # 금액 없이 종류만 적힌 회원 페이지, 그린피 페이지의 '주니어·9홀'은 회원 종류가 아니다
+    listed = "FULL MEMBERSHIPS (OPEN)\nWEEKDAY MEMBERSHIPS (OPEN)\nUNDER 35 MEMBERSHIP (OPEN)\nUNDER 20 MEMBERSHIP (OPEN)\n7 Day POA"
+    assert leisure.page_says([], f"[https://a.nz/membership]\n{listed}") == {"family": "none", "adult": "ask"}
+    assert leisure.page_says([], f"[https://a.nz/green-fees]\n{listed}") == {}
+
+
+def test_family_joining_fee_is_kept_apart_and_stays_the_same_when_repeated():
+    fees = [_fee("joining", 2000, "Individual Membership Joining Fee", period="once"), _fee("other", 3500, "Family Membership Joining Fee", period="once"),
+            _fee("joining", 5000, "Corporate Joining Fee", period="once"), _fee("family", 7250, "Family Play Membership")]
+    once = leisure.normalize_primary(fees, "golf")
+    assert {f["kind"]: f["amount"] for f in once if f["kind"] != "other"} == {"joining": 2000, "joining_family": 3500, "family": 7250}
+    assert leisure.normalize_primary(once, "golf") == once
+    only = leisure.normalize_primary([_fee("joining", 3500, "Family Joining Fee", period="once")], "golf")
+    assert [f["kind"] for f in only] == ["joining_family"]                                          # 가족 입회비를 1인 입회비로 보여 주지 않는다
+
+
+def test_prices_dropped_by_the_text_extractor_come_back_with_their_names():
+    html = "<html><body><table><tr><td>Full Playing</td><td>$2,191.00</td></tr><tr><td>7 days</td><td>4,750</td></tr></table><p>Entry fee</p><p>$1,500</p><p>Phone 09 411 8454</p></body></html>"
+    out = leisure.with_lost_prices("Members enjoy the links.", html)
+    assert "Full Playing | $2,191.00" in out and "7 days | 4,750" in out and "Entry fee\n$1,500" in out
+    assert leisure.with_lost_prices("Full Playing $2191 and 7 days 4,750, entry $1,500", html) == "Full Playing $2191 and 7 days 4,750, entry $1,500"
+
+
+def test_contact_uses_club_lines_only():
+    html = '<a href="tel:+64 21 555 0100">Coach</a><a href="tel:+6494435002">Call</a><a href="mailto:jane.doe@club.nz">Jane</a><a href="mailto:Admin@Club.co.nz?subject=Hi">Mail</a>'
+    assert leisure.contact_of(html) == {"tel": "09 443 5002", "mail": "admin@club.co.nz"}
+    assert leisure.contact_of('<a href="tel:+64 (0)9 975 6330">x</a>') == {"tel": "09 975 6330"} and leisure.contact_of("<p>09 1</p>") == {}
+
+
+def test_values_seen_in_search_only_fill_blanks_and_leave_when_the_page_is_read():
+    web = {"date": "2026-12-25", "url": "https://a.nz/m", "fees": [{"label": "Full", "kind": "adult", "amount": 2080, "period": "year"}, {"label": "Joining", "kind": "joining", "amount": 500, "period": "once"}]}
+    manual = {"g-a": {"web": web}}
+    fac = leisure.merge_manual({"id": "g-a", "fees": [_fee("joining", 600.0, "Joining fee", "Joining fee $600", "once")]}, manual)
+    assert [(f["kind"], f["amount"], f.get("source")) for f in fac["fees"]] == [("joining", 600.0, None), ("adult", 2080, "web")] and fac["web"]["date"] == "2026-12-25"
+    assert leisure.merge_manual(dict(fac), manual)["fees"] == fac["fees"]                           # 여러 번 적용해도 같다
+    page = "Full Playing $2,150 a year. Weekday $1,500. 9 Hole $900. Joining fee $600"
+    leisure.time.sleep = lambda s: None
+
+    class LLM:
+        requests = 0
+
+        def json_call(self, **_):
+            return {"items": [{"id": "g-a", "status": "unknown", "season": "", "note": "", "fees": [_fee("adult", 2150, "Full Playing", "Full Playing $2,150")]}]}
+
+    src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "home": "https://a.nz", "pages": ["https://a.nz/m"], "tel": "09 111 1111"}]}
+    with httpx.Client(transport=httpx.MockTransport(_page_handler(page))) as client:
+        out = leisure.build(src, manual, {"facilities": [{**fac, "kind": "golf", "name": "A", "ll": [-36.8, 174.7], "checked": "2026-12-01", "text_hash": "x"}]}, client, lambda n: LLM(), "2026-12-26")
+    got = out["facilities"][0]
+    assert {f["kind"]: (f["amount"], f.get("source")) for f in got["fees"]} == {"adult": (2150.0, None), "joining": (600.0, None)}
+    assert "web" not in got and out["new_changes"] == [] and got["tel"] == "09 111 1111"            # 검색 값 2,080 → 2,150 은 요금 변경이 아니다
+
+
+def test_addresses_and_contacts_update_without_reading_pages():
+    old = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "home": "https://old.nz", "fees": [_fee("adult", 100.0, "Full")], "tel": "09 000 0000", "checked": "2026-11-01"}]}
+    src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "area": "Albany", "home": "https://new.nz", "tel": "09 415 9924", "mail": "admin@a.nz"}]}
+    with httpx.Client(transport=httpx.MockTransport(lambda r: (_ for _ in ()).throw(AssertionError("network")))) as client:
+        fac = leisure.build(src, {}, old, client, lambda n: None, "2026-12-25", only={"__none__"})["facilities"][0]
+    assert (fac["home"], fac["tel"], fac["mail"], fac["area"], fac["checked"]) == ("https://new.nz", "09 415 9924", "admin@a.nz", "Albany", "2026-11-01") and fac["fees"][0]["amount"] == 100.0

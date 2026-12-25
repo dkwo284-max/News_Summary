@@ -1,5 +1,5 @@
 {
- "_설명": "레저 시설 목록(손으로 관리). 가격·상태는 scripts/leisure.py 가 공식 페이지에서 해마다 한 번 읽어 web/public/data/leisure.json 으로 만듭니다. 시설을 추가하려면 아래에 한 줄을 더하세요. pages 는 요금이 나온 공식 페이지(없으면 home 에서 링크를 찾아봅니다).",
+ "_설명": "레저 시설 목록(손으로 관리). 가격·상태는 scripts/leisure.py 가 공식 페이지에서 해마다 한 번 읽어 web/public/data/leisure.json 으로 만듭니다. 시설을 추가하려면 아래에 한 줄을 더하세요. pages 는 요금이 나온 공식 페이지(없으면 home 에서 링크를 찾아봅니다). tel·mail 은 공식 페이지에 적힌 연락처(적지 않으면 읽은 페이지의 전화·메일 링크를 씁니다).",
  "facilities": [
   {
    "id": "g-waitemata",
@@ -7,12 +7,18 @@
    "name": "Waitemata Golf Club",
    "area": "Devonport",
    "geo": "Waitemata Golf Club, Devonport, Auckland",
-   "home": "https://waitemata2.cw.golf.co.nz",
+   "home": "https://www.waitematagolf.co.nz",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.waitematagolf.co.nz/membership-options",
+    "https://www.waitematagolf.co.nz/green-fees"
+   ],
+   "tel": "09 445 8716",
+   "mail": "admin@waitematagolf.co.nz"
   },
   {
    "id": "g-takapuna",
@@ -21,12 +27,18 @@
    "name": "Takapuna Golf Club",
    "area": "Takapuna",
    "geo": "Takapuna Golf Club, Northcote Road, Auckland",
-   "home": "https://takapuna.cw.golf.co.nz",
+   "home": "https://www.tgolf.co.nz",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.tgolf.co.nz/club-membership",
+    "https://www.tgolf.co.nz/green-fees"
+   ],
+   "tel": "09 443 5002",
+   "mail": "support@tgolf.co.nz"
   },
   {
    "id": "g-pupuke",
@@ -36,13 +48,16 @@
    "geo": "Pupuke Golf Club, Auckland",
    "home": "https://www.pupuke.co.nz",
    "pages": [
-    "https://www.pupuke.co.nz/membership"
+    "https://www.pupuke.co.nz/membership",
+    "https://www.pupuke.co.nz/membership-options",
+    "https://www.pupukegolf.co.nz/green-fees"
    ],
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "mail": "admin@pupukegolf.co.nz"
   },
   {
    "id": "g-northshore",
@@ -51,12 +66,19 @@
    "name": "North Shore Golf Club",
    "area": "Albany",
    "geo": "North Shore Golf Club, Appleby Road, Albany, Auckland",
-   "home": null,
+   "home": "https://www.northshoregolfclub.co.nz",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.northshoregolfclub.co.nz/membership-types",
+    "https://www.northshoregolfclub.co.nz/membership/",
+    "https://www.northshoregolfclub.co.nz/green-fees"
+   ],
+   "tel": "09 415 9924",
+   "mail": "admin@nsgc.co.nz"
   },
   {
    "id": "g-wainui",
@@ -67,13 +89,17 @@
    "geo": "Wainui Golf Club, Windmill Drive, Silverdale, Auckland",
    "home": "https://wainui.online",
    "pages": [
-    "https://wainui.online/membership"
+    "https://wainui.online/membership/full-play-unlimited-membership",
+    "https://wainui.online/membership/family-play-membership",
+    "https://wainui.online/membership",
+    "https://wainui.online/membership/weekday-golf-membership"
    ],
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "mail": "admin@wainui.online"
   },
   {
    "id": "g-whangaparaoa",
@@ -81,12 +107,17 @@
    "name": "Whangaparaoa Golf Club",
    "area": "Army Bay",
    "geo": "Whangaparaoa Golf Club, Whangaparaoa Road, Auckland",
-   "home": "https://wgcgolf.net",
+   "home": "https://www.wgcgolf.net",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.wgcgolf.net/membership-fees",
+    "https://www.wgcgolf.net/green-fees"
+   ],
+   "tel": "09 424 5441"
   },
   {
    "id": "g-muriwai",
@@ -94,9 +125,10 @@
    "name": "Muriwai Golf Club",
    "area": "Muriwai",
    "geo": "Muriwai Golf Club, Auckland",
-   "home": "https://muriwai.cw.golf.co.nz",
+   "home": "https://www.muriwaigolfclub.co.nz",
    "pages": [
-    "https://muriwai.cw.golf.co.nz/categories-and-prices"
+    "https://www.muriwaigolfclub.co.nz/membership-types",
+    "https://www.muriwaigolfclub.co.nz/green-fees"
    ],
    "ages": [
     "teen",
@@ -110,16 +142,17 @@
    "name": "Huapai Golf Club",
    "area": "Huapai",
    "geo": "Huapai Golf Club, Auckland",
-   "home": "https://huapai.cw.golf.co.nz",
+   "home": "https://www.huapaigolf.co.nz",
    "pages": [
-    "https://huapai.cw.golf.co.nz/categories-and-fees",
-    "https://huapai.cw.golf.co.nz/green-fees"
+    "https://www.huapaigolf.co.nz/categories-and-fees",
+    "https://www.huapaigolf.co.nz/green-fees"
    ],
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "mail": "gm@huapaigolf.co.nz"
   },
   {
    "id": "g-redwood",
@@ -145,12 +178,19 @@
    "name": "Titirangi Golf Club",
    "area": "New Lynn",
    "geo": "Titirangi Golf Club, Links Road, Auckland",
-   "home": "https://titirangi.cw.golf.co.nz",
+   "home": "https://www.titirangigolf.co.nz",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.titirangigolf.co.nz/membership",
+    "https://www.titirangigolf.co.nz/individual-membership",
+    "https://www.titirangigolf.co.nz/green-fees"
+   ],
+   "tel": "09 827 3967",
+   "mail": "manager@titirangigolf.co.nz"
   },
   {
    "id": "g-akarana",
@@ -158,9 +198,10 @@
    "name": "Akarana Golf Club",
    "area": "Auckland",
    "geo": "Akarana Golf Club, Auckland",
-   "home": "https://akarana2.cw.golf.co.nz",
+   "home": "https://www.akaranagolf.co.nz",
    "pages": [
-    "https://akarana2.cw.golf.co.nz/membership-types"
+    "https://www.akaranagolf.co.nz/membership-types",
+    "https://www.akaranagolf.co.nz/green-fees"
    ],
    "ages": [
     "teen",
@@ -174,9 +215,10 @@
    "name": "Maungakiekie Golf Club",
    "area": "Auckland",
    "geo": "Maungakiekie Golf Club, Auckland",
-   "home": "https://maungakiekie.cw.golf.co.nz",
+   "home": "https://www.maungakiekiegolf.co.nz",
    "pages": [
-    "https://maungakiekie.cw.golf.co.nz/membership-categories-and-fees"
+    "https://www.maungakiekiegolf.co.nz/membership-categories-and-fees",
+    "https://www.maungakiekiegolf.co.nz/green-fees"
    ],
    "ages": [
     "teen",
@@ -190,9 +232,9 @@
    "name": "Remuera Golf Club",
    "area": "Remuera",
    "geo": "Remuera Golf Club, Auckland",
-   "home": "https://remueragolfclub.com",
+   "home": "https://www.remueragolfclub.com",
    "pages": [
-    "https://remueragolfclub.com/membership"
+    "https://www.remueragolfclub.com/membership"
    ],
    "ages": [
     "teen",
@@ -206,12 +248,19 @@
    "name": "Royal Auckland & Grange Golf Club",
    "area": "Otahuhu",
    "geo": "Royal Auckland Golf Club, Otahuhu, Auckland",
-   "home": "https://royalauckland.cw.golf.co.nz",
+   "home": "https://raggc.com",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://raggc.com/membership/why-become-a-member",
+    "https://raggc.com/membership/guidelines-to-membership",
+    "https://raggc.com/visitors"
+   ],
+   "tel": "09 975 6330",
+   "mail": "admin@raggc.com"
   },
   {
    "id": "g-pakuranga",
@@ -219,9 +268,10 @@
    "name": "Pakuranga Golf Club",
    "area": "Pakuranga",
    "geo": "Pakuranga Golf Club, Auckland",
-   "home": "https://pakuranga2.cw.golf.co.nz",
+   "home": "https://www.pakurangagolf.co.nz",
    "pages": [
-    "https://pakuranga2.cw.golf.co.nz/membership-packages"
+    "https://www.pakurangagolf.co.nz/membership-packages",
+    "https://www.pakurangagolf.co.nz/green-fees"
    ],
    "ages": [
     "teen",
@@ -235,12 +285,17 @@
    "name": "Windross Farm Golf Club",
    "area": "Manurewa",
    "geo": "Windross Farm Golf Club, Auckland",
-   "home": "https://windross.cw.golf.co.nz",
+   "home": "https://www.windrossfarm.co.nz",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.windrossfarm.co.nz/membership",
+    "https://www.windrossfarm.co.nz/visitors"
+   ],
+   "mail": "golf@windrossfarm.co.nz"
   },
   {
    "id": "g-pukekohe",
@@ -248,9 +303,10 @@
    "name": "Pukekohe Golf Club",
    "area": "Pukekohe",
    "geo": "Pukekohe Golf Club, Auckland",
-   "home": "https://pukekohe.cw.golf.co.nz",
+   "home": "https://www.pukekohegolf.co.nz",
    "pages": [
-    "https://pukekohe.cw.golf.co.nz/memberships"
+    "https://www.pukekohegolf.co.nz/memberships",
+    "https://www.pukekohegolf.co.nz/play-golf"
    ],
    "ages": [
     "teen",
@@ -270,7 +326,11 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.waihekegolfclub.co.nz/playinginfo"
+   ],
+   "tel": "09 372 8886"
   },
   {
    "id": "g-chamberlain",
@@ -278,13 +338,18 @@
    "name": "Chamberlain Park (공공 코스)",
    "area": "Mt Albert",
    "geo": "Chamberlain Park Golf Course, Auckland",
-   "home": "https://www.aucklandnz.com/explore/chamberlain-park-golf-course",
+   "home": "https://www.chamberlainpark.co.nz",
    "note": "오클랜드 시의회 공공 코스. 코스 규모·요금이 바뀌어 왔으니 방문 전 확인하세요.",
    "ages": [
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "pages": [
+    "https://www.chamberlainpark.co.nz/membership/",
+    "https://www.chamberlainpark.co.nz/fees/"
+   ],
+   "tel": "09 815 4999"
   },
   {
    "id": "s-wakatere",

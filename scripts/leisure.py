@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import html as html_lib
 import io
 import json
 import logging
@@ -36,7 +37,7 @@ OUT = ROOT / "web" / "public" / "data" / "leisure.json"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 BBOX = (-37.45, -36.15, 174.20, 175.30)  # 오클랜드 광역시(위도 하한·상한, 경도 하한·상한)
 KINDS = ["golf", "sailing", "kayak", "fishing", "kids", "swim", "sports", "walk", "gym", "tennis", "climb", "studio"]
-FEE_KINDS = ["adult", "couple", "family", "junior", "student", "social", "joining", "greenfee18", "greenfee9", "hire", "tour", "berth", "child", "adult_entry", "family_pass", "lesson", "other"]
+FEE_KINDS = ["adult", "couple", "family", "junior", "student", "social", "joining", "joining_family", "greenfee18", "greenfee9", "hire", "tour", "berth", "child", "adult_entry", "family_pass", "lesson", "other"]
 PERIODS = ["year", "season", "month", "week", "day", "hour", "round", "once", "person"]
 STATUS = ["open", "waitlist", "closed", "unknown"]
 BATCH = 3             # AI 한 번에 보내는 시설 수(작게 보내야 과부하·한도에 덜 걸림)
@@ -100,13 +101,14 @@ SYSTEM = """당신은 뉴질랜드 레저 시설(골프장·요트클럽·카약
 - 글에 실제로 적힌 금액만 쓰세요. 계산·환산·추정·평균·다른 시설 값 참고 금지. 모르면 항목을 비우세요.
 - kind: adult=성인 1인 정규 연회비(골프는 18홀 풀 플레잉 회원), couple=부부·성인 2인 연회비(총액),
   family=가족 연회비, junior=주니어·청소년, student=학생, social=비플레이 사교 회원, joining=입회비(1회),
+  joining_family=가족·부부 회원권의 입회비(1회). 나중에 입회비에서 빼 주는 신청금(application fee)은 joining 이 아니라 other,
   greenfee18=비회원(방문자) 18홀 1인 성인 요금(여러 개면 평일·비제휴 방문자 기준), greenfee9=같은 조건 9홀,
   hire=장비 대여(시간 또는 일 단위), tour=가이드 투어, berth=정박료, other=그 밖의 요금.
   (키즈카페·수영장·가족 시설) child=어린이 1인 입장·이용료(나이 구분은 label 에), adult_entry=성인 1인 입장료, family_pass=가족권(구성은 label 에),
   lesson=어린이 수영·교실 수강료(period=season 은 학기). '무료'라고 적힌 항목은 금액을 만들지 말고 note 에 한국어로 적으세요.
 - period: year/season/month/week/day/hour/round(1라운드)/once(1회)/person(1인 1회).
 - label: 글에 나온 이름 그대로(영어 가능). quote: 그 금액이 적힌 원문을 80자 이내로 그대로 옮기세요.
-- 같은 종류가 여럿(예: 풀·위크데이·9홀)이면 각각 별도 항목으로, label 에 구분을 넣으세요. adult 는 가장 일반적인 한 개만.
+- 같은 종류가 여럿(예: 풀·위크데이·9홀)이면 각각 별도 항목으로, label 에 구분을 넣으세요. 입회비도 회원 종류마다 다르면 label 에 그 종류를 적으세요. adult 는 가장 일반적인 한 개만.
 - status: 지금 신규 회원 가입을 받는지(성인 정회원 기준. 주니어 등 일부 회원만 마감이면 closed·waitlist 가 아님). open=받는다고 적혀 있음(온라인 신청만 멈추고 현장·전화로 받아도 open), waitlist=대기 명단에 올려야 함,
   closed=어떤 방법으로도 신규 가입을 받지 않는다고 적혀 있음, 글만으로 알 수 없으면 unknown.
   status_quote: 그렇게 본 근거 문장 하나를 글에서 그대로 120자 이내로 옮기세요(이어진 글을 그대로, 고치거나 합치지 않음. 회원 종류별로 적혀 있으면 그 종류 이름부터 이어서 옮김). 근거 문장이 없으면 "" 로 두고 status 는 unknown.
@@ -135,6 +137,47 @@ def _html_to_text(html: str) -> str:
     text = re.sub(r"(?is)<(script|style|noscript).*?</\1>", " ", html)
     text = re.sub(r"(?s)<[^>]+>", " ", text)
     return re.sub(r"[ \t\r\f\v]+", " ", re.sub(r"&nbsp;|&#160;", " ", text))
+
+
+MONEY = re.compile(r"\$\s?\d[\d,]*(?:\.\d{2})?|(?<![\d,.])\d{1,2},\d{3}(?!\d|,\d)")
+
+
+def _plain(html: str) -> str:
+    """태그만 걷어낸 글. 표의 칸은 ' | ', 줄·문단은 줄바꿈으로 남긴다."""
+    t = re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>", " ", html)
+    t = re.sub(r"(?i)</t[dh]>", " | ", t)
+    t = re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|li|h\d|section|table|ul|option)>", "\n", t)
+    t = html_lib.unescape(re.sub(r"(?s)<[^>]+>", " ", t))
+    lines = (re.sub(r"[\s\u200b]+", " ", x).strip(" |") for x in t.splitlines())
+    return "\n".join(x for x in lines if x)
+
+
+def with_lost_prices(text: str, html: str) -> str:
+    """본문만 뽑는 도구가 요금표를 통째로 빠뜨리는 페이지가 있다. 원본에만 있는 금액의 줄을 앞 두 줄(항목 이름)과 함께 덧붙인다."""
+    norm = lambda s: re.sub(r"[$,\s]|\.00$", "", s)   # noqa: E731
+    have = {norm(m) for m in MONEY.findall(text)}
+    lines, want = _plain(html).splitlines(), set()
+    for i, line in enumerate(lines):
+        if any(norm(m) not in have for m in MONEY.findall(line)):
+            want.update(range(max(0, i - 2), min(len(lines), i + 2)))
+    return text + "\n" + "\n".join(lines[i] for i in sorted(want)) if want else text
+
+
+def contact_of(html: str) -> dict:
+    """페이지의 전화·메일 링크 → {"tel": "09 443 5002", "mail": "admin@club.co.nz"}. 개인 이름 같은 주소는 쓰지 않는다."""
+    out: dict[str, str] = {}
+    for raw in re.findall(r"""(?i)href=["']tel:([^"']+)""", html):
+        d = re.sub(r"\D", "", html_lib.unescape(raw).replace("%20", ""))
+        d = "0" + d[2:].lstrip("0") if d.startswith("64") else d
+        if re.fullmatch(r"0[34679]\d{7}", d):              # 유선 번호만(직원 휴대폰은 뺀다)
+            out["tel"] = f"{d[:2]} {d[2:5]} {d[5:]}"
+            break
+    for raw in re.findall(r"""(?i)href=["']mailto:([^"'?]+)""", html):
+        m = html_lib.unescape(raw).replace("%20", "").strip().lower()
+        if re.fullmatch(r"(?:admin|info|office|golf|club|manager|gm|secretary|enquir\w*|contact|reception|members?(?:hip)?|support|hello|proshop)[\w.-]*@[\w.-]+\.\w+", m):
+            out["mail"] = m
+            break
+    return out
 
 
 def _pdf_to_text(data: bytes) -> str:
@@ -203,6 +246,21 @@ def discover_links(html: str, base: str, limit: int = 3, member_first: bool = Fa
     return sorted(out, key=rank.__getitem__)[:limit] if member_first else out
 
 
+# 가족·부부 '회원권'이 있다는 말. 'family members'(식구)나 'family golf'(행사)는 아니다
+FAMILY_LINE = re.compile(r"\b(?:famil(?:y|ies)|couples?|joint|household)\s+(?:[a-z&/-]+\s+){0,2}(?:memberships?|subscriptions?|packages?|categor(?:y|ies))\b"
+                         r"|\b(?:memberships?|subscriptions?|packages?)\s*(?:for|[-–—:|])\s*(?:the\s+|your\s+|whole\s+|entire\s+)*(?:famil(?:y|ies)|couples?)\b", re.I)
+
+
+def family_line(text: str) -> str:
+    """가족·부부 회원권을 말하는 문장 하나(사교 회원 이야기는 뺀다). 없으면 빈 글."""
+    for line in text.splitlines():
+        for s in re.split(r"(?<=[.!?])\s+", line):
+            m = FAMILY_LINE.search(s)
+            if m and not re.search(r"\bsocial\b", s, re.I):
+                return re.sub(r"\s+", " ", s[max(0, m.start() - 60): m.end() + 110]).strip(" |")
+    return ""
+
+
 def focus(text: str, limit: int) -> str:
     """긴 글에서 금액·요금 단어가 있는 줄을 우선 남긴다."""
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
@@ -223,32 +281,44 @@ def focus(text: str, limit: int) -> str:
     return "\n".join(picked)[:limit]
 
 
-def collect_text(client: httpx.Client, fac: dict) -> tuple[str, list[str]]:
-    """시설 한 곳의 공식 페이지 글을 모은다 → (글, 읽은 주소들)."""
+def collect_text(client: httpx.Client, fac: dict, contact: dict | None = None) -> tuple[str, list[str]]:
+    """시설 한 곳의 공식 페이지 글을 모은다 → (글, 읽은 주소들). contact 를 주면 페이지에 적힌 전화·메일을 담아 준다."""
     pages = list(fac.get("pages") or [])
     chunks, used = [], []
     home_html = ""
     member_first = fac.get("kind") in ("golf", "sailing")
+
+    def read(url: str) -> tuple[str, str]:
+        text, html = fetch_page(client, url)
+        if fac.get("kind") == "golf" and html:
+            text = with_lost_prices(text, html)
+            fam = family_line(text)
+            if fam and fam not in focus(text, PAGE_CHARS):     # 글이 길어 잘릴 때도 가족 회원권 문장은 남긴다
+                text = fam + "\n" + text
+            if contact is not None:
+                contact.update({k: v for k, v in contact_of(html).items() if k not in contact})
+        return text, html
+
     if not pages and fac.get("home"):
-        text, home_html = fetch_page(client, fac["home"])
+        text, home_html = read(fac["home"])
         if text:
             chunks.append(f"[{fac['home']}]\n{focus(text, PAGE_CHARS // 2)}")
             used.append(fac["home"])
         pages = discover_links(home_html, fac["home"], member_first=member_first)
     explicit = bool(fac.get("pages"))
-    for url in pages[:3]:
-        text, _ = fetch_page(client, url)
+    for url in pages[:4]:
+        text, _ = read(url)
         if text:
             chunks.append(f"[{url}]\n{focus(text, PAGE_CHARS)}")
             used.append(url)
         time.sleep(0.4)
     if explicit and not chunks and fac.get("home"):  # 적어 둔 페이지 주소가 바뀌었으면 홈페이지에서 다시 찾는다
-        text, home_html = fetch_page(client, fac["home"])
+        text, home_html = read(fac["home"])
         if text:
             chunks.append(f"[{fac['home']}]\n{focus(text, PAGE_CHARS // 2)}")
             used.append(fac["home"])
         for url in discover_links(home_html, fac["home"], member_first=member_first)[:2]:
-            text, _ = fetch_page(client, url)
+            text, _ = read(url)
             if text:
                 chunks.append(f"[{url}]\n{focus(text, PAGE_CHARS)}")
                 used.append(url)
@@ -301,12 +371,14 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
     """한 종류(adult·couple·family·joining·greenfee)에는 대표 1개만 남기고 나머지는 other 로 내린다(이름은 그대로).
     - 골프 외 시설에는 greenfee 종류가 없으므로 other 로.
     - adult 대표: 이름이 풀·언리미티드·7일 등 '정규'이면서 주니어·가족·위크데이 등이 아닌 것 중 가장 비싼 것(없으면 가장 비싼 것).
-    - joining 대표: 가족·커플·주니어가 아닌 것 중 가장 비싼 것(보통 정규 18홀 회원의 입회비. 사교·9홀 등은 더 싸다).
+    - joining 대표: 주니어·법인이 아닌 것 중 가장 비싼 것(보통 정규 18홀 회원의 입회비. 사교·9홀 등은 더 싸다). 가족·부부 회원권의 입회비는 joining_family 로 따로 둔다.
     - couple·family 대표: 재가입(renewing) 요금이 아닌 것 중 가장 싼 것. greenfee 대표: 행사·동반 요금이 아닌 첫 번째(없으면 대표 없음)."""
     out = [dict(f) for f in fees]
     for f in out:  # 입회비를 other 로 내려 둔 이전 값도 다시 후보로
         if f["kind"] == "other" and f["period"] in ("once", "year") and re.search(r"joining|entrance|entry fee", f["label"], re.I):
             f["kind"] = "joining"
+        if f["kind"] == "joining" and re.search(r"famil|couple|joint", f["label"], re.I):
+            f["kind"] = "joining_family"
     if facility_kind != "golf":
         for f in out:
             if f["kind"] in ("greenfee18", "greenfee9"):
@@ -322,8 +394,11 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
         demote_except("adult", max(regular, key=lambda f: f["amount"]))
     joins = [f for f in out if f["kind"] == "joining"]
     if joins:
-        indiv = [f for f in joins if not re.search(r"family|couple|joint|junior", f["label"], re.I)] or joins
+        indiv = [f for f in joins if not re.search(r"junior|corporate|business", f["label"], re.I)] or joins
         demote_except("joining", max(indiv, key=lambda f: f["amount"]))
+    fam_joins = [f for f in out if f["kind"] == "joining_family"]
+    if fam_joins:
+        demote_except("joining_family", max([f for f in fam_joins if re.search(r"famil", f["label"], re.I)] or fam_joins, key=lambda f: f["amount"]))
     for k in ("couple", "family"):
         demote = [f for f in out if f["kind"] == k and re.search(r"social", f["label"], re.I)]   # 사교(비플레이) 커플·가족 회원은 연회비 비교 대상이 아니다
         for f in demote:
@@ -336,11 +411,63 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
     return out
 
 
+CATEGORIES = [re.compile(p, re.I) for p in (r"\bfull\b|\b7[ -]?days?\b|\bseven[ -]day", r"\b[56][ -]?days?\b|\b(?:five|six)[ -]day|week[ -]?days?\b|mid[ -]?week|\bsunday", r"off[ -]?peak",
+                                              r"\b(?:9|nine)[ -]?holes?\b", r"intermediate|\bunder[ -]?(?:2|3)\d\b|\b(?:19|2\d|3\d)\s?[-–]\s?\d\d\b", r"\bjuniors?\b|\bunder[ -]?(?:1\d|20)\b", r"\bstudents?\b",
+                                              r"\bsocial\b", r"\bcorporate\b", r"\bcountry\b", r"\bveterans?\b|\bseniors?\b")]
+JOIN_WORDS = re.compile(r"join(?:ing|er'?s?)?\s+(?:fee|cost)|entrance\s+fee|entry\s+fee|admission\s+fee|application\s+fee|nomination\s+fee|initiation|one[ -]off\s+(?:fee|payment|entry|joining)", re.I)
+NO_JOIN = re.compile(r"\b(?:no|nil|zero)\s+(?:joining|entrance|entry)\s+fees?\b|\b(?:joining|entrance|entry)\s+fees?\s*(?:is|are|[:|–-])?\s*(?:nil|none|waived|free|\$0(?![\d.,]))", re.I)
+
+
+def page_says(fees: list[dict], text: str) -> dict[str, str]:
+    """금액이 없는 칸을 '모름'과 구분한다(골프). 회원 종류를 여럿 적어 둔 요금표에서만 '없음'이라고 본다. 모르면 적지 않는다.
+    - family: fee(금액 있음) · ask(회원권은 있는데 금액은 안 적힘, family_quote 가 그 문장) · none(요금표에 가족·부부 회원권이 없음)
+    - joining: zero(입회비가 없다고 적힘) · none(요금표에 입회비 이야기가 없음)
+    - adult: ask(요금은 문의하라고 적힘)"""
+    says: dict[str, str] = {}
+    fees = [f for f in fees if f.get("source") not in ("web", "manual")]
+    parts = re.split(r"(?m)^\[(https?://[^\]\s]+)\]$", text)
+    pages = [body for url, body in zip(parts[1::2], parts[2::2]) if re.search(r"member|categor|subscri|join", urlparse(url).path, re.I)]
+    adult = any(f["kind"] == "adult" for f in fees)
+    listed = adult and len({f["label"] for f in fees if f["period"] in ("year", "season")}) >= 3
+    listed = listed or any(sum(1 for c in CATEGORIES if c.search(p)) >= 4 for p in pages)
+    line = family_line(text)
+    if any(f["kind"] in ("family", "couple") and f["period"] in ("year", "season") for f in fees):
+        says["family"] = "fee"
+    elif line:
+        says["family"], says["family_quote"] = "ask", line
+    elif listed:
+        says["family"] = "none"
+    if not any(f["kind"] == "joining" for f in fees) and adult and listed:
+        nil = next((s for s in re.split(r"(?<=[.!?])\s+|\n", text) if NO_JOIN.search(s) and not GROUP_LABEL.search(s)), "")
+        if nil or not JOIN_WORDS.search(text):
+            says["joining"] = "zero" if nil else "none"
+    if not adult and re.search(r"\bPOA\b|\bprice on (?:application|request)\b", "\n".join(pages)):
+        says["adult"] = "ask"
+    return says
+
+
+def fill_from_web(fac: dict, web: dict | None) -> dict:
+    """공식 페이지를 수집기가 읽지 못한 칸만, 웹 검색에 나온 그 페이지의 값(leisure-manual.json 의 web)으로 채운다.
+    값마다 source=web 과 본 날짜를 붙여 화면이 '검색으로 본 값'이라고 적는다. 페이지가 읽히면 저절로 빠진다."""
+    fac["fees"] = [f for f in fac.get("fees", []) if f.get("source") != "web"]
+    fac.pop("web", None)
+    have = {f["kind"] for f in fac["fees"]}
+    add = [{**f, "source": "web"} for f in (web or {}).get("fees", []) if f["kind"] == "other" or f["kind"] not in have]
+    if any(f["kind"] != "other" for f in add):
+        fac["fees"] += add
+        fac["web"] = {"date": web["date"], "url": web["url"]}
+    return fac
+
+
 def merge_manual(fac: dict, manual: dict) -> dict:
     """data/leisure-manual.json 의 평점·직접 확인한 요금·메모를 덮어쓴다(수동 값이 우선)."""
     m = manual.get(fac["id"])
+    if fac.get("web") or (m or {}).get("web"):
+        fac = fill_from_web(fac, (m or {}).get("web"))
     if not m:
         return fac
+    if m.get("says"):        # 요금을 공개하지 않는 곳 등, 사람이 공식 페이지 문장을 보고 적은 것. 수집기가 읽은 판단이 있으면 그쪽을 쓴다
+        fac["says"] = {**m["says"], **(fac.get("says") or {})}
     if m.get("hide"):
         fac["hide"] = True
     if m.get("rating"):
@@ -411,7 +538,7 @@ def extract(llm, batch: list[tuple[dict, str]]) -> dict[str, dict]:
     return {row.get("id"): row for row in out.get("items", [])}
 
 
-WATCH_KINDS = ("adult", "couple", "family", "joining", "greenfee18")
+WATCH_KINDS = ("adult", "couple", "family", "joining", "joining_family", "greenfee18")
 
 
 def text_hash(text: str) -> str:
@@ -607,6 +734,13 @@ def fee_hints(client: httpx.Client, fac: dict, text: str, used: list[str]) -> st
     return f"읽은 주소 {used} | 글 속 금액 {money or '없음'} | 홈페이지 링크 {links}"
 
 
+def fixed_fields(s: dict) -> dict:
+    """손으로 적는 목록에서 그대로 옮기는 값. 요금을 다시 읽지 않는 실행에서도 이름·주소·연락처를 고치면 바로 반영된다."""
+    return {"name": s["name"], "area": s.get("area", ""), "home": s.get("home") or "",
+            "gmaps": "https://www.google.com/maps/search/?api=1&query=" + quote_plus(f"{s['name']} Auckland"),
+            **{k: s[k] for k in ("tel", "mail") if s.get(k)}}
+
+
 def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, today: str, only: set[str] | None = None,
           seed_hashes: bool = False, refresh_details: bool = False, fill: int = 0, osm_hours: set[str] | None = None,
           force: bool = False) -> dict:
@@ -630,7 +764,7 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
     for s in src["facilities"]:
         if only and s["id"] not in only:
             if s["id"] in old_by_id:
-                facilities.append(merge_manual(dict(old_by_id[s["id"]]), manual))
+                facilities.append(merge_manual({**old_by_id[s["id"]], **fixed_fields(s)}, manual))
             continue
         prev = old_by_id.get(s["id"], {})
         prevs[s["id"]] = prev
@@ -641,14 +775,15 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
             geocache.setdefault(geo, None)
         elif not geocache.get(geo):  # 못 찾은 곳(null)은 다음 실행에서 다시 시도
             geocache[geo] = locate(client, s)
-        fac = {"id": s["id"], "kind": s["kind"], "name": s["name"], "area": s.get("area", ""), "ll": geocache.get(geo),
-               "home": s.get("home") or "", "gmaps": "https://www.google.com/maps/search/?api=1&query=" + quote_plus(f"{s['name']} Auckland"),
+        prev = {**prev, "fees": [f for f in prev.get("fees", []) if f.get("source") != "web"]} if prev else prev   # 검색으로 채운 값은 읽은 값이 아니다
+        prevs[s["id"]] = prev
+        fac = {"id": s["id"], "kind": s["kind"], **fixed_fields(s), "ll": geocache.get(geo),
                "fees": prev.get("fees", []), "status": prev.get("status", "unknown"), "season": prev.get("season", ""),
                "note": s.get("note") or prev.get("note", ""), "checked": prev.get("checked", ""), "src": prev.get("src", []),
                "text_hash": prev.get("text_hash", ""), "ages": s.get("ages"), "indoor": s.get("indoor"),
                "free": s.get("free") or None, "chain": s.get("chain") or None, "brand": s.get("brand")}
-        for k in ("details", "details_tried", "last", "status_quote", "unread"):
-            if k in prev:
+        for k in ("details", "details_tried", "last", "status_quote", "unread", "says", "tel", "mail"):
+            if k in prev and k not in fac:
                 fac[k] = prev[k]
         if s.get("season"):
             fac["season"] = s["season"]   # 여름 한정 등 운영 기간 (손으로 적은 값)
@@ -659,12 +794,18 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
             continue          # 요금이 없는 곳(걷기 코스 등)과 공식 페이지가 없는 곳은 AI 로 읽지 않는다
         if (manual.get(s["id"]) or {}).get("replace_fees"):
             continue          # 요금을 직접 확인해 적어 둔 곳은 AI 로 읽을 필요가 없다
-        text, used = collect_text(client, s)
+        contact: dict[str, str] = {}
+        text, used = collect_text(client, s, contact)
+        for k in ("tel", "mail"):
+            if contact.get(k) and not s.get(k):
+                fac[k] = contact[k]
         if not text:
             continue
         h = text_hash(text)
         if prev.get("text_hash") == h and prev.get("fees") and not force and not (refresh_details and "details" not in prev) and s["id"] not in fill_ids:
             fac["checked"] = today        # 페이지가 그대로라 이전에 읽은 값이 여전히 유효
+            if fac["kind"] == "golf":
+                fac["says"] = page_says(fac["fees"], text)
             fac.pop("unread", None)
             unchanged += 1
         elif seed_hashes and prev.get("fees") and not prev.get("text_hash"):
@@ -706,6 +847,8 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                     log.info("leisure: %s 가입 상태 %s → %s “%s” | 앞뒤 글: %s", fac["id"], row["status"], status,
                              str(row.get("status_quote") or "")[:160], around(text, str(row.get("status_quote") or "")))
                 fac["status"], fac["status_quote"] = settle_status(before, status, squote, text, same)
+                if fac["kind"] == "golf":
+                    fac["says"] = page_says(fees, text)
                 if before["fees"] and not fees:
                     fac["unread"] = today     # 화면이 지금 값과 구분해 '이전 값'으로 보여 준다
                     log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠 (%s)", fac["id"], fee_hints(client, fac, text, used))
@@ -744,7 +887,7 @@ def describe_change(c: dict) -> str:
     if c["field"] == "status":
         names = {"open": "가입 가능", "waitlist": "대기 명단", "closed": "신규 마감"}
         return f"{c['name']}: 가입 상태 {names.get(c['old'], c['old'])} → {names.get(c['new'], c['new'])}"
-    label = {"adult": "성인 연회비", "couple": "커플 연회비", "family": "가족 연회비", "joining": "입회비", "greenfee18": "방문자 18홀"}.get(c["field"], c["field"])
+    label = {"adult": "성인 연회비", "couple": "커플 연회비", "family": "가족 연회비", "joining": "입회비", "joining_family": "가족 입회비", "greenfee18": "방문자 18홀"}.get(c["field"], c["field"])
     return f"{c['name']}: {label} ${c['old']:,.0f} → ${c['new']:,.0f}"
 
 
