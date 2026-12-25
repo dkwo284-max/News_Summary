@@ -18,6 +18,10 @@ on:
         description: "방문 정보(예약·주차·준비물·운영 시간)를 아직 안 읽은 시설을 다시 읽기 (AI 사용, 한 번만)"
         type: boolean
         default: false
+      force:
+        description: "페이지가 그대로여도 다시 읽기 (일부 시설과 함께. 확인해 둔 값은 지우지 않고 빠진 종류만 더함)"
+        type: boolean
+        default: false
       ignore_cap:
         description: "AI 공용 예산 무시 (예산이 모자라 건너뛰었을 때 한 번만)"
         type: boolean
@@ -58,8 +62,9 @@ jobs:
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
           CAP: ${{ github.event.inputs.ignore_cap == 'true' && '--ignore-cap' || '' }}
           DETAILS: ${{ github.event.inputs.details == 'true' && '--details' || '' }}
+          FORCE: ${{ github.event.inputs.force == 'true' && '--force' || '' }}
           FILL: ${{ github.event.schedule == '47 21 * * *' && '12' || github.event.inputs.fill || '0' }}
-        run: python scripts/leisure.py $SEED $CAP $DETAILS --fill "$FILL" ${ONLY:+--only "$ONLY"}
+        run: python scripts/leisure.py $SEED $CAP $DETAILS $FORCE --fill "$FILL" ${ONLY:+--only "$ONLY"}
       - name: Commit
         run: |
           git config user.name "daily-brief-bot"

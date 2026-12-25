@@ -244,3 +244,76 @@ def test_osm_match_needs_similar_name_nearby_and_details_are_cleaned():
     d = leisure.clean_details({"booking": "walkin", "parking": "무료 주차 있음", "bring": "", "busy": "", "hours": "Mon-Fri 6am-9pm"}, text)
     assert d == {"booking": "walkin", "parking": "무료 주차 있음", "hours": "Mon-Fri 6am-9pm"}
     assert "hours" not in leisure.clean_details({"hours": "Mon-Fri 5am-11pm", "booking": "unknown"}, text)      # 원문에 없는 시간·잘못된 값은 버린다
+
+
+# ── 다시 읽을 때 확인한 요금이 사라지거나 거짓 변경이 적히지 않는지 ──
+
+def _reread(page: str, answer: dict, prev: dict, **kw):
+    """같은 시설을 한 번 더 읽는 상황. prev["text_hash"] 가 "same" 이면 페이지가 그대로인 것으로 맞춘다."""
+    leisure.time.sleep = lambda s: None
+
+    class LLM:
+        requests = 0
+
+        def json_call(self, **_):
+            return {"items": [{"id": "g-a", "status": "unknown", "season": "", "note": "", "fees": [], **answer}]}
+
+    fac = {"id": "g-a", "kind": "golf", "name": "A", "ll": [-36.8, 174.7], "src": [], "status": "open", "season": "", "checked": "2026-11-13", **prev}
+    if fac["text_hash"] == "same":
+        fac["text_hash"] = leisure.text_hash(f"[https://a.nz/m]\n{leisure.focus(page, leisure.PAGE_CHARS)}")
+    src = {"facilities": [{"id": "g-a", "kind": fac["kind"], "name": "A", "home": "https://a.nz", "pages": ["https://a.nz/m"]}]}
+    with httpx.Client(transport=httpx.MockTransport(_page_handler(page))) as client:
+        out = leisure.build(src, {}, {"facilities": [fac]}, client, lambda n: LLM(), "2026-12-21", **kw)
+    return out["facilities"][0], out["new_changes"]
+
+
+def _fee(kind, amount, label, quote="", period="year"):
+    return {"label": label, "kind": kind, "amount": amount, "period": period, "quote": quote}
+
+
+def test_rereading_the_same_page_keeps_fees_and_status():
+    page = "Full Playing $1,996 plus $1,000 one off entry fee. Green fee $60. Memberships are full."
+    prev = {"status": "closed", "text_hash": "same", "fees": [_fee("adult", 1996.0, "Full Playing", "Full Playing $1,996"),
+                                                                _fee("joining", 1000.0, "Entry fee", "$1,000 one off entry fee", "once")]}
+    # 운영 시간을 채우려고 다시 읽었는데 AI 가 입회비를 빠뜨리고 상태를 다르게 읽은 경우
+    ans = {"status": "waitlist", "fees": [_fee("adult", 1996, "Full Playing", "Full Playing $1,996"), _fee("greenfee18", 60, "Green fee", "Green fee $60", "round")]}
+    fac, changes = _reread(page, ans, prev, force=True)
+    assert {f["kind"]: f["amount"] for f in fac["fees"]} == {"adult": 1996.0, "joining": 1000.0, "greenfee18": 60.0}   # 있던 값은 그대로, 새 종류만 더함
+    assert fac["status"] == "closed" and changes == [] and "last" not in fac
+
+
+def test_changed_page_keeps_fee_only_while_its_sentence_is_still_there():
+    prev = {"text_hash": "old", "fees": [_fee("adult", 2130.0, "7 Days", "7 Days | $2,130 +"), _fee("joining", 750.0, "Joining Fee", "a one-off Joining Fee of $750", "once")]}
+    # 입회비 문장은 남아 있고 연회비 줄은 없어진 페이지. AI 는 9홀 요금만 읽음
+    fac, changes = _reread("There is a one-off  Joining Fee of $750. 9 Hole $900", {"status": "open", "fees": [_fee("other", 900, "9 Hole", "9 Hole $900")]}, prev)
+    assert {f["kind"]: f["amount"] for f in fac["fees"]} == {"other": 900.0, "joining": 750.0}
+    assert fac["last"] == {"adult": {"label": "7 Days", "amount": 2130.0, "period": "year", "date": "2026-11-13"}} and changes == []
+    # 다음에 다시 확인되면 '이전 값'에서 빠진다
+    again, _ = _reread("7 Days $2,250 and Joining Fee $750", {"fees": [_fee("adult", 2250, "7 Days", "7 Days $2,250"), _fee("joining", 750, "Joining Fee", "", "once")]}, {**fac, "text_hash": "older"})
+    assert "last" not in again and leisure.fee_map(again["fees"])["adult"] == 2250.0
+
+
+def test_page_without_any_price_keeps_old_values_and_old_check_date():
+    prev = {"text_hash": "old", "fees": [_fee("adult", 2130.0, "7 Days", "7 Days | $2,130 +")]}
+    fac, changes = _reread("Please contact the office for prices.", {"fees": []}, prev)
+    assert fac["fees"][0]["amount"] == 2130.0 and fac["checked"] == "2026-11-13" and fac["text_hash"] == "old" and changes == []
+
+
+def test_picking_another_membership_type_is_not_a_price_change():
+    prev = {"kind": "sailing", "text_hash": "old", "fees": [_fee("family", 510.0, "Family 2 (2 members)", "Family 2 (2 members) | $510")]}
+    page = "Family 2 (2 members) $510 Family 3 (3 or more members) $595"
+    fac, changes = _reread(page, {"fees": [_fee("couple", 510, "Family 2 (2 members)", "Family 2 (2 members) | $510"), _fee("family", 595, "Family 3 (3 or more members)", "")]}, prev)
+    assert changes == [] and leisure.fee_map(fac["fees"])["family"] == 595.0
+    # 정말 오른 경우(이전 줄이 없어짐)는 기록한다
+    _, changes = _reread("Family 2 (2 members) $540", {"fees": [_fee("family", 540, "Family 2 (2 members)", "")]}, prev)
+    assert [(c["field"], c["old"], c["new"]) for c in changes] == [("family", 510.0, 540.0)]
+
+
+def test_representative_skips_renewal_veteran_and_special_prices():
+    out = leisure.normalize_primary([_fee("adult", 310, "Veteran"), _fee("adult", 395, "Senior (Under 35)"), _fee("adult", 610, "Senior (Adult)"),
+                                     _fee("family", 955, "Family"), _fee("family", 890, "Renewing Membership – Family")], "sailing")
+    assert {f["kind"]: f["label"] for f in out if f["kind"] != "other"} == {"adult": "Senior (Adult)", "family": "Family"}
+    out = leisure.normalize_primary([_fee("greenfee18", 25, "MONDAY GREEN FEE SPECIALS", "", "round")], "golf")
+    assert [f["kind"] for f in out] == ["other"]      # 월요일 행사 요금으로 손익분기를 계산하지 않게
+    out = leisure.normalize_primary([_fee("greenfee18", 50, "Affiliate 18 Holes Members Guest", "", "round"), _fee("greenfee18", 65, "Affiliate Adult 18 Holes", "", "round")], "golf")
+    assert [f["kind"] for f in out] == ["other", "greenfee18"]

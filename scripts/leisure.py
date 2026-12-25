@@ -274,14 +274,18 @@ def clean_fees(fees: list[dict], text: str) -> list[dict]:
 
 
 PRIMARY_LABEL = re.compile(r"full|unlimited|7.?day|seven|standard|playing|18|adult|single|individual|open|regular", re.I)
-GROUP_LABEL = re.compile(r"family|couple|joint|junior|student|youth|social|corporate|country|9.?hole|week.?day|midweek|off.?peak|intermediate|senior|ladies", re.I)
+# 'Senior (Adult)' 는 요트 클럽에서 성인 정회원이라는 뜻이라 뺀다(골프의 senior 는 고령 회원)
+GROUP_LABEL = re.compile(r"family|couple|joint|junior|student|youth|social|corporate|country|9.?hole|week.?day|midweek|off.?peak|intermediate|senior(?!s?\s*\(?\s*adult)|ladies|veteran|renew|returning", re.I)
+RENEWAL = re.compile(r"renew|returning|existing member", re.I)
+SPECIAL_GREEN = re.compile(r"special|(?:mon|tues|wednes|thurs|fri)day|twilight|guest|junior|promo|offer", re.I)   # 행사·동반·주니어 요금은 방문자 요금의 대표가 아니다
 
 
 def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
     """한 종류(adult·couple·family·joining·greenfee)에는 대표 1개만 남기고 나머지는 other 로 내린다(이름은 그대로).
     - 골프 외 시설에는 greenfee 종류가 없으므로 other 로.
     - adult 대표: 이름이 풀·언리미티드·7일 등 '정규'이면서 주니어·가족·위크데이 등이 아닌 것 중 가장 비싼 것(없으면 가장 비싼 것).
-    - joining 대표: 가족·커플·주니어가 아닌 것 중 가장 비싼 것(보통 정규 18홀 회원의 입회비. 사교·9홀 등은 더 싸다)."""
+    - joining 대표: 가족·커플·주니어가 아닌 것 중 가장 비싼 것(보통 정규 18홀 회원의 입회비. 사교·9홀 등은 더 싸다).
+    - couple·family 대표: 재가입(renewing) 요금이 아닌 것 중 가장 싼 것. greenfee 대표: 행사·동반 요금이 아닌 첫 번째(없으면 대표 없음)."""
     out = [dict(f) for f in fees]
     for f in out:  # 입회비를 other 로 내려 둔 이전 값도 다시 후보로
         if f["kind"] == "other" and f["period"] in ("once", "year") and re.search(r"joining|entrance|entry fee", f["label"], re.I):
@@ -303,10 +307,15 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
     if joins:
         indiv = [f for f in joins if not re.search(r"family|couple|joint|junior", f["label"], re.I)] or joins
         demote_except("joining", max(indiv, key=lambda f: f["amount"]))
-    for k in ("couple", "family", "greenfee18", "greenfee9"):
+    for k in ("couple", "family"):
+        demote = [f for f in out if f["kind"] == k and re.search(r"social", f["label"], re.I)]   # 사교(비플레이) 커플·가족 회원은 연회비 비교 대상이 아니다
+        for f in demote:
+            f["kind"] = "other"
         group = [f for f in out if f["kind"] == k]
         if len(group) > 1:
-            demote_except(k, group[0] if k.startswith("greenfee") else min(group, key=lambda f: f["amount"]))
+            demote_except(k, min([f for f in group if not RENEWAL.search(f["label"])] or group, key=lambda f: f["amount"]))
+    for k in ("greenfee18", "greenfee9"):
+        demote_except(k, next((f for f in out if f["kind"] == k and not SPECIAL_GREEN.search(f["label"])), None))
     return out
 
 
@@ -397,14 +406,59 @@ def fee_map(fees: list[dict]) -> dict[str, float]:
     return {f["kind"]: f["amount"] for f in fees if f["kind"] in WATCH_KINDS and f.get("period") in ("year", "season", "once", "round")}
 
 
-def detect_changes(prev: dict, fac: dict, today: str) -> list[dict]:
-    """이전에 확인된 값(연회비·입회비 등)과 가입 상태가 바뀌었으면 변경 기록으로. 처음 읽은 값은 변경이 아니다."""
-    if not prev.get("checked"):
+def _flat(s: str | None) -> str:
+    """비교용 글: 띄어쓰기·줄바꿈·표 칸막이(|)·대소문자 차이를 없앤다."""
+    return re.sub(r"[\s|]+", " ", s or "").strip().lower()
+
+
+def still_there(fee: dict, text: str) -> bool:
+    """이전에 근거로 적어 둔 문장과 금액이 지금 글에도 그대로 있는지. (근거 문장은 100자에서 잘려 있어 바로 뒤 80자까지 금액을 찾는다)"""
+    q, t = _flat(fee.get("quote")), _flat(text)
+    i = t.find(q) if len(q) >= 4 else -1
+    while i >= 0:
+        if amount_in_text(fee["amount"], t[i:i + len(q) + 80]):
+            return True
+        i = t.find(q, i + 1)
+    return False
+
+
+def _line(f: dict) -> tuple[str, float]:
+    return _flat(f.get("label")), f["amount"]
+
+
+def carry_over(old: list[dict], new: list[dict], text: str, same_page: bool) -> list[dict]:
+    """다시 읽을 때 AI 가 빠뜨리거나 다르게 고른 탓에 이미 확인한 요금이 사라지거나 바뀌지 않게 한다.
+    - 글이 그대로면: 이전 값을 그대로 두고, 전에 없던 종류만 더한다.
+    - 글이 바뀌었으면: 새로 읽은 값을 쓰고, 빠진 대표 요금은 근거 문장이 새 글에도 남아 있을 때만 이어서 둔다."""
+    base, extra = (old, new) if same_page else (new, [f for f in old if f["kind"] in WATCH_KINDS and still_there(f, text)])
+    have, lines = {f["kind"] for f in base}, {_line(f) for f in base}
+    return base + [f for f in extra if f["kind"] != "other" and f["kind"] not in have and _line(f) not in lines]
+
+
+def remember_last(before: dict, fac: dict) -> None:
+    """공식 페이지에서 더는 확인되지 않는 대표 요금은 그냥 지우지 않고 '이전에 확인한 값'(last)으로 날짜와 함께 남긴다.
+    화면은 지금 값과 구분해 보여 준다. 다시 확인되면 last 에서 뺀다."""
+    now = {f["kind"] for f in fac["fees"]}
+    last = {k: v for k, v in (before.get("last") or {}).items() if k not in now}
+    for f in before.get("fees", []):
+        if f["kind"] in WATCH_KINDS and f["kind"] not in now and f.get("source") != "manual" and before.get("checked"):
+            last[f["kind"]] = {"label": f["label"], "amount": f["amount"], "period": f["period"], "date": before["checked"]}
+    fac.pop("last", None)
+    if last:
+        fac["last"] = last
+
+
+def detect_changes(prev: dict, fac: dict, today: str, text: str = "", same_page: bool = False) -> list[dict]:
+    """이전에 확인된 값(연회비·입회비 등)과 가입 상태가 바뀌었으면 변경 기록으로. 처음 읽은 값은 변경이 아니다.
+    글이 그대로이거나, 이전 금액의 줄이 새 글에도 남아 있으면(AI 가 다른 회원 종류를 대표로 고른 것) 변경으로 적지 않는다."""
+    if not prev.get("checked") or same_page:
         return []
     out = []
     old, new = fee_map(prev.get("fees", [])), fee_map(fac.get("fees", []))
+    lines = {_line(f) for f in fac.get("fees", [])}
+    kept = {f["kind"] for f in prev.get("fees", []) if f["kind"] in WATCH_KINDS and (_line(f) in lines or still_there(f, text))}
     for k in WATCH_KINDS:
-        if k in old and k in new and abs(old[k] - new[k]) >= 1:
+        if k in old and k in new and k not in kept and abs(old[k] - new[k]) >= 1:
             out.append({"date": today, "id": fac["id"], "name": fac["name"], "field": k, "old": old[k], "new": new[k]})
     ps, ns = prev.get("status", "unknown"), fac.get("status", "unknown")
     if ps != ns and "unknown" not in (ps, ns):
@@ -466,7 +520,8 @@ def clean_details(d: dict | None, text: str) -> dict:
 
 
 def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, today: str, only: set[str] | None = None,
-          seed_hashes: bool = False, refresh_details: bool = False, fill: int = 0, osm_hours: set[str] | None = None) -> dict:
+          seed_hashes: bool = False, refresh_details: bool = False, fill: int = 0, osm_hours: set[str] | None = None,
+          force: bool = False) -> dict:
     """get_llm(batches) → AI 클라이언트 또는 None(예산·키 없음). 바뀐 페이지가 있을 때만 호출한다.
     흐름: 페이지 글 받기(AI 없음) → 지문이 이전과 같으면 건너뜀 → 바뀐 시설만 AI 로 읽기."""
     old_by_id = {f["id"]: f for f in old.get("facilities", [])}
@@ -504,7 +559,7 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                "note": s.get("note") or prev.get("note", ""), "checked": prev.get("checked", ""), "src": prev.get("src", []),
                "text_hash": prev.get("text_hash", ""), "ages": s.get("ages"), "indoor": s.get("indoor"),
                "free": s.get("free") or None, "chain": s.get("chain") or None, "brand": s.get("brand")}
-        for k in ("details", "details_tried"):
+        for k in ("details", "details_tried", "last"):
             if k in prev:
                 fac[k] = prev[k]
         if s.get("season"):
@@ -520,7 +575,7 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
         if not text:
             continue
         h = text_hash(text)
-        if prev.get("text_hash") == h and prev.get("fees") and not (refresh_details and "details" not in prev) and s["id"] not in fill_ids:
+        if prev.get("text_hash") == h and prev.get("fees") and not force and not (refresh_details and "details" not in prev) and s["id"] not in fill_ids:
             fac["checked"] = today        # 페이지가 그대로라 이전에 읽은 값이 여전히 유효
             unchanged += 1
         elif seed_hashes and prev.get("fees") and not prev.get("text_hash"):
@@ -551,20 +606,25 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                 row = rows.get(fac["id"])
                 if row is None:
                     continue
-                fees = normalize_primary(clean_fees(row.get("fees", []), text), fac["kind"])
                 before = {**fac, "fees": list(fac.get("fees", []))}
-                if fees or not fac.get("fees"):
-                    fac["fees"] = fees
-                fac["status"] = row.get("status") if row.get("status") in STATUS else "unknown"
-                fac["season"] = str(row.get("season", ""))[:60]
-                if row.get("note") and not fac.get("note"):
-                    fac["note"] = str(row["note"])[:80]
+                same = bool(before["fees"]) and before.get("text_hash") == h   # 운영 시간 등을 채우려고 같은 글을 다시 읽은 경우
+                fees = carry_over(before["fees"], normalize_primary(clean_fees(row.get("fees", []), text), fac["kind"]), text, same)
                 fac["details"] = clean_details(row.get("details"), text)   # 빈 dict 라도 남겨 '이미 읽음'을 표시
                 fac["details_tried"] = today
+                if row.get("note") and not fac.get("note"):
+                    fac["note"] = str(row["note"])[:80]
+                if before["fees"] and not fees:
+                    log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠", fac["id"])
+                    continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
+                fac["fees"] = fees
+                status = row.get("status") if row.get("status") in STATUS else "unknown"
+                fac["status"] = before["status"] if same and before["status"] != "unknown" else status
+                fac["season"] = before["season"] if same and before["season"] else str(row.get("season", ""))[:60]
                 fac["checked"] = today
                 fac["src"] = used
                 fac["text_hash"] = h      # 요금이 없어도 지문은 남겨, 같은 페이지를 또 AI 로 읽지 않게
-                changes += detect_changes(before, fac, today)
+                remember_last(before, fac)
+                changes += detect_changes(before, fac, today, text, same)
     for f in facilities:  # 이전 실행 값도 같은 규칙으로 정리(여러 번 적용해도 결과가 같다)
         f["fees"] = normalize_primary(f.get("fees", []), f["kind"])
     facilities = [merge_manual(f, manual) for f in facilities]
@@ -597,6 +657,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--ignore-cap", action="store_true", help="AI 공용 예산 무시")
     ap.add_argument("--seed-hashes", action="store_true", help="이미 읽어 둔 값의 페이지 지문만 기록(AI 없음)")
     ap.add_argument("--fill", type=int, default=0, help="방문 정보·운영 시간이 빈 시설 N곳만 다시 읽기(매일 소량 자동 재시도)")
+    ap.add_argument("--force", action="store_true", help="페이지가 그대로여도 AI 로 다시 읽는다(--only 와 함께). 확인해 둔 값은 지우지 않고 빠진 종류만 더한다")
     ap.add_argument("--details", action="store_true", help="방문 정보(예약·주차·준비물·운영 시간)를 아직 안 읽은 시설을 한 번 더 AI 로 읽는다")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)-7s %(message)s", datefmt="%H:%M:%S")
@@ -644,7 +705,7 @@ def main(argv: list[str] | None = None) -> int:
     with httpx.Client(timeout=30, follow_redirects=True, headers={"User-Agent": ua}) as client:
         osm = load_json(OUT.parent / "leisure-osm.json", {}).get("facilities", {})
         osm_hours = {k for k, v in osm.items() if isinstance(v, dict) and v.get("hours")}
-        out = build(src, manual, old, client, get_llm, today, only, args.seed_hashes, args.details, args.fill, osm_hours)
+        out = build(src, manual, old, client, get_llm, today, only, args.seed_hashes, args.details, args.fill, osm_hours, args.force)
     new_changes = out.pop("new_changes", [])
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
