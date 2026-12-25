@@ -469,6 +469,7 @@ def test_contact_uses_club_lines_only():
     html = '<a href="tel:+64 21 555 0100">Coach</a><a href="tel:+6494435002">Call</a><a href="mailto:jane.doe@club.nz">Jane</a><a href="mailto:Admin@Club.co.nz?subject=Hi">Mail</a>'
     assert leisure.contact_of(html) == {"tel": "09 443 5002", "mail": "admin@club.co.nz"}
     assert leisure.contact_of('<a href="tel:+64 (0)9 975 6330">x</a>') == {"tel": "09 975 6330"} and leisure.contact_of("<p>09 1</p>") == {}
+    assert leisure.contact_of("<footer>Ph: (09) 281 5414 | golf@windrossfarm.co.nz | GST 123-456-789</footer>") == {"tel": "09 281 5414", "mail": "golf@windrossfarm.co.nz"}
 
 
 def test_values_seen_in_search_only_fill_blanks_and_leave_when_the_page_is_read():
@@ -500,3 +501,62 @@ def test_addresses_and_contacts_update_without_reading_pages():
     with httpx.Client(transport=httpx.MockTransport(lambda r: (_ for _ in ()).throw(AssertionError("network")))) as client:
         fac = leisure.build(src, {}, old, client, lambda n: None, "2026-12-25", only={"__none__"})["facilities"][0]
     assert (fac["home"], fac["tel"], fac["mail"], fac["area"], fac["checked"]) == ("https://new.nz", "09 415 9924", "admin@a.nz", "Albany", "2026-11-01") and fac["fees"][0]["amount"] == 100.0
+
+
+def test_fee_tables_are_unfolded_with_their_column_names():
+    html = """<html><body><table><tr><td>menu</td></tr><tr><td><table>
+      <tr><th>Category</th><th>Joining Fee</th><th>Annual Subscription</th></tr>
+      <tr><td>18 Hole</td><td>$6,000</td><td>$4,150</td></tr>
+      <tr><td colspan="3">Intermediate</td></tr>
+      <tr><td>19-24yrs</td><td>1000</td><td>1,414.00</td></tr>
+      <tr><td>Since</td><td>1998</td><td>-</td></tr></table></td></tr></table></body></html>"""
+    assert leisure.table_lines(html) == ["Category: 18 Hole ; Joining Fee: $6,000 ; Annual Subscription: $4,150",
+                                         "Intermediate ; Category: 19-24yrs ; Joining Fee: $1000 ; Annual Subscription: $1,414.00"]
+    merged = "<table><tr><th>Type</th><th colspan='2'>Fees</th></tr><tr><td>7 days</td><td>4,875</td><td>4,875</td></tr></table>"
+    assert leisure.table_lines(merged) == ["Type: 7 days ; Fees: $4,875 ; Fees: $4,875"]
+    assert leisure.table_lines("<p>no table</p>") == [] and leisure.table_lines("") == []
+
+
+def test_prices_written_only_in_scripts_are_found():
+    html = """<p>Full Play</p><script>self.push([1,"x\\"children\\":\\"Annual Subscription: $3,900.00 (inclusive of $665 Wainui Credit)\\""])</script><script>s.replace(/a/,"$1")</script>"""
+    assert leisure.script_prices(html, "Full Play") == ["Annual Subscription: $3,900.00 (inclusive of $665 Wainui Credit)"]
+    assert leisure.script_prices(html, "we ask $3,900 and give $665") == []
+
+
+def test_family_membership_text_survives_even_if_the_extractor_drops_it():
+    html = "<nav>Home</nav><div><p>Our family memberships are for up to two adults and three children up to the age of 25. Please enquire.</p></div>"
+    assert leisure.golf_text("7-days 4,875 4,875", html).startswith("Our family memberships are for up to two adults")
+
+
+def test_long_golf_pages_keep_prices_without_dollar_signs():
+    filler = "\n".join(f"Members enjoy hole {i} of the course and its trees" for i in range(90))
+    text = filler + "\nPlus - play any day\nseven days 2130\nJoining fees of $750 apply\n" + filler + "\nin 2026 we planted trees"
+    out = leisure.focus_golf(text, 600)
+    assert "Plus - play any day\nseven days 2130\nJoining fees of $750 apply" in out and len(out) <= 600 and "in 2026" not in out
+    assert "seven days 2130" not in leisure.focus(text, 600)                                          # 다른 시설의 글 고르기는 그대로
+    assert leisure.focus_golf("short", 600) == "short"
+
+
+def test_joining_fee_is_the_whole_fee_and_not_a_processing_charge():
+    q = "Joining Fee: $300.00 (that's a $500.00 Joining Fee less the $200.00 Application Fee leaving $300.00 "
+    fees = [_fee("adult", 1730, "Full Playing"), _fee("other", 200, "Application Fee", period="once"), _fee("joining", 300, "Joining Fee", q, "once")]
+    out = leisure.normalize_primary(fees, "golf")
+    assert {f["kind"]: f["amount"] for f in out if f["kind"] != "other"} == {"adult": 1730, "joining": 500.0} and leisure.normalize_primary(out, "golf") == out
+    assert [f["kind"] for f in leisure.normalize_primary([_fee("joining", 1000, "$1,000 administration fee", period="once")], "golf")] == ["other"]
+    assert [f["kind"] for f in leisure.normalize_primary([_fee("adult", 185, "Handicap & Affiliated Membership")], "golf")] == ["other"]
+    assert [f["kind"] for f in leisure.normalize_primary([_fee("adult", 185, "Handicap & Affiliated Membership")], "sailing")] == ["adult"]
+
+
+def test_a_new_official_address_is_not_a_price_change():
+    old = {"checked": "2026-12-25", "src": ["https://club2.cw.golf.co.nz/fees"], "fees": [_fee("adult", 1325, "Full")]}
+    new = {"id": "g-a", "name": "A", "src": ["https://www.club.co.nz/fees"], "fees": [_fee("adult", 1730, "Full Playing")]}
+    assert leisure.detect_changes(old, new, "2026-12-25") == []
+    again = {**new, "src": ["https://club.co.nz/fees?x=1"], "fees": [_fee("adult", 1800, "Full Playing")]}
+    assert [c["new"] for c in leisure.detect_changes({**new, "checked": "2026-12-25"}, again, "2027-09-10")] == [1800]
+
+
+def test_note_keeps_only_a_really_old_year():
+    assert leisure.clean_note("2017년 기준", "2022 Membership Structure", "2026-12-25") == ""              # 글에 없는 연도
+    assert leisure.clean_note("2026/2027년 기준", "2026/2027 fees", "2026-12-25") == ""                    # 지금 요금표
+    assert leisure.clean_note("2026년 기준 30세 미만 입회비 면제", "2026 fees", "2026-12-25") == "30세 미만 입회비 면제"
+    assert leisure.clean_note("2022년 기준, 전화 문의", "2022 fees", "2026-12-25") == "2022년 기준, 전화 문의"

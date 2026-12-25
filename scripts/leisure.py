@@ -43,6 +43,7 @@ STATUS = ["open", "waitlist", "closed", "unknown"]
 BATCH = 3             # AI 한 번에 보내는 시설 수(작게 보내야 과부하·한도에 덜 걸림)
 PAGE_CHARS = 5000     # 페이지당 AI 에 보내는 최대 글자
 FACILITY_CHARS = 8000
+GOLF_PAGE_CHARS, GOLF_FACILITY_CHARS = 7000, 12000   # 회원 종류가 많은 골프장은 길게 읽는다
 _FEE, _RATE = r"(?<!cof)fee", r"(?<![a-z])rates?(?![a-z])"     # coffee, curated·corporate 속의 글자는 요금이 아니다
 LINK_WORDS = re.compile(rf"member|subscri|{_FEE}|{_RATE}|green|price|pricing|join|categor|cost|admission|entry|ticket|casual|visit|hours|opening|book|timetable|plans\b", re.I)
 DETAIL_KEYS = ("booking", "parking", "bring", "busy", "hours", "hours_osm")
@@ -108,6 +109,10 @@ SYSTEM = """당신은 뉴질랜드 레저 시설(골프장·요트클럽·카약
   lesson=어린이 수영·교실 수강료(period=season 은 학기). '무료'라고 적힌 항목은 금액을 만들지 말고 note 에 한국어로 적으세요.
 - period: year/season/month/week/day/hour/round(1라운드)/once(1회)/person(1인 1회).
 - label: 글에 나온 이름 그대로(영어 가능). quote: 그 금액이 적힌 원문을 80자 이내로 그대로 옮기세요.
+- 표의 한 줄(또는 '칸 제목: 값 ; 칸 제목: 값'으로 풀어 적은 줄)에 연회비(annual, subscription)와 입회비(joining, entrance, entry)가 같이 있으면
+  두 금액을 각각 항목으로 적으세요(금액이 같아도 둘 다). 입회비가 모든 종류에 같다고 한 문장으로 적혀 있으면 한 번만 적으세요.
+- 신청금을 미리 내고 나머지를 낸다고 적혀 있으면 빼기 전의 전체 입회비를 joining 으로 적으세요. 신청·행정 처리비만 적혀 있으면 other 입니다.
+- 핸디캡·제휴(affiliated)만 되는 회원은 adult 가 아니라 other, 공공 코스의 1년 시즌 패스(7일)는 adult 입니다.
 - 같은 종류가 여럿(예: 풀·위크데이·9홀)이면 각각 별도 항목으로, label 에 구분을 넣으세요. 입회비도 회원 종류마다 다르면 label 에 그 종류를 적으세요. adult 는 가장 일반적인 한 개만.
 - status: 지금 신규 회원 가입을 받는지(성인 정회원 기준. 주니어 등 일부 회원만 마감이면 closed·waitlist 가 아님). open=받는다고 적혀 있음(온라인 신청만 멈추고 현장·전화로 받아도 open), waitlist=대기 명단에 올려야 함,
   closed=어떤 방법으로도 신규 가입을 받지 않는다고 적혀 있음, 글만으로 알 수 없으면 unknown.
@@ -146,7 +151,7 @@ def _plain(html: str) -> str:
     """태그만 걷어낸 글. 표의 칸은 ' | ', 줄·문단은 줄바꿈으로 남긴다."""
     t = re.sub(r"(?is)<(script|style|noscript|svg|head)\b.*?</\1>", " ", html)
     t = re.sub(r"(?i)</t[dh]>", " | ", t)
-    t = re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|li|h\d|section|table|ul|option)>", "\n", t)
+    t = re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|li|h\d|section|table|[uod]l|d[td]|option|nav|header|footer|article|main|aside|button|label|figcaption|blockquote)>", "\n", t)
     t = html_lib.unescape(re.sub(r"(?s)<[^>]+>", " ", t))
     lines = (re.sub(r"[\s\u200b]+", " ", x).strip(" |") for x in t.splitlines())
     return "\n".join(x for x in lines if x)
@@ -163,16 +168,96 @@ def with_lost_prices(text: str, html: str) -> str:
     return text + "\n" + "\n".join(lines[i] for i in sorted(want)) if want else text
 
 
+PRICE_CELL = re.compile(r"\$\s?\d|^\d{1,2},\d{3}(?:\.\d\d)?\D{0,3}$|^(?!(?:19|20)\d\d\D{0,3}$)\d{3,4}(?:\.\d\d)?\D{0,3}$")
+FEE_HEAD = re.compile(r"fee|sub|price|cost|annual|joining|entrance|entry|rate|total|amount|\$", re.I)
+
+
+def table_lines(html: str) -> list[str]:
+    """HTML 요금표를 줄마다 '칸 제목: 값 ; 칸 제목: 값'으로 풀어 적는다. 연회비와 입회비가 나란한 표에서 어느 금액이 무엇인지 분명해진다."""
+    try:
+        import lxml.html
+
+        root = lxml.html.fromstring(html)
+    except Exception:  # noqa: BLE001
+        return []
+    out: list[str] = []
+    for tb in root.iter("table"):
+        if sum(1 for _ in tb.iter("table")) > 1:
+            continue                                                    # 화면 배치에 쓴 바깥 표
+        head: list[str] = []
+        section = ""
+        for tr in tb.iter("tr"):
+            wide: list[str] = []                                        # 합친 칸(colspan)은 제목 줄에서만 되풀이한다
+            cells: list[str] = []
+            for c in tr:
+                if c.tag in ("td", "th"):
+                    v = re.sub(r"[\s\u200b\xa0]+", " ", c.text_content()).strip()
+                    n = min(int(c.get("colspan") or 1) if str(c.get("colspan") or 1).isdigit() else 1, 12)
+                    wide += [v] * n
+                    cells += [v] + [""] * (n - 1)
+            filled = [c for c in cells if c]
+            priced = [bool(PRICE_CELL.search(c)) for c in cells]
+            if not any(priced):
+                if len(filled) >= 2:
+                    head, section = wide, ""
+                elif filled and len(filled[0]) <= 60:
+                    section = filled[0]
+                continue
+            if not head:
+                continue
+            parts = [section] if section else []
+            for i, c in enumerate(cells):
+                h = head[i] if i < len(head) else ""
+                if c and priced[i] and "$" not in c and FEE_HEAD.search(h):
+                    c = "$" + c
+                if c:
+                    parts.append(f"{h}: {c}" if h and h != c else c)
+            out.append(" ; ".join(parts))
+    return out[:80]
+
+
+def script_prices(html: str, text: str) -> list[str]:
+    """화면을 스크립트로 그리는 페이지는 글이 스크립트 안에만 있다. 그 안의 문장 가운데 화면 글에 없는 금액이 든 것만 꺼낸다."""
+    have = {re.sub(r"[$,\s]|\.00$", "", m) for m in MONEY.findall(text)}
+    out: list[str] = []
+    for body in re.findall(r"(?is)<script\b[^>]*>(.*?)</script>", html):
+        for m in re.finditer(r"\$\s?\d[\d,]{2,}(?:\.\d{2})?", body):
+            if re.sub(r"[$,\s]|\.00$", "", m.group()) in have:
+                continue
+            left = re.split(r"[\"'`<>{}\\\n]", body[max(0, m.start() - 140): m.start()])[-1]
+            right = re.split(r"[\"'`<>{}\\\n]", body[m.end(): m.end() + 80])[0]
+            line = re.sub(r"\s+", " ", left + m.group() + right).strip()
+            if line not in out:
+                out.append(line)
+    return out[:40]
+
+
+def golf_text(text: str, html: str) -> str:
+    """골프장 페이지의 글: 풀어 적은 요금표를 맨 앞에, 추출기가 빠뜨린 금액을 뒤에 붙인다. 가족 회원권 문장은 잘리지 않게 앞에 둔다."""
+    text = with_lost_prices(text, html)
+    extra = script_prices(html, text)
+    if extra:
+        text += "\n" + "\n".join(extra)
+    table = table_lines(html)
+    if table:
+        text = "\n".join(table) + "\n" + text
+    fam = family_line(text) or family_line(_plain(html))
+    if fam and fam not in focus_golf(text, GOLF_PAGE_CHARS):
+        text = fam + "\n" + text
+    return text
+
+
 def contact_of(html: str) -> dict:
-    """페이지의 전화·메일 링크 → {"tel": "09 443 5002", "mail": "admin@club.co.nz"}. 개인 이름 같은 주소는 쓰지 않는다."""
+    """페이지의 전화·메일(링크 먼저, 없으면 글) → {"tel": "09 443 5002", "mail": "admin@club.co.nz"}. 개인 이름 같은 주소는 쓰지 않는다."""
     out: dict[str, str] = {}
-    for raw in re.findall(r"""(?i)href=["']tel:([^"']+)""", html):
+    plain = _plain(html)
+    for raw in re.findall(r"""(?i)href=["']tel:([^"']+)""", html) + re.findall(r"(?<!\d)(?:\+64[\s(]*0?|\(?0)\)?\s?9\)?[\s-]?\d{3}[\s-]?\d{4}(?!\d)", plain):
         d = re.sub(r"\D", "", html_lib.unescape(raw).replace("%20", ""))
         d = "0" + d[2:].lstrip("0") if d.startswith("64") else d
         if re.fullmatch(r"0[34679]\d{7}", d):              # 유선 번호만(직원 휴대폰은 뺀다)
             out["tel"] = f"{d[:2]} {d[2:5]} {d[5:]}"
             break
-    for raw in re.findall(r"""(?i)href=["']mailto:([^"'?]+)""", html):
+    for raw in re.findall(r"""(?i)href=["']mailto:([^"'?]+)""", html) + re.findall(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+", plain):
         m = html_lib.unescape(raw).replace("%20", "").strip().lower()
         if re.fullmatch(r"(?:admin|info|office|golf|club|manager|gm|secretary|enquir\w*|contact|reception|members?(?:hip)?|support|hello|proshop)[\w.-]*@[\w.-]+\.\w+", m):
             out["mail"] = m
@@ -261,12 +346,38 @@ def family_line(text: str) -> str:
     return ""
 
 
+FEE_WORDS = r"\$|member|fee|joining|subscri|green|rate|couple|family|junior|season|annual|per "
+BARE_PRICE = re.compile(r"(?<![\d$,./:-])(?!(?:19|20)\d\d\b)\d{3,4}(?:\.\d\d)?(?![\d,/:-])")     # $ 없이 적은 요금('7 days 2130'). 연도·전화·거리 표기는 뺀다
+
+
+def focus_golf(text: str, limit: int) -> str:
+    """회원 종류가 많은 골프장 글: 금액이 든 줄과 바로 앞뒤 줄을 먼저 고르고, 자리가 남으면 회원·요금 단어가 든 줄을 더해 원래 순서로 잇는다."""
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) <= limit:
+        return text
+    lines, picked, size, seen = text.splitlines(), set(), 0, set()
+    priced = lambda s: bool(MONEY.search(s)) or (len(s) <= 100 and bool(BARE_PRICE.search(s)))   # noqa: E731
+    for want in (priced, re.compile(FEE_WORDS, re.I).search):
+        for i, line in enumerate(lines):
+            if not want(line):
+                continue
+            for k in range(max(0, i - 1), min(len(lines), i + 2)):
+                if k in picked or lines[k] in seen:
+                    continue
+                if size + len(lines[k]) + 1 > limit:
+                    return "\n".join(lines[j] for j in sorted(picked))
+                picked.add(k)
+                seen.add(lines[k])
+                size += len(lines[k]) + 1
+    return "\n".join(lines[j] for j in sorted(picked))
+
+
 def focus(text: str, limit: int) -> str:
     """긴 글에서 금액·요금 단어가 있는 줄을 우선 남긴다."""
     text = re.sub(r"\n{3,}", "\n\n", text).strip()
     if len(text) <= limit:
         return text
-    keep = re.compile(r"\$|member|fee|joining|subscri|green|rate|couple|family|junior|season|annual|per ", re.I)
+    keep = re.compile(FEE_WORDS, re.I)
     lines = text.splitlines()
     picked: list[str] = []
     size = 0
@@ -287,14 +398,13 @@ def collect_text(client: httpx.Client, fac: dict, contact: dict | None = None) -
     chunks, used = [], []
     home_html = ""
     member_first = fac.get("kind") in ("golf", "sailing")
+    golf = fac.get("kind") == "golf"
+    pick, page_chars, facility_chars = (focus_golf, GOLF_PAGE_CHARS, GOLF_FACILITY_CHARS) if golf else (focus, PAGE_CHARS, FACILITY_CHARS)
 
     def read(url: str) -> tuple[str, str]:
         text, html = fetch_page(client, url)
-        if fac.get("kind") == "golf" and html:
-            text = with_lost_prices(text, html)
-            fam = family_line(text)
-            if fam and fam not in focus(text, PAGE_CHARS):     # 글이 길어 잘릴 때도 가족 회원권 문장은 남긴다
-                text = fam + "\n" + text
+        if golf and html:
+            text = golf_text(text, html)
             if contact is not None:
                 contact.update({k: v for k, v in contact_of(html).items() if k not in contact})
         return text, html
@@ -302,28 +412,28 @@ def collect_text(client: httpx.Client, fac: dict, contact: dict | None = None) -
     if not pages and fac.get("home"):
         text, home_html = read(fac["home"])
         if text:
-            chunks.append(f"[{fac['home']}]\n{focus(text, PAGE_CHARS // 2)}")
+            chunks.append(f"[{fac['home']}]\n{pick(text, page_chars // 2)}")
             used.append(fac["home"])
         pages = discover_links(home_html, fac["home"], member_first=member_first)
     explicit = bool(fac.get("pages"))
     for url in pages[:4]:
         text, _ = read(url)
         if text:
-            chunks.append(f"[{url}]\n{focus(text, PAGE_CHARS)}")
+            chunks.append(f"[{url}]\n{pick(text, page_chars)}")
             used.append(url)
         time.sleep(0.4)
     if explicit and not chunks and fac.get("home"):  # 적어 둔 페이지 주소가 바뀌었으면 홈페이지에서 다시 찾는다
         text, home_html = read(fac["home"])
         if text:
-            chunks.append(f"[{fac['home']}]\n{focus(text, PAGE_CHARS // 2)}")
+            chunks.append(f"[{fac['home']}]\n{pick(text, page_chars // 2)}")
             used.append(fac["home"])
         for url in discover_links(home_html, fac["home"], member_first=member_first)[:2]:
             text, _ = read(url)
             if text:
-                chunks.append(f"[{url}]\n{focus(text, PAGE_CHARS)}")
+                chunks.append(f"[{url}]\n{pick(text, page_chars)}")
                 used.append(url)
             time.sleep(0.4)
-    return "\n\n".join(chunks)[:FACILITY_CHARS], used
+    return "\n\n".join(chunks)[:facility_chars], used
 
 
 # ── 검증 ────────────────────────────────────────────────
@@ -367,6 +477,12 @@ RENEWAL = re.compile(r"renew|returning|existing member", re.I)
 SPECIAL_GREEN = re.compile(r"special|(?:mon|tues|wednes|thurs|fri)day|twilight|guest|junior|promo|offer", re.I)   # 행사·동반·주니어 요금은 방문자 요금의 대표가 아니다
 
 
+NOT_PLAYING = re.compile(r"\bhandicap\b|\baffiliat|non[- ]?playing", re.I)      # 골프를 치는 회원권이 아니라 핸디캡·제휴 등록
+WHOLE_JOINING = re.compile(r"\$\s?(\d[\d,]*(?:\.\d{2})?)\s+(?:joining|entrance|entry)\s+fee\s+(?:less|minus|after)\b", re.I)
+ADMIN_FEE = re.compile(r"application|administration|\badmin\b|nomination|deposit", re.I)
+JOIN_NAME = re.compile(r"join|entrance|entry", re.I)
+
+
 def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
     """한 종류(adult·couple·family·joining·greenfee)에는 대표 1개만 남기고 나머지는 other 로 내린다(이름은 그대로).
     - 골프 외 시설에는 greenfee 종류가 없으므로 other 로.
@@ -383,6 +499,16 @@ def normalize_primary(fees: list[dict], facility_kind: str) -> list[dict]:
         for f in out:
             if f["kind"] in ("greenfee18", "greenfee9"):
                 f["kind"] = "other"
+    else:
+        for f in out:
+            if f["kind"] == "adult" and NOT_PLAYING.search(f["label"]):
+                f["kind"] = "other"
+            elif f["kind"] == "joining":
+                whole = WHOLE_JOINING.search(f.get("quote") or "")
+                if whole:                       # "$300 (that's a $500 Joining Fee less the $200 Application Fee)" → 전체 입회비는 500
+                    f["amount"] = float(whole.group(1).replace(",", ""))
+                elif ADMIN_FEE.search(f["label"]) and not JOIN_NAME.search(f["label"]):
+                    f["kind"] = "other"
     def demote_except(kind: str, keep: dict | None) -> None:
         for f in out:
             if f["kind"] == kind and f is not keep:
@@ -546,6 +672,14 @@ def text_hash(text: str) -> str:
     return hashlib.sha1(re.sub(r"\s+", " ", text).strip().lower().encode("utf-8")).hexdigest()[:16]
 
 
+def clean_note(note: str, text: str, today: str) -> str:
+    """AI 메모 앞의 'NNNN년 기준'은 지난해보다 오래된 요금표에만 붙인다. 글에 없는 연도이거나 지금 요금표면 그 말만 뺀다."""
+    m = re.match(r"\s*((?:19|20)\d\d)(?:\s*/\s*(?:20)?\d\d)?년 기준[\s,.:·-]*", note)
+    if m and (m.group(1) not in text or int(m.group(1)) >= int(today[:4]) - 1):
+        note = note[m.end():]
+    return note.strip()[:80]
+
+
 def fee_map(fees: list[dict]) -> dict[str, float]:
     return {f["kind"]: f["amount"] for f in fees if f["kind"] in WATCH_KINDS and f.get("period") in ("year", "season", "once", "round")}
 
@@ -656,10 +790,16 @@ def remember_last(before: dict, fac: dict) -> None:
         fac["last"] = last
 
 
+def moved(prev: dict, fac: dict) -> bool:
+    """읽는 사이트가 바뀌었는지. 옛 주소에 남은 복사본과 새 공식 페이지의 금액 차이는 요금 변경이 아니다."""
+    a, b = ({urlparse(u).netloc.removeprefix("www.") for u in x.get("src") or []} for x in (prev, fac))
+    return bool(a and b) and not a & b
+
+
 def detect_changes(prev: dict, fac: dict, today: str, text: str = "", same_page: bool = False) -> list[dict]:
     """이전에 확인된 값(연회비·입회비 등)과 가입 상태가 바뀌었으면 변경 기록으로. 처음 읽은 값은 변경이 아니다.
     글이 그대로이거나, 이전 금액의 줄이 새 글에도 남아 있으면(AI 가 다른 회원 종류를 대표로 고른 것) 변경으로 적지 않는다."""
-    if not prev.get("checked") or same_page:
+    if not prev.get("checked") or same_page or moved(prev, fac):
         return []
     out = []
     old, new = fee_map(prev.get("fees", [])), fee_map(fac.get("fees", []))
@@ -731,7 +871,8 @@ def fee_hints(client: httpx.Client, fac: dict, text: str, used: list[str]) -> st
     """요금을 못 읽었을 때 사람이 페이지 주소를 고칠 수 있게 남기는 단서: 읽은 주소, 글 속 금액, 홈페이지의 회원·요금 링크."""
     money = [m.strip() for m in re.findall(r"[^\n$]{0,40}\$\s?\d[\d,.]*", text)][:10]
     links = discover_links(fetch_page(client, fac["home"])[1], fac["home"], 30) if fac.get("home") else []
-    return f"읽은 주소 {used} | 글 속 금액 {money or '없음'} | 홈페이지 링크 {links}"
+    head = " | 읽은 글 " + re.sub(r"\s+", " ", text)[:1500] if fac.get("kind") == "golf" else ""
+    return f"읽은 주소 {used} | 글 속 금액 {money or '없음'} | 홈페이지 링크 {links}{head}"
 
 
 def fixed_fields(s: dict) -> dict:
@@ -857,9 +998,12 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                 fac.pop("unread", None)
                 if not fees or (fac["kind"] == "golf" and not any(f["kind"] == "adult" for f in fees)):
                     log.info("leisure: %s 연회비를 찾지 못함 (%s)", fac["id"], fee_hints(client, fac, text, used))
+                elif fac["kind"] == "golf" and not any(f["kind"] == "joining" for f in fees) and JOIN_WORDS.search(text):
+                    at = JOIN_WORDS.search(text).start()
+                    log.info("leisure: %s 입회비 금액을 찾지 못함 “%s”", fac["id"], re.sub(r"\s+", " ", text[max(0, at - 160): at + 240]))
                 fac["fees"] = fees
                 if fac["id"] not in own_note:
-                    fac["note"] = str(row.get("note") or "")[:80]    # 메모도 지금 글에서 다시 쓴다(지난 일정이 계속 남지 않게)
+                    fac["note"] = clean_note(str(row.get("note") or ""), text, today)    # 메모도 지금 글에서 다시 쓴다(지난 일정이 계속 남지 않게)
                 fac["season"] = before["season"] if same and before["season"] else str(row.get("season", ""))[:60]
                 fac["checked"] = today
                 fac["src"] = used

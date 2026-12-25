@@ -34,8 +34,7 @@
    ],
    "indoor": false,
    "pages": [
-    "https://www.tgolf.co.nz/club-membership",
-    "https://www.tgolf.co.nz/green-fees"
+    "https://www.tgolf.co.nz/club-membership"
    ],
    "tel": "09 443 5002",
    "mail": "support@tgolf.co.nz"
@@ -50,14 +49,15 @@
    "pages": [
     "https://www.pupuke.co.nz/membership",
     "https://www.pupuke.co.nz/membership-options",
-    "https://www.pupukegolf.co.nz/green-fees"
+    "https://www.pupuke.co.nz/play-golf"
    ],
    "ages": [
     "teen",
     "adult"
    ],
    "indoor": false,
-   "mail": "admin@pupukegolf.co.nz"
+   "mail": "admin@pupukegolf.co.nz",
+   "tel": "09 410 7906"
   },
   {
    "id": "g-northshore",
@@ -134,7 +134,9 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "tel": "09 411 8454",
+   "mail": "gm@muriwaigolflinks.co.nz"
   },
   {
    "id": "g-huapai",
@@ -152,7 +154,8 @@
     "adult"
    ],
    "indoor": false,
-   "mail": "gm@huapaigolf.co.nz"
+   "mail": "gm@huapaigolf.co.nz",
+   "tel": "09 412 8809"
   },
   {
    "id": "g-redwood",
@@ -169,7 +172,8 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "tel": "09 833 8253"
   },
   {
    "id": "g-titirangi",
@@ -207,7 +211,8 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "tel": "09 621 0024"
   },
   {
    "id": "g-maungakiekie",
@@ -224,7 +229,8 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "tel": "09 621 0090"
   },
   {
    "id": "g-remuera",
@@ -240,7 +246,8 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "tel": "09 524 4288"
   },
   {
    "id": "g-raggc",
@@ -277,7 +284,8 @@
     "teen",
     "adult"
    ],
-   "indoor": false
+   "indoor": false,
+   "tel": "09 534 3818"
   },
   {
    "id": "g-windross",
@@ -338,7 +346,7 @@
    "name": "Chamberlain Park (공공 코스)",
    "area": "Mt Albert",
    "geo": "Chamberlain Park Golf Course, Auckland",
-   "home": "https://www.chamberlainpark.co.nz",
+   "home": "https://chamberlainpark.co.nz",
    "note": "오클랜드 시의회 공공 코스. 코스 규모·요금이 바뀌어 왔으니 방문 전 확인하세요.",
    "ages": [
     "teen",
@@ -346,8 +354,8 @@
    ],
    "indoor": false,
    "pages": [
-    "https://www.chamberlainpark.co.nz/membership/",
-    "https://www.chamberlainpark.co.nz/fees/"
+    "https://chamberlainpark.co.nz/membership/",
+    "https://chamberlainpark.co.nz/fees/"
    ],
    "tel": "09 815 4999"
   },
