@@ -515,6 +515,11 @@ def remember_last(before: dict, fac: dict) -> None:
     for f in before.get("fees", []):
         if f["kind"] in WATCH_KINDS and f["kind"] not in now and f.get("source") != "manual" and before.get("checked"):
             last[f["kind"]] = {"label": f["label"], "amount": f["amount"], "period": f["period"], "date": before["checked"]}
+    for k, v in list(last.items()):      # 같은 줄이 지금 페이지에 그대로 있는데 이번에만 '기타'로 고른 것이면 이전 값이 아니다 → 종류를 되돌린다
+        twin = next((f for f in fac["fees"] if f["kind"] == "other" and _line(f) == _line(v)), None)
+        if twin is not None:
+            twin["kind"] = k
+            del last[k]
     fac.pop("last", None)
     if last:
         fac["last"] = last

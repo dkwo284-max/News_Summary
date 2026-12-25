@@ -357,6 +357,17 @@ def test_changed_page_keeps_fee_only_while_its_sentence_is_still_there():
     assert "last" not in again and leisure.fee_map(again["fees"])["adult"] == 2250.0
 
 
+def test_same_line_filed_under_other_is_not_an_earlier_value():
+    line = ("Weekday Membership", "Weekday Membership | $1,200.00")
+    page, answer = "Weekday Membership | $1,200.00 and new words", {"fees": [_fee("other", 1200.0, *line)]}
+    fac, changes = _reread(page, answer, {"text_hash": "old", "fees": [_fee("adult", 1200.0, *line)]})
+    assert leisure.fee_map(fac["fees"])["adult"] == 1200.0 and "last" not in fac and changes == []
+    # 이미 '이전 값'으로 잘못 내려간 것도 되돌린다
+    fac, changes = _reread(page, answer, {"text_hash": "old", "fees": [_fee("other", 1200.0, *line)],
+                                          "last": {"adult": {"label": line[0], "amount": 1200.0, "period": "year", "date": "2026-11-13"}}})
+    assert leisure.fee_map(fac["fees"])["adult"] == 1200.0 and "last" not in fac and changes == []
+
+
 def test_page_without_any_price_keeps_old_values_and_old_check_date():
     prev = {"text_hash": "old", "fees": [_fee("adult", 2130.0, "7 Days", "7 Days | $2,130 +")]}
     fac, changes = _reread("Please contact the office for prices.", {"fees": []}, prev)
