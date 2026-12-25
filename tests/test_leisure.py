@@ -295,6 +295,16 @@ def test_status_needs_a_sentence_from_the_official_page():
     page2 = "Weekday Category   $1419\nThis category is now full. 9 Hole Category $891 This category is now full."
     assert leisure.around(page2, "This category is now full.").count("Weekday Category $1419 This category is now full.") >= 1
     assert " ⋯ " in leisure.around(page2, "this category is now full.") and leisure.around(page2, "") == "(글에서 찾지 못함)"
+    # '이 회원 종류는 마감' 같은 문장은 바로 앞에 나온 종류가 정회원일 때만
+    fees = [{"label": "Full Playing Category", "kind": "adult", "period": "year"}, {"label": "Off Peak Full Playing Category", "kind": "other", "period": "year"},
+            {"label": "Full Playing Entry fee", "kind": "joining", "period": "once"}, {"label": "Weekday Category", "kind": "other", "period": "year"}]
+    row = {"status": "closed", "status_quote": "This category is now full.", "fees": fees}
+    full = "Full Playing Category | $1996 Plus one off entry fee. This category is now full. Weekday Category | $1419"
+    assert leisure.clean_status(row, full) == ("closed", "This category is now full.")
+    assert leisure.clean_status(row, "Full Playing Category $1996. Weekday Category $1419 This category is now full.") == ("unknown", "")
+    assert leisure.clean_status(row, "Full Playing Category $1996. Off Peak Full Playing Category $995 This category is now full.") == ("unknown", "")
+    assert leisure.clean_status({**row, "fees": []}, full) == ("unknown", "")
+    assert leisure.clean_status({"status": "closed", "status_quote": "Junior category is now full."}, "Junior category is now full.") == ("unknown", "")
     both = "Full and junior memberships are currently closed."
     assert leisure.clean_status({"status": "closed", "status_quote": both}, both)[0] == "closed"
 

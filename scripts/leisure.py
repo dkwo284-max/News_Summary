@@ -427,8 +427,10 @@ def still_there(fee: dict, text: str) -> bool:
 
 CLOSED_WORDS = re.compile(r"clos|\bfull\b|not (?:currently |presently )?(?:be )?(?:accept|tak|open|avail)|no (?:new|longer|vacanc)|unable to|suspend|paus|on hold|capacity", re.I)
 WAIT_WORDS = re.compile(r"wait(?:ing)?[\s-]*list|wait to join|register (?:your |an )?interest", re.I)
-JUNIOR_ONLY = re.compile(r"\b(?:junior|youth|student|child(?:ren)?)s?\b", re.I)
-ADULT_WORDS = re.compile(r"\b(?:adult|full|senior|all|new members?)\b", re.I)
+# 일부 회원만 이야기하는 문장(주니어·평일·9홀 등)과, 그래도 성인 정회원까지 말한다고 볼 수 있는 말
+SOME_ONLY = re.compile(r"\b(?:junior|youth|student|child(?:ren)?|weekday|mid[\s-]?week|(?:9|nine)[\s-]hole|off[\s-]peak|social|country|corporate)s?\b", re.I)
+ADULT_WORDS = re.compile(r"\b(?:adults?|full[\s-]+(?:playing|member\w*|golf\w*|seven|7|and)|senior|all (?:member\w*|categor\w*|new)|new members?)\b", re.I)
+ONE_KIND = re.compile(r"\bthis (?:category|membership|option|type|class|tier)\b", re.I)
 
 
 def _words(s: str | None) -> str:
@@ -442,9 +444,25 @@ def clean_status(row: dict, text: str) -> tuple[str, str]:
     if st not in STATUS or st == "unknown" or len(_words(q)) < 8 or _words(q) not in _words(text):
         return "unknown", ""
     need = {"closed": CLOSED_WORDS, "waitlist": WAIT_WORDS}.get(st)
-    if need and (not need.search(q) or (JUNIOR_ONLY.search(q) and not ADULT_WORDS.search(q))):   # 주니어만 마감·대기인 문장은 성인 가입 상태가 아니다
+    if need and (not need.search(q) or (SOME_ONLY.search(q) and not ADULT_WORDS.search(q))):   # 주니어·평일 회원만 마감인 문장은 정회원 가입 상태가 아니다
+        return "unknown", ""
+    if need and ONE_KIND.search(q) and "adult" not in whose(text, q, row.get("fees") or []):
         return "unknown", ""
     return st, q
+
+
+def whose(text: str, quote: str, fees: list[dict]) -> set[str]:
+    """'This category is now full.'처럼 회원 종류 하나에 붙은 문장이 어느 종류 이야기인지: 그 문장 바로 앞에 나온 회원 종류 이름으로 찾는다."""
+    t, q, out = f" {_words(text)} ", f" {_words(quote)} ", set()
+    names = [(f" {_words(f.get('label'))} ", str(f.get("kind"))) for f in fees if f.get("period") == "year" and _words(f.get("label"))]
+    at = t.find(q)
+    while at >= 0:
+        # 끝나는 자리가 가장 가까운 이름, 같으면 더 긴 이름('Off Peak Full Playing' 안의 'Full Playing'에 속지 않게)
+        near = max(((pos + len(n), len(n), k) for n, k in names if (pos := t.rfind(n, 0, at + len(q))) >= 0), default=None)
+        if near:
+            out.add(near[2])
+        at = t.find(q, at + 1)
+    return out
 
 
 def around(text: str, quote: str) -> str:
@@ -658,9 +676,9 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                     continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
                 fac["fees"] = fees
                 status, squote = clean_status(row, text)
-                if status == "unknown" and row.get("status") not in (None, "", "unknown"):
-                    log.info("leisure: %s 근거를 확인하지 못한 가입 상태는 쓰지 않음: %s “%s” | 앞뒤 글: %s",
-                             fac["id"], row["status"], str(row.get("status_quote") or "")[:160], around(text, str(row.get("status_quote") or "")))
+                if row.get("status") in ("closed", "waitlist") or (status == "unknown" and row.get("status") not in (None, "", "unknown")):
+                    log.info("leisure: %s 가입 상태 %s → %s “%s” | 앞뒤 글: %s", fac["id"], row["status"], status,
+                             str(row.get("status_quote") or "")[:160], around(text, str(row.get("status_quote") or "")))
                 fac["status"], fac["status_quote"] = settle_status(before, status, squote, text, same)
                 if fac["id"] not in own_note:
                     fac["note"] = str(row.get("note") or "")[:80]    # 메모도 지금 글에서 다시 쓴다(지난 일정이 계속 남지 않게)
