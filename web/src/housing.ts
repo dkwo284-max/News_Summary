@@ -2,6 +2,7 @@
 import { sparkline } from "./home";
 import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
+import { loadBuyers, loadLending, nzBuyers } from "./buyers";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
@@ -234,7 +235,8 @@ export function housingView(h: H, d: Housing): HTMLElement {
   // ①-2 집값 지도 (정부 지수, 시·군과 오클랜드 구역) — 다른 파일이라 받는 대로 끼워 넣음
   const mapSlot = h("div", {});
   root.append(mapSlot);
-  void Promise.all([loadNzPrices(), loadNzShapes()]).then(([p, s]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s)); });
+  void Promise.all([loadNzPrices(), loadNzShapes(), loadBuyers(), loadLending()])
+    .then(([p, s, b, l]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s, b && nzBuyers(h, b, l, p.areas, s, d.mortgage?.median?.y1 ?? null))); });
   for (const sec of [signalsSection(h, d), outlookSection(h, d), calcSection(h, d)]) if (sec) root.append(sec);
 
   // ② 호주와의 동조

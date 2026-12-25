@@ -4,6 +4,7 @@ import { md, sign, svgEl, type H } from "./regionmap";
 import { areaSelect, chipRow, f1, fold, GREY, heat, heatLegend, isEN, level, mFull, mOnly, mShort, paint, rankList, shapeMap, src, stepBar, store, T, trendLine, vsNow, whenCard, whenCell,
   whenCls, whenLegend, whenPaint, type Cell, type Peak, type RankRow, type Shape, type When } from "./pricemap";
 import { weeklyLine, type QVal, type Week } from "./krweekly";
+import { krBuyers, loadBuyers, type Buyers, type KrDeals } from "./buyers";
 
 type Kind = "trade" | "jeonse" | "wolse";
 type Cmp = "peak" | "yoy" | "chg3" | "w4" | "when";
@@ -18,14 +19,16 @@ export interface Seoul {
   updated: string; asof: string; recent: string[]; prev: string[]; provisional: string; min_n: number; conv?: number; gu: Gu[]; gg?: Gu[];
   price?: { first: string; areas: Record<string, PriceArea | null> }; bands?: { months: string[]; reg: Record<string, Band | null> };
   quick?: { asof: string; recent: [string, string]; base: [string, string]; min_n: number; gu: Record<string, Record<Kind, QVal>>; seoul: Record<Kind, QVal>; weeks: Week[]; wbase: [string, string]; line: Record<Kind, QVal[]> };
+  buyers?: KrDeals;
   sources: { label: string; url: string }[];
 }
 export interface KrShapes { w: number; h: number; credit: string; areas: Shape[] }
 
 const get = <X>(p: string) => fetch(p, { cache: "no-cache" }).then((r) => (r.ok ? (r.json() as Promise<X>) : null)).catch(() => null);
-let cache: Promise<[Seoul | null, KrShapes | null]> | null = null;
-export function loadSeoul(): Promise<[Seoul | null, KrShapes | null]> {
-  cache ??= Promise.all([get<Seoul>("./data/seoul-housing.json"), get<KrShapes>("./data/kr-shapes.json")]);
+type Loaded = [Seoul | null, KrShapes | null, Buyers | null];
+let cache: Promise<Loaded> | null = null;
+export function loadSeoul(): Promise<Loaded> {
+  cache ??= Promise.all([get<Seoul>("./data/seoul-housing.json"), get<KrShapes>("./data/kr-shapes.json"), loadBuyers()]);
   return cache;
 }
 
@@ -43,9 +46,12 @@ interface Val { v: number | null; dir: -1 | 0 | 1 | null; lo?: number | null; hi
 const cls = (v: Val): "up" | "dn" | "flat" | "na" => (v.dir == null ? "na" : v.dir > 0 ? "up" : v.dir < 0 ? "dn" : "flat");
 const num = (h: H, v: Val, txt = sign(v.v)) => h("span", { class: `hz-chg ${cls(v) === "na" ? "flat" : cls(v)}` }, txt);
 
-export function seoulView(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
-  return h("div", { class: "hp" }, mapCard(h, d, shp), d.bands ? bandCard(h, d.bands, d.provisional) : null);
+export function seoulView(h: H, d: Seoul, shp: KrShapes | null, pub: Buyers | null): HTMLElement {
+  return h("div", { class: "hp" }, mapCard(h, d, shp), pub ? krBuyers(h, pub, d.buyers, shp, { name: mapName, size: zoom }) : null, d.bands ? bandCard(h, d.bands, d.provisional) : null);
 }
+/** 지도 글씨 크기와 이름. 영어 이름은 길어서 칸보다 넓으면 숫자만 적음 */
+const zoom = (a: Shape) => (a.r > 17 ? 10.5 : a.r > 13 ? 9.6 : a.r > 10 ? 8.6 : 7.6) * (isEN() ? 0.82 : 1);
+const mapName = (a: Shape) => (isEN() && a.es.length * zoom(a) * 0.56 > a.r * 2.5 ? "" : T(a.s ?? a.ko, a.es));
 
 function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
   const all: Gu[] = [...d.gu, ...(d.gg ?? [])], by = new Map(all.map((g) => [g.code, g])), S = new Map((shp?.areas ?? []).map((a) => [a.k, a]));
@@ -201,7 +207,6 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
 
   // ── 그리기 ──
   const root = h("section", { class: "costs hp-card", "aria-labelledby": "hp-kr-t" }), kindBox = h("div", {}), cmpBox = h("div", {}), body = h("div", {}), dt = h("div", { class: "hp-dt" });
-  const zoom = (a: Shape) => (a.r > 17 ? 10.5 : a.r > 13 ? 9.6 : a.r > 10 ? 8.6 : 7.6) * (isEN() ? 0.82 : 1);   // 지도 글씨 크기. 영어 이름은 길어서 칸보다 넓으면 숫자만 적음
   let map: { el: SVGElement; pick: (k: string) => void } | null = null;
   const drawDetail = () => dt.replaceChildren(areaSelect(h, all.map((g) => ({ k: g.code, t: nm(g.code) })), pick, choose), ...detail());
   function choose(k: string): void {
@@ -214,7 +219,7 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
     const only = kind === "trade" ? undefined : T("매매만 볼 수 있어요", "Sale prices only");
     kindBox.replaceChildren(chipRow(h, T("가격 종류", "Price type"), KINDS.map((k) => ({ k, t: kLab(k) })), kind, (k) => setKind(k as Kind)));
     cmpBox.replaceChildren(chipRow(h, T("비교 기준", "Compare with"), CMPS.map((c) => ({ ...c, off: c.k === "peak" || c.k === "when" ? only : undefined })), cmp, (k) => setCmp(k as Cmp)));
-    map = shp ? shapeMap({ w: shp.w, h: shp.h, areas: shp.areas.filter((a) => by.has(a.k)), label: T("서울·경기 37곳 지도", "Map of 37 areas in Seoul and Gyeonggi"), pick, on: choose, cell, name: (a) => (isEN() && a.es.length * zoom(a) * 0.56 > a.r * 2.5 ? "" : sh(a.k)), size: zoom }) : null;
+    map = shp ? shapeMap({ w: shp.w, h: shp.h, areas: shp.areas.filter((a) => by.has(a.k)), label: T("서울·경기 37곳 지도", "Map of 37 areas in Seoul and Gyeonggi"), pick, on: choose, cell, name: mapName, size: zoom }) : null;
     const used = new Set(all.map((g) => P[g.code]?.when).filter((w): w is When => !!w).map((w) => whenCls(w, asof)));
     const leg = cmp === "when" ? whenLegend(h, used, asof, T("2020년 1월보다 낮음", "Below Jan 2020")) : stepBar(h, cmp === "peak", STEP[cmp], cmp === "peak" ? T("색이 강할수록 고점에서 멀어요", "Stronger colour = further below the peak") : T("가운데 회색 = 방향이 뚜렷하지 않음", "Grey in the middle = direction unclear"));
     drawDetail();

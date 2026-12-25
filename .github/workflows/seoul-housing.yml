@@ -15,6 +15,7 @@ on:
     paths:
       - "scripts/seoul_housing.py"
       - "scripts/kr_index.py"
+      - "scripts/kr_buyers.py"
       - "scripts/price_when.py"
       - "requirements-housing.txt"
       - ".github/workflows/seoul-housing.yml"
@@ -38,7 +39,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements-housing.txt
-      - run: python -m pytest -q tests/test_seoul_housing.py tests/test_kr_index.py
+      - run: python -m pytest -q tests/test_seoul_housing.py tests/test_kr_index.py tests/test_kr_buyers.py
       - name: Restore deals
         uses: actions/cache/restore@v4
         with:

@@ -1,0 +1,77 @@
+{
+  "_": "'사는 사람들' 카드의 발표 숫자. 새 발표가 나오면 손으로 고침: 값 + 문장(ko·en) + 출처(src) + until(이 날짜가 지나면 화면에서 '지난 자료'로 흐려짐). 숫자는 기사·발표 요약에서 옮긴 것이고 원문 통계표는 열어 보지 않음 (2026-12-25 기준)",
+  "kr": {
+    "funds": {
+      "when": { "ko": "2026년 1~4월", "en": "Jan–Apr 2026" }, "total": { "ko": "36조 원", "en": "₩36 trillion" },
+      "rows": [["sale", 32.9], ["deposit", 17.1], ["stock", 6.6], ["gift", 6.4], ["loan", 23.6], ["tenant", 6.6], ["other", 6.8]],
+      "until": "2027-03-31",
+      "src": [{ "t": "서울 매입 자금 구성 (다음 뉴스 2026.6.27)", "en": "How Seoul purchases were funded (Daum News, 27 Jun 2026)", "u": "https://v.daum.net/v/20260627140148310" }]
+    },
+    "loan": {
+      "a": { "ko": "2025년", "en": "2025" }, "b": { "ko": "2026년 1~8월", "en": "Jan–Aug 2026" },
+      "rows": [["11680", 20.9, 9.3], ["11650", 18.0, 9.5], ["11170", 17.5, 10.9], ["11710", 21.1, 13.8], ["11305", 31.5, 31.4], ["11320", 28.0, 31.9], ["11350", 30.0, 38.2]],
+      "say": {
+        "ko": "강남구는 대출이 21%에서 9%로 줄고, 주식 같은 금융자산을 판 돈이 5.5%에서 14.8%로 늘었어요. 노원·도봉은 대출이 더 늘었어요. 생애 처음 집을 산 사람은 서울 48%, 노원 74%예요(2026년 1~11월).",
+        "en": "In Gangnam the loan share fell from 21% to 9%, while money from selling shares and other financial assets rose from 5.5% to 14.8%. In Nowon and Dobong the loan share grew. First-time buyers made up 48% of buyers in Seoul and 74% in Nowon (Jan–Nov 2026)."
+      },
+      "until": "2027-04-30",
+      "src": [{ "t": "구별 대출 비중 (아이뉴스24)", "en": "Loan share by district (iNews24)", "u": "https://www.inews24.com/view/2015377" }, { "t": "생애 첫 집 비중 (경향신문 2026.12.7)", "en": "First-time buyer share (Kyunghyang, 7 Dec 2026)", "u": "https://khan.co.kr/article/202612071424001" }]
+    },
+    "rules": {
+      "when": { "ko": "2026년 12월 기준", "en": "as of Dec 2026" },
+      "rate": 4.98, "rateWhen": { "ko": "2026년 10월 새 주담대 평균", "en": "average new home loan, Oct 2026" },
+      "stress": 1.2, "dsr": 40, "years": 30, "ltv": [70, 40], "caps": [[15, 6], [25, 4], [null, 2]],
+      "until": "2027-03-31",
+      "src": [{ "t": "집값별 대출 한도 (뉴시스 2025.10.15)", "en": "Loan caps by price (Newsis, 15 Oct 2025)", "u": "https://www.newsis.com/view/NISX20251015_0003363513?pc_view=1" }, { "t": "갚을 능력 규제 (쿠키뉴스 2026.6.30)", "en": "Repayment rule (Kukinews, 30 Jun 2026)", "u": "https://www.kukinews.com/article/view/kuk202606300123" }, { "t": "주담대 금리 (미디어펜, 한국은행 발표)", "en": "Home loan rate (Mediapen, from the Bank of Korea)", "u": "https://www.mediapen.com/news/view/1139978" }]
+    },
+    "load": {
+      "pts": [["2025Q3", 155.2], ["2025Q4", 165.1], ["2026Q1", 179.3], ["2026Q2", 185.3]],
+      "say": {
+        "ko": "주택구입부담지수(주택금융공사)는 중간 소득 가구가 중간 집을 대출로 살 때의 부담이에요. 179였던 2026년 1분기에는 월소득의 46%를 갚는 데 썼어요. 2분기 값은 기사 한 곳에서만 확인했어요.",
+        "en": "The K-HAI (Korea Housing Finance Corp.) shows how heavy a loan is for a median-income household buying a median home. At 179 in Q1 2026, repayments took 46% of monthly income. The Q2 figure was found in one article only."
+      },
+      "until": "2027-03-31",
+      "src": [{ "t": "주택구입부담지수 (SBS Biz)", "en": "K-HAI (SBS Biz)", "u": "https://biz.sbs.co.kr/amp/article/20000324986" }, { "t": "2분기 값 (부동산R114)", "en": "Q2 figure (Budongsan R114)", "u": "https://r114.com/trends/insight/40c4a6fa-284b-8082-ae8f-c08d960e8a34" }]
+    },
+    "mood": [
+      {
+        "k": "krihs", "name": { "ko": "서울 매매 심리", "en": "Seoul buying mood" }, "note": { "ko": "국토연구원 · 115 넘으면 상승 국면", "en": "KRIHS · above 115 = rising phase" }, "ref": 115,
+        "pts": [["202512", 130.9], ["202601", 138.2], ["202602", 121.3], ["202603", 117.8], ["202604", 124.9], ["202605", 135.6], ["202606", 138.0], ["202607", 139.9], ["202608", 132.5], ["202609", 130.8], ["202610", 129.6], ["202611", 118.9]],
+        "until": "2027-01-31", "src": [{ "t": "국토연구원 (경향신문 2026.12.15)", "en": "KRIHS (Kyunghyang, 15 Dec 2026)", "u": "https://khan.co.kr/article/202612151402001" }]
+      },
+      {
+        "k": "bok", "name": { "ko": "1년 뒤 집값 전망", "en": "House prices in a year" }, "note": { "ko": "한국은행 · 100 넘으면 '오른다'가 많음", "en": "Bank of Korea · above 100 = more expect rises" }, "ref": 100,
+        "pts": [["202512", 121], ["202601", 124], ["202602", 108], ["202603", 96], ["202604", 104], ["202605", 112], ["202606", 120], ["202607", 127], ["202608", 125], ["202609", 125], ["202610", 124], ["202611", 118], ["202612", 106]],
+        "until": "2027-01-31", "src": [{ "t": "한국은행 (파이낸셜뉴스 2026.12.23)", "en": "Bank of Korea (Financial News, 23 Dec 2026)", "u": "https://www.fnnews.com/news/202612231706098534" }]
+      },
+      {
+        "k": "kb", "name": { "ko": "중개업소의 서울 전망", "en": "Seoul agents’ outlook" }, "note": { "ko": "KB · 100 아래면 '내린다'가 많음", "en": "KB · below 100 = more expect falls" }, "ref": 100,
+        "pts": [["202602", 110.8], ["202611", 97.0]],
+        "until": "2027-01-31", "src": [{ "t": "KB주택시장 리뷰 2026년 12월호", "en": "KB Housing Market Review, Dec 2026", "u": "https://kbthink.com/realestate/insights/research/261214-2.html" }]
+      }
+    ]
+  },
+  "nz": {
+    "first": {
+      "pts": [["2026Q1", 27.5], ["2026Q2", 28.3], ["2026Q3", 29.5]], "record": true, "until": "2027-02-28",
+      "src": [{ "t": "첫 집 사는 사람 (Cotality)", "en": "First-home buyers (Cotality)", "u": "https://www.cotality.com/nz/insights/media/first-home-buyers-new-zealand-record-29-5-percent-share" }]
+    },
+    "lend": {
+      "m": "202610", "total": 7200, "totalYoy": -14, "invYoy": -29, "high": 55, "until": "2027-01-31",
+      "src": [{ "t": "중앙은행 10월 통계 (MPA)", "en": "RBNZ October figures (MPA)", "u": "https://www.mpamag.com/nz/specialty/residential/low-deposit-lending-rises-as-nz-investors-cut-borrowing-29/599084" }]
+    },
+    "rules": {
+      "dep": 20, "dti": 6, "years": 30, "until": "2027-06-30",
+      "src": [{ "t": "자기 돈 20% 규정 (중앙은행 2026.8)", "en": "Deposit rule (RBNZ, Aug 2026)", "u": "https://www.rbnz.govt.nz/news-and-events/news/2026/08/reserve-bank-maintains-loan-to-value-ratio-settings" }, { "t": "소득 6배 규정 (중앙은행)", "en": "Six-times-income rule (RBNZ)", "u": "https://www.rbnz.govt.nz/education/explainers/dti" }]
+    },
+    "ratio": {
+      "rows": [["전국", "New Zealand", 6.7, 6.7], ["오클랜드", "Auckland", 7.2, 7.5], ["웰링턴", "Wellington", 5.5, 6.2], ["크라이스트처치", "Christchurch", 6.7, 6.0], ["더니든", "Dunedin", 6.1, 5.7]],
+      "peak": ["2021", 9.8], "until": "2027-03-31",
+      "src": [{ "t": "소득 대비 집값 (1News 2026.8.19, Cotality 자료)", "en": "Price to income (1News, 19 Aug 2026, Cotality data)", "u": "https://www.1news.co.nz/2026/08/19/marked-improvement-in-housing-affordability-cotality/" }]
+    },
+    "mood": {
+      "pts": [["202602", 30], ["202605", 19], ["202608", 9], ["202611", 4]], "buy": [["202608", 20], ["202611", 24]], "akl": 0, "until": "2027-03-15",
+      "src": [{ "t": "ASB 주택 심리 (interest.co.nz 2026.11.26)", "en": "ASB Housing Confidence (interest.co.nz, 26 Nov 2026)", "u": "https://www.interest.co.nz/property/141223/house-prices-decline-more-people-think-its-good-time-buy-asb-housing-confidence" }]
+    }
+  }
+}

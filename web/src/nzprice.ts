@@ -31,14 +31,15 @@ export function nzWhenLine(h: H, d: NzPrices): HTMLElement | null {
   return h("p", { class: "hz-p" }, "🕰 ", T("정부 지수로 본 지금 집값: ", "On the government index: "), one(T("오클랜드", "Auckland"), a), n?.when ? ` · ${one(T("뉴질랜드 전체", "New Zealand"), n)}` : "");
 }
 
-export function nzPriceView(h: H, d: NzPrices, shp: NzShapes | null): HTMLElement {
-  return h("div", { class: "hp" }, mapCard(h, d, shp), tierCard(h, d));
+/** buyers: '사는 사람들' 카드 (buyers.ts) — 지도와 가격대별 표 사이 */
+export function nzPriceView(h: H, d: NzPrices, shp: NzShapes | null, buyers: HTMLElement | null): HTMLElement {
+  return h("div", { class: "hp" }, mapCard(h, d, shp), buyers, tierCard(h, d));
 }
 
 function mapCard(h: H, d: NzPrices, shp: NzShapes | null): HTMLElement {
   const A = d.areas, CM: [Cmp, string][] = [["peak", T("고점 대비", "From peak")], ["yoy", T("1년", "1 year")], ["chg3", T("3개월", "3 months")], ["when", T("언제 가격", "How far back")]];
   let area: "lb" | "ta" = store.get("nz-price:map") === "ta" ? "ta" : "lb", cmp = (CM.find((c) => c[0] === store.get("nz-price:view")) ?? CM[0])[0];
-  const picks = { lb: store.get("nz-price:lb") ?? "lb:hibiscusandbays", ta: store.get("nz-price:ta") ?? "ta:wellingtoncity" }, open = new Set<string>();
+  const picks = { lb: store.get("nz-price:lb") ?? "lb:waitemata", ta: store.get("nz-price:ta") ?? "ta:wellingtoncity" }, open = new Set<string>();
   const list = () => shp?.[area].areas ?? [], cur = () => list().find((a) => a.k === picks[area]) ?? list()[0];
   const nm = (a: Shape) => T(a.ko, a.en), v = (k: string, m: Cmp = cmp) => { const x = A[k]; return !x ? null : m === "yoy" ? x.y1 : m === "chg3" ? x.m3 : x.peak.v; };
   const few = T("거래가 적어 지수가 나오지 않는 곳", "too few sales for an index");

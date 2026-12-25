@@ -1845,6 +1845,48 @@ small { font-size: max(12px, 80%); }
 .hp-card { container-type: inline-size; }
 @container (min-width: 640px) { .hp-mw { display: grid; grid-template-columns: minmax(0, 460px) minmax(310px, 1fr); gap: 18px; align-items: start; } }
 
+/* 집값 화면 '사는 사람들' 카드 (buyers.ts). 색: 자기 돈 = 청록, 빌린 돈 = 주황, 그 밖 = 회색. 색각 이상에서도 구분되는지 확인한 짝이라 하나만 바꾸지 말 것 */
+:root { --by-own: #0f766e; --by-debt: #c2570c; --by-etc: #94a3b8; --by-s1: #334155; --by-s2: #7c3aed; --by-s3: #b45309; }
+:root[data-theme="dark"] { --by-own: #2dbcab; --by-debt: #ef8a4b; --by-etc: #7d8aa0; --by-s1: #e2e8f0; --by-s2: #a78bfa; --by-s3: #f59e0b; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --by-own: #2dbcab; --by-debt: #ef8a4b; --by-etc: #7d8aa0; --by-s1: #e2e8f0; --by-s2: #a78bfa; --by-s3: #f59e0b; } }
+.by .hp-big { margin: 8px 0 2px; } .by .hp-big b.by-own { color: var(--by-own); } .by .hp-big b.by-debt { color: var(--by-debt); }
+.by-h { margin: 12px 0 5px; font-size: .84rem; font-weight: 700; line-height: 1.4; word-break: keep-all; }
+.by-tag { display: inline-block; padding: 1px 7px; border-radius: 999px; background: var(--accent-soft); font-size: max(11px, .69rem); font-weight: 700; line-height: 1.5; white-space: nowrap; vertical-align: 1px; }
+.by-tag.late { margin-left: 4px; background: var(--text); color: var(--surface); }
+.by-old > :not(.by-tag) { opacity: .6; filter: grayscale(1); }
+.by-say { margin: 8px 0 4px; font-size: .84rem; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+.by-src { margin-top: 8px; }
+.by-grp { display: flex; gap: 2px; margin: 0 0 3px; font-size: .8rem; font-weight: 700; } .by-grp span { min-width: 0; white-space: nowrap; }
+.by-bar { display: flex; gap: 2px; max-width: 460px; min-height: 38px; border-radius: 6px; overflow: hidden; }
+.by-bar i { display: flex; align-items: center; justify-content: center; min-width: 0; padding: 4px 0; font-style: normal; font-size: .76rem; font-weight: 700; line-height: 1.15; text-align: center; word-break: keep-all; font-variant-numeric: tabular-nums; }
+.by-c.o1 { background: var(--by-own); color: var(--sh-on); } .by-c.o2 { background: color-mix(in srgb, var(--by-own) 78%, var(--surface)); color: #0b1120; }
+.by-c.o3 { background: color-mix(in srgb, var(--by-own) 55%, var(--surface)); color: var(--text); } .by-c.o4 { background: color-mix(in srgb, var(--by-own) 34%, var(--surface)); color: var(--text); }
+.by-c.d1 { background: var(--by-debt); color: var(--sh-on); } .by-c.d2 { background: color-mix(in srgb, var(--by-debt) 68%, var(--surface)); color: #0b1120; } .by-c.e { background: var(--by-etc); color: #0b1120; }
+.by-key { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 14px; max-width: 460px; margin: 8px 0 4px; font-size: max(12px, .77rem); }
+.by-key span { display: flex; align-items: baseline; gap: 6px; min-width: 0; line-height: 1.35; word-break: keep-all; } .by-key span i { flex: none; width: 11px; height: 11px; border-radius: 3px; } .by-key b { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; } .by-key span:last-child { grid-column: 1 / -1; }
+.by-svg { display: block; width: 100%; max-width: 460px; height: auto; touch-action: pan-y; } .by-w { max-width: 460px; }
+.by-svg text { font-family: inherit; } .by-svg .by-x { font-size: 10.5px; fill: var(--muted); font-variant-numeric: tabular-nums; } .by-svg .by-n { font-size: 11.5px; font-weight: 700; fill: var(--text); font-variant-numeric: tabular-nums; }
+.by-g { stroke: var(--line); } .by-g.zero { stroke: var(--muted); } .by-avg { stroke: var(--text); stroke-width: 2.4; stroke-linecap: round; } .by-ref { stroke: var(--muted); stroke-dasharray: 3 3; }
+.by-l { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; } .by-l.c1 { stroke: var(--by-s1); } .by-l.c2 { stroke: var(--by-s2); } .by-l.c3 { stroke: var(--by-s3); }
+.by-d { stroke: var(--surface); stroke-width: 1.4; } .by-d.c1 { fill: var(--by-s1); } .by-d.c2 { fill: var(--by-s2); } .by-d.c3 { fill: var(--by-s3); }
+.by-k { display: inline-block; width: 10px; height: 3px; margin-right: 5px; border-radius: 2px; vertical-align: 3px; } .by-k.c1 { background: var(--by-s1); } .by-k.c2 { background: var(--by-s2); } .by-k.c3 { background: var(--by-s3); }
+.by-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; margin: 8px 0 4px; }
+.by-in label { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; min-width: 0; font-size: max(12px, .8rem); }
+.by-in input, .by-in select { width: 100%; min-width: 0; min-height: 44px; padding: 0 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: max(16px, 1rem); font-weight: 700; box-sizing: border-box; }
+.by-in select { padding: 0 4px 0 8px; font-weight: 600; } .by-u { display: flex; align-items: center; gap: 6px; } .by-u small { flex: none; font-size: max(12px, .75rem); color: var(--muted); }
+/* 값이 바뀌어도 아래가 밀리지 않게 두 줄 자리를 잡아 둠 */
+.by-mine { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; min-height: 30px; margin: 0; } .by-sum { min-height: 3em; margin: 4px 0 0; font-size: .84rem; line-height: 1.5; word-break: keep-all; } .by-sum + .hp-meta { min-height: 2.9em; margin-bottom: 0; word-break: keep-all; } .by-sum.one { min-height: 0; }
+.by-pick { min-height: calc(3em + 14px); box-sizing: border-box; margin: 6px 0 2px; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--by-own) 9%, var(--surface)); font-size: .84rem; line-height: 1.5; word-break: keep-all; }
+.by-reset { padding: 0 2px; min-height: 28px; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; cursor: pointer; }
+.by-rows > div { display: grid; grid-template-columns: minmax(0, 1fr) 96px 4.6em; gap: 10px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); } .by-rows > div:first-child { border-top: 0; }
+.by-rows p { margin: 0; font-size: .875rem; font-weight: 700; line-height: 1.35; word-break: keep-all; } .by-rows small { display: block; font-size: max(12px, .74rem); font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; } .by-rows b { font-size: 1.1rem; line-height: 1.25; text-align: right; font-variant-numeric: tabular-nums; }
+.by-rows .by-tag.late { margin: 2px 0 0; }
+.by-spark { display: block; width: 96px; height: 34px; }
+.by-hb { display: grid; gap: 7px; max-width: 460px; } .by-hb > div { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) 3.4em; gap: 8px; align-items: center; font-size: .82rem; } .by-hb b { text-align: right; font-variant-numeric: tabular-nums; }
+.by-hb i { display: block; height: 18px; border-radius: 4px; background: color-mix(in srgb, var(--muted) 10%, var(--surface)); } .by-hb i i { background: color-mix(in srgb, var(--by-own) 48%, var(--surface)); } .by-hb i i.on { background: var(--by-own); }
+@container (max-width: 325px) { .by-sum.one { min-height: 3em; } .by .hp-big b { font-size: 1.18rem; } }
+@container (min-width: 640px) { .by-in { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; } .by-sum, .by-sum + .hp-meta { min-height: 0; } }
+
 /* 뉴질랜드 탭 '📈 NZ 주식' 칩 (nzstocks.ts · 자료는 마켓 레이더 nz.json) */
 .nzs-lists { display: grid; gap: 10px; margin-top: 12px; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 720px) { .nzs-lists { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

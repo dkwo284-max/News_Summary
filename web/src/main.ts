@@ -671,8 +671,8 @@ function renderMain(): void {
       const slot = h("div", {});
       main.append(slot);
       void import("./seoul").then(async (m) => {
-        const [d, shp] = await m.loadSeoul();
-        if (slot.isConnected) slot.replaceChildren(d ? m.seoulView(h, d, shp) : h("p", { class: "muted" }, "서울 구별 실거래 시세는 준비 중이에요."));
+        const [d, shp, pub] = await m.loadSeoul();
+        if (slot.isConnected) slot.replaceChildren(d ? m.seoulView(h, d, shp, pub) : h("p", { class: "muted" }, "서울 구별 실거래 시세는 준비 중이에요."));
       });
     }
     if (!CUSTOM.has(sel)) {

@@ -7,6 +7,7 @@
   두 시기 둘레(6개월)에 팔린 같은 집끼리만 견줌
 - 고점 대비: 구마다 거래액이 큰 단지 5곳의 최근 거래 ÷ 2020년 뒤 최고 실거래가 / 언제 가격: 매매 지수가 지금과 같았던 달
 - 금액대별 한 달 변화: 서울 · 경기 전체 · 부산
+- '사는 사람들' 카드: 최근 91일 매매의 금액 분포(화면에서 '내 조건으로 살 수 있던 집'을 셈)와 거래로 본 심리 (kr_buyers.py)
 - 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제·직거래는 뺌
 - 전세·월세: 아파트 전월세 실거래가 공개 자료 (getRTMSDataSvcAptRent), 갱신 계약은 뺌(5% 상한이라 시세보다 늦게 움직임).
   월세는 보증금 × 연 5% ÷ 12를 더한 '환산 월세'로 비교 (전환율은 비교용 가정값)
@@ -270,12 +271,15 @@ def trend(rows: list[tuple], D, months: list[str], ix_months: list[str], asof: d
 
 def build(store: "Store", asof: date, updated: str) -> dict:
     """모아 둔 거래 → 화면용 JSON (단기 보기는 따로 붙임)."""
+    import kr_buyers as Y
     import kr_index as K
     months, full = months_to(asof, N_MONTHS), months_since(FIRST, asof)
     out: dict[str, list] = {"gu": [], "gg": []}
     price: dict[str, dict] = {}
+    deals: dict[str, list[tuple]] = {}
     for code, ko in AREAS:
         rows = by_kind(store.rows("trade", code), store.rows("rent", code, set(months)))
+        deals[code] = rows["trade"]
         have = store.covered("trade", code, full)          # 이번 달부터 빈 달 없이 거슬러 올라간 달들
         g: dict = {"code": code, "ko": ko}
         for k in KINDS:
@@ -305,6 +309,7 @@ def build(store: "Store", asof: date, updated: str) -> dict:
         "unit": {"trade": "만원 (전용 84㎡ 환산)", "jeonse": "만원 (전용 84㎡ 환산 보증금)", "wolse": "만원/월 (전용 84㎡ 환산, 보증금 연 5% 환산 포함)"},
         "flat_band": 0, "min_n": MIN_N, **out, "summary": summary,
         "price": {"first": FIRST, "areas": price}, "bands": {"months": bm, "reg": reg},
+        "buyers": Y.build(deals, {"seoul": [c for c, _ in GU], "gg": [c for c, _ in GG]}, asof),
         "sources": [{"label": "국토교통부 아파트 매매 실거래가 (공공데이터포털)", "url": SRC["trade"]},
                     {"label": "국토교통부 아파트 전월세 실거래가 (공공데이터포털)", "url": SRC["rent"]}],
     }
@@ -639,6 +644,8 @@ def report(d: dict) -> None:
                  f" · 신고가 {p['rec']['hi']}/{p['rec']['n']}" if p and p["when"] and p["rec"] else " · 2020년부터 모으는 중"))
     for name, b in d["bands"]["reg"].items():
         print(f"  금액대 {name}: 전체 {b['rows'][0]['d']} · 거래 {b['n']}건")
+    y = d["buyers"]
+    print(f"  사는 사람들: 최근 91일 매매 서울 {y['price']['all']['seoul']['n']}건 · 가운데 값 {y['price']['all']['seoul']['q'][20]}만원 · 심리(석 달) 서울 {y['mood']['areas']['seoul']['v']}")
 
 
 def main() -> int:
