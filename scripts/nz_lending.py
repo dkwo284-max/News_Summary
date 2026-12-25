@@ -33,7 +33,7 @@ def find_link(html: str) -> str | None:
 
 def sheet(data: bytes) -> list[tuple]:
     import openpyxl
-    wb = openpyxl.load_workbook(io.BytesIO(data), read_only=True, data_only=True)
+    wb = openpyxl.load_workbook(io.BytesIO(data), data_only=True)   # 이 파일은 칸 범위가 A1 로 적혀 있어 read_only 로 열면 한 줄만 읽힘
     ws = wb["Data"] if "Data" in wb.sheetnames else wb.worksheets[0]
     return [tuple(r) for r in ws.iter_rows(values_only=True)]
 
