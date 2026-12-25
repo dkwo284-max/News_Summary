@@ -290,6 +290,10 @@ def test_status_needs_a_sentence_from_the_official_page():
     assert ok("closed", "Membership is full") == ("unknown", "")                        # 페이지에 없는 문장
     assert ok("closed", "please visit the pro shop to join") == ("unknown", "")         # 마감이라는 뜻이 없는 문장
     assert ok("closed", "") == ("unknown", "") and leisure.clean_status({"status": "closed"}, page) == ("unknown", "")
+    junior = "Junior memberships are currently closed. Please email us to go on the waitlist."
+    assert leisure.clean_status({"status": "waitlist", "status_quote": junior}, junior) == ("unknown", "")      # 주니어만 해당하는 문장
+    both = "Full and junior memberships are currently closed."
+    assert leisure.clean_status({"status": "closed", "status_quote": both}, both)[0] == "closed"
 
 
 def test_status_does_not_flip_while_its_sentence_is_still_on_the_page():
@@ -305,6 +309,10 @@ def test_status_does_not_flip_while_its_sentence_is_still_on_the_page():
     fac, changes = _reread("Full Playing $1,420. New members welcome. Full membership is now closed", {"fees": fees, "status": "closed", "status_quote": "Full membership is now closed"},
                            {**prev, "status": "open", "status_quote": "New members welcome"})
     assert fac["status"] == "closed" and [(c["old"], c["new"]) for c in changes] == [("open", "closed")]
+    # 이미 저장된 근거라도 지금 규칙에 맞지 않으면(주니어만 해당) 지키지 않는다
+    page = "Full Playing $1,420. Junior memberships are closed, email us to go on the waitlist"
+    fac, changes = _reread(page, {"fees": fees}, {**prev, "status_quote": "Junior memberships are closed, email us to go on the waitlist"}, force=True)
+    assert (fac["status"], fac["status_quote"], changes) == ("unknown", "", [])
     # 근거 문장이 없던 예전 상태에서 바뀐 것은 '변경'으로 적지 않는다
     _, changes = _reread("Full Playing $1,420. Full membership is now closed", {"fees": fees, "status": "closed", "status_quote": "Full membership is now closed"}, {**prev, "status": "open", "status_quote": ""})
     assert changes == []

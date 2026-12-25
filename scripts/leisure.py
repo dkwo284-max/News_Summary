@@ -106,11 +106,11 @@ SYSTEM = """당신은 뉴질랜드 레저 시설(골프장·요트클럽·카약
 - period: year/season/month/week/day/hour/round(1라운드)/once(1회)/person(1인 1회).
 - label: 글에 나온 이름 그대로(영어 가능). quote: 그 금액이 적힌 원문을 80자 이내로 그대로 옮기세요.
 - 같은 종류가 여럿(예: 풀·위크데이·9홀)이면 각각 별도 항목으로, label 에 구분을 넣으세요. adult 는 가장 일반적인 한 개만.
-- status: 지금 신규 회원 가입을 받는지. open=받는다고 적혀 있음(온라인 신청만 멈추고 현장·전화로 받아도 open), waitlist=대기 명단에 올려야 함,
+- status: 지금 신규 회원 가입을 받는지(성인 정회원 기준. 주니어 등 일부 회원만 마감이면 closed·waitlist 가 아님). open=받는다고 적혀 있음(온라인 신청만 멈추고 현장·전화로 받아도 open), waitlist=대기 명단에 올려야 함,
   closed=어떤 방법으로도 신규 가입을 받지 않는다고 적혀 있음, 글만으로 알 수 없으면 unknown.
-  status_quote: 그렇게 본 근거 문장 하나를 글에서 그대로 120자 이내로 옮기세요. 근거 문장이 없으면 "" 로 두고 status 는 unknown.
+  status_quote: 그렇게 본 근거 문장 하나를 글에서 그대로 120자 이내로 옮기세요(이어진 글을 그대로, 고치거나 합치지 않음). 근거 문장이 없으면 "" 로 두고 status 는 unknown.
 - season: 요금이 적용되는 시즌·연도 표기(예: "2026", "1 Sept 2026 – 31 Aug 2027")를 글 그대로. 없으면 "".
-- note: 입회 심사·대기·참고 조건을 한국어 한 줄(40자 이내)로. 요금표가 지난해보다 오래된 연도의 것이면 "2017년 기준"처럼 그 연도를 맨 앞에 적으세요. 없으면 "".
+- note: 입회 심사·대기·참고 조건을 한국어 한 줄(40자 이내)로. 요금표가 지난해보다 오래된 연도의 것일 때만 "2017년 기준"처럼 그 연도를 맨 앞에 적으세요. 없으면 "".
 - details: 방문에 필요한 정보. 글에 분명히 적힌 것만 쓰고, 없으면 빈 문자열("")로 두세요(추측 금지).
   booking: 예약이 필수면 "required", 권장이면 "recommended", 예약 없이 바로 이용이면 "walkin", 글에 없으면 "unknown".
   parking: 주차 안내를 한국어 20자 이내로(예: "무료 주차 있음", "유료 주차 2시간 $4"). bring: 준비물·복장 규정을 한국어 30자 이내로(예: "미끄럼 방지 양말 필수").
@@ -427,6 +427,8 @@ def still_there(fee: dict, text: str) -> bool:
 
 CLOSED_WORDS = re.compile(r"clos|\bfull\b|not (?:currently |presently )?(?:be )?(?:accept|tak|open|avail)|no (?:new|longer|vacanc)|unable to|suspend|paus|on hold|capacity", re.I)
 WAIT_WORDS = re.compile(r"wait(?:ing)?[\s-]*list|wait to join|register (?:your |an )?interest", re.I)
+JUNIOR_ONLY = re.compile(r"\b(?:junior|youth|student|child(?:ren)?)s?\b", re.I)
+ADULT_WORDS = re.compile(r"\b(?:adult|full|senior|all|new members?)\b", re.I)
 
 
 def _words(s: str | None) -> str:
@@ -440,14 +442,16 @@ def clean_status(row: dict, text: str) -> tuple[str, str]:
     if st not in STATUS or st == "unknown" or len(_words(q)) < 8 or _words(q) not in _words(text):
         return "unknown", ""
     need = {"closed": CLOSED_WORDS, "waitlist": WAIT_WORDS}.get(st)
-    return (st, q) if need is None or need.search(q) else ("unknown", "")
+    if need and (not need.search(q) or (JUNIOR_ONLY.search(q) and not ADULT_WORDS.search(q))):   # 주니어만 마감·대기인 문장은 성인 가입 상태가 아니다
+        return "unknown", ""
+    return st, q
 
 
 def settle_status(before: dict, status: str, quote: str, text: str, same_page: bool) -> tuple[str, str]:
     """이전 상태의 근거 문장이 지금 글에도 있으면 이전 판단을 지킨다(읽을 때마다 상태가 오락가락하지 않게).
     다만 '가입 가능'이던 곳의 바뀐 글에 마감·대기 문장이 새로 확인되면 그쪽을 따른다."""
-    old, oq = before.get("status", "unknown"), before.get("status_quote") or ""
-    if oq and (same_page or _words(oq) in _words(text)) and (same_page or old != "open" or status not in ("waitlist", "closed")):
+    old, oq = clean_status(before, text)   # 이전 근거 문장이 지금 글에도 있고 지금 규칙에도 맞을 때만
+    if oq and (same_page or old != "open" or status not in ("waitlist", "closed")):
         return old, oq
     return status, quote
 
@@ -646,8 +650,11 @@ def build(src: dict, manual: dict, old: dict, client: httpx.Client, get_llm, tod
                     log.warning("leisure: %s 바뀐 페이지에서 요금을 하나도 못 읽음 — 이전 값과 이전 확인일을 그대로 둠", fac["id"])
                     continue                  # 확인하지 못했으니 확인일·지문을 새로 찍지 않는다
                 fac["fees"] = fees
-                fac["status"], fac["status_quote"] = settle_status(before, *clean_status(row, text), text, same)
-                if fac["id"] not in own_note and (row.get("note") or not same):
+                status, squote = clean_status(row, text)
+                if status == "unknown" and row.get("status") not in (None, "", "unknown"):
+                    log.info("leisure: %s 근거를 확인하지 못한 가입 상태는 쓰지 않음: %s “%s”", fac["id"], row["status"], str(row.get("status_quote") or "")[:160])
+                fac["status"], fac["status_quote"] = settle_status(before, status, squote, text, same)
+                if fac["id"] not in own_note:
                     fac["note"] = str(row.get("note") or "")[:80]    # 메모도 지금 글에서 다시 쓴다(지난 일정이 계속 남지 않게)
                 fac["season"] = before["season"] if same and before["season"] else str(row.get("season", ""))[:60]
                 fac["checked"] = today
