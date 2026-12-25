@@ -17,10 +17,12 @@ type Kind = "golf" | "sailing" | "kayak" | "fishing" | "kids" | "swim" | "sports
 type SpotType = "ramp" | "pier" | "beach" | "playground" | "splash" | "gym" | "studio" | "tennis" | "basketball" | "outgym" | "skate";
 interface Fee { label: string; kind: string; amount: number; period: string; quote?: string; source?: string }
 interface Rating { v: number; n?: number; asof?: string }
+/** 공식 페이지에서 더는 확인되지 않는 요금: 마지막으로 확인한 값과 날짜 (scripts/leisure.py 의 remember_last) */
+interface LastFee { label: string; amount: number; period: string; date: string }
 interface Facility {
   id: string; kind: Kind; name: string; area?: string; ll: [number, number] | null; home?: string; gmaps: string;
-  fees: Fee[]; status?: string; season?: string; note?: string; checked?: string; rating?: Rating; src?: string[];
-  ages?: Age[]; indoor?: boolean; free?: boolean; chain?: boolean; brand?: string | null; details?: Details;
+  fees: Fee[]; status?: string; status_quote?: string; season?: string; note?: string; checked?: string; rating?: Rating; src?: string[];
+  ages?: Age[]; indoor?: boolean; free?: boolean; chain?: boolean; brand?: string | null; details?: Details; last?: Record<string, LastFee>;
 }
 interface OsmData { updated_at: string; facilities: Record<string, OsmInfo> }
 interface Change { date: string; id: string; name: string; field: string; old: number | string; new: number | string }
@@ -34,7 +36,7 @@ export interface LeisureOpts {
   fx: number | null | undefined;
   link: (url: string, label: string) => HTMLElement;
   week?: WeekDay[]; // 오늘 브리핑의 7일 예보 (주말 코스 추천용)
-  compact?: boolean; // 브리프 안의 요약판: 누구와·주말 코스·오늘 날씨만 + '주말 나들이' 앱 링크
+  compact?: boolean; // 브리프 안의 요약판: 골프장 회원권·누구와·주말 코스·오늘 날씨만 + '주말 나들이' 앱 링크
 }
 
 const KINDS: { key: Kind; label: string; icon: string; color: string; activity: Activity }[] = [
@@ -98,8 +100,10 @@ const FAV_KEY = "daily-brief:leisure-fav";
 const AGE_KEY = "daily-brief:leisure-age";
 const CBD: [number, number] = WAITEMATA.ll;   // 기준을 고르지 않았을 때: 와이테마타역(시내)
 const PERIOD: Record<string, string> = { year: "/년", season: "/시즌", month: "/월", week: "/주", day: "/일", hour: "/시간", round: "/라운드", once: " (1회)", person: "/인" };
+const PERIOD_EN: Record<string, string> = { year: "/year", season: "/season", month: "/month", week: "/week", day: "/day", hour: "/hour", round: "/round", once: " (once)", person: "/person" };
 const STATUS: Record<string, string> = { open: "가입 가능", waitlist: "대기 명단", closed: "신규 마감", unknown: "미확인" };
 const FIELD: Record<string, string> = { adult: "성인 연회비", couple: "커플 연회비", family: "가족 연회비", joining: "입회비", greenfee18: "방문자 18홀", status: "가입 상태" };
+const FIELD_EN: Record<string, string> = { adult: "annual fee", couple: "couple fee", family: "family fee", joining: "joining fee", greenfee18: "visitor 18 holes" };
 const RATING_KEY = "daily-brief:leisure-ratings";
 const WX_KEY = "daily-brief:leisure-wx";
 
@@ -136,6 +140,21 @@ const yearly = (f: Facility, kind: string): number | null => {
   const x = feeOf(f, kind);
   return x && (x.period === "year" || x.period === "season") ? x.amount : null;
 };
+/** 대표 연회비가 정회원(18홀·7일)이 아닐 때 금액 아래에 적을 이름 */
+const PART: [RegExp, string, string][] = [[/week.?day|mid.?week|\b[45].?days?\b/i, "평일 회원", "weekdays only"], [/9.?hole/i, "9홀 회원", "9 holes only"], [/off.?peak/i, "한산한 시간만", "off-peak only"]];
+interface Price { amount: number; part: string; old: string }
+/** 표에 적을 요금: 지금 확인된 값, 없으면 이전에 확인한 값. 정회원이 아니거나(part) 언제 값인지 불확실하면(old) 그렇다고 함께 적는다 */
+function priceOf(f: Facility, kind: string): Price | null {
+  const x = feeOf(f, kind);
+  if (x && (kind === "joining" || x.period === "year" || x.period === "season")) {
+    const p = kind === "adult" ? PART.find(([re]) => re.test(x.label)) : undefined;
+    const y = [...(f.season ?? "").matchAll(/20\d\d/g)].map((m) => m[0]).sort().pop() ?? /(20\d\d)년 기준/.exec(f.note ?? "")?.[1];
+    return { amount: x.amount, part: p ? T(p[1], p[2]) : "", old: !f.checked ? T("연도 미확인", "year unknown") : y && +y < new Date().getFullYear() - 1 ? T(`${y}년 기준`, `as of ${y}`) : "" };
+  }
+  const l = f.last?.[kind];
+  return l && Date.now() - new Date(l.date).getTime() < 400 * 86400000 ? { amount: l.amount, part: "", old: T(`이전 값 ${md(l.date)}`, `earlier, ${md(l.date)}`) } : null;
+}
+const md = (d: string): string => d.slice(5).replace("-", "/");
 const kindInfo = (k: Kind) => KINDS.find((x) => x.key === k) ?? KINDS[0];
 const DEFAULT_AGES: Record<Kind, Age[]> = {
   golf: ["teen", "adult"], sailing: ["kid", "teen", "adult", "family"], kayak: ["teen", "adult", "family"], fishing: ["kid", "teen", "adult", "family"],
@@ -224,11 +243,15 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const hoursOf = (f: Facility) => osm[f.id]?.hours || f.details?.hours_osm || undefined;
   // 화면을 다섯 갈래로: 오늘 뭐 하지(기본) · 이달의 여행지(trips.ts) · 지도·전체 목록 · 회원권·비용 · 낚시·안전 규칙
   type View = "today" | "trip" | "map" | "member" | "rules";
-  const VIEWS: { key: View; label: string }[] = [{ key: "today", label: "✨ 오늘 뭐 하지" }, { key: "trip", label: "🧭 이달의 여행지" }, { key: "map", label: "🗺️ 지도·전체 목록" }, { key: "member", label: "💳 회원권·비용" }, { key: "rules", label: "🎣 낚시·안전 규칙" }];
+  const VIEWS: { key: View; icon: string; label: string; short: string }[] = [   // short: 폰 폭에서 쓰는 이름(다섯 개가 한 줄에 다 보이게)
+    { key: "today", icon: "✨", label: T("오늘 뭐 하지", "What to do today"), short: T("오늘", "Today") }, { key: "trip", icon: "🧭", label: T("이달의 여행지", "Where to go"), short: T("여행지", "Trips") },
+    { key: "map", icon: "🗺️", label: T("지도·전체 목록", "Map & full list"), short: T("지도", "Map") }, { key: "member", icon: "💳", label: T("회원권·비용", "Memberships & costs"), short: T("회원권", "Fees") },
+    { key: "rules", icon: "🎣", label: T("낚시·안전 규칙", "Fishing & safety rules"), short: T("규칙", "Rules") }];
   const views = Object.fromEntries(VIEWS.map((v) => [v.key, h("div", { class: "lview" })])) as unknown as Record<View, HTMLElement>;
   const viewBar = h("div", { class: "lview-bar", role: "tablist", "aria-label": "레저 화면" });
   let view: View = (() => {
     if (!o.compact && location.hash.startsWith("#trip")) return "trip";   // 뉴스 앱 홈 카드나 공유 링크로 바로 들어온 때
+    if (!o.compact && location.hash === "#member") return "member";       // 뉴스 앱 레저 탭의 골프장 회원권에서
     try { const v = localStorage.getItem("daily-brief:leisure-view") as View | null; return v && VIEWS.some((x) => x.key === v) ? v : "today"; } catch { return "today"; }
   })();
   const pickerBox = h("div", {});
@@ -243,7 +266,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const spots = spotData?.spots ?? [];
   const on = new Set<Kind>(KINDS.map((k) => k.key));
   const spotOn = new Set<SpotType>();
-  let sort = "dist";
+  let sort = pref("golfsort", "dist", ["dist", "fee", "name"] as const);
   let krw = false;
   let radius = 0;
   // 거리 기준: 데일리 브리프와 같은 공통 설정(origin.ts). 관심 동네 중 하나이거나, 아니면 와이테마타역
@@ -276,7 +299,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   };
 
   const money = (amount: number, period = "") => {
-    const nz = `$${num(amount)}${PERIOD[period] ?? ""}`;
+    const nz = `$${num(amount)}${(isEN() ? PERIOD_EN : PERIOD)[period] ?? ""}`;
     return krw && o.fx ? `${nz} ≈ ${Math.round((amount * o.fx) / 10000).toLocaleString("ko-KR")}만원` : nz;
   };
   const origin = (): [number, number] => (base && o.gp?.suburbs[base]) || CBD;
@@ -304,10 +327,8 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const today = h("section", { class: "hood-card leisure-today" }, h("h2", {}, "🌤️ 오늘·내일 가기 좋은가"), h("p", { class: "muted" }, "예보를 불러오는 중…"));
 
   const recent = (data?.changes ?? []).filter((c) => Date.now() - new Date(c.date).getTime() < 120 * 86400000).reverse();
-  if (recent.length) {
-    views.member.append(h("section", { class: "hood-card" }, h("h2", {}, "🔔 최근 요금·가입 상태 변경"),
-      h("ul", { class: "leisure-fees" }, ...recent.slice(0, 8).map((c) => h("li", {}, describeChange(c), h("small", { class: "muted" }, ` (${c.date})`))))));
-  }
+  const recentCard = recent.length ? h("section", { class: "hood-card" }, h("h2", {}, "🔔 최근 요금·가입 상태 변경"),
+    h("ul", { class: "leisure-fees" }, ...recent.slice(0, 8).map((c) => h("li", {}, describeChange(c), h("small", { class: "muted" }, ` (${c.date})`))))) : null;
 
   const controls = h("div", { class: "leisure-controls" });
   const mapEl = h("div", { class: "gp-map", role: "region", "aria-label": "레저 지도" });
@@ -326,13 +347,13 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   void picksBox;
   views.today.append(lifeBox, pickerBox, weekendBox, today, favBox);
   views.map.append(controls, settingsBox, h("div", { class: "leisure-mapbar" }, sizeBtn), stage, legend, cmpBox, listBox, missBox);
-  views.member.append(golfBox, costBox);
+  views.member.append(golfBox, costBox, ...(recentCard ? [recentCard] : []));
   const tripSlot = h("div", { class: "home-slot" });
   const about = h("details", { class: "lhead-src" }, h("summary", {}, `시설 ${facilities.length}곳 · 요금 확인 ${facilities.filter((f) => f.fees.length || f.free).length}곳 · 운영 시간 확인 ${facilities.filter((f) => hoursOf(f) || f.details?.hours).length}곳 · 자료 기준`),
     h("p", { class: "board-note" }, "요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요."));
   if (o.compact) root.append(h("section", { class: "hood-card lhead" }, h("h2", {}, "🏖️ 이번 주말 뭐 하지?"),
-    h("p", { class: "board-note" }, "주말 코스와 오늘 날씨만 보여 드려요. 지도·요금·회원권 비교·낚시 규칙은 '주말 나들이' 앱에 있어요."),
-    h("a", { class: "chip", href: "./leisure.html", style: "display:inline-block;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), lifeBox, pickerBox, weekendBox, tripSlot, today);
+    h("p", { class: "board-note" }, T("골프장 회원권과 주말 코스, 오늘 날씨를 보여 드려요. 지도·요금·낚시 규칙은 '주말 나들이' 앱에 있어요.", "Golf memberships, weekend routes and today's weather. The map, prices and fishing rules are in the 'Weekend outings' app.")),
+    h("a", { class: "chip", href: "./leisure.html", style: "display:inline-flex;align-items:center;margin-top:6px;text-decoration:none" }, "🗺️ 주말 나들이 전체 보기 →")), golfBox, lifeBox, pickerBox, weekendBox, tripSlot, today);
   // 상단은 화면 전환 탭 + 한 줄 요약만. 자료 설명은 눌러서 펼침(앱 제목이 이미 '주말 나들이'라 큰 제목은 생략)
   else root.append(h("section", { class: "hood-card lhead lhead-slim" }, viewBar, about), views.today, views.trip, views.map, views.member, views.rules);
 
@@ -401,15 +422,15 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   }
 
   function select(sel: { fac?: string; spot?: number }, pan = true) {
+    if (!o.compact && view !== "map") { showView("map"); map?.invalidateSize(); }   // 요금 칸은 지도 화면에 있어, 다른 화면에서 누르면 아무 일도 없는 것처럼 보였다
     selected = sel;
     renderPanel();
-    renderGolf();
     renderSections();
     drawMap();
     if (pan && map) {
       const ll = sel.fac ? facilities.find((f) => f.id === sel.fac)?.ll : sel.spot != null ? spots[sel.spot]?.ll : null;
       if (ll) map.flyTo(ll, Math.max(map.getZoom(), 13), { duration: 0.6 });
-      mapEl.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      panel.scrollIntoView({ block: "nearest", behavior: "smooth" });   // 폰에서는 요금 칸이 지도 아래라, 지도만 보이고 끝나지 않게
     }
   }
 
@@ -456,20 +477,23 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     return box;
   }
 
-  function facilityDetail(f: Facility): HTMLElement {
+  function facilityDetail(f: Facility, inTable = false): HTMLElement {
     const d = h("div", { class: "gp-info leisure-detail" });
     const ki = kindInfo(f.kind), dd = distF(f), r = ratingOf(f);
-    d.append(h("strong", {}, `${ki.icon} ${f.name}`),
-      h("div", { class: "muted" }, `${f.area ?? ""}${dd != null ? ` · ${base || "와이테마타역"}에서 ${dd.toFixed(1)}km` : " · 지도 위치 미확인"}${r ? ` · ★${r.v.toFixed(1)}${r.n ? ` (${r.n.toLocaleString("ko-KR")}건)` : ""}${r.asof ? ` ${r.asof}` : ""}` : ""}`));
+    if (!inTable) d.append(h("strong", {}, `${ki.icon} ${f.name}`));
+    d.append(h("div", { class: "muted" }, `${f.area ?? ""}${dd != null ? T(` · ${base || "와이테마타역"}에서 ${dd.toFixed(1)}km`, ` · ${dd.toFixed(1)}km from ${base || "Waitematā Station"}`) : " · 지도 위치 미확인"}${r ? ` · ★${r.v.toFixed(1)}${r.n ? ` (${r.n.toLocaleString("ko-KR")}건)` : ""}${r.asof ? ` ${r.asof}` : ""}` : ""}`));
     const row = (x: Fee) => h("li", {}, h("strong", {}, money(x.amount, x.period)), ` ${x.label}`,
       x.source === "manual" ? h("small", { class: "muted" }, " (직접 입력)") : null,
       x.quote && x.source !== "manual" ? h("small", { class: "muted fee-quote" }, `원문: “${x.quote}”`) : null);
     const main = f.fees.filter((x) => x.kind !== "other"), extra = f.fees.filter((x) => x.kind === "other");
     if (!f.fees.length) d.append(h("p", { class: "muted" }, f.kind === "walk" ? "무료 코스예요 (주차·화장실·조석은 현장·공식 안내 확인)." : "요금을 자동으로 읽지 못했어요. 공식 사이트·전화로 확인하세요."));
     if (main.length) d.append(h("ul", { class: "leisure-fees" }, ...main.map(row)));
-    if (extra.length) d.append(h("details", {}, h("summary", {}, `기타·다른 회원 유형 요금 ${extra.length}개`), h("ul", { class: "leisure-fees" }, ...extra.map(row))));
-    const meta = [f.season ? `적용 시즌: ${f.season}` : "", f.status ? `상태: ${STATUS[f.status] ?? f.status}` : "", f.checked ? `확인일 ${f.checked}` : "확인 전"].filter(Boolean).join(" · ");
-    d.append(h("p", { class: "muted" }, meta));
+    if (extra.length) d.append(h("details", {}, h("summary", {}, T(`기타·다른 회원 유형 요금 ${extra.length}개`, `Other membership prices (${extra.length})`)), h("ul", { class: "leisure-fees" }, ...extra.map(row))));
+    const last = Object.entries(f.last ?? {});
+    if (last.length) d.append(h("p", { class: "muted" }, T("지금은 공식 페이지에서 확인되지 않는 이전 값: ", "Earlier values no longer found on the official page: "),
+      last.map(([k, x]) => `${isEN() ? FIELD_EN[k] ?? k : FIELD[k] ?? k} ${money(x.amount)} (${x.date})`).join(" · ")));
+    const meta = [f.season ? `적용 시즌: ${f.season}` : "", f.status ? `상태: ${STATUS[f.status] ?? f.status}` : "", f.checked ? T(`확인일 ${f.checked}`, `checked ${f.checked}`) : "확인 전"].filter(Boolean).join(" · ");
+    d.append(h("p", { class: "muted" }, meta, f.status_quote ? h("small", { class: "muted fee-quote" }, T(`가입 상태 원문: “${f.status_quote}”`, `Status, from the site: “${f.status_quote}”`)) : null));
     if (f.note) d.append(h("p", {}, `ℹ️ ${f.note}`));
     const hist = (data?.changes ?? []).filter((c) => c.id === f.id);
     if (hist.length) d.append(h("div", { class: "leisure-hist" }, h("b", {}, "변경 기록"), ...hist.slice(-4).map((c) => h("div", {}, describeChange(c).replace(`${f.name}: `, ""), h("small", { class: "muted" }, ` (${c.date})`)))));
@@ -501,7 +525,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const s = selected.spot != null ? spots[selected.spot] : undefined;
     if (f) panel.replaceChildren(facilityDetail(f));
     else if (s) panel.replaceChildren(spotDetail(s));
-    else panel.replaceChildren(h("p", { class: "muted" }, "지도의 점을 누르거나 아래 표에서 클럽을 고르면 요금·평점·링크가 여기에 나와요."));
+    else panel.replaceChildren(h("p", { class: "muted" }, "지도의 점이나 아래 목록의 이름을 누르면 요금·평점·링크가 여기에 나와요."));
   }
 
   // ── 컨트롤 ──
@@ -524,11 +548,6 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     const radSel = h("select", { "aria-label": "반경 표시" }, h("option", { value: "0" }, "반경: 끔"), ...[5, 10, 20].map((r) => h("option", { value: String(r) }, `반경 ${r}km`)));
     radSel.value = String(radius);
     radSel.addEventListener("change", () => { radius = +radSel.value; drawMap(); });
-    const sortSel = h("select", { "aria-label": "골프 표 정렬" },
-      h("option", { value: "dist" }, "표: 가까운 순"), h("option", { value: "fee" }, "표: 연회비 낮은 순"),
-      h("option", { value: "name" }, "표: 이름순"));
-    sortSel.value = sort;
-    sortSel.addEventListener("change", () => { sort = sortSel.value; renderGolf(); });
     const krwBox = h("input", { type: "checkbox", id: "leisure-krw" });
     krwBox.checked = krw;
     krwBox.disabled = !o.fx;
@@ -573,7 +592,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       h("div", { class: "chips", role: "group", "aria-label": "표시할 시설" }, ...kindChips),
       h("div", { class: "chips", role: "group", "aria-label": "표시할 장소" }, h("span", { class: "eth-rowlabel" }, "장소"), ...spotChips,
         spots.length ? null : h("small", { class: "muted" }, " (장소 데이터는 Actions → Fishing / kayak / swim spots 실행 후 표시)")),
-      h("div", { class: "leisure-row" }, baseSel, radSel, sortSel,
+      h("div", { class: "leisure-row" }, baseSel, radSel,
         h("label", { class: "leisure-krw", for: "leisure-krw" }, krwBox, o.fx ? ` 원화 환산 (1NZD≈${Math.round(o.fx).toLocaleString("ko-KR")}원)` : " 원화 환산(환율 없음)")));
     det.open = settingsBox.querySelector("details")?.open ?? true;
     settingsBox.replaceChildren(det);
@@ -588,43 +607,88 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     legend.innerHTML = items.join(" &nbsp; ");
   }
 
-  // ── 골프 표 ──
-  const sortedGolf = (): Facility[] => {
-    const items = facilities.filter((f) => f.kind === "golf" && visible(f));
-    const val = (f: Facility): number => {
-      if (sort === "fee") return yearly(f, "adult") ?? Number.POSITIVE_INFINITY;
-      return distF(f) ?? Number.POSITIVE_INFINITY;
+  // ── 골프장 회원권 표 ──
+  // '회원권' 화면과 뉴스 앱 레저 탭이 같이 쓴다. 지도 화면에서 고른 나이·종류 필터와 상관없이 늘 모든 클럽을 보여 준다.
+  const clubs = facilities.filter((f) => f.kind === "golf");
+  const opened = new Set<string>();   // 표에서 펼쳐 둔 클럽
+  let moreClubs = false;              // 연회비를 확인하지 못한 클럽까지 보기
+
+  /** 표의 클럽 이름: 누르면 바로 아래 줄에 전체 요금·손익분기·평점이 열린다 */
+  function clubName(f: Facility, table: string, cols: number, label: string): HTMLElement {
+    const key = `${table}:${f.id}`;
+    const b = h("button", { type: "button", class: "leisure-name", "aria-expanded": "false" }, label);
+    const draw = (open: boolean) => {
+      const tr = b.closest("tr");
+      if (!tr) return;
+      b.setAttribute("aria-expanded", String(open));
+      tr.classList.toggle("cur", open);
+      if (tr.nextElementSibling?.classList.contains("club-open")) tr.nextElementSibling.remove();
+      if (open) tr.after(h("tr", { class: "club-open" }, h("td", { colspan: String(cols) }, facilityDetail(f, true))));
     };
-    return [...items].sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : val(a) - val(b)));
-  };
+    b.addEventListener("click", () => { const open = !opened.has(key); if (open) opened.add(key); else opened.delete(key); draw(open); });
+    if (opened.has(key)) queueMicrotask(() => draw(true));   // 표를 다시 그려도 펼친 채로
+    return b;
+  }
+  const won = (n: number): HTMLElement | null => (krw && o.fx ? h("small", {}, `≈${Math.round((n * o.fx) / 10000).toLocaleString("ko-KR")}만원`) : null);
+  const priceCell = (p: Price | null): HTMLElement => (p ? h("td", {}, `$${num(p.amount)}`, won(p.amount), p.part ? h("small", { class: "old" }, p.part) : null, p.old ? h("small", { class: "old" }, p.old) : null)
+    : h("td", { class: "muted" }, "—"));
+  const priceText = (p: Price | null): string => (p ? `$${num(p.amount)}${p.part || p.old ? ` (${[p.part, p.old].filter(Boolean).join(", ")})` : ""}` : "—");
+  const wide = (td: HTMLElement): HTMLElement => { td.classList.add("wide"); return td; };   // 넓은 화면에서만 따로 보이는 칸
+
+  const statusTag = (f: Facility): HTMLElement | null => (f.status === "waitlist" || f.status === "closed" ? h("small", { class: "tag" }, STATUS[f.status]) : null);
+
+  function golfRow(f: Facility): HTMLElement {
+    const d = distF(f), site = f.home ? o.link(f.home, "🌐") : h("span", { class: "muted" }, "—");
+    if (f.home) site.setAttribute("aria-label", T(`${f.name} 공식 사이트`, `${f.name} official site`));
+    return h("tr", {}, h("th", { scope: "row" }, clubName(f, "golf", 4, f.name), h("small", { class: "muted" }, [f.area, d != null ? `${d.toFixed(1)}km` : ""].filter(Boolean).join(" · ")), statusTag(f)),
+      priceCell(priceOf(f, "adult")), priceCell(priceOf(f, "joining")), h("td", { class: "wide" }, site));
+  }
+
+  const golfTable = h("div", { class: "table-wrap" });
+  const golfKrw = h("input", { type: "checkbox", id: "golf-krw" });
+  /** 표를 담는 카드. 뉴스 앱에서는 요금 범위가 보이는 한 줄로 접어 두고, 펼친 상태를 기억한다 */
+  function golfCard(): HTMLElement {
+    const sel = h("select", { "aria-label": "골프 표 정렬" }, h("option", { value: "dist" }, T("가까운 순", "Nearest first")), h("option", { value: "fee" }, T("연회비 낮은 순", "Lowest annual fee")), h("option", { value: "name" }, T("이름순", "By name")));
+    sel.value = sort;
+    sel.addEventListener("change", () => { sort = sel.value as typeof sort; savePref("golfsort", sort); renderGolf(); });
+    golfKrw.disabled = !o.fx;
+    golfKrw.addEventListener("change", () => { krw = golfKrw.checked; renderAll(); });
+    const body = [h("div", { class: "leisure-row" }, sel, h("label", { class: "leisure-krw", for: "golf-krw" }, golfKrw, T(" 원화로도 보기", " Show in won too"))), golfTable,
+      h("p", { class: "board-note" }, T("연회비는 성인 1인 정회원(18홀·7일) 기준이고, 다른 회원 종류이거나 언제 값인지 불확실하면 금액 아래에 적었어요. 클럽 이름을 누르면 전체 요금과 손익분기 계산이 바로 아래에 열려요. “—”는 공식 페이지에서 확인하지 못한 항목이에요. 입회 심사나 대기 명단이 있는 곳이 많으니 가입 전에 클럽에 꼭 확인하세요.",
+        "Annual fees are for one adult with full (18-hole, 7-day) membership; other membership types or prices of uncertain date are marked under the amount. Tap a club to open all its prices and a break-even calculator below it. “—” means we couldn't confirm it on the official page. Many clubs have joining checks or waitlists, so confirm with the club before you join.")
+        + (data?.updated_at ? T(` 자료 갱신 ${data.updated_at}`, ` Data updated ${data.updated_at}`) : ""))];
+    if (!o.compact) return h("section", { class: "hood-card" }, h("h2", {}, T(`⛳ 골프장 회원권 (${clubs.length}곳)`, `⛳ Golf memberships (${clubs.length} clubs)`)), ...body);
+    const full = clubs.map((f) => priceOf(f, "adult")).filter((p): p is Price => !!p && !p.part && !p.old).map((p) => p.amount);
+    const lo = num(Math.min(...full)), hi = num(Math.max(...full));
+    const det = h("details", { class: "hood-card golf-fold" }, h("summary", {}, h("b", {}, T("⛳ 골프장 회원권", "⛳ Golf memberships")),
+      h("small", {}, full.length ? T(`정회원 연 $${lo}~${hi} (${full.length}곳 기준)`, `Full membership $${lo}–${hi} a year (${full.length} clubs)`) : T(`${clubs.length}곳`, `${clubs.length} clubs`))), ...body,
+      h("a", { class: "link-btn", href: "./leisure.html#member" }, T("요트 클럽과 함께 여러 해 비용 비교 ›", "Compare multi-year costs with yacht clubs ›")));
+    det.open = pref("golf", "shut", ["open", "shut"] as const) === "open";
+    det.addEventListener("toggle", () => savePref("golf", det.open ? "open" : "shut"));
+    return det;
+  }
 
   function renderGolf() {
-    if (!on.has("golf") || !facilities.some((f) => f.kind === "golf" && visible(f))) { golfBox.replaceChildren(); return; }
-    const items = sortedGolf();
-    const head = h("tr", {}, ...["클럽", "거리", "성인 1", "입회비", "사이트"].map((t) => h("th", { scope: "col" }, t)));
-    const body = items.map((f) => {
-      const d = distF(f);
-      const cell = (k: string) => {
-        const x = feeOf(f, k);
-        return x ? h("td", {}, money(x.amount, k === "joining" ? "" : x.period === "year" ? "" : x.period)) : h("td", { class: "muted" }, "—");
-      };
-      const name = h("button", { type: "button", class: "leisure-name", "aria-expanded": String(selected.fac === f.id) }, f.name);
-      name.addEventListener("click", () => select(selected.fac === f.id ? {} : { fac: f.id }));
-      const state = f.status && f.status !== "open" && f.status !== "unknown" ? h("small", { class: "tag" }, STATUS[f.status]) : null;
-      return h("tr", { class: selected.fac === f.id ? "cur" : "" },
-        h("th", { scope: "row" }, name, h("small", { class: "muted" }, `${f.area ?? ""}${f.checked ? "" : " · 요금 미확인"}`), state),
-        h("td", {}, d != null ? `${d.toFixed(1)}km` : "—"), cell("adult"), cell("joining"),
-        h("td", {}, f.home ? o.link(f.home, "🌐") : h("span", { class: "muted" }, "—")));
-    });
-    golfBox.replaceChildren(h("section", { class: "hood-card" }, h("h2", {}, `⛳ 골프장 회원권 (${items.length}곳)`),
-      h("div", { class: "table-wrap" }, h("table", { class: "hood-table leisure-table" }, h("thead", {}, head), h("tbody", {}, ...body))),
-      h("p", { class: "board-note" }, `클럽 이름을 누르면 지도가 그 클럽으로 이동하고 옆(모바일은 지도 아래) 패널에 전체 요금·손익분기 계산·평점 입력이 열려요. 연회비는 성인 1인 정규(풀 플레잉) 기준, 커플은 성인 2인 합계예요. 커플·가족 연회비, 평점은 이 패널과 아래 가입 비용 비교에서 봐요. “—”는 공식 페이지에서 확인되지 않은 항목입니다. 갱신 ${data?.updated_at ?? ""}. 정회원 가입은 입회 심사·대기 명단이 있는 곳이 많고, 일부 클럽은 요금을 공개하지 않아요.`)));
+    if (!clubs.length) return;
+    if (!golfBox.childElementCount) golfBox.append(golfCard());
+    golfKrw.checked = krw;
+    const val = (f: Facility): number => (sort === "fee" ? priceOf(f, "adult")?.amount : distF(f)) ?? Number.POSITIVE_INFINITY;
+    const items = [...clubs].sort((a, b) => (sort === "name" ? a.name.localeCompare(b.name) : val(a) - val(b)));
+    const known = items.filter((f) => priceOf(f, "adult")), rest = items.filter((f) => !priceOf(f, "adult"));
+    const body = h("tbody", {}, ...known.map(golfRow));
+    if (rest.length) {
+      const more = h("button", { type: "button", class: "link-btn", "aria-expanded": String(moreClubs) }, moreClubs ? T("연회비를 확인하지 못한 곳 접기", "Hide clubs without a confirmed fee") : T(`연회비를 확인하지 못한 ${rest.length}곳도 보기`, `Show ${rest.length} clubs without a confirmed fee`));
+      more.addEventListener("click", () => { moreClubs = !moreClubs; renderGolf(); golfTable.querySelector<HTMLElement>(".club-more button")?.focus({ preventScroll: true }); });
+      body.append(h("tr", { class: "club-more" }, h("td", { colspan: "4" }, more)), ...(moreClubs ? rest.map(golfRow) : []));
+    }
+    golfTable.replaceChildren(h("table", { class: "hood-table leisure-table" }, h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "클럽"), h("th", { scope: "col" }, "연회비", h("small", {}, "성인 1인")),
+      h("th", { scope: "col" }, "입회비"), h("th", { scope: "col", class: "wide" }, "사이트"))), body));
   }
 
   // ── 가입 비용 비교 ──
   function renderCost() {
     if (!facilities.length) { costBox.replaceChildren(); return; }
-    const pool = facilities.filter((f) => (f.kind === "golf" || f.kind === "sailing") && visible(f));
+    const pool = facilities.filter((f) => f.kind === "golf" || f.kind === "sailing");   // 지도 화면의 필터와 상관없이 전부
     const rows = pool.map((f) => ({ f, c: totalCost(f, household, years) })).filter((x): x is { f: Facility; c: NonNullable<ReturnType<typeof totalCost>> } => x.c != null)
       .sort((a, b) => a.c.total - b.c.total);
     const hsel = h("select", { "aria-label": "가입 유형" }, h("option", { value: "adult" }, "성인 1인"), h("option", { value: "couple" }, "커플(성인 2인)"), h("option", { value: "family" }, "가족"));
@@ -638,17 +702,16 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       h("div", { class: "leisure-row" }, hsel, ysel, h("span", { class: "muted" }, "골프·요트 클럽, 낮은 순")),
       rows.length
         ? h("div", { class: "table-wrap" }, h("table", { class: "hood-table leisure-table" },
-          h("thead", {}, h("tr", {}, ...["클럽", "연회비", "입회비", `${years}년 총액`, "상태"].map((t) => h("th", { scope: "col" }, t)))),
+          h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "클럽"), h("th", { scope: "col", class: "wide" }, "연회비"), h("th", { scope: "col", class: "wide" }, "입회비"), h("th", { scope: "col" }, `${years}년 총액`))),
           h("tbody", {}, ...rows.map(({ f, c }) => {
             const ch = last(f.id);
-            const name = h("button", { type: "button", class: "leisure-name" }, `${kindInfo(f.kind).icon} ${f.name}`);
-            name.addEventListener("click", () => select({ fac: f.id }));
-            return h("tr", {}, h("th", { scope: "row" }, name, ch ? h("small", { class: "tag" }, `${typeof ch.old === "number" && typeof ch.new === "number" ? (ch.new >= ch.old ? "▲" : "▼") : "변경"} ${ch.date}`) : null),
-              h("td", {}, money(c.yearly)), h("td", {}, c.joining ? money(c.joining) : "—"), h("td", {}, h("b", {}, money(c.total))),
-              h("td", {}, f.status && f.status !== "unknown" ? STATUS[f.status] : "미확인"));
+            const fee = priceOf(f, household), join = c.joining ? priceOf(f, "joining") : null;
+            return h("tr", {}, h("th", { scope: "row" }, clubName(f, "cost", 4, `${kindInfo(f.kind).icon} ${f.name}`),
+              h("small", { class: "muted narrow" }, T("연 ", "Annual ") + priceText(fee) + (join ? T(" + 입회비 ", " + joining ") + priceText(join) : "")), statusTag(f), ch ? h("small", { class: "tag" }, `${typeof ch.old === "number" && typeof ch.new === "number" ? (ch.new >= ch.old ? "▲" : "▼") : "변경"} ${ch.date}`) : null),
+              wide(priceCell(fee)), wide(priceCell(join)), h("td", {}, h("b", {}, `$${num(c.total)}`), won(c.total)));
           }))))
         : h("p", { class: "muted" }, "선택한 가입 유형의 요금이 확인된 클럽이 아직 없어요."),
-      h("p", { class: "board-note" }, "총액 = 연회비 × 기간 + 입회비 1회(성인 1인 입회비 기준 — 커플·가족 입회비는 클럽마다 달라 문의가 필요해요). 물가·요금 인상, 카트·라운드·행사 비용은 빼고, 대기 명단이면 가입까지 시간이 걸려요.")));
+      h("p", { class: "board-note" }, "총액 = 연회비 × 기간 + 입회비 1회(성인 1인 입회비 기준 — 커플·가족 입회비는 클럽마다 달라 문의가 필요해요). 입회비가 “—”인 곳은 확인되지 않아 총액에 넣지 않았어요. 물가·요금 인상, 카트·라운드·행사 비용은 빼고, 대기 명단이면 가입까지 시간이 걸려요.")));
   }
 
   // ── 카드 ──
@@ -835,10 +898,10 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     view = v;
     try { localStorage.setItem("daily-brief:leisure-view", v); } catch { /* 무시 */ }
     for (const x of VIEWS) views[x.key].hidden = x.key !== v;
-    viewBar.replaceChildren(...VIEWS.map((x) => { const b = h("button", { type: "button", class: "chip", role: "tab", "aria-selected": String(x.key === v), "aria-pressed": String(x.key === v) }, x.label); b.addEventListener("click", () => showView(x.key)); return b; }));
+    viewBar.replaceChildren(...VIEWS.map((x) => { const b = h("button", { type: "button", class: "chip", role: "tab", "aria-selected": String(x.key === v), "aria-pressed": String(x.key === v), "aria-label": x.label }, h("span", {}, x.icon), h("span", { class: "lv-f" }, x.label), h("span", { class: "lv-s" }, x.short)); b.addEventListener("click", () => showView(x.key)); return b; }));
     if (v === "map") setTimeout(() => { map?.invalidateSize(); drawMap(); }, 60);
     about.hidden = v === "trip";   // 시설 요금 자료 설명이라 여행지 화면에서는 감춘다
-    if (v !== "trip" && location.hash.startsWith("#trip")) history.replaceState(null, "", location.pathname + location.search);
+    if ((v !== "trip" && location.hash.startsWith("#trip")) || (v !== "member" && location.hash === "#member")) history.replaceState(null, "", location.pathname + location.search);
     if (v === "trip" && !o.compact && !views.trip.childElementCount) {
       views.trip.append(h("p", { class: "muted", role: "status" }, "여행지 정보를 불러오는 중…"));
       void import("./trips").then((x) => x.tripsView(h)).then((el) => views.trip.replaceChildren(el)).catch(() => {
@@ -1027,6 +1090,8 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
 
 const lvIcon: Record<Level, string> = { good: "🟢", ok: "🟡", bad: "🔴" };
 const isEN = (): boolean => !!(window as unknown as { I18N?: { en?: boolean } }).I18N?.en;
+/** 값이 들어가거나 새로 쓰는 문장은 사전 대신 두 언어를 나란히 적는다 */
+const T = (ko: string, en: string): string => (isEN() ? en : ko);
 const LV_NAME: Record<Level, [string, string]> = { good: ["좋음", "good"], ok: ["보통", "OK"], bad: ["나쁨", "poor"] };
 const hrTxt = (a: number, b: number) => (isEN() ? (a === b ? `${a}:00` : `${a}–${b}h`) : a === b ? `${a}시` : `${a}~${b}시`);
 

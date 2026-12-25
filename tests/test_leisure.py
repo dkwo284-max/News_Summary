@@ -66,7 +66,7 @@ class FakeLLM:
         self.calls.append(user)
         self.requests += 1
         return {"items": [
-            {"id": "g-a", "status": "open", "season": "2026", "note": "", "fees": [
+            {"id": "g-a", "status": "open", "status_quote": "New members welcome", "season": "2026", "note": "", "fees": [
                 {"label": "Full", "kind": "adult", "amount": 1885, "period": "year", "quote": "Full $1,885"},
                 {"label": "Invented", "kind": "family", "amount": 9999, "period": "year", "quote": "x"}]},
         ]}
@@ -76,7 +76,7 @@ def test_build_end_to_end_with_fake_network(tmp_path):
     def handler(req: httpx.Request) -> httpx.Response:
         if "nominatim" in str(req.url):
             return httpx.Response(200, json=[{"lat": "-36.78", "lon": "174.77"}])
-        return httpx.Response(200, text="<html><body><p>Full $1,885 per year</p></body></html>", headers={"content-type": "text/html"})
+        return httpx.Response(200, text="<html><body><p>Full $1,885 per year</p><p>New members welcome</p></body></html>", headers={"content-type": "text/html"})
 
     leisure.time.sleep = lambda s: None
     src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A Golf Club", "home": "https://a.nz", "pages": ["https://a.nz/membership"]},
@@ -209,14 +209,14 @@ def test_changed_page_reads_with_ai_and_records_price_change():
         requests = 0
 
         def json_call(self, **kw):
-            return {"items": [{"id": "g-a", "status": "waitlist", "season": "2027", "note": "", "fees": [
+            return {"items": [{"id": "g-a", "status": "waitlist", "status_quote": "We now have a waiting list", "season": "2027", "note": "", "fees": [
                 {"label": "Full", "kind": "adult", "amount": 1990, "period": "year", "quote": "Full $1,990"}]}]}
 
     old = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "fees": [{"label": "Full", "kind": "adult", "amount": 1885.0, "period": "year", "quote": ""}],
-                           "status": "open", "season": "2026", "checked": "2025-11-01", "ll": [-36.8, 174.7], "src": [], "text_hash": "old"}]}
+                           "status": "open", "status_quote": "Join today", "season": "2026", "checked": "2025-11-01", "ll": [-36.8, 174.7], "src": [], "text_hash": "old"}]}
     src = {"facilities": [{"id": "g-a", "kind": "golf", "name": "A", "home": "https://a.nz", "pages": ["https://a.nz/m"]}]}
     asked = []
-    with httpx.Client(transport=httpx.MockTransport(_page_handler("Full $1,990 per year"))) as client:
+    with httpx.Client(transport=httpx.MockTransport(_page_handler("Full $1,990 per year. We now have a waiting list"))) as client:
         out = leisure.build(src, {}, old, client, lambda n: (asked.append(n), NewPriceLLM())[1], "2026-11-05")
     assert asked == [1]
     assert out["facilities"][0]["fees"][0]["amount"] == 1990.0 and out["facilities"][0]["text_hash"] != "old"
@@ -273,13 +273,41 @@ def _fee(kind, amount, label, quote="", period="year"):
 
 def test_rereading_the_same_page_keeps_fees_and_status():
     page = "Full Playing $1,996 plus $1,000 one off entry fee. Green fee $60. Memberships are full."
-    prev = {"status": "closed", "text_hash": "same", "fees": [_fee("adult", 1996.0, "Full Playing", "Full Playing $1,996"),
+    prev = {"status": "closed", "status_quote": "Memberships are full.", "text_hash": "same", "fees": [_fee("adult", 1996.0, "Full Playing", "Full Playing $1,996"),
                                                                 _fee("joining", 1000.0, "Entry fee", "$1,000 one off entry fee", "once")]}
     # 운영 시간을 채우려고 다시 읽었는데 AI 가 입회비를 빠뜨리고 상태를 다르게 읽은 경우
     ans = {"status": "waitlist", "fees": [_fee("adult", 1996, "Full Playing", "Full Playing $1,996"), _fee("greenfee18", 60, "Green fee", "Green fee $60", "round")]}
     fac, changes = _reread(page, ans, prev, force=True)
     assert {f["kind"]: f["amount"] for f in fac["fees"]} == {"adult": 1996.0, "joining": 1000.0, "greenfee18": 60.0}   # 있던 값은 그대로, 새 종류만 더함
     assert fac["status"] == "closed" and changes == [] and "last" not in fac
+
+
+def test_status_needs_a_sentence_from_the_official_page():
+    page = "Online sign-up is currently closed, please visit the pro shop to join. We operate a waiting list for full members."
+    ok = lambda st, q: leisure.clean_status({"status": st, "status_quote": q}, page)
+    assert ok("waitlist", "We operate a waiting list for full members") == ("waitlist", "We operate a waiting list for full members")
+    assert ok("open", "please visit the pro shop to join")[0] == "open"
+    assert ok("closed", "Membership is full") == ("unknown", "")                        # 페이지에 없는 문장
+    assert ok("closed", "please visit the pro shop to join") == ("unknown", "")         # 마감이라는 뜻이 없는 문장
+    assert ok("closed", "") == ("unknown", "") and leisure.clean_status({"status": "closed"}, page) == ("unknown", "")
+
+
+def test_status_does_not_flip_while_its_sentence_is_still_on_the_page():
+    fees = [_fee("adult", 1420.0, "Full Playing", "Full Playing $1,420")]
+    prev = {"status": "waitlist", "status_quote": "Join our waiting list", "text_hash": "old", "fees": fees, "note": "2026년 4월 가입 재개 예정"}
+    ans = {"fees": fees, "status": "open", "status_quote": "New members welcome"}
+    fac, changes = _reread("Full Playing $1,420. Join our waiting list. New members welcome", ans, prev)
+    assert (fac["status"], fac["status_quote"], changes) == ("waitlist", "Join our waiting list", [])
+    assert fac["note"] == ""                                                             # 바뀐 글에 없는 예전 메모는 남기지 않는다
+    fac, changes = _reread("Full Playing $1,420. New members welcome", {**ans, "note": "바로 가입 가능"}, prev)
+    assert fac["status"] == "open" and fac["note"] == "바로 가입 가능" and [c["field"] for c in changes] == ["status"]
+    # 가입 가능이던 곳에 마감 문장이 새로 생기면 마감을 따른다
+    fac, changes = _reread("Full Playing $1,420. New members welcome. Full membership is now closed", {"fees": fees, "status": "closed", "status_quote": "Full membership is now closed"},
+                           {**prev, "status": "open", "status_quote": "New members welcome"})
+    assert fac["status"] == "closed" and [(c["old"], c["new"]) for c in changes] == [("open", "closed")]
+    # 근거 문장이 없던 예전 상태에서 바뀐 것은 '변경'으로 적지 않는다
+    _, changes = _reread("Full Playing $1,420. Full membership is now closed", {"fees": fees, "status": "closed", "status_quote": "Full membership is now closed"}, {**prev, "status": "open", "status_quote": ""})
+    assert changes == []
 
 
 def test_changed_page_keeps_fee_only_while_its_sentence_is_still_there():
