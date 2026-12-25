@@ -15,6 +15,7 @@ on:
     branches: [main]
     paths:
       - "scripts/nz_prices.py"
+      - "scripts/nz_lending.py"
       - ".github/workflows/nz-prices.yml"
 
 permissions:
@@ -36,6 +37,9 @@ jobs:
       - run: pip install -q -r requirements-housing.txt
       - run: python -m pytest -q tests/test_nz_prices.py
       - run: python scripts/nz_prices.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+      # 새 모기지 통계(중앙은행 C31): 중앙은행이 정한 자동 접속 조건대로 두 번만 부름. 막히면 지난 파일 유지
+      - run: python scripts/nz_lending.py
+        continue-on-error: true
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}
