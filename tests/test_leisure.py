@@ -320,6 +320,10 @@ def test_status_needs_a_sentence_from_the_official_page():
     assert leisure.clean_status(row, "Full Playing Category $1996. Off Peak Full Playing Category $995 This category is now full.") == ("unknown", "")
     assert leisure.clean_status({**row, "fees": []}, full) == ("unknown", "")
     assert leisure.clean_status({"status": "closed", "status_quote": "Junior category is now full."}, "Junior category is now full.") == ("unknown", "")
+    ask = "Explore the categories and register your expression of interest"
+    assert leisure.clean_status({"status": "open", "status_quote": ask}, ask) == ("unknown", "")
+    nowait = "New members welcome, no waiting list"
+    assert leisure.clean_status({"status": "open", "status_quote": nowait}, nowait)[0] == "open"
     both = "Full and junior memberships are currently closed."
     assert leisure.clean_status({"status": "closed", "status_quote": both}, both)[0] == "closed"
 
@@ -366,6 +370,12 @@ def test_same_line_filed_under_other_is_not_an_earlier_value():
     fac, changes = _reread(page, answer, {"text_hash": "old", "fees": [_fee("other", 1200.0, *line)],
                                           "last": {"adult": {"label": line[0], "amount": 1200.0, "period": "year", "date": "2026-11-13"}}})
     assert leisure.fee_map(fac["fees"])["adult"] == 1200.0 and "last" not in fac and changes == []
+
+
+def test_same_page_does_not_keep_a_price_that_is_not_on_it():
+    fees = [_fee("adult", 1420.0, "Full Playing", "Full Playing $1,420"), _fee("joining", 2000.0, "Joining fee", "a joining fee of $2,000.00", "once")]
+    fac, changes = _reread("Full Playing $1,420 per year", {"fees": fees[:1]}, {"text_hash": "same", "fees": fees}, force=True)
+    assert leisure.fee_map(fac["fees"]) == {"adult": 1420.0} and fac["last"]["joining"]["amount"] == 2000.0 and changes == []
 
 
 def test_page_without_any_price_keeps_old_values_and_old_check_date():

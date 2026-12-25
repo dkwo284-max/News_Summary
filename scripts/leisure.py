@@ -439,7 +439,7 @@ def still_there(fee: dict, text: str) -> bool:
 
 
 CLOSED_WORDS = re.compile(r"clos|\bfull\b|not (?:currently |presently )?(?:be )?(?:accept|tak|open|avail)|no (?:new|longer|vacanc)|unable to|suspend|paus|on hold|capacity", re.I)
-WAIT_WORDS = re.compile(r"wait(?:ing)?[\s-]*list|wait to join|register (?:your |an )?interest", re.I)
+WAIT_WORDS = re.compile(r"wait(?:ing)?[\s-]*list|wait to join|register (?:your |an )?interest|expressions? of interest", re.I)
 # 일부 회원만 이야기하는 문장(주니어·평일·9홀 등)과, 그래도 성인 정회원까지 말한다고 볼 수 있는 말
 SOME_ONLY = re.compile(r"\b(?:junior|youth|student|child(?:ren)?|weekday|mid[\s-]?week|(?:9|nine)[\s-]hole|off[\s-]peak|social|country|corporate)s?\b", re.I)
 ADULT_WORDS = re.compile(r"\b(?:adults?|full[\s-]+(?:playing|member\w*|golf\w*|seven|7|and)|senior|all (?:member\w*|categor\w*|new)|new members?)\b", re.I)
@@ -458,6 +458,8 @@ def clean_status(row: dict, text: str) -> tuple[str, str]:
         return "unknown", ""
     need = {"closed": CLOSED_WORDS, "waitlist": WAIT_WORDS}.get(st)
     if need and (not need.search(q) or (SOME_ONLY.search(q) and not ADULT_WORDS.search(q))):   # 주니어·평일 회원만 마감인 문장은 정회원 가입 상태가 아니다
+        return "unknown", ""
+    if st == "open" and WAIT_WORDS.search(q) and not re.search(r"\bno\s+wait", q, re.I):   # '관심 등록을 남기세요'는 가입을 받는다는 근거가 아니다
         return "unknown", ""
     if need and ONE_KIND.search(q) and "adult" not in whose(text, q, row.get("fees") or []):
         return "unknown", ""
@@ -500,9 +502,10 @@ def _line(f: dict) -> tuple[str, float]:
 
 def carry_over(old: list[dict], new: list[dict], text: str, same_page: bool) -> list[dict]:
     """다시 읽을 때 AI 가 빠뜨리거나 다르게 고른 탓에 이미 확인한 요금이 사라지거나 바뀌지 않게 한다.
-    - 글이 그대로면: 이전 값을 그대로 두고, 전에 없던 종류만 더한다.
+    - 글이 그대로면: 금액이 그 글에 실제로 있는 이전 값은 그대로 두고, 전에 없던 종류만 더한다.
     - 글이 바뀌었으면: 새로 읽은 값을 쓰고, 빠진 대표 요금은 근거 문장이 새 글에도 남아 있을 때만 이어서 둔다."""
-    base, extra = (old, new) if same_page else (new, [f for f in old if f["kind"] in WATCH_KINDS and still_there(f, text)])
+    kept = [f for f in old if f.get("source") == "manual" or amount_in_text(f["amount"], text)]
+    base, extra = (kept, new) if same_page else (new, [f for f in old if f["kind"] in WATCH_KINDS and still_there(f, text)])
     have, lines = {f["kind"] for f in base}, {_line(f) for f in base}
     return base + [f for f in extra if f["kind"] != "other" and f["kind"] not in have and _line(f) not in lines]
 
