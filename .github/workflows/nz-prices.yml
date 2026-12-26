@@ -12,7 +12,7 @@ on:
         description: "같은 파일이라도 다시 받기(true)"
         default: ""
       history:
-        description: "신호 시험용 1980년부터 자료(data/nz-hpi-history.json)도 저장(true)"
+        description: "신호 시험용 1980년부터 자료(data/nz-hpi-history.json)도 저장(true, 금리만 다시 받으려면 rates)"
         default: ""
   push:
     branches: [main]
@@ -40,6 +40,8 @@ jobs:
       - run: pip install -q -r requirements-housing.txt
       - run: python -m pytest -q tests/test_nz_prices.py tests/test_nz_lending.py
       - run: python scripts/nz_prices.py ${{ github.event.inputs.force == 'true' && '--force' || '' }} ${{ github.event.inputs.history == 'true' && '--history' || '' }}
+      - if: github.event.inputs.history == 'rates'
+        run: python scripts/housing_signal.py --rates
       # 새 모기지 통계(중앙은행 C31): 중앙은행이 정한 자동 접속 조건대로 두 번만 부름. 막히면 지난 파일 유지
       - run: python scripts/nz_lending.py
         continue-on-error: true

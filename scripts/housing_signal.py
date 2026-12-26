@@ -7,11 +7,16 @@ from __future__ import annotations
 import csv
 import io
 import json
+import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 HIST = ROOT / "data" / "nz-hpi-history.json"
 RATES_URL = "https://stats.bis.org/api/v1/data/WS_CBPOL/M.NZ/all?startPeriod=1980&format=csv"
+# 기준금리(OCR)는 1999년 3월에 시작 → 그 전은 3개월 은행간 금리로 본다 (OECD 월간 금융시장 통계)
+IR3_URL = ("https://sdmx.oecd.org/public/rest/data/OECD.SDD.STES,DSD_STES@DF_FINMARK,4.0/"
+           "NZL.M.IR3TIB.PA.....?startPeriod=1980-01&format=csvfilewithlabels")
 PTI_URL = ("https://sdmx.oecd.org/public/rest/data/OECD.ECO.MPD,DSD_AN_HOUSE_PRICES@DF_HOUSE_PRICES,1.0/"
            "NZL.Q.HPI_YDH_AVG.?startPeriod=1980-Q1&format=csvfilewithlabels")
 
@@ -33,26 +38,46 @@ def parse_rates(text: str) -> dict[str, float]:
     return dict(sorted(out.items()))
 
 
-def get_text(url: str) -> str:
+def get_text(url: str, tries: int = 4) -> str:
     import httpx
-    r = httpx.get(url, timeout=60, follow_redirects=True, headers={"User-Agent": "open-data-reader/1.0"})
-    r.raise_for_status()
-    return r.text
+    for k in range(tries):
+        try:
+            r = httpx.get(url, timeout=60, follow_redirects=True, headers={"User-Agent": "open-data-reader/1.0"})
+            r.raise_for_status()
+            return r.text
+        except httpx.HTTPError:
+            if k == tries - 1:
+                raise
+            time.sleep(20 * (k + 1))
+    return ""
+
+
+def rate_history(out: dict) -> None:
+    """정책금리·3개월 금리·소득 대비 집값을 out 에 넣는다. 못 받은 것은 그대로 둔다."""
+    for name, url in (("rates", RATES_URL), ("ir3", IR3_URL), ("pti", PTI_URL)):
+        try:
+            t = get_text(url)
+            out[name] = {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(io.StringIO(t)) if r.get("OBS_VALUE")} if name == "pti" else parse_rates(t)
+            print(f"{name}: {len(out[name])} rows, {min(out[name])}~{max(out[name])}")
+        except Exception as e:  # noqa: BLE001
+            print(f"warn: {name} not read ({type(e).__name__}: {str(e)[:160]})")
 
 
 def save_history(raw: dict, file: str) -> None:
-    """시험용 원자료 한 번 저장: 지수(all)·거래 건수·정책금리·소득 대비 집값"""
+    """시험용 원자료 한 번 저장: 지수(all)·거래 건수·금리·소득 대비 집값"""
     hp = {k: s for (k, q), s in raw["hpi"].items() if q == "all"}
     first, last = min(min(s) for s in hp.values()), max(hp["nz"])
     ms = month_range(first, last)
     out = {"file": file, "first": first, "last": last,
            "ix": {k: [round(s[m], 1) if m in s else None for m in ms] for k, s in hp.items()},
            "used": {k: [raw["used"].get(k, {}).get(m) for m in ms] for k in hp}}
-    for name, url in (("rates", RATES_URL), ("pti", PTI_URL)):
-        try:
-            t = get_text(url)
-            out[name] = parse_rates(t) if name == "rates" else {r["TIME_PERIOD"]: float(r["OBS_VALUE"]) for r in csv.DictReader(io.StringIO(t)) if r.get("OBS_VALUE")}
-        except Exception as e:  # noqa: BLE001
-            print(f"warn: {name} not read ({type(e).__name__}: {str(e)[:120]})")
+    rate_history(out)
     HIST.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{HIST.name}: {HIST.stat().st_size // 1024}KB · {first}~{last} · {len(hp)} areas · rates {len(out.get('rates', {}))} ({min(out.get('rates') or ['-'])}~) · pti {len(out.get('pti', {}))}")
+    print(f"{HIST.name}: {HIST.stat().st_size // 1024}KB · {first}~{last} · {len(hp)} areas")
+
+
+if __name__ == "__main__":
+    if "--rates" in sys.argv:   # 금리만 다시 받기
+        d = json.loads(HIST.read_text(encoding="utf-8"))
+        rate_history(d)
+        HIST.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

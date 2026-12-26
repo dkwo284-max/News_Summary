@@ -798,7 +798,7 @@ imm_live:
       name_en: "Bills (Parliament)"
       page: "https://bills.parliament.nz/"
       urls: ["https://news.google.com/rss/search?q=(site:parliament.nz+OR+site:legislation.govt.nz)+immigration+when:45d&hl=en-NZ&gl=NZ&ceid=NZ:en"]
-      title_require: ["\\bimmigration\\b.*\\b(bill|act|regulations|order)\\b", "\\bcitizenship\\b.*\\bbill\\b"]
+      title_require: ["\\bimmigration\\b.*\\b(bill|amendment)\\b", "\\bcitizenship\\b.*\\b(bill|amendment)\\b"]   # 옛 법 화면(Immigration Act 1964)이 새 글로 잡혀서 법안·개정만
       days: 45
     - key: beehive
       kind: plan
@@ -807,10 +807,9 @@ imm_live:
       name_en: "Beehive (ministers)"
       page: "https://www.beehive.govt.nz/portfolio/immigration"
       urls:
-        - "https://www.beehive.govt.nz/releases/feed"
-        - "https://www.beehive.govt.nz/rss.xml"
+        # beehive.govt.nz 는 자동 접속에 확인 화면을 보여 줘서 직접 읽지 않는다 (2026-12-26 확인) → 구글 뉴스에 오른 글
         - "https://news.google.com/rss/search?q=site:beehive.govt.nz+(immigration+OR+visa+OR+migrants+OR+residence)+when:30d&hl=en-NZ&gl=NZ&ceid=NZ:en"
-      match: "\\bimmigra|\\bvisas?\\b|\\bmigrants?\\b|resident visa|\\bcitizenship\\b|international students?|refugee"
+      match: "\\bimmigra|\\bvisas?\\b|\\bmigrants?\\b|resident visa|\\bcitizenship\\b|\\bresidence\\b|international students?|overseas (workers?|investors?|buyers?|students?)|foreign buyers?|working holiday|refugee"
       days: 45
     - {key: mbie_docs, kind: plan, type: links, name: "이민 정책 문서(MBIE)", name_en: "MBIE policy papers", url: "https://www.mbie.govt.nz/immigration-and-tourism/immigration/release-of-immigration-information", path: "/dmsdocument/|/immigration-and-tourism/immigration/"}
     - {key: mbie_consult, kind: plan, type: links, name: "이민 정책 의견 수렴(MBIE)", name_en: "MBIE consultations", url: "https://www.mbie.govt.nz/immigration-and-tourism/immigration/immigration-consultations", path: "/dmsdocument/|/immigration-and-tourism/immigration/|/have-your-say/"}

@@ -255,7 +255,7 @@ def read_feed(ctx: Ctx, s: dict) -> list[dict]:
                 for a in arts if a.published >= cut and (not match or match.search(f"{a.title} {a.description}"))]
         log.info("  %s: %d entries, newest %s, %d relevant in %s days — %s%s", s["key"], len(arts), newest and newest.date(), len(rows), s.get("days", 21), url[:100], f" (before that: {' | '.join(errs)})" if errs else "")
         if arts and not rows:
-            log.info("    not relevant or old, e.g. %s", " / ".join(f"{a.published.date()} {a.title[:70]}" for a in sorted(arts, key=lambda a: a.published, reverse=True)[:6]))
+            log.info("    not relevant or old, e.g. %s", " / ".join(f"{a.published.date()} {a.title[:70]}" for a in sorted(arts, key=lambda a: a.published, reverse=True)[:45 if s["kind"] == "plan" else 6]))
         if not arts and url != urls[-1]:
             errs.append(f"{url[:90]}: empty")
             continue
