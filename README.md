@@ -221,7 +221,7 @@ cron-job.org 06:00 (NZ) → GitHub Actions  (보조: GitHub 예약 06:05 / 06:20
 - Test run 이 **204** 면 성공 (Actions 탭에 Immigration live 실행이 생김)
 
 **소문도 모으려면 (선택)**: 저장소 Settings → Secrets and variables → Actions → New repository secret 에 넣습니다. 하나만 넣어도 됩니다.
-- `NAVER_HUB_ID`·`NAVER_HUB_KEY`: 네이버 클라우드 콘솔 → Services → Application Services → NAVER API HUB 에서 Application 을 등록(검색 API 선택)하고 [인증 정보]의 Client ID·Client Secret. 예전 네이버 개발자센터 키는 쓸 수 없습니다. 이 작업은 한 번에 3번만 부릅니다(하루 약 100번, 한도 25,000번).
+- `NAVER_HUB_ID`·`NAVER_HUB_KEY`: 네이버 클라우드 콘솔 → Menu → All Services → Application Services → NAVER API HUB 에서 Application 을 등록(검색 API 선택)하고 [인증 정보]의 Client ID·Client Secret. 예전 네이버 개발자센터 키는 쓸 수 없습니다. 이 작업은 한 번에 3번만 부릅니다(하루 약 100번, 한도 25,000번).
 - `IMM_ALERT_FEEDS`: 구글 알리미에서 검색어마다 '옵션 표시 → 수신 위치: RSS 피드'로 만든 뒤 RSS 아이콘의 주소. 여러 개면 한 칸씩 띄어 적습니다(5개까지).
 
 ## 🎯 내게 미치는 영향 · 🧵 이 이슈의 흐름
