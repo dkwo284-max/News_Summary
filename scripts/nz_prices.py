@@ -230,6 +230,9 @@ def main() -> int:
         for name, rows in workbook(x.content):
             print(" ", name, [[c for c in r if c is not None] for _, r in zip(range(3), rows)], file=sys.stderr)
         return 1
+    if "--history" in sys.argv:   # 신호 시험용: 1980년부터의 지수·거래 건수·기준금리 (화면에는 쓰지 않음)
+        from housing_signal import save_history
+        save_history(raw, file)
     d = build(raw, file, datetime.now(timezone.utc).date().isoformat())
     errs = validate(d)
     if errs or (old and d["period"] < old["period"]):
