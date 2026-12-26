@@ -157,9 +157,9 @@ main.wide { max-width: calc(var(--page) + 32px); }
 .hm-two button[aria-pressed="true"] { background: var(--chip-on-bg); color: var(--chip-on-text); }
 /* 오늘 핵심 3 */
 .hm-top { gap: 0; }
-.hm-top li.tp { grid-template-columns: 23px minmax(0, 1fr); gap: 9px; padding: 7px 0; }
-.hm-top li.tp + li.tp { border-top: 1px solid var(--line); }
-.hm-top li.tp:last-child { padding-bottom: 2px; }
+.hm-top > li.tp { grid-template-columns: 23px minmax(0, 1fr); gap: 9px; padding: 7px 0; }
+.hm-top > li.tp + li.tp { border-top: 1px solid var(--line); }
+.hm-top > li.tp:last-child { padding-bottom: 2px; }
 .tp .hm-rank { width: 23px; height: 23px; font-size: .8125rem; background: var(--chip-on-bg); color: var(--chip-on-text); }
 .tp-b { position: relative; min-width: 0; }
 .tp .nc-t { margin: 3px 0 0; font-size: 1rem; line-height: 1.38; }
