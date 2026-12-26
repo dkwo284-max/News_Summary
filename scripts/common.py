@@ -92,6 +92,7 @@ class Article:
     axes: list[int] = field(default_factory=list)  # AI 4축 [관련, 범위, 새로움, 쓸모] 각 0~3 (규칙 대체면 빈 목록)
     priority: float = 0.0       # 정렬 점수 0~100: 중요도×10 + 4축 가감 (규칙 대체는 상한 65). 지면 구성·동점 처리에 사용
     scored_by: str = ""         # "ai" | "rules" — 측정용 (규칙 대체 비율)
+    pinned: bool = False        # 이민성 공식 발표(imm_live.add_official): AI 채점이 낮거나 실패해도 이민 레이더 자리를 보장
     # transient: article body excerpt used only as summary input, never written out
     excerpt: str = ""
 

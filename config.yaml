@@ -789,23 +789,16 @@ imm_live:
   sources:
     - {key: inz, kind: official, type: inz_home, name: "이민성", name_en: "Immigration NZ", url: "https://www.immigration.govt.nz/", page: "https://www.immigration.govt.nz/about-us/news-centre/"}
     - {key: circ, kind: official, type: circulars, name: "이민성 규정 개정문", name_en: "INZ amendment circular", start: "2026-40", page: "https://www.immigration.govt.nz/about-us/news-centre/"}
-    - key: regs
-      kind: official
-      type: feed
-      name: "법령(시행 규정)"
-      name_en: "Legislation"
-      page: "https://www.legislation.govt.nz/"
-      discover: {page: "https://www.legislation.govt.nz/learn-more/find-and-use-legislation/keep-up-to-date-with-legislation/", match: "secondary"}
-      title_require: ["\\bimmigration\\b", "\\bcitizenship\\b"]
-      days: 45
+    # legislation.govt.nz(법령·법안)는 자동 접속을 막고, 관보(gazette.govt.nz)는 메일로 신청한 키가 있어야 해서 직접 읽지 않는다 (2026-12-26 확인)
     - key: bills
       kind: plan
+      every_min: 115
       type: feed
       name: "국회 법안"
-      name_en: "Bills"
-      page: "https://www.legislation.govt.nz/"
-      discover: {page: "https://www.legislation.govt.nz/learn-more/find-and-use-legislation/keep-up-to-date-with-legislation/", match: "\\bbills?\\b"}
-      title_require: ["\\bimmigration\\b", "\\bcitizenship\\b"]
+      name_en: "Bills (Parliament)"
+      page: "https://bills.parliament.nz/"
+      urls: ["https://news.google.com/rss/search?q=(site:parliament.nz+OR+site:legislation.govt.nz)+immigration+when:45d&hl=en-NZ&gl=NZ&ceid=NZ:en"]
+      title_require: ["\\bimmigration\\b.*\\b(bill|act|regulations|order)\\b", "\\bcitizenship\\b.*\\bbill\\b"]
       days: 45
     - key: beehive
       kind: plan
@@ -825,11 +818,7 @@ imm_live:
     - {key: visamatters, kind: expert, every_min: 55, type: feed, name: "Visa Matters (이민 자문사)", name_en: "Visa Matters (adviser)", urls: ["https://www.visamatters.co.nz/feed/"], days: 21}
     - {key: eiglaw, kind: expert, every_min: 55, type: feed, name: "EIG Law (이민 변호사)", name_en: "EIG Law (lawyer)", urls: ["https://www.eiglaw.com/feed/"], title_require: ["New Zealand"], days: 21}
     - {key: duncancotterill, kind: expert, every_min: 55, type: feed, name: "Duncan Cotterill (이민 변호사)", name_en: "Duncan Cotterill (lawyer)", urls: ["https://www.duncancotterill.com/feed/"], title_require: ["immigra", "visa", "resident", "residence", "citizenship", "\\bAEWV\\b", "\\bSMC\\b", "green list", "migrant"], days: 21}
-    - {key: laneneave, kind: expert, every_min: 55, type: feed, name: "Lane Neave (이민 변호사)", name_en: "Lane Neave (lawyer)", urls: ["https://www.laneneave.co.nz/feed/"], match: "immigra|\\bvisas?\\b|migrant|\\bAEWV\\b", days: 21}
-    - {key: sharmalaw, kind: expert, every_min: 55, type: feed, name: "Sharma Law (이민 변호사)", name_en: "Sharma Law (lawyer)", urls: ["https://sharmalaw.co.nz/feed/"], match: "immigra|\\bvisas?\\b|migrant|\\bAEWV\\b", days: 21}
     - {key: visaenvoy, kind: expert, every_min: 55, type: feed, name: "VisaEnvoy (이민 자문사)", name_en: "VisaEnvoy (adviser)", urls: ["https://nz.visaenvoy.com/feed/"], days: 21}
-    - {key: livinginnz, kind: expert, every_min: 55, type: feed, name: "Living in NZ (이민 자문사)", name_en: "Living in NZ (adviser)", urls: ["https://www.livinginnz.co.nz/feed/", "https://www.livinginnz.co.nz/blog/feed/"], match: "immigra|\\bvisas?\\b|migrant|\\bAEWV\\b|resident", days: 21}
-    - {key: immmgmt, kind: expert, every_min: 55, type: links, name: "Immigration Management (이민 자문사)", name_en: "Immigration Management (adviser)", url: "https://www.immigrationmanagement.co.nz/immigration-news", path: "immigrationmanagement\\.co\\.nz/(?:immigration-news|news|blog)/."}
     - {key: nzimm, kind: expert, every_min: 55, type: links, name: "New Zealand Immigration (이민 자문사)", name_en: "new-zealand-immigration.com (adviser)", url: "https://www.new-zealand-immigration.com/news", path: "new-zealand-immigration\\.com/news/."}
     - key: koreapost
       kind: expert
@@ -848,11 +837,13 @@ imm_live:
       name: "해외 이민 법인"
       name_en: "Global immigration firms"
       page: "https://www.fragomen.com/insights/"
+      names: {"kpmg.com": "KPMG (이민 법인)", "assets.kpmg.com": "KPMG (이민 법인)", "fragomen.com": "Fragomen (이민 법인)", "fragomen": "Fragomen (이민 법인)", "vialtopartners.com": "Vialto (이민 법인)", "vialto partners": "Vialto (이민 법인)", "newlandchase.com": "Newland Chase (이민 법인)", "newland chase": "Newland Chase (이민 법인)"}
       urls: ["https://news.google.com/rss/search?q=(site:fragomen.com+OR+site:vialtopartners.com+OR+site:kpmg.com+OR+site:newlandchase.com)+%22New+Zealand%22+(visa+OR+immigration)+when:21d&hl=en-NZ&gl=NZ&ceid=NZ:en"]
       title_require: ["New Zealand"]
       days: 21
+    # 자문사 관리청(정부): 이민성이 자문사들에게 보내는 소식이 먼저 올라오기도 함
     - key: iaa
-      kind: expert
+      kind: official
       every_min: 115
       type: feed
       name: "이민자문사 관리청(IAA)"
@@ -1074,9 +1065,9 @@ feeds:
     name: "Immigration New Zealand"
     section: nz_immigration
     lookback_hours: 72
-    url: "https://www.immigration.govt.nz/about-us/media-centre/news-notifications/rss"
-    fallbacks:
-      - "https://news.google.com/rss/search?q=site:immigration.govt.nz&hl=en-NZ&gl=NZ&ceid=NZ:en"
+    # 이민성은 새 글 피드를 없앴다(예전 주소 …/media-centre/news-notifications/rss 는 404). 공식 발표는 imm_live.add_official 이
+    # 원문 주소·날짜로 직접 넣고, 여기서는 구글 뉴스가 찾은 이민성 글을 보조로만 받는다
+    url: "https://news.google.com/rss/search?q=site:immigration.govt.nz&hl=en-NZ&gl=NZ&ceid=NZ:en"
   - id: gn_imm_korean
     name: "Google News"
     section: nz_immigration

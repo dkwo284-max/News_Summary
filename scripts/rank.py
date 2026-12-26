@@ -372,6 +372,9 @@ def apply_exclusions(articles: list[Article], cfg: dict) -> list[Article]:
     kept, dropped, foreign = [], [], []
     nz_sections = {k for k, s in cfg["sections"].items() if s["region"] == "nz"}
     for a in articles:
+        if a.pinned:
+            kept.append(a)     # 이민성 공식 발표는 제목 낱말로 빼지 않는다
+            continue
         if a.section in nz_sections and cfg.get("nz_sources", {}).get("enabled", True) and not is_nz_source(a, cfg):
             foreign.append(a)  # 뉴질랜드 탭·오클랜드·이민 레이더는 뉴질랜드 언론사 기사만
             continue
@@ -643,6 +646,8 @@ def _preselect(items: list[Article], limit: int, reserved_feeds: set[str] = froz
     relevance 는 예전 호출 호환용: low 가 없으면 관련도 3 이하를 낮은 주제로 본다."""
     epoch = datetime.min.replace(tzinfo=timezone.utc)
     newest = lambda a: a.published or epoch
+    pins = [a for a in items if a.pinned]   # 공식 발표는 늘 후보에
+    items, limit = [a for a in items if not a.pinned], limit - len(pins)
     if low is not None:
         lowset = {id(a) for a in items if low(a)}
     else:
@@ -657,7 +662,7 @@ def _preselect(items: list[Article], limit: int, reserved_feeds: set[str] = froz
             if q:
                 order.append(q.pop(0))
     order += sorted((a for a in items if id(a) in lowset), key=newest, reverse=True)
-    picked = order[:limit]
+    picked = pins + order[:limit]
     per_feed: dict[str, int] = defaultdict(int)
     extra = []
     for a in order[limit:]:
@@ -709,7 +714,7 @@ def merge_same_story(items: list[Article], threshold: int, key_overlap: int = 0,
         groups[find(id(a))].append(by_obj[id(a)])
     reps = []
     for members in groups.values():
-        members.sort(key=lambda x: (*_order(x), len(x.sources)), reverse=True)
+        members.sort(key=lambda x: (x.pinned, *_order(x), len(x.sources)), reverse=True)   # 공식 발표가 있으면 그 글이 대표
         rep = members[0]
         for other in members[1:]:
             if other is not rep and other.id != rep.id:
@@ -1108,10 +1113,18 @@ def allocate(cands: dict[str, list[Article]], total: int, min_n: int, max_n: dic
     return alloc
 
 
+PIN_MAX = 3   # 이민 레이더에서 이민성 공식 발표에 보장하는 자리 (하루에 새 발표가 이보다 많은 날은 드묾)
+
+
 def _top_radar(items: list[Article], n: int, min_radar: int) -> list[Article]:
-    """이민 레이더: 독자 프로필 관련도 우선, 같으면 정렬 점수·최신순. 같은 출처는 하루 최대 MAX_PER_SOURCE 건."""
-    ranked = sorted(items, key=lambda a: (a.radar_score, *_order(a)), reverse=True)
-    return _diverse([a for a in ranked if a.radar_score >= min_radar and a.score >= MIN_SCORE and not a.junk], n)
+    """이민 레이더: 독자 프로필 관련도 우선, 같으면 정렬 점수·최신순. 같은 출처는 하루 최대 MAX_PER_SOURCE 건.
+    이민성 공식 발표(pinned)는 점수와 상관없이 PIN_MAX 건까지 자리를 보장한다 — AI 채점이 실패한 날 규칙 점수가 낮아 빠지던 문제."""
+    rank_key = lambda a: (a.radar_score, *_order(a))
+    pins = sorted((a for a in items if a.pinned), key=rank_key, reverse=True)[:min(PIN_MAX, n)]
+    held = {id(a) for a in pins}
+    ranked = sorted((a for a in items if id(a) not in held), key=rank_key, reverse=True)
+    rest = _diverse([a for a in ranked if a.radar_score >= min_radar and a.score >= MIN_SCORE and not a.junk], n - len(pins)) if n > len(pins) else []
+    return sorted([*pins, *rest], key=rank_key, reverse=True) if pins else rest
 
 
 def _ids(a: Article) -> set[str]:
@@ -1164,6 +1177,7 @@ def prepare(articles: list[Article], cfg: dict, now: datetime, recent: dict | No
             log.info("dropped %d story(ies) already in recent briefs (e.g. %s)", len(repeat), "; ".join(a.title[:40] for a in repeat[:3]))
     by_section: dict[str, list[Article]] = defaultdict(list)
     for a in articles:
+        a.pinned = a.pinned and not (recent and recent_repeat(a, recent))   # 이미 실린 공식 발표는 다음 날부터 보통 기사처럼 순위로
         by_section[a.section].append(a)
     # 섹션별 후보를 추린 뒤 지역(kr/nz)별로 모아 채점 (지역당 요청 1회)
     by_region: dict[str, list[Article]] = defaultdict(list)
@@ -1192,7 +1206,7 @@ def snap_row(a: Article) -> dict:
             "merged": list(a.merged_ids), "related": list(a.related)[:5],
             "by": a.scored_by, "score": a.score, "priority": a.priority, "axes": list(a.axes), "imm": a.is_immigration,
             "akl": a.is_auckland, "same_as": a.same_as, "radar": a.radar_score, "junk": a.junk, "category": a.category,
-            "kind": a.kind, "akl_topic": a.akl_topic, "tone": a.tone}
+            "kind": a.kind, "akl_topic": a.akl_topic, "tone": a.tone, **({"pin": True} if a.pinned else {})}
 
 
 def from_snap(row: dict, scored: bool = True) -> Article:
@@ -1206,7 +1220,7 @@ def from_snap(row: dict, scored: bool = True) -> Article:
     a = Article(id=row["id"], section=row["section"], title=row.get("title", ""), url=row.get("url", ""), source=row.get("source", ""),
                 published=pub, description=row.get("description", ""), feed_id=row.get("feed_id", ""),
                 publisher_domain=row.get("domain", ""), extra_sources=[Source(n, u) for n, u in row.get("extra", [])],
-                merged_ids=list(row.get("merged") or []), related=list(row.get("related") or []))
+                merged_ids=list(row.get("merged") or []), related=list(row.get("related") or []), pinned=bool(row.get("pin")))
     if scored:
         a.score, a.priority, a.axes, a.scored_by = float(row.get("score", 0)), float(row.get("priority", 0)), list(row.get("axes") or []), row.get("by", "")
         a.is_immigration, a.is_auckland, a.same_as = bool(row.get("imm")), bool(row.get("akl")), row.get("same_as", "")

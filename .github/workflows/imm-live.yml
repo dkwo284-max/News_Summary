@@ -34,12 +34,12 @@ jobs:
           path: .cache/imm-live
           key: imm-live-${{ github.run_id }}
           restore-keys: imm-live-
+      # AI 는 짧은 제목·한 줄뿐이라 가벼운 Flash-Lite 를 먼저 쓴다 (AI_PROFILE 을 넣지 않음) — 아침 브리핑의 Flash 하루 한도를 건드리지 않게
       - name: Check for new posts
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}
           GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          AI_PROFILE: production
           # 소문용 (선택): 없으면 소문은 모으지 않음
           NAVER_HUB_ID: ${{ secrets.NAVER_HUB_ID }}
           NAVER_HUB_KEY: ${{ secrets.NAVER_HUB_KEY }}

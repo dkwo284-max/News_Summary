@@ -398,6 +398,12 @@ def main(argv: list[str] | None = None) -> int:
     from fetch import fetch_all
     articles, failures, feed_stats = fetch_all(cfg, now_utc, args.fixtures)
     log.info("fetched %d articles from %d feeds (%d failed)", len(articles), len(feed_stats), len(failures))
+    if args.fixtures is None:
+        try:   # 이민성 공식 발표는 꼭 싣고, 새 글처럼 돌아오는 옛 규정 개정문은 뺀다
+            from imm_live import add_official
+            articles = add_official(articles, cfg, data_dir, now_utc)
+        except Exception as e:  # noqa: BLE001
+            log.warning("official INZ posts not added: %s", e)
 
     # 2) 중복 제거
     from dedupe import dedupe

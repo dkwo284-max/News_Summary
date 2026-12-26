@@ -37,6 +37,7 @@ NZ = ZoneInfo("Pacific/Auckland")
 LIVE_FILE, STATE_FILE = "imm-live.json", "imm-live-state.json"
 FAIL_AFTER = 3      # 연달아 이만큼 막히면 화면에 '연결 안 됨'
 AI_TRIES = 6        # 한 글에 AI 를 다시 시도하는 횟수 (실행마다 1번)
+AI_SECONDS = 170    # 한 번 실행에서 AI 를 기다리는 시간 합계
 CIRC_URL = BASE + "/assets/inz/documents/amendment-circulars/{}-{}.pdf"
 MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"]
 DATE_RE = re.compile(r"\b(\d{1,2})(?:st|nd|rd|th)?\s+(" + "|".join(MON) + r")[a-z]*\.?,?\s+(20\d\d)\b", re.I)
@@ -250,9 +251,11 @@ def read_feed(ctx: Ctx, s: dict) -> list[dict]:
         newest = max((a.published for a in arts), default=None)
         cut = ctx.now - timedelta(days=int(s.get("days", 21)))
         rows = [{"id": short_id(title_key(a.title) if is_google(url) else a.url), "url": a.url, "title": a.title, "date": a.published.astimezone(NZ).date().isoformat(),
-                 "at": iso(a.published), "text": a.description, "by": a.source if is_google(url) else ""}
+                 "at": iso(a.published), "text": a.description, "by": (s.get("names") or {}).get(a.source.lower(), a.source) if is_google(url) and "names" in s else ""}
                 for a in arts if a.published >= cut and (not match or match.search(f"{a.title} {a.description}"))]
-        log.info("  %s: %d entries, newest %s, %d relevant in %s days — %s", s["key"], len(arts), newest and newest.date(), len(rows), s.get("days", 21), url[:100])
+        log.info("  %s: %d entries, newest %s, %d relevant in %s days — %s%s", s["key"], len(arts), newest and newest.date(), len(rows), s.get("days", 21), url[:100], f" (before that: {' | '.join(errs)})" if errs else "")
+        if arts and not rows:
+            log.info("    not relevant or old, e.g. %s", " / ".join(f"{a.published.date()} {a.title[:70]}" for a in sorted(arts, key=lambda a: a.published, reverse=True)[:6]))
         if not arts and url != urls[-1]:
             errs.append(f"{url[:90]}: empty")
             continue
@@ -297,9 +300,10 @@ AI_SYSTEM = ("뉴질랜드 이민·비자 소식을 짧게 정리합니다. 입�
              "title_en: 같은 뜻의 짧은 영어 제목(원문 제목이 뜻이 통하면 그대로).\n"
              "line_ko: 누구에게 무엇이 언제부터 달라지는지 한 문장(75자 이내, '~해요' 말투). 본문에 실제로 있는 내용만 쓰고, 숫자·날짜는 원문 그대로. 본문이 제목뿐이라 알 수 없으면 빈 문자열.\n"
              "line_en: 같은 내용의 쉬운 영어 한 문장(25단어 이내). line_ko 가 비면 빈 문자열.\n"
-             "from: 시행일이 본문에 분명히 적혀 있으면 YYYY-MM-DD(여러 개면 가장 이른 것), 없으면 빈 문자열.\n"
+             "from: 규정·요금·절차가 실제로 시행되는 날이 본문에 분명히 적혀 있으면 YYYY-MM-DD(여러 개면 가장 이른 것), 없으면 빈 문자열. 모집·접수·행사 날짜는 시행일이 아닙니다.\n"
              "same: '이미 올라간 글'이나 이번 글 중 같은 규정 변경·같은 발표를 다룬 글의 id. 주제만 비슷한 것은 넣지 않습니다. 없으면 빈 목록.\n"
-             "비자 이름은 AEWV·SMC·PRV 같은 약칭 그대로, Visa Application Centre 는 '비자센터', Immigration New Zealand 는 '이민성'이라고 씁니다. 추측·조언은 쓰지 않습니다.")
+             "제도 이름은 우리말로: Skilled Migrant Category=숙련 이민(SMC), Permanent Resident Visa=영구영주권(PRV), Accredited Employer Work Visa=취업비자(AEWV), Post Study Work Visa=졸업 후 취업비자, "
+             "Active Investor Plus=투자 이민, Parent Resident=부모 초청 영주권, Green List=그린리스트. Visa Application Centre 는 '비자센터', Immigration New Zealand 는 '이민성'이라고 씁니다. 추측·조언은 쓰지 않습니다.")
 KIND_KO = {"official": "확정", "plan": "예고", "expert": "전문가 해석", "rumour": "소문"}
 
 
@@ -361,9 +365,9 @@ def ai_fill(items: dict[str, dict], todo: list[dict], texts: dict[str, str], llm
         if x.get("about") is False and i["kind"] in ("plan", "expert"):
             i["hide"] = True
         ko, en = tidy(x.get("title_ko"), 60), tidy(x.get("title_en"), 140)
-        if ko and nums_ok(ko, src):
+        if ko and nums_ok(ko, src) and not i.get("title_ko"):                    # 한국어 글은 원문 제목 그대로
             i["title_ko"] = ko
-        if en and nums_ok(en, src) and (i.get("no") or not i.get("title_en")):   # 원문 제목이 있으면 그대로, 번호뿐인 개정문만 새 제목
+        if en and nums_ok(en, src) and not re.search(r"[가-힣]", en) and (i.get("no") or not i.get("title_en")):   # 원문 제목이 있으면 그대로, 번호뿐인 개정문만 새 제목
             i["title_en"] = en
         line, line_en = tidy(x.get("line_ko"), 110), tidy(x.get("line_en"), 220)
         if line and nums_ok(line, src):
@@ -429,12 +433,16 @@ def rumour_posts(ctx: Ctx, cfg_r: dict, env: dict) -> tuple[list[dict], list[dic
     return list(out.values()), status
 
 
-def rumour_group(items: dict[str, dict], state: dict, posts: list[dict], llm, now: datetime, min_posts: int, days: int) -> bool:
-    """새 글만 AI 로 묶는다. 묶음은 state 의 rumours 에 두고, 서로 다른 글이 min_posts 곳 이상이면 화면 목록에 올린다."""
-    box = state.setdefault("rumours", {})      # id → {claim, claim_en, posts:[[글 id, 주소, 곳, 곳(영어)]], first}
-    done = state.setdefault("posts", {})       # 이미 본 글 id → 본 날
+def rumour_group(items: dict[str, dict], runs: dict, posts: list[dict], llm, now: datetime, min_posts: int, days: int) -> None:
+    """새 글만 AI 로 묶는다. 서로 다른 글이 min_posts 곳 이상이면 화면 목록에 올린다.
+    묶는 중인 글 주소는 저장소가 아니라 작업 캐시(runs)에만 둔다 — 화면에 오르지 않은 남의 글을 공개 파일에 남기지 않으려고."""
+    box = runs.setdefault("rumours", {})      # id → {claim, claim_en, posts:[[글 id, 주소, 곳, 곳(영어)]], first}
+    done = runs.setdefault("posts", {})       # 이미 본 글 id → 본 날
+    for i in items.values():                  # 캐시가 지워졌으면 화면에 있는 소문으로 되살린다
+        if i["kind"] == "rumour" and i["id"] not in box:
+            box[i["id"]] = {"claim": i["title_ko"], "claim_en": i.get("title_en") or "", "first": i["seen"], "posts": [[short_id(r["url"]), r["url"], r["site"], r["site_en"]] for r in i.get("refs") or []],
+                            **({"official": i["of"]} if i.get("of") else {})}
     new = [p for p in posts if p["id"] not in done][:20]
-    changed = False
     if new and llm:
         official = [i for i in items.values() if i["kind"] == "official"][:20]
         user = ("[이미 모은 소문]\n" + ("\n".join(f"{k} | {v['claim']}" for k, v in box.items()) or "(없음)")
@@ -455,12 +463,11 @@ def rumour_group(items: dict[str, dict], state: dict, posts: list[dict], llm, no
                 b["official"] = g["official"]
         for p in new:
             done[p["id"]] = now.astimezone(NZ).date().isoformat()
-        changed = True
     for k, b in list(box.items()):
         first = datetime.fromisoformat(b["first"].replace("Z", "+00:00"))
         if now - first > timedelta(days=days):       # 14일 안에 공식 확인이 없으면 내린다
             box.pop(k)
-            changed = bool(items.pop(k, None)) or changed
+            items.pop(k, None)
             continue
         if len({p[1] for p in b["posts"]}) >= min_posts:
             it = {"id": k, "kind": "rumour", "src": "rumour", "name": "커뮤니티 글", "name_en": "Community posts", "title_ko": b["claim"], "title_en": b["claim_en"] or b["claim"],
@@ -468,19 +475,16 @@ def rumour_group(items: dict[str, dict], state: dict, posts: list[dict], llm, no
                   "date": first.astimezone(NZ).date().isoformat(), "seen": b["first"], "when": b["first"], "tm": True, "ai": 1}
             if b.get("official") in items:
                 it["of"] = b["official"]
-            if items.get(k) != it:
-                items[k] = it
-                changed = True
+            items[k] = it
     cut = (now.astimezone(NZ).date() - timedelta(days=21)).isoformat()   # 네이버 검색 결과 보관 21일 이내
-    state["posts"] = {k: v for k, v in done.items() if v >= cut}
-    return changed
+    runs["posts"] = {k: v for k, v in done.items() if v >= cut}
 
 
 # ---------------- 한 번 실행 ----------------
 def make_item(s: dict, row: dict, now: datetime, base: bool) -> dict:
     seen = iso(now)
     ko = bool(re.search(r"[가-힣]", row["title"]))
-    it = {"id": row.get("id") or short_id(row["url"]), "kind": s["kind"], "src": s["key"], "name": row.get("by") or s["name"], "name_en": row.get("by") or s.get("name_en") or s["name"],
+    it = {"id": row.get("id") or short_id(row["url"]), "kind": s["kind"], "src": s["key"], "name": row.get("by") or s["name"], "name_en": (row.get("by") or s.get("name_en") or s["name"]).replace("(이민 법인)", "(firm)"),
           ("title_ko" if ko else "title_en"): row["title"], "url": row["url"], "date": row.get("date"), "seen": seen}
     for k in ("no", "more"):
         if row.get(k):
@@ -507,6 +511,8 @@ def collect(ctx: Ctx, cfg: dict, items: dict[str, dict], runs: dict) -> tuple[li
     ready = ctx.state.setdefault("ready", [])      # 한 번이라도 제대로 읽은 출처
     have = {(i["kind"], title_key(i.get("title_en") or i.get("title_ko") or "")) for i in items.values() if not i.get("no")}
     last = runs.setdefault("last", {})
+    if not ready:              # 처음부터 다시 모을 때는 간격을 따지지 않는다
+        last.clear()
     for s in cfg["sources"]:
         # every_min 이 있는 출처(작은 사이트·구글 뉴스)는 그 간격으로만 확인
         if s.get("every_min") and s["key"] in last and ctx.now - datetime.fromisoformat(last[s["key"]]) < timedelta(minutes=int(s["every_min"])):
@@ -529,8 +535,8 @@ def collect(ctx: Ctx, cfg: dict, items: dict[str, dict], runs: dict) -> tuple[li
             if it["id"] in items or (it["date"] and it["date"] < keep_from(cfg, s["kind"], ctx.now)):
                 continue
             k = (it["kind"], title_key(row["title"]))
-            if not row.get("no") and k in have:
-                continue
+            if not row.get("no") and (k in have or any(kind == k[0] and min(len(t), len(k[1])) >= 40 and (t[:90] in k[1] or k[1][:90] in t) for kind, t in have)):
+                continue   # 같은 글이 웹·PDF 두 벌로 올라온 경우까지
             have.add(k)
             items[it["id"]] = it
             new.append(it)
@@ -544,13 +550,13 @@ def collect(ctx: Ctx, cfg: dict, items: dict[str, dict], runs: dict) -> tuple[li
 
 
 def full_text(ctx: Ctx, it: dict, texts: dict[str, str]) -> None:
-    """AI 에 넘길 본문: 이민성 공지·날짜 없는 링크는 글 페이지를 열고, 지난번에 못 한 개정문은 PDF 를 다시 읽는다 (저장하지 않음)."""
+    """AI 에 넘길 본문: 이민성 공지·날짜 없는 링크·설명이 짧은 글은 글 페이지를 열고, 지난번에 못 한 개정문은 PDF 를 다시 읽는다 (저장하지 않음)."""
     if it.get("no"):
         if it["id"] not in texts:
             row, _ = fetch_circular(ctx.client, it["no"])
             texts[it["id"]] = (row or {}).get("text", "")
         return
-    if it.get("more") or is_google(it["url"]) or not (it["src"] == "inz" or it["date"] is None):
+    if it.get("more") or is_google(it["url"]) or not (it["src"] == "inz" or it["date"] is None or len(texts.get(it["id"], "")) < 400):
         return
     if it["url"].lower().endswith(("pdf", ".doc", ".docx")):
         return
@@ -571,22 +577,24 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
     lf, sf = data_dir / LIVE_FILE, data_dir / STATE_FILE
     live = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {}
     state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
-    before = json.dumps([live.get("items"), live.get("sources"), state.get("ready"), state.get("seen")], ensure_ascii=False, sort_keys=True)
+    before = json.dumps([live.get("items"), live.get("sources")], ensure_ascii=False, sort_keys=True)
+    s_before = json.dumps(state, sort_keys=True)
     items = {i["id"]: i for i in live.get("items") or []}
     ctx = Ctx(client, state, now, gate)
     new, texts, okay = collect(ctx, cfg, items, runs)
 
     # AI: 새 글 + 지난번에 못 한 글
-    tries = runs.setdefault("tries", {})
+    tries = runs["tries"] = {k: v for k, v in (runs.get("tries") or {}).items() if k in items}
+    first = {"official": 0, "plan": 1, "expert": 2}
     todo = [i for i in items.values() if not i.get("ai") and i["kind"] != "rumour" and tries.get(i["id"], 0) < AI_TRIES]
-    todo = sorted(todo, key=lambda i: i["when"], reverse=True)[:int(cfg.get("ai_max_items", 10))]
+    todo = sorted(sorted(todo, key=lambda i: i["when"], reverse=True), key=lambda i: first[i["kind"]])[:int(cfg.get("ai_max_items", 10))]   # 공식 글 먼저, 최신순
     if llm_factory:
         for i in todo:
             full_text(ctx, i, texts)
     r_cfg = cfg.get("rumour") or {}
     posts, r_status = rumour_posts(ctx, r_cfg, env)
     llm = None
-    if (todo or any(p["id"] not in (state.get("posts") or {}) for p in posts)) and llm_factory:
+    if (todo or any(p["id"] not in (runs.get("posts") or {}) for p in posts)) and llm_factory:
         try:
             llm = llm_factory()
         except Exception as e:  # noqa: BLE001
@@ -601,10 +609,9 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
     for i in new:
         if not i.get("ai") and i["kind"] in ("plan", "expert") and not i.get("of") and (o := same_by_words(items, i)):
             attach(items, i["id"], o)
-    r_changed = False
-    if posts or state.get("rumours"):
+    if posts or runs.get("rumours") or any(i["kind"] == "rumour" for i in items.values()):
         try:
-            r_changed = rumour_group(items, state, posts, llm, now, int(r_cfg.get("min_posts", 2)), int((cfg.get("show_days") or {}).get("rumour", 14)))
+            rumour_group(items, runs, posts, llm, now, int(r_cfg.get("min_posts", 2)), int((cfg.get("show_days") or {}).get("rumour", 14)))
         except Exception as e:  # noqa: BLE001
             log.warning("imm live: rumour step failed (%s)", str(e)[:200])
 
@@ -629,22 +636,83 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
     for i in show:
         if i.get("of") and i["of"] not in ids:
             i.pop("of")
-    after = json.dumps([show, sources, state.get("ready"), state.get("seen")], ensure_ascii=False, sort_keys=True)
+    after = json.dumps([show, sources], ensure_ascii=False, sort_keys=True)
+    if json.dumps(state, sort_keys=True) != s_before or not sf.exists():
+        data_dir.mkdir(parents=True, exist_ok=True)
+        sf.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     daily = not live.get("checked") or nz_day(live["checked"]) != nz_day(iso(now))
-    if after == before and not r_changed and not daily:
+    if after == before and not daily:
         log.info("imm live: nothing new")
         return False
     out = {"note": "공식 글은 원문 제목·링크와 우리가 쓴 한 줄만 담아요. 소문은 확인되지 않은 이야기예요. 이민 자문이 아니에요.",
-           "started": live.get("started") or iso(now), "checked": iso(now), "changed": iso(now) if after != before or r_changed else live.get("changed") or iso(now),
+           "started": live.get("started") or iso(now), "checked": iso(now), "changed": iso(now) if after != before else live.get("changed") or iso(now),
            "every_min": 30, "sources": sources, "items": show}
     data_dir.mkdir(parents=True, exist_ok=True)
     lf.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    sf.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     if llm is not None and llm.requests:
         from usage import record
         record(data_dir, now.astimezone(NZ).date().isoformat(), llm.requests, cfg_all, kind="side")
     log.info("imm live: saved — %d items (%d new), sources ok %d/%d", len(show), len(new), sum(s["ok"] for s in sources), len(sources))
     return True
+
+
+# ---------------- 아침 브리핑에 넘기기 ----------------
+OFFICIAL_HOURS = 72
+CIRC_TITLE = re.compile(r"(?i)\bamendment circular\b\D{0,8}(20\d\d)\s?[-/]\s?(\d{1,2})\b")
+
+
+def add_official(articles: list, cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client | None = None) -> list:
+    """아침 브리핑용 (main.py 가 수집 직후에 부름).
+    1) 이민성 공식 발표(최근 72시간)를 원문 주소·적힌 날짜 그대로 '꼭 싣는 글'(pinned)로 앞에 넣는다.
+       30분 작업의 기록(imm-live.json)에 더해 이민성 첫 화면도 직접 한 번 읽어, 그 작업이 멈춘 날에도 빠지지 않는다.
+    2) 구글 뉴스가 새 글처럼 돌려주는 옛 규정 개정문은 문서에 적힌 날짜를 확인해 뺀다 (2026-12-19 에 5월 25일 자 개정문이 첫 줄에 오른 일)."""
+    from common import Article
+
+    c = cfg_all["imm_live"]
+    own = client is None
+    client = client or httpx.Client(timeout=float(c.get("timeout_seconds", 20)), follow_redirects=True, headers={"User-Agent": c["user_agent"], "Accept-Language": "en-NZ,en;q=0.8"})
+    try:
+        f = data_dir / LIVE_FILE
+        live = [i for i in (json.loads(f.read_text(encoding="utf-8")).get("items") or [] if f.exists() else []) if i["kind"] == "official" and i["src"] in ("inz", "circ")]
+        rows = {i["url"].rstrip("/"): {"url": i["url"], "title": i.get("title_en") or i.get("title_ko") or "", "date": i["date"], "at": i["when"] if i["tm"] else None, "text": i.get("line_en") or ""}
+                for i in live if i.get("date") and not i.get("hide") and not (i.get("no") and i.get("of"))}
+        try:
+            home = next(s for s in c["sources"] if s["type"] == "inz_home")
+            for r in read_inz_home(Ctx(client, {}, now), home):
+                have = rows.setdefault(r["url"].rstrip("/"), {**r, "at": None})
+                have["text"] = max(have["text"], r["text"], key=len)
+        except Exception as e:  # noqa: BLE001 — 못 읽으면 30분 작업의 기록만 쓴다
+            log.warning("imm live: INZ home not read for the daily brief (%s)", str(e)[:200])
+        pins, cutoff = [], now - timedelta(hours=OFFICIAL_HOURS)
+        for r in rows.values():
+            noon = datetime.combine(date.fromisoformat(r["date"]), datetime.min.time(), NZ).replace(hour=12)   # 시각을 모르면 그날 정오
+            at = min(datetime.fromisoformat(r["at"].replace("Z", "+00:00")) if r["at"] else noon.astimezone(timezone.utc), now)
+            if at >= cutoff and noon.astimezone(timezone.utc) >= cutoff - timedelta(days=4):
+                pins.append(Article(id=hashlib.sha1(r["url"].encode()).hexdigest()[:12], section="nz_immigration", title=r["title"], url=r["url"], source="Immigration New Zealand",
+                                    published=at, description=r["text"][:400], feed_id="inz_live", publisher_domain="immigration.govt.nz", pinned=True))
+        printed = {i["no"]: i.get("date") for i in live if i.get("no")}
+        pinned_urls = {a.url for a in pins}
+        out, dropped = [], []
+        for a in articles:
+            m = CIRC_TITLE.search(a.title) if a.section == "nz_immigration" else None
+            if m:
+                no = f"{m.group(1)}-{int(m.group(2)):02d}"
+                if no not in printed:
+                    try:
+                        printed[no] = (fetch_circular(client, no)[0] or {}).get("date")
+                    except Exception:  # noqa: BLE001
+                        printed[no] = None
+                d = printed[no]
+                if not d or datetime.combine(date.fromisoformat(d), datetime.min.time(), NZ) < now - timedelta(days=7) or any(no in u for u in pinned_urls):
+                    dropped.append(f"{no} ({d or 'date unknown'})")
+                    continue
+                a.published = min(datetime.combine(date.fromisoformat(d), datetime.min.time(), NZ).replace(hour=12).astimezone(timezone.utc), now)
+            out.append(a)
+        log.info("official INZ posts for the brief: %d pinned (%s)%s", len(pins), "; ".join(a.title[:50] for a in pins), f", old circulars dropped: {', '.join(dropped)}" if dropped else "")
+        return [*pins, *out]
+    finally:
+        if own:
+            client.close()
 
 
 def main() -> int:
@@ -659,7 +727,8 @@ def main() -> int:
 
     def factory():
         from llm import make_llm
-        llm = make_llm(cfg)
+        # 가벼운 작업이라 AI 를 오래 기다리지 않는다: 모델마다 한 번씩만, 모두 합쳐 AI_SECONDS 안에. 안 되면 제목만 먼저 올리고 다음 실행에서 채움
+        llm = make_llm({**cfg, "llm": {**cfg["llm"], "gemini": {**(cfg["llm"].get("gemini") or {}), "rounds": 1, "timeout_seconds": 45, "run_deadline_seconds": AI_SECONDS}}})
         llm.max_requests = 2      # 새 글 정리 1번 + 소문 묶기 1번
         return llm
 

@@ -61,12 +61,13 @@ def _merge(into: Article, other: Article) -> None:
     if other.id != into.id:
         into.merged_ids.extend(i for i in [other.id, *other.merged_ids] if i not in into.merged_ids and i != into.id)
     into.radar_score = max(into.radar_score, other.radar_score)
+    into.pinned |= other.pinned
     into.is_immigration |= other.is_immigration
 
 
 def _rank_key(a: Article) -> tuple:
-    # 대표 기사: Google News 리다이렉트보다 언론사 직접 링크, 설명이 긴 것 우선
-    return ("news.google.com" in a.url, -len(a.description))
+    # 대표 기사: 공식 발표 원문 → Google News 리다이렉트보다 언론사 직접 링크 → 설명이 긴 것 우선
+    return (not a.pinned, "news.google.com" in a.url, -len(a.description))
 
 
 def dedupe(articles: list[Article], threshold: int = 85) -> list[Article]:

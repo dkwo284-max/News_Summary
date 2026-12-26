@@ -267,19 +267,22 @@ def test_rumours_need_two_posts_and_expire(tmp_path):
         return {"groups": [{"type": "claim", "claim_ko": "영주권 점수가 곧 바뀐대요", "claim_en": "Residence points are said to change soon", "posts": re.findall(r"^(\w{10}) \| ", new, re.M), "rumour": old[0] if old else "", "official": ""}]}
 
     site = Site(**{home: HOME.format(extra=""), L.NAVER_URL: _posts(a, ad)})
-    llm = FakeLLM(reply)
-    _run(cfg, tmp_path, site, llm=llm, env=RUMOUR_ENV)
+    llm, runs = FakeLLM(reply), {}
+    _run(cfg, tmp_path, site, llm=llm, env=RUMOUR_ENV, runs=runs)
+    assert "cafe.naver.com/a/1" not in (tmp_path / L.LIVE_FILE).read_text(encoding="utf-8") + (tmp_path / L.STATE_FILE).read_text(encoding="utf-8")   # 화면에 안 올린 글 주소는 공개 파일에 남기지 않음
     assert not [i for i in _live(tmp_path)["items"] if i["kind"] == "rumour"]          # 한 곳뿐이면 올리지 않음
     assert "무료 상담" not in " ".join(llm.users)
     site.pages[L.NAVER_URL] = _posts(a, b, ad)
-    _run(cfg, tmp_path, site, NOW + timedelta(hours=1), llm=llm, env=RUMOUR_ENV)
+    _run(cfg, tmp_path, site, NOW + timedelta(hours=1), llm=llm, env=RUMOUR_ENV, runs=runs)
     r = [i for i in _live(tmp_path)["items"] if i["kind"] == "rumour"]
     assert len(r) == 1 and r[0]["n"] == 2 and r[0]["title_ko"] == "영주권 점수가 곧 바뀐대요" and r[0]["when"] == "2026-12-26T02:00:00Z"
     saved = (tmp_path / L.LIVE_FILE).read_text(encoding="utf-8") + (tmp_path / L.STATE_FILE).read_text(encoding="utf-8")
     assert "지인한테" not in saved and "바뀐다는데" not in saved and '"key": "naver"' in saved     # 남의 글 제목·본문은 저장하지 않음
     calls = llm.requests
-    _run(cfg, tmp_path, site, NOW + timedelta(hours=2), llm=llm, env=RUMOUR_ENV)
+    assert not _run(cfg, tmp_path, site, NOW + timedelta(hours=2), llm=llm, env=RUMOUR_ENV, runs=runs)   # 달라진 게 없으면 저장도 안 함
     assert llm.requests == calls or "[새 글]" not in llm.users[-1]                        # 이미 본 글은 다시 묻지 않음
+    _run(cfg, tmp_path, Site(**{home: HOME.format(extra=""), L.NAVER_URL: _posts()}), NOW + timedelta(days=13), llm=llm, env=RUMOUR_ENV)                                # 캐시(runs)가 지워져도 화면의 소문은 이어진다
+    assert [i["n"] for i in _live(tmp_path)["items"] if i["kind"] == "rumour"] == [2]
     _run(cfg, tmp_path, Site(**{home: HOME.format(extra=""), L.NAVER_URL: _posts()}), NOW + timedelta(days=15), llm=llm, env=RUMOUR_ENV)
     assert not [i for i in _live(tmp_path)["items"] if i["kind"] == "rumour"]           # 14일이 지나면 내림
 
@@ -300,3 +303,36 @@ def test_config_sources_are_well_formed(cfg):
             L.re.compile(s.get(k) or "")
         for u in [s.get("url"), s.get("page"), *(s.get("urls") or [])]:
             assert not u or u.startswith("https://")
+
+
+def test_korean_title_kept_and_double_copies_skipped(tmp_path):
+    cfg = _cfg("inz")
+    ko = {"key": "koreapost", "kind": "expert", "type": "feed", "name": "코리아포스트 칼럼", "urls": ["https://k.nz/rss"], "days": 21}
+    firms = {"key": "firms", "kind": "expert", "type": "feed", "name": "해외 이민 법인", "urls": ["https://news.google.com/rss/x"], "days": 21, "names": {"kpmg.com": "KPMG"}}
+    cfg["imm_live"]["sources"] += [ko, firms]
+    rss = lambda rows: '<?xml version="1.0"?><rss version="2.0"><channel><title>x</title>' + "".join(f"<item><title>{t}</title><link>{u}</link><pubDate>Fri, 25 Dec 2026 01:00:00 +0000</pubDate>{x}</item>" for t, u, x in rows) + "</channel></rss>"
+    long = "New Zealand – Suspension of Investment and Business Routes to Permanent Residence From May 2027"
+    site = Site(**{"https://www.immigration.govt.nz/": HOME.format(extra=""), "https://k.nz/rss": rss([("2027년 뉴질랜드 이민제도, 무엇이 달라지나?", "https://k.nz/1", "")]),
+                   "https://k.nz/1": "<main><p>2027년부터 숙련 이민 점수가 바뀝니다.</p></main>",
+                   "https://news.google.com/rss/x": rss([(long + " - kpmg.com", "https://news.google.com/a", '<source url="https://kpmg.com">kpmg.com</source>'),
+                                                         ("GMS Flash Alert 2026-334: " + long + " (18 - assets.kpmg.com", "https://news.google.com/b", '<source url="https://assets.kpmg.com">assets.kpmg.com</source>')])})
+
+    def ok(kw):
+        import re
+        return {"items": [{"id": i, "about": True, "title_ko": "AI 제목", "title_en": "AI title", "line_ko": "", "line_en": "", "from": "", "same": []} for i in re.findall(r"### id=(\w+)", kw["user"])]}
+    llm = FakeLLM(ok)
+    _run(cfg, tmp_path, site, llm=llm)
+    d = {i["src"]: i for i in _live(tmp_path)["items"]}
+    assert d["koreapost"]["title_ko"] == "2027년 뉴질랜드 이민제도, 무엇이 달라지나?" and d["koreapost"]["title_en"] == "AI title"
+    assert "숙련 이민 점수가 바뀝니다" in llm.users[0]                 # 설명이 짧은 전문가 글은 글 페이지를 읽어 넘긴다
+    f = [i for i in _live(tmp_path)["items"] if i["src"] == "firms"]
+    assert len(f) == 1 and f[0]["name"] == "KPMG" and f[0]["title_en"] == long
+    assert llm.users[0].index("(확정") < llm.users[0].index("(전문가 해석")   # 공식 글 먼저
+
+
+def test_fresh_start_ignores_old_intervals(tmp_path):
+    cfg = _cfg("inz", "eiglaw")
+    cfg["imm_live"]["sources"][1]["every_min"] = 55
+    site = Site(**{"https://www.immigration.govt.nz/": HOME.format(extra=""), "https://www.eiglaw.com/feed/": EIG})
+    _run(cfg, tmp_path, site, runs={"last": {"eiglaw": NOW.isoformat()}, "tries": {"gone": 6}})
+    assert {s["key"]: s["ok"] for s in _live(tmp_path)["sources"]} == {"inz": True, "eiglaw": True}
