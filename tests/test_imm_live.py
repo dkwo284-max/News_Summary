@@ -346,3 +346,22 @@ def test_effect_dates_come_from_the_circular_not_the_ai(tmp_path):
     it = {"id": "c1", "kind": "official", "name": "개정문", "no": "2026-41", "title_en": "Amendment Circular No. 2026-41", "when": "2026-11-27T00:00:00Z", "from": "2026-11-30", "dates": ["2026-11-30", "2027-05-30"]}
     L.ai_fill({"c1": it}, [it], {"c1": text}, FakeLLM(lambda kw: {"items": [{"id": "c1", "about": True, "title_ko": "투자·사업 경로 중단", "title_en": "Two PRV options end", "line_ko": "", "line_en": "", "from": "2027-05-30", "same": []}]}))
     assert it["dates"] == ["2026-11-30", "2027-05-30"] and it["title_ko"] == "투자·사업 경로 중단"
+
+
+def test_same_change_is_tied_by_effective_date():
+    """AI 가 놓친 전문가 글: 시행일이 같고 제목 낱말이 둘 이상 겹치면 공식 글 아래로. 날짜만 같거나 낱말만 비슷하면 묶지 않는다."""
+    base = {"when": "2026-12-01T00:00:00Z", "seen": "2026-12-01T00:00:00Z", "ai": 1}
+    items = {"c1": {**base, "id": "c1", "kind": "official", "no": "2026-41", "title_en": "Amendment Circular No. 2026-41", "title_ko": "영구영주권(PRV) 투자·사업 경로 중단", "from": "2026-11-30", "dates": ["2026-11-30", "2027-05-30"]},
+             "a": {**base, "id": "a", "kind": "expert", "title_ko": "영구영주권의 투자 및 사업 요건 폐지", "from": "2027-05-30"},
+             "b": {**base, "id": "b", "kind": "expert", "title_ko": "숙련 이민 심사 순서 변경", "from": "2026-11-30"},
+             "c": {**base, "id": "c", "kind": "expert", "title_ko": "영구영주권 투자 경로와 사업 경로"}}
+    assert [L.same_by_date(items, items[k]) for k in "abc"] == ["c1", None, None]
+
+
+def test_ai_sees_what_a_numbered_circular_is_about():
+    base = {"when": "2026-12-01T00:00:00Z", "seen": "2026-12-01T00:00:00Z"}
+    old = {**base, "id": "c1", "kind": "official", "no": "2026-41", "ai": 1, "title_en": "Amendment Circular No. 2026-41", "title_ko": "영구영주권(PRV) 투자·사업 경로 중단", "from": "2026-11-30", "dates": ["2026-11-30", "2027-05-30"]}
+    it = {**base, "id": "x", "kind": "expert", "name": "자문사", "title_en": "Two commitment options to end", "date": "2026-12-01"}
+    seen = []
+    L.ai_fill({"c1": old, "x": it}, [it], {"x": "from 30 May 2027"}, FakeLLM(lambda kw: seen.append(kw["user"]) or {"items": []}))
+    assert "c1 | 확정 | 2026-12-01 | Amendment Circular No. 2026-41 / 영구영주권(PRV) 투자·사업 경로 중단 |  | 시행 2026-11-30, 2027-05-30" in seen[0]

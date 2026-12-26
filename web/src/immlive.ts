@@ -59,7 +59,7 @@ export function immLiveCard(h: H, d: ImmLive): HTMLElement {
   let sel = "all", open = false;
 
   const row = (it: LiveItem): HTMLElement => {
-    const sub = subs(it.id), head = title(it), say = line(it);
+    const sub = subs(it.id), head = title(it), say = line(it), tell = say ? null : sub.find((s) => s.kind === "expert" && line(s));   // 공식 글에 한 줄이 없으면 딸린 전문가 글의 한 줄을 보여 준다
     const meta = it.kind === "rumour" ? t(`서로 다른 글 ${it.n ?? 0}곳 · ${md(nzDay(it.seen))} 처음 봄`, `${it.n ?? 0} separate posts · first seen ${md(nzDay(it.seen))}`) : `${who(it)} · ${when(it)}`;
     const foot: (Node | string)[] = [];
     if (it.kind === "rumour") foot.push(...(it.refs ?? []).flatMap((r, k) => [k ? " · " : "", link(r.url, r.site)]));
@@ -75,7 +75,7 @@ export function immLiveCard(h: H, d: ImmLive): HTMLElement {
       h("p", { class: "iv-links" }, ...foot),
       sub.length ? h("ul", { class: "iv-sub", "aria-label": t("같은 건을 다룬 글", "Posts about the same change") }, ...sub.slice(0, 4).map((s) => h("li", {},
         h("span", {}, s.kind === "rumour" ? t("먼저 돌던 소문", "Earlier rumour") : s.kind === "plan" ? t("먼저 나온 예고", "Earlier plan") : s.kind === "official" ? t("규정 개정문", "Amendment circular") : LABEL.expert), " ",
-        link(s.url, s.kind === "official" ? s.no || who(s) : s.name)))) : null);
+        link(s.url, s.kind === "official" ? s.no || who(s) : s.name), fresh(s) ? h("b", { class: "iv-new" }, t(" 새 글", " New")) : null, s === tell ? h("p", { class: "iv-line" }, line(s)) : null))) : null);
   };
 
   const list = h("ul", { class: "iv-list" });
