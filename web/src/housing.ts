@@ -4,6 +4,7 @@ import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
 import { loadBuyers, loadLending, nzBuyers } from "./buyers";
 import { loadSignal, signalCard, signalLine } from "./hsignal";
+import { byPop, regionPop } from "./nzpop";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
@@ -245,7 +246,7 @@ export function housingView(h: H, d: Housing): HTMLElement {
     .then(([p, s, b, l]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s, b && nzBuyers(h, b, l, p.areas, s, d.mortgage?.median?.y1 ?? null))); });
   // ①-3 집값 흐름 신호 (hsignal.ts)
   void Promise.all([loadSignal(), loadNzPrices(), loadNzShapes()]).then(([g, p, s]) => {
-    const list = (xs?: { k: string; ko: string; en: string }[]) => (xs ?? []).map((a) => ({ k: a.k, t: T(a.ko, a.en) })).sort((a, b) => a.t.localeCompare(b.t, isEN() ? "en" : "ko"));
+    const list = (xs?: { k: string; ko: string; en: string }[]) => [...(xs ?? [])].sort(byPop).map((a) => ({ k: a.k, t: T(a.ko, a.en) }));
     const card = g && p && signalCard(h, g, { c: "nz", pick: "nz", first: p.first, ix: (k) => p.areas[k]?.ix, from: p.sources.map((x) => ({ url: x.url, label: T("MCERT(옛 HUD) 주택가격지수·매매 통계", "MCERT (formerly HUD) house price index and sales") })),
       groups: [["", [{ k: "nz", t: T("뉴질랜드 전국", "All of New Zealand") }, { k: "rg:auckland", t: T("오클랜드 전체", "All of Auckland") }]], [T("오클랜드 구역", "Auckland local boards"), list(s?.lb.areas)], [T("시·군", "Councils"), list(s?.ta.areas)]] });
     if (!card) return;
@@ -691,7 +692,7 @@ function calcSection(h: H, d: Housing): HTMLElement | null {
     ["hold", "보유 비용 (집값의 %/년)", "0.1", "레이트·보험·수리 (가정)"], ["sell", "팔 때 비용 (%)", "0.1", "중개 수수료 등 (가정)"],
     ["buyCost", "살 때 비용 ($)", "500", "변호사·점검 (가정)"]];
   const inputs = new Map<K, HTMLInputElement>();
-  const sel = h("select", { "aria-label": "지역" }, ...regions.map((r) => h("option", { value: r.name }, r.ko)));
+  const sel = h("select", { "aria-label": "지역" }, ...[...regions].sort((a, b) => regionPop(b.name) - regionPop(a.name)).map((r) => h("option", { value: r.name }, r.ko)));
   sel.value = region;
   const priceHint = h("small", {}, "");
   const out = h("div", {});

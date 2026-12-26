@@ -4,6 +4,7 @@ CSV = """DATAFLOW,CEN23_YEAR_001,CEN23_GEO_008,CEN23_ETH_003,CEN23_AGE_003,CEN23
 x,2023,001: Far North District,777777: Total,99: Total,99: Total,71430
 x,2023,076: Auckland,777777: Total,99: Total,99: Total,1656486
 x,2023,07615: Maungakiekie-Tāmaki Local Board Area,777777: Total,99: Total,99: Total,78102
+x,2023,022: Hawkes Bay,777777: Total,99: Total,99: Total,175074
 x,2023,01: Northland Region,777777: Total,99: Total,99: Total,194007
 x,2023,999: Area Outside Territorial Authority,777777: Total,99: Total,99: Total,-999
 """

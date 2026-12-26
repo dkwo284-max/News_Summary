@@ -1,6 +1,7 @@
-// 뉴질랜드 집값 지도(고점 대비·1년·3개월·언제 가격)와 가격대별 한 달 변화 — 뉴질랜드 탭 '집값·호주' 칩 (housing.ts 가 부름)
+// 뉴질랜드 집값 지도(언제 가격·고점 대비·1년·3개월)와 가격대별 한 달 변화 — 뉴질랜드 탭 '집값·호주' 칩 (housing.ts 가 부름)
 // 자료: nz-prices.json (scripts/nz_prices.py, 정부 주택가격지수) · 지도 모양: nz-shapes.json (Stats NZ)
 import { sign, type H } from "./regionmap";
+import { byPop } from "./nzpop";
 import { areaSelect, chipRow, f1, fold, GREY, heat, heatLegend, isEN, level, mFull, mOnly, paint, rankList, shapeMap, src, stepBar, store, T, trendLine, vsNow, mAdd, whenCard, whenCell, whenCls, whenLegend,
   whenPaint, whenText, type Cell, type Peak, type RankRow, type Shape, type When } from "./pricemap";
 
@@ -37,7 +38,7 @@ export function nzPriceView(h: H, d: NzPrices, shp: NzShapes | null, buyers: HTM
 }
 
 function mapCard(h: H, d: NzPrices, shp: NzShapes | null): HTMLElement {
-  const A = d.areas, CM: [Cmp, string][] = [["peak", T("고점 대비", "From peak")], ["yoy", T("1년", "1 year")], ["chg3", T("3개월", "3 months")], ["when", T("언제 가격", "How far back")]];
+  const A = d.areas, CM: [Cmp, string][] = [["when", T("언제 가격", "How far back")], ["peak", T("고점 대비", "From peak")], ["yoy", T("1년", "1 year")], ["chg3", T("3개월", "3 months")]];
   let area: "lb" | "ta" = store.get("nz-price:map") === "ta" ? "ta" : "lb", cmp = (CM.find((c) => c[0] === store.get("nz-price:view")) ?? CM[0])[0];
   const picks = { lb: store.get("nz-price:lb") ?? "lb:waitemata", ta: store.get("nz-price:ta") ?? "ta:wellingtoncity" }, open = new Set<string>();
   const list = () => shp?.[area].areas ?? [], cur = () => list().find((a) => a.k === picks[area]) ?? list()[0];
@@ -101,7 +102,7 @@ function mapCard(h: H, d: NzPrices, shp: NzShapes | null): HTMLElement {
 
   const root = h("section", { class: "costs hp-card", "aria-labelledby": "hp-nz-t" }), ctl = h("div", {}), body = h("div", {}), dt = h("div", { class: "hp-dt" });
   let map: { el: SVGElement; pick: (k: string) => void } | null = null;
-  const drawDetail = () => dt.replaceChildren(areaSelect(h, list().map((a) => ({ k: a.k, t: nm(a) })), cur()?.k ?? "", choose), ...detail());
+  const drawDetail = () => dt.replaceChildren(areaSelect(h, [...list()].sort(byPop).map((a) => ({ k: a.k, t: nm(a) })), cur()?.k ?? "", choose), ...detail());
   function choose(k: string): void {
     picks[area] = k; store.set(`nz-price:${area}`, k); map?.pick(k); drawDetail();
     root.querySelectorAll<HTMLElement>(".hp-rk .sh-row").forEach((e) => e.classList.toggle("pick", e.dataset.k === k));

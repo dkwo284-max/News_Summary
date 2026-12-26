@@ -48,8 +48,10 @@ def build(text: str) -> dict:
             continue
         if len(code) == 5 and code.startswith("076"):
             areas["lb:" + slug(name)] = v
-        elif len(code) == 3 and code.isdigit():
-            areas["ta:aucklandcity" if code == "076" else "ta:" + slug(name)] = v
+        elif code == "076":
+            areas["ta:aucklandcity"] = v
+        elif len(code) == 3 and code.isdigit() and re.search(r"(district|city|territory)$", slug(name)):   # 같은 코드표의 옛 보건구역은 빼기
+            areas["ta:" + slug(name)] = v
         elif len(code) == 2 and code.isdigit():
             regions[slug(name)] = v
     return {"year": 2023, "source": f"Stats NZ 2023 Census ({FLOW}), usually resident population", "areas": areas, "regions": regions}
