@@ -1,8 +1,8 @@
 {
  "note": "공식 글은 원문 제목·링크와 우리가 쓴 한 줄만 담아요. 소문은 확인되지 않은 이야기예요. 이민 자문이 아니에요.",
  "started": "2026-12-26T01:20:54Z",
- "checked": "2026-12-26T01:25:20Z",
- "changed": "2026-12-26T01:25:20Z",
+ "checked": "2026-12-26T01:31:09Z",
+ "changed": "2026-12-26T01:31:09Z",
  "every_min": 30,
  "sources": [
   {
@@ -189,7 +189,10 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-18T01:50:31Z",
-   "tm": true
+   "tm": true,
+   "hide": true,
+   "title_ko": "무면허 비자 대행의 위험성",
+   "ai": 1
   },
   {
    "id": "f2a126371e",
@@ -258,7 +261,12 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-11T02:17:51Z",
-   "tm": true
+   "tm": true,
+   "title_ko": "숙련 이민 심사 순서 변경",
+   "line_ko": "2026년 11월 30일부터 뉴질랜드 이민성은 숙련 이민 영주권 심사 순서를 변경했어요.",
+   "line_en": "From 30 November 2026, Immigration New Zealand changed the order in which it processes Skilled Migrant Category resident visa applications.",
+   "from": "2026-11-30",
+   "ai": 1
   },
   {
    "id": "218c4dcc70",
