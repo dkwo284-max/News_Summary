@@ -133,13 +133,16 @@ def fetch_areas(cfg: dict, only: list[str] | None = None, client: httpx.Client |
         except Exception as e:  # noqa: BLE001
             log.warning("QV failed: %s", e)
         for name, district in suburbs.items():
-            try:
-                rent = fetch_rent(client, name)
-            except Exception as e:  # noqa: BLE001
-                log.warning("market rent %s failed: %s", name, e)
-                rent = None
+            rent = None
+            for query in [name, *acfg.get("rent_names", {}).get(name, [])]:  # 사이트가 쓰는 이름이 다를 수 있는 곳
+                try:
+                    rent = fetch_rent(client, query)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("market rent %s failed: %s", query, e)
+                time.sleep(float(acfg.get("delay_seconds", 0.5)))
+                if rent:
+                    break
             out["suburbs"][name] = {"district": QV_DISTRICTS.get(district, ""), "rent": rent}
-            time.sleep(float(acfg.get("delay_seconds", 0.5)))
     finally:
         if own:
             client.close()

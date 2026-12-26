@@ -3,7 +3,7 @@ from datetime import date
 
 import httpx
 
-from areas import fetch_rent, parse_market_rent, parse_qv, update_areas
+from areas import fetch_areas, fetch_rent, parse_market_rent, parse_qv, update_areas
 
 PAGE = """<html><body><div>Milford (Auckland)</div><div>01 Nov 2024 - 30 Apr 2025</div>
 <div>Bonds 1257 Lower ($) 600 Median ($) 680 Upper ($) 800</div>
@@ -35,6 +35,19 @@ def test_fetch_rent_follows_suggestion():
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
         r = fetch_rent(c, "Mt Eden")
     assert r["name"] == "Mount Eden" and r["house"]["3"]["median"] == 750 and r["all"]["median"] == 680
+
+
+def test_fetch_areas_tries_other_names_when_site_has_none():
+    """렌트 사이트에 없는 이름(Wynyard Quarter)은 설정한 다른 이름으로 받고, 그 이름을 남긴다."""
+    def handler(req):
+        loc = req.url.params.get("location", "")
+        return httpx.Response(200, text=PAGE.replace("Milford", "Auckland Central") if loc == "Auckland - Auckland Central" else "<p>no results</p>")
+    conf = {"areas": {"delay_seconds": 0, "suburbs": {"Wynyard Quarter": "auckland_city"},
+                      "rent_names": {"Wynyard Quarter": ["Wynyard-Viaduct", "Auckland Central"]}}, "fetch": {"user_agent": "test"}}
+    with httpx.Client(transport=httpx.MockTransport(handler)) as c:
+        out = fetch_areas(conf, client=c)
+    assert out["suburbs"]["Wynyard Quarter"]["rent"]["name"] == "Auckland Central"
+    assert out["suburbs"]["Wynyard Quarter"]["rent"]["house"]["3"]["median"] == 750
 
 
 def test_parse_qv():

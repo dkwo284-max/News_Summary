@@ -657,6 +657,9 @@ costs:
 areas:
   refresh_days: 7
   delay_seconds: 0.5
+  # 렌트 사이트(Tenancy Services)에 그 이름이 없으면 차례로 대신 찾는 지역 이름. 대신 쓴 이름은 앱에 함께 보입니다.
+  rent_names:
+    Wynyard Quarter: [Wynyard-Viaduct, Auckland Harbourside, Auckland Central]
   suburbs:
     Milford: north_shore
     Takapuna: north_shore

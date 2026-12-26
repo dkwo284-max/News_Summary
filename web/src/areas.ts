@@ -15,6 +15,8 @@ export interface Watch {
 }
 
 interface RentRow { bonds: number; lower: number; median: number; upper: number }
+// 렌트 자료의 지역 이름이 동네 이름과 다를 때만 그 이름 (예: Wynyard Quarter 는 더 넓은 지역 자료)
+const otherName = (name: string, r: SuburbData["rent"] | undefined) => (r?.name && r.name !== name ? r.name : "");
 interface SuburbData {
   district: string;
   rent: ({ name: string; period?: string; all?: RentRow } & Partial<Record<"house" | "apartment" | "flat", Record<string, RentRow>>>) | null;
@@ -184,7 +186,8 @@ export function neighbourhoodView(h: H, w: Watch, areas: AreasData | null, hits:
     const head = h("tr", {}, h("th", { scope: "col" }, "아파트"), ...BEDS.map((b) => h("th", { scope: "col" }, `${b}룸`)));
     const rows = w.suburbs.map((name) => {
       const s = areas?.suburbs[name];
-      return h("tr", {}, h("th", { scope: "row" }, name), ...BEDS.map((b) => aptCell(h, s, b, avg)));
+      const other = otherName(name, s?.rent);
+      return h("tr", {}, h("th", { scope: "row" }, name, other ? h("small", { class: "muted" }, ` (${other})`) : null), ...BEDS.map((b) => aptCell(h, s, b, avg)));
     });
     rows.push(h("tr", { class: "avg-row" }, h("th", { scope: "row" }, "오클랜드 평균"),
       ...BEDS.map((b) => h("td", {}, avg[b] ? money(avg[b]) : "—"))));
@@ -217,6 +220,8 @@ export function neighbourhoodView(h: H, w: Watch, areas: AreasData | null, hits:
     } else if (areas) {
       card.append(h("p", { class: "muted" }, "아파트 2룸 이상 렌트 자료가 없어요 (계약 건수가 적거나 다음 주 갱신 대기)."));
     }
+    const other = otherName(name, r);
+    if (other && beds.length) card.append(h("p", { class: "muted", style: "font-size:.75rem" }, h("span", {}, "렌트 자료 지역"), `: ${other}`));
     const gps = nearest(gp, name);
     if (gps.length) {
       const more = h("button", { type: "button", class: "link-btn" }, "한인 GP 지도 →");

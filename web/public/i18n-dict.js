@@ -1964,6 +1964,7 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 ,
 /* 부동산 시장판 (housing.ts) */
 "주거·생활비": "Housing & costs",
+"렌트 자료 지역": "Rent data area",
 "부동산 자료를 불러오는 중…": "Loading housing data…",
 "아직 부동산 자료가 없어요. 매달 6일·20일에 갱신됩니다.": "No housing data yet. Updated on the 6th and 20th of each month.",
 "🏠 부동산 시장 한눈에": "🏠 Housing market at a glance",
