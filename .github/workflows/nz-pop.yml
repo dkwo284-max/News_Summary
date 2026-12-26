@@ -1,0 +1,30 @@
+name: NZ population (list order)
+
+# 수동 실행: 집값 화면의 뉴질랜드 지역 목록을 인구순으로 놓을 때 쓰는 Stats NZ 2023 인구총조사 인구를 web/src/nz-pop.json 에 저장합니다.
+# 인구총조사는 5년마다라 다시 돌릴 일은 거의 없습니다. STATSNZ_API_KEY Secret 이 필요합니다.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q httpx
+      - run: python scripts/nz_pop.py
+        env:
+          STATSNZ_API_KEY: ${{ secrets.STATSNZ_API_KEY }}
+      - name: Commit
+        run: |
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/src/nz-pop.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "data: NZ population by council and local board (2023 Census)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done
