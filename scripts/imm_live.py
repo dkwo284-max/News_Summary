@@ -81,6 +81,20 @@ def date_in(iso: str, src: str) -> bool:
     return bool(re.search(rf"(?i)\b{d.day}(?:st|nd|rd|th)?\s+{MON[d.month - 1]}[a-z]*(?:,?\s+{d.year}\b|\b(?!\s*,?\s*20\d\d))", src or ""))
 
 
+EFFECT_RE = re.compile(r"(?i)\b(?:takes?|taking|took)\s+effect\b|\b(?:comes?|coming|came)\s+into\s+(?:effect|force)\b|\bin(?:to)?\s+force\b|\beffective\b")
+
+
+def effect_dates(text: str) -> list[str]:
+    """'… take effect 30 November 2026 and 30 May 2027.' 같은 문장에 적힌 시행일 전부 (개정문은 내용마다 시행일이 다를 수 있음)"""
+    out = set()
+    for sent in re.split(r"(?<=[.;:])\s+(?=[A-Z•(])", re.sub(r"\s+", " ", text or "")):
+        if EFFECT_RE.search(sent):
+            for d, m, y in DATE_RE.findall(sent):
+                if iso_d := find_date(f"{d} {m} {y}"):
+                    out.add(iso_d)
+    return sorted(out)
+
+
 def title_key(s: str) -> str:
     return re.sub(r"[^a-z0-9가-힣]+", " ", (s or "").lower()).strip()
 
@@ -300,7 +314,7 @@ AI_SYSTEM = ("뉴질랜드 이민·비자 소식을 짧게 정리합니다. 입�
              "title_en: 같은 뜻의 짧은 영어 제목(원문 제목이 뜻이 통하면 그대로).\n"
              "line_ko: 누구에게 무엇이 언제부터 달라지는지 한 문장(75자 이내, '~해요' 말투). 본문에 실제로 있는 내용만 쓰고, 숫자·날짜는 원문 그대로. 본문이 제목뿐이라 알 수 없으면 빈 문자열.\n"
              "line_en: 같은 내용의 쉬운 영어 한 문장(25단어 이내). line_ko 가 비면 빈 문자열.\n"
-             "from: 규정·요금·절차가 실제로 시행되는 날이 본문에 분명히 적혀 있으면 YYYY-MM-DD(여러 개면 가장 이른 것), 없으면 빈 문자열. 모집·접수·행사 날짜는 시행일이 아닙니다.\n"
+             "from: 제목에 쓴 그 변경이 실제로 시행되는 날이 본문에 분명히 적혀 있으면 YYYY-MM-DD, 없거나 어느 날인지 헷갈리면 빈 문자열. 모집·접수·행사 날짜는 시행일이 아닙니다. 시행일이 여러 개인 글은 line_ko 에서 무엇이 언제부터인지 섞지 않습니다.\n"
              "same: '이미 올라간 글'이나 이번 글 중 같은 규정 변경·같은 발표를 다룬 글의 id. 주제만 비슷한 것은 넣지 않습니다. 없으면 빈 목록.\n"
              "제도 이름은 우리말로: Skilled Migrant Category=숙련 이민(SMC), Permanent Resident Visa=영구영주권(PRV), Accredited Employer Work Visa=취업비자(AEWV), Post Study Work Visa=졸업 후 취업비자, "
              "Active Investor Plus=투자 이민, Parent Resident=부모 초청 영주권, Green List=그린리스트. Visa Application Centre 는 '비자센터', Immigration New Zealand 는 '이민성'이라고 씁니다. 추측·조언은 쓰지 않습니다.")
@@ -375,7 +389,7 @@ def ai_fill(items: dict[str, dict], todo: list[dict], texts: dict[str, str], llm
             i["line_en"] = line_en if line_en and nums_ok(line_en, src) else ""
         elif line:
             log.info("imm live: line dropped (number not in the source): %s", i["id"])
-        if date_in(x.get("from"), src):
+        if not i.get("from") and date_in(x.get("from"), src):
             i["from"] = x["from"]
         for s in x.get("same") or []:
             attach(items, i["id"], str(s).replace("id=", "").strip())
@@ -591,6 +605,11 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
     if llm_factory:
         for i in todo:
             full_text(ctx, i, texts)
+    for i in todo:             # 개정문의 시행일은 AI 가 아니라 원문 문장에서 직접 (여러 개면 모두)
+        if i.get("no") and not i.get("from") and (ds := effect_dates(texts.get(i["id"], ""))):
+            i["from"] = ds[0]
+            if len(ds) > 1:
+                i["dates"] = ds[:3]
     r_cfg = cfg.get("rumour") or {}
     posts, r_status = rumour_posts(ctx, r_cfg, env)
     llm = None

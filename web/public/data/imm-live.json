@@ -143,22 +143,6 @@
  ],
  "items": [
   {
-   "id": "156e3ef8ab",
-   "kind": "plan",
-   "src": "bills",
-   "name": "국회 법안",
-   "name_en": "Bills (Parliament)",
-   "title_en": "Immigration Act 1964",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYi1OUERBVmlRUkVMaW5UZm9kTTFFWDBOVmp6bDV6eUhFM3B5MXA2WjRSamlzMW8weThlbU1XRXkyUWJBZ2Q0bFpfSmRPYUlNd1pjQklMblo1S3JZQ2VKaGJYRUR0WC0xbDFaZUhEMk52TGZBa090QXRNM0stUEtoVjk1TW42LTJX?oc=5",
-   "date": "2026-12-23",
-   "seen": "2026-12-26T01:20:54Z",
-   "base": true,
-   "when": "2026-12-23T01:56:09Z",
-   "tm": true,
-   "title_ko": "1964년 이민법안",
-   "ai": 1
-  },
-  {
    "id": "0ca40e36f3",
    "kind": "expert",
    "src": "koreapost",
@@ -326,9 +310,13 @@
    "base": true,
    "when": "2026-11-27T00:00:00Z",
    "tm": false,
-   "title_ko": "영구영주권 투자·사업 경로 잠정 중단",
+   "title_ko": "영구영주권(PRV) 투자·사업 경로 중단",
    "from": "2026-11-30",
-   "ai": 1
+   "ai": 1,
+   "dates": [
+    "2026-11-30",
+    "2027-05-30"
+   ]
   },
   {
    "id": "c2026-40",

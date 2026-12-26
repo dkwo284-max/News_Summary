@@ -336,3 +336,13 @@ def test_fresh_start_ignores_old_intervals(tmp_path):
     site = Site(**{"https://www.immigration.govt.nz/": HOME.format(extra=""), "https://www.eiglaw.com/feed/": EIG})
     _run(cfg, tmp_path, site, runs={"last": {"eiglaw": NOW.isoformat()}, "tries": {"gone": 6}})
     assert {s["key"]: s["ok"] for s in _live(tmp_path)["sources"]} == {"inz": True, "eiglaw": True}
+
+
+def test_effect_dates_come_from_the_circular_not_the_ai(tmp_path):
+    text = ("Immigration instructions have been amended to suspend the investment and business establishment\nPermanent Resident Visa pathways. This suspension takes effect 30 May 2027.\n"
+            "Variation of Travel Conditions have also been updated (see 1 March 2020 changes).\nChanges to immigration instructions take effect 30 November 2026 and 30 May 2027.")
+    assert L.effect_dates(text) == ["2026-11-30", "2027-05-30"]
+    assert L.effect_dates("Published 18 December 2026. Applications open from 11 January 2027.") == []
+    it = {"id": "c1", "kind": "official", "name": "개정문", "no": "2026-41", "title_en": "Amendment Circular No. 2026-41", "when": "2026-11-27T00:00:00Z", "from": "2026-11-30", "dates": ["2026-11-30", "2027-05-30"]}
+    L.ai_fill({"c1": it}, [it], {"c1": text}, FakeLLM(lambda kw: {"items": [{"id": "c1", "about": True, "title_ko": "투자·사업 경로 중단", "title_en": "Two PRV options end", "line_ko": "", "line_en": "", "from": "2027-05-30", "same": []}]}))
+    assert it["dates"] == ["2026-11-30", "2027-05-30"] and it["title_ko"] == "투자·사업 경로 중단"

@@ -791,6 +791,7 @@ function renderMain(): void {
 // ── 이민 탭 여섯 칸 (모두 공식 자료·기사에서 규칙으로 만든 카드, AI 없음) ──
 const loadRules = () => lazy(async () => [ruleTimeline(h, (await getJSON<{ items: RuleDate[] }>("./data/rule-dates.json")).items)]);
 const decisions = (): HTMLElement | null => decisionCard(h, brief?.extras?.processing_times?.items ?? []);
+const IV_H = "daily-brief:iv-h";   // 이민 속보 카드의 지난번 '화면 폭:높이'
 function immBlocks(sel: ImmKey): void {
   const cur = brief!, before = (r: Brief[]) => r.filter((b) => b.date !== cur.date);
   const box = h("div", { class: sel === "news" ? "imm" : "imm stack" });
@@ -799,7 +800,17 @@ function immBlocks(sel: ImmKey): void {
   if (sel === "news") {
     // 기사 목록이 먼저, 그 아래에 앞으로 시행되는 규정과 결정 예상일. 기사로 이어지는 알림은 그 카드에 '🚨 알림'으로 붙어 있어 여기서는 뺀다
     const urls = new Set((cur.sections.nz_immigration?.items ?? []).flatMap((it) => it.sources.map((x) => x.url)));
-    add(alertBanner((cur.meta?.alerts ?? []).filter((x) => !urls.has(x.url))), overview(["nz_immigration"]), followSection(), sectionBlock("nz_immigration", false),
+    // 맨 위는 이민 속보(낮 시간 30분마다 확인한 새 글). 지난번 카드 높이만큼 자리를 미리 잡아 아래 기사가 밀리지 않게 한다
+    const live = lazy(async () => {
+      try {
+        const [d, m] = await Promise.all([getJSON<import("./immlive").ImmLive>("./data/imm-live.json"), import("./immlive")]), card = m.immLiveCard(h, d);
+        requestAnimationFrame(() => { if (!card.isConnected) return; live.classList.remove("iv-slot"); live.style.minHeight = ""; try { localStorage.setItem(IV_H, `${innerWidth}:${card.offsetHeight}`); } catch { /* 저장이 막힌 브라우저 */ } });
+        return [card];
+      } catch (e) { live.classList.remove("iv-slot"); live.style.minHeight = ""; throw e; }
+    });
+    live.classList.add("iv-slot");
+    try { const [w, px] = (localStorage.getItem(IV_H) || "").split(":").map(Number); if (w === innerWidth && px > 300) live.style.minHeight = `${Math.min(px, 1600)}px`; } catch { /* 저장이 막힌 브라우저 */ }
+    add(live, alertBanner((cur.meta?.alerts ?? []).filter((x) => !urls.has(x.url))), overview(["nz_immigration"]), followSection(), sectionBlock("nz_immigration", false),
       h("div", { class: "cols" }, loadRules(), decisions()));
   } else if (sel === "mine") {
     // 비자 만료·신청 시점 + 이민 단계 트래커 (최근 2주 브리핑을 받으면 관련 소식까지 채운다)
