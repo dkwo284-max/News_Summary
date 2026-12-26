@@ -237,7 +237,7 @@ def parse_forecast_feed(xml: str, want: str) -> list[dict]:
 # ── 신호등 ────────────────────────────────────────────────
 
 def _state(v: float | None, good_if: str, lo: float, hi: float) -> str | None:
-    """good_if='low': v<=lo 유리, v>hi 불리 / 'high': 반대."""
+    """good_if='low': v<=lo 부담 덜함(good), v>hi 부담 큼(bad) / 'high': 반대."""
     if v is None:
         return None
     if good_if == "low":
@@ -250,7 +250,8 @@ def gross_yield(rent_week: float | None, price: float | None) -> float | None:
 
 
 def signals(d: dict) -> list[dict]:
-    """사는 사람(매수 대기자) 기준 신호. 렌트만 세입자 기준. 기준값은 'rule' 에 그대로 적는다."""
+    """지금 집을 사는 사람의 돈 부담(good 덜함 · bad 큼). 렌트만 세입자 기준. 기준값은 'rule' 에 그대로 적는다.
+    오를지 내릴지를 말하는 신호가 아님 — 값이 내리는 중이면 사는 부담은 덜하지만 더 내릴 수도 있다. 흐름은 housing_signal.py."""
     out = []
     qv = (d.get("nz") or {}).get("qv") or {}
     akl = qv.get("auckland") or {}
@@ -266,29 +267,29 @@ def signals(d: dict) -> list[dict]:
 
     v = qv.get("chg3m")
     add("nz_price", "전국 집값 흐름 (QV 3개월)", v, _state(v, "low", -0.5, 0.5),
-        "내리는 중이에요" if v is not None and v <= -0.5 else "오르는 중이에요" if v is not None and v > 0.5 else "거의 제자리예요",
-        "−0.5% 이하 유리 · +0.5% 초과 불리")
+        "내리는 중이에요. 더 내릴 수도 있어요" if v is not None and v <= -0.5 else "오르는 중이에요" if v is not None and v > 0.5 else "거의 제자리예요",
+        "−0.5% 이하 부담 덜함 · +0.5% 초과 부담 큼")
     v = akl.get("chg_q")
     add("akl_price", "오클랜드 집값 흐름 (QV 3개월)", v, _state(v, "low", -0.5, 0.5),
-        "내리는 중이에요" if v is not None and v <= -0.5 else "오르는 중이에요" if v is not None and v > 0.5 else "거의 제자리예요",
-        "−0.5% 이하 유리 · +0.5% 초과 불리")
+        "내리는 중이에요. 더 내릴 수도 있어요" if v is not None and v <= -0.5 else "오르는 중이에요" if v is not None and v > 0.5 else "거의 제자리예요",
+        "−0.5% 이하 부담 덜함 · +0.5% 초과 부담 큼")
     if ocr.get("value") is not None and ocr.get("previous") is not None and ocr.get("changed"):
         hike = ocr["value"] > ocr["previous"]
         add("ocr", "기준금리 방향", ocr["value"], "bad" if hike else "good",
-            f"최근 {'인상' if hike else '인하'} — 대출 이자가 {'오르는' if hike else '내리는'} 쪽이에요", "최근 변경이 인상이면 불리 · 인하면 유리")
+            f"최근 {'인상' if hike else '인하'} — 대출 이자가 {'오르는' if hike else '내리는'} 쪽이에요", "최근 변경이 인상이면 부담 큼 · 인하면 부담 덜함")
     y = gross_yield(rent and rent.get("median"), akl.get("avg"))
     m1 = (mort.get("median") or {}).get("y1")
     if y and m1:
         gap = round(m1 - y, 2)
         add("rent_vs_buy", "렌트 수익률 vs 1년 고정금리 (오클랜드)", gap, _state(gap, "low", 1.0, 2.0),
             f"렌트 수익률 {y}% · 1년 금리 {m1}% — {'빌리는 쪽이 이자보다 훨씬 싸요' if gap > 2 else '차이가 크지 않아요' if gap > 1 else '사는 쪽이 이자 부담 면에서 해볼 만해요'}",
-            "금리−수익률 1%p 이하 유리 · 2%p 초과 불리")
+            "금리−수익률 1%p 이하 부담 덜함 · 2%p 초과 부담 큼")
     if val.get("v"):
         add("value", "소득 대비 집값 (OECD, 장기 평균 100)", val["v"], _state(val["v"], "low", 100, 120),
-            "역사적으로 비싼 편이에요" if val["v"] > 120 else "평균보다 조금 높아요" if val["v"] > 100 else "평균 이하예요", "100 이하 유리 · 120 초과 불리")
+            "역사적으로 비싼 편이에요" if val["v"] > 120 else "평균보다 조금 높아요" if val["v"] > 100 else "평균 이하예요", "100 이하 부담 덜함 · 120 초과 부담 큼")
     if rent and rent.get("yoy") is not None:
         add("rent", "오클랜드 렌트 (세입자 기준, 1년)", rent["yoy"], _state(rent["yoy"], "low", 0, 3),
-            "렌트가 안 오르고 있어요" if rent["yoy"] <= 0 else "렌트가 빠르게 올라요" if rent["yoy"] > 3 else "렌트가 조금 올라요", "0% 이하 유리 · +3% 초과 불리")
+            "렌트가 안 오르고 있어요" if rent["yoy"] <= 0 else "렌트가 빠르게 올라요" if rent["yoy"] > 3 else "렌트가 조금 올라요", "0% 이하 부담 덜함 · +3% 초과 부담 큼")
     return out
 
 

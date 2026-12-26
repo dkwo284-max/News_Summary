@@ -92,6 +92,8 @@ export interface LineOpt {
   label: string; tip: (m: string, v: number) => string;
   /** 고점(빨강)·바닥(회색) 점을 찍을 자리, 지금 값과 같았던 달(점선이 여기서 지금까지) */
   peak?: number; low?: number; same?: number; hh?: number;
+  /** 배경 띠: [첫 달 자리, 끝 달 자리, 클래스, 위에 적을 표시] */
+  bands?: [number, number, string, string][];
 }
 export function trendLine(h: H, ms: string[], v: (number | null)[], o: LineOpt): HTMLElement | null {
   const P = v.map((x, i) => [i, x] as const).filter((p): p is readonly [number, number] => p[1] != null);
@@ -100,11 +102,16 @@ export function trendLine(h: H, ms: string[], v: (number | null)[], o: LineOpt):
   const lo = Math.min(...P.map((p) => p[1])), hi = Math.max(...P.map((p) => p[1]));
   const X = (i: number) => L + (i * (W - L - R)) / n, Y = (x: number) => T0 + ((hi - x) * (Hh - T0 - B)) / (hi - lo || 1);
   const s = svgEl("svg", { class: "hp-ln", viewBox: `0 0 ${W} ${Hh}`, role: "img", "aria-label": o.label });
+  for (const [a, b, c, t] of o.bands ?? []) {
+    const x = X(Math.max(0, a - 0.5)), w = X(Math.min(n, b + 0.5)) - x;
+    s.append(svgEl("rect", { x, y: 14, width: w, height: Hh - 29, class: `hp-bd ${c}` }));
+    if (w >= 11) s.append(svgEl("text", { x: x + w / 2, y: 10, class: `hp-bt ${c}`, "text-anchor": "middle" }, t));
+  }
   // 세로 눈금: 긴 흐름은 해마다, 짧은 흐름은 석 달마다
-  const yearly = n > 30;
+  const yearly = n > 30, every = n > 100 ? 2 : 1;   // 9년이 넘으면 해 이름은 한 해 걸러 하나
   ms.forEach((m, i) => {
     if (yearly ? !m.endsWith("01") : (n - i) % 3) return;
-    s.append(svgEl("line", { x1: X(i), x2: X(i), y1: 14, y2: Hh - 15, class: "hp-g" }), svgEl("text", { x: X(i) + (yearly ? 2 : 0), y: Hh - 4, class: "hp-x", "text-anchor": yearly || i < 2 ? "start" : "middle" }, yearly ? m.slice(0, 4) : mShort(m)));
+    s.append(svgEl("line", { x1: X(i), x2: X(i), y1: 14, y2: Hh - 15, class: "hp-g" }), svgEl("text", { x: X(i) + (yearly ? 2 : 0), y: Hh - 4, class: "hp-x", "text-anchor": yearly || i < 2 ? "start" : "middle" }, yearly ? (+m.slice(0, 4) % every ? "" : m.slice(0, 4)) : mShort(m)));
   });
   const [li, lv] = P[P.length - 1];
   if (o.same != null) s.append(svgEl("line", { x1: X(o.same), x2: X(li), y1: Y(lv), y2: Y(lv), class: "hp-same" }));

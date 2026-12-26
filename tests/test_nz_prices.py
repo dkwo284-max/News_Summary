@@ -5,6 +5,7 @@ from datetime import datetime
 import httpx
 import pytest
 
+import housing_signal
 import nz_prices as N
 
 QS = ("all_quartiles", "quartile_1", "quartile_2", "quartile_3", "quartile_4")       # 아래 머리글은 2026년 9월판 엑셀 그대로
@@ -137,6 +138,7 @@ def run(tmp_path, monkeypatch):
 
     def go(site, sheets=None):
         monkeypatch.setattr(N, "OUT", out)
+        monkeypatch.setattr(housing_signal, "HIST", tmp_path / "hist.json")
         monkeypatch.setattr(N.sys, "argv", ["nz_prices.py"])
         monkeypatch.setattr(httpx, "Client", site)
         monkeypatch.setattr(N, "workbook", lambda data: sheets)

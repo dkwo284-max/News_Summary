@@ -22,6 +22,7 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from urllib.parse import unquote, urljoin
 
+from housing_signal import save_history
 from price_when import when
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -230,15 +231,13 @@ def main() -> int:
         for name, rows in workbook(x.content):
             print(" ", name, [[c for c in r if c is not None] for _, r in zip(range(3), rows)], file=sys.stderr)
         return 1
-    if "--history" in sys.argv:   # 신호 시험용: 1980년부터의 지수·거래 건수·기준금리 (화면에는 쓰지 않음)
-        from housing_signal import save_history
-        save_history(raw, file)
     d = build(raw, file, datetime.now(timezone.utc).date().isoformat())
     errs = validate(d)
     if errs or (old and d["period"] < old["period"]):
         print("invalid:", "; ".join(errs) or f"지난 자료({old['period']})보다 옛 자료({d['period']})", file=sys.stderr)
         return 1
     OUT.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    save_history(raw, file)   # '집값 흐름 신호'가 쓰는 1980년부터의 지수·거래 건수
     a = d["areas"]
     print(f"nz-prices.json: {OUT.stat().st_size // 1024}KB · {file} · {d['period']}까지 · 전국 고점 대비 {a['nz']['peak']['v']}% ({a['nz']['peak']['m']}) · "
           f"오클랜드 {a['rg:auckland']['peak']['v']}% · 시군 {sum(1 for k, v in a.items() if k[:2] == 'ta' and v)} · 로컬보드 {sum(1 for k, v in a.items() if k[:2] == 'lb' and v)}")

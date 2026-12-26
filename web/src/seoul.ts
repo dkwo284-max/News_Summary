@@ -5,6 +5,7 @@ import { areaSelect, chipRow, f1, fold, GREY, heat, heatLegend, isEN, level, mFu
   whenCls, whenLegend, whenPaint, type Cell, type Peak, type RankRow, type Shape, type When } from "./pricemap";
 import { weeklyLine, type QVal, type Week } from "./krweekly";
 import { krBuyers, loadBuyers, type Buyers, type KrDeals } from "./buyers";
+import { loadSignal, signalCard } from "./hsignal";
 
 type Kind = "trade" | "jeonse" | "wolse";
 type Cmp = "peak" | "yoy" | "chg3" | "w4" | "when";
@@ -47,7 +48,14 @@ const cls = (v: Val): "up" | "dn" | "flat" | "na" => (v.dir == null ? "na" : v.d
 const num = (h: H, v: Val, txt = sign(v.v)) => h("span", { class: `hz-chg ${cls(v) === "na" ? "flat" : cls(v)}` }, txt);
 
 export function seoulView(h: H, d: Seoul, shp: KrShapes | null, pub: Buyers | null): HTMLElement {
-  return h("div", { class: "hp" }, mapCard(h, d, shp), pub ? krBuyers(h, pub, d.buyers, shp, { name: mapName, size: zoom }) : null, d.bands ? bandCard(h, d.bands, d.provisional) : null);
+  const sigSlot = h("div", {}), P = d.price;
+  void loadSignal().then((g) => {
+    const xs = (gs?: Gu[]) => (gs ?? []).map((x) => { const a = shp?.areas.find((y) => y.k === x.code); return { k: x.code, t: T(x.ko, a?.en ?? x.ko) }; }).sort((a, b) => a.t.localeCompare(b.t, isEN() ? "en" : "ko"));
+    const card = g && P && signalCard(h, g, { c: "kr", pick: store.get("kr-price:area") ?? "11680", first: P.first, ix: (k) => P.areas[k]?.ix, groups: [[T("서울", "Seoul"), xs(d.gu)], [T("경기", "Gyeonggi"), xs(d.gg)]],
+      from: d.sources.slice(0, 1).map((x) => ({ url: x.url, label: T("국토교통부 아파트 매매 실거래가", "MOLIT apartment sale records") })) });
+    if (card) sigSlot.replaceWith(card);
+  });
+  return h("div", { class: "hp" }, mapCard(h, d, shp), pub ? krBuyers(h, pub, d.buyers, shp, { name: mapName, size: zoom }) : null, d.bands ? bandCard(h, d.bands, d.provisional) : null, sigSlot);
 }
 /** 지도 글씨 크기와 이름. 영어 이름은 길어서 칸보다 넓으면 숫자만 적음 */
 const zoom = (a: Shape) => (a.r > 17 ? 10.5 : a.r > 13 ? 9.6 : a.r > 10 ? 8.6 : 7.6) * (isEN() ? 0.82 : 1);

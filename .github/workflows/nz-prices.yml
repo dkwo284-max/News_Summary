@@ -2,6 +2,7 @@ name: NZ house prices by area and new mortgages (MCERT / HUD, RBNZ)
 
 # 뉴질랜드 탭 '집값·호주' 칩용: 정부 주택가격지수 공개 엑셀(한 달에 한 번 새 파일)로 시군·오클랜드 로컬보드 지도와 가격대별 표를 만들어
 # web/public/data/nz-prices.json 저장 후 Pages 배포. AI 를 쓰지 않고 키도 필요 없음. 중앙은행 새 모기지 통계(nz-lending.json)도 같이 확인.
+# 이어서 '집값 흐름 신호'(뉴질랜드·한국, housing-signal.json)를 다시 계산하고, 달마다 나온 신호를 적어 두었다가 1년 뒤 채점(data/housing-signal-log.json).
 # 새 파일이 나왔는지만 1주에 한 번 보고, 새 파일이 있을 때만 엑셀을 받음. 사이트가 자동 접속을 막으면 지난 파일을 그대로 두고(화면에 자료 달이 나옴) 끝냄.
 on:
   schedule:
@@ -11,14 +12,12 @@ on:
       force:
         description: "같은 파일이라도 다시 받기(true)"
         default: ""
-      history:
-        description: "신호 시험용 1980년부터 자료(data/nz-hpi-history.json)도 저장(true, 금리만 다시 받으려면 rates)"
-        default: ""
   push:
     branches: [main]
     paths:
       - "scripts/nz_prices.py"
       - "scripts/nz_lending.py"
+      - "scripts/housing_signal.py"
       - ".github/workflows/nz-prices.yml"
 
 permissions:
@@ -38,12 +37,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements-housing.txt
-      - run: python -m pytest -q tests/test_nz_prices.py tests/test_nz_lending.py
-      - run: python scripts/nz_prices.py ${{ github.event.inputs.force == 'true' && '--force' || '' }} ${{ github.event.inputs.history == 'true' && '--history' || '' }}
-      - if: github.event.inputs.history == 'rates'
-        run: python scripts/housing_signal.py --rates
+      - run: python -m pytest -q tests/test_nz_prices.py tests/test_nz_lending.py tests/test_housing_signal.py
+      - run: python scripts/nz_prices.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
       # 새 모기지 통계(중앙은행 C31): 중앙은행이 정한 자동 접속 조건대로 두 번만 부름. 막히면 지난 파일 유지
       - run: python scripts/nz_lending.py
+        continue-on-error: true
+      # 집값 흐름 신호: 금리(OECD)를 못 받으면 지난 금리로, 한 나라가 안 되면 그 나라만 지난 값 유지
+      - run: python scripts/housing_signal.py
         continue-on-error: true
       - name: Commit
         env:
@@ -51,7 +51,7 @@ jobs:
         run: |
           git config user.name "daily-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in web/public/data/nz-prices.json web/public/data/nz-lending.json data/nz-hpi-history.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in web/public/data/nz-prices.json web/public/data/nz-lending.json web/public/data/housing-signal.json data/nz-hpi-history.json data/rates-3m.json data/housing-signal-log.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "data: nz house prices and lending"
           ok=0

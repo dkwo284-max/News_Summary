@@ -3,6 +3,7 @@ import { sparkline } from "./home";
 import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
 import { loadBuyers, loadLending, nzBuyers } from "./buyers";
+import { loadSignal, signalCard, signalLine } from "./hsignal";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
@@ -197,17 +198,21 @@ export function housingSummary(h: H, d: Housing, onMore: () => void): HTMLElemen
     rentA ? tile(h, `오클랜드 주간 렌트 (${+rentA.month.slice(5)}월 신규)`, `$${rentA.median}`, ["1년 전보다 ", chg(h, rentA.yoy)]) : null,
     d.sync.latest ? tile(h, "호주와 동조 (최근 5년)", d.sync.label, ["지금은 뉴질랜드 ", chg(h, d.sync.latest.nz), " · 호주 ", chg(h, d.sync.latest.au)], `1년 변화율 기준, ${qLabel(d.sync.latest.q)}`) : null,
   ].filter(Boolean) as HTMLElement[];
-  const more = h("button", { type: "button", class: "hz-more" }, "집값·전망·신호등·계산기 전체 보기 →");
+  const more = h("button", { type: "button", class: "hz-more" }, "집값·흐름 신호·전망·계산기 전체 보기 →");
   more.addEventListener("click", onMore);
   const whenSlot = h("div", {});
   void loadNzPrices().then((p) => { const l = p && nzWhenLine(h, p); if (l) whenSlot.replaceWith(l); });
+  const flowSlot = h("div", {});
+  void loadSignal().then((g) => { const l = g && signalLine(h, g, "nz", FLOW()); if (l) flowSlot.replaceWith(l); });
   return h("section", { class: "costs hz-sum", "aria-labelledby": "hz-sum-t" },
     h("div", { class: "board-head" }, h("h2", { id: "hz-sum-t" }, "🏠 부동산 시장 한눈에"), h("span", { class: "board-meta" }, qv?.month ? `QV ${qv.month}` : "")),
     h("div", { class: "hz-tiles" }, ...tiles),
-    whenSlot,
-    d.signals?.length ? h("p", { class: "hz-p" }, "🚦 사는 사람 기준 신호: ", sigCount(d.signals)) : null,
+    whenSlot, flowSlot,
+    d.signals?.length ? h("p", { class: "hz-p" }, "🚦 지금 사는 부담: ", sigCount(d.signals)) : null,
     commentaryBox(h, d), more);
 }
+
+const FLOW = () => [{ k: "nz", t: T("전국", "New Zealand") }, { k: "rg:auckland", t: T("오클랜드", "Auckland") }];
 
 /** 뉴질랜드 탭 '집값·호주' 칩 전체 화면 */
 export function housingView(h: H, d: Housing): HTMLElement {
@@ -227,16 +232,29 @@ export function housingView(h: H, d: Housing): HTMLElement {
     ocr ? tile(h, "기준금리 OCR", `${ocr.value.toFixed(2)}%`, ocr.previous != null && ocr.changed ? `${ocr.changed_on ? `${+ocr.changed_on.slice(5, 7)}월 ${+ocr.changed_on.slice(8)}일` : `${+ocr.changed.slice(5)}월`} ${ocr.value > ocr.previous ? "인상" : "인하"} · 이전 ${ocr.previous.toFixed(2)}%` : "",
       rba ? `호주 ${rba.value.toFixed(2)}% · 차이 ${(rba.value - ocr.value).toFixed(2)}%p` : undefined) : null,
   ].filter(Boolean) as HTMLElement[];
+  const flowSlot = h("div", {});
   root.append(h("section", { class: "costs" },
     h("div", { class: "board-head" }, h("h2", {}, "🌡 지금 시장 온도"), h("span", { class: "board-meta" }, `${d.updated.slice(0, 10)} 갱신`)),
     commentaryBox(h, d),
-    h("div", { class: "hz-tiles hz-4" }, ...tiles),
+    h("div", { class: "hz-tiles hz-4" }, ...tiles), flowSlot,
     qv?.summary ? h("p", { class: "board-note" }, "QV 요약(원문): ", qv.summary, " ", qv.report_url ? ext(h, qv.report_url, "월간 보고서 ↗") : null) : null));
   // ①-2 집값 지도 (정부 지수, 시·군과 오클랜드 구역) — 다른 파일이라 받는 대로 끼워 넣음
-  const mapSlot = h("div", {});
-  root.append(mapSlot);
+  const mapSlot = h("div", {}), sigSlot = h("div", {});
+  root.append(mapSlot, sigSlot);
   void Promise.all([loadNzPrices(), loadNzShapes(), loadBuyers(), loadLending()])
     .then(([p, s, b, l]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s, b && nzBuyers(h, b, l, p.areas, s, d.mortgage?.median?.y1 ?? null))); });
+  // ①-3 집값 흐름 신호 (hsignal.ts)
+  void Promise.all([loadSignal(), loadNzPrices(), loadNzShapes()]).then(([g, p, s]) => {
+    const list = (xs?: { k: string; ko: string; en: string }[]) => (xs ?? []).map((a) => ({ k: a.k, t: T(a.ko, a.en) })).sort((a, b) => a.t.localeCompare(b.t, isEN() ? "en" : "ko"));
+    const card = g && p && signalCard(h, g, { c: "nz", pick: "nz", first: p.first, ix: (k) => p.areas[k]?.ix, from: p.sources.map((x) => ({ url: x.url, label: T("MCERT(옛 HUD) 주택가격지수·매매 통계", "MCERT (formerly HUD) house price index and sales") })),
+      groups: [["", [{ k: "nz", t: T("뉴질랜드 전국", "All of New Zealand") }, { k: "rg:auckland", t: T("오클랜드 전체", "All of Auckland") }]], [T("오클랜드 구역", "Auckland local boards"), list(s?.lb.areas)], [T("시·군", "Councils"), list(s?.ta.areas)]] });
+    if (!card) return;
+    sigSlot.replaceWith(card);
+    const go = h("button", { type: "button", class: "hg-go" }, T("자세히 ↓", "Details ↓"));
+    go.addEventListener("click", () => card.scrollIntoView({ behavior: "smooth", block: "start" }));
+    const l = signalLine(h, g, "nz", FLOW(), go);
+    if (l) flowSlot.replaceWith(l);
+  });
   for (const sec of [signalsSection(h, d), outlookSection(h, d), calcSection(h, d)]) if (sec) root.append(sec);
 
   // ② 호주와의 동조
@@ -394,7 +412,7 @@ function commentaryBox(h: H, d: Housing): HTMLElement | null {
     h("ul", en ? { "data-noi18n": "" } : {}, ...lines.map((l) => h("li", {}, l))));
 }
 
-const ST: Record<Signal["state"], [string, string]> = { good: ["🟢", "유리 신호"], mid: ["🟡", "중립"], bad: ["🔴", "불리 신호"] };
+const ST: Record<Signal["state"], [string, string]> = { good: ["🟢", "부담 덜함"], mid: ["🟡", "보통"], bad: ["🔴", "부담 큼"] };
 function sigVal(x: Signal): string {
   if (x.key === "ocr") return `${x.value.toFixed(2)}%`;
   if (x.key === "value") return x.value.toFixed(0);
@@ -403,20 +421,20 @@ function sigVal(x: Signal): string {
 }
 function sigCount(sg: Signal[]): string {
   const n = (k: Signal["state"]) => sg.filter((x) => x.state === k).length;
-  return `유리 ${n("good")} · 중립 ${n("mid")} · 불리 ${n("bad")}`;
+  return `덜함 ${n("good")} · 보통 ${n("mid")} · 큼 ${n("bad")}`;
 }
 
 function signalsSection(h: H, d: Housing): HTMLElement | null {
   const sg = d.signals;
   if (!sg?.length) return null;
   return h("section", { class: "costs" },
-    h("div", { class: "board-head" }, h("h2", {}, "🚦 신호등"), h("span", { class: "board-meta" }, sigCount(sg))),
-    h("p", { class: "hz-p" }, "사는 사람(매수 대기자) 기준이에요. 렌트 줄만 세입자 기준이에요."),
+    h("div", { class: "board-head" }, h("h2", {}, "🚦 지금 사는 부담"), h("span", { class: "board-meta" }, sigCount(sg))),
+    h("p", { class: "hz-p" }, "지금 집을 사는 사람에게 돈 부담이 덜한지 큰지만 봐요. 앞으로 오를지 내릴지는 위의 ‘집값 흐름 신호’에서 보세요. 렌트 줄만 세입자 기준이에요."),
     h("ul", { class: "hz-sig" }, ...sg.map((x) => h("li", { class: `hz-sig-row st-${x.state}` },
       h("span", { class: "hz-st" }, `${ST[x.state][0]} `, ST[x.state][1]),
       h("span", { class: "hz-sig-m" }, h("b", {}, x.label), h("span", {}, x.text), h("small", {}, x.rule)),
       h("span", { class: "hz-sig-v" }, sigVal(x))))),
-    h("p", { class: "board-note" }, "숫자 기준으로만 정한 참고 신호예요. 신호 개수로 사고팔 때를 정하는 도구가 아니고, 투자 조언이 아니에요."));
+    h("p", { class: "board-note" }, "숫자 기준으로만 정한 참고 표시예요. 🟢가 많다고 살 때라는 뜻이 아니고, 투자 조언이 아니에요."));
 }
 
 function mortgageTable(h: H, m: Mortgage): HTMLElement {
