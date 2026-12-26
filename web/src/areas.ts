@@ -142,8 +142,8 @@ function aptAverage(areas: AreasData | null): Record<string, number> {
   const out: Record<string, number> = {};
   for (const b of BEDS) {
     let sum = 0, n = 0;
-    for (const s of Object.values(areas?.suburbs ?? {})) {
-      const r = s.rent?.apartment?.[b];
+    for (const [name, s] of Object.entries(areas?.suburbs ?? {})) {
+      const r = otherName(name, s.rent) ? undefined : s.rent?.apartment?.[b];   // 더 넓은 지역 값은 평균에 넣지 않음
       if (r) {
         sum += r.median * r.bonds;
         n += r.bonds;
@@ -187,7 +187,7 @@ export function neighbourhoodView(h: H, w: Watch, areas: AreasData | null, hits:
     const rows = w.suburbs.map((name) => {
       const s = areas?.suburbs[name];
       const other = otherName(name, s?.rent);
-      return h("tr", {}, h("th", { scope: "row" }, name, other ? h("small", { class: "muted" }, ` (${other})`) : null), ...BEDS.map((b) => aptCell(h, s, b, avg)));
+      return h("tr", {}, h("th", { scope: "row" }, name, other ? h("small", { class: "muted", style: "display:block;font-weight:400" }, other) : null), ...BEDS.map((b) => aptCell(h, s, b, other ? {} : avg)));
     });
     rows.push(h("tr", { class: "avg-row" }, h("th", { scope: "row" }, "오클랜드 평균"),
       ...BEDS.map((b) => h("td", {}, avg[b] ? money(avg[b]) : "—"))));
@@ -196,8 +196,9 @@ export function neighbourhoodView(h: H, w: Watch, areas: AreasData | null, hits:
       h("h2", {}, "📊 관심 동네 비교"),
       h("div", { class: "table-wrap" }, h("table", { class: "hood-table" }, h("thead", {}, head), h("tbody", {}, ...rows))),
       h("p", { class: "board-note" },
-        `아파트 주간 렌트 중간값${period ? ` (${period} 보증금 신고 기준)` : ""}, Tenancy Services. %는 오클랜드 ${Object.values(areas?.suburbs ?? {}).filter((x) => x.rent?.apartment).length}개 동네 평균(계약 건수 가중) 대비.`,
+        `아파트 주간 렌트 중간값${period ? ` (${period} 보증금 신고 기준)` : ""}, Tenancy Services. %는 오클랜드 ${Object.entries(areas?.suburbs ?? {}).filter(([n, x]) => x.rent?.apartment && !otherName(n, x.rent)).length}개 동네 평균(계약 건수 가중) 대비.`,
         areas ? ` ${areas.updated_at.slice(5).replace("-", "/")} 갱신.` : " 데이터는 다음 아침 실행 뒤 표시됩니다."),
+      w.suburbs.some((n) => otherName(n, areas?.suburbs[n]?.rent)) ? h("p", { class: "board-note" }, "이름 아래에 다른 지역이 적힌 줄은 그 동네만의 자료가 없어 그 지역 값이에요. 오클랜드 평균에는 넣지 않았어요.") : null,
     ));
   }
   // 2) 동네별 카드
@@ -208,20 +209,21 @@ export function neighbourhoodView(h: H, w: Watch, areas: AreasData | null, hits:
     const safety = my.filter((x) => x.key === "akl_safety").length;
     const card = h("section", { class: "hood-card" }, h("h2", {}, `📍 ${name}`));
     const apt = r?.apartment;
+    const other = otherName(name, r);
     const beds = BEDS.filter((b) => apt?.[b]);
     if (apt && beds.length) {
       const avg = aptAverage(areas);
       card.append(h("ul", { class: "hood-rents" }, ...beds.map((b) => {
         const x = apt[b];
         const month = fx ? ` · 한 달 ≈ ${Math.round((x.median * 52 / 12 * fx) / 10000).toLocaleString("ko-KR")}만 원` : "";
-        return h("li", {}, h("strong", {}, `아파트 ${b}룸 ${money(x.median)}/주 `), vsAvg(h, x.median, avg[b]),
+        return h("li", {}, h("strong", {}, `아파트 ${b}룸 ${money(x.median)}/주 `), vsAvg(h, x.median, other ? undefined : avg[b]),
           h("span", { class: "muted" }, ` 대부분 ${money(x.lower)}~${money(x.upper)}${month} · ${x.bonds}건`));
       })));
     } else if (areas) {
       card.append(h("p", { class: "muted" }, "아파트 2룸 이상 렌트 자료가 없어요 (계약 건수가 적거나 다음 주 갱신 대기)."));
     }
-    const other = otherName(name, r);
-    if (other && beds.length) card.append(h("p", { class: "muted", style: "font-size:.75rem" }, h("span", {}, "렌트 자료 지역"), `: ${other}`));
+    if (other && beds.length) card.append(h("p", { class: "muted", style: "font-size:.75rem" },
+      h("span", {}, "이 동네만의 자료가 없어 더 넓은 지역 값이에요. 실제 렌트와 차이가 클 수 있어요. 자료 지역"), `: ${other}`));
     const gps = nearest(gp, name);
     if (gps.length) {
       const more = h("button", { type: "button", class: "link-btn" }, "한인 GP 지도 →");

@@ -1964,7 +1964,9 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 ,
 /* 부동산 시장판 (housing.ts) */
 "주거·생활비": "Housing & costs",
-"렌트 자료 지역": "Rent data area",
+"이 동네만의 자료가 없어 더 넓은 지역 값이에요. 실제 렌트와 차이가 클 수 있어요. 자료 지역": "No data for this suburb alone, so these are figures for a wider area and may differ a lot from actual rents. Data area",
+"이름 아래에 다른 지역이 적힌 줄은 그 동네만의 자료가 없어 그 지역 값이에요. 오클랜드 평균에는 넣지 않았어요.": "A row with a second area under the name uses that wider area's figures (no data for the suburb alone). It is left out of the Auckland average.",
+"동네 자료 없음": "no suburb data",
 "부동산 자료를 불러오는 중…": "Loading housing data…",
 "아직 부동산 자료가 없어요. 매달 6일·20일에 갱신됩니다.": "No housing data yet. Updated on the 6th and 20th of each month.",
 "🏠 부동산 시장 한눈에": "🏠 Housing market at a glance",

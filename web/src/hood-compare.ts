@@ -4,7 +4,7 @@ import type { Incident } from "./crimemap";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 interface Rent { median: number; bonds: number }
-interface AreaSub { rent?: { period?: string; house?: Record<string, Rent> } }
+interface AreaSub { rent?: { name?: string; period?: string; house?: Record<string, Rent> } }
 export interface CompareOpts {
   watch: string[];
   areas: { suburbs: Record<string, AreaSub>; rent_source?: string } | null;
@@ -38,8 +38,10 @@ export function compareCard(h: H, o: CompareOpts): HTMLElement {
     const lc = s.toLowerCase(), at = o.coords[s];
     const inc = recent.filter((e) => (e.suburb || "").toLowerCase() === lc);
     const near = at ? recent.filter((e) => e.latlon && (e.precision ?? "exact") === "exact" && km(at, e.latlon) <= 1.5 && (e.suburb || "").toLowerCase() !== lc) : [];
-    const rent = o.areas?.suburbs[s]?.rent?.house?.["3"];
-    return { inc, s1: inc.filter((e) => e.severity === "1").length, near: near.filter((e) => e.severity === "1").length,
+    // 렌트 지역 이름이 동네와 다르면 더 넓은 지역 값이라 동네끼리 견주지 않음
+    const area = o.areas?.suburbs[s]?.rent, wider = !!area?.name && area.name !== s;
+    const rent = wider ? undefined : area?.house?.["3"];
+    return { wider, inc, s1: inc.filter((e) => e.severity === "1").length, near: near.filter((e) => e.severity === "1").length,
       rent: rent && rent.bonds >= 5 ? rent.median : null, rentBonds: rent?.bonds ?? 0, dist: at ? km(at, CBD) : null, at };
   }
 
@@ -53,7 +55,7 @@ export function compareCard(h: H, o: CompareOpts): HTMLElement {
     const td = (v: string, hi = false, sub = "") => h("td", hi ? { class: "best" } : {}, v, sub ? h("small", {}, sub) : null);
     const rows: [string, string, (m: ReturnType<typeof metrics>, s: string) => HTMLElement][] = [
       ["🚨 치안", "최근 90일 보도 건수 (1급)", (m) => td(`${m.inc.length}건`, best.inc === m.inc.length, ` 1급 ${m.s1}${m.near ? ` · 주변 1.5km 1급 ${m.near}` : ""}`)],
-      ["🏠 렌트", "3침실 주택 주간 중위", (m) => td(money(m.rent, "/주"), best.rent != null && m.rent === best.rent, m.rent != null ? ` 본드 ${m.rentBonds}건` : m.rentBonds ? " 신고 5건 미만" : "")],
+      ["🏠 렌트", "3침실 주택 주간 중위", (m) => td(money(m.rent, "/주"), best.rent != null && m.rent === best.rent, m.rent != null ? ` 본드 ${m.rentBonds}건` : m.wider ? " 동네 자료 없음" : m.rentBonds ? " 신고 5건 미만" : "")],
       ["🚗 시내까지", "직선거리 (추정)", (m, s) => {
         const c = td(m.dist != null ? `${m.dist.toFixed(1)}km` : "—", best.dist != null && m.dist === best.dist);
         if (m.at) c.append(h("br"), o.link(`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(s + ", Auckland")}&destination=${encodeURIComponent("Britomart, Auckland")}&travelmode=transit`, "실제 경로"));

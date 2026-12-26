@@ -409,6 +409,7 @@ legend { font-weight: 700; margin-bottom: 6px; }
 .hood-table th, .hood-table td { padding: 6px 4px; text-align: right; border-bottom: 1px solid var(--line); white-space: nowrap; }
 .hood-table th:first-child, .hood-table td:first-child { text-align: left; }
 .hood-table thead th { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+@media (max-width: 340px) { .hood-card .hood-table th:first-child { white-space: normal; } }   /* 아주 좁은 폰: 긴 동네 이름은 두 줄로 */
 .hood-rents { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; font-size: 0.875rem; }
 .hood-news { margin: 8px 0 4px; font-weight: 600; font-size: 0.875rem; }
 .hood-hit { margin: 4px 0; font-size: 0.875rem; line-height: 1.45; }
