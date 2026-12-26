@@ -1,6 +1,6 @@
 name: NZ house prices by area and new mortgages (MCERT / HUD, RBNZ)
 
-# 뉴질랜드 탭 '집값·호주' 칩용: 정부 주택가격지수 공개 엑셀(한 달에 한 번 새 파일)로 시군·오클랜드 로컬보드 지도와 가격대별 표를 만들어
+# 뉴질랜드 탭 '부동산' 칩용: 정부 주택가격지수 공개 엑셀(한 달에 한 번 새 파일)로 시군·오클랜드 로컬보드 지도와 가격대별 표를 만들어
 # web/public/data/nz-prices.json 저장 후 Pages 배포. AI 를 쓰지 않고 키도 필요 없음. 중앙은행 새 모기지 통계(nz-lending.json)도 같이 확인.
 # 이어서 '집값 흐름 신호'(뉴질랜드·한국, housing-signal.json)를 다시 계산하고, 달마다 나온 신호를 적어 두었다가 1년 뒤 채점(data/housing-signal-log.json).
 # 새 파일이 나왔는지만 1주에 한 번 보고, 새 파일이 있을 때만 엑셀을 받음. 사이트가 자동 접속을 막으면 지난 파일을 그대로 두고(화면에 자료 달이 나옴) 끝냄.

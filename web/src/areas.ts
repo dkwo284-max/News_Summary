@@ -31,17 +31,31 @@ const KEY = "daily-brief:areas";
 const UOA = "University of Auckland City Campus, Auckland";
 
 // 기본 관심 동네. 저장된 값이 이전 버전(v 없음)이면 한 번 이 기본값으로 바꾼다 (학교는 유지).
-const DEFAULT_SUBURBS = ["Hauraki", "Newmarket", "Milford"];
+const DEFAULT_SUBURBS = ["Wynyard Quarter", "Newmarket", "Milford"];
 const DEFAULT_SCHOOLS = ["Milford School"];
-const VERSION = 4;
+const VERSION = 5;
+const COMPARE_KEY = "daily-brief:hood-compare"; // 동네 비교 카드가 따로 저장하는 목록 (hood-compare.ts)
+
+// 저장해 둔 목록의 예전 기본 동네를 새 이름으로 바꾼다 (직접 고친 나머지는 그대로)
+const renameIn = (list: string[], old: string[]) => [...new Set(list.map((x) => (old.includes(x) ? "Wynyard Quarter" : x)))];
+function renameCompare(old: string[]): void {
+  try {
+    const list = JSON.parse(localStorage.getItem(COMPARE_KEY) || "null");
+    if (Array.isArray(list)) localStorage.setItem(COMPARE_KEY, JSON.stringify(renameIn(list as string[], old)));
+  } catch {
+    /* ignore */
+  }
+}
 
 export function loadWatch(): Watch {
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || "{}");
     const schools = Array.isArray(raw.schools) ? raw.schools : [];
-    if ((raw.v === 2 || raw.v === 3) && Array.isArray(raw.suburbs)) {
-      // v2/v3 → v4: 기본 동네 Parnell/Pinehill 을 Hauraki 로 (직접 고친 목록은 그대로 두고 해당 동네만 교체)
-      const w = { suburbs: [...new Set((raw.suburbs as string[]).map((x) => (x === "Parnell" || x === "Pinehill" ? "Hauraki" : x)))], schools };
+    if ((raw.v === 2 || raw.v === 3 || raw.v === 4) && Array.isArray(raw.suburbs)) {
+      // → v5: 기본 동네였던 Hauraki(더 예전에는 Parnell·Pinehill)를 Wynyard Quarter 로
+      const old = raw.v === 4 ? ["Hauraki"] : ["Hauraki", "Parnell", "Pinehill"];
+      const w = { suburbs: renameIn(raw.suburbs as string[], old), schools };
+      renameCompare(old);
       saveWatch(w);
       return w;
     }

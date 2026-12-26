@@ -70,6 +70,10 @@ const classOf = (x: number, br: number[]) => br.filter((b) => x > b).length;
 const fmt = (v: number) => (v > 0 && v < 1 ? `${v.toFixed(2)}%` : pct(v));
 type View = "density" | "share";
 
+/** 설정의 동네 이름 → 인구조사 지역(SA2) 이름의 앞부분. 대부분 같고, 다른 곳만 적는다 */
+const CENSUS_NAME: Record<string, string> = { "wynyard quarter": "wynyard-viaduct" };
+const censusName = (w: string) => CENSUS_NAME[w.toLowerCase()] ?? w.toLowerCase();
+
 export async function ethnicSection(h: H, watched: string[]): Promise<HTMLElement> {
   const sec = h("section", { class: "hood-card eth" }, h("h2", {}, "🌏 지역별 민족 구성 지도"));
   const data = await load();
@@ -129,7 +133,7 @@ export async function ethnicSection(h: H, watched: string[]): Promise<HTMLElemen
   let L: Leaflet | null = null;
   let map: import("leaflet").Map | null = null;
   let layer: import("leaflet").GeoJSON | null = null;
-  const watchedLc = watched.map((w) => w.toLowerCase());
+  const watchedLc = watched.map(censusName);
   const isMine = (n: string) => watchedLc.some((w) => n.toLowerCase().startsWith(w));
 
   /** 동네를 눌렀을 때: 선택한 분류를 쉬운 말로 먼저, 그 아래 전체 분류 */
@@ -170,7 +174,7 @@ export async function ethnicSection(h: H, watched: string[]): Promise<HTMLElemen
 
   // 관심 동네 (이름이 같은 SA2 여러 곳을 한 열로 합침)
   const cols = watched.map((w) => {
-    const m = feats.filter((f) => f.properties.n.toLowerCase().startsWith(w.toLowerCase()));
+    const m = feats.filter((f) => f.properties.n.toLowerCase().startsWith(censusName(w)));
     const t = m.reduce((s, f) => s + f.properties.t, 0);
     return { w, t, m };
   }).filter((c) => c.t > 0);

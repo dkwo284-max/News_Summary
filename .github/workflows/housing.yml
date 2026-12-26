@@ -1,6 +1,6 @@
 name: Housing market (NZ, Auckland, Australia sync)
 
-# 뉴질랜드 탭 '집값·호주' 칩용: BIS·OECD 분기 집값, 정책금리, 렌트 보증금(월간), QV(월간), ABS(분기)를 받아
+# 뉴질랜드 탭 '부동산' 칩용: BIS·OECD 분기 집값, 정책금리, 렌트 보증금(월간), QV(월간), ABS(분기)를 받아
 # web/public/data/housing.json 생성. 재무부 전망·은행 금리표·전망 뉴스 제목도 함께. QV 는 매달 초, 렌트 보증금은 매달 초~중순 갱신되므로 월 2회.
 # AI 는 예약·수동 실행에서만 1회(해설·전망 제목 한국어, 숫자 검증), 코드 push 실행은 규칙 해설만 (공용 예산 아끼기).
 # 배포는 매일 Daily Brief 배포(daily.yml)에 함께 실립니다.

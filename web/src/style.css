@@ -1721,7 +1721,7 @@ small { font-size: max(12px, 80%); }
 .br-head-pre { padding-bottom: 8px; margin-bottom: 8px; border-bottom: 1px dashed var(--line); display: flex; flex-direction: column; gap: 2px; }
 .br-head-pre strong { color: var(--accent); }
 .bh-big.pre { color: var(--accent); }
-/* 집값·호주: 상승(+) 빨강 ▲ / 하락(−) 파랑 ▼ */
+/* 뉴질랜드 부동산 칩: 상승(+) 빨강 ▲ / 하락(−) 파랑 ▼ */
 :root { --hz-up: #c0262d; --hz-dn: #1f55c9; --hz-up-bg: rgb(220 38 38 / .06); --hz-dn-bg: rgb(37 99 235 / .06); }
 @media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --hz-up: #ff8a8a; --hz-dn: #8ab8ff; --hz-up-bg: rgb(248 113 113 / .09); --hz-dn-bg: rgb(96 165 250 / .09); } }
 :root[data-theme="dark"] { --hz-up: #ff8a8a; --hz-dn: #8ab8ff; --hz-up-bg: rgb(248 113 113 / .09); --hz-dn-bg: rgb(96 165 250 / .09); }

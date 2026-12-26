@@ -191,7 +191,7 @@ function valText(v?: Val): string {
   return d === 0 ? "장기 평균 수준" : `장기 평균보다 ${Math.abs(d)}% ${d > 0 ? "높음" : "낮음"}`;
 }
 
-/** 오클랜드 '부동산' 칩 위 요약 카드 */
+/** 오클랜드 '주거·생활비' 칩 위 요약 카드 */
 export function housingSummary(h: H, d: Housing, onMore: () => void): HTMLElement {
   const qv = d.nz?.qv, akl = qv?.auckland, rentA = d.rent?.regions.find((r) => r.name === "Auckland Region");
   const tiles = [
@@ -215,7 +215,7 @@ export function housingSummary(h: H, d: Housing, onMore: () => void): HTMLElemen
 
 const FLOW = () => [{ k: "nz", t: T("전국", "New Zealand") }, { k: "rg:auckland", t: T("오클랜드", "Auckland") }];
 
-/** 뉴질랜드 탭 '집값·호주' 칩 전체 화면 */
+/** 뉴질랜드 탭 '부동산' 칩 전체 화면 */
 export function housingView(h: H, d: Housing): HTMLElement {
   const root = h("div", { class: "hz" });
   const qv = d.nz?.qv, akl = qv?.auckland, nzI = d.nz?.index, auI = d.au?.index;

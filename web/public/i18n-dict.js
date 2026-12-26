@@ -1963,7 +1963,7 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "요금은 공식 페이지에서 읽은 값과 확인일을, 운영 시간은 OpenStreetMap 등록 값(없으면 공식 페이지에 적힌 시간)을 씁니다. 가기 전에 공식 사이트로 한 번 더 확인하세요.": "Fees are read from official pages with the date checked; opening hours come from OpenStreetMap (or the official page if missing). Check the official site before you go."
 ,
 /* 부동산 시장판 (housing.ts) */
-"🏠 집값·호주": "🏠 Housing & AU",
+"주거·생활비": "Housing & costs",
 "부동산 자료를 불러오는 중…": "Loading housing data…",
 "아직 부동산 자료가 없어요. 매달 6일·20일에 갱신됩니다.": "No housing data yet. Updated on the 6th and 20th of each month.",
 "🏠 부동산 시장 한눈에": "🏠 Housing market at a glance",

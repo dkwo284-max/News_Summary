@@ -1,4 +1,4 @@
-// 뉴질랜드 집값 지도(언제 가격·고점 대비·1년·3개월)와 가격대별 한 달 변화 — 뉴질랜드 탭 '집값·호주' 칩 (housing.ts 가 부름)
+// 뉴질랜드 집값 지도(언제 가격·고점 대비·1년·3개월)와 가격대별 한 달 변화 — 뉴질랜드 탭 '부동산' 칩 (housing.ts 가 부름)
 // 자료: nz-prices.json (scripts/nz_prices.py, 정부 주택가격지수) · 지도 모양: nz-shapes.json (Stats NZ)
 import { sign, type H } from "./regionmap";
 import { byPop } from "./nzpop";
@@ -24,7 +24,7 @@ const STEP = { peak: [5, 10, 15, 20], yoy: [0, 1.5, 3, 5], chg3: [0, 1, 2, 4] };
 const FLAT = 0.5;   // 이 안은 방향을 말하지 않음
 const nzd = (v: number) => `$${Math.round(v).toLocaleString("en-NZ")}`;
 
-/** 오클랜드 부동산 칩 요약에 넣는 한 줄 */
+/** 오클랜드 '주거·생활비' 칩 요약에 넣는 한 줄 */
 export function nzWhenLine(h: H, d: NzPrices): HTMLElement | null {
   const a = d.areas["rg:auckland"], n = d.areas.nz;
   if (!a?.when) return null;

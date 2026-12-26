@@ -63,7 +63,7 @@ const NZ_CHIPS: Chip[] = [
   { key: "nz_education", label: "교육" },
   { key: "nz_economy", label: "경제" },
   { key: "nz_politics", label: "정치" },
-  { key: "housing", label: "🏠 집값·호주" },
+  { key: "housing", label: "부동산" },
   { key: "buy", label: "🔑 집 사기" },
   { key: "stocks", label: "📈 NZ 주식" },
 ];
@@ -73,7 +73,7 @@ const AKL_CHIPS: Chip[] = [
   { key: "akl_local", label: "동네" },
   { key: "akl_life", label: "생활" },
   { key: "hood", label: "📍 내 동네" },
-  { key: "akl_property", label: "부동산" },
+  { key: "akl_property", label: "주거·생활비" },
   { key: "akl_health", label: "의료" },
   { key: "car", label: "🚗 자동차" },
   { key: "akl_education", label: "교육" },
@@ -716,7 +716,7 @@ function renderMain(): void {
       if (sch) main.append(sch);
     }
     if (tab.id === "akl") {
-      // 생활비 지표는 부동산에서만, 주제별 안내 링크는 해당 칩에서
+      // 생활비 지표는 주거·생활비 칩에서만, 주제별 안내 링크는 해당 칩에서
       if (sel === "akl_property") {
         const hslot = h("div", {});
         main.append(hslot);
