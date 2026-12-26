@@ -233,9 +233,11 @@ export function fold(h: H, open: Set<string>, key: string, title: string, body: 
   fill();
   return e;
 }
-/** 자세히 칸 제목: 지도에서 누르기 어려운 작은 곳도 고를 수 있게 목록으로 */
-export function areaSelect(h: H, areas: { k: string; t: string }[], pick: string, on: (k: string) => void): HTMLElement {
-  const s = h("select", { class: "hp-sel", "aria-label": T("지역 고르기", "Choose an area") }, ...areas.map((a) => h("option", { value: a.k, ...(a.k === pick ? { selected: "" } : {}) }, a.t)));
+/** 자세히 칸 제목: 지도에서 누르기 어려운 작은 곳도 고를 수 있게 목록으로. g 가 있으면 그 이름으로 묶음 */
+export function areaSelect(h: H, areas: { k: string; t: string; g?: string }[], pick: string, on: (k: string) => void): HTMLElement {
+  const opt = (a: { k: string; t: string }) => h("option", { value: a.k, ...(a.k === pick ? { selected: "" } : {}) }, a.t);
+  const s = h("select", { class: "hp-sel", "aria-label": T("지역 고르기", "Choose an area") },
+    ...[...new Set(areas.map((a) => a.g))].flatMap((g) => { const os = areas.filter((a) => a.g === g).map(opt); return g ? [h("optgroup", { label: g }, ...os)] : os; }));
   s.addEventListener("change", () => on(s.value));
   return h("h4", { class: "hp-h" }, h("span", { "aria-hidden": "true" }, "📍"), s);
 }

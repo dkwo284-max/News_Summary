@@ -1,4 +1,4 @@
-// 한국 탭 '부동산' 칩 위: 서울·경기 37곳 아파트값 지도(고점 대비·1년·3개월·최근 4주·언제 가격)와 금액대별 한 달 변화
+// 한국 탭 '부동산' 칩 위: 서울·경기 37곳 아파트값 지도(언제 가격·고점 대비·1년·3개월·최근 4주)와 금액대별 한 달 변화
 // 자료: seoul-housing.json (scripts/seoul_housing.py · kr_index.py, 국토교통부 실거래가를 같은 집끼리만 비교) · 지도 모양: kr-shapes.json
 import { md, sign, svgEl, type H } from "./regionmap";
 import { areaSelect, chipRow, f1, fold, GREY, heat, heatLegend, isEN, level, mFull, mOnly, mShort, paint, rankList, shapeMap, src, stepBar, store, T, trendLine, vsNow, whenCard, whenCell,
@@ -66,8 +66,8 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
   const P = d.price?.areas ?? {}, first = d.price?.first ?? "202001", asof = d.recent[2], Q = d.quick;
   const nm = (c: string) => T(by.get(c)?.ko ?? "", S.get(c)?.en ?? by.get(c)?.ko ?? ""), sh = (c: string) => T(S.get(c)?.s ?? by.get(c)?.ko ?? "", S.get(c)?.es ?? by.get(c)?.ko ?? "");
   const CMPS: { k: Cmp; t: string }[] = [
-    ...(d.price ? [{ k: "peak" as const, t: T("고점 대비", "From peak") }] : []), { k: "yoy", t: T("1년", "1 year") }, { k: "chg3", t: T("3개월", "3 months") },
-    ...(Q ? [{ k: "w4" as const, t: T("4주", "4 weeks") }] : []), ...(d.price ? [{ k: "when" as const, t: T("언제 가격", "How far back") }] : [])];
+    ...(d.price ? [{ k: "when" as const, t: T("언제 가격", "How far back") }, { k: "peak" as const, t: T("고점 대비", "From peak") }] : []),
+    { k: "yoy", t: T("1년", "1 year") }, { k: "chg3", t: T("3개월", "3 months") }, ...(Q ? [{ k: "w4" as const, t: T("4주", "4 weeks") }] : [])];
   let kind: Kind = "trade", cmp = (CMPS.find((c) => c.k === store.get("kr-price:view")) ?? CMPS[0]).k, back: Cmp = cmp;
   let pick = by.has(store.get("kr-price:area") ?? "") ? store.get("kr-price:area")! : "11680";
   const open = new Set<string>();
@@ -216,7 +216,9 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
   // ── 그리기 ──
   const root = h("section", { class: "costs hp-card", "aria-labelledby": "hp-kr-t" }), kindBox = h("div", {}), cmpBox = h("div", {}), body = h("div", {}), dt = h("div", { class: "hp-dt" });
   let map: { el: SVGElement; pick: (k: string) => void } | null = null;
-  const drawDetail = () => dt.replaceChildren(areaSelect(h, all.map((g) => ({ k: g.code, t: nm(g.code) })), pick, choose), ...detail());
+  // 목록은 서울·경기로 나눠 각각 가나다순 (영어 화면은 ABC순)
+  const byName = (gs: Gu[], g: string) => gs.map((x) => ({ k: x.code, t: nm(x.code), g })).sort((a, b) => a.t.localeCompare(b.t, isEN() ? "en" : "ko"));
+  const drawDetail = () => dt.replaceChildren(areaSelect(h, [...byName(d.gu, T("서울", "Seoul")), ...byName(d.gg ?? [], T("경기", "Gyeonggi"))], pick, choose), ...detail());
   function choose(k: string): void {
     pick = k; store.set("kr-price:area", k); map?.pick(k); drawDetail();
     root.querySelectorAll<HTMLElement>(".hp-rk .sh-row").forEach((e) => e.classList.toggle("pick", e.dataset.k === k));
