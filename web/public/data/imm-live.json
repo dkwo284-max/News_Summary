@@ -1,8 +1,8 @@
 {
  "note": "공식 글은 원문 제목·링크와 우리가 쓴 한 줄만 담아요. 소문은 확인되지 않은 이야기예요. 이민 자문이 아니에요.",
  "started": "2026-12-26T01:20:54Z",
- "checked": "2026-12-26T01:20:54Z",
- "changed": "2026-12-26T01:20:54Z",
+ "checked": "2026-12-26T01:25:20Z",
+ "changed": "2026-12-26T01:25:20Z",
  "every_min": 30,
  "sources": [
   {
@@ -154,7 +154,9 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-23T01:56:09Z",
-   "tm": true
+   "tm": true,
+   "title_ko": "1964년 이민법안",
+   "ai": 1
   },
   {
    "id": "0ca40e36f3",
@@ -168,7 +170,11 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-21T08:26:32Z",
-   "tm": true
+   "tm": true,
+   "title_en": "Changes to New Zealand Immigration Policy in 2027",
+   "line_ko": "2027년 3월 8일부터 그린리스트 일부 직종과 영주권 취득 경로가 변경돼요.",
+   "line_en": "Certain occupations and resident visa pathways on the Green List change from 8 March 2027.",
+   "ai": 1
   },
   {
    "id": "50f2513429",
@@ -182,7 +188,10 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-18T08:00:00Z",
-   "tm": true
+   "tm": true,
+   "title_ko": "영구영주권 투자 및 사업 경로 중단 안내",
+   "of": "c2026-41",
+   "ai": 1
   },
   {
    "id": "870fd3cbb8",
@@ -210,7 +219,11 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-18T00:00:00Z",
-   "tm": false
+   "tm": false,
+   "title_ko": "개인정보 보호법 요청 응답 누락 오류 발생",
+   "line_ko": "이민성은 개인정보 보호법 요청에 대해 일부 누락된 정보를 제공한 오류를 확인하고 사과했어요.",
+   "line_en": "INZ apologized after discovering that some responses to Privacy Act requests contained incomplete information.",
+   "ai": 1
   },
   {
    "id": "9929365de0",
@@ -224,7 +237,11 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-17T00:00:00Z",
-   "tm": false
+   "tm": false,
+   "title_ko": "2027-2030년 난민자문패널 신규 위원 모집",
+   "line_ko": "난민 경험이 있는 지원자들은 2027년부터 2030년까지 활동할 뉴질랜드 난민자문패널의 새 위원에 지원할 수 있어요.",
+   "line_en": "Applicants with refugee experience can apply to join the New Zealand Refugee Advisory Panel for the 2027 to 2030 term.",
+   "ai": 1
   },
   {
    "id": "c46755f9f9",
@@ -238,7 +255,12 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-15T00:00:00Z",
-   "tm": false
+   "tm": false,
+   "title_ko": "일부 비자센터 서비스 수수료 인상",
+   "line_ko": "2027년 1월 1일부터 일부 국가의 비자센터 서비스 수수료가 인상돼요.",
+   "line_en": "Service fees for Visa Application Centres in several countries increase from 1 January 2027.",
+   "from": "2027-01-01",
+   "ai": 1
   },
   {
    "id": "f62b890561",
@@ -266,7 +288,9 @@
    "seen": "2026-12-26T01:20:54Z",
    "base": true,
    "when": "2026-12-07T02:49:03Z",
-   "tm": true
+   "tm": true,
+   "title_ko": "이민성 소식 업데이트",
+   "ai": 1
   },
   {
    "id": "c2026-42",
@@ -281,7 +305,12 @@
    "no": "2026-42",
    "base": true,
    "when": "2026-12-03T00:00:00Z",
-   "tm": false
+   "tm": false,
+   "title_ko": "투자 이민 승인 기준 개정 공고",
+   "line_ko": "투자 이민 규정이 개정되어 2026년 12월 7일부터 빌트투렌트 개발 사업 등이 허용 투자처에 추가돼요.",
+   "line_en": "Active Investor Plus visa instructions have been amended to include Build-to-Rent developments from 7 December 2026.",
+   "from": "2026-12-07",
+   "ai": 1
   },
   {
    "id": "c2026-41",
@@ -296,7 +325,10 @@
    "no": "2026-41",
    "base": true,
    "when": "2026-11-27T00:00:00Z",
-   "tm": false
+   "tm": false,
+   "title_ko": "영구영주권 투자·사업 경로 잠정 중단",
+   "from": "2026-11-30",
+   "ai": 1
   },
   {
    "id": "c2026-40",
@@ -311,7 +343,12 @@
    "no": "2026-40",
    "base": true,
    "when": "2026-11-26T00:00:00Z",
-   "tm": false
+   "tm": false,
+   "title_ko": "사업 및 투자 이민 심사 지침 명확화",
+   "line_ko": "사업 투자 이민 및 투자 이민의 자산 청산 및 차입금 사용 기준이 2026년 11월 24일부터 명확해졌어요.",
+   "line_en": "Business Investor and Active Investor Plus visa instructions were amended with clearer asset requirements from 24 November 2026.",
+   "from": "2026-11-24",
+   "ai": 1
   }
  ]
 }
