@@ -3,6 +3,7 @@ export interface LiveData {
   fx: number | null;
   fxSource?: string; // "Coinbase 실시간" | "ECB 고시"
   usd?: number | null; // 1 USD = 원
+  aud?: number | null; // 1 AUD = 원
   jpy?: number | null; // 100 JPY = 원
   btc?: number | null; // 1 BTC = USD
   weather: { now: number; max: number; min: number; desc: string; rain?: number; uv?: number; uvNow?: number; uvHours?: Record<string, (number | null)[]> } | null;
@@ -47,8 +48,8 @@ async function fetchFx(): Promise<{ value: number; source: string } | null> {
   return null;
 }
 
-// 1 USD·100 JPY = 원 (Coinbase, 실패 시 ECB 고시), 1 BTC = USD (Coinbase)
-async function fetchKrw(base: "USD" | "JPY", per = 1): Promise<number | null> {
+// 1 USD·1 AUD·100 JPY = 원 (Coinbase, 실패 시 ECB 고시), 1 BTC = USD (Coinbase)
+async function fetchKrw(base: "USD" | "AUD" | "JPY", per = 1): Promise<number | null> {
   for (const url of [`https://api.coinbase.com/v2/exchange-rates?currency=${base}`, `https://api.frankfurter.dev/v1/latest?base=${base}&symbols=KRW`]) {
     try {
       const j = await getJSON(url);
@@ -108,12 +109,12 @@ const WEATHER_TTL_MS = 10 * 60 * 1000;
 
 export async function fetchLive(prev?: LiveData | null): Promise<LiveData> {
   const reuse = !!prev?.weather && !!prev.weatherAt && Date.now() - new Date(prev.weatherAt).getTime() < WEATHER_TTL_MS;
-  const [fx, weather, usd, jpy, btc] = await Promise.all([
-    fetchFx(), reuse ? Promise.resolve(prev!.weather) : fetchWeather(), fetchKrw("USD"), fetchKrw("JPY", 100), fetchBtc(),
+  const [fx, weather, usd, aud, jpy, btc] = await Promise.all([
+    fetchFx(), reuse ? Promise.resolve(prev!.weather) : fetchWeather(), fetchKrw("USD"), fetchKrw("AUD"), fetchKrw("JPY", 100), fetchBtc(),
   ]);
   if (fx == null && weather == null && usd == null && btc == null) throw new Error("live fetch failed");
   const at = new Date().toISOString();
-  const data: LiveData = { fx: fx?.value ?? null, fxSource: fx?.source, usd, jpy, btc, weather, weatherAt: reuse ? prev!.weatherAt : weather ? at : undefined, at };
+  const data: LiveData = { fx: fx?.value ?? null, fxSource: fx?.source, usd, aud, jpy, btc, weather, weatherAt: reuse ? prev!.weatherAt : weather ? at : undefined, at };
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
   } catch {

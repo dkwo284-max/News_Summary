@@ -1,4 +1,4 @@
-"""부가 정보: NZD·USD·JPY(100엔)/KRW 환율과 비트코인 USD 가격(Coinbase 실시간, 환율은 실패 시 frankfurter·ECB 고시),
+"""부가 정보: NZD·USD·AUD·JPY(100엔)/KRW 환율과 비트코인 USD 가격(Coinbase 실시간, 환율은 실패 시 frankfurter·ECB 고시),
 오클랜드 날씨(Open-Meteo), 뉴질랜드·한국·미국 기준금리(BIS·FRED). 모두 API 키 불필요."""
 from __future__ import annotations
 
@@ -97,6 +97,7 @@ def fetch_extras(cfg: dict, data_dir: Path | None = None, today: date | None = N
         out = {
             "nzd_krw": fetch_fx(client, ex["fx"]["base"], ex["fx"]["quote"]),
             "usd_krw": fetch_fx(client, "USD", "KRW"),
+            "aud_krw": fetch_fx(client, "AUD", "KRW"),
             "jpy100_krw": _per100(fetch_fx(client, "JPY", "KRW", digits=4)),  # 한국식 표기: 100엔 = 원
             "btc_usd": fetch_btc(client),
             "auckland_weather": fetch_weather(client, ex["weather"]),

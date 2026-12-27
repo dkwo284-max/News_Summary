@@ -238,6 +238,8 @@ function renderHeader(): void {
   if (fx) extras.append(h("span", { class: "pill", title: `1 NZD = ${fx.toLocaleString("ko-KR")}원` }, "NZD ", h("strong", {}, `${fx.toLocaleString("ko-KR", { maximumFractionDigits: 1 })}원`)));
   const usd = useLive && live!.usd != null ? live!.usd : brief.extras?.usd_krw;
   if (usd) extras.append(h("span", { class: "pill", title: `1 USD = ${usd.toLocaleString("ko-KR")}원` }, "USD ", h("strong", {}, `${Math.round(usd).toLocaleString("ko-KR")}원`)));
+  const aud = useLive && live!.aud != null ? live!.aud : brief.extras?.aud_krw;
+  if (aud) extras.append(h("span", { class: "pill", title: `1 AUD = ${aud.toLocaleString("ko-KR")}원` }, "AUD ", h("strong", {}, `${Math.round(aud).toLocaleString("ko-KR")}원`)));
   const jpy = useLive && live!.jpy != null ? live!.jpy : brief.extras?.jpy100_krw;
   if (jpy) extras.append(h("span", { class: "pill", title: `100 JPY = ${jpy.toLocaleString("ko-KR")}원` }, "JPY100 ", h("strong", {}, `${Math.round(jpy).toLocaleString("ko-KR")}원`)));
   const btc = useLive && live!.btc != null ? live!.btc : brief.extras?.btc_usd;
