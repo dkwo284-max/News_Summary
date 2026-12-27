@@ -36,7 +36,7 @@ MANUAL = ROOT / "data" / "leisure-manual.json"
 OUT = ROOT / "web" / "public" / "data" / "leisure.json"
 NOMINATIM = "https://nominatim.openstreetmap.org/search"
 BBOX = (-37.45, -36.15, 174.20, 175.30)  # 오클랜드 광역시(위도 하한·상한, 경도 하한·상한)
-KINDS = ["golf", "sailing", "kayak", "fishing", "kids", "swim", "sports", "walk", "gym", "tennis", "climb", "studio"]
+KINDS = ["golf", "sailing", "kayak", "jetski", "fishing", "kids", "swim", "sports", "walk", "gym", "tennis", "climb", "studio"]
 FEE_KINDS = ["adult", "couple", "family", "junior", "student", "social", "joining", "joining_family", "greenfee18", "greenfee9", "hire", "tour", "berth", "child", "adult_entry", "family_pass", "lesson", "other"]
 PERIODS = ["year", "season", "month", "week", "day", "hour", "round", "once", "person"]
 STATUS = ["open", "waitlist", "closed", "unknown"]
@@ -624,7 +624,7 @@ def fill_from_web(fac: dict, web: dict | None) -> dict:
     fac, web = without_web(fac), web or {}
     have = {f["kind"] for f in fac["fees"]}
     add = [{**f, "source": "web"} for f in web.get("fees", []) if f["kind"] == "other" or f["kind"] not in have]
-    if not web or not (any(f["kind"] in WATCH_KINDS for f in add) if web.get("fees") else "adult" not in have):
+    if not web or not (any(f["kind"] in (*WATCH_KINDS, "hire", "tour") for f in add) if web.get("fees") else "adult" not in have):
         return fac
     fac["fees"] = fac["fees"] + add
     mark = {k: web[k] for k in ("date", "url", "note", "note_en") if web.get(k)}

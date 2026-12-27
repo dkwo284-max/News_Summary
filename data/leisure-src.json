@@ -521,6 +521,79 @@
    "indoor": false
   },
   {
+   "id": "k-tearamoana",
+   "kind": "kayak",
+   "name": "Te Ara Moana 카약길",
+   "area": "Maraetai 동쪽",
+   "geo": "Omana Regional Park, Auckland",
+   "ll": [
+    -36.875,
+    175.018
+   ],
+   "home": "https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/coastal-marine/te-aro-moana.html",
+   "ages": [
+    "teen",
+    "adult"
+   ],
+   "indoor": false,
+   "no_fees": true,
+   "free": true,
+   "note": "오클랜드 동쪽 해안을 따라 가는 시의회의 씨카약 코스예요. 방수 연락 수단 2가지를 챙기라고 안내해요. 지도 위치는 대략이에요."
+  },
+  {
+   "kind": "jetski",
+   "ages": [
+    "adult"
+   ],
+   "indoor": false,
+   "id": "j-jetskihireakl",
+   "name": "Jet Ski Hire Auckland (대여)",
+   "area": "Maraetai",
+   "geo": "Maraetai Beach, Auckland",
+   "ll": [
+    -36.881,
+    175.041
+   ],
+   "home": "https://www.aucklandjetskihire.co.nz",
+   "pages": [
+    "https://www.aucklandjetskihire.co.nz/prices/"
+   ]
+  },
+  {
+   "kind": "jetski",
+   "ages": [
+    "adult"
+   ],
+   "indoor": false,
+   "id": "j-aucklandjetski",
+   "name": "Auckland Jetski Rentals (대여)",
+   "area": "Auckland",
+   "geo": "Auckland Jetski Rentals, Auckland",
+   "home": "https://jetskirental.co.nz",
+   "pages": [
+    "https://jetskirental.co.nz/"
+   ]
+  },
+  {
+   "kind": "jetski",
+   "ages": [
+    "adult"
+   ],
+   "indoor": false,
+   "id": "j-hibiscus",
+   "name": "Hibiscus Jet Ski Hire (대여)",
+   "area": "Whangaparāoa",
+   "geo": "67 Laurence Street, Whangaparaoa",
+   "ll": [
+    -36.632,
+    174.743
+   ],
+   "home": "https://hibiscusjetskihire.co.nz",
+   "pages": [
+    "https://hibiscusjetskihire.co.nz/"
+   ]
+  },
+  {
    "id": "f-redboats",
    "kind": "fishing",
    "name": "Red Boats (공개 낚시 보트)",

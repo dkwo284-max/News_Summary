@@ -874,5 +874,89 @@
    "note": "연회비와 입회비는 ‘POA(문의)’라고만 적혀 있어요. 신청할 때 추천인 6명이 필요하고, 돌려받지 못하는 접수비 $1,000은 입회하면 입회비에서 빼 줘요. 회원의 가족·배우자가 골프를 처음 시작할 때 2년까지 쓰는 Transitional 회원이 따로 있어요.",
    "note_en": "The annual and joining fees are listed only as “POA” (price on application). You need six referees, and the non-refundable $1,000 administration fee is credited towards the joining fee if you're accepted. There is a Transitional category, limited to two years, for new golfers who are partners or family of current members."
   }
+ },
+ "j-jetskihireakl": {
+  "web": {
+   "date": "2026-12-28",
+   "url": "https://www.aucklandjetskihire.co.nz/prices/",
+   "note": "연료비 별도, 대당 보증금 $1,000. 출발 장소(검색상 Maraetai)는 예약할 때 확인하세요. 지도 위치는 대략이에요.",
+   "note_en": "Fuel is extra and the bond is $1,000 per ski. Confirm the launch spot (Maraetai in search results) when booking. The map pin is approximate.",
+   "fees": [
+    {
+     "label": "1 hour (per ski, plus fuel)",
+     "kind": "hire",
+     "amount": 160,
+     "period": "once"
+    },
+    {
+     "label": "2 hours (plus fuel)",
+     "kind": "hire",
+     "amount": 270,
+     "period": "once"
+    },
+    {
+     "label": "4 hours (plus fuel)",
+     "kind": "hire",
+     "amount": 450,
+     "period": "once"
+    }
+   ]
+  }
+ },
+ "j-aucklandjetski": {
+  "web": {
+   "date": "2026-12-28",
+   "url": "https://jetskirental.co.nz/",
+   "note": "대당 보증금 $500. 타카푸나 해변의 대여점이 따로 검색되는데 같은 곳인지는 확인하지 못했어요.",
+   "note_en": "Bond $500 per ski. Search also shows a hire firm at Takapuna beach; we couldn't confirm it is the same business.",
+   "fees": [
+    {
+     "label": "30 minutes",
+     "kind": "hire",
+     "amount": 120,
+     "period": "once"
+    },
+    {
+     "label": "1 hour",
+     "kind": "hire",
+     "amount": 200,
+     "period": "once"
+    },
+    {
+     "label": "2 hours",
+     "kind": "hire",
+     "amount": 350,
+     "period": "once"
+    },
+    {
+     "label": "4 hours",
+     "kind": "hire",
+     "amount": 550,
+     "period": "once"
+    }
+   ]
+  }
+ },
+ "j-hibiscus": {
+  "web": {
+   "date": "2026-12-28",
+   "url": "https://hibiscusjetskihire.co.nz/",
+   "note": "16세 이상, 보증금 $500. 시내에서 북쪽으로 약 40분이에요. 지도 위치는 대략이에요.",
+   "note_en": "Ages 16+, $500 bond. About 40 minutes north of the city. The map pin is approximate.",
+   "fees": [
+    {
+     "label": "30 minutes (from)",
+     "kind": "hire",
+     "amount": 149,
+     "period": "once"
+    },
+    {
+     "label": "1 hour (from)",
+     "kind": "hire",
+     "amount": 229,
+     "period": "once"
+    }
+   ]
+  }
  }
 }

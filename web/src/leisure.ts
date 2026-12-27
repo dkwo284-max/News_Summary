@@ -13,7 +13,7 @@ type H = <K extends keyof HTMLElementTagNameMap>(
   ...children: (Node | string | null | undefined)[]
 ) => HTMLElementTagNameMap[K];
 
-type Kind = "golf" | "sailing" | "kayak" | "fishing" | "kids" | "swim" | "sports" | "walk" | "gym" | "tennis" | "climb" | "studio";
+type Kind = "golf" | "sailing" | "kayak" | "jetski" | "fishing" | "kids" | "swim" | "sports" | "walk" | "gym" | "tennis" | "climb" | "studio";
 type SpotType = "ramp" | "pier" | "beach" | "playground" | "splash" | "gym" | "studio" | "tennis" | "basketball" | "outgym" | "skate";
 interface Fee { label: string; kind: string; amount: number; period: string; quote?: string; source?: string }
 interface Rating { v: number; n?: number; asof?: string }
@@ -47,7 +47,8 @@ export interface LeisureOpts {
 const KINDS: { key: Kind; label: string; icon: string; color: string; activity: Activity }[] = [
   { key: "golf", label: "골프", icon: "⛳", color: "#16a34a", activity: "golf" },
   { key: "sailing", label: "요트·세일링", icon: "⛵", color: "#2563eb", activity: "sailing" },
-  { key: "kayak", label: "카약·패들", icon: "🛶", color: "#0d9488", activity: "kayak" },
+  { key: "kayak", label: "씨카약·패들", icon: "🛶", color: "#0d9488", activity: "kayak" },
+  { key: "jetski", label: "제트스키", icon: "🚤", color: "#0369a1", activity: "jetski" },
   { key: "fishing", label: "낚시", icon: "🎣", color: "#7c3aed", activity: "fishing" },
   { key: "kids", label: "키즈카페·가족", icon: "🧸", color: "#ec4899", activity: "kids" },
   { key: "swim", label: "수영·워터", icon: "🏊", color: "#0ea5e9", activity: "swim" },
@@ -87,7 +88,7 @@ const GROUPS: { key: string; label: string; icon: string; kinds: Kind[]; spot?: 
   { key: "water", label: "물놀이·수영", icon: "💦", kinds: ["swim"] },
   { key: "sport", label: "어린이 스포츠·태권도", icon: "🥋", kinds: ["sports"] },
   { key: "outdoor", label: "걷기·자전거 코스", icon: "🚶", kinds: ["walk"] },
-  { key: "sea", label: "요트·카약·낚시", icon: "⛵", kinds: ["sailing", "kayak", "fishing"] },
+  { key: "sea", label: "요트·씨카약·제트스키·낚시", icon: "⛵", kinds: ["sailing", "kayak", "jetski", "fishing"] },
   { key: "gym", label: "헬스·피트니스 (체인 비교)", icon: "🏋️", kinds: ["gym"], spot: "gym" },
   { key: "tennis", label: "테니스·라켓 클럽", icon: "🎾", kinds: ["tennis"], spot: "tennis" },
   { key: "climb", label: "클라이밍", icon: "🧗", kinds: ["climb"] },
@@ -169,7 +170,7 @@ const unreadSince = (f: Facility): string => (f.unread && f.checked && f.unread 
 const statusText = (f: Facility): string => (f.status === "closed" && f.kind === "golf" ? T("정회원 마감", "Full membership closed") : STATUS[f.status ?? ""] ?? f.status ?? "");
 const kindInfo = (k: Kind) => KINDS.find((x) => x.key === k) ?? KINDS[0];
 const DEFAULT_AGES: Record<Kind, Age[]> = {
-  golf: ["teen", "adult"], sailing: ["kid", "teen", "adult", "family"], kayak: ["teen", "adult", "family"], fishing: ["kid", "teen", "adult", "family"],
+  golf: ["teen", "adult"], sailing: ["kid", "teen", "adult", "family"], kayak: ["teen", "adult", "family"], jetski: ["adult"], fishing: ["kid", "teen", "adult", "family"],
   kids: ["baby", "kid", "family"], swim: ["baby", "kid", "teen", "adult", "family"], sports: ["kid", "teen"], walk: ["baby", "kid", "teen", "adult", "family"],
   gym: ["teen", "adult"], tennis: ["kid", "teen", "adult", "family"], climb: ["kid", "teen", "adult", "family"], studio: ["adult"],
 };
@@ -262,7 +263,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
   const VIEWS: { key: View; icon: string; label: string; short: string }[] = [   // short: 폰 폭에서 쓰는 이름(다섯 개가 한 줄에 다 보이게)
     { key: "today", icon: "✨", label: T("오늘 뭐 하지", "What to do today"), short: T("오늘", "Today") }, { key: "trip", icon: "🧭", label: T("이달의 여행지", "Where to go"), short: T("여행지", "Trips") },
     { key: "map", icon: "🗺️", label: T("지도·전체 목록", "Map & full list"), short: T("지도", "Map") }, { key: "member", icon: "💳", label: T("회원권·비용", "Memberships & costs"), short: T("회원권", "Fees") },
-    { key: "rules", icon: "🎣", label: T("낚시·안전 규칙", "Fishing & safety rules"), short: T("규칙", "Rules") }];
+    { key: "rules", icon: "🎣", label: T("낚시·해상 규칙", "Fishing & water rules"), short: T("규칙", "Rules") }];
   const views = Object.fromEntries(VIEWS.map((v) => [v.key, h("div", { class: "lview" })])) as unknown as Record<View, HTMLElement>;
   const viewBar = h("div", { class: "lview-bar", role: "tablist", "aria-label": "레저 화면" });
   let view: View = (() => {
@@ -634,8 +635,8 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
       { label: "✨ 전체", kinds: null },
       { label: "👨‍👩‍👧 아이와", kinds: ["kids", "swim", "sports", "walk", "climb", "tennis"] },
       { label: "🏋️ 운동", kinds: ["gym", "tennis", "climb", "studio", "sports", "golf"] },
-      { label: "💦 물놀이", kinds: ["swim", "kayak", "sailing", "fishing"] },
-      { label: "⛵ 바다·골프", kinds: ["sailing", "kayak", "fishing", "golf"] },
+      { label: "💦 물놀이", kinds: ["swim", "kayak", "jetski", "sailing", "fishing"] },
+      { label: "⛵ 바다·골프", kinds: ["sailing", "kayak", "jetski", "fishing", "golf"] },
     ];
     const presetRow = h("div", { class: "chips", role: "group", "aria-label": "빠른 묶음" }, h("span", { class: "eth-rowlabel" }, "묶음"), ...PRESETS.map((pr) => {
       const set = new Set<Kind>(pr.kinds ?? KINDS.map((k) => k.key));
@@ -1129,6 +1130,27 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
         o.link("https://fishandgame.org.nz", "🐟 Fish & Game 면허")));
   }
 
+  function paddleRules(): HTMLElement {
+    const li = (ko: string, en: string) => h("li", {}, T(ko, en));
+    return h("section", { class: "hood-card" }, h("h2", {}, T("🚤 제트스키·씨카약 타기 전에", "🚤 Before you jet ski or sea kayak")),
+      h("h3", {}, T("제트스키", "Jet ski")),
+      h("ul", { class: "leisure-fees" },
+        li("내 제트스키는 오클랜드 하버마스터에 등록해야 해요(한 번만). 등록 없이 타면 벌금 $200.", "Your own jet ski must be registered with the Auckland harbourmaster (once only). Riding unregistered can be fined $200."),
+        li("면허는 없지만 10노트 넘게 달릴 수 있는 기종은 15세부터예요. 대여점은 16세 이상을 요구하는 곳이 있어요.", "No licence is needed, but you must be 15+ for a craft that can exceed 10 knots. Some hire firms require 16+."),
+        li("해안 200m 안, 다른 배·사람 50m 안에서는 5노트 이하.", "5 knots or less within 200 m of shore, or within 50 m of another boat or person."),
+        li("구명조끼는 꼭 입으세요. 착용 의무를 넓히는 오클랜드 조례 개정안이 2026년에 검토됐는데, 확정 여부는 확인하지 못했어요.", "Always wear a lifejacket. Auckland consulted in 2026 on widening the wearing rule; whether it passed is not confirmed here.")),
+      h("h3", {}, T("씨카약", "Sea kayak")),
+      h("ul", { class: "leisure-fees" },
+        li("구명조끼를 입고, 방수 연락 수단을 2가지(방수팩에 넣은 휴대폰 + VHF 무전기·PLB 등) 챙기세요.", "Wear a lifejacket and carry two waterproof ways to call for help (e.g. a phone in a dry bag plus a VHF radio or PLB)."),
+        li("어디로 가서 언제 돌아오는지 육지의 누군가에게 알리고, 바람·조석 예보를 먼저 보세요.", "Tell someone ashore where you're going and when you'll be back, and check the wind and tide first.")),
+      h("p", { class: "muted small" }, T("2026년 12월에 검색 결과로 확인한 내용이에요. 타기 전에 아래 공식 페이지를 확인하세요.", "Checked through search results in December 2026. See the official pages below before you go.")),
+      h("div", { class: "hood-links" },
+        o.link("https://at.govt.nz/maritime-safety/jetskis-personal-watercraft", T("🚤 AT 제트스키 규칙·등록", "🚤 AT jet ski rules & registration")),
+        o.link("https://at.govt.nz/maritime-safety/water-safety", T("🛟 AT 해상 안전", "🛟 AT water safety")),
+        o.link("https://www.aucklandcouncil.govt.nz/en/parks-recreation/get-outdoors/coastal-marine/te-aro-moana.html", T("🛶 Te Ara Moana 카약 길", "🛶 Te Ara Moana kayak trail")),
+        o.link("https://www.metservice.com/marine", T("🌊 해상 예보", "🌊 Marine forecast"))));
+  }
+
   function renderAll() {
     renderPicker();
     renderWeekend();
@@ -1152,7 +1174,7 @@ export async function leisureView(h: H, o: LeisureOpts): Promise<HTMLElement> {
     sizeBtn.textContent = big ? "⤡ 지도 작게" : "⤢ 지도 크게";
     setTimeout(() => map?.invalidateSize(), 50);
   });
-  views.rules.append(fishingRules(), h("section", { class: "hood-card" }, h("h2", {}, "🏊 물놀이 전에"),
+  views.rules.append(paddleRules(), fishingRules(), h("section", { class: "hood-card" }, h("h2", {}, "🏊 물놀이 전에"),
     h("ul", { class: "leisure-fees" }, h("li", {}, "해변·항구 풀은 Safeswim 에서 수질과 안전 깃발을 먼저 확인하세요."), h("li", {}, "스플래시 패드·학교 수영장은 여름철(보통 11~3월)과 날씨 좋은 날에만 열어요."),
       h("li", {}, "자외선 지수가 6 이상이면 선크림·모자·래시가드를 챙기세요(뉴질랜드 여름은 한국보다 훨씬 강해요).")),
     h("div", { class: "hood-links" }, o.link("https://safeswim.org.nz", "🌊 Safeswim 수질·안전"), o.link("https://www.metservice.com/towns-cities/locations/auckland", "🌤️ MetService 오클랜드"))));

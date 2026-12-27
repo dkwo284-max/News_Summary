@@ -10,7 +10,7 @@ export interface Hourly {
 }
 export interface DayStats { date: string; temp: number; rain: number; wind: number; gust: number; wave: number | null }
 export interface Verdict { level: Level; text: string }
-export type Activity = "golf" | "sailing" | "kayak" | "fishing" | "kids" | "swim" | "sports" | "walk" | "gym" | "tennis" | "climb" | "studio";
+export type Activity = "golf" | "sailing" | "kayak" | "jetski" | "fishing" | "kids" | "swim" | "sports" | "walk" | "gym" | "tennis" | "climb" | "studio";
 
 const avg = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : 0);
 const nums = (xs: (number | null | undefined)[]) => xs.filter((x): x is number => typeof x === "number" && Number.isFinite(x));
@@ -52,6 +52,11 @@ export function verdict(activity: Activity, d: DayStats): Verdict {
   if (activity === "kayak") {
     if (d.wind > 15 || d.gust > 22 || wave > 0.9) return { level: "bad", text: `비추천 — ${facts}` };
     if (d.wind <= 10 && d.gust <= 16 && wave <= 0.5) return { level: "good", text: `잔잔함 — ${facts}` };
+    return { level: "ok", text: `보통 — ${facts}` };
+  }
+  if (activity === "jetski") {
+    if (d.wind > 20 || d.gust > 28 || wave > 1.0 || d.rain >= 70) return { level: "bad", text: `비추천 — ${facts}` };
+    if (d.wind <= 12 && d.gust <= 20 && wave <= 0.6 && d.rain < 40) return { level: "good", text: `잔잔함 — ${facts}` };
     return { level: "ok", text: `보통 — ${facts}` };
   }
   if (activity === "sports") {
