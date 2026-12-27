@@ -1,6 +1,13 @@
 {
   "_": "'사는 사람들' 카드의 발표 숫자. 새 발표가 나오면 손으로 고침: 값 + 문장(ko·en) + 출처(src) + until(이 날짜가 지나면 화면에서 '지난 자료'로 흐려짐). 숫자는 기사·발표 요약에서 옮긴 것이고 원문 통계표는 열어 보지 않음 (2026-12-25 기준)",
   "kr": {
+    "pir": {
+      "year": ["2024", "2025"],
+      "rows": [["서울", "Seoul", 13.9, 11.7], ["수도권", "Capital region", 8.7, 8.2], ["경기", "Gyeonggi", 6.9, 7.5], ["인천", "Incheon", 6.6, 6.1], ["전국", "All Korea", 6.3, 6.3], ["광역시 등", "Other metros", 6.3, 5.8], ["도 지역", "Provinces", 4.0, 3.8]],
+      "seoul": [["2021", 14.1], ["2022", 15.2], ["2023", 13.0], ["2024", 13.9], ["2025", 11.7]],
+      "until": "2027-11-30",
+      "src": [{ "t": "2025년도 주거실태조사 (한국경제 2026.11.17)", "en": "2025 Korea Housing Survey (Hankyung, 17 Nov 2026)", "u": "https://www.hankyung.com/article/2026111726121" }, { "t": "서울 5년 값·하락 이유 (데일리안)", "en": "Seoul five-year figures and why they fell (Dailian)", "u": "https://www.dailian.co.kr/news/view/1716237/%EA%B5%AD%ED%86%A0%EB%B6%80-%E2%80%9C%EC%84%9C%EC%9A%B8-%EC%A7%91%EA%B0%92-%EC%98%AC%EB%9E%90%EC%A7%80-PIR-%ED%95%98-2026" }]
+    },
     "funds": {
       "when": { "ko": "2026년 1~4월", "en": "Jan–Apr 2026" }, "total": { "ko": "36조 원", "en": "₩36 trillion" },
       "rows": [["sale", 32.9], ["deposit", 17.1], ["stock", 6.6], ["gift", 6.4], ["loan", 23.6], ["tenant", 6.6], ["other", 6.8]],

@@ -4,7 +4,7 @@ import { md, sign, svgEl, type H } from "./regionmap";
 import { areaSelect, chipRow, f1, fold, GREY, heat, heatLegend, isEN, level, mFull, mOnly, mShort, paint, rankList, shapeMap, src, stepBar, store, T, trendLine, vsNow, whenCard, whenCell,
   whenCls, whenLegend, whenPaint, type Cell, type Peak, type RankRow, type Shape, type When } from "./pricemap";
 import { weeklyLine, type QVal, type Week } from "./krweekly";
-import { krBuyers, loadBuyers, type Buyers, type KrDeals } from "./buyers";
+import { krBuyers, pirCard, loadBuyers, type Buyers, type KrDeals } from "./buyers";
 import { loadSignal, signalCard } from "./hsignal";
 
 type Kind = "trade" | "jeonse" | "wolse";
@@ -55,7 +55,7 @@ export function seoulView(h: H, d: Seoul, shp: KrShapes | null, pub: Buyers | nu
       from: d.sources.slice(0, 1).map((x) => ({ url: x.url, label: T("국토교통부 아파트 매매 실거래가", "MOLIT apartment sale records") })) });
     if (card) sigSlot.replaceWith(card);
   });
-  return h("div", { class: "hp" }, mapCard(h, d, shp), pub ? krBuyers(h, pub, d.buyers, shp, { name: mapName, size: zoom }) : null, d.bands ? bandCard(h, d.bands, d.provisional) : null, sigSlot);
+  return h("div", { class: "hp" }, mapCard(h, d, shp), pub ? pirCard(h, pub, "kr") : null, pub ? krBuyers(h, pub, d.buyers, shp, { name: mapName, size: zoom }) : null, d.bands ? bandCard(h, d.bands, d.provisional) : null, sigSlot);
 }
 /** 지도 글씨 크기와 이름. 영어 이름은 길어서 칸보다 넓으면 숫자만 적음 */
 const zoom = (a: Shape) => (a.r > 17 ? 10.5 : a.r > 13 ? 9.6 : a.r > 10 ? 8.6 : 7.6) * (isEN() ? 0.82 : 1);

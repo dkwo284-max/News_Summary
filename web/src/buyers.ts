@@ -16,6 +16,7 @@ export interface NzRules { dep: number; dti: number; years: number }
 export interface NzLend { m: string; total: number; totalYoy: number; invYoy: number; high: number }
 export interface Buyers {
   kr: {
+    pir: Pub & { year: [string, string]; rows: [string, string, number, number][]; seoul: Pt[] };
     funds: Pub & { when: Say; total: Say; rows: Pt[] }; loan: Pub & { a: Say; b: Say; rows: [string, number, number][]; say: Say };
     rules: Pub & KrRules; load: Pub & { pts: Pt[]; say: Say }; mood: (Pub & { k: string; name: Say; note: Say; ref: number; pts: Pt[] })[];
   };
@@ -213,6 +214,30 @@ function card(h: H, key: string, meta: string, views: { k: string; t: string; bo
 }
 const VIEWS = (): [string, string, string] => [T("💰 무슨 돈으로", "💰 Whose money"), T("🧮 살 여력", "🧮 Can I buy"), T("🌡️ 심리", "🌡️ Mood")];
 
+/** PIR(소득 대비 집값) 카드. 한국은 조사 두 해, 뉴질랜드는 오랜 평균과 지금 (buyers.json) */
+export function pirCard(h: H, b: Buyers, c: "kr" | "nz"): HTMLElement {
+  const id = `pir-${c}`, kr = c === "kr", P: Pub = kr ? b.kr.pir : b.nz.ratio;
+  const rows = kr
+    ? b.kr.pir.rows.map(([k, e, a, v]) => ({ n: T(k, e), a, b: v, txt: v.toFixed(1), tip: T(`${k} ${a}배 → ${v}배`, `${e} ${a}× → ${v}×`) }))
+    : b.nz.ratio.rows.map(([k, e, v, avg], i) => ({ n: T(k, e), a: avg, b: v, txt: v.toFixed(1), tip: T(`${k} ${v}배, 오랜 평균 ${avg}배`, `${e} ${v}×, long-run average ${avg}×`),
+      more: i ? undefined : [b.nz.ratio.peak[1], T(`${b.nz.ratio.peak[0]}년 ${b.nz.ratio.peak[1]}`, `${b.nz.ratio.peak[0]}: ${b.nz.ratio.peak[1]}`)] as [number, string] }));
+  const top = kr ? rows[0] : rows[1], Y = b.kr.pir.year;
+  const notes = kr
+    ? [T(`서울 5년: ${b.kr.pir.seoul.map(([, v]) => v.toFixed(1)).join(" → ")}배 (${b.kr.pir.seoul[0][0]}~${Y[1]}년)`, `Seoul over five years: ${b.kr.pir.seoul.map(([, v]) => v.toFixed(1)).join(" → ")}× (${b.kr.pir.seoul[0][0]}–${Y[1]})`),
+      T("국토교통부 주거실태조사의 자기 집에 사는 가구 중간값이에요. 2025년 서울이 내려간 것은 조사 시점(6월) 뒤의 상승이 빠지고 값싼 집 응답이 늘어난 영향이 있어, 집값이 내렸다는 뜻은 아니에요.", "Median for owner households in the government Housing Survey. Seoul’s 2025 fall partly reflects the June survey date and more cheaper homes in the sample; it does not mean prices fell."),
+      T("기사에서 옮긴 숫자이고 원문 통계표는 열어 보지 않았어요.", "Taken from news reports; the original tables were not opened.")]
+    : [T("Cotality가 낸 중간 집값 ÷ 중간 가구 연소득이에요. 기사에서 옮긴 숫자예요.", "Cotality’s median house price ÷ median household income, taken from a news report.")];
+  return h("section", { class: "costs hp-card by", "aria-labelledby": id },
+    h("div", { class: "board-head" }, h("h2", { id }, T("📏 PIR · 소득 대비 집값", "📏 PIR · price to income")), h("span", { class: "board-meta" }, kr ? T(`${Y[1]}년 조사`, `${Y[1]} survey`) : T("오클랜드·전국", "Auckland and New Zealand"))),
+    pubBox(h, P,
+      h("div", { class: "hp-big" }, h("span", {}, kr ? T("서울", "Seoul") : T("오클랜드", "Auckland")), h("b", { class: "by-own" }, T(`${top.b.toFixed(1)}배`, `${top.b.toFixed(1)}×`)), h("span", {}, T(`소득을 모두 모아도 ${top.b.toFixed(1)}년`, `${top.b.toFixed(1)} years of all income`))),
+      two(h, [h3(h, kr ? T(`지역별 · ○ ${Y[0]}년 → ● ${Y[1]}년`, `By region · ○ ${Y[0]} → ● ${Y[1]}`) : T("지역별 · ● 지금  ┃ 오랜 평균", "By region · ● now  ┃ long-run average")),
+          dumbbell(rows, kr ? { lo: 2, hi: 16, ticks: [4, 8, 12, 16], unit: T("배", "×"), left: isEN() ? 92 : 62, c: "own", label: T("지역별 PIR", "PIR by region") }
+            : { lo: 4, hi: 10, ticks: [4, 6, 8, 10], unit: T("배", "×"), left: 92, c: "own", mark: true, label: T("지역별 PIR", "PIR by region") })],
+        [...notes.map((x) => h("p", { class: "hp-meta" }, x)), h("p", { class: "hp-meta" }, T("한국과 뉴질랜드는 계산 방식이 달라 숫자를 바로 비교하면 안 돼요.", "Korea and New Zealand are measured differently, so do not compare the two directly."))])),
+    from(h, [P]));
+}
+
 // ── 한국 ──
 export function krBuyers(h: H, b: Buyers, d: KrDeals | undefined, shp: { w: number; h: number; areas: Shape[] } | null, look: { name: (a: Shape) => string | null; size: (a: Shape) => number }): HTMLElement {
   const B = b.kr, S = new Map((shp?.areas ?? []).map((a) => [a.k, a])), nm = (c: string) => { const a = S.get(c); return a ? T(a.ko, a.en) : c; }, sh = (c: string) => { const a = S.get(c); return a ? T(a.s ?? a.ko, a.es) : c; };
@@ -354,16 +379,13 @@ export function nzBuyers(h: H, b: Buyers, auto: (Pub & NzLend) | null, areas: Re
     update();
     return h("div", {}, h("p", { class: "hp-meta" }, tag(h, T("자동", "Automatic")), " ", T("동네 중간 매매가(정부 자료, 매달) · 은행 금리(매일) · 대출 규정", "Median prices (government, monthly) · bank rates (daily) · lending rules"), old(h, R)),
       h("div", { class: "by-in" }, cash.el, inc.el), own,
-      two(h, [out, mapBox, tealBar(h, ["5%", "12%", "20%", "30%"], T("색이 강할수록 예산에 여유가 큰 곳 · 회색은 중간 집값이 예산보다 비싼 곳", "Stronger colour = more room in the budget · grey = median price above budget")), pickLine],
-        [pubBox(h, B.ratio, h3(h, T("집값은 소득의 몇 배인가 · ● 지금  ┃ 오랜 평균", "Price as a multiple of income · ● now  ┃ long-run average")),
-          dumbbell(B.ratio.rows.map(([k, e, v, avg], i) => ({ n: T(k, e), a: avg, b: v, txt: v.toFixed(1), tip: T(`${k} ${v}배, 오랜 평균 ${avg}배`, `${e} ${v}×, long-run average ${avg}×`), more: i ? undefined : [B.ratio.peak[1], T(`${B.ratio.peak[0]}년 ${B.ratio.peak[1]}`, `${B.ratio.peak[0]}: ${B.ratio.peak[1]}`)] as [number, string] })),
-            { lo: 4, hi: 10, ticks: [4, 6, 8, 10], unit: T("배", "×"), left: 92, c: "own", mark: true, label: T("소득 대비 집값", "Price to income") }) as unknown as Node)]),
+      two(h, [out], [mapBox, tealBar(h, ["5%", "12%", "20%", "30%"], T("색이 강할수록 예산에 여유가 큰 곳 · 회색은 중간 집값이 예산보다 비싼 곳", "Stronger colour = more room in the budget · grey = median price above budget")), pickLine]),
       fold(h, open, "how", T("ⓘ 계산 방법과 자료", "ⓘ Method and sources"), () => [h("ul", { class: "hz-notes" }, ...[
         T(`예산은 '자기 돈이 집값의 ${R.dep}%가 되는 값'과 '내 돈 + 소득의 ${R.dti}배' 가운데 작은 쪽이에요. 은행은 이보다 높은 비율로 빌려줄 수 있는 몫이 정해져 있어 예외도 있어요.`, `The budget is the smaller of ‘the price your money covers ${R.dep}% of’ and ‘your money + ${R.dti} times income’. Banks may lend beyond this within a set quota, so there are exceptions.`),
         T("실제 대출은 생활비, 다른 빚, 은행이 시험하는 더 높은 금리 때문에 이보다 적을 수 있어요. 변호사·점검 비용은 넣지 않았어요.", "Actual loans can be smaller because of living costs, other debts and the higher test rate banks use. Legal and inspection costs are not included."),
         T("중간 매매가는 최근 1년에 팔린 집의 가운데 값이라, 아파트가 많은 시티는 낮게, 큰 집이 많은 곳은 높게 나와요.", "The median is the middle sale price over the last year, so the apartment-heavy city centre looks low and areas with large houses look high."),
         T("비자에 따라 집을 살 수 없거나 허가가 필요할 수 있어요. 은행 심사 결과나 투자 조언이 아니에요.", "Depending on your visa you may not be able to buy, or may need consent. This is not a bank decision or investment advice."),
-      ].map((x) => h("li", {}, x))), from(h, [R, B.ratio])]));
+      ].map((x) => h("li", {}, x))), from(h, [R])]));
   };
 
   const mood = (): Node => {

@@ -2,7 +2,7 @@
 import { sparkline } from "./home";
 import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
-import { loadBuyers, loadLending, nzBuyers } from "./buyers";
+import { loadBuyers, loadLending, nzBuyers, pirCard } from "./buyers";
 import { loadSignal, signalCard, signalLine } from "./hsignal";
 import { byPop, regionPop } from "./nzpop";
 
@@ -243,7 +243,7 @@ export function housingView(h: H, d: Housing): HTMLElement {
   const mapSlot = h("div", {}), sigSlot = h("div", {});
   root.append(mapSlot, sigSlot);
   void Promise.all([loadNzPrices(), loadNzShapes(), loadBuyers(), loadLending()])
-    .then(([p, s, b, l]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s, b && nzBuyers(h, b, l, p.areas, s, d.mortgage?.median?.y1 ?? null))); });
+    .then(([p, s, b, l]) => { if (p) mapSlot.replaceWith(nzPriceView(h, p, s, b && h("div", { class: "hp" }, pirCard(h, b, "nz"), nzBuyers(h, b, l, p.areas, s, d.mortgage?.median?.y1 ?? null)))); });
   // ①-3 집값 흐름 신호 (hsignal.ts)
   void Promise.all([loadSignal(), loadNzPrices(), loadNzShapes()]).then(([g, p, s]) => {
     const list = (xs?: { k: string; ko: string; en: string }[]) => [...(xs ?? [])].sort(byPop).map((a) => ({ k: a.k, t: T(a.ko, a.en) }));
