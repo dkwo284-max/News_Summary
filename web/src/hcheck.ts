@@ -5,7 +5,7 @@ import { svgEl, type H } from "./regionmap";
 import { mAdd, mFull, store, T } from "./pricemap";
 
 interface Area { p: (number | null)[]; s: (number | null)[]; yoy: number | null; lows: [string, string | null][] }
-export interface CheckData { first: string; period: string; rm: [string, string]; areas: Record<string, Area>; rates: { r3?: (number | null)[]; swap2?: (number | null)[]; swap3?: (number | null)[]; days?: (number | null)[] } }
+export interface CheckData { first: string; period: string; rm: [string, string]; areas: Record<string, Area>; rates: { r3?: (number | null)[]; swap2?: (number | null)[]; swap3?: (number | null)[] } }
 let cache: Promise<CheckData | null> | null = null;
 export const loadCheck = () => (cache ??= fetch("./data/housing-check.json", { cache: "no-cache" }).then((r) => (r.ok ? (r.json() as Promise<CheckData>) : null)).catch(() => null));
 
@@ -37,14 +37,13 @@ export function checkCard(h: H, d: CheckData, name: (k: string) => string, mortg
     const a = d.areas[pick], swap = d.rates.swap2, r = swap ?? d.rates.r3 ?? [], i = last(r);
     const rname = swap ? T("2년 스왑금리", "2-year swap rate") : T("3개월 금리(스왑금리 자료가 없어 대신 봄)", "3-month rate (no swap data, used instead)");
     const hi = Math.max(...r.slice(Math.max(0, i - 11), i + 1).filter((v): v is number => v != null)), drop = i < 0 ? 0 : hi - r[i]!;
-    const days = d.rates.days, j = days ? last(days) : -1;
     const stressNow = stress();
     return [
       { st: i < 0 ? "na" : drop >= 0.25 ? "ok" : "no", title: T("1. 금리 고점 통과", "1. Rates past their peak"), body: i < 0 ? [] : [
         T(`${rname} ${r[i]!.toFixed(2)}% (${mFull(rmAll[i])}), 최근 12개월 최고 ${hi.toFixed(2)}%. 최고에서 0.25%p 넘게 내려오면 충족이에요.`, `${rname}: ${r[i]!.toFixed(2)}% (${mFull(rmAll[i])}), 12-month high ${hi.toFixed(2)}%. Met once it is 0.25 points or more below that high.`)] },
       { st: a.yoy == null ? "na" : a.yoy >= 10 ? "ok" : "no", title: T("2. 거래 반등", "2. Sales picking up"), body: [
         a.yoy == null ? T("거래가 적은 곳이라 견주지 않아요.", "Too few sales here to compare.") : T(`최근 석 달 거래가 1년 전보다 ${a.yoy > 0 ? "+" : ""}${a.yoy}% (${mFull(d.period)}). +10% 이상이면 충족이에요.`, `Sales in the last three months: ${a.yoy > 0 ? "+" : ""}${a.yoy}% on a year earlier (${mFull(d.period)}). Met at +10% or more.`),
-        ...(j >= 0 ? [h("br", {}), T(`평균 매도 기간(전국) ${days![j]}일, 1년 전 ${days![j - 12] ?? "?"}일.`, `Days to sell (national): ${days![j]}, a year earlier ${days![j - 12] ?? "?"}.`)] : [h("br", {}), T("평균 매도 기간·매물 재고: 자료 없음.", "Days to sell and listings: no data.")]),
+        h("br", {}), T("평균 매도 기간·매물 재고: 무료 공개 자료를 찾지 못해 넣지 않았어요.", "Days to sell and listings: no free public data found, so not included."),
         h("br", {}), h("small", { class: "muted" }, T("과거에는 값이 안 오른 채 거래만 늘었던 때, 1년 뒤 오른 비율이 평소보다 낮았어요(60% · 평소 70%, 1981년부터). 이것만으로 바닥이라고 보지 마세요.", "Historically, when sales rose while prices were flat or falling, prices were higher a year later less often than usual (60% vs 70%, since 1981). Don't treat this alone as the bottom."))] },
       { st: "na", title: T("3. 할인 폭·경매 유찰", "3. Vendor discounts and passed-in auctions"), body: [
         T("무료 공개 자료를 찾지 못했어요. 집을 보러 갈 때 직접 확인하세요.", "No free public data found. Check these yourself at viewings."),

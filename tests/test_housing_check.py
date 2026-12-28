@@ -15,13 +15,13 @@ def test_lows_finds_price_low_and_earlier_sales_low():
 
 
 def test_pick_reads_columns_by_name():
-    rows = [("", "Swap rates", "", "Housing"), ("", "2 year", "3 year", "Median days to sell"), ("Unit", "%", "%", "Days"), ("Series Id", "a", "b", "c"),
-            (dt.datetime(2026, 1, 31), 3.1, 3.3, 41)]
-    got, _ = rm.pick(rows, {**rm.FILES["b2"], **rm.FILES["m10"]})
-    assert got == {"swap2": {"202601": 3.1}, "swap3": {"202601": 3.3}, "days": {"202601": 41.0}}
+    rows = [("", "Swap rates", ""), ("", "2 year", "3 year"), ("Unit", "%", "%"), ("Series Id", "a", "b"),
+            (dt.datetime(2026, 1, 31), 3.1, 3.3)]
+    got, _ = rm.pick(rows, rm.FILES["b2"])
+    assert got == {"swap2": {"202601": 3.1}, "swap3": {"202601": 3.3}}
 
 
 def test_find_link_prefers_monthly():
     html = '<a href="/x/hb2-daily.xlsx">d</a><a href="/x/hb2-monthly.xlsx">m</a>'
     assert rm.find_link(html, "b2").endswith("/x/hb2-monthly.xlsx")
-    assert rm.find_link(html, "m10") is None
+    assert rm.find_link('<a href="/x/hb2-daily-close.xlsx">d</a><a href="/x/hb2-monthly-close.xlsx">m</a>', "b2").endswith("/x/hb2-monthly-close.xlsx")

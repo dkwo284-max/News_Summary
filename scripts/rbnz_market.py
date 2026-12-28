@@ -1,9 +1,9 @@
-"""'매수 확인판'에 쓰는 중앙은행 자료: 2·3년 스왑금리(표 B2 월간)와 주택 평균 매도 기간(표 M10).
+"""'매수 확인판'에 쓰는 중앙은행 자료: 2·3년 스왑금리(표 B2 월말). 평균 매도 기간은 중앙은행 표(M10)에 없어 다루지 않는다.
 
 표 안에 해당 칸이 있는지는 칸 이름으로 찾는다. 없으면 그 항목만 비워 두고(화면에 '자료 없음') 칸 이름을 로그에 남긴다.
 접속 규칙은 nz_lending.py 와 같다(RBNZ-Automated-Agent, 부를 때마다 10초 쉼, 막히면 지난 파일 유지).
 
-출력: data/nz-market-rbnz.json {series: {swap2|swap3|days: {YYYYMM: 값}}}
+출력: data/nz-market-rbnz.json {series: {swap2|swap3: {YYYYMM: 값}}}
 """
 from __future__ import annotations
 
@@ -23,13 +23,12 @@ OUT = ROOT / "data" / "nz-market-rbnz.json"
 # 파일 이름 → {우리 이름: (칸의 묶음+이름에 모두 들어 있어야 하는 말, 값의 범위)}
 FILES = {
     "b2": {"swap2": ((r"swap", r"\b2[\s-]*year"), (-1, 25)), "swap3": ((r"swap", r"\b3[\s-]*year"), (-1, 25))},
-    "m10": {"days": ((r"days to sell",), (10, 200))},
 }
 
 
 def find_link(html: str, table: str) -> str | None:
     links = re.findall(r'href="([^"]+?\.xlsx[^"]*)"', html, re.I)
-    best = [x for x in links if re.search(rf"/h{table}(-monthly)?\.xlsx", x, re.I)]
+    best = [x for x in links if re.search(rf"/h{table}(-monthly(-close)?)?\.xlsx", x, re.I)]
     best.sort(key=lambda x: "monthly" not in x.lower())
     return urljoin(INDEX, best[0].replace("&amp;", "&")) if best else None
 
