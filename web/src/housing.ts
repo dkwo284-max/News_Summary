@@ -4,6 +4,7 @@ import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
 import { loadBuyers, loadLending, nzBuyers, pirCard } from "./buyers";
 import { loadSignal, signalCard, signalLine } from "./hsignal";
+import { checkCard, loadCheck } from "./hcheck";
 import { byPop, regionPop } from "./nzpop";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
@@ -247,10 +248,13 @@ export function housingView(h: H, d: Housing): HTMLElement {
   // ①-3 집값 흐름 신호 (hsignal.ts)
   void Promise.all([loadSignal(), loadNzPrices(), loadNzShapes()]).then(([g, p, s]) => {
     const list = (xs?: { k: string; ko: string; en: string }[]) => [...(xs ?? [])].sort(byPop).map((a) => ({ k: a.k, t: T(a.ko, a.en) }));
-    const card = g && p && signalCard(h, g, { c: "nz", pick: "nz", first: p.first, ix: (k) => p.areas[k]?.ix, from: p.sources.map((x) => ({ url: x.url, label: T("MCERT(옛 HUD) 주택가격지수·매매 통계", "MCERT (formerly HUD) house price index and sales") })),
+    let picked = "nz", check: ReturnType<typeof checkCard> | null = null;
+    const card = g && p && signalCard(h, g, { c: "nz", pick: "nz", onPick: (k) => { picked = k; check?.set(k); }, first: p.first, ix: (k) => p.areas[k]?.ix, from: p.sources.map((x) => ({ url: x.url, label: T("MCERT(옛 HUD) 주택가격지수·매매 통계", "MCERT (formerly HUD) house price index and sales") })),
       groups: [["", [{ k: "nz", t: T("뉴질랜드 전국", "All of New Zealand") }, { k: "rg:auckland", t: T("오클랜드 전체", "All of Auckland") }]], [T("오클랜드 구역", "Auckland local boards"), list(s?.lb.areas)], [T("시·군", "Councils"), list(s?.ta.areas)]] });
     if (!card) return;
     sigSlot.replaceWith(card);
+    const names = new Map<string, string>([["nz", T("뉴질랜드 전국", "All of New Zealand")], ["rg:auckland", T("오클랜드 전체", "All of Auckland")], ...[...list(s?.lb.areas), ...list(s?.ta.areas)].map((x) => [x.k, x.t] as [string, string])]);
+    void loadCheck().then((c) => { if (!c) return; check = checkCard(h, c, (k) => names.get(k) ?? k, d.mortgage?.median?.y1 ?? null, picked); card.after(check.el); });
     const go = h("button", { type: "button", class: "hg-go" }, T("자세히 ↓", "Details ↓"));
     go.addEventListener("click", () => card.scrollIntoView({ behavior: "smooth", block: "start" }));
     const l = signalLine(h, g, "nz", FLOW(), go);

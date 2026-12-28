@@ -18,6 +18,8 @@ on:
       - "scripts/nz_prices.py"
       - "scripts/nz_lending.py"
       - "scripts/housing_signal.py"
+      - "scripts/rbnz_market.py"
+      - "scripts/housing_check.py"
       - ".github/workflows/nz-prices.yml"
 
 permissions:
@@ -37,7 +39,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install -q -r requirements-housing.txt
-      - run: python -m pytest -q tests/test_nz_prices.py tests/test_nz_lending.py tests/test_housing_signal.py
+      - run: python -m pytest -q tests/test_nz_prices.py tests/test_nz_lending.py tests/test_housing_signal.py tests/test_housing_check.py
       - run: python scripts/nz_prices.py ${{ github.event.inputs.force == 'true' && '--force' || '' }}
       # 새 모기지 통계(중앙은행 C31): 중앙은행이 정한 자동 접속 조건대로 두 번만 부름. 막히면 지난 파일 유지
       - run: python scripts/nz_lending.py
@@ -45,13 +47,18 @@ jobs:
       # 집값 흐름 신호: 금리(OECD)를 못 받으면 지난 금리로, 한 나라가 안 되면 그 나라만 지난 값 유지
       - run: python scripts/housing_signal.py
         continue-on-error: true
+      # 매수 확인판: 스왑금리·매도 기간(중앙은행, 칸이 없으면 '자료 없음') → 지역별 집값·거래·금리를 한 파일로
+      - run: python scripts/rbnz_market.py
+        continue-on-error: true
+      - run: python scripts/housing_check.py
+        continue-on-error: true
       - name: Commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "daily-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in web/public/data/nz-prices.json web/public/data/nz-lending.json web/public/data/housing-signal.json data/nz-hpi-history.json data/rates-3m.json data/housing-signal-log.json; do if [ -f "$f" ]; then git add "$f"; fi; done
+          for f in web/public/data/nz-prices.json web/public/data/nz-lending.json web/public/data/housing-signal.json data/nz-hpi-history.json data/rates-3m.json data/housing-signal-log.json data/nz-market-rbnz.json web/public/data/housing-check.json; do if [ -f "$f" ]; then git add "$f"; fi; done
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "data: nz house prices and lending"
           ok=0

@@ -17,7 +17,7 @@ interface Part {
 }
 export interface HSignal { rule: { r: number; v: number; up: number; dn: number; move: number }; rates: string; nz?: Part; kr?: Part }
 /** 고를 지역: [묶음 이름, 지역들] · ix: 지금 = 100 지수, first: 그 첫 달 */
-export interface SignalOpt { c: "nz" | "kr"; groups: [string, { k: string; t: string }[]][]; ix: (k: string) => (number | null)[] | undefined; first: string; pick: string; from: { label: string; url: string }[] }
+export interface SignalOpt { c: "nz" | "kr"; groups: [string, { k: string; t: string }[]][]; ix: (k: string) => (number | null)[] | undefined; first: string; pick: string; from: { label: string; url: string }[]; onPick?: (k: string) => void }
 
 let cache: Promise<HSignal | null> | null = null;
 export const loadSignal = () => (cache ??= fetch("./data/housing-signal.json", { cache: "no-cache" }).then((r) => (r.ok ? (r.json() as Promise<HSignal>) : null)).catch(() => null));
@@ -128,6 +128,7 @@ export function signalCard(h: H, d: HSignal, o: SignalOpt): HTMLElement | null {
   function draw(): void {
     const a = P!.areas[pick], s = a.s, H3 = (t: string) => h("h3", { class: "hg-h" }, t);
     sel.value = pick;
+    o.onPick?.(pick);
     top.replaceChildren(
       h("div", {}, h("div", { class: `hg-now ${s}`, role: "status" }, h("i", { "aria-hidden": "true" }, IC[s]), h("div", {}, h("b", {}, word(s)), ...why(a).map(([k, v]) => h("span", {}, h("em", {}, k), v)))), warn(),
         H3(T("지금과 비슷했던 때, 1년 뒤에는", "A year after times like this")), bar(T("이 신호일 때", "With this signal"), all[s]), bar(T("평소 (신호 없이 본 전체)", "Usual (all months)"), all.b),
