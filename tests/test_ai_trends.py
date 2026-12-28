@@ -785,6 +785,7 @@ def test_number_words_and_thousands_are_not_invented_numbers():
     assert at._ok_text("바이두 샤오다, 기업 7천 곳 확보", "Baidu unveils Xiaoda AI assistant as enterprise platform reaches 7,000 companies", 60)
     assert at._ok_text("딥시크 모델, 5분 안에 웹 앱 침투", "DeepSeek Model Can Break Into Some Web Apps In Less Than Five Minutes", 60)
     assert at._ok_text("사용자 2만 5천 명", "25,000 users", 60)
+    assert at._ok_text("최고 에이전트도 일상 과제의 3분의 1 놓쳐", "Even top AI agents still miss nearly a third of everyday tasks", 60)
     assert not at._ok_text("바이두, 기업 8천 곳 확보", "Baidu platform reaches 7,000 companies", 60)
 
 

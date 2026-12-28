@@ -164,6 +164,7 @@ _SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billi
 _WORD_NUM = {w: str(n) for n, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)} | {
     "first": "1", "second": "2", "third": "3", "twice": "2", "double": "2", "doubles": "2", "triple": "3", "triples": "3",
     "fifteen": "15", "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
+_FRACTION = {"half": "2", "third": "3", "quarter": "4", "fifth": "5"}
 
 
 def _ko_units(s: str) -> set[str]:
@@ -190,6 +191,8 @@ def _ko_units(s: str) -> set[str]:
     for w in re.findall(r"[a-z]+", (s or "").lower()):  # Four Solutions → 4건, Six Months → 6개월
         if w in _WORD_NUM:
             out.add(_WORD_NUM[w])
+        if w in _FRACTION:  # nearly a third → 3분의 1
+            out.update({_FRACTION[w], "1"})
     return out
 
 
