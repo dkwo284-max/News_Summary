@@ -1974,7 +1974,7 @@ window.I18N_DICT = Object.assign(window.I18N_DICT || {}, {
 "아직 부동산 자료가 없어요. 매달 6일·20일에 갱신됩니다.": "No housing data yet. Updated on the 6th and 20th of each month.",
 "🏠 부동산 시장 한눈에": "🏠 Housing market at a glance",
 "집값·렌트·호주 비교 전체 보기 →": "See prices, rents & Australia comparison →",
-"🌡 지금 시장 온도": "🌡 Market temperature",
+"📊 지금 시장 한눈에": "📊 The market at a glance",
 "🇦🇺 호주와 얼마나 같이 움직이나": "🇦🇺 How closely NZ moves with Australia",
 "🏦 기준금리: 뉴질랜드 OCR vs 호주": "🏦 Policy rates: NZ OCR vs Australia",
 "🏘 지역별 주간 렌트": "🏘 Weekly rent by region",

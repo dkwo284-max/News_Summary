@@ -4,7 +4,7 @@ import { regionMap, ymFull, type KindCfg, type Trend } from "./regionmap";
 import { loadNzPrices, loadNzShapes, nzPriceView, nzWhenLine } from "./nzprice";
 import { loadBuyers, loadLending, nzBuyers, pirCard } from "./buyers";
 import { loadSignal, signalCard, signalLine } from "./hsignal";
-import { checkCard, loadCheck } from "./hcheck";
+import { checkCard, loadCheck, tempLine } from "./hcheck";
 import { byPop, regionPop } from "./nzpop";
 
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
@@ -234,11 +234,11 @@ export function housingView(h: H, d: Housing): HTMLElement {
     ocr ? tile(h, "기준금리 OCR", `${ocr.value.toFixed(2)}%`, ocr.previous != null && ocr.changed ? `${ocr.changed_on ? `${+ocr.changed_on.slice(5, 7)}월 ${+ocr.changed_on.slice(8)}일` : `${+ocr.changed.slice(5)}월`} ${ocr.value > ocr.previous ? "인상" : "인하"} · 이전 ${ocr.previous.toFixed(2)}%` : "",
       rba ? `호주 ${rba.value.toFixed(2)}% · 차이 ${(rba.value - ocr.value).toFixed(2)}%p` : undefined) : null,
   ].filter(Boolean) as HTMLElement[];
-  const flowSlot = h("div", {});
+  const flowSlot = h("div", {}), tempSlot = h("div", {});
   root.append(h("section", { class: "costs" },
-    h("div", { class: "board-head" }, h("h2", {}, "🌡 지금 시장 온도"), h("span", { class: "board-meta" }, `${d.updated.slice(0, 10)} 갱신`)),
+    h("div", { class: "board-head" }, h("h2", {}, "📊 지금 시장 한눈에"), h("span", { class: "board-meta" }, `${d.updated.slice(0, 10)} 갱신`)),
     commentaryBox(h, d),
-    h("div", { class: "hz-tiles hz-4" }, ...tiles), flowSlot,
+    h("div", { class: "hz-tiles hz-4" }, ...tiles), tempSlot, flowSlot,
     qv?.summary ? h("p", { class: "board-note" }, "QV 요약(원문): ", qv.summary, " ", qv.report_url ? ext(h, qv.report_url, "월간 보고서 ↗") : null) : null));
   // ①-2 집값 지도 (정부 지수, 시·군과 오클랜드 구역) — 다른 파일이라 받는 대로 끼워 넣음
   const mapSlot = h("div", {}), sigSlot = h("div", {});
@@ -254,7 +254,11 @@ export function housingView(h: H, d: Housing): HTMLElement {
     if (!card) return;
     sigSlot.replaceWith(card);
     const names = new Map<string, string>([["nz", T("뉴질랜드 전국", "All of New Zealand")], ["rg:auckland", T("오클랜드 전체", "All of Auckland")], ...[...list(s?.lb.areas), ...list(s?.ta.areas)].map((x) => [x.k, x.t] as [string, string])]);
-    void loadCheck().then((c) => { if (!c) return; check = checkCard(h, c, (k) => names.get(k) ?? k, d.mortgage?.median?.y1 ?? null, picked); card.after(check.el); });
+    void loadCheck().then((c) => { if (!c) return; check = checkCard(h, c, (k) => names.get(k) ?? k, d.mortgage?.median?.y1 ?? null, picked, d.rates?.nz ?? null); card.after(check.el);
+      const box = check.el, to = h("button", { type: "button", class: "hg-go" }, T("자세히 ↓", "Details ↓")), line = tempLine(h, c, to);
+      to.addEventListener("click", () => box.scrollIntoView({ behavior: "smooth", block: "start" }));
+      if (line) tempSlot.replaceWith(line);
+    });
     const go = h("button", { type: "button", class: "hg-go" }, T("자세히 ↓", "Details ↓"));
     go.addEventListener("click", () => card.scrollIntoView({ behavior: "smooth", block: "start" }));
     const l = signalLine(h, g, "nz", FLOW(), go);

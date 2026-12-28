@@ -20,6 +20,7 @@ on:
       - "scripts/housing_signal.py"
       - "scripts/rbnz_market.py"
       - "scripts/housing_check.py"
+      - "data/nz-market-notes.json"
       - ".github/workflows/nz-prices.yml"
 
 permissions:

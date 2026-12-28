@@ -2188,15 +2188,27 @@ small { font-size: max(12px, 80%); }
 @media (prefers-reduced-motion: reduce) { .tv-sheet[open] { animation: none; } }
 
 /* 매수 확인판 (hcheck.ts) */
+.hk { --z0: #2f6fb5; --z1: #7fb0d6; --z2: #f0a35e; --z3: #cf4a2c; } @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hk { --z0: #4f8fd6; --z1: #8dbbe0; --z2: #eba764; --z3: #e36a4d; } } :root[data-theme="dark"] .hk { --z0: #4f8fd6; --z1: #8dbbe0; --z2: #eba764; --z3: #e36a4d; }
+.hk .z0 { --z: var(--z0); } .hk .z1 { --z: var(--z1); } .hk .z2 { --z: var(--z2); } .hk .z3 { --z: var(--z3); }
+.hk-top { display: flex; align-items: center; gap: 14px; margin: 6px 0 14px; } .hk-deg { font-size: 3rem; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; padding-bottom: 4px; border-bottom: 5px solid var(--z); white-space: nowrap; flex: none; } .hk-verdict { margin: 0; line-height: 1.45; word-break: keep-all; } .hk-verdict b { font-size: 1.15rem; }
+.hk-chip { border-bottom: 3px solid var(--z); font-variant-numeric: tabular-nums; }
+.hk-tube { position: relative; height: 20px; border-radius: 999px; background: var(--line); margin: 0 7px; } .hk-tube i { position: absolute; top: 0; bottom: 0; background: var(--z); box-shadow: inset -2px 0 var(--surface); } .hk-tube i.off { opacity: .28; } .hk-tube i:first-child { border-radius: 999px 0 0 999px; } .hk-tube i.z3 { border-radius: 0 999px 999px 0; box-shadow: none; }
+.hk-tube em { position: absolute; top: -5px; bottom: -5px; border-left: 2px dashed var(--text); } .hk-tube strong { position: absolute; top: -5px; width: 14px; height: 30px; margin-left: -7px; border-radius: 7px; background: var(--text); border: 2px solid var(--surface); box-sizing: border-box; }
+.hk-scale { display: flex; margin: 8px 7px 0; font-size: 12px; color: var(--muted); } .hk-scale span { text-align: center; white-space: nowrap; }
+.hk-say { margin: 12px 0 0; line-height: 1.55; word-break: keep-all; }
+.hk-bins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .hk-bin { border: 1px solid var(--line); border-top: 5px solid var(--z); border-radius: 8px; padding: 6px 4px; text-align: center; display: grid; gap: 1px; min-width: 0; } .hk-bin span, .hk-bin small { font-size: 12px; color: var(--muted); } .hk-bin b { font-size: 1.05rem; } .hk-bin.on { box-shadow: 0 0 0 2px var(--text); } .hk-bin.on span { color: var(--text); font-weight: 700; }
 .hk-list { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
-.hk-list > li { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; min-width: 0; }
-.hk-h { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; }
-.hk-st { font-weight: 700; white-space: nowrap; color: var(--muted); } .hk-st.ok { color: var(--text); background: var(--accent-soft); border-radius: 999px; padding: 0 8px; } .hk-st.tight, .hk-st.no { color: var(--text); }
-.hk-b { font-size: max(12px, .82rem); line-height: 1.5; margin-top: 2px; word-break: keep-all; } .hk-b ul { margin: 4px 0 0; padding-left: 18px; }
-.hk-wrap { max-width: 480px; } .hk-ch { display: block; width: 100%; height: auto; touch-action: pan-y; }
-.hk-ch .hk-g { stroke: var(--line); } .hk-ch .hk-x { font-size: 9.5px; fill: var(--muted); } .hk-ch .hk-t { font-size: 10.5px; font-weight: 700; fill: var(--text); } .hk-ch .hk-v { font-size: 9.5px; font-weight: 700; fill: var(--text); }
+.hk-list > li { border: 1px solid var(--line); border-radius: 10px; min-width: 0; } @media (min-width: 760px) { .hk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+.hk-list summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 3px 8px; align-items: center; padding: 9px 12px; cursor: pointer; list-style: none; } .hk-list summary::-webkit-details-marker { display: none; }
+.hk-h { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; } .hk-line { grid-column: 1 / -1; font-size: max(12px, .85rem); line-height: 1.45; word-break: keep-all; }
+.hk-st { font-weight: 700; white-space: nowrap; } .hk-st.na, .hk-st.ask { color: var(--muted); } .hk-st.ok { background: var(--accent-soft); border-radius: 999px; padding: 0 8px; }
+.hk-bar { position: relative; height: 8px; border-radius: 999px; background: var(--line); } .hk-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--z); } .hk-bar em { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 2px dashed var(--muted); } .hk-sc { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; min-width: 2.2em; text-align: right; }
+.hk-b { font-size: max(12px, .82rem); line-height: 1.55; padding: 0 12px 10px; word-break: keep-all; overflow-wrap: anywhere; } .hk-notes { margin: 0 0 6px; padding-left: 18px; display: grid; gap: 4px; }
+.hk-wrap { max-width: 1000px; } .hk-ch { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.hk-ch .hk-g { stroke: var(--line); } .hk-ch .hk-x { font-size: 9.5px; fill: var(--muted); } .hk-ch .hk-t { paint-order: stroke; stroke: var(--surface); stroke-width: 5px; stroke-linejoin: round; font-size: 10.5px; font-weight: 700; fill: var(--text); } .hk-ch .hk-v { font-size: 9.5px; font-weight: 700; fill: var(--text); }
 .hk-ch .hk-l { fill: none; stroke-width: 1.8; stroke-linejoin: round; } .hk-ch .price { stroke: var(--text); } .hk-ch .sales { stroke: var(--muted); } .hk-ch .rate { stroke: var(--accent); } .hk-ch .rate2 { stroke: var(--accent); stroke-dasharray: 3 3; stroke-width: 1.2; }
 .hk-ch .hk-low { stroke-width: 1; } .hk-ch .hk-low.price { stroke: var(--text); stroke-dasharray: 4 3; } .hk-ch .hk-low.sales { stroke: var(--muted); stroke-dasharray: 1 3; stroke-width: 1.6; }
+.hk-ch .temp { stroke: var(--z3, var(--accent)); } .hk-ch .hk-warm { fill: var(--z2); opacity: .16; }
 .hk-ch .hk-cross { stroke: var(--accent); }
 .hk-read { min-height: 3em; }
 .hk-key { display: inline-block; width: 0; height: 11px; margin: 0 4px 0 6px; vertical-align: -1px; border-left: 2px dashed var(--text); } .hk-key.sales { border-left: 2px dotted var(--muted); }
