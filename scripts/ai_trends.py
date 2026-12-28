@@ -10,7 +10,8 @@
   기사 제목·설명에 없는 숫자가 들어간 문장은 버리고, 수치는 기사 원문에 있는 것만 남긴다(회사 발표·검증 전으로 표시).
 - 같은 사건 기사는 하나로 묶고(관련 기사 수 표시), 지난 판에서 이미 다룬 사건의 반복 보도는 점수를 크게 깎고
   새 사실이 더해진 후속은 조금만 깎아 이번 주에 처음 나온 정보가 위로 오게 한다.
-- 사건 기록(최근 90일)으로 회사별 12주 흐름·이번 주 뜬 키워드를 만든다. --backfill N 은 지난 N주를 한 주씩 모아
+- 카드에 넣지 않은 '다른 소식'과 지난 주 사건은 제목만 한국어로 옮긴다(Flash-Lite, 60건씩 — 옮긴 제목은 기록에 남아 다시 묻지 않음).
+- 사건 기록(최근 90일)으로 회사별 12주 흐름·이번 주 뜬 키워드·지난 11주 다시 보기(past)를 만든다. --backfill N 은 지난 N주를 한 주씩 모아
   1차 분류만 해 기록을 채운다(처음 한 번).
 - 지난 스냅숏과 비교한 순위 변화, 이미 분류·요약한 기사(다시 묻지 않음)는 ai-trends-history.json 에 쌓는다.
 - 개인 정보(CV 등)는 다루지 않는다. 개인 맞춤 적용은 비공개 앱 안에서만 한다.
@@ -83,6 +84,11 @@ KEEP_TOTAL = 48
 OTHERS_MAX = 90       # 화면 아래 '이번 주 다른 소식'(고르지 않은 관련 사건) 상한
 SEEN_DAYS = 60
 HIST_WEEKS = 12
+PAST_ROWS = 34        # 지난 주마다 화면에서 다시 볼 사건 수(회사마다 2건 먼저, 나머지는 중요도순)
+TITLE_BATCH = 60      # 제목만 옮기는 요청 하나에 넣는 제목 수
+TITLE_REQUESTS = 7    # 한 번 실행에서 제목 옮기기에 쓰는 요청 수 상한(평소 1회, 처음에는 지난 주 몫까지 여러 번)
+TITLE_MODELS = ["gemini-flash-lite-latest", "gemini-3.8-flash", "gemini-flash-latest"]  # 짧은 제목 번역은 하루 몫이 넉넉한 Flash-Lite 먼저
+SIZE_MAX = 225_000    # 비공개 앱 저장소의 문서 하나 상한(256KiB)에 맞춤 — 문자열로 한 번 더 감싼 크기(바이트)
 
 # (id, 표시 이름, 한국어 이름, 묶음, Google 뉴스 검색어, 제목에 있어야 하는 이름 정규식)
 COMPANIES = [
@@ -155,8 +161,14 @@ _SCALE = {"thousand": 1e3, "k": 1e3, "million": 1e6, "mn": 1e6, "m": 1e6, "billi
           "trillion": 1e12, "tn": 1e12, "t": 1e12}
 
 
+_WORD_NUM = {w: str(n) for n, w in enumerate("one two three four five six seven eight nine ten eleven twelve".split(), 1)} | {
+    "first": "1", "second": "2", "third": "3", "twice": "2", "double": "2", "doubles": "2", "triple": "3", "triples": "3",
+    "fifteen": "15", "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100"}
+
+
 def _ko_units(s: str) -> set[str]:
-    """'$17 billion'·'€230 Million' 을 한국어 단위(조·억·만)로 정확히 옮겼을 때 나오는 숫자들 — 170억, 2억 3000만(3천만)"""
+    """기사의 수를 한국어로 정확히 옮겼을 때 나오는 숫자들 — '$17 billion' → 170억, '€230 Million' → 2억 3000만(3천만),
+    '7,000' → 7천, 'Four' → 4"""
     out: set[str] = set()
     for m in re.finditer(r"(\d+(?:\.\d+)?)\s*(thousand|million|billion|trillion|bn|mn|tn|[kmbt])\b", (s or "").replace(",", ""), re.I):
         v = round(float(m.group(1)) * _SCALE[m.group(2).lower()])
@@ -168,6 +180,16 @@ def _ko_units(s: str) -> set[str]:
                 out.add(str(part))
                 if part >= 1000:  # 1500억 → 1천500억, 3000만 → 3천만
                     out.update({str(part // 1000), str(part % 1000)} - {"0"})
+    for m in re.finditer(r"(?<![\d.])(\d{4,9})(?![\d.])", (s or "").replace(",", "")):  # 7,000 → 7천, 25,000 → 2만 5천
+        man, rest = divmod(int(m.group(1)), 10**4)
+        for part in (man, rest):
+            if part:
+                out.add(str(part))
+                if part >= 1000 and part % 1000 == 0:
+                    out.add(str(part // 1000))
+    for w in re.findall(r"[a-z]+", (s or "").lower()):  # Four Solutions → 4건, Six Months → 6개월
+        if w in _WORD_NUM:
+            out.add(_WORD_NUM[w])
     return out
 
 
@@ -463,8 +485,33 @@ def remember_snapshot(snaps: list[dict], asof: str, rows: list[dict], keep: int 
     if not asof or not rows:
         return snaps
     snaps = [s for s in snaps if s.get("asof") != asof]
-    snaps.append({"asof": asof, "ranks": {x["model"]: x["rank"] for x in rows}})
+    snaps.append({"asof": asof, "ranks": {x["model"]: x["rank"] for x in rows}, **top_scores(rows)})
     return sorted(snaps, key=lambda s: s["asof"])[-keep:]
+
+
+def top_scores(rows: list[dict]) -> dict:
+    """그날 1위 점수 두 개: 중국 밖 기업(w)·중국 기업(cn) — 격차 흐름용"""
+    out = {}
+    for k, cn in (("w", False), ("cn", True)):
+        v = [x["score"] for x in rows if bool(x.get("cn")) is cn and x.get("score")]
+        if v:
+            out[k] = max(v)
+    return out
+
+
+def best_of(rows: list[dict], n: int = 14) -> list[dict]:
+    """회사마다 순위가 가장 높은 모델 하나씩(순위순)"""
+    out: dict[str, dict] = {}
+    for x in sorted(rows, key=lambda x: (x["rank"], -x["score"])):
+        if x.get("org") and x["org"].lower() not in out:
+            out[x["org"].lower()] = {k: x[k] for k in ("rank", "model", "org", "score", "lic", "cn")}
+    return list(out.values())[:n]
+
+
+def rank_history(snaps: list[dict], models: list[str]) -> dict:
+    """화면에 보이는 모델의 발표일별 순위와 그날 1위 점수(중국 밖·중국). 기록이 없던 날은 None"""
+    return {"dates": [s["asof"] for s in snaps], "ranks": {m: [(s.get("ranks") or {}).get(m) for s in snaps] for m in models},
+            "w": [s.get("w") for s in snaps], "cn": [s.get("cn") for s in snaps]}
 
 
 def collect_arena(client: httpx.Client, hist: dict, warnings: list[str]) -> dict:
@@ -482,7 +529,7 @@ def collect_arena(client: httpx.Client, hist: dict, warnings: list[str]) -> dict
         extra, _ = with_change(pick_extra(deep[n:]), snaps, asof, mark_new=False)
         store[bid] = remember_snapshot(snaps, asof, deep)
         boards.append({"id": bid, "label": label, "config": cfg, "category": cat, "asof": asof, "prev": prev, "rows": rows2,
-                       "extra": extra})
+                       "extra": extra, "best": best_of(deep), "hist": rank_history(store[bid], [x["model"] for x in rows2])})
         if asof:
             dates.append(asof)
     return {"asof": max(dates) if dates else "", "boards": boards, "src": "LMArena leaderboard-dataset (Hugging Face)",
@@ -710,7 +757,7 @@ def apply_triage(items: list[dict], hist: dict, llm, today: date, task: str = "r
                 if g is None:
                     continue
                 old = seen.get(x["id"], {})
-                keep = {kk: old[kk] for kk in ("title_ko", "summary_ko", "why_ko", "claims", "ko_tries") if old.get(kk)}
+                keep = {kk: old[kk] for kk in ("title_ko", "summary_ko", "why_ko", "claims", "ko_tries", "t_ko", "t_tries") if old.get(kk)}
                 if old.get("retried"):  # 예전 형식: 한국어 제목을 한 번 다시 물었음
                     keep["ko_tries"] = max(keep.get("ko_tries", 0), 1)
                 seen[x["id"]] = {"date": x["date"], **keep, **g}
@@ -980,12 +1027,123 @@ def apply_detail(sel: list[dict], hist: dict, llm, prev: dict) -> tuple[dict, li
     return lines, trends, week
 
 
+TITLE_SYSTEM = (
+    "너는 AI 업계 기사 제목을 한국어로 옮기는 번역가다. 제목(id)마다 ko 를 채운다.\n"
+    "- 뜻을 그대로 옮긴 자연스러운 한국어 기사 제목 45자 이내. 설명·평가를 덧붙이지 않는다. 제목이 중간에 잘려 있으면 아는 데까지만 옮긴다.\n"
+    "- 제목에 없는 숫자·날짜·이름을 넣지 않는다. 수는 제목에 적힌 값 그대로, 단위만 한국어로(예: $17 billion → 170억 달러).\n"
+    "- 회사 이름은 널리 쓰는 한국어 표기(오픈AI·구글·앤트로픽·딥시크·알리바바 등), 제품·모델·기능 이름은 영어 원문 그대로."
+)
+TITLE_SCHEMA = {"type": "object", "properties": {"items": {"type": "array", "items": {"type": "object", "properties": {
+    "id": {"type": "string"}, "ko": {"type": "string"}}, "required": ["id", "ko"], "additionalProperties": False}}},
+    "required": ["items"], "additionalProperties": False}
+
+
+def _is_ko(t: str | None) -> bool:
+    return bool(re.search(r"[가-힣]", t or ""))
+
+
+def event_ko(e: dict) -> str:
+    """사건의 한국어 제목(예전 기록은 title 에 한국어 제목이 들어 있음). 없으면 빈 문자열"""
+    return e.get("ko") or (e.get("title") if _is_ko(e.get("title")) else "") or ""
+
+
+def translate_titles(rows: list[dict], llm, max_requests: int = TITLE_REQUESTS) -> int:
+    """제목만 한국어로. rows: [{store(저장할 dict), title, co}] — 옮긴 제목은 store[t_ko], 물은 횟수는 store[t_tries](두 번까지).
+    기사 제목에 없는 숫자가 들어간 답과 한글이 없는 답은 버린다. 요청이 실패하면 거기서 멈추고 다음 실행에서 이어서."""
+    names, done = _names(), 0
+    for k in range(0, min(len(rows), TITLE_BATCH * max_requests), TITLE_BATCH):
+        batch = {f"t{i}": x for i, x in enumerate(rows[k:k + TITLE_BATCH], 1)}
+        user = "\n".join(f"[{i}] ({names.get(x['co'], x['co'])}) {x['title']}" for i, x in batch.items())
+        try:
+            r = llm.json_call(task="title", system=TITLE_SYSTEM, user=user, schema=TITLE_SCHEMA, max_tokens=12000)
+        except Exception as e:  # noqa: BLE001
+            log(f"info: 제목 옮기기 멈춤({done}/{len(rows)}): {type(e).__name__} {e}"[:220])
+            break
+        for x in batch.values():
+            x["store"]["t_tries"] = x["store"].get("t_tries", 0) + 1
+        for it in (r or {}).get("items", []):
+            x = batch.get(str(it.get("id")))
+            ko = _ok_text(it.get("ko"), x["title"], 64) if x else ""
+            if ko and _is_ko(ko):
+                x["store"]["t_ko"] = ko
+                done += 1
+    return done
+
+
+def apply_titles(shown: list[dict], hist: dict, llm, today: date) -> int:
+    """한국어 제목이 없는 것: 이번 주 기사(카드·다른 소식) 먼저, 그다음 지난 주 목록에 나올 사건(가까운 주부터)"""
+    seen = hist.setdefault("seen", {})
+    rows = []
+    for c in shown:
+        s = seen.get(c["rep"]["id"])
+        if s is not None and not s.get("title_ko") and not s.get("t_ko") and s.get("t_tries", 0) < 2 and not _is_ko(c["rep"]["title"]):
+            rows.append({"store": s, "title": c["rep"]["title"], "co": c["co"]})
+    n_now = len(rows)
+    dup: set[int] = set()
+    for _a, _b, _n, picks in reversed(weeks_pick(hist, today)):
+        for _d, e in picks:
+            if not event_ko(e) and not e.get("t_ko") and e.get("t_tries", 0) < 2 and e.get("title") and id(e) not in dup:
+                dup.add(id(e))
+                rows.append({"store": e, "title": e["title"], "co": e.get("co") or ETC[0]})
+    if not rows:
+        return 0
+    n = translate_titles(rows, llm)
+    for e in hist.get("events", {}).values():
+        if e.get("t_ko"):  # 사건 기록에는 ko 하나로
+            e["ko"] = e.pop("t_ko")
+            e.pop("t_tries", None)
+    log(f"info: 제목 옮기기 {n}/{len(rows)} (이번 주 {n_now} · 지난 주 {len(rows) - n_now})")
+    return n
+
+
+def weeks_pick(hist: dict, today: date, cap: int = PAST_ROWS) -> list[tuple[str, str, int, list[tuple[str, dict]]]]:
+    """지난 11주(이번 주 칸 빼고) — [(시작, 끝, 사건 수, [(날짜, 사건)])]. 회사마다 중요한 2건을 먼저 넣고 나머지는 중요도·최신순"""
+    out = []
+    for a, b in bins_of(today)[:-1]:
+        L = []
+        for e in hist.get("events", {}).values():
+            ds = [d for d in e.get("fresh") or [] if a <= d <= b]
+            if ds:
+                L.append((ds[0], e))
+        L.sort(key=lambda x: (-(x[1].get("imp") or 1), not x[1].get("shown"), -_ord(x[0]), x[1].get("title") or ""))
+        per: Counter = Counter()
+        first, rest = [], []
+        for x in L:
+            co = x[1].get("co") or ETC[0]
+            per[co] += 1
+            (first if per[co] <= 2 else rest).append(x)
+        out.append((a, b, len(L), (first + rest)[:cap]))
+    return out
+
+
+def past_of(hist: dict, today: date, cap: int = PAST_ROWS) -> list[dict]:
+    """지난 주 다시 보기(최근 주부터): rows = [날짜, 회사, 유형, 중요도, 제목(한국어가 있으면 한국어), 영어 제목(한국어가 있을 때만), 기타 기업 이름].
+    기사 주소는 길어서 넣지 않는다 — 화면에서 제목으로 Google 뉴스를 찾는 링크를 만든다."""
+    out = []
+    for a, b, n, picks in reversed(weeks_pick(hist, today, cap)):
+        rows = []
+        for d, e in picks:
+            ko, title = event_ko(e), e.get("title") or ""
+            rows.append([d, e.get("co") or ETC[0], e.get("type") or "other", e.get("imp") or 1, ko or title,
+                         title if ko and title != ko else "", (e.get("org") or "") if e.get("co") == ETC[0] else ""])
+        if rows:
+            out.append({"from": a, "to": b, "n": n, "rows": rows})
+    return out
+
+
+def packed_size(data: dict) -> int:
+    """비공개 앱 저장소에 들어갈 때의 크기: JSON 문자열을 다시 JSON 값으로 감싼 바이트 수"""
+    return len(json.dumps(json.dumps(data, ensure_ascii=False, separators=(",", ":")), ensure_ascii=False).encode("utf-8"))
+
+
 def news_item(c: dict, seen: dict) -> dict:
     x = c["rep"]
     g = seen.get(x["id"]) or {}
     y = {k: x[k] for k in ("id", "date", "title", "source", "url")}
     y["co"] = c["co"]
     y.update({k: g[k] for k in ("title_ko", "summary_ko", "why_ko") if g.get(k)})
+    if g.get("t_ko") and not y.get("title_ko"):
+        y["title_ko"] = g["t_ko"]
     y.update({"type": c["type"], "imp": c["imp"], "ai": c["ai"], "event": c["key"], "novel": c["novel"], "related": c["related"],
               "srcs": c["srcs"], "tags": c["tags"], "score": c["score"]})
     if c["new_tag"]:
@@ -1002,8 +1160,8 @@ def other_item(c: dict, seen: dict) -> dict:
          "type": c["type"], "imp": c["imp"], "novel": c["novel"], "related": c["related"]}
     if c["tags"]:
         y["tags"] = c["tags"]
-    if g.get("title_ko"):
-        y["title_ko"] = g["title_ko"]
+    if g.get("title_ko") or g.get("t_ko"):
+        y["title_ko"] = g.get("title_ko") or g["t_ko"]
     if c.get("org"):
         y["org"] = c["org"]
     return y
@@ -1041,8 +1199,11 @@ def update_events(hist: dict, clusters: list[dict], sel: list[dict], today: date
         e["tags"] = list(dict.fromkeys(c["tags"] + e.get("tags", [])))[:3]
         if c.get("org") and e["co"] == ETC[0]:
             e["org"] = c["org"]
-        title = (seen.get(c["rep"]["id"]) or {}).get("title_ko") or e.get("title") or c["rep"]["title"]
-        e["title"] = title[:80]
+        s = seen.get(c["rep"]["id"]) or {}
+        ko = s.get("title_ko") or s.get("t_ko") or event_ko(e)
+        e["title"] = (e.get("title") if e.get("title") and not _is_ko(e["title"]) else c["rep"]["title"])[:110]
+        if ko:
+            e["ko"] = ko[:64]
         add = [c["first"]] if c["novel"] == "new" else c["fresh"][:1] if c["novel"] == "follow" else []
         e["fresh"] = sorted(set(e.get("fresh", [])) | set(add))[-8:]
     for c in sel:
@@ -1094,7 +1255,7 @@ def flow_of(hist: dict, today: date) -> dict:
             m = MACRO.get(e.get("type") or "other", "pa")
             c["m"][m] = c["m"].get(m, 0) + 1
             c["h"] += (e.get("imp") or 1) >= 3
-            c["t"].append(((e.get("imp") or 1), bool(e.get("shown")), e.get("title") or ""))
+            c["t"].append(((e.get("imp") or 1), bool(e.get("shown")), event_ko(e) or e.get("title") or ""))
     for row in cells.values():
         for c in row:
             if c:
@@ -1174,12 +1335,14 @@ def ai_session(no_ai: bool, extra: int = 0):
             log("warn: AI 예산 없음 — 기사 제목만 보여 줌")
             return None, nothing
         llm = make_llm(cfg)
-        llm.max_requests = 6 + 3 * extra  # 1차 분류 묶음(약 3) + 2차 요약 + 다시 묻기 1회 (+ 지난 주 채우기 주마다 약 3)
+        # 1차 분류 묶음(약 3) + 2차 요약 + 다시 묻기 1회 (+ 지난 주 채우기 주마다 약 3) + 제목 옮기기(평소 1회)
+        llm.max_requests = 6 + 3 * extra + TITLE_REQUESTS
         if getattr(llm, "provider", "") == "gemini":
             # 이 수집기만의 설정: 1차 분류는 한 요청에 90건씩이라 응답이 길다 → 기다림을 늘림.
             # 지난 주 채우기(backfill)는 기준선이라 하루 몫이 넉넉한 Flash-Lite 를 먼저(Flash 하루 몫은 Daily Brief 몫으로 남김).
             llm.pcfg = {**llm.pcfg, "rank_timeout_seconds": max(240, int(llm.pcfg.get("rank_timeout_seconds") or 0)),
-                        "backfill_timeout_seconds": 240, "backfill_model": BACKFILL_MODELS, "backfill_model_production": BACKFILL_MODELS}
+                        "backfill_timeout_seconds": 240, "backfill_model": BACKFILL_MODELS, "backfill_model_production": BACKFILL_MODELS,
+                        "title_model": TITLE_MODELS, "title_model_production": TITLE_MODELS}
         if extra and getattr(llm, "deadline", 0):
             # 검색 시간까지 포함한 실행 전체 시간 — 지난 주 채우기 시간 제한 + 이번 판(검색·분류·요약) 25분. 바깥 한도는 워크플로 시간 제한
             llm.deadline = max(llm.deadline, BACKFILL_TIME_LIMIT + 1500)
@@ -1374,6 +1537,8 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
             except Exception as e:  # noqa: BLE001
                 warnings.append(f"ai: 2차 요약 실패 ({type(e).__name__})")
                 log(f"warn: 2차 요약 실패: {type(e).__name__} {e}"[:300])
+        if llm is not None and sel:
+            apply_titles(sel + rest[:OTHERS_MAX], hist, llm, today)
     finally:
         done()
     if not detail_ok:
@@ -1411,6 +1576,7 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         "tags": tag_summary(hist, today, clusters),
         "tag_labels": TAGS,
         "flow": flow_of(hist, today),
+        "past": past_of(hist, today),
         "claims": claims_of(news, seen),
         "arena": arena,
         "links": LINKS,
@@ -1418,6 +1584,11 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
         "partial": partial,  # 분류 못 해 뺀 기사 수 — 0 보다 크면 예비 예약이 한 번 더 돈다(못 한 것만 분류)
         "warnings": warnings,
     }
+    for cap in (28, 22, 16, 10, 5, 0):  # 문서 하나 상한을 넘지 않게 지난 주 목록부터 줄임
+        if packed_size(data) <= SIZE_MAX:
+            break
+        data["past"] = past_of(hist, today, cap)
+        log(f"info: 크기를 맞추려고 지난 주 목록을 주마다 {cap}건으로 줄임")
     data["_hist"] = hist
     # AI 를 쓸 수 있었는데 이번 주 기사가 하나도 분류되지 않음(과부하·응답 잘림) → main 이 저장하지 않고 실패로 끝냄(예비 실행이 다시)
     data["_ai_failed"] = llm is not None and fresh_run and not any(c["ai"] for c in clusters)
@@ -1454,7 +1625,8 @@ def main(argv: list[str] | None = None) -> int:
     nov = Counter(y.get("novel") for y in data["news"])
     log(f"ok: news {len(data['news'])} (AI {n_ai}, 새 {nov['new']}·후속 {nov['follow']}·반복 {nov['repeat']}) · "
         f"다른 소식 {len(data['others'])} · 흐름 {len(data['trends'])} · 태그 {len(data['tags'])} · claims {len(data['claims'])} · "
-        f"사건 기록 {len(hist.get('events', {}))} · 크기 {OUT.stat().st_size // 1024}KB · lmarena "
+        f"지난 주 {sum(len(w['rows']) for w in data['past'])}건/{len(data['past'])}주 · "
+        f"사건 기록 {len(hist.get('events', {}))} · 크기 {OUT.stat().st_size // 1024}KB(저장소에서 {packed_size(data) // 1024}KB) · lmarena "
         + (", ".join(f"{b['id']} {len(b['rows'])}@{b['asof']}" for b in data["arena"]["boards"]) or "-"))
     return 0
 

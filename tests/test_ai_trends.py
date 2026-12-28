@@ -286,7 +286,7 @@ def test_build_offline(tmp_path, monkeypatch):
     assert [b["id"] for b in d["arena"]["boards"]] == ["text", "coding"]  # webdev 는 없음 → 경고
     assert d["arena"]["boards"][0]["config"] == "text_style_control" and d["arena"]["asof"] == "2026-12-12"
     assert any(w.startswith("lmarena webdev") for w in d["warnings"])
-    assert hist["arena"]["text"][-1] == {"asof": "2026-12-12", "ranks": {"m1": 1, "m2": 2}}
+    assert hist["arena"]["text"][-1] == {"asof": "2026-12-12", "ranks": {"m1": 1, "m2": 2}, "w": 1500}
     assert {c["grp"] for c in d["companies"]} == {"us", "eu", "cn", "etc"} and len(d["companies"]) == 15
     assert d["companies"][-1]["id"] == "etc" and d["groups"]["etc"] == "기타"
     json.dumps(d, ensure_ascii=False)
@@ -490,7 +490,7 @@ def test_backfill_fills_history_before_window(tmp_path, monkeypatch):
     assert spans == ["after:2026-11-23 before:2026-12-01", "after:2026-11-30 before:2026-12-08"]  # 이번 창(12-08~) 바로 앞 2주
     assert d["week"] == {"from": "2026-12-08", "to": "2026-12-17"}
     # 기사 없는 주는 AI 를 부르지 않음 → 지난 주 1(Flash-Lite 먼저인 backfill 작업) + 이번 주 분류 1 + 요약 1
-    assert llm.calls == ["backfill", "rank", "summary"]
+    assert llm.calls == ["backfill", "rank", "summary", "title"]   # 마지막은 지난 주 사건의 제목 옮기기(여기서는 답이 없어 건너뜀)
     assert any("backfill 2026-11-24~2026-11-30: 기사 없음" in w for w in d["warnings"])
     e = hist["events"]["openai-skydive-preview"]
     assert e["shown"] == [] and e["fresh"] == ["2026-12-03"]   # 지난 주 채우기는 화면에 보여 준 것으로 치지 않음
@@ -684,7 +684,7 @@ def test_backfill_week_failure_moves_on(tmp_path, monkeypatch, no_sleep):
     with httpx.Client(transport=httpx.MockTransport(handler)) as c:
         d = at.build(now=NOW, client=c, days=10, backfill=2)
     hist = d.pop("_hist")
-    assert llm.calls == ["backfill", "backfill", "backfill", "rank", "summary"] and 90 in no_sleep and 30 in no_sleep
+    assert llm.calls == ["backfill", "backfill", "backfill", "rank", "summary", "title"] and 90 in no_sleep and 30 in no_sleep
     assert any("backfill 2026-11-24~2026-11-30: AI 분류 실패 (RuntimeError) — 이 주는 자료 없음으로" in w for w in d["warnings"])
     assert "openai-skydive-preview" in hist["events"] and hist["coverage"] == [["2026-12-01", "2026-12-17"]]
     assert "gemini-flash-lite-latest" not in llm.skipped and d["_ai_failed"] is False  # 주마다 Flash-Lite 를 다시 씀
@@ -778,3 +778,85 @@ def test_rerun_keeps_last_run_stories_in_window(tmp_path, monkeypatch):
     with httpx.Client(transport=news_transport({"Anthropic": ANTH})) as c:  # 오픈AI 기사가 이번 검색에는 없음
         d2 = at.build(now=NOW, client=c)
     assert "openai-skydive" in {y["event"] for y in d2["news"]} and llm.calls[n0:] == []
+
+
+def test_number_words_and_thousands_are_not_invented_numbers():
+    assert at._ok_text("미스트랄 수학팀 첫 성과, 에르되시 문제 4건은 이미 풀린 것", "Mistral AI Math Team Debuts, Touting Four Erdős Solutions That Already Had Answers", 60)
+    assert at._ok_text("바이두 샤오다, 기업 7천 곳 확보", "Baidu unveils Xiaoda AI assistant as enterprise platform reaches 7,000 companies", 60)
+    assert at._ok_text("딥시크 모델, 5분 안에 웹 앱 침투", "DeepSeek Model Can Break Into Some Web Apps In Less Than Five Minutes", 60)
+    assert at._ok_text("사용자 2만 5천 명", "25,000 users", 60)
+    assert not at._ok_text("바이두, 기업 8천 곳 확보", "Baidu platform reaches 7,000 companies", 60)
+
+
+def _past_hist():
+    ev = {f"o{i}": {"co": "openai", "type": "product", "imp": 1, "fresh": [f"2026-12-0{i + 1}"], "title": f"OpenAI story {i}"} for i in range(4)}
+    ev["big"] = {"co": "google", "type": "model", "imp": 3, "fresh": ["2026-12-05"], "title": "Google ships 3 models", "ko": "구글, 모델 3종 출시"}
+    ev["old"] = {"co": "etc", "org": "Cursor", "type": "agent", "imp": 2, "fresh": ["2026-12-06"], "title": "커서, 새 에이전트"}
+    ev["now"] = {"co": "meta", "type": "model", "imp": 3, "fresh": ["2026-12-16"], "title": "This week"}
+    return {"events": ev, "coverage": [["2026-11-01", "2026-12-17"]]}
+
+
+def test_past_weeks_keep_two_per_company_first():
+    today = at.date(2026, 12, 17)
+    p = at.past_of(_past_hist(), today, cap=4)
+    assert [(w["from"], w["to"], w["n"]) for w in p] == [("2026-12-04", "2026-12-10", 3), ("2026-11-27", "2026-12-03", 3)]  # 이번 주 칸은 뺌
+    assert p[0]["rows"][0] == ["2026-12-05", "google", "model", 3, "구글, 모델 3종 출시", "Google ships 3 models", ""]
+    assert p[0]["rows"][1] == ["2026-12-06", "etc", "agent", 2, "커서, 새 에이전트", "", "Cursor"]
+    assert [r[4] for r in p[1]["rows"]] == ["OpenAI story 2", "OpenAI story 1", "OpenAI story 0"]
+
+
+def test_apply_titles_translates_this_week_then_past_weeks():
+    hist = _past_hist()
+    hist["seen"] = {"a": {"date": "2026-12-16", "relevant": True}, "b": {"date": "2026-12-16", "title_ko": "있음"}}
+    shown = [{"rep": _it("a", "openai", "2026-12-16", "OpenAI cuts prices by 20%"), "co": "openai"},
+             {"rep": _it("b", "openai", "2026-12-16", "Done"), "co": "openai"}]
+    asked = []
+
+    def reply(user):
+        got = re.findall(r"^\[(t\d+)\] \(([^)]*)\) (.*)$", user, re.M)
+        asked.extend(t for _i, _c, t in got)
+        return {"items": [{"id": i, "ko": "오픈AI, 가격 30% 인하" if "20%" in t else "영어 그대로 x" if t.endswith("3") else "english only" if t.endswith("2")
+                           else f"오픈AI 소식 {t[-1]}"} for i, _c, t in got] + [{"id": "zz", "ko": "없는 번호"}]}
+    llm = FakeLLM(title=reply)
+    at.apply_titles(shown, hist, llm, at.date(2026, 12, 17))
+    assert asked == ["OpenAI cuts prices by 20%", "OpenAI story 3", "OpenAI story 2", "OpenAI story 1", "OpenAI story 0"]
+    assert "t_ko" not in hist["seen"]["a"] and hist["seen"]["a"]["t_tries"] == 1        # 값이 달라 버림
+    ev = hist["events"]
+    assert ev["o0"]["ko"] == "오픈AI 소식 0" and "ko" not in ev["o2"] and ev["o2"]["t_tries"] == 1
+    at.apply_titles(shown, hist, llm, at.date(2026, 12, 17))
+    at.apply_titles(shown, hist, llm, at.date(2026, 12, 17))   # 두 번까지만 묻고 멈춤
+    assert llm.calls == ["title", "title"]
+
+
+def test_translated_title_shows_in_other_news_and_history():
+    x = _it("q1", "openai", "2026-12-16", "OpenAI opens an office")
+    c = {"rep": x, "items": [x], "co": "openai", "key": "k", "type": "business", "imp": 1, "novel": "new", "related": 1, "srcs": [], "tags": [],
+         "ai": True, "first": "2026-12-16", "last": "2026-12-16", "fresh": [], "new_tag": "", "org": "", "score": 1}
+    seen = {"q1": {"date": "2026-12-16", "t_ko": "오픈AI, 새 사무실"}}
+    assert at.other_item(c, seen)["title_ko"] == "오픈AI, 새 사무실" and at.news_item(c, seen)["title_ko"] == "오픈AI, 새 사무실"
+    hist = {"seen": seen, "events": {}}
+    at.update_events(hist, [c], [], at.date(2026, 12, 17))
+    assert hist["events"]["k"]["title"] == "OpenAI opens an office" and hist["events"]["k"]["ko"] == "오픈AI, 새 사무실"
+
+
+def test_rank_history_best_and_top_scores():
+    rows = [{"model": "a", "org": "OpenAI", "rank": 1, "score": 1550, "lic": "", "cn": False}, {"model": "b", "org": "OpenAI", "rank": 2, "score": 1540, "lic": "", "cn": False},
+            {"model": "q", "org": "Alibaba", "rank": 9, "score": 1480, "lic": "MIT", "cn": True}]
+    snaps = at.remember_snapshot([{"asof": "2026-12-05", "ranks": {"a": 2}}], "2026-12-12", rows)
+    assert snaps[-1]["w"] == 1550 and snaps[-1]["cn"] == 1480
+    assert at.rank_history(snaps, ["a", "b"]) == {"dates": ["2026-12-05", "2026-12-12"], "ranks": {"a": [2, 1], "b": [None, 2]}, "w": [None, 1550], "cn": [None, 1480]}
+    assert [x["model"] for x in at.best_of(rows)] == ["a", "q"]
+
+
+def test_build_trims_past_weeks_to_document_limit(tmp_path, monkeypatch):
+    monkeypatch.setattr(at, "OUT", tmp_path / "ai-trends.json")
+    monkeypatch.setattr(at, "HIST", tmp_path / "h.json")
+    hist = {"events": {f"e{i}": {"co": "openai", "type": "model", "imp": 1, "fresh": [f"2026-12-0{i % 6 + 1}"], "title": "가" * 60} for i in range(90)},
+            "coverage": [["2026-11-20", "2026-12-10"]]}
+    (tmp_path / "h.json").write_text(json.dumps(hist), encoding="utf-8")
+    monkeypatch.setattr(at, "ai_session", lambda no_ai, extra=0: (None, lambda: None))
+    with httpx.Client(transport=news_transport({"Anthropic": ANTH})) as c:
+        full = at.build(now=NOW, client=c)
+        monkeypatch.setattr(at, "SIZE_MAX", at.packed_size({k: v for k, v in full.items() if not k.startswith("_")}) - 1000)
+        small = at.build(now=NOW, client=c)
+    assert max(len(w["rows"]) for w in full["past"]) == 34 and max(len(w["rows"]) for w in small["past"]) < 34
