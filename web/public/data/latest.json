@@ -1,217 +1,143 @@
 {
  "date": "2026-12-31",
- "generated_at": "2026-12-31T03:42:18+13:00",
+ "generated_at": "2026-12-31T04:02:36+13:00",
  "timezone": "Pacific/Auckland",
  "sections": {
   "kr_society": {
    "label": "사회",
-   "briefing": "최윤범 회장 불기소, 마약 합수본 출범, 한준호 장관 학력 사과 등이 전해졌습니다.",
+   "briefing": "올해 마지막 날 전국에 비나 눈이 내려 해넘이를 보기 어렵고, 공공기관 AI 비서 민원 대응에 대한 첫 보호 지침이 마련됐습니다.",
    "items": [
     {
-     "id": "8178b6f2c3c8",
-     "title_ko": "공소청, 최윤범 고려아연 회장 유상증자 의혹 불기소",
+     "id": "b34560040ce5",
+     "title_ko": "올해 마지막 날 전국 흐리고 비·눈…해넘이 보기 어렵다",
      "summary_ko": [
-      "공소청이 부당 유상증자 의혹을 받은 최윤범 고려아연 회장을 혐의없음으로 불기소 처분했습니다.",
-      "2024년 2조 5천억 원 유상증자와 관련해 약 2년간 압수수색 2회와 50여 명 조사가 이뤄졌습니다.",
-      "공소청은 객관적 증거와 법리를 검토한 결과 자본시장법 위반 혐의가 인정되지 않는다고 밝혔습니다."
+      "올해 마지막 날이자 목요일인 31일은 전국이 흐리고 비나 눈이 내릴 것으로 예보되었습니다.",
+      "지역별 예상 적설량은 경기 북동부와 강원 내륙·산지 2∼7㎝, 서울·인천·경기 및 충청권 1∼5㎝ 등입니다.",
+      "전국 대부분 지역에서 비나 눈과 함께 강한 바람이 불어 해넘이를 보기 어려울 전망입니다."
      ],
      "tags": [
-      "사회",
-      "경제",
-      "증시"
+      "날씨",
+      "재난",
+      "사회"
      ],
-     "importance": 6,
+     "importance": 8,
      "sources": [
       {
        "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261230165500004"
-      },
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/national/national_general/2026/12/30/2WVWOB7EERFJJCSZ764TEWBYQA/"
+       "url": "https://www.yna.co.kr/view/AKR20261230156000004"
       }
      ],
-     "original_title": "공소청, '부당 유상증자 의혹' 최윤범 고려아연 회장 불기소",
-     "published_at": "2026-12-30T09:31+00:00",
+     "original_title": "[날씨] 올해 마지막날 전국 흐리고 비·눈…해넘이 보기 어려워",
+     "published_at": "2026-12-30T11:00+00:00",
      "figure": {
-      "v": "2조 5천억 원",
-      "l": "유상증자 규모",
-      "l_en": "Rights issue size"
+      "v": "2~7㎝",
+      "l": "예상 적설량",
+      "l_en": "Expected Snowfall"
      },
      "tone": "negative",
-     "title_en": "Prosecution office clears Korea Zinc Chairman Choi Yun-birm over rights issue",
+     "axes": [
+      3,
+      3,
+      2,
+      3
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Cloudy with Rain and Snow Nationwide on Year's End, Difficult to See Sunset",
      "summary_en": [
-      "The prosecution office cleared Korea Zinc Chairman Choi Yun-birm of unfair rights issue allegations.",
-      "Authorities investigated the 2.5 trillion won share sale for two years with two raids and 50 interviews.",
-      "Investigators concluded there was no violation of capital market laws based on evidence and legal principles."
+      "On the 31st, the last day of the year, the country is forecasted to be cloudy with rain and snow.",
+      "Expected snowfall ranges from 2 to 7 cm in northeastern Gyeonggi and Gangwon inland, and 1 to 5 cm in Seoul, Incheon, Gyeonggi, and Chungcheong provinces.",
+      "Strong winds and precipitation across most regions are expected to make it difficult to view the final sunset of the year."
      ]
     },
     {
-     "id": "38e0b231b19e",
-     "title_ko": "중수청·경찰·관세청 등 210명 '마약제로 합수본' 출범",
+     "id": "46af51bf116e",
+     "title_ko": "AI 비서가 같은 민원 3번 걸면 콜센터 상담사가 끊는다",
      "summary_ko": [
-      "중수청과 경찰청 등 10여 개 기관이 참여한 210명 규모의 마약제로 합동수사본부가 출범했습니다.",
-      "지난해 마약 밀수사범이 57% 급증하고 올해도 10월까지 2만 명 넘게 단속돼 대응을 강화했습니다.",
-      "합수본은 온라인 거래와 의료용 마약을 수사하고 내년 1월부터 유흥시설 특별단속에 나섭니다."
+      "정부가 공공기관에서 AI 비서를 상대하는 민원 상담사를 보호하기 위한 첫 정부 지침을 마련했습니다.",
+      "국내 AI 비서 대리전화 이용자 수는 지난 10월 2만 3천 명에서 이달 117만 명으로 두 달 새 50배 폭증했습니다.",
+      "같은 민원으로 세 번째 전화를 걸거나 욕설·반말을 지속할 경우 상담사가 통화를 자율적으로 종료할 수 있습니다."
      ],
      "tags": [
-      "사회",
-      "치안",
-      "사건사고"
+      "기술",
+      "고용",
+      "사회"
      ],
-     "importance": 6,
+     "importance": 7,
      "sources": [
       {
        "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/society/12246190"
-      },
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/national/court_law/2026/12/30/XVH4AQRKR5FP3BC53KSBCKR3RU/"
+       "url": "https://www.mk.co.kr/news/economy/12246436"
       }
      ],
-     "original_title": "중수청·경찰청·관세청 등 210명 뭉쳤다…닻 올린 ‘마약제로 합수본’",
-     "published_at": "2026-12-30T07:57+00:00",
+     "original_title": "“AI한테까지 갑질 당할순 없잖아요”…콜센터 상담사 보호 지침 봤더니",
+     "published_at": "2026-12-30T10:44+00:00",
      "figure": {
-      "v": "210명",
-      "l": "합수본 인력 규모",
-      "l_en": "Task force size"
+      "v": "117만 명",
+      "l": "AI 대리전화 이용자",
+      "l_en": "AI Proxy Call Users"
      },
-     "tone": "neutral",
-     "title_en": "210-strong joint drug task force launches across 10 agencies",
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Call Center Agents Allowed to Hang Up on AI Assistants Repeating Inquiries Three Times",
      "summary_en": [
-      "A 210-member joint task force involving over 10 agencies launched to combat drug crimes.",
-      "Drug smuggling rose 57% last year, with over 20,000 drug offenders caught by October this year.",
-      "The unit will target online and medical drug abuse and conduct special club crackdowns from January."
+      "The government established the first guidelines to protect public call center agents dealing with AI assistants.",
+      "The number of domestic AI proxy phone users surged 50-fold in two months from 23,000 in October to 1.17 million this month.",
+      "Agents can now autonomously terminate calls if an AI repeats the same inquiry three times or continues with abusive language."
      ]
     },
     {
-     "id": "6eee989d8bfd",
-     "title_ko": "'학력 논란' 한준호 장관, 연세대 미래캠퍼스 총학에 사과",
+     "id": "3c915ad637b6",
+     "title_ko": "AI 비서가 같은 민원전화 3번 걸면 끊는다",
      "summary_ko": [
-      "학력 부풀리기 논란을 빚은 한준호 행정안전부 장관이 연세대 미래캠퍼스 총학생회에 사과했습니다.",
-      "한 장관은 일부 약력에 소속 캠퍼스가 서울로 잘못 표기됐음을 인정하고 졸업증명서를 제출했습니다.",
-      "앞으로 잘못 표기되거나 오해의 소지가 있는 학력과 경력 부분을 점검해 바로잡겠다고 밝혔습니다."
+      "정부가 공공기관 민원 상담사를 보호하기 위해 공공 분야 AI 에이전트 전화상담 긴급 가이드라인을 발표했습니다.",
+      "AI 비서의 국내 이용자 수는 지난 10월 2만 3천 명에서 이달 117만 명으로 두 달 만에 50배가량 불어났습니다.",
+      "같은 민원으로 세 번째 전화한 사실이 확인되면 상담사가 통화를 종료할 수 있는 기준이 처음 도입됩니다."
      ],
      "tags": [
-      "사회",
-      "정치",
-      "교육"
+      "기술",
+      "고용",
+      "사회"
      ],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261230115551530"
-      }
-     ],
-     "original_title": "'학력 부풀리기 논란' 한준호, 연세대 미래캠퍼스 총학에 사과문(종합)",
-     "published_at": "2026-12-30T13:44+00:00",
-     "tone": "negative",
-     "title_en": "Interior Minister Han Jun-ho apologizes to Yonsei Mirae Campus students",
-     "summary_en": [
-      "Interior Minister Han Jun-ho apologized to Yonsei University Mirae Campus students over academic record controversy.",
-      "Han admitted some profiles wrongly listed the Seoul campus and submitted his graduation certificate.",
-      "He pledged to review and correct all misleading or inaccurately stated academic and career records."
-     ]
-    },
-    {
-     "id": "201402330bf0",
-     "title_ko": "출근길 쓰러진 승객 살린 버스 기사들, 이틀 연속 심폐소생술",
-     "summary_ko": [
-      "출근길 시내버스에서 의식을 잃고 쓰러진 승객을 버스 기사가 심폐소생술로 구한 일이 잇따랐습니다.",
-      "서울 노원구와 중구 정류장 등에서 기사들이 운행을 멈추고 응급처치에 나서 승객 의식을 되찾았습니다.",
-      "매년 버스회사에서 실시한 정기 응급처치 실습 교육과 시민들의 협력이 위급한 생명을 살렸습니다."
-     ],
-     "tags": [
-      "사회",
-      "교통",
-      "의료"
-     ],
-     "importance": 5,
+     "importance": 7,
      "sources": [
       {
        "name": "매일경제",
-       "url": "https://www.mk.co.kr/news/society/12246550"
+       "url": "https://www.mk.co.kr/news/economy/12246342"
       }
      ],
-     "original_title": "“누가 쓰러졌어요” 운전대 놓고 달려간 버스 기사들…이틀 연속 출근길 기적",
-     "published_at": "2026-12-30T13:41+00:00",
-     "tone": "neutral",
-     "title_en": "Bus drivers save collapsing commuters with CPR for two straight days",
-     "summary_en": [
-      "City bus drivers saved unconscious passengers using CPR during morning commutes for two consecutive days.",
-      "Drivers in Seoul stopped their buses immediately to perform emergency aid until passengers regained consciousness.",
-      "Regular hands-on company first-aid training and help from nearby citizens proved crucial in saving lives."
-     ]
-    },
-    {
-     "id": "29631f33caa6",
-     "title_ko": "국립창원대도 대법원장 탄핵 규탄…경상국립대 4675명 결집",
-     "summary_ko": [
-      "국립창원대가 대법원장 탄핵을 규탄하는 움직임에 동참한 것으로 전해졌습니다.",
-      "앞서 경상국립대에서는 전국 최다 규모인 4675명이 결집하고 있는 것으로 나타났습니다.",
-      "대법원장 탄핵 추진을 둘러싼 대학가 구성원들의 규탄 여론이 이어지는 양상입니다."
-     ],
-     "tags": [
-      "사회",
-      "정치",
-      "교육"
-     ],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/national/regional/2026/12/30/IKBTEOCKSFECVDPWLBO55HEZHE/"
-      }
-     ],
-     "original_title": "국립창원대도 대법원장 탄핵 규탄… 경상국립대 ‘전국 최다’ 4675명 결집중",
-     "published_at": "2026-12-30T13:13+00:00",
+     "original_title": "AI비서가 같은 민원전화 3번 걸면 끊는다",
+     "published_at": "2026-12-30T08:48+00:00",
      "figure": {
-      "v": "4,675명",
-      "l": "경상국립대 결집 인원",
-      "l_en": "Gyeongsang rally count"
+      "v": "117만 명",
+      "l": "AI 비서 이용자",
+      "l_en": "AI Assistant Users"
      },
-     "tone": "neutral",
-     "title_en": "Changwon National Univ. condemns chief justice impeachment; 4,675 rally at Gyeongsang",
+     "tone": "positive",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "AI Assistants Making Same Complaint Call Three Times Can Be Disconnected",
      "summary_en": [
-      "Changwon National University joined moves condemning the impeachment of the Supreme Court Chief Justice.",
-      "At Gyeongsang National University, 4,675 participants have gathered, marking the largest turnout nationwide.",
-      "University communities continue to voice opposition against the push to impeach the chief justice."
-     ]
-    },
-    {
-     "id": "9a2ce3fe142c",
-     "title_ko": "용인시의사회, 비대면 진료 플랫폼 보안 점검·대책 건의",
-     "summary_ko": [
-      "용인시의사회가 비대면 진료 중개 플랫폼에 대한 보안 점검과 대책 마련을 건의했습니다.",
-      "의사회는 비대면 진료 중개 플랫폼 운영 과정에서의 보안 점검 필요성을 공식 제기했습니다.",
-      "향후 비대면 진료 플랫폼의 보안 기준과 개선 대책 논의로 이어질지 주목됩니다."
-     ],
-     "tags": [
-      "사회",
-      "의료",
-      "기술"
-     ],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "MEDI:GATE NEWS",
-       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9IRkFzQVBkTk5YaktiRDJ6aElmOHoteGFSd0JpX21mMFlkMVhlTDFZMXdDanBCeTlLT1pwYnlkeXl2bUcxWi0wLTlEQWN2a25LWkFkWWNrYw?oc=5"
-      }
-     ],
-     "original_title": "용인시의사회, 비대면 진료 중개 플랫폼 보안 점검·대책 건의",
-     "published_at": "2026-12-30T13:12+00:00",
-     "tone": "neutral",
-     "title_en": "Yongin Medical Association calls for security checks on telemedicine platforms",
-     "summary_en": [
-      "The Yongin Medical Association proposed security inspections and countermeasures for telemedicine platforms.",
-      "The association officially raised the need to review security in operating telemedicine intermediary platforms.",
-      "Attention is on whether this will lead to further discussions on platform security standards and measures."
+      "The government announced emergency guidelines for public sector AI agent phone consultations to protect civil service agents.",
+      "Domestic users of AI assistants surged about 50 times in two months from 23,000 in October to 1.17 million this month.",
+      "A standard has been introduced allowing agents to terminate calls if a third identical inquiry is confirmed."
      ]
     }
    ],
-   "briefing_en": "Korea Zinc's chair was cleared, a drug task force launched, and Minister Han apologized for academic records."
+   "briefing_en": "The final day of the year will see nationwide rain and snow making sunset viewing difficult, while the government issued the first protection guideli…"
   },
   "kr_economy": {
    "label": "경제",
@@ -565,139 +491,207 @@
   },
   "kr_politics": {
    "label": "정치",
-   "briefing": "최민희 징계 가처분 신청과 탄핵 논의, 지방의회법 해 넘김 소식이 이어졌습니다.",
+   "briefing": "여야가 필리버스터 대치와 장외 투쟁을 이어가는 가운데, 이정현 검찰총장 후보자 지명과 청와대 오찬 등 정치권 공방과 행보가 이어졌습니다.",
    "items": [
     {
-     "id": "f89fb8357b3f",
-     "title_ko": "민주 최민희, '당원권 정지 2년' 징계효력 정지 가처분",
+     "id": "bd1127122aca",
+     "title_ko": "이정현 검찰총장 후보자, 이재명 대통령 공소 취소 즉답 피해",
      "summary_ko": [
-      "당원권 정지 2년 중징계를 받은 더불어민주당 최민희 전 최고위원이 가처분을 신청했습니다.",
-      "지난 21일 재심 기각으로 징계가 확정되자 최 전 최고위원은 법원의 판단을 구하기로 했습니다.",
-      "최 전 최고위원이 무효 소송까지 낸 가운데 민주당은 공석을 채울 보궐선거를 준비 중입니다."
+      "이정현 공소청 차장검사가 이재명 정부의 첫 검찰총장 후보자로 지명되었습니다.",
+      "이번 인선은 공소청이 문을 연 지 89일 만에 이뤄진 초대 수장 인선으로 야권에서 정치적 중립성 논란이 제기되었습니다.",
+      "이 후보자는 이재명 대통령 형사 사건의 공소 취소 가능성에 대해 국민 눈높이에 맞게 판단하겠다는 입장을 밝혔습니다."
      ],
      "tags": [
       "정치",
       "사회"
      ],
-     "importance": 6,
+     "importance": 7,
      "sources": [
       {
-       "name": "연합뉴스",
-       "url": "https://www.yna.co.kr/view/AKR20261230141300001"
-      },
-      {
-       "name": "조선일보",
-       "url": "https://www.chosun.com/politics/assembly/2026/12/30/EF3PIUVY7JG7ZJB4DU6Y4NKQLI/"
+       "name": "매일경제",
+       "url": "https://www.mk.co.kr/news/politics/12246355"
       }
      ],
-     "original_title": "與최민희, '당원권 정지 2년' 징계효력 정지 가처분 신청",
-     "published_at": "2026-12-30T07:23+00:00",
+     "original_title": "“국민 눈높이에 판단”…이정현, 李 대통령 공소 취소에 즉답 피해",
+     "published_at": "2026-12-30T09:12+00:00",
      "figure": {
-      "v": "2년",
-      "l": "당원권 정지 기간",
-      "l_en": "Suspension term"
+      "v": "89일",
+      "l": "공소청 출범 후 경과",
+      "l_en": "Days Since Office Launch"
      },
      "tone": "neutral",
-     "title_en": "Rep. Choi Min-hee seeks court injunction to halt two-year party suspension",
+     "axes": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "pick": "내 생활과 직결 · 많은 사람에게 영향",
+     "pick_en": "Directly affects you · Affects many people",
+     "title_en": "Prosecutor General Nominee Lee Jeong-hyeon Avoids Direct Answer on Dropping Charges Against President Lee",
      "summary_en": [
-      "Former Democratic Party Supreme Council member Choi Min-hee filed an injunction against her two-year suspension.",
-      "After her retrial request was dismissed on the 21st, Choi decided to seek a court ruling.",
-      "While Choi also filed a nullification suit, the party is preparing a by-election to fill her seat."
+      "Lee Jeong-hyeon, Deputy Chief Prosecutor of the Public Prosecution Office, has been nominated as the first Prosecutor General of the Lee Jae-myung administration.",
+      "This appointment as the inaugural head 89 days after the establishment of the Prosecution Office has sparked political neutrality controversies from the opposition.",
+      "Candidate Lee stated that he would judge the possibility of dropping criminal charges against President Lee Jae-myung in accordance with public expectations."
      ]
     },
     {
-     "id": "fd8287a322d8",
-     "title_ko": "김의겸 '조희대 탄핵 인용까지 자신은 없어'",
+     "id": "4e204bbff6f7",
+     "title_ko": "장동혁, 전국 돌며 조희대 탄핵 규탄…새해 장외투쟁 예고",
      "summary_ko": [
-      "김의겸은 조희대 탄핵 인용 가능성에 대해 확신하기 어렵다는 입장을 밝혔습니다.",
-      "그는 탄핵 인용 여부에 관해 '그렇게까지는 자신은 없다'고 말한 것으로 전해졌습니다.",
-      "탄핵 추진과 실제 인용 전망을 두고 정치권의 다양한 시각이 이어지고 있습니다."
+      "국민의힘 장동혁 대표가 세종시를 찾아 조희대 대법원장 탄핵 규탄대회에 참석했습니다.",
+      "장 대표는 충북 청주 오송역에서 1인 피켓 시위를 벌이며 여론전을 이어갔습니다.",
+      "국민의힘은 당내 일부의 사퇴 요구에도 불구하고 새해까지 장외 투쟁과 규탄대회를 지속할 계획입니다."
      ],
      "tags": [
       "정치"
      ],
-     "importance": 6,
+     "importance": 7,
+     "sources": [
+      {
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261230171400001"
+      }
+     ],
+     "original_title": "장동혁, 전국 돌며 '曺탄핵 규탄' 여론전…\"새해에도 장외투쟁 계속\"",
+     "published_at": "2026-12-30T10:24+00:00",
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Jang Dong-hyeok Tours Country to Condemn Impeachment of Cho Hee-dae, Vows Continued Outdoor Struggle",
+     "summary_en": [
+      "People Power Party leader Jang Dong-hyeok visited Sejong City to attend a rally condemning the impeachment of Supreme Court Chief Justice Cho Hee-dae.",
+      "Jang continued his public opinion campaign by holding a one-person picket protest at Osong Station in Cheongju, North Chungcheong Province.",
+      "Despite calls for resignation from some party members, the People Power Party plans to continue outdoor protests and rallies into the new year."
+     ]
+    },
+    {
+     "id": "599a0edfa1a8",
+     "title_ko": "야당, 방미통위 YTN 승인 취소에 민주당 방송 약탈 비판",
+     "summary_ko": [
+      "야당이 방송미디어통신위원회의 YTN 승인 취소 결정에 대해 민주당의 방송 약탈이라고 강하게 비판했습니다.",
+      "이번 방송 승인 취소 조치를 둘러싸고 정치권 공방이 고조되고 있는 상황입니다.",
+      "관련 기관의 후속 조치와 이에 따른 파장이 향후 정국에 영향을 미칠 전망입니다."
+     ],
+     "tags": [
+      "정치",
+      "방송"
+     ],
+     "importance": 7,
+     "sources": [
+      {
+       "name": "한국일보",
+       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1GQlNVX0dtcV9LaDV1ZjVoMWszTHUzM2Y1QW5fQXJaVlNaNExMUHBDS3piNjVGRXlObTlSc2NCeU52dmlrSnhvbF9tNV8xbUVHWmtiaVF1a2Nvd0VkVDZmbmdYODVaUzF0UWd1U3J30gFzQVVfeXFMUGVBM3NYRUdMT0RYaWNkdUh5RlJBcUxqWFdacGtxTW5OU0lxUWE4alVmUU5DX3BQMmdJQnlkUFc3YkV4ajBWa0NKQ096M2JMZjZWbjZWelhWa053aDNFaFA4c2xCRlM3c2FQSkhMWDhzTkx3NA?oc=5"
+      }
+     ],
+     "original_title": "野, 방미통위 YTN 승인 취소에 \"민주당의 방송 약탈\"",
+     "published_at": "2026-12-30T10:20+00:00",
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Opposition Criticizes Cancellation of YTN Approval by Media Commission as Broadcasting Plunder",
+     "summary_en": [
+      "The opposition strongly criticized the Media and Communications Commission's decision to revoke YTN's approval, calling it broadcasting plunder by the Democratic Party.",
+      "Political disputes surrounding this broadcasting approval cancellation measure are escalating.",
+      "Subsequent actions by related institutions and their repercussions are expected to impact future political landscapes."
+     ]
+    },
+    {
+     "id": "a0767fec7e0f",
+     "title_ko": "여야 필리버스터 대치 지속…일몰 법안 연내 통과 불투명",
+     "summary_ko": [
+      "여야가 전날 시작된 필리버스터 대치를 이틀째 이어가며 극심한 대치 국면을 보이고 있습니다.",
+      "법안 처리를 추진하는 민주당은 국민의힘과의 합의는 물론 범여권 정당들의 협조도 얻기 어려운 상황입니다.",
+      "이로 인해 올해 일몰을 앞둔 법안 5건 등의 연내 통과가 불투명해졌습니다."
+     ],
+     "tags": [
+      "정치"
+     ],
+     "importance": 7,
      "sources": [
       {
        "name": "조선일보",
-       "url": "https://www.chosun.com/politics/politics_general/2026/12/30/23SYBINMPFBBZDFBQKRGDK2EAU/"
-      },
-      {
-       "name": "주간조선",
-       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5YelRCbGdmZk1KN3I4X2s2Q0dOVjZXLUJFakpZWk56cmFXaFhDSGdPbmxQZVRTSDNhMHhIbGdpNElNT3QtSXpneENuRlAwR2d5ZU9oLXRKbGRtSFZjNmNySmNkVmRZVkVpcDJv?oc=5"
+       "url": "https://www.chosun.com/economy/economy_general/2026/12/30/MUYDINJRG5QWGMJVMZQTMZBYHE/"
       }
      ],
-     "original_title": "김의겸 “조희대 탄핵 인용? 그렇게까지는 자신은 없어”",
-     "published_at": "2026-12-30T05:32+00:00",
-     "tone": "neutral",
-     "title_en": "Kim Eui-kyeom expresses doubt over impeachment ruling against Jo Hee-de",
+     "original_title": "與野, 이틀째 필버 대치…민주당, 범여권 공조마저 난항",
+     "published_at": "2026-12-30T10:15+00:00",
+     "figure": {
+      "v": "5건",
+      "l": "일몰 법안",
+      "l_en": "Sunset Bills"
+     },
+     "tone": "negative",
+     "axes": [
+      2,
+      3,
+      2,
+      1
+     ],
+     "pick": "많은 사람에게 영향 · 생활과 관련",
+     "pick_en": "Affects many people · Relevant to you",
+     "title_en": "Rival Parties Continue Filibuster Showdown; Passage of Sunset Bills This Year Unclear",
      "summary_en": [
-      "Kim Eui-kyeom expressed caution over whether an impeachment motion against Jo Hee-de would be upheld.",
-      "Kim reportedly stated that he is not confident enough to expect the impeachment to pass the court.",
-      "Mixed outlooks continue in political circles regarding the impeachment push and its final outcome."
+      "Rival parties continued their filibuster standoff for a second day, showing an intense confrontation.",
+      "The Democratic Party, pushing for bill processing, is finding it difficult to secure agreements with the People Power Party or cooperation from pan-ruling parties.",
+      "As a result, the passage of five sunset bills scheduled to expire this year within the year has become unclear."
      ]
     },
     {
-     "id": "4d3d3d1f4868",
-     "title_ko": "지방의회법 제정 결국 해 넘겨",
+     "id": "c7ea3dbee68a",
+     "title_ko": "이재명 대통령, 청와대 직원들과 오찬…역사적 변곡점 강조",
      "summary_ko": [
-      "지방의회법 제정이 연내 처리되지 못하고 결국 해를 넘기게 됐습니다.",
-      "연말까지 입법 절차가 마무리되지 않으면서 올해 안 제정이 불발됐습니다.",
-      "지방의회법 제정 논의는 내년도 국회 일정으로 이어질 전망입니다."
+      "이재명 대통령은 연말을 맞아 청와대 직원 200여 명과 함께 첫 대규모 도시락 오찬을 가졌습니다.",
+      "이 대통령은 지금이 대한민국의 역사적인 변곡점 시기라며 직원들의 소명 의식을 당부했습니다.",
+      "청와대 직원들을 흰옷 입은 사람에 비유하며 책임감을 갖고 최선을 다해줄 것을 강조했습니다."
      ],
      "tags": [
-      "정치",
-      "사회"
+      "정치"
      ],
-     "importance": 5,
+     "importance": 7,
      "sources": [
       {
-       "name": "기호일보",
-       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxNFJzdVZSclpNbzYzNGJSR3E1NnVwUTFVUC1wazYwNUlRREZrUC1fNHJDcUhRREJFM3c4dmpCczBsNkVad3NoQXhIWWtVUWMtZG9Xbmp6TktzTlk4czktZE94dWxlZDJqSTJJMl96OA?oc=5"
+       "name": "연합뉴스",
+       "url": "https://www.yna.co.kr/view/AKR20261230129051001"
       }
      ],
-     "original_title": "결국 해 넘기는 지방의회법 제정",
-     "published_at": "2026-12-30T13:33+00:00",
-     "tone": "neutral",
-     "title_en": "Enactment of Local Council Act pushed into next year",
+     "original_title": "李대통령 \"역사 변곡점…'흰옷입은사람' 흙탕물 튀면 크게 보여\"(종합)",
+     "published_at": "2026-12-30T11:11+00:00",
+     "figure": {
+      "v": "200여 명",
+      "l": "오찬 참석 직원",
+      "l_en": "Attending Staff"
+     },
+     "tone": "positive",
+     "axes": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "pick": "생활과 관련 · 여러 사람에게 영향",
+     "pick_en": "Relevant to you · Affects a fair number of people",
+     "title_en": "President Lee Jae-myung Has Luncheon with Cheong Wa Dae Staff, Emphasizing Historical Turning Point",
      "summary_en": [
-      "The enactment of the Local Council Act failed to pass this year and will carry over into next year.",
-      "Legislative procedures were not finalized by year-end, delaying the bill's passage.",
-      "Discussions on enacting the Local Council Act are expected to resume in next year's parliamentary schedule."
-     ]
-    },
-    {
-     "id": "83c2d375310c",
-     "title_ko": "정치 참여 주체로 나선 청소년, 보도 윤리 논의 필요",
-     "summary_ko": [
-      "정치 참여 주체로 나선 청소년과 관련해 언론의 보도 윤리 논의가 제기됐습니다.",
-      "청소년의 정치 활동이 확대되면서 이를 다루는 보도의 기준이 필요하다는 지적입니다.",
-      "청소년 정치 참여에 걸맞은 책임 있는 언론 보도 윤리 정립이 과제로 떠오릅니다."
-     ],
-     "tags": [
-      "정치",
-      "사회",
-      "방송"
-     ],
-     "importance": 5,
-     "sources": [
-      {
-       "name": "미디어오늘",
-       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5rTC1sVWlrQk9Pc3Q1UDN4TGlXVXNyQWcxekZBbXVSMHVsWHhqWlVSYnprOWdlVENZQXNpTkt3VXdGOXQtdVlPckk2QXQ0RVlpekRabzRIZHgtU2hkMzAyQ05IZ1JBcTFmNmU1VVNVOXI?oc=5"
-      }
-     ],
-     "original_title": "정치 참여 주체로 나선 청소년, 보도 윤리 논의가 필요하다",
-     "published_at": "2026-12-30T13:00+00:00",
-     "tone": "neutral",
-     "title_en": "Youth as political participants highlights need for media ethics discussion",
-     "summary_en": [
-      "A need for media ethics discussions has been raised regarding youth acting as political participants.",
-      "As youth political engagement becomes visible, calls for appropriate reporting standards are growing.",
-      "Establishing responsible journalism ethics for covering youth political participation remains a key task."
+      "President Lee Jae-myung held his first large-scale boxed lunch meeting with about 200 Cheong Wa Dae staffers to mark the end of the year.",
+      "President Lee stated that the current period is a historical turning point for South Korea and urged a sense of calling among employees.",
+      "Comparing Cheong Wa Dae staff to people wearing white clothes, he emphasized the need to handle duties with responsibility and do their best."
      ]
     }
    ],
-   "briefing_en": "Choi Min-hee sought a suspension halt, impeachment debates continued, and the Local Council Act was delayed."
+   "briefing_en": "As rival parties continued filibuster showdowns and outdoor rallies, political friction and events unfolded, including the nomination of Lee Jeong-hy…"
   },
   "kr_realestate": {
    "label": "부동산",
@@ -997,7 +991,45 @@
       "Russia launched nationwide airstrikes on Ukraine ahead of the New Year truce, leaving over 420,000 households without power.",
       "Ukrainian President Volodymyr Zelensky stated that North Korean ballistic missiles were mobilized in this airstrike.",
       "Humanitarian damages continued as miners were trapped underground due to massive power grid destruction, making air defense support urgent."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "우크라이나 전쟁 및 북한 미사일 사용 관련 국제 정세는 뉴질랜드의 안보 및 국제 관계에 간접적 영향을 줍니다.",
+      "actions": [
+       "국제 안보 동향 및 글로벌 경제 뉴스를 주기적으로 확인하세요."
+      ],
+      "watch": "러시아·우크라이나 휴전 협상 및 국제 사회의 대응",
+      "reason_en": "International security developments regarding the Ukraine war and North Korean missiles indirectly affect New Zealand's global relations.",
+      "actions_en": [
+       "Periodically check international security and global economic news."
+      ],
+      "watch_en": "Russia-Ukraine truce negotiations and international responses."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-25",
+       "title_ko": "성탄 휴전 돌입한 러·우크라…서로 합의 위반 공방",
+       "title_en": "Russia and Ukraine Enter Christmas Truce Amid Mutual Violation Claims",
+       "url": "https://www.yna.co.kr/view/AKR20261224162451109",
+       "id": "f210734b8398"
+      },
+      {
+       "date": "2026-12-26",
+       "title_ko": "성탄 휴전 중에도 푸틴, 내년 28만 6천 명 징집령",
+       "title_en": "Putin Signs Decree to Conscript 286,000 Next Year Despite Truce",
+       "url": "https://www.yna.co.kr/view/AKR20261225063300109",
+       "id": "f91a0ea82375"
+      },
+      {
+       "date": "2026-12-27",
+       "title_ko": "러, 성탄 휴전 종료 직후 키이우 공습…북한산 미사일 사용",
+       "title_en": "Russia Strikes Kyiv Right After Christmas Truce, Using North Korean Missiles",
+       "url": "https://www.yna.co.kr/view/AKR20261226009651009",
+       "id": "a6fd98090a81"
+      }
+     ],
+     "changed": "러시아가 새해 휴전 직전 우크라이나 전역을 공습하며 북한산 탄도미사일이 사용되었습니다.",
+     "changed_en": "Russia launched airstrikes across Ukraine just before the New Year truce, using North Korean ballistic missiles."
     },
     {
      "id": "936719872d69",
@@ -1034,7 +1066,20 @@
       "Analysis from the US suggested that China is actively pushing to expand nuclear submarine activities centered around the Yellow Sea.",
       "This is interpreted as an intention to broaden China's strategic naval options targeting the US mainland.",
       "As military tensions rise in waters around the Korean Peninsula, security competition between the US and China is expected to intensify further."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "미중 간 서해 안보 갈등 심화는 한반도 및 아시아 태평양 지역 정세에 간접적 영향을 미칩니다.",
+      "actions": [
+       "동아시아 지역 안보 및 외교 정세 변화를 주시하세요."
+      ],
+      "watch": "미국과 중국의 서해 및 해군력 관련 후속 입장 발표",
+      "reason_en": "US-China security tensions in the Yellow Sea indirectly affect Asia-Pacific regional stability.",
+      "actions_en": [
+       "Monitor changes in East Asian security and diplomatic affairs."
+      ],
+      "watch_en": "Subsequent US and Chinese statements regarding Yellow Sea naval activities."
+     }
     },
     {
      "id": "871088d43556",
@@ -1075,7 +1120,14 @@
       "Turkey announced that it has completed the removal of the Russian-made S-400 air defense missile system introduced in 2019.",
       "Although it was the biggest obstacle to introducing US-made F-35 stealth fighters, the US government's official verification process remains.",
       "Attention is focused on Russia's approval regarding the third-country transfer and additional information on the destination."
-     ]
+     ],
+     "impact": {
+      "level": "none",
+      "reason": "튀르키예의 방공미사일 반출 및 전투기 도입 뉴스로 뉴질랜드와 무관합니다.",
+      "actions": [],
+      "watch": "",
+      "reason_en": "Turkey's air defense missile export and fighter jet acquisition news unrelated to New Zealand."
+     }
     },
     {
      "id": "b51576d559c5",
@@ -1116,7 +1168,20 @@
       "The Kremlin reaffirmed its will to develop relations with North Korea immediately after North Korean leader Kim Jong-un's promise of full support for Russia.",
       "The two countries have recently been tightening ties by rapidly strengthening military and political cooperation.",
       "As the strategic alliance between Russia and North Korea strengthens, its impact on the international security landscape is expected to grow."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "러시아와 북한의 밀착 관계 강화는 한반도 및 글로벌 안보 환경에 간접적인 영향을 줍니다.",
+      "actions": [
+       "국제 외교 및 한반도 관련 안보 뉴스 동향을 파악하세요."
+      ],
+      "watch": "러북 전략적 협력 관계의 구체적인 후속 조치",
+      "reason_en": "Strengthened ties between Russia and North Korea indirectly affect global security environments.",
+      "actions_en": [
+       "Stay informed on international diplomacy and Korean Peninsula security trends."
+      ],
+      "watch_en": "Subsequent concrete measures in Russia-North Korea strategic cooperation."
+     }
     },
     {
      "id": "eaec279b06a5",
@@ -1153,7 +1218,38 @@
       "As the US persists with hardline foreign policies targeting Cuba, diplomatic tensions in the Caribbean region are heightening.",
       "Concerns are rising that the Trump administration's new foreign policy stance could fall into a Caribbean quagmire.",
       "Future directions of US Latin American policy could generate significant repercussions for regional stability."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "미국의 쿠바 관련 외교 및 군사 정책은 글로벌 외교 정세와 미주 지역 안정에 간접적 영향을 줍니다.",
+      "actions": [
+       "미국의 중남미 외교 정책 및 국제 정세 변화를 모니터링하세요."
+      ],
+      "watch": "트럼프 행정부의 카리브해 지역 추가 외교·군사 조치",
+      "reason_en": "US diplomatic and military policies toward Cuba indirectly affect global diplomatic stability.",
+      "actions_en": [
+       "Monitor US Latin American foreign policy and international shifts."
+      ],
+      "watch_en": "Trump administration's additional Caribbean diplomatic and military actions."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-29",
+       "title_ko": "트럼프, 쿠바 한밤 정밀 공습…“드론·미사일 타격”",
+       "title_en": "Trump Conducts Midnight Precision Airstrikes on Cuba, Targeting Drones and Missiles",
+       "url": "https://www.yna.co.kr/view/AKR20261228127253009",
+       "id": "7f7f730a00db"
+      },
+      {
+       "date": "2026-12-30",
+       "title_ko": "레임덕 위기 정면 돌파…트럼프, 쿠바 공습으로 정치적 반전 시도",
+       "title_en": "Trump Attempts Political Turnaround with Cuba Airstrike Amid Lame-Duck Crisis",
+       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBTX3pBRnU0Sjh2US16eFNMSFZMbnpxODJyVFE0TnpRb0J1LWw5OEppWnFGOWpXdTRTLTAxSVlZM2wxZVVmc1BzWG1DTHplM2FSTjlGVm5ReDUyc0F0Y0hOTl9manJmYjl3a2VOT0Rhaw?oc=5",
+       "id": "baeefe277434"
+      }
+     ],
+     "changed": "미국이 쿠바를 겨냥한 강경 정책과 군사 행동을 지속하며 카리브해 긴장이 고조되고 있습니다.",
+     "changed_en": "US continues hardline policies and military action against Cuba, heightening Caribbean tensions."
     }
    ],
    "briefing_en": "As Russia launched nationwide airstrikes on Ukraine ahead of a New Year truce causing massive blackouts, allegations of North Korean missile use were…"
@@ -1197,7 +1293,20 @@
       "The Solideo consortium is set to operate the AI 'On-AI' for civil servants built based on Samsung SDS's technology.",
       "This is a large-scale AI infrastructure project to enhance digital transformation and efficiency in government administrative work.",
       "Successful implementation is expected to serve as a model for administrative innovation and domestic AI technology application in the public sector."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "한국 공공 부문의 AI 인프라 도입 사업은 글로벌 IT 및 기술 트렌드를 파악하는 데 참고가 됩니다.",
+      "actions": [
+       "공공 및 행정 분야의 AI 기술 활용 동향을 가볍게 살펴보세요."
+      ],
+      "watch": "공무원용 AI '온AI'의 실제 운영 성과 및 확산 여부",
+      "reason_en": "Adoption of AI infrastructure in South Korea's public sector offers insight into global tech trends.",
+      "actions_en": [
+       "Briefly review AI technology utilization trends in public administration."
+      ],
+      "watch_en": "Actual operational performance and expansion of public AI 'OnAI'."
+     }
     },
     {
      "id": "aafd32c7f3ee",
@@ -1243,7 +1352,20 @@
       "Ransomware data leaked claiming attacks on five domestic companies was confirmed to be DowOffice client employee emails.",
       "Highfloc, which previously claimed to have stolen Samsung Group data, released some materials after a month, causing ripples.",
       "As information related to eight foreign countries was mentioned, accurate authenticity and security vulnerability investigations are needed."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "국내 기업 및 솔루션 관련 랜섬웨어 유출 사고는 사이버 보안의 중요성을 환기하는 참고 자료가 됩니다.",
+      "actions": [
+       "개인 및 업무용 이메일 계정의 보안 설정과 비밀번호를 점검하세요."
+      ],
+      "watch": "랜섬웨어 공격 조직의 추가 데이터 유출 여부 및 수사 결과",
+      "reason_en": "Ransomware data leak incidents serve as a reference on the importance of cybersecurity.",
+      "actions_en": [
+       "Check security settings and passwords for personal and work email accounts."
+      ],
+      "watch_en": "Further data leaks by ransomware groups and investigation results."
+     }
     },
     {
      "id": "084f0e76a2b1",
@@ -1280,7 +1402,20 @@
       "Toss, which outsourced security management to a US startup, suffered a hacking incident just two months after the contract.",
       "This raised the possibility that major internal documents were leaked, turning on a red light for its security system.",
       "Thorough inspection and preparation of countermeasures regarding external security outsourcing practices across the fintech industry are required."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "핀테크 기업의 해킹 피해 사례는 해외 보안 위탁 및 개인정보 보호의 중요성을 보여주는 참고 사례입니다.",
+      "actions": [
+       "금융 및 핀테크 앱 이용 시 보안 인증 수단을 철저히 관리하세요."
+      ],
+      "watch": "금융 당국의 핀테크 보안 위탁 실태 점검 결과",
+      "reason_en": "Fintech hacking incidents highlight the importance of secure data outsourcing and personal data protection.",
+      "actions_en": [
+       "Carefully manage security authentication methods when using finance and fintech apps."
+      ],
+      "watch_en": "Financial authorities' inspection results on fintech security outsourcing."
+     }
     },
     {
      "id": "2ded6558e6fe",
@@ -1322,7 +1457,20 @@
       "Using an AI agent, major systems across Uzbekistan were scanned in just 16 hours, resulting in 37 locations being breached.",
       "This shows that the speed and destructiveness of AI-driven cyberattacks far exceed previous expectations.",
       "Building defense systems to respond to advanced AI-based security threats at a global level has become urgent."
-     ]
+     ],
+     "impact": {
+      "level": "low",
+      "reason": "AI 에이전트를 악용한 대규모 사이버 스캔 공격 사례는 고도화된 사이버 위협 트렌드를 보여줍니다.",
+      "actions": [
+       "디지털 기기 및 개인 정보 보호를 위한 최신 보안 수칙을 숙지하세요."
+      ],
+      "watch": "글로벌 차원의 AI 기반 사이버 보안 방어 체계 발전 동향",
+      "reason_en": "AI-driven cyber scanning attack examples demonstrate advanced cyber threat trends.",
+      "actions_en": [
+       "Familiarize yourself with the latest security practices for digital devices and privacy."
+      ],
+      "watch_en": "Global developments in AI-based cybersecurity defense systems."
+     }
     }
    ],
    "briefing_en": "The Solideo consortium was selected to operate Samsung SDS's AI system for civil servants, while hacking and security threats targeting domestic and…"
@@ -1374,7 +1522,20 @@
       "This well exceeds the previous high of 18 set in 2023 when Cyclone Gabrielle and the Auckland floods hit.",
       "Authorities urge people to skip New Year fireworks as drought and El Niño conditions heighten wildfire risks."
      ],
-     "why_it_matters_en": "Ongoing awareness of weather-related safety and disruptions is important for living in Auckland."
+     "why_it_matters_en": "Ongoing awareness of weather-related safety and disruptions is important for living in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "뉴질랜드 전역의 빈번한 기상 비상사태는 오클랜드 거주 및 교통 안전에 간접적인 위험 요인이 됩니다.",
+      "actions": [
+       "기상 악화 시 긴급 재난 문자 및 기상청 예보를 실시간으로 확인하세요."
+      ],
+      "watch": "기상청의 여름철 엘니뇨 기상 전망 및 주의보",
+      "reason_en": "Frequent weather emergencies across New Zealand pose indirect risks to living and travel safety in Auckland.",
+      "actions_en": [
+       "Check emergency alerts and weather forecasts in real time during severe weather."
+      ],
+      "watch_en": "MetService summer weather forecasts and warnings."
+     }
     },
     {
      "id": "ea23f647b259",
@@ -1413,7 +1574,22 @@
       "A particularly concerning scam involves fraudsters tricking victims into leaving bank cards and PINs in letterboxes.",
       "Authorities urge residents never to follow such instructions or hand over sensitive financial information."
      ],
-     "why_it_matters_en": "Careful attention to financial scams is essential to protect your personal funds while living in Auckland."
+     "why_it_matters_en": "Careful attention to financial scams is essential to protect your personal funds while living in Auckland.",
+     "impact": {
+      "level": "high",
+      "reason": "연휴 기간 은행 및 경찰 사칭 피싱 수법이 고도화되어 오클랜드 거주 이주민의 자산 안전에 직접적인 위협이 됩니다.",
+      "actions": [
+       "어떤 경우에도 우편함이나 타인에게 은행 카드와 비밀번호를 넘기지 마세요.",
+       "의심스러운 금융기관 연락은 공식 대표번호로 직접 확인하세요."
+      ],
+      "watch": "경찰 및 금융기관의 추가 금융 사기 주의보 발표",
+      "reason_en": "Sophisticated holiday bank and police impersonation scams directly threaten the asset safety of immigrants in Auckland.",
+      "actions_en": [
+       "Never leave bank cards or PINs in mailboxes or give them to anyone.",
+       "Verify suspicious financial communications via official helpline numbers."
+      ],
+      "watch_en": "Further police and financial institution scam warnings."
+     }
     },
     {
      "id": "d17a9040851b",
@@ -1470,7 +1646,66 @@
       "A total of 52 buildings have been red-stickered following the severe fires in the Canterbury region.",
       "Authorities have enforced strict bans on outdoor fires and private fireworks due to the extreme danger."
      ],
-     "why_it_matters_en": "Strict adherence to local fire bans and safety guidelines is essential during dry summer conditions."
+     "why_it_matters_en": "Strict adherence to local fire bans and safety guidelines is essential during dry summer conditions.",
+     "impact": {
+      "level": "medium",
+      "reason": "건조한 날씨 속 산불 위험 증가는 야외 활동 시 안전 수칙 준수와 지역 환경 변화에 간접적 영향을 줍니다.",
+      "actions": [
+       "건조기에는 야외에서의 불꽃놀이와 화기 사용을 엄격히 자제하세요."
+      ],
+      "watch": "소방당국(FENZ)의 산불 진화 상황 및 화재 위험 경보",
+      "reason_en": "Increased wildfire risks in dry weather indirectly affect outdoor safety and regional environment.",
+      "actions_en": [
+       "Strictly avoid fireworks and open fires outdoors during dry spells."
+      ],
+      "watch_en": "FENZ wildfire containment updates and fire risk alerts."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-26",
+       "title_ko": "크라이스트처치 서부 화재 현장, 주민 긴급 대피 영상 공개",
+       "title_en": "Footage Shows Christmas Day Fire Evacuations West of Christchurch",
+       "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPR2JKbklwQmFjNTVtUm1seWs1cFBZaHdIblRTZThjVDFxUERqUnA2Y2twUXdKRjRkbVJ4Znc2d2ZPOFBmbXJEeEZMTjRTNC10M05xLUtPWkJrYmpKbTV2d0s3b3BEelRzX3BfNDBKczZsYmszMHJmeW43MzhFeXZXZzBFaGpzbGtDZWlWTEpINFdLX3VNV1B4cnVkNGRCTW16Zk90Uw?oc=5",
+       "id": "ca6e95f66e17"
+      },
+      {
+       "date": "2026-12-26",
+       "title_ko": "캔터베리 대형 산불 계속 확산, 비상사태 선포",
+       "title_en": "State of Emergency Declared as Canterbury Wildfires Rage",
+       "url": "https://www.rnz.co.nz/news/emergency/3351371/christchurch-and-selwyn-under-local-state-of-emergency-as-fires-still-uncontrolled",
+       "id": "dad887bf3e3c"
+      },
+      {
+       "date": "2026-12-27",
+       "title_ko": "웨스트 멜턴 산불 진화에 수주 소요 전망",
+       "title_en": "West Melton fire will take 'possibly weeks' to control - Christopher Luxon",
+       "url": "https://www.rnz.co.nz/news/emergency/3361170/west-melton-fire-will-take-possibly-weeks-to-control-christopher-luxon",
+       "id": "07a56c302c71"
+      },
+      {
+       "date": "2026-12-28",
+       "title_ko": "웨스트 멜튼 산불 대피 주민들, 귀가 대기",
+       "title_en": "West Melton fire evacuees face another night away",
+       "url": "https://www.rnz.co.nz/news/emergencies_local/3372653/it-s-hard-it-s-frustrating-west-melton-fire-evacuees-face-another-night-away",
+       "id": "7a2b62bdff15"
+      },
+      {
+       "date": "2026-12-29",
+       "title_ko": "웨스트 멜턴 산불 복구에 최대 1년 소요 전망",
+       "title_en": "Live: West Melton fire rebuild could take a year - council",
+       "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQR0JmdE9pQTZzeUxKV0NadjVGcGdsTjhRRGZGZ0JJLUhNOVdxVWpZMDRGMTU4NnhCM2wzNVVucTVLMkxkeUhUa0ZRLXh0bzRqUS1iVjhmWTBZdnB5V3dacjN3b1V5SUNyWGhtbVZ6aGd3WmppbFh1R0Q3ZnNneUtaSWxBbmtSeW1xWUZFVFpROGlXanlGMGQ4SXM0VkFnaUE?oc=5",
+       "id": "cba267048ae5"
+      },
+      {
+       "date": "2026-12-30",
+       "title_ko": "웨스트 멜턴 산불 진화 속 전면 불꽃·화재 금지",
+       "title_en": "Total fire ban, fireworks ban amid devastation of West Melton wildfire",
+       "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOaU9meF85dllfMnAyOEt5dFhoVkJZVWRwQ0J0NWpRUzhESUZuU0tSeEZKTWZsVTZkWXVHdVE2YXQ5YWJvWGNlcXRZYlJOZDdYOXh2YUFSRFRyS1FEN1lYc0sxSmcySXNoYlN6Z3N3SDhMTHp2Mk84dUhCVm5hZWFqUDJ2RWU5T2w2cFhGQ3d1VWVJQVdjT0pRVDlSQW9LN25GYl9TQlV5WDlIRUpxb2VacQ?oc=5",
+       "id": "833292035890"
+      }
+     ],
+     "changed": "웨스트 멜턴 산불 대응을 위해 소방 인력이 추가 배치되고 건물 52채에 적색 스티커가 부착되었습니다.",
+     "changed_en": "Additional firefighters were deployed for the West Melton wildfire, and 52 buildings were red-stickered."
     },
     {
      "id": "b54aec555220",
@@ -1515,7 +1750,20 @@
       "Resident Amanda Cashman challenged the body corporate after she was blocked from housing her unwell daughter.",
       "The High Court upheld the arbitrator's decision, making age restrictions unenforceable in standard unit title developments."
      ],
-     "why_it_matters_en": "Understanding local housing rights and property regulations helps navigate New Zealand's real estate market."
+     "why_it_matters_en": "Understanding local housing rights and property regulations helps navigate New Zealand's real estate market.",
+     "impact": {
+      "level": "medium",
+      "reason": "주거 단지의 연령 제한 규정 위법 판결은 뉴질랜드 주거 및 부동산 권리 관련 법적 기준에 간접적인 참고가 됩니다.",
+      "actions": [
+       "주택 임대차 및 소유권 관련 법적 권리 보호 조항을 숙지하세요."
+      ],
+      "watch": "법원의 판결에 따른 은퇴촌 및 주거 단지 규정 개정 움직임",
+      "reason_en": "The ruling against age restrictions in housing complexes serves as legal reference for property rights in New Zealand.",
+      "actions_en": [
+       "Familiarize yourself with legal rights regarding housing and tenancy."
+      ],
+      "watch_en": "Regulatory changes in retirement and lifestyle villages following the ruling."
+     }
     },
     {
      "id": "c30c58367dbc",
@@ -1559,7 +1807,20 @@
       "These recent tragedies have brought New Zealand's total annual water-related death toll to 83.",
       "Authorities strongly urge recreational water users to wear lifejackets and avoid going out alone."
      ],
-     "why_it_matters_en": "Water safety awareness is crucial for enjoying New Zealand's coastal lifestyle without taking risks."
+     "why_it_matters_en": "Water safety awareness is crucial for enjoying New Zealand's coastal lifestyle without taking risks.",
+     "impact": {
+      "level": "medium",
+      "reason": "엘니뇨로 인한 거친 해상 환경과 익사 사고 증가 경보는 오클랜드 해변 야외 활동 시 안전에 직접적 주의를 요구합니다.",
+      "actions": [
+       "해변 물놀이 시 구명조끼를 반드시 착용하고 기상 상황을 확인하세요."
+      ],
+      "watch": "워터 세이프티 NZ의 수상 안전 경보 및 해수욕장 통제 상황",
+      "reason_en": "Rough sea conditions due to El Niño and rising drowning incidents require caution during beach activities in Auckland.",
+      "actions_en": [
+       "Always wear life jackets and check weather conditions before water activities."
+      ],
+      "watch_en": "Water Safety NZ safety warnings and beach advisories."
+     }
     },
     {
      "id": "11acb79f24c7",
@@ -1598,7 +1859,20 @@
       "Clinicians frequently delay seeking care or minimize symptoms due to professional habits and high workloads.",
       "This dynamic highlights broader wellbeing challenges within the healthcare sector."
      ],
-     "why_it_matters_en": "Awareness of healthcare worker wellbeing provides insight into New Zealand's medical system environment."
+     "why_it_matters_en": "Awareness of healthcare worker wellbeing provides insight into New Zealand's medical system environment.",
+     "impact": {
+      "level": "low",
+      "reason": "현지 의료 종사자들의 건강 관리와 의료 환경의 특성을 파악하여 의료 시스템 이해에 도움을 줍니다.",
+      "actions": [
+       "필요시 일반 병원(GP) 등록 및 정기 건강 검진 절차를 확인하세요."
+      ],
+      "watch": "보건부의 의료진 번아웃 및 의료 서비스 개선 대책",
+      "reason_en": "Understanding local healthcare workers' health management helps comprehend the medical system.",
+      "actions_en": [
+       "Check General Practitioner (GP) registration and routine check-up procedures if needed."
+      ],
+      "watch_en": "Ministry of Health measures for clinician burnout and healthcare improvement."
+     }
     },
     {
      "id": "e2b2d844f5b6",
@@ -1637,7 +1911,20 @@
       "The illness is primarily driven by physiological factors and uric acid levels rather than personal habits.",
       "Correct understanding helps reduce stigma and encourages proper medical management for sufferers."
      ],
-     "why_it_matters_en": "Accurate health knowledge supports better personal wellbeing management while living in New Zealand."
+     "why_it_matters_en": "Accurate health knowledge supports better personal wellbeing management while living in New Zealand.",
+     "impact": {
+      "level": "low",
+      "reason": "뉴질랜드에서 흔한 질환인 통풍에 대한 올바른 건강 상식을 파악하여 현지 생활 건강 관리에 참고할 수 있습니다.",
+      "actions": [
+       "식습관과 유전적 요인 등 올바른 건강 정보를 바탕으로 가족 건강을 챙기세요."
+      ],
+      "watch": "보건 당국의 만성질환 예방 및 건강 교육 캠페인",
+      "reason_en": "Knowing correct health facts about gout helps with health management in local daily life.",
+      "actions_en": [
+       "Take care of family health based on accurate health info regarding diet and genetics."
+      ],
+      "watch_en": "Health authorities' chronic disease prevention campaigns."
+     }
     }
    ],
    "briefing_en": "States of emergency and safety warnings are surging due to climate change and El Niño-driven extreme weather and fire risks."
@@ -1683,7 +1970,20 @@
       "Schools must foster comprehensive skills and broader perspectives to prepare learners for complex realities.",
       "Such discussions continue to influence public views on educational priorities in New Zealand."
      ],
-     "why_it_matters_en": "Understanding local perspectives on education gives broader context to New Zealand's societal values."
+     "why_it_matters_en": "Understanding local perspectives on education gives broader context to New Zealand's societal values.",
+     "impact": {
+      "level": "low",
+      "reason": "뉴질랜드의 교육 철학과 방향성에 대한 시각을 넓혀 자녀 교육 계획 수립에 참고할 수 있습니다.",
+      "actions": [
+       "현지 학교의 교육 과정과 전인적 성장 프로그램 방향을 살펴보세요."
+      ],
+      "watch": "교육부의 정규 교육 과정 개편 및 정책 방향 발표",
+      "reason_en": "Broadening perspectives on New Zealand's education philosophy helps plan your child's schooling.",
+      "actions_en": [
+       "Review local school curricula and holistic growth program directions."
+      ],
+      "watch_en": "Ministry of Education curriculum updates and policy announcements."
+     }
     }
    ]
   },
@@ -1734,7 +2034,20 @@
       "Households faced rising expenses in 2026 driven by transport and fuel costs, prompting many across all income brackets to take on extra work.",
       "Economists forecast inflation to ease toward 2% by late 2027 with wage growth expected to outpace prices."
      ],
-     "why_it_matters_en": "Tracking inflation and cost-of-living trends helps manage household budgets and financial planning in Auckland."
+     "why_it_matters_en": "Tracking inflation and cost-of-living trends helps manage household budgets and financial planning in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "생활비 절감 및 물가 안정화 흐름은 오클랜드에서 아파트 렌트로 거주하는 가구의 재정 및 가계 예산 관리에 간접적 영향을 줍니다.",
+      "actions": [
+       "내년 가계 지출 예산을 재점검하고 불필요한 고정비를 줄이세요."
+      ],
+      "watch": "중앙은행(RBNZ)의 물가 및 기준금리 변동 추이",
+      "reason_en": "Living cost trends indirectly affect the household budget and financial management of apartment-renting families in Auckland.",
+      "actions_en": [
+       "Re-evaluate household spending budgets for next year and cut unnecessary fixed costs."
+      ],
+      "watch_en": "RBNZ inflation and OCR interest rate trends."
+     }
     },
     {
      "id": "8a89a5f18391",
@@ -1779,7 +2092,20 @@
       "The disruption over the holiday period has impacted digital grocery orders for customers across the country.",
       "Retailers are working to secure systems and restore services while addressing growing cybersecurity challenges."
      ],
-     "why_it_matters_en": "Being aware of retail digital outages helps manage grocery shopping logistics smoothly in Auckland."
+     "why_it_matters_en": "Being aware of retail digital outages helps manage grocery shopping logistics smoothly in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "대형 슈퍼마켓의 온라인 쇼핑 중단 사태는 오클랜드 일상 식료품 구입 및 오프라인 매장 이용에 간접적 불편을 줍니다.",
+      "actions": [
+       "온라인 배송 대신 가까운 오프라인 매장을 방문하여 식료품을 구입하세요."
+      ],
+      "watch": "푸드스투프스의 온라인 쇼핑 시스템 복구 및 정상화 시점",
+      "reason_en": "Major supermarket online shopping outages cause indirect inconvenience in grocery shopping in Auckland.",
+      "actions_en": [
+       "Visit nearby offline stores for groceries instead of using online delivery."
+      ],
+      "watch_en": "Foodstuffs' system restoration and resumption schedule."
+     }
     },
     {
      "id": "19dd999d0dda",
@@ -1819,7 +2145,20 @@
       "System outages experienced over the holidays have highlighted the risks associated with reliance on online platforms.",
       "This trend suggests businesses will need to prioritize robust cybersecurity while consumer shopping habits evolve."
      ],
-     "why_it_matters_en": "Understanding shifts in retail and digital security helps anticipate changes in everyday consumer experiences."
+     "why_it_matters_en": "Understanding shifts in retail and digital security helps anticipate changes in everyday consumer experiences.",
+     "impact": {
+      "level": "medium",
+      "reason": "사이버 보안 문제로 인한 오프라인 쇼핑 선호 현상은 오클랜드 유통 환경과 소비 패턴에 간접적 영향을 줍니다.",
+      "actions": [
+       "온라인 거래 시 보안에 주의하고 오프라인 매장 구매 방안도 활용하세요."
+      ],
+      "watch": "주요 유통업체들의 보안 강화 및 시스템 안정화 조치",
+      "reason_en": "The shift toward offline shopping due to security issues affects retail environments in Auckland.",
+      "actions_en": [
+       "Be cautious with online transactions and utilize offline shopping options."
+      ],
+      "watch_en": "Major retailers' security enhancement and system stabilization measures."
+     }
     },
     {
      "id": "120e976d4bb4",
@@ -1863,7 +2202,20 @@
       "The World Bank predicts a 10% price increase, while the IMF warns hikes could reach up to 21%.",
       "New Zealand businesses and consumers are already feeling the pinch through rising production costs and smaller package sizes."
      ],
-     "why_it_matters_en": "Monitoring global supply-driven commodity inflation helps anticipate supermarket grocery cost changes in Auckland."
+     "why_it_matters_en": "Monitoring global supply-driven commodity inflation helps anticipate supermarket grocery cost changes in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "글로벌 원자재 가격 상승으로 인한 초콜릿 등 식품 물가 인상은 오클랜드 가계 생활비 부담에 간접적 영향을 줍니다.",
+      "actions": [
+       "식료품 장보기 시 가격 변동 품목을 확인하고 예산을 조절하세요."
+      ],
+      "watch": "세계은행의 원자재 가격 전망 및 슈퍼마켓 가격 추이",
+      "reason_en": "Global raw material price hikes increasing food prices indirectly affect household living costs in Auckland.",
+      "actions_en": [
+       "Check price-fluctuating items during grocery shopping and adjust your budget."
+      ],
+      "watch_en": "World Bank commodity price outlook and supermarket price trends."
+     }
     },
     {
      "id": "eb0385d6f262",
@@ -1908,7 +2260,33 @@
       "During the security incident, attempts were made to interfere with users' rental payment transactions.",
       "The breach raises urgent concerns regarding data security and financial transactions within the rental market."
      ],
-     "why_it_matters_en": "Security issues in rental platforms directly impact housing stability and personal data safety for tenants in Auckland."
+     "why_it_matters_en": "Security issues in rental platforms directly impact housing stability and personal data safety for tenants in Auckland.",
+     "impact": {
+      "level": "high",
+      "reason": "렌트 플랫폼의 사이버 해킹으로 임대료 결제 및 개인정보 유출 위험이 발생해 오클랜드 렌트 거주자의 자산과 정보 보호에 직접적 위협이 됩니다.",
+      "actions": [
+       "렌트 플랫폼 계정의 비밀번호를 즉시 변경하고 결제 내역을 확인하세요.",
+       "임대인이나 관리회사와의 렌트비 지급 경로가 안전한지 직접 확인하세요."
+      ],
+      "watch": "렌티 플랫폼의 보안 복구 조치 및 개인정보 유출 피해 공지",
+      "reason_en": "Cyber breaches on rental platforms pose direct threats to rent payment security and personal data for Auckland renters.",
+      "actions_en": [
+       "Immediately change your rental platform password and check payment histories.",
+       "Directly verify that rent payment channels with landlords or property managers are secure."
+      ],
+      "watch_en": "Renti's security restoration measures and data breach notifications."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-30",
+       "title_ko": "임대 플랫폼 해킹으로 1만 5천여 명 개인정보 유출",
+       "title_en": "Kiwi tenants' payments targeted in rental platform cyber-attack",
+       "url": "https://www.1news.co.nz/2026/12/29/kiwi-tenants-payments-targeted-in-rental-platform-cyber-attack/",
+       "id": "61e43dca1a2f"
+      }
+     ],
+     "changed": "임대 플랫폼 렌티의 사이버 침해로 1만 5천 명 이상의 사용자가 렌트비 지급 관련 개인정보 유출 및 간섭 피해를 입었습니다.",
+     "changed_en": "Over 15,000 users affected by cyber breach on rental platform Renti regarding rent payment data interference."
     },
     {
      "id": "64128dddda04",
@@ -1947,7 +2325,20 @@
       "Wholesale electricity pricing trends for 2027 through 2029 suggest relief for energy consumers.",
       "Improved generation conditions are expected to ease the financial pressure on households and businesses alike."
      ],
-     "why_it_matters_en": "Falling electricity futures signal potential relief for household utility bills and living expenses in Auckland."
+     "why_it_matters_en": "Falling electricity futures signal potential relief for household utility bills and living expenses in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "전기 요금 하락 전망은 오클랜드 가계의 고정 지출 부담을 완화하여 생활비 관리에 긍정적인 간접 영향을 줍니다.",
+      "actions": [
+       "현재 이용 중인 전력 공급 업체의 요금제와 할인 혜택을 비교해 보세요."
+      ],
+      "watch": "전력 도매 가격 안정화에 따른 소매 전기 요금 실제 인하 시기",
+      "reason_en": "Projected drops in power prices positively and indirectly ease fixed household expenses in Auckland.",
+      "actions_en": [
+       "Compare current electricity provider plans and discount offers."
+      ],
+      "watch_en": "Actual retail power price reductions following wholesale price stabilization."
+     }
     },
     {
      "id": "4f2db5cb16a8",
@@ -1986,7 +2377,20 @@
       "Financial institutions are refining detection systems to combat increasingly sophisticated fraud attempts.",
       "These enhanced protections aim to safeguard customer accounts and reinforce trust in banking security."
      ],
-     "why_it_matters_en": "Stricter bank security protocols help protect personal savings and daily financial transactions while living in Auckland."
+     "why_it_matters_en": "Stricter bank security protocols help protect personal savings and daily financial transactions while living in Auckland.",
+     "impact": {
+      "level": "medium",
+      "reason": "은행권의 금융 사기 및 부당 거래 차단 조치는 오클랜드 거주자의 안전한 자산 관리와 금융 거래에 간접적인 도움을 줍니다.",
+      "actions": [
+       "은행 모바일 앱의 보안 설정을 강화하고 이상 거래 알림을 활성화하세요."
+      ],
+      "watch": "시중 은행들의 추가 금융 보안 시스템 도입 현황",
+      "reason_en": "Banks' anti-fraud and abusive transaction measures indirectly help secure asset management in Auckland.",
+      "actions_en": [
+       "Strengthen mobile banking security settings and enable suspicious transaction alerts."
+      ],
+      "watch_en": "Commercial banks' adoption of additional financial security systems."
+     }
     }
    ],
    "briefing_en": "Living costs, cyber threats, and soaring cocoa prices are driving cautious consumer spending and financial pressures."
@@ -2037,7 +2441,20 @@
       "Authorities were given a strict deadline to submit proposals or face a government-imposed restructure.",
       "Tensions between local leaders protecting community values and central government mandates highlight ongoing governance challenges."
      ],
-     "why_it_matters_en": "Local government structural changes can influence regional public services and community administration."
+     "why_it_matters_en": "Local government structural changes can influence regional public services and community administration.",
+     "impact": {
+      "level": "low",
+      "reason": "지방 자치단체의 행정 개편 논란은 거주 지역의 공공 서비스 운영 방식에 간접적인 변화를 줄 수 있습니다.",
+      "actions": [
+       "거주 지역 지자체의 행정 서비스 및 공공 요금 변동 사항을 확인하세요."
+      ],
+      "watch": "중앙정부와 지자체 간의 행정 개편 협의 결과",
+      "reason_en": "Local government administrative restructuring controversies may indirectly affect public service operations.",
+      "actions_en": [
+       "Check administrative service and public fee updates from your local council."
+      ],
+      "watch_en": "Consultation results between central government and local councils."
+     }
     },
     {
      "id": "db6a965f238c",
@@ -2077,7 +2494,20 @@
       "He also forecasts minority coalition dynamics and potential leadership changes for both major political parties.",
       "Meanwhile, El Niño-driven global food shortages are expected to benefit New Zealand's primary export industries."
      ],
-     "why_it_matters_en": "Anticipating political shifts and technological changes in the workplace helps prepare for future job market trends in New Zealand."
+     "why_it_matters_en": "Anticipating political shifts and technological changes in the workplace helps prepare for future job market trends in New Zealand.",
+     "impact": {
+      "level": "low",
+      "reason": "AI와 로봇 도입 등 미래 고용 시장 변화 전망은 졸업 후 취업을 준비하는 유학생의 장기 진로 설계에 참고가 됩니다.",
+      "actions": [
+       "미래 기술 트렌드와 유망 직종의 변화 추이를 지속적으로 살펴보세요."
+      ],
+      "watch": "고용 시장 내 AI 및 자동화 기술 도입 가속화 신호",
+      "reason_en": "Future employment trends involving AI and robotics help shape long-term career planning for graduates.",
+      "actions_en": [
+       "Keep track of future technology trends and promising job changes."
+      ],
+      "watch_en": "Signals of accelerated AI and automation adoption in the job market."
+     }
     },
     {
      "id": "6e5951869f75",
@@ -2120,7 +2550,20 @@
       "The US stated the strike targeted a direct security threat, while Cuba firmly insisted it is the victim of American aggression.",
       "With caretaker Prime Minister Christopher Luxon remaining silent, the diplomatic response highlights New Zealand's foreign policy stance."
      ],
-     "why_it_matters_en": "Understanding New Zealand's diplomatic positions on international affairs reflects the country's broader political environment."
+     "why_it_matters_en": "Understanding New Zealand's diplomatic positions on international affairs reflects the country's broader political environment.",
+     "impact": {
+      "level": "low",
+      "reason": "뉴질랜드 정부의 외교적 입장 표명은 국제 정세 속 국가 신인도와 대외 정책 방향을 파악하는 데 참고가 됩니다.",
+      "actions": [
+       "주요 외교 현안에 따른 뉴질랜드의 대외 정책 뉴스를 모니터링하세요."
+      ],
+      "watch": "외교부의 국제 분쟁 대응 관련 공식 입장 발표",
+      "reason_en": "New Zealand government's diplomatic stance helps understand national reputation and foreign policy direction.",
+      "actions_en": [
+       "Monitor news on New Zealand's foreign policy regarding major diplomatic issues."
+      ],
+      "watch_en": "Ministry of Foreign Affairs official statements on international disputes."
+     }
     }
    ],
    "briefing_en": "Council amalgamation disputes and government responses to international diplomatic incidents are drawing political attention."
@@ -2172,7 +2615,29 @@
       "The offender Tamlyn May is 35 years old, and the victim's parents warned that predators can come in any form.",
       "The boy's parents spoke out publicly to raise awareness and alert other parents to potential dangers."
      ],
-     "why_it_matters_en": "It helps monitor local community safety and child protection trends in the Auckland area."
+     "why_it_matters_en": "It helps monitor local community safety and child protection trends in the Auckland area.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 지역 사회의 아동 대상 범죄 동향을 참고하여 자녀 양육 안전에 주의할 수 있습니다.",
+      "actions": [
+       "자녀의 방과 후 활동 및 주변 환경을 다시 점검하세요."
+      ],
+      "watch": "현지 언론의 추가 수사 발표 및 교육계 대책",
+      "reason_en": "You can note local child protection issues in Auckland to ensure your child's safety.",
+      "actions_en": [
+       "Review your child's after-school activities and local environment."
+      ],
+      "watch_en": "Further police investigations and educational safety measures."
+     },
+     "incident": {
+      "severity": "1",
+      "crime": "성학대",
+      "crime_en": "Child sexual abuse",
+      "location": "",
+      "suburb": "",
+      "region": "",
+      "precision": "none"
+     }
     },
     {
      "id": "56d76cb485a1",
@@ -2212,7 +2677,29 @@
       "Commuters experienced major delays and heavy congestion following the incident during peak hours.",
       "Emergency services responded to the scene, and traffic is expected to gradually clear."
      ],
-     "why_it_matters_en": "It provides useful traffic information for Auckland commuters regarding delays and transit routes."
+     "why_it_matters_en": "It provides useful traffic information for Auckland commuters regarding delays and transit routes.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 고속도로 교통 정체는 출퇴근과 구직 활동 이동에 직접적인 차질을 줄 수 있습니다.",
+      "actions": [
+       "출근길 이동 시 교통 앱을 통해 실시간 우회 경로를 확인하세요."
+      ],
+      "watch": "도로교통공사의 사고 수습 및 통행 재개 발표",
+      "reason_en": "Highway traffic congestion in Auckland can directly disrupt your commute and job-seeking travels.",
+      "actions_en": [
+       "Check real-time traffic and alternative routes via map apps before commuting."
+      ],
+      "watch_en": "NZTA announcements on traffic clearance."
+     },
+     "incident": {
+      "severity": "accident",
+      "crime": "교통사고",
+      "crime_en": "Traffic accident",
+      "location": "",
+      "suburb": "",
+      "region": "",
+      "precision": "none"
+     }
     },
     {
      "id": "0cab0375ec88",
@@ -2252,7 +2739,29 @@
       "Emergency personnel arrived at the scene to extinguish the blaze and secure the area.",
       "Details regarding casualties and the cause of the fire will be confirmed through ongoing investigations."
      ],
-     "why_it_matters_en": "It highlights residential safety incidents and emergency response status within the Auckland region."
+     "why_it_matters_en": "It highlights residential safety incidents and emergency response status within the Auckland region.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 주거 지역의 화재 사고로 인근 지역 주민들의 주거 안전 점검이 필요합니다.",
+      "actions": [
+       "가정 내 화재 경보기 작동 여부와 소화기 비치 상태를 점검하세요."
+      ],
+      "watch": "소방당국의 정확한 화재 원인 조사 결과",
+      "reason_en": "A house fire in an Auckland residential area serves as a reminder to check home safety.",
+      "actions_en": [
+       "Check smoke alarm operations and fire extinguisher availability at home."
+      ],
+      "watch_en": "Fire service investigation results into the cause."
+     },
+     "incident": {
+      "severity": "accident",
+      "crime": "화재",
+      "crime_en": "House fire",
+      "location": "Onehunga",
+      "suburb": "Onehunga",
+      "region": "",
+      "precision": "suburb"
+     }
     }
    ],
    "briefing_en": "Warnings from a victim's parents, traffic gridlock, and a residential fire occurred in Auckland."
@@ -2304,7 +2813,31 @@
       "The trial, running in Takanini and Mount Roskill, is paused until handheld notification devices are restored.",
       "The company maintains its commitment to protecting staff and customers from violent behavior using technology."
      ],
-     "why_it_matters_en": "It reflects security system changes in Auckland supermarkets and their impact on the shopping environment."
+     "why_it_matters_en": "It reflects security system changes in Auckland supermarkets and their impact on the shopping environment.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드 대형마트의 보안 시스템 중단은 일상적인 식료품 쇼핑 환경과 보안 이슈에 간접적 영향을 줍니다.",
+      "actions": [
+       "마트 방문 시 매장 내 보안 및 결제 시스템 변동 사항을 확인하세요."
+      ],
+      "watch": "울워스의 사이버 시스템 복구 및 안면인식 시범 재개 여부",
+      "reason_en": "The suspension of facial recognition trials at Auckland supermarkets affects local shopping security.",
+      "actions_en": [
+       "Check for any payment or store security updates when visiting supermarkets."
+      ],
+      "watch_en": "Woolworths' system restoration and trial updates."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-13",
+       "title_ko": "울워스 사이버 공격 여파, 온라인 중단 속 바우처 매장 사용",
+       "title_en": "Woolworths online outage continues after cyber attack, vouchers usable in-store",
+       "url": "https://www.nzherald.co.nz/nz/woolworths-cyber-attack-online-shopping-still-unavailable-vouchers-now-redeemable-in-store/2UKZSCUPAFCWZOSZ6RBXZBBBVQ/",
+       "id": "3dbe2041e5c9"
+      }
+     ],
+     "changed": "사이버 문제 여파로 오클랜드 매장의 안면인식 기술 시범 운영이 일시 중단되었습니다.",
+     "changed_en": "Facial recognition trials at Auckland stores were temporarily halted due to cyber issues."
     },
     {
      "id": "5db70d661c2a",
@@ -2344,7 +2877,31 @@
       "The resumption of this service is expected to improve maritime travel convenience and boost regional tourism.",
       "Residents and travelers will benefit from enhanced transportation and easier access to the Coromandel Peninsula."
      ],
-     "why_it_matters_en": "It announces expanded transport options for Auckland residents' weekend leisure and regional travel."
+     "why_it_matters_en": "It announces expanded transport options for Auckland residents' weekend leisure and regional travel.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드와 주변 지역을 잇는 페리 운항 재개로 졸업 후 주말 여가 및 여행 선택지가 넓어집니다.",
+      "actions": [
+       "코로만델 여행 계획 시 신규 페리 운항 스케줄과 요금을 확인하세요."
+      ],
+      "watch": "페리 업체의 성수기 운항 스케줄 및 이용객 반응",
+      "reason_en": "The resumed ferry service between Auckland and Coromandel expands weekend leisure options.",
+      "actions_en": [
+       "Check new ferry schedules and fares when planning a trip to Coromandel."
+      ],
+      "watch_en": "Ferry operator's peak season schedule announcements."
+     },
+     "timeline": [
+      {
+       "date": "2026-12-30",
+       "title_ko": "신규 오클랜드-코로만델 페리 운항 호평",
+       "title_en": "New Auckland-Coromandel ferry a hit with travellers",
+       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUm1IM0hKWVloS2t2dzVQUzJhTTYtN0xxeUp0bmZ2c3Q3TEJzc3B2dXpRZHVENV9zVEpFdDRwcEUtVnFFZ1VfWU04UU1vYm1DUFAtREVzTFNDcHV5aTlLSDV6Y1dZd1ZHaXZSTktmbjNJT2tsY0lHSkptUlBuZHhlb3BRUzI0ejJKSVpwdEFyOFpYaXZ1dU11Zw?oc=5",
+       "id": "a0d7a8891ddf"
+      }
+     ],
+     "changed": "오클랜드와 코로만델 간 페리 서비스가 공식 재개되어 접근성이 향상되었습니다.",
+     "changed_en": "The Auckland-Coromandel ferry service officially resumed, improving peninsula access."
     },
     {
      "id": "e58f192202a3",
@@ -2384,7 +2941,20 @@
       "Concerns have been raised within the community that such spiritual healing claims could target vulnerable residents.",
       "Authorities and experts advise residents to remain vigilant against these types of deceptive practices."
      ],
-     "why_it_matters_en": "It provides consumer awareness and cautions against everyday scams to watch out for in Auckland communities."
+     "why_it_matters_en": "It provides consumer awareness and cautions against everyday scams to watch out for in Auckland communities.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드 커뮤니티 내 영적 치유를 가장한 사기 주의 정보로 생활 속 소비자 피해를 예방할 수 있습니다.",
+      "actions": [
+       "출처가 불분명한 영적 치유 광고나 금전 요구에 주의하세요."
+      ],
+      "watch": "관련 소비자 보호 기관의 추가 주의보 발령",
+      "reason_en": "Awareness of spiritual healing scams in Auckland helps protect against consumer fraud.",
+      "actions_en": [
+       "Be cautious of unverified spiritual healing advertisements and money requests."
+      ],
+      "watch_en": "Further consumer protection warnings."
+     }
     },
     {
      "id": "00c7c520f338",
@@ -2421,7 +2991,20 @@
       "This event offers local artists an opportunity to connect and enjoy creative activities together.",
       "Participation by diverse creatives is expected to further invigorate the local arts and cultural community."
      ],
-     "why_it_matters_en": "It highlights cultural and artistic events and community engagement opportunities in Auckland."
+     "why_it_matters_en": "It highlights cultural and artistic events and community engagement opportunities in Auckland.",
+     "impact": {
+      "level": "low",
+      "reason": "오클랜드에서 열리는 문화 예술 모임으로 이주민 가족의 지역 사회 커뮤니티 참여에 참고가 됩니다.",
+      "actions": [
+       "관심 있는 예술인이라면 지역 문화 행사 일정과 참여 방법을 알아보세요."
+      ],
+      "watch": "오클랜드 지역 문화 센터의 후속 워크숍 일정",
+      "reason_en": "Local art events in Auckland offer community engagement opportunities for immigrant families.",
+      "actions_en": [
+       "Check local cultural event schedules and participation details if interested."
+      ],
+      "watch_en": "Upcoming community art workshop schedules."
+     }
     }
    ],
    "briefing_en": "Woolworths paused its facial recognition trial, and the Auckland-Coromandel ferry service resumed."
@@ -2468,7 +3051,20 @@
       "Analyses suggest that high costs and regulatory environments in these major urban centers hinder broader productivity growth.",
       "Future urban planning and economic policy adjustments are expected to become central to improving productivity."
      ],
-     "why_it_matters_en": "It helps understand how Auckland's economic environment and living costs impact the post-graduation job market and economy."
+     "why_it_matters_en": "It helps understand how Auckland's economic environment and living costs impact the post-graduation job market and economy.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드의 경제 구조와 높은 비용 문제가 생산성 저하 원인으로 지목되어 졸업 후 취업 시장과 경제 환경에 간접적 영향을 줍니다.",
+      "actions": [
+       "오클랜드 지역의 고용 시장 동향과 경제 전망 보고서를 모니터링하세요."
+      ],
+      "watch": "정부의 도시 계획 및 경제 생산성 개선 정책 발표",
+      "reason_en": "Auckland's economic structure and high costs affect the job market and economic climate for graduates.",
+      "actions_en": [
+       "Monitor Auckland job market trends and economic outlook reports."
+      ],
+      "watch_en": "Government policy updates on urban planning and productivity."
+     }
     },
     {
      "id": "efc82f107b16",
@@ -2513,7 +3109,20 @@
       "High housing and fixed-cost premiums appear to negatively impact business operations and labor market efficiency.",
       "Experts note that failing to address this urban premium issue could pose a long-term burden on economic growth."
      ],
-     "why_it_matters_en": "It details the burden that Auckland's high housing and living cost structure places on the job market and economy."
+     "why_it_matters_en": "It details the burden that Auckland's high housing and living cost structure places on the job market and economy.",
+     "impact": {
+      "level": "medium",
+      "reason": "오클랜드의 높은 주거비 프리미엄이 기업 활동과 경제에 부담을 주어 전반적인 고용 여건에 간접적 영향을 미칩니다.",
+      "actions": [
+       "주거비 부담을 고려한 장기 재정 및 예산 계획을 점검하세요."
+      ],
+      "watch": "고용창출 및 주거 안정을 위한 정부의 후속 대책",
+      "reason_en": "Auckland's high housing premium affects business activity and employment conditions indirectly.",
+      "actions_en": [
+       "Review long-term financial and budget plans considering housing costs."
+      ],
+      "watch_en": "Subsequent government measures for housing and employment."
+     }
     }
    ],
    "briefing_en": "Analyses indicate that high housing premiums in Auckland and Wellington hinder New Zealand's productivity."
@@ -3211,130 +3820,108 @@
    ]
   },
   "alerts": [],
-  "degraded": true,
-  "degraded_reason": "영향 분석 실패",
-  "rank_fallback": true,
-  "retries": 1,
+  "degraded": false,
+  "degraded_reason": "",
+  "rank_fallback": false,
+  "retries": 2,
   "quality": {
-   "items": 60,
+   "items": 58,
    "bad": 0,
    "redone": [],
    "bad_ids": []
   },
-  "rank_retries": 1,
+  "rank_retries": 2,
   "reranked": {
-   "at": "2026-12-30T14:36:44+00:00",
-   "rescored": [
-    "kr"
-   ],
+   "at": "2026-12-30T14:55:55+00:00",
+   "rescored": [],
    "sections": [
-    "kr_economy",
-    "kr_realestate",
-    "kr_entertainment",
-    "kr_world",
-    "kr_tech"
-   ],
-   "pending": [
-    "kr_politics",
-    "kr_society"
-   ],
-   "dropped": {
-    "kr_society": [
-     "55820924b85a"
-    ]
-   },
-   "requests": 2
-  },
-  "repaired": {
-   "summary": [
-    "akl_safety",
-    "akl_local",
-    "akl_life",
-    "nz_society",
-    "nz_education",
-    "nz_economy",
-    "nz_politics",
     "kr_society",
     "kr_politics"
    ],
-   "insight": false,
-   "requests": 3
+   "pending": [],
+   "dropped": {},
+   "requests": 1
+  },
+  "repaired": {
+   "summary": [],
+   "insight": true,
+   "requests": 1
   }
  },
  "podcast": {
   "date": "2026-12-31",
   "title": "12월 31일 오클랜드·뉴질랜드 브리핑",
   "title_en": "Auckland & NZ briefing, December 31",
-  "intro": "12월 31일 목요일, 오늘의 오클랜드와 뉴질랜드 주요 소식입니다.",
+  "intro": "12월 31일 목요일, 오클랜드와 뉴질랜드 소식입니다. 오늘은 울워스 안면인식 시범 중단 소식과 사기 주의보 등 주요 뉴스를 전해드립니다.",
   "segments": [
-   {
-    "id": "3fc7f2d58766",
-    "region": "akl",
-    "title": "교사의 11세 아동 그루밍 사건, 부모들의 경고",
-    "text": "먼저 오클랜드 소식입니다. 교사의 11세 아동 그루밍 사건, 부모들의 경고. 오클랜드의 한 교사가 11세 소년을 대상으로 그루밍과 성학대를 저지른 사건이 드러나 충격을 주었습니다. 가해 교사 탐린 메이는 35세이며 피해 아동의 부모는 범죄자가 어떤 모습이든 될 수 있다고 경고했습니다.",
-    "title_en": "Auckland teacher Tamlyn May: How parents uncovered her secre",
-    "text_en": "First, news from Auckland. Auckland teacher Tamlyn May: How parents uncovered her secret grooming of their 11-year-old son. An Auckland teacher was convicted of grooming and sexually abusing an 11-year-old boy, shocking the public. The offender Tamlyn May is 35 years old, and the victim's parents warned that predators can come in any form."
-   },
    {
     "id": "c3c8e2b7b3b2",
     "region": "akl",
-    "title": "울워스 NZ, 사이버 문제로 안면인식 기술 시범 중단",
-    "text": "울워스 NZ, 사이버 문제로 안면인식 기술 시범 중단. 울워스 뉴질랜드가 최근의 사이버 공격 여파로 오클랜드 매장에서 진행하던 안면인식 기술 시범 운영을 일시 중단했습니다. 타카니니와 마운트 로스킬 매장에서 진행되던 이번 시범은 관련 내부 기기 시스템 복구 때까지 보류됩니다.",
-    "title_en": "Woolworths NZ halts facial recognition trial amid cyber prob",
-    "text_en": "Woolworths NZ halts facial recognition trial amid cyber problems. Woolworths New Zealand has temporarily halted its facial recognition trials at Auckland supermarkets following recent cyberattacks. The trial, running in Takanini and Mount Roskill, is paused until handheld notification devices are restored."
-   },
-   {
-    "id": "5db70d661c2a",
-    "region": "akl",
-    "title": "오클랜드-코로만델 페리 운항 재개로 접근성 향상",
-    "text": "오클랜드-코로만델 페리 운항 재개로 접근성 향상. 해양 관광업체 익스플로러 그룹이 오클랜드와 코로만델을 잇는 페리 서비스를 다시 운항하기 시작했습니다. 이번 운항 재개는 두 지역 간의 해상 이동 편의를 높이고 관광 활성화에 기여할 것으로 기대됩니다.",
-    "title_en": "‘Unlocking the peninsula’: All aboard the Auckland-Coromande",
-    "text_en": "‘Unlocking the peninsula’: All aboard the Auckland-Coromandel ferry. Marine tourism operator Explore Group has revived the ferry service connecting Auckland and the Coromandel. The resumption of this service is expected to improve maritime travel convenience and boost regional tourism."
+    "title": "울워스 안면인식 중단",
+    "text": "울워스 뉴질랜드가 사이버 공격 여파로 오클랜드 매장에서 진행하던 안면인식 기술 시범 운영을 일시 중단했습니다. 타카니니와 마운트 로스킬 매장에서 진행되던 이번 시범은 내부 기기 시스템 복구 때까지 보류됩니다. 대형마트의 보안 시스템 중단은 일상적인 식료품 쇼핑 환경과 보안 이슈에 간접적 영향을 줍니다.",
+    "title_en": "Woolworths Suspends Facial Recognition",
+    "text_en": "Woolworths New Zealand has temporarily suspended its facial recognition technology trial in Auckland stores following recent cyber attacks. The trial at Takanini and Mount Roskill stores is on hold until internal device systems are restored. This temporary suspension of supermarket security systems indirectly affects daily grocery shopping environments and security considerations for local residents."
    },
    {
     "id": "e6da78d9be7d",
     "region": "akl",
-    "title": "낮은 생산성의 원인으로 지목된 오클랜드와 웰링턴",
-    "text": "낮은 생산성의 원인으로 지목된 오클랜드와 웰링턴. 뉴질랜드의 저조한 국가 생산성의 주요 원인으로 오클랜드와 웰링턴의 경제 구조가 지목되었습니다. 두 대도시 지역의 높은 비용과 규제 환경이 전체 경제 생산성 향상을 억제하고 있다는 분석입니다.",
-    "title_en": "Low productivity? Blame Auckland (and Wellington)",
-    "text_en": "Low productivity? Blame Auckland (and Wellington). Auckland and Wellington have been pointed to as key factors contributing to New Zealand's low national productivity. Analyses suggest that high costs and regulatory environments in these major urban centers hinder broader productivity growth."
+    "title": "오클랜드 생산성 저하",
+    "text": "뉴질랜드의 저조한 국가 생산성의 주요 원인으로 오클랜드와 웰링턴의 경제 구조가 지목되었습니다. 두 대도시 지역의 높은 비용과 규제 환경이 전체 경제 생산성 향상을 억제하고 있다는 분석입니다. 오클랜드의 경제 구조와 높은 비용 문제가 생산성 저하 원인으로 지목되어 졸업 후 취업 시장과 경제 환경에 간접적 영향을 줍니다.",
+    "title_en": "Auckland Productivity Constraints",
+    "text_en": "The economic structures of Auckland and Wellington have been identified as key drivers of New Zealand's low national productivity. High costs and regulatory environments in these two major metropolitan areas are cited as factors suppressing overall economic productivity growth. This ongoing issue indirectly impacts the local job market and broader economic conditions for graduates and residents."
    },
    {
-    "id": "bfb51e6f845c",
-    "region": "nz",
-    "title": "ASB 조사: 뉴질랜드인 56%, 내년 생활비 절감 계획",
-    "text": "이어서 뉴질랜드 전국 소식입니다. ASB 조사: 뉴질랜드인 56%, 내년 생활비 절감 계획. ASB 은행의 조사에 따르면 뉴질랜드 국민의 56퍼센트가 치솟는 생활비 부담으로 인해 내년 지출을 줄일 계획입니다. 중동 유가 충격 등으로 올해 가구당 주간 생활비가 증가했으며, 저소득층뿐만 아니라 고소득층도 부업에 나서는 것으로 나타났습니다.",
-    "title_en": "ASB survey: 56% of Kiwis plan to cut living costs in 2027",
-    "text_en": "Now to news from around New Zealand. ASB survey: 56% of Kiwis plan to cut living costs in 2027. A new ASB survey reveals that 56% of New Zealanders plan to cut living costs in the coming year due to financial pressures. Households faced rising expenses in 2026 driven by transport and fuel costs, prompting many across all income brackets to take on extra work."
+    "id": "efc82f107b16",
+    "region": "akl",
+    "title": "오클랜드 13퍼센트 프리미엄",
+    "text": "기업혁신고용부 보고서에 따르면 오클랜드의 13퍼센트 프리미엄이 뉴질랜드 전체 생산성을 저하시키고 있습니다. 높은 주거비와 고정비용 프리미엄이 기업 활동과 노동 시장의 효율성에 부정적인 영향을 미치는 것으로 나타났습니다. 오클랜드의 높은 주거비 프리미엄이 기업 활동에 부담을 주어 전반적인 고용 여건에 간접적 영향을 미칩니다.",
+    "title_en": "Auckland 13 Percent Premium Impact",
+    "text_en": "According to a Ministry of Business, Innovation and Employment report, Auckland's 13 percent premium is dragging down New Zealand's overall productivity. High housing and fixed-cost premiums negatively affect business activities and labor market efficiency. This urban premium places a burden on business operations, indirectly influencing general employment conditions in the region."
    },
    {
-    "id": "8a89a5f18391",
-    "region": "nz",
-    "title": "팩앤세이브와 뉴월드 온라인 쇼핑 6일째 중단",
-    "text": "팩앤세이브와 뉴월드 온라인 쇼핑 6일째 중단. 푸드스투프스는 사이버 침해 사고 발생 여파로 크리스마스이브에 중단했던 온라인 쇼핑 서비스를 엿새째 이어가지 못하고 있습니다. 식품 유통 업체의 대규모 온라인 시스템이 마비되면서 연휴 기간 소비자들의 불편이 가중되었습니다.",
-    "title_en": "Pak’nSave and New World online shopping still offline six da",
-    "text_en": "Pak’nSave and New World online shopping still offline six days on. Foodstuffs online shopping services remain offline six days after operations were halted due to a cyber breach. The disruption over the holiday period has impacted digital grocery orders for customers across the country."
-   },
-   {
-    "id": "7d206652d52e",
-    "region": "nz",
-    "title": "기후 변화 여파로 올해 뉴질랜드 비상사태 27회 기록",
-    "text": "기후 변화 여파로 올해 뉴질랜드 비상사태 27회 기록. 뉴질랜드는 기후 변화와 극단적인 기상 현상으로 인해 올해 역대 최다인 27회의 비상사태가 선포되었습니다. 이는 사이클론 게브릴과 오클랜드 기념일 홍수가 겹쳤던 2023년의 이전 최고 기록인 18회를 크게 웃도는 수치입니다.",
-    "title_en": "Floods and fires: NZ hit a record 27 states of emergency thi",
-    "text_en": "Floods and fires: NZ hit a record 27 states of emergency this year. New Zealand has recorded a record 27 states of emergency this year due to climate change and severe weather events. This well exceeds the previous high of 18 set in 2023 when Cyclone Gabrielle and the Auckland floods hit."
+    "id": "3fc7f2d58766",
+    "region": "akl",
+    "title": "교사 아동 그루밍 사건",
+    "text": "오클랜드의 한 교사가 11세 소년을 대상으로 그루밍과 성학대를 저지른 사건이 드러나 충격을 주었습니다. 가해 교사 탐린 메이는 35세이며 피해 아동의 부모는 범죄자가 어떤 모습이든 될 수 있다고 경고했습니다. 오클랜드 지역 사회의 아동 대상 범죄 동향을 참고하여 자녀 양육 안전에 주의할 수 있습니다.",
+    "title_en": "Teacher Grooming Case Warning",
+    "text_en": "An Auckland teacher has been exposed for grooming and sexually abusing an 11-year-old boy, shocking the community. The offender, 35-year-old Tamlin May, prompted the victim's parents to speak out and warn others that criminals can look like anyone. Parents in the local community can take note of these crime trends to ensure greater caution in child-rearing safety."
    },
    {
     "id": "ea23f647b259",
     "region": "nz",
-    "title": "연휴 기간 은행·경찰 사칭 보이스피싱 주의보",
-    "text": "연휴 기간 은행, 경찰 사칭 보이스피싱 주의보. 경찰은 연휴 기간 동안 은행이나 경찰 등을 사칭해 금전과 개인정보를 가로채려는 사기가 기승을 부린다고 경고했습니다. 특히 피해자의 집에 직접 찾아가 은행 카드와 비밀번호를 우편함에 남기도록 유도하는 수법이 우려를 낳고 있습니다.",
-    "title_en": "Four scams police are warning New Zealanders about right now",
-    "text_en": "Four scams police are warning New Zealanders about right now. Police are warning the public to remain vigilant against holiday scams involving people impersonating banks and officials. A particularly concerning scam involves fraudsters tricking victims into leaving bank cards and PINs in letterboxes."
+    "title": "이어서 뉴질랜드 소식입니다",
+    "text": "경찰은 연휴 기간 동안 은행이나 경찰 등을 사칭해 금전과 개인정보를 가로채려는 사기가 기승을 부린다고 경고했습니다. 피해자의 집에 직접 찾아가 은행 카드와 비밀번호를 우편함에 남기도록 유도하는 수법이 우려를 낳고 있습니다. 연휴 기간 은행 및 경찰 사칭 피싱 수법이 고도화되어 오클랜드 거주 이주민의 자산 안전에 직접적인 위협이 됩니다.",
+    "title_en": "New Zealand News: Holiday Scam Alert",
+    "text_en": "Moving on to national news, police have warned that scams impersonating banks and law enforcement are surging during the holiday period. Particularly concerning are tactics where fraudsters visit victims' homes and trick them into leaving bank cards and PINs in letterboxes. These sophisticated phishing methods pose a direct threat to the asset safety of immigrants and residents living in Auckland."
+   },
+   {
+    "id": "eb0385d6f262",
+    "region": "nz",
+    "title": "렌트 플랫폼 해킹 피해",
+    "text": "임대차 플랫폼 렌티가 사이버 보안 침해 사고를 당해 1만 5천 명 이상의 사용자가 피해를 입었습니다. 이번 침해 과정에서 사용자의 렌트비 지급 내역 등을 간섭하려는 시도가 있었던 것으로 확인되었습니다. 렌트 플랫폼의 사이버 해킹으로 임대료 결제 및 개인정보 유출 위험이 발생해 오클랜드 렌트 거주자의 자산과 정보 보호에 직접적 위협이 됩니다.",
+    "title_en": "Rent Platform Cyber Breach",
+    "text_en": "Rental platform Renting has suffered a cybersecurity breach affecting over 15,000 users. During the incident, attempts were made to interfere with users' rent payment details and personal data. This cyber attack creates risks of rent payment interception and privacy leaks, posing a direct threat to the asset and information security of Auckland tenants."
+   },
+   {
+    "id": "bfb51e6f845c",
+    "region": "nz",
+    "title": "뉴질랜드인 생활비 절감",
+    "text": "에스비 은행의 조사에 따르면 뉴질랜드 국민의 56퍼센트가 치솟는 생활비 부담으로 인해 내년 지출을 줄일 계획입니다. 중동 유가 충격 등으로 올해 가구당 주간 생활비가 증가했으며, 저소득층뿐만 아니라 고소득층도 부업에 나서는 것으로 나타났습니다. 생활비 절감 및 물가 안정화 흐름은 오클랜드 가구의 재정 및 가계 예산 관리에 간접적 영향을 줍니다.",
+    "title_en": "ASB Survey on Cost of Living",
+    "text_en": "According to an ASB Bank survey, 56 percent of New Zealanders plan to cut spending next year due to mounting cost-of-living pressures. Middle East oil shocks and other factors have increased weekly household living costs this year, forcing both low and high-income earners into side hustles. This trend toward spending reduction indirectly impacts household budget management for families in Auckland."
+   },
+   {
+    "id": "8a89a5f18391",
+    "region": "nz",
+    "title": "온라인 쇼핑 중단 지속",
+    "text": "푸드스투프스는 사이버 침해 사고 발생 여파로 크리스마스이브에 중단했던 온라인 쇼핑 서비스를 엿새째 이어가지 못하고 있습니다. 식품 유통 업체의 대규모 온라인 시스템이 마비되면서 연휴 기간 소비자들의 불편이 가중되었습니다. 대형 슈퍼마켓의 온라인 쇼핑 중단 사태는 오클랜드 일상 식료품 구입 및 오프라인 매장 이용에 간접적 불편을 줍니다.",
+    "title_en": "Supermarket Online Shopping Outage",
+    "text_en": "Foodstuffs has been unable to resume its online shopping services for six days after halting them on Christmas Eve due to a cyber security breach. The paralysis of the major food distributor's online system has added to consumer inconvenience over the holidays. This supermarket online outage causes indirect inconvenience to daily grocery purchasing and in-store visits for Auckland residents."
    }
   ],
-  "outro": "오늘 브리핑은 여기까지입니다. 좋은 하루 보내세요.",
-  "source": "template",
-  "intro_en": "It's Thursday, December 31. Here's today's top news from Auckland and New Zealand.",
-  "outro_en": "That's all for today's briefing. Have a great day."
+  "outro": "오늘 브리핑은 여기까지입니다. 안전하고 즐거운 하루 보내세요.",
+  "source": "ai",
+  "intro_en": "Welcome to today's briefing for Auckland and New Zealand on Thursday, December 31. Today we cover supermarket trials, productivity reports, scam warnings, and more.",
+  "outro_en": "That wraps up our briefing for today. Have a safe and wonderful day."
  }
 }
