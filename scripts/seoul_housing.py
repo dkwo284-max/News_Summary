@@ -51,6 +51,9 @@ API = {
     "trade": "https://apis.data.go.kr/1613000/RTMSDataSvcAptTrade/getRTMSDataSvcAptTrade",
     "rent": "https://apis.data.go.kr/1613000/RTMSDataSvcAptRent/getRTMSDataSvcAptRent",
 }
+# 분양권·입주권 전매: 준공됐어도 등기 전인 단지(예: 올림픽파크포레온)는 여기에만 신고된다. 활용신청이 따로라 안 되면 이것만 건너뜀
+SILV = "https://apis.data.go.kr/1613000/RTMSDataSvcSilvTrade/getRTMSDataSvcSilvTrade"
+SILV_FIRST = "202301"
 SRC = {
     "trade": "https://www.data.go.kr/data/15126469/openapi.do",
     "rent": "https://www.data.go.kr/data/15126474/openapi.do",
@@ -218,6 +221,18 @@ def by_kind(trades: list[list], rents: list[list]) -> dict[str, list[tuple]]:
     return out
 
 
+def with_silv(trades: list[tuple], silv: list[list]) -> list[tuple]:
+    """매매에 분양권·입주권 거래를 더함. 같은 동에 이름이 같은 단지가 매매에 있으면 그 지번으로 맞춘다(등기 전후로 지번이 달라짐)."""
+    import kr_index as K
+    key = lambda dong, nm: (dong, "".join(K.clean(nm).split()))   # noqa: E731
+    home = {key(r[0], r[2]): (r[1], r[2]) for r in sorted(trades, key=lambda r: r[4])}
+    out = list(trades)
+    for r in silv:
+        jb, nm = home.get(key(r[0], r[2]), (r[1], r[2]))
+        out.append((r[0], jb, nm, *r[3:]))
+    return out
+
+
 # ── 달 목록 · 지금 값 ─────────────────────────────────────
 
 def months_to(end: date, n: int) -> list[str]:
@@ -286,7 +301,7 @@ def build(store: "Store", asof: date, updated: str) -> dict:
             D = K.load(rows[k], asof)
             g[k], x = trend(rows[k], D, months, have if k == "trade" and len(have) > len(months) else months, asof, k)
             if k == "trade" and x and have == full:
-                price[code] = {"ix": x["ix"], "peak": x["peak"], "when": K.when(x["ix"], full, x["peak"], x["chg3r"]), "lead": K.leads(D, asof), "rec": K.records(D, asof)}
+                price[code] = {"ix": x["ix"], "peak": x["peak"], "when": K.when(x["ix"], full, x["peak"], x["chg3r"]), "lead": K.leads(D, asof), "drop": K.drops(K.load(with_silv(rows[k], store.rows("silv", code)), asof), asof), "rec": K.records(D, asof)}
         out["gu" if code[:2] == "11" else "gg"].append(g)
     summary = {k: {"up": 0, "down": 0, "flat": 0} for k in KINDS}
     for g in out["gu"]:
@@ -490,7 +505,7 @@ def spans(today: date) -> dict[str, list[str]]:
     return {"full": months_since(FIRST, asof), "short": sorted(set(months_to(asof, N_MONTHS)) | set(qm)), "band": months_to(asof, N_BANDS)}
 
 
-def plan(store: Store, today: date) -> list[tuple[str, list[tuple[str, str, str]]]]:
+def plan(store: Store, today: date, silv: bool = False) -> list[tuple[str, list[tuple[str, str, str]]]]:
     """받을 것을 급한 순서로 묶음: [(이름, [(api, 구코드, 달)])]. 오늘 이미 받은 달은 건너뜀."""
     td, sp = today.isoformat(), spans(today)
     full, short, band = sp["full"], sp["short"], sp["band"]
@@ -506,7 +521,8 @@ def plan(store: Store, today: date) -> list[tuple[str, list[tuple[str, str, str]
         + [("trade", c, m) for c in rest for m in band if m not in fresh]
     lim = (today - timedelta(days=ROTATE)).isoformat()
     g = sorted((j for j in keep if (store.at(*j) or td) <= lim), key=lambda j: store.at(*j))[:math.ceil(len(keep) / ROTATE * 1.5)]
-    return [("최근 달", a), ("1년", b), ("금액대 표", e), ("2020년부터", f), ("다시 받기", g)]
+    s = [("silv", c, m) for m in months_since(SILV_FIRST, today)[::-1] for c in main if (old("silv", c, m) if m in fresh else store.at("silv", c, m) is None)] if silv else []
+    return [("최근 달", a), ("1년", b), ("금액대 표", e), ("2020년부터", f), ("다시 받기", g), *([("분양권·입주권", s)] if silv else [])]
 
 
 # ── 수집 ────────────────────────────────────────────────────
@@ -556,7 +572,7 @@ def fetch_all(client, key: str, api: str, lawd: str, ym: str, meter: Meter | Non
             try:
                 if meter:
                     meter.tick()
-                r = client.get(API[api], params={"serviceKey": key, "LAWD_CD": lawd, "DEAL_YMD": ym, "pageNo": page, "numOfRows": 1000})
+                r = client.get(API.get(api, SILV), params={"serviceKey": key, "LAWD_CD": lawd, "DEAL_YMD": ym, "pageNo": page, "numOfRows": 1000})
                 if r.status_code == 429:
                     if not meter or busy >= len(WAITS):   # 쉬어도 같으면 하루 한도
                         raise ApiError(f"HTTP 429 {' '.join(r.text.replace(key, '***').split())[:80]}")
@@ -584,7 +600,7 @@ def fetch_all(client, key: str, api: str, lawd: str, ym: str, meter: Meter | Non
         page += 1
 
 
-def collect(key: str, store: Store, today: date, meter: Meter) -> tuple[list[str], Counter, dict[str, tuple[int, int, int]]]:
+def collect(key: str, store: Store, today: date, meter: Meter, silv: bool = False) -> tuple[list[str], Counter, dict[str, tuple[int, int, int]]]:
     """plan() 순서대로 받아 store 에 넣는다. 돌려줌: (경고, 뺀 거래 수, 묶음마다 (할 일, 받음, 실패))."""
     import httpx
     warn: list[str] = []
@@ -598,7 +614,7 @@ def collect(key: str, store: Store, today: date, meter: Meter) -> tuple[list[str
         st: Counter = Counter()
         try:
             items = fetch_all(client, key, api, c, m, meter)
-            return job, (trade_rows if api == "trade" else rent_rows)(items, st), None, st
+            return job, (rent_rows if api == "rent" else trade_rows)(items, st), None, st
         except ApiError as e:
             if is_quota(str(e)):
                 meter.why = "하루 한도 초과"
@@ -606,7 +622,7 @@ def collect(key: str, store: Store, today: date, meter: Meter) -> tuple[list[str
 
     with httpx.Client(timeout=40, headers={"User-Agent": "open-data-reader/1.0"}) as client:
         with ThreadPoolExecutor(max_workers=6) as ex:
-            for name, jobs in plan(store, today):
+            for name, jobs in plan(store, today, silv):
                 ok = bad = 0
                 for (api, c, m), rows, err, st in ex.map(one, jobs):
                     stats.update(st)
@@ -642,6 +658,12 @@ def report(d: dict) -> None:
         print(f"  {g['ko']}: 3개월 {t['chg3']} ({r(t['chg3r'])}) · 1년 {t['yoy']} · 전세 {g['jeonse']['chg3']} · 월세 {g['wolse']['chg3']}"
               + (f" · 고점 {p['peak']['m']} {p['peak']['v']} · {p['when']['st']} {p['when']['m'] or ''} · 대장 {(p['lead'] or {}).get('v')} ({len((p['lead'] or {}).get('list', []))}곳)"
                  f" · 신고가 {p['rec']['hi']}/{p['rec']['n']}" if p and p["when"] and p["rec"] else " · 2020년부터 모으는 중"))
+    for c in ("11740", "11680", "11650", "11440", "11710", "11545"):
+        for x in P.get(c, {}).get("drop", []):
+            if x["nall"] >= 6 and x["v"] < -8 or x["d"] in ("둔촌동", "압구정동"):
+                print("DROP", c, x["d"], x["n"], x["a"], x["cur2"], [x["max"], x["m2"], x["m3"]], x["maxd"], x["k"], x["nall"], x["nlot"], x["v"])
+    for p in P.values():      # 임시: 기준을 정하기 전에는 화면 자료에 넣지 않음
+        p.pop("drop", None)
     for name, b in d["bands"]["reg"].items():
         print(f"  금액대 {name}: 전체 {b['rows'][0]['d']} · 거래 {b['n']}건")
     y = d["buyers"]
@@ -670,9 +692,17 @@ def main() -> int:
                 return 1
             print(f"warn: 첫 호출 실패 — {e}, 60초 뒤 다시", file=sys.stderr)
             time.sleep(60)
+    silv = True
+    try:
+        with httpx.Client(timeout=40, headers={"User-Agent": "open-data-reader/1.0"}) as c:
+            got = fetch_all(c, key, "silv", "11740", qmonths[-1])
+        print("silv ok", len(got), sorted(got[0]) if got else "", file=sys.stderr)
+    except ApiError as e:
+        silv = False
+        print(f"warn: 분양권·입주권 자료를 못 받음 — {e} (공공데이터포털에서 '아파트 분양권전매 실거래가 자료' 활용신청이 필요)", file=sys.stderr)
     store, meter = Store(CACHE), Meter()
     t0 = time.monotonic()
-    warn, st, done = collect(key, store, today, meter)
+    warn, st, done = collect(key, store, today, meter, silv)
     print(f"받기: {meter.n}번 · {time.monotonic() - t0:.0f}초" + (f" · 몰려서 쉼 {meter.held}번" if meter.held else "") + " · " + " · ".join(f"{k} {ok}/{n}" + (f"(실패 {bad})" if bad else "") for k, (n, ok, bad) in done.items())
           + (f" · 멈춤: {meter.why}" if meter.why else ""), file=sys.stderr)
     for w in warn[:10]:
@@ -699,8 +729,8 @@ def main() -> int:
         s4 = q["seoul"]
         print("quick: " + " · ".join(f"{k} {s4[k]['m']}% ({s4[k]['lo']}~{s4[k]['hi']}, 단지 {s4[k]['n']})" for k in KINDS)
               + f" · 거래 {sum(len(v) for v in recs.values())}건 · {q['recent'][0]}~{q['recent'][1]}", file=sys.stderr)
-    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     report(data)
+    OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     s = data["summary"]
     print(f"seoul-housing.json: {OUT.stat().st_size // 1024}KB, 서울 매매 오름 {s['trade']['up']} 내림 {s['trade']['down']}, 전세 오름 {s['jeonse']['up']} 내림 {s['jeonse']['down']}, "
           f"고점 자료 {len(data['price']['areas'])}/{len(AREAS)}곳, 실패 {len(warn)}건 · 새로 받은 달에서 뺀 거래: "

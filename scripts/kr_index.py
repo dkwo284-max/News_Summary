@@ -265,6 +265,30 @@ def leads(D: Deals, last: date) -> dict | None:
     return {"v": round(float(np.median([x["v"] for x in out])), 1) + 0.0 if len(out) >= LEAD_MIN else None, "list": out} if out else None
 
 
+def drops(D: Deals, last: date) -> list[dict]:
+    """임시: 하락률 큰 단지 후보 (기준을 정하려고 넓게 냄)."""
+    L = day(last)
+    lot, a = D.lot[D.u], D.area[D.u].astype(int)
+    live = np.unique(lot[(D.d >= L - 90) & (D.f == 2)])
+    out = []
+    for li in live:
+        best = None
+        for a0 in np.unique(a[(lot == li) & (D.d >= L - 90) & (D.f == 2)]):
+            q = np.flatnonzero((lot == li) & (a == a0) & (D.d >= month_start("202001")))
+            q = q[np.argsort(D.d[q], kind="stable")]
+            rec = q[(D.d[q] >= L - 90) & (D.f[q] == 2)]
+            hi = q[np.argmax(D.y[q])]
+            pr = np.sort(np.exp(D.y[q]))[::-1]
+            cur, mx = float(np.exp(D.y[rec].min())), float(pr[0])
+            x = {"n": clean(D.names[li][1]), "d": D.names[li][0], "a": int(a0), "cur": round(cur), "k": len(rec), "nall": len(q), "nlot": int((lot == li).sum()),
+                 "max": round(mx), "maxd": ymd(D.d[hi]), "m2": round(float(pr[1])) if len(pr) > 1 else None, "m3": round(float(pr[2])) if len(pr) > 2 else None,
+                 "cur2": sorted(round(float(np.exp(D.y[i]))) for i in rec)[:3], "v": round((cur / mx - 1) * 100, 1) + 0.0}
+            if best is None or x["v"] < best["v"]:
+                best = x
+        out.append(best)
+    return sorted(out, key=lambda x: x["v"])
+
+
 def records(D: Deals, last: date) -> dict | None:
     """최근 91일 거래 n건 가운데 신고가(같은 집의 예전 최고가를 넘음) hi건, 예전 최고가보다 10% 넘게 낮은 거래 lo건. 2020년 뒤 예전 거래가 5건 이상인 집만."""
     c3 = day(last) - 91
