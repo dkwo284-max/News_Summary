@@ -7,6 +7,11 @@ ai_max_items: 60
 per_query: 3          # 검색 한 번에 묶는 회사 수
 topics_q: "(jobs OR hiring OR layoffs OR redundancies OR restructure OR investment OR expansion OR acquisition OR contract OR profit OR \"chief executive\")"
 # re: 제목에서 그 회사를 알아보는 규칙. nz: true 는 이름이 흔하거나 세계적인 회사라 제목·출처가 뉴질랜드일 때만 넣는다. q: 검색어(없으면 name)
+# 지원 캘린더에 넣을 고용시장 발표일. FX 레이더가 매일 통계청 페이지에서 이어 받는 파일을 그대로 쓴다 (날짜를 두 곳에 적지 않는다)
+calendar:
+  src: "https://dkwo284-max.github.io/FX_Radar/notes/econ.json"
+  events:
+    - { id: nz-jobs, ko: "뉴질랜드 실업률·고용 발표", url: "https://www.stats.govt.nz/indicators/unemployment-rate/" }
 companies:
   - { name: Fisher & Paykel Healthcare, re: "fisher (?:&|and) paykel healthcare|f&p healthcare" }
   - { name: Fisher & Paykel Appliances, re: "fisher (?:&|and) paykel appliances|fisher (?:&|and) paykel(?! healthcare)" }

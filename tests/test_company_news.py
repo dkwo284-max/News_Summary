@@ -45,3 +45,15 @@ def test_merge_and_label():
 def test_queries_cover_every_company():
     q = " ".join(C.queries(CFG))
     assert all((c.get("q") or c["name"]).strip('"') in q or (c.get("q") or "") in q for c in CFG["companies"])
+
+
+def test_release_dates_use_auckland_day_and_survive_failure():
+    import httpx
+    cfg = {"calendar": {"src": "https://x.test/econ.json", "events": [{"id": "nz-jobs", "ko": "고용 발표", "url": "https://s.test/"}]}}
+    now = C.datetime(2027, 1, 1, tzinfo=C.timezone.utc)
+    body = {"events": [{"id": "nz-jobs", "items": [{"at": "2027-02-02T21:45Z", "ref": "4분기"}, {"at": "2026-11-03T21:45Z", "ref": "3분기"}]}, {"id": "us-gdp", "items": [{"at": "2027-01-28T13:30Z"}]}]}
+    ok = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=body)))
+    got = C.dates(cfg, {}, now, ok)
+    assert got == [{"d": "2027-02-03", "ko": "고용 발표 (4분기)", "url": "https://s.test/"}]
+    bad = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(503)))
+    assert C.dates(cfg, {"cal": [*got, {"d": "2026-11-04", "ko": "x", "url": "https://s.test/"}]}, now, bad) == got

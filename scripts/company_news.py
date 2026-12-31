@@ -17,6 +17,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote_plus
+from zoneinfo import ZoneInfo
 
 import httpx
 import yaml
@@ -28,6 +29,7 @@ from market_live import HAN, alike, iso, ts, words
 
 ROOT = Path(__file__).resolve().parent.parent
 FILE = "company-news.json"
+NZ = ZoneInfo("Pacific/Auckland")
 KINDS = ("hire", "cut", "invest", "biz", "result", "lead")
 _S = {"type": "string"}
 SCHEMA = {"type": "object", "additionalProperties": False, "required": ["items"], "properties": {"items": {"type": "array", "items": {
@@ -132,6 +134,21 @@ def label(items: list[dict], cfg: dict, llm) -> int:
     return n
 
 
+def dates(cfg: dict, prev: dict, now: datetime, client: httpx.Client) -> list[dict]:
+    """고용시장 발표일 [{d, ko, url}] (오클랜드 날짜). 못 받으면 지난번 값에서 지난 날짜만 뺀다"""
+    c, today = cfg.get("calendar") or {}, now.astimezone(NZ).date().isoformat()
+    try:
+        r = client.get(c["src"])
+        r.raise_for_status()
+        ev = {e["id"]: e for e in r.json()["events"]}
+        out = [{"d": ts(x["at"]).astimezone(NZ).date().isoformat(), "ko": e["ko"] + (f" ({x['ref']})" if x.get("ref") else ""), "url": e["url"]}
+               for e in c["events"] for x in ev.get(e["id"], {}).get("items", [])]
+    except Exception as e:  # noqa: BLE001
+        log.warning("company news: release dates not read (%s)", str(e)[:120])
+        out = prev.get("cal") or []
+    return sorted((x for x in out if x["d"] >= today), key=lambda x: x["d"])
+
+
 def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, gate=None) -> dict:
     old = [i for i in prev.get("items") or [] if who(i["t"], i["src"], matchers(cfg), cfg) and not re.search(cfg["drop_sources"], i["src"])]   # 규칙이 바뀌면 예전 글도 다시 거른다
     rows, ok, n = collect(cfg, client, now, gate, cfg["days"] if len(old) < 20 else None)
@@ -144,7 +161,7 @@ def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, 
                 break
     except Exception as e:  # noqa: BLE001
         log.warning("company news: AI failed (%s) — original titles for now", str(e)[:160])
-    return {"v": 1, "generated_at": iso(now), "days": cfg["days"], "companies": [c["name"] for c in cfg["companies"]], "queries": {"ok": ok, "all": n}, "items": items}
+    return {"v": 1, "generated_at": iso(now), "days": cfg["days"], "companies": [c["name"] for c in cfg["companies"]], "queries": {"ok": ok, "all": n}, "cal": dates(cfg, prev, now, client), "items": items}
 
 
 def main(argv=None) -> int:
