@@ -119,8 +119,20 @@ main.wide { max-width: calc(var(--page) + 32px); }
 .nc-tb { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; }
 .nc-s { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .nc.open .nc-s { display: none; }
+/* 접힌 카드는 높이가 모두 같다: 윗줄 한 줄 + 제목·요약 합쳐 --nl 줄 + 도구 한 줄. 펼치면 풀린다 */
+.nc-x { --nl: 4; --lh: 1.4rem; margin: 2px 0 1px; }
+.nc-x .nc-t { margin: 0; line-height: var(--lh); }
+.nc-x .nc-tb { display: inline; }
+.nc-x .nc-tb:focus-visible { outline-offset: -2px; }
+.nc-x .nc-s { display: block; line-height: var(--lh); }
+.nc:not(.open) .nc-x { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--nl); line-clamp: var(--nl); height: calc(var(--nl) * var(--lh)); overflow: hidden; }
+.nc:not(.open) .nc-mt { flex-wrap: nowrap; height: 1.4rem; overflow: hidden; }
+.nc:not(.open) .nc-mt > * { flex: none; }
+.nc:not(.open) .nc-mt > :is(.sec-label, .edu-badge, .carried) { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nc:not(.open) .nc-mt > .nc-place { flex: 1 1 0; min-width: 0; }
+@media (min-width: 1160px) { .nc-x { --nl: 3; } }
 .nc.read:not(.open) .nc-tb { color: var(--read); font-weight: 600; }
-.nc.read:not(.open) .nc-s { display: none; }
+.nc.read:not(.open) .nc-s { color: var(--read); }
 .nc-more { margin-top: 6px; }
 .nc-more .summary { font-size: .9375rem; }
 .nc-more .tags { margin-top: 8px; }

@@ -1,4 +1,6 @@
 // 트렌드 탭: 지금 뜨는 검색어(Google Trends) · 넷플릭스 Top 10 · YouTube 인기 · 한국 박스오피스
+import { EN } from "./ui";
+const T = (ko: string, en: string) => (EN ? en : ko);
 type H = <K extends keyof HTMLElementTagNameMap>(tag: K, attrs?: Record<string, string>, ...children: (Node | string | null | undefined)[]) => HTMLElementTagNameMap[K];
 
 interface News { title: string; url: string; source: string }
@@ -10,6 +12,7 @@ interface Box { date: string; items: { rank: number; title: string; open: string
 export interface Trends {
   updated: string;
   google: Record<string, GItem[]>;
+  hidden?: Record<string, number>;   // 외국어로 찾은 말이라 뺀 수
   netflix: Record<string, NGeo>;
   youtube?: Record<string, YItem[]>;
   boxoffice?: Box;
@@ -130,6 +133,7 @@ export function trendView(h: H, t: Trends): HTMLElement {
       watch.length ? h("p", { class: "tr-top" }, "🎬 지금 볼거리: ", ...watch.flatMap((x, i) => [i ? " · " : "", h("b", {}, x.q)])) : null,
       h("section", { class: "home-card tr-sec" }, h("h3", {}, "🔥 지금 뜨는 검색어"),
         g.length ? googleList(h, g, geo) : h("p", { class: "muted" }, "검색어 자료를 아직 받지 못했어요."),
+        t.hidden?.[geo] ? h("p", { class: "board-note" }, geo === "KR" ? T(`한국에 사는 외국인이 모국어로 찾은 검색어 ${t.hidden[geo]}개는 뺐어요. 검색이 많은 순서예요.`, `Left out ${t.hidden[geo]} searches made in other languages. Sorted by search volume.`) : T(`영어가 아닌 말로 찾은 검색어 ${t.hidden[geo]}개는 뺐어요. 검색이 많은 순서예요.`, `Left out ${t.hidden[geo]} searches not in English. Sorted by search volume.`)) : null,
         h("p", { class: "board-note" }, "Google Trends 기준 · 'n일째'는 하루 두 번 확인해 연속으로 보인 날 수 · 설명은 관련 기사 제목을 바탕으로 AI가 쓴 한 줄이라 틀릴 수 있어요 (회색 글씨는 기사 제목 그대로).")),
       h("section", { class: "home-card tr-sec" }, h("h3", {}, "🎬 넷플릭스 이번 주 Top 10"), netflixList(h, t.netflix[geo])),
       t.youtube?.[geo]?.length ? h("section", { class: "home-card tr-sec" }, h("h3", {}, "▶️ YouTube 인기 영상"), youtubeList(h, t.youtube?.[geo]),

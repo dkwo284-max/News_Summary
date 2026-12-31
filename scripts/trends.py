@@ -1,6 +1,6 @@
 """트렌드 탭: 지금 뜨는 검색어·넷플릭스 Top 10·(키가 있으면) YouTube 인기·한국 박스오피스.
 
-- Google Trends '지금 뜨는 검색어' RSS (한국·뉴질랜드, 키 없음)
+- Google Trends '지금 뜨는 검색어' RSS (한국·뉴질랜드, 키 없음). 그 나라에 사는 외국인이 모국어로 찾은 말은 빼고 검색량 순서로 놓는다
 - Netflix Top 10 국가별 주간 순위 TSV (키 없음, 매주 화요일께 갱신)
 - YouTube Data API 인기 차트 (YOUTUBE_API_KEY 가 있을 때만)
 - KOBIS 일별 박스오피스 (KOBIS_API_KEY 가 있을 때만)
@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -78,6 +79,36 @@ def parse_google_rss(xml_text: str, limit: int = 25) -> list[dict]:
         if len(out) >= limit:
             break
     return out
+
+
+def _scripts(s: str) -> set[str]:
+    """글에 쓰인 문자 종류: HANGUL·LATIN·THAI·CYRILLIC·CJK …"""
+    return {unicodedata.name(c, "?").split()[0] for c in s if c.isalpha()}
+
+
+def is_local(x: dict, geo: str) -> bool:
+    """그 나라 사람들이 찾은 말인가. 구글은 언어와 상관없이 그 나라 '안에서' 찾은 말을 주므로 외국인이 모국어로 찾은 말이 섞인다.
+    한국: 한글이 들어 있거나, 영문이면 관련 기사에 한국어 제목이 하나라도 있는 것. 뉴질랜드: 영문(마오리어 포함)이고 관련 기사도 영문인 것."""
+    q, news = _scripts(x["q"]), [_scripts(n["title"]) for n in x["news"]]
+    if geo == "KR":
+        return "HANGUL" in q or (q <= {"LATIN"} and (any("HANGUL" in t for t in news) or (not news and x["q"].isascii())))
+    return q <= {"LATIN"} and (not news or any("LATIN" in t and len(t) == 1 for t in news))
+
+
+def volume(t: str) -> int:
+    """'1000+'·'2K+'·'1만+' → 수"""
+    m = re.match(r"([\d.,]+)\s*([KkMm만천]?)", t or "")
+    return int(float(m[1].replace(",", "")) * {"k": 1e3, "m": 1e6, "만": 1e4, "천": 1e3}.get(m[2].lower(), 1)) if m else 0
+
+
+def pick_local(google: dict[str, list[dict]]) -> dict[str, int]:
+    """외국어 검색어를 빼고 검색량이 많은 순서로 놓는다(같으면 구글이 준 순서). 뺀 수를 돌려준다"""
+    hidden = {}
+    for geo, items in google.items():
+        keep = [x for x in items if is_local(x, geo)]
+        hidden[geo] = len(items) - len(keep)
+        google[geo] = sorted(keep, key=lambda x: -volume(x["traffic"]))
+    return hidden
 
 
 def fetch_google(client: httpx.Client) -> dict[str, list[dict]]:
@@ -349,11 +380,13 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
     finally:
         if own:
             client.close()
+    hidden = pick_local(google)
     warnings = []
     # 일시 실패한 출처는 직전 값을 유지(화면이 비지 않게), 표시용 시각은 그대로 둔다
     for geo in GEOS:
         if not google.get(geo) and prev.get("google", {}).get(geo):
             google[geo] = prev["google"][geo]
+            hidden[geo] = prev.get("hidden", {}).get(geo, 0)
             warnings.append(f"google {geo}: 이전 값 사용")
     if not netflix and prev.get("netflix"):
         netflix = prev["netflix"]
@@ -365,7 +398,7 @@ def build(now: datetime | None = None, client: httpx.Client | None = None, no_ai
     update_history(hist, {g: v for g, v in google.items() if v and f"google {g}: 이전 값 사용" not in warnings}, today.isoformat())
     decorate(google, hist, today.isoformat())
     add_ai(google, hist, no_ai)
-    data = {"updated": now.isoformat(timespec="minutes"), "google": google, "netflix": netflix, "warnings": warnings}
+    data = {"updated": now.isoformat(timespec="minutes"), "google": google, "hidden": hidden, "netflix": netflix, "warnings": warnings}
     if youtube:
         data["youtube"] = youtube
     if box:

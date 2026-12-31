@@ -1,4 +1,4 @@
-// 기사 카드: 접힌 모양은 배지·시간 / 제목 / 요약 두 줄 / 도구 한 줄. 제목이나 요약을 누르면 그 자리에서 펼쳐진다.
+// 기사 카드: 접힌 모양은 배지·시간 / 제목과 요약(합쳐서 폰 네 줄, 넓은 화면 세 줄) / 도구 한 줄이고 높이가 모두 같다. 제목이나 요약을 누르면 그 자리에서 펼쳐진다.
 // 펼치거나 원문을 열면 '읽음'이 된다(이 기기에만 저장). 홈의 '오늘 핵심 3'도 같은 펼친 내용과 도구를 쓴다.
 import { placeLabel, vaguePlace } from "./crimemap";
 import { eduTopic, englishPanel, isFollowed, toggleFollow } from "./news-tools";
@@ -148,8 +148,10 @@ export function articleCard(h: H, it: Item, o: CardOpts): HTMLElement {
   const undo = h("button", { type: "button", class: "nc-rd", title: "누르면 읽음 표시를 지워요" }, "✓ 읽음");
   meta.append(undo, h("span", { class: "nc-chev", "aria-hidden": "true" }, icon("down")));
 
-  const btn = h("button", { type: "button", class: "nc-tb", "aria-expanded": "false" }, it.title_ko);
-  const top = h("div", { class: "nc-top" }, meta, h("h3", { class: "nc-t" }, btn), it.summary_ko[0] ? h("p", { class: "nc-s" }, it.summary_ko[0]) : null);
+  // 접힌 카드는 높이가 모두 같다: 제목과 요약을 합쳐 정해진 줄 수만 보여 준다(.nc-x). <button> 안의 글은 줄 수를 세지 못해 span 으로 둔다
+  const btn = h("span", { role: "button", tabindex: "0", class: "nc-tb", "aria-expanded": "false" }, it.title_ko);
+  btn.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); btn.click(); } });
+  const top = h("div", { class: "nc-top" }, meta, h("div", { class: "nc-x" }, h("h3", { class: "nc-t" }, btn), it.summary_ko[0] ? h("p", { class: "nc-s" }, it.summary_ko[0]) : null));
   const art = h("article", { class: `nc${it.impact && it.impact.level !== "none" ? ` imp-${it.impact.level}` : ""}` }, top);
   const paintRead = () => { const on = isRead(it.id); art.classList.toggle("read", on); undo.hidden = !on; };
   const seen = () => { setRead(it.id, true); paintRead(); };

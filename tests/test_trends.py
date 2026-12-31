@@ -95,3 +95,16 @@ def test_build_with_mock_sources(tmp_path, monkeypatch):
     assert len(d["google"]["KR"]) == 2 and d["google"]["NZ"][0]["streak"] == 1
     assert d["netflix"]["NZ"]["tv"][0]["title"] == "Show A"
     assert "youtube" not in d and "boxoffice" not in d
+
+
+def test_foreign_language_searches_are_dropped_and_sorted_by_volume():
+    n = lambda *t: [{"title": x, "url": "https://e.com", "source": "s"} for x in t]  # noqa: E731
+    g = {"KR": [{"q": "สภาพอากาศ", "traffic": "1000+", "news": n("สภาพอากาศวันนี้")}, {"q": "평촌신도시", "traffic": "100+", "news": n("안양시, 평촌")},
+                {"q": "ob-havo", "traffic": "200+", "news": n("Uzbekistan weather")}, {"q": "южная корея", "traffic": "100+", "news": n("네이버 두나무")},
+                {"q": "thời tiết ngày mai", "traffic": "100+", "news": []}, {"q": "明天的天氣", "traffic": "100+", "news": []},
+                {"q": "gta", "traffic": "500+", "news": n("GTA 6 출시일 발표", "GTA 6 date")}, {"q": "박병은", "traffic": "1000+", "news": n("배우 박병은 결혼")}],
+         "NZ": [{"q": "kāinga ora", "traffic": "200+", "news": n("Kāinga Ora homes")}, {"q": "天气", "traffic": "500+", "news": []},
+                {"q": "aston villa vs liverpool", "traffic": "2K+", "news": n("Villa v Liverpool")}, {"q": "k-pop", "traffic": "100+", "news": n("케이팝 소식")}]}
+    assert trends.pick_local(g) == {"KR": 5, "NZ": 2}
+    assert [x["q"] for x in g["KR"]] == ["박병은", "gta", "평촌신도시"]
+    assert [x["q"] for x in g["NZ"]] == ["aston villa vs liverpool", "kāinga ora"]
