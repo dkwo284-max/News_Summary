@@ -51,6 +51,7 @@ class Deals:
     lot: np.ndarray    # 집 종류 → 단지 번호
     area: np.ndarray   # 집 종류 → 전용면적
     names: list        # 단지 번호 → (법정동, 가장 최근 이름)
+    fl: np.ndarray | None = None   # 신고된 층 (모르면 -99) — 거래를 하나씩 보여 줄 때만 씀
 
 
 def day(x: int | date) -> int:
@@ -99,7 +100,7 @@ def load(rows, last: date) -> Deals:
         f.append(2 if fl is None or fl > 3 else 0 if fl <= 1 else 1)
     return Deals(np.array(u, np.int64), np.array(d, np.int64), np.log(np.array(p, float)), np.array(f, np.int8),
                  np.array([k[0] for k in units], np.int64), np.array([k[1] for k in units], float),
-                 [newest[i][1:] for i in range(len(lots))])
+                 [newest[i][1:] for i in range(len(lots))], np.array([-99 if r[6] is None else r[6] for r in rows], np.int16))
 
 
 def merge(ds: list[Deals]) -> Deals:
@@ -236,7 +237,8 @@ def clean(n: str) -> str:
 
 
 def leads(D: Deals, last: date) -> dict | None:
-    """구마다 최근 3년 거래액이 가장 큰 단지 5곳: 최근 90일 거래(4층 이상) 중간값 ÷ 2020년 이후 최고 실거래가. 값은 5곳의 가운데 값."""
+    """구마다 최근 3년 거래액이 가장 큰 단지 5곳: 최근 90일 거래(4층 이상) 최저가 ÷ 2020년 이후 최고 실거래가. 값은 5곳의 가운데 값.
+    deals = 그 거래 하나하나 [계약일, 금액(만원), 층], 싼 것부터."""
     L = day(last)
     lot, a = D.lot[D.u], D.area[D.u].astype(int)
     r3 = D.d >= L - 3 * 365
@@ -256,9 +258,10 @@ def leads(D: Deals, last: date) -> dict | None:
         if len(rec) < 1 or len(q) < 12:
             continue
         hi = q[np.argmax(D.y[q])]
-        cur, mx = float(np.median(np.exp(D.y[rec]))), float(np.exp(D.y[hi]))
-        out.append({"n": clean(D.names[li][1]), "d": D.names[li][0], "a": a0, "cur": round(cur), "k": int(len(rec)), "last": ymd(D.d[rec[-1]]),
-                    "max": round(mx), "maxd": ymd(D.d[hi]), "v": round((cur / mx - 1) * 100, 1) + 0.0})
+        cur, mx = float(np.exp(D.y[rec].min())), float(np.exp(D.y[hi]))
+        each = sorted(([ymd(D.d[i]), round(float(np.exp(D.y[i]))), int(D.fl[i]) if D.fl is not None and D.fl[i] > -99 else None] for i in rec), key=lambda x: (x[1], x[0]))
+        out.append({"n": clean(D.names[li][1]), "d": D.names[li][0], "a": a0, "cur": round(cur), "k": int(len(rec)), "last": each[0][0],
+                    "max": round(mx), "maxd": ymd(D.d[hi]), "deals": each, "v": round((cur / mx - 1) * 100, 1) + 0.0})
     return {"v": round(float(np.median([x["v"] for x in out])), 1) + 0.0 if len(out) >= LEAD_MIN else None, "list": out} if out else None
 
 

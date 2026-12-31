@@ -129,6 +129,11 @@ def test_leads_compare_with_record_price():
     assert [y["n"] for y in x["list"]] == [f"단지{c}" for c in range(5)] and x["v"] == -20.0
     y = x["list"][0]
     assert y["a"] == 84 and y["cur"] == 600000 and y["max"] == 750000 and y["maxd"] == "2026-01-05" and y["last"] == "2026-12-05"
+    # 최근 90일에 여러 건이면 가장 싼 거래로 견주고, 거래를 하나씩 싼 것부터 남긴다 (3층 이하는 뺌)
+    rows += [("동", "0", "단지0아파트(1동)", 84.9, 20261210, 570000, 7), ("동", "0", "단지0아파트(1동)", 84.9, 20261211, 630000, 12), ("동", "0", "단지0아파트(1동)", 84.9, 20261212, 400000, 2)]
+    y = K.leads(K.load(rows, LAST), LAST)["list"][0]
+    assert y["cur"] == 570000 and y["v"] == -24.0 and y["last"] == "2026-12-10" and y["k"] == len(y["deals"])
+    assert y["deals"][0] == ["2026-12-10", 570000, 7] and y["deals"][-1] == ["2026-12-11", 630000, 12] and all(p != 400000 for _, p, _ in y["deals"])
     assert K.leads(K.load(rows[:20], LAST), LAST) is None
 
 

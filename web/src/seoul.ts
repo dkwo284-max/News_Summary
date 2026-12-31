@@ -12,7 +12,7 @@ type Cmp = "peak" | "yoy" | "chg3" | "w4" | "when";
 type R2 = [number, number] | null;
 interface Trend { now: number | null; n3: number; chg3: number | null; chg3r: R2; yoy: number | null; yoyr: R2; series: [string, number | null, number][] }
 interface Gu { code: string; ko: string; trade: Trend; jeonse: Trend; wolse: Trend }
-interface Lead { n: string; d: string; a: number; cur: number; k: number; last: string; max: number; maxd: string; v: number }
+interface Lead { n: string; d: string; a: number; cur: number; k: number; last: string; max: number; maxd: string; v: number; /** 최근 90일 거래 하나하나 [계약일, 만원, 층], 싼 것부터 */ deals?: [string, number, number | null][] }
 /** ix: 달마다 지수(지금 = 100), lead: 거래액이 큰 단지 5곳, rec: 최근 3개월 거래 n건 중 신고가 hi · 예전 최고가보다 10% 넘게 낮은 lo */
 interface PriceArea { ix: (number | null)[]; peak: Peak; when: When | null; lead: { v: number | null; list: Lead[] } | null; rec: { n: number; hi: number; lo: number } | null }
 interface Band { rows: { lo: number | null; hi: number | null; d: (number | null)[]; un: number[] }[]; n: number }
@@ -38,6 +38,8 @@ const kLab = (k: Kind) => ({ trade: T("매매", "Sale"), jeonse: T("전세", "Je
 /** 만원 → '26.8억' · '8,500만 원' · 월세 '538만 원' */
 const won = (k: Kind, v: number | null): string => v == null ? "–"
   : k === "wolse" ? T(`${Math.round(v)}만 원`, `₩${(v / 100).toFixed(1)}m`) : v >= 10000 ? T(`${(v / 10000).toFixed(v >= 100000 ? 1 : 2)}억`, `₩${(v / 100000).toFixed(2)}b`) : T(`${Math.round(v).toLocaleString()}만 원`, `₩${Math.round(v / 100)}m`);
+/** 거래를 하나씩 보여 줄 때: 만원 단위까지 구별되게 (26.85억) */
+const eok2 = (v: number) => (v >= 10000 && !isEN() ? `${+(v / 10000).toFixed(v % 100 ? 4 : 2)}억` : v >= 10000 ? `₩${+(v / 100000).toFixed(4)}b` : won("trade", v));
 const day = (iso: string) => T(`${+iso.slice(5, 7)}월 ${+iso.slice(8)}일`, `${mOnly(iso.replace(/-/g, ""))} ${+iso.slice(8)}`);
 const range = (r: [string, string]) => `${md(r[0])}~${md(r[1])}`;
 const span = (m: string[]) => (isEN() ? `${mOnly(m[0])}–${mOnly(m[2])}` : `${+m[0].slice(4)}~${+m[2].slice(4)}월`);
@@ -100,7 +102,7 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
     older.length ? T(`${ys(older)} 가격 ${older.length}곳`, `${older.length} at ${ys(older)} prices`) : ""].filter(Boolean).join("\u00a0· ")) : null;
 
   const say = (): string => ({
-    peak: T("구마다 거래액이 큰 단지 5곳의 최근 거래를 2020년 뒤 최고 실거래가와 비교", "Recent deals in each area’s 5 biggest-selling complexes vs their record price since 2020"),
+    peak: T("구마다 거래액이 큰 단지 5곳의 최근 90일 최저가를 2020년 뒤 최고 실거래가와 비교", "Lowest deal of the last 90 days in each area’s 5 biggest-selling complexes vs their record price since 2020"),
     yoy: T(`최근 3개월(${span(d.recent)})을 1년 전 같은 3개월과 비교 · 같은 단지·면적끼리`, `Last 3 months (${span(d.recent)}) vs the same months a year ago · same complex and size only`),
     chg3: T(`최근 3개월(${span(d.recent)})을 직전 3개월(${span(d.prev)})과 비교 · 같은 단지·면적끼리`, `Last 3 months (${span(d.recent)}) vs the 3 before (${span(d.prev)}) · same complex and size only`),
     w4: Q ? T(`최근 4주(${range(Q.recent)})를 직전 12주(${range(Q.base)})와 비교 · 같은 단지·면적끼리`, `Last 4 weeks (${range(Q.recent)}) vs the 12 before (${range(Q.base)}) · same complex and size only`) : "",
@@ -131,13 +133,21 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
     const g = by.get(pick)!, p = P[pick], t = g[kind], out: (Node | string)[] = [];
     if (cmp === "peak") {
       if (!p?.lead?.list.length) return [h("p", { class: "hp-p" }, T("최근 거래가 적어 비교할 단지가 모자라요.", "Too few recent deals to compare."))];
-      out.push(h("table", { class: "hp-tb lead" }, h("thead", {}, h("tr", {}, ...[T("거래 많은 단지", "Complex"), T("최근 90일", "Last 90 days"), T("최고 거래", "Record"), T("차이", "Gap")].map((x) => h("th", { scope: "col" }, x)))),
-        h("tbody", {}, ...p.lead.list.map((x) => h("tr", {}, h("th", { scope: "row", "data-noi18n": "" }, x.n, h("small", {}, `${x.d} · ${x.a}㎡`)),
-          h("td", {}, won("trade", x.cur), h("small", {}, x.k > 1 ? T(`${x.k}건 중간값`, `median of ${x.k}`) : day(x.last))), h("td", {}, won("trade", x.max), h("small", {}, mShort(x.maxd.replace("-", "").slice(0, 6)))),
-          h("td", {}, num(h, { v: x.v, dir: x.v < 0 ? -1 : 0 })))))));
-      if (p.peak.v < 0) out.push(h("p", { class: "hp-meta" }, T(`이 구 아파트 전체 지수로는 고점(${mFull(p.peak.m)})보다 ${sign(p.peak.v)}예요. 위 표는 큰 단지의 최고가 한 건과 견줘서 더 크게 나와요.`,
-        `Across all apartments here, the index is ${sign(p.peak.v)} from its peak (${mFull(p.peak.m)}). The table compares with the single highest deal, so gaps look bigger.`)));
-      else out.push(h("p", { class: "hp-meta" }, T("이 구 아파트 전체 지수로는 지금이 고점이에요. 위 표는 큰 단지의 최고가 한 건과 견줘서 차이가 나와요.", "Across all apartments here, the index is at its peak now. The table compares with the single highest deal, so gaps remain.")));
+      out.push(h("table", { class: "hp-tb lead" }, h("thead", {}, h("tr", {}, ...[T("거래 많은 단지", "Complex"), T("90일 최저가", "90-day low"), T("최고 거래", "Record"), T("차이", "Gap")].map((x) => h("th", { scope: "col" }, x)))),
+        h("tbody", {}, ...p.lead.list.flatMap((x, i) => {
+          const many = (x.deals?.length ?? 0) > 1, id = `hp-dl-${i}`, row = h("tr", {}, h("th", { scope: "row", "data-noi18n": "" }, x.n, h("small", {}, `${x.d} · ${x.a}㎡`)),
+            h("td", {}, many ? h("button", { type: "button", class: "hp-dlb", "aria-expanded": "false", "aria-controls": id }, eok2(x.cur), h("small", {}, T(`${x.k}건`, `${x.k} deals`), h("i", { "aria-hidden": "true" }))) : eok2(x.cur), many ? "" : h("small", {}, day(x.last))),
+            h("td", {}, eok2(x.max), h("small", {}, mShort(x.maxd.replace("-", "").slice(0, 6)))), h("td", {}, num(h, { v: x.v, dir: x.v < 0 ? -1 : 0 })));
+          if (!many) return [row];
+          const box = h("tr", { class: "hp-dl", id, hidden: "" }, h("td", { colspan: "4" }, h("ol", { "aria-label": T(`${x.n} 최근 90일 거래`, `${x.n}: deals in the last 90 days`) }, ...x.deals!.map(([dt, v, fl], j) =>
+            h("li", j ? {} : { class: "low" }, h("b", {}, eok2(v)), h("span", {}, `${day(dt)}${fl != null ? T(` · ${fl}층`, ` · fl ${fl}`) : ""}`))))));
+          row.querySelector("button")!.addEventListener("click", (e) => { box.hidden = !box.hidden; (e.currentTarget as HTMLElement).setAttribute("aria-expanded", String(!box.hidden)); });
+          return [row, box];
+        }))));
+      out.push(h("p", { class: "hp-meta" }, T("건수를 누르면 거래마다 금액·계약일·층이 나와요.", "Tap the number of deals to see each price, date and floor.")));
+      if (p.peak.v < 0) out.push(h("p", { class: "hp-meta" }, T(`이 구 아파트 전체 지수로는 고점(${mFull(p.peak.m)})보다 ${sign(p.peak.v)}예요. 위 표는 큰 단지의 최저가와 최고가를 견줘서 더 크게 나와요.`,
+        `Across all apartments here, the index is ${sign(p.peak.v)} from its peak (${mFull(p.peak.m)}). The table compares the lowest deal with the highest, so gaps look bigger.`)));
+      else out.push(h("p", { class: "hp-meta" }, T("이 구 아파트 전체 지수로는 지금이 고점이에요. 위 표는 큰 단지의 최저가와 최고가를 견줘서 차이가 나와요.", "Across all apartments here, the index is at its peak now. The table compares the lowest deal with the highest, so gaps remain.")));
       return out;
     }
     if (cmp === "when") {
@@ -199,8 +209,8 @@ function mapCard(h: H, d: Seoul, shp: KrShapes | null): HTMLElement {
     T("값의 변화는 같은 집(단지와 전용면적이 같은 집)끼리만 비교해요. 두 시기에 모두 팔린 집이 값을 정하고 층 차이는 따로 빼서, 그달에 비싼 집이 많이 팔렸는지에 흔들리지 않아요.",
       "Changes compare the same home only (same complex and floor area). Homes sold in both periods set the number and floor differences are removed, so it doesn’t swing with whether pricey homes happened to sell."),
     T("90% 범위가 0을 걸치면 '뚜렷하지 않음'(회색)이에요. 우연한 흔들림과 구별되지 않는다는 뜻이지 그대로라는 뜻은 아니에요.", "If the 90% range crosses 0 it’s ‘unclear’ (grey): the move can’t be told apart from noise, which is not the same as unchanged."),
-    T("고점 대비는 구마다 최근 3년 거래액이 가장 큰 단지 5곳에서, 거래가 가장 많은 면적(전용 59~85㎡)의 최근 90일 거래 중간값(4층 이상)을 2020년 뒤 최고 실거래가와 견준 뒤 가운데 값을 써요.",
-      "‘From peak’ takes the 5 complexes with the largest sales value over 3 years, compares the median of the last 90 days (most-traded size of 59–85㎡, 4th floor and up) with the highest deal since 2020, and shows the middle one."),
+    T("고점 대비는 구마다 최근 3년 거래액이 가장 큰 단지 5곳에서, 거래가 가장 많은 면적(전용 59~85㎡)의 최근 90일 최저 거래가(4층 이상)를 2020년 뒤 최고 실거래가와 견준 뒤 가운데 값을 써요. 급매 한 건으로도 크게 움직일 수 있어요.",
+      "‘From peak’ takes the 5 complexes with the largest sales value over 3 years, compares the lowest deal of the last 90 days (most-traded size of 59–85㎡, 4th floor and up) with the highest deal since 2020, and shows the middle one. A single urgent sale can move it a lot."),
     T("언제 가격은 2020년부터 만든 구별 지수에서, 고점으로 오르던 길에 지금 값과 같았던 달이에요. 고점과의 차이가 1% 안이거나 오차 안이면 신고점 부근으로 봐요.",
       "‘How far back’ uses each area’s index since 2020: the month on the way up to the peak when the index equalled today’s. Within 1% or the margin of error counts as near the high."),
     T("신고가 비율은 2020년 뒤 예전 거래가 5건 이상 있는 집만 세요.", "The share of record highs counts only homes with at least 5 earlier deals since 2020."),
