@@ -1,0 +1,88 @@
+# 투자·환율 속보 설정 (scripts/market_live.py). 마켓 레이더와 FX 레이더가 같은 파일을 읽는다.
+user_agent: "Mozilla/5.0 (compatible; DailyBriefBot/1.0)"
+hours: 48            # 화면에 보여 줄 기간
+keep_hours: 72       # 순위 변동(어제 같은 시각과 비교)을 세려고 보관하는 기간
+max_items: 220
+ai_max_items: 24     # 한 번 실행에서 우리말 제목을 만드는 최대 기사 수 (요청 1번)
+# 한 출처가 막혀도 나머지는 계속. google 은 검색어, url 은 언론사가 공개한 피드. every_min 은 확인 간격(분)
+sources:
+  - { key: cnbc,       name: CNBC,            url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" }
+  - { key: cnbc_eco,   name: CNBC,            url: "https://www.cnbc.com/id/20910258/device/rss/rss.html" }
+  - { key: mw,         name: MarketWatch,     url: "https://feeds.content.dowjones.io/public/rss/mw_topstories" }
+  - { key: invlive,    name: investingLive,   url: "https://investinglive.com/feed/news" }
+  - { key: fxstreet,   name: FXStreet,        url: "https://www.fxstreet.com/rss/news" }
+  - { key: fed,        name: 미국 연준,       name_en: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_monetary.xml", all: true }
+  - { key: yna,        name: 연합뉴스,        name_en: Yonhap, url: "https://www.yna.co.kr/rss/economy.xml" }
+  - { key: yna_mkt,    name: 연합뉴스,        name_en: Yonhap, url: "https://www.yna.co.kr/rss/market.xml" }
+  - { key: hk,         name: 한국경제,        name_en: Hankyung, url: "https://www.hankyung.com/feed/finance" }
+  - { key: rnz,        name: RNZ,             url: "https://www.rnz.co.nz/rss/business.xml" }
+  - { key: reuters,    name: Reuters,         google: "(markets OR stocks OR fed OR oil OR dollar) source:reuters when:1d", every_min: 55 }
+  - { key: g_us,       name: 구글 뉴스,       google: "(\"wall street\" OR \"stock market\" OR \"federal reserve\") when:1d", every_min: 55 }
+  - { key: g_nzd,      name: 구글 뉴스,       google: "(\"New Zealand dollar\" OR NZD OR RBNZ) when:2d", every_min: 55 }
+  - { key: g_aud,      name: 구글 뉴스,       google: "(\"Australian dollar\" OR RBA) when:1d", every_min: 115 }
+  - { key: g_krw,      name: 구글 뉴스,       google_ko: "(원달러 환율 OR 한국은행 기준금리 OR 원화) when:1d", every_min: 55 }
+  - { key: g_geo,      name: 구글 뉴스,       google: "(iran OR hormuz OR \"oil prices\" OR tariffs OR taiwan) markets when:1d", every_min: 55 }
+
+# 제목에 이런 말이 있으면 버린다 (광고·개인 재무 상담·운세)
+drop: "(?i)horoscope|운세|\\b(?:my|our) (?:wife|husband|daughter|son|parents|mother|father|brother|sister)\\b|i(?:'|’)m \\d\\d|should i |best (?:credit cards|cds|savings)|promo code|coupon|\\[(?:포토|인사|부고|게시판|동정)\\]|로또|분양|cramer|how to watch|quiz"
+
+# 통화 배지: 그 통화를 움직이는 소식인지 (제목 기준)
+currencies:
+  NZD: "(?i)new zealand dollar|\\bNZD|\\bNZ dollar|\\bkiwi (?:dollar|falls|rises|slips|gains|weak|strong)|\\bRBNZ\\b|뉴질랜드 ?달러|뉴질랜드 (?:중앙은행|기준금리)|\\bNZ (?:inflation|GDP|jobless|unemployment|economy)|new zealand(?:'s)? (?:inflation|GDP|economy|unemployment|central bank)"
+  KRW: "(?i)원[·/-]?달러|달러당|원화|환율|한국은행|한은|금통위|\\bKRW\\b|korean won|bank of korea"
+  AUD: "(?i)australian dollar|\\bAUD|\\baussie dollar|\\bRBA\\b|reserve bank of australia|호주 ?달러|호주 (?:중앙은행|기준금리)|australia(?:'s)? (?:inflation|CPI|GDP|jobless|unemployment|economy)"
+  USD: "\\b(?:Fed|FOMC)\\b|(?i:(?<!kiwi )(?<!zealand )(?<!australian )(?<!aussie )(?<!canadian )(?<!nz )(?<!kong )(?<!singapore )\\bdollar (?:index|falls|rises|slips|gains|weak|strong|hits|climbs|drops|edges|steadies|eases|firms)|\\bDXY\\b|federal reserve|powell|\\bwarsh\\b|treasury yields?|payrolls|\\bU\\.?S\\.? (?:inflation|CPI|PCE|GDP|jobs|jobless|economy)|연준|미국 (?:물가|고용|기준금리|국채)|달러 (?:강세|약세|지수)|강달러|약달러)"
+
+# 트렌드 순위에 넣는 주제·회사. tk 는 마켓 레이더의 종목 화면으로 잇는 티커, issue: true 는 '큰 사건' 단추 후보
+topics:
+  - { k: fed,      ko: 연준·금리,        en: Fed & rates,        re: "\\b(?:Fed|FOMC)\\b|(?i:federal reserve|\\brate (?:cut|hike|rise)s?\\b|연준|금리 (?:인하|인상|동결)|기준금리)" }
+  - { k: infl,     ko: 물가,             en: Inflation,          re: "(?i)inflation|\\bCPI\\b|\\bPCE\\b|consumer prices|물가|인플레" }
+  - { k: jobs,     ko: 고용,             en: Jobs,               re: "(?i)payrolls|jobless|unemployment|layoffs?|jobs report|실업|고용 ?(?:지표|동향|쇼크)|감원" }
+  - { k: ai,       ko: AI,               en: AI,                 re: "\\bA\\.?I\\.?\\b|(?i:artificial intelligence|openai|anthropic|chatgpt|gemini \\d|data cent(?:er|re)s?|인공지능|데이터센터)" }
+  - { k: chips,    ko: 반도체,           en: Chips,              re: "(?i)\\bchips?\\b|chipmak|semiconductor|\\bHBM\\b|\\bTSMC\\b|반도체" }
+  - { k: nasdaq,   ko: 나스닥,           en: Nasdaq,             re: "(?i)nasdaq|나스닥" }
+  - { k: kospi,    ko: 코스피,           en: KOSPI,              re: "(?i)kospi|kosdaq|코스피|코스닥" }
+  - { k: oil,      ko: 유가,             en: Oil,                re: "(?i)\\boil\\b|crude|\\bbrent\\b|\\bOPEC|유가|원유" }
+  - { k: gold,     ko: 금·은,            en: Gold & silver,      re: "(?i)\\bgold\\b|\\bsilver\\b|bullion|금값|국제 ?금|은값" }
+  - { k: btc,      ko: 비트코인,         en: Bitcoin,            re: "(?i)bitcoin|\\bBTC\\b|crypto|비트코인|가상자산|암호화폐" }
+  - { k: usd,      ko: 달러,             en: US dollar,          re: "(?i)(?<!kiwi )(?<!zealand )(?<!australian )(?<!aussie )(?<!canadian )\\bdollar (?:index|falls|rises|slips|gains|weak|strong|hits|climbs|drops|edges)|\\bDXY\\b|환율|강달러|약달러|달러 (?:강세|약세)" }
+  - { k: bonds,    ko: 국채,             en: Bonds,              re: "(?i)treasur(?:y|ies)|bond (?:yields?|market)|국채|채권" }
+  - { k: nz,       ko: 뉴질랜드 경제,    en: NZ economy,         re: "(?i)\\bRBNZ\\b|\\bNZD|new zealand|뉴질랜드" }
+  - { k: iran,     ko: 이란·호르무즈,    en: Iran & Hormuz,      re: "(?i)\\biran|hormuz|tehran|이란|호르무즈", issue: true, gdelt: "(iran OR hormuz)" }
+  - { k: ukraine,  ko: 우크라이나 전쟁,  en: Ukraine war,        re: "(?i)ukrain|kyiv|\\brussia|우크라|러시아", issue: true, gdelt: "ukraine war" }
+  - { k: mideast,  ko: 이스라엘·중동,    en: Israel & Middle East, re: "(?i)israel|\\bgaza|hezbollah|houthi|lebanon|이스라엘|가자|헤즈볼라|후티", issue: true, gdelt: "(israel OR gaza OR houthi)" }
+  - { k: taiwan,   ko: 대만·중국,        en: Taiwan & China,     re: "(?i)taiwan (?:strait|drill|tension|invasion|blockade)|대만 (?:해협|포위|침공|훈련)", issue: true, gdelt: "taiwan strait" }
+  - { k: tariff,   ko: 관세,             en: Tariffs,            re: "(?i)tariff|trade war|관세|무역전쟁", issue: true, gdelt: "tariffs" }
+  - { k: korea,    ko: 북한·한반도,      en: Korean peninsula,   re: "(?i)north korea|pyongyang|북한|미사일 발사|김정은", issue: true, gdelt: "north korea missile" }
+  - { k: venez,    ko: 베네수엘라,       en: Venezuela,          re: "(?i)venezuela|maduro|caracas|베네수엘라|마두로", issue: true, gdelt: "venezuela" }
+  - { k: shutdown, ko: 미국 정부 셧다운, en: US shutdown,        re: "(?i)government shutdown|debt ceiling|셧다운|부채 ?한도", issue: true, gdelt: "government shutdown" }
+  - { k: bankcris, ko: 은행·신용 불안,   en: Bank & credit stress, re: "(?i)bank (?:failure|collapse|run)|credit (?:crunch|crisis)|private credit|뱅크런|신용 ?위기|사모 ?신용", issue: true, gdelt: "banking crisis" }
+  - { k: NVDA,  tk: NVDA,  ko: 엔비디아,         en: Nvidia,       re: "(?i)nvidia|엔비디아" }
+  - { k: AAPL,  tk: AAPL,  ko: 애플,             en: Apple,        re: "\\bApple\\b|애플" }
+  - { k: MSFT,  tk: MSFT,  ko: 마이크로소프트,   en: Microsoft,    re: "(?i)microsoft|마이크로소프트" }
+  - { k: GOOGL, tk: GOOGL, ko: 구글(알파벳),     en: Alphabet,     re: "\\bGoogle\\b|\\bAlphabet\\b|구글|알파벳" }
+  - { k: AMZN,  tk: AMZN,  ko: 아마존,           en: Amazon,       re: "\\bAmazon\\b|아마존" }
+  - { k: META,  tk: META,  ko: 메타,             en: Meta,         re: "\\bMeta\\b(?! ?-?analysis)|메타(?!버스)" }
+  - { k: TSLA,  tk: TSLA,  ko: 테슬라,           en: Tesla,        re: "(?i)\\btesla\\b|테슬라" }
+  - { k: AVGO,  tk: AVGO,  ko: 브로드컴,         en: Broadcom,     re: "(?i)broadcom|브로드컴" }
+  - { k: AMD,   tk: AMD,   ko: AMD,              en: AMD,          re: "\\bAMD\\b" }
+  - { k: INTC,  tk: INTC,  ko: 인텔,             en: Intel,        re: "\\bIntel\\b|인텔(?!리)" }
+  - { k: MU,    tk: MU,    ko: 마이크론,         en: Micron,       re: "\\bMicron\\b|마이크론" }
+  - { k: TSM,   tk: TSM,   ko: TSMC,             en: TSMC,         re: "\\bTSMC\\b" }
+  - { k: PLTR,  tk: PLTR,  ko: 팔란티어,         en: Palantir,     re: "(?i)palantir|팔란티어" }
+  - { k: NFLX,  tk: NFLX,  ko: 넷플릭스,         en: Netflix,      re: "(?i)netflix|넷플릭스" }
+  - { k: ORCL,  tk: ORCL,  ko: 오라클,           en: Oracle,       re: "\\bOracle\\b|오라클" }
+  - { k: BRK,   tk: BRK.B, ko: 버크셔,           en: Berkshire,    re: "(?i)berkshire|greg abel|버크셔" }
+  - { k: JPM,   tk: JPM,   ko: JP모건,           en: JPMorgan,     re: "(?i)jp ?morgan (?:chase|profit|shares|earnings)|JP모건" }
+  - { k: LLY,   tk: LLY,   ko: 일라이릴리,       en: Eli Lilly,    re: "(?i)eli lilly|\\blilly\\b|릴리" }
+  - { k: BA,    tk: BA,    ko: 보잉,             en: Boeing,       re: "(?i)\\bboeing\\b|보잉" }
+  - { k: RKLB,  tk: RKLB,  ko: 로켓랩,           en: Rocket Lab,   re: "(?i)rocket lab|로켓 ?랩" }
+  - { k: SPX,   tk: "",    ko: 스페이스X,        en: SpaceX,       re: "(?i)spacex|스페이스 ?X" }
+  - { k: SEC,   tk: "",    ko: 삼성전자,         en: Samsung,      re: "(?i)samsung electronics|삼성전자" }
+  - { k: HYNIX, tk: "",    ko: SK하이닉스,       en: SK hynix,     re: "(?i)sk hynix|하이닉스" }
+
+fx:                  # 야후 파이낸스 시세 (15분쯤 늦을 수 있음). 급변 = 하루 움직임이 평소(1년 표준편차)의 z 배 이상이면서 min_pct 이상
+  pairs: { NZDKRW: "NZDKRW=X", USDKRW: "KRW=X", NZDUSD: "NZDUSD=X", AUDUSD: "AUDUSD=X" }
+  z: 2.0
+  min_pct: 0.9
+issue_min: 4         # 최근 24시간 기사가 이만큼 이상인 사건만 단추로
