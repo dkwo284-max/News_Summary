@@ -277,7 +277,7 @@ def _odd(D: Deals, i: int, q: np.ndarray, side: int) -> bool:
 
 
 def drops(D: Deals, last: date) -> list[dict]:
-    """고점보다 가장 많이 내린 단지: 단지마다 최근 90일(없으면 180일) 최저 거래가 ÷ 2020년 뒤 최고가가 가장 낮은 면적 하나.
+    """최고가보다 가장 많이 내린 단지: 단지마다 (최고가 뒤에 나온 최근 90일 거래, 없으면 180일 거래의 최저가 ÷ 2020년 뒤 최고가)가 가장 낮은 면적 하나.
     전용 40㎡ 이상, 2020년 뒤 같은 면적 거래 DROP_MIN 건 이상. 4층 이상 거래만 최저가로 보고, 같은 집의 가까운 거래와 20% 넘게 동떨어진
     한 건(가족 간 거래·신고 실수일 수 있음)은 최저가에서도 최고가에서도 뺀다. odd = 그렇게 뺀 최근 거래."""
     L = day(last)
@@ -289,21 +289,22 @@ def drops(D: Deals, last: date) -> list[dict]:
     for q in np.split(s, cut):
         if len(q) < DROP_MIN:
             continue
-        rec = next((r for w in DROP_DAYS if len(r := q[(D.d[q] >= L - w) & (D.f[q] == 2)])), None)
-        if rec is None:
-            continue
-        odd = [i for i in rec if _odd(D, i, q, -1)]
-        rec = np.array([i for i in rec if i not in odd], int)
         top = next((i for i in q[np.argsort(-D.y[q], kind="stable")] if not _odd(D, i, q, 1)), None)
-        if not len(rec) or top is None:
+        if top is None:
             continue
+        rec = next((r for w in DROP_DAYS if len(r := q[(D.d[q] >= max(L - w, D.d[top] + 1)) & (D.f[q] == 2)])), [])
+        ok = [i for i in rec if not _odd(D, i, q, -1)]
+        odd = len(rec) - len(ok)
+        if not ok:
+            continue
+        rec = np.array(ok, int)
         cur, mx = float(np.exp(D.y[rec].min())), float(np.exp(D.y[top]))
         each = sorted(([ymd(D.d[i]), round(float(np.exp(D.y[i]))), int(D.fl[i]) if D.fl is not None and D.fl[i] > -99 else None] for i in rec[::-1]), key=lambda x: x[1])
         li = int(lot[q[0]])
         x = {"n": clean(D.names[li][1]), "d": D.names[li][0], "a": int(a[q[0]]), "cur": round(cur), "k": int(len(rec)), "last": each[0][0],
              "max": round(mx), "maxd": ymd(D.d[top]), "deals": each[:DROP_DEALS], "v": round((cur / mx - 1) * 100, 1) + 0.0}
         if odd:
-            x["odd"] = len(odd)
+            x["odd"] = odd
         if x["v"] < 0 and (li not in best or x["v"] < best[li]["v"]):
             best[li] = x
     return sorted(best.values(), key=lambda x: x["v"])[:DROP_N]

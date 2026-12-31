@@ -1,5 +1,6 @@
 import json
 from datetime import date, timedelta
+from pathlib import Path
 
 import pytest
 
@@ -276,3 +277,13 @@ def test_committed_json_matches_rules():
     if d.get("rules") != sh.RULES:
         pytest.skip("아직 새 규칙으로 만들기 전")
     assert not sh.validate(d) and len(d["gu"]) == 25 and len(d["gg"]) == 12
+
+
+def test_presale_deals_join_the_same_complex():
+    pytest.importorskip("scipy")
+    t = [("둔촌동", "633", "올림픽파크포레온", 84.99, 20261001, 280000, 9)]
+    s = [["둔촌동", "170-1", "올림픽파크 포레온", 84.99, 20251001, 330000, 20], ["둔촌동", "9", "다른집", 84.9, 20251001, 1, 5]]
+    r = sh.with_silv(t, s)
+    assert r[1][:3] == ("둔촌동", "633", "올림픽파크포레온") and r[2][1:3] == ("9", "다른집") and len(r) == 3
+    p = dict(sh.plan(sh.Store(Path("/nonexistent")), date(2026, 12, 30), True))
+    assert ("silv", "11740", "202612") in p["분양권·입주권"] and ("silv", "11740", "202301") in p["분양권·입주권"] and "분양권·입주권" not in dict(sh.plan(sh.Store(Path("/nonexistent")), date(2026, 12, 30)))

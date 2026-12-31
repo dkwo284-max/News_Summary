@@ -6,6 +6,7 @@
 - 3개월·1년 변화: 최근 3개월 묶음을 앞 3개월·1년 전 같은 3개월과 비교(이번 달 포함, 90% 범위가 0을 걸치면 '뚜렷하지 않음').
   두 시기 둘레(6개월)에 팔린 같은 집끼리만 견줌
 - 고점 대비: 구마다 거래액이 큰 단지 5곳의 최근 90일 최저가 ÷ 2020년 뒤 최고 실거래가 / 언제 가격: 매매 지수가 지금과 같았던 달
+- 많이 내린 단지: 구마다 최고가 뒤에 나온 최근 최저가가 가장 낮은 단지 10곳(kr_index.drops). 등기 전 단지의 분양권·입주권 거래도 더함(활용신청 승인 뒤)
 - 금액대별 한 달 변화: 서울 · 경기 전체 · 부산
 - '사는 사람들' 카드: 최근 91일 매매의 금액 분포(화면에서 '내 조건으로 살 수 있던 집'을 셈)와 거래로 본 심리 (kr_buyers.py)
 - 매매: 아파트 매매 실거래가 공개 자료 (getRTMSDataSvcAptTrade), 해제·직거래는 뺌
@@ -656,12 +657,9 @@ def report(d: dict) -> None:
         t, p = g["trade"], P.get(g["code"])
         r = lambda x: "–" if x is None else f"{x[0]:+}~{x[1]:+}"   # noqa: E731
         print(f"  {g['ko']}: 3개월 {t['chg3']} ({r(t['chg3r'])}) · 1년 {t['yoy']} · 전세 {g['jeonse']['chg3']} · 월세 {g['wolse']['chg3']}"
+              + (f" · 가장 내린 단지 {p['drop'][0]['n']} {p['drop'][0]['v']}" if p and p["drop"] else "")
               + (f" · 고점 {p['peak']['m']} {p['peak']['v']} · {p['when']['st']} {p['when']['m'] or ''} · 대장 {(p['lead'] or {}).get('v')} ({len((p['lead'] or {}).get('list', []))}곳)"
                  f" · 신고가 {p['rec']['hi']}/{p['rec']['n']}" if p and p["when"] and p["rec"] else " · 2020년부터 모으는 중"))
-    for c, p in P.items():
-        print("DROP", c, " | ".join(f"{x['d']} {x['n']} {x['a']} {x['cur']}/{x['max']}({x['maxd'][:7]}) {x['last']} k{x['k']} o{x.get('odd', 0)} {x['v']}" for x in p["drop"]))
-    for p in P.values():      # 임시: 기준을 정하기 전에는 화면 자료에 넣지 않음
-        p.pop("drop", None)
     for name, b in d["bands"]["reg"].items():
         print(f"  금액대 {name}: 전체 {b['rows'][0]['d']} · 거래 {b['n']}건")
     y = d["buyers"]
@@ -694,7 +692,7 @@ def main() -> int:
     try:
         with httpx.Client(timeout=40, headers={"User-Agent": "open-data-reader/1.0"}) as c:
             got = fetch_all(c, key, "silv", "11740", qmonths[-1])
-        print("silv ok", len(got), sorted(got[0]) if got else "", file=sys.stderr)
+        print(f"분양권·입주권: 강동구 {qmonths[-1]} {len(got)}건", file=sys.stderr)
     except ApiError as e:
         silv = False
         print(f"warn: 분양권·입주권 자료를 못 받음 — {e} (공공데이터포털에서 '아파트 분양권전매 실거래가 자료' 활용신청이 필요)", file=sys.stderr)
@@ -710,9 +708,7 @@ def main() -> int:
         print(f"invalid: 최근 달을 {ok}/{n}만 받음 — 지난 파일을 그대로 둠", file=sys.stderr)
         return 1
     data = build(store, asof, kst.isoformat(timespec="minutes"))
-    for c, dong, w in (("11740", "둔촌동", "포레온"), ("11680", "압구정동", "현대3"), ("11680", "압구정동", "현대1"), ("11680", "압구정동", "현대")):   # 임시
-        rs = sorted((r for r in store.rows("trade", c) if r[0] == dong and w in r[2] and r[4] >= 20250901), key=lambda r: r[4])
-        print("CHK", w, sorted({(r[1], r[2]) for r in rs}), [r[3:] for r in rs][-40:] if w != "현대" else "")
+    data["price"]["silv"] = bool(store.covered("silv", "11740", months_since(SILV_FIRST, asof)))   # 등기 전 거래까지 들어 있나
     data["warnings"] = sorted({w.split(":")[-1].strip() for w in warn})[:5]
     errs = validate(data)
     if errs:
@@ -730,8 +726,8 @@ def main() -> int:
         s4 = q["seoul"]
         print("quick: " + " · ".join(f"{k} {s4[k]['m']}% ({s4[k]['lo']}~{s4[k]['hi']}, 단지 {s4[k]['n']})" for k in KINDS)
               + f" · 거래 {sum(len(v) for v in recs.values())}건 · {q['recent'][0]}~{q['recent'][1]}", file=sys.stderr)
-    report(data)
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    report(data)
     s = data["summary"]
     print(f"seoul-housing.json: {OUT.stat().st_size // 1024}KB, 서울 매매 오름 {s['trade']['up']} 내림 {s['trade']['down']}, 전세 오름 {s['jeonse']['up']} 내림 {s['jeonse']['down']}, "
           f"고점 자료 {len(data['price']['areas'])}/{len(AREAS)}곳, 실패 {len(warn)}건 · 새로 받은 달에서 뺀 거래: "
