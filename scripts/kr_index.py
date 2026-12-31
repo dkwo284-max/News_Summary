@@ -259,7 +259,7 @@ def leads(D: Deals, last: date) -> dict | None:
             continue
         hi = q[np.argmax(D.y[q])]
         cur, mx = float(np.exp(D.y[rec].min())), float(np.exp(D.y[hi]))
-        each = sorted(([ymd(D.d[i]), round(float(np.exp(D.y[i]))), int(D.fl[i]) if D.fl is not None and D.fl[i] > -99 else None] for i in rec), key=lambda x: (x[1], x[0]))
+        each = sorted(([ymd(D.d[i]), round(float(np.exp(D.y[i]))), int(D.fl[i]) if D.fl is not None and D.fl[i] > -99 else None] for i in rec[::-1]), key=lambda x: x[1])   # 값이 같으면 최근 거래 먼저
         out.append({"n": clean(D.names[li][1]), "d": D.names[li][0], "a": a0, "cur": round(cur), "k": int(len(rec)), "last": each[0][0],
                     "max": round(mx), "maxd": ymd(D.d[hi]), "deals": each, "v": round((cur / mx - 1) * 100, 1) + 0.0})
     return {"v": round(float(np.median([x["v"] for x in out])), 1) + 0.0 if len(out) >= LEAD_MIN else None, "list": out} if out else None
