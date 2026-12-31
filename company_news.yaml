@@ -1,0 +1,81 @@
+# 커리어 레이더 '회사 소식' 설정 (scripts/company_news.py).
+# 오클랜드에서 사람을 많이 뽑는 회사를 공개된 규모·업종으로 고른 일반 목록이다. 사용자가 지원한 회사 목록이 아니며, 그런 목록을 여기에 적지 않는다.
+user_agent: "Mozilla/5.0 (compatible; DailyBriefBot/1.0)"
+days: 21              # 화면에 보여 줄 기간
+look_days: 8          # 한 번 실행에서 되돌아보는 기간 (한두 번 빠져도 메워지게)
+ai_max_items: 60
+per_query: 3          # 검색 한 번에 묶는 회사 수
+topics_q: "(jobs OR hiring OR layoffs OR redundancies OR restructure OR investment OR expansion OR acquisition OR contract OR profit OR \"chief executive\")"
+# re: 제목에서 그 회사를 알아보는 규칙. nz: true 는 이름이 흔하거나 세계적인 회사라 제목·출처가 뉴질랜드일 때만 넣는다. q: 검색어(없으면 name)
+companies:
+  - { name: Fisher & Paykel Healthcare, re: "fisher (?:&|and) paykel healthcare|f&p healthcare" }
+  - { name: Fisher & Paykel Appliances, re: "fisher (?:&|and) paykel appliances|fisher (?:&|and) paykel(?! healthcare)" }
+  - { name: Xero, re: "\\bxero\\b" }
+  - { name: Rocket Lab, re: "rocket lab" }
+  - { name: Halter, q: "\"Halter\" cow collar", re: "\\bhalter\\b" , nz: true }
+  - { name: EROAD, re: "\\beroad\\b" }
+  - { name: Datacom, re: "\\bdatacom\\b" }
+  - { name: Spark New Zealand, re: "\\bspark (?:nz|new zealand)|\\bspark\\b", nz: true }
+  - { name: One New Zealand, q: "\"One NZ\" telco", re: "\\bone (?:nz|new zealand)\\b", nz: true }
+  - { name: 2degrees, re: "\\b2degrees\\b" }
+  - { name: Chorus, q: "\"Chorus\" fibre New Zealand", re: "\\bchorus\\b", nz: true }
+  - { name: Air New Zealand, re: "air new zealand|\\bair nz\\b" }
+  - { name: Auckland Airport, re: "auckland (?:international )?airport" }
+  - { name: Auckland Council, re: "auckland council" }
+  - { name: Auckland Transport, re: "auckland transport" }
+  - { name: Watercare, re: "\\bwatercare\\b" }
+  - { name: Health New Zealand, re: "health (?:nz|new zealand)|te whatu ora" }
+  - { name: University of Auckland, re: "university of auckland|auckland university(?! of tech)" }
+  - { name: AUT, q: "\"Auckland University of Technology\"", re: "\\bAUT\\b|auckland university of technology", nz: true }
+  - { name: Fonterra, re: "\\bfonterra\\b" }
+  - { name: Foodstuffs, re: "\\bfoodstuffs\\b" }
+  - { name: Woolworths New Zealand, re: "woolworths (?:nz|new zealand)|\\bwoolworths\\b", nz: true }
+  - { name: The Warehouse Group, re: "\\bthe warehouse(?: group)?\\b|warehouse group", nz: true }
+  - { name: T&G Global, re: "\\bt&g global\\b|\\bt&g\\b" }
+  - { name: Zuru, re: "\\bzuru\\b" }
+  - { name: Vector, q: "\"Vector\" Auckland lines company", re: "\\bvector\\b", nz: true }
+  - { name: Mercury, q: "\"Mercury\" NZ energy", re: "\\bmercury\\b", nz: true }
+  - { name: Contact Energy, re: "contact energy" }
+  - { name: Genesis Energy, re: "genesis energy" }
+  - { name: Meridian Energy, re: "meridian energy" }
+  - { name: ANZ, q: "\"ANZ New Zealand\"", re: "\\banz\\b", nz: true }
+  - { name: ASB, q: "\"ASB Bank\"", re: "\\basb\\b", nz: true }
+  - { name: BNZ, re: "\\bbnz\\b" }
+  - { name: Westpac New Zealand, re: "westpac (?:nz|new zealand)|\\bwestpac\\b", nz: true }
+  - { name: Kiwibank, re: "\\bkiwibank\\b" }
+  - { name: IAG New Zealand, re: "\\biag\\b", nz: true }
+  - { name: Fletcher Building, re: "fletcher building" }
+  - { name: Downer, q: "\"Downer\" New Zealand", re: "\\bdowner\\b", nz: true }
+  - { name: Mainfreight, re: "\\bmainfreight\\b" }
+  - { name: NZ Post, re: "\\bnz ?post\\b" }
+  - { name: SkyCity, re: "\\bskycity\\b" }
+  - { name: TVNZ, re: "\\btvnz\\b" }
+  - { name: Vista Group, re: "vista group" }
+  - { name: Serko, re: "\\bserko\\b" }
+  - { name: Gentrack, re: "\\bgentrack\\b" }
+  - { name: Pushpay, re: "\\bpushpay\\b" }
+  - { name: Partly, q: "\"Partly\" startup Christchurch auto parts", re: "\\bPartly\\b(?=.*(?:startup|raises|series [A-F]))|startup Partly\\b", case: true }
+  - { name: Tracksuit, q: "\"Tracksuit\" brand tracking startup", re: "\\bTracksuit\\b(?=.*(?:startup|raises|brand|series|hiring))", case: true }
+  - { name: Dawn Aerospace, re: "dawn aerospace" }
+  - { name: Vessev, re: "\\bvessev\\b" }
+  - { name: Kiwirail, re: "\\bkiwirail\\b" }
+  - { name: Deloitte, q: "\"Deloitte New Zealand\"", re: "\\bdeloitte\\b", nz: true }
+  - { name: PwC, q: "\"PwC New Zealand\"", re: "\\bpwc\\b", nz: true }
+  - { name: KPMG, q: "\"KPMG New Zealand\"", re: "\\bkpmg\\b", nz: true }
+  - { name: EY, q: "\"EY New Zealand\"", re: "\\bey\\b", nz: true }
+
+nz_title: "\\bNZ\\b|(?i:new zealand|auckland|wellington|christchurch|hamilton|kiwi|\\baotearoa)"
+nz_sources: "(?i)\\bnz\\b|new zealand|rnz|stuff|1news|newsroom|newstalk|businessdesk|interest\\.co|reseller news|the post|the press|the spinoff|scoop|farmers weekly|good returns|\\.co\\.nz|national business review|\\bnbr\\b|computerworld nz|itbrief"
+
+# 주가 시황·상품 광고·스포츠 후원은 버린다
+drop: "(?i)\\bstock\\b|shares? (?:jump|surge|soar|fall|drop|slip|gain|rise|price|trad|down|up|cross|gap)|price target|\\banalysts?\\b|\\brating\\b|buy or sell|nasdaq:|\\brklb\\b|discount code|promo code|black friday|recipe|\\bnetball|all blacks|\\brugby\\b|\\bcricket\\b|weather|horoscope|insider sell|dividend yield|\\b13f\\b"
+drop_sources: "(?i)marketbeat|simply wall|zacks|motley|kalkine|tipranks|stocktwits|insider monkey|quiver|barchart|gurufocus|benzinga|seeking alpha|yahoo finance|tickernerd|investing\\.com|24/7 wall"
+
+# 배지: 위에서부터 먼저 맞는 것 (AI 가 답하면 그 값을 쓴다)
+kinds:
+  - { k: cut,    re: "(?i)lay-?offs?|redundanc|job (?:cuts|losses)|(?:cut|axe|slash|shed|lose)\\w* .*\\b(?:jobs|roles|staff|positions)|restructur|clos(?:e|es|ing|ure)\\b|receivership|liquidation|voluntary administration|strike" }
+  - { k: hire,   re: "(?i)hir(?:e|es|ing)\\b|recruit|new jobs|create\\w* .*jobs|graduate (?:programme|program)|vacanc|workforce grow|head ?count" }
+  - { k: invest, re: "(?i)invest|raises|funding|series [a-f]\\b|acqui|takeover|merger|buys|\\bstake\\b|\\bipo\\b" }
+  - { k: result, re: "(?i)profit|revenue|earnings|results|half-year|full-year|guidance|\\bloss\\b" }
+  - { k: lead,   re: "(?i)\\b(?:ceo|cfo|cto|chief|chair|director)\\b|appoint|steps down|resign" }
+  - { k: biz,    re: "(?i)launch|contract|partner|expan|opens?\\b|new (?:site|factory|plant|store|office|service|product|route|centre)|wins|deal|roll(?:s|ed)? out|\\bAI\\b|build" }

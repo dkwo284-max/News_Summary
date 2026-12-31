@@ -1,0 +1,49 @@
+name: Company news
+
+# 커리어 레이더 '회사 소식' (scripts/company_news.py): 오클랜드 주요 회사의 채용·감원·투자·새 사업 소식을 하루 두 번 모아
+# `conews` 브랜치에 파일 하나로 덮어쓴다. 비공개 화면으로는 아침 예약 작업이 이 파일을 옮긴다. AI 최대 3요청.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 15 * * *"   # 뉴질랜드 새벽 4시 무렵 (GitHub 예약은 1~3시간 늦을 수 있음)
+    - cron: "23 3 * * *"
+  push:
+    branches: [main]
+    paths: [company_news.yaml, scripts/company_news.py, .github/workflows/company-news.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: company-news
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip }
+      - run: pip install -q -r requirements.txt
+      - name: Read the last file
+        run: |
+          mkdir -p prev out
+          git fetch -q --depth 1 origin conews && git show FETCH_HEAD:company-news.json > prev/company-news.json || echo "first run"
+      - name: Collect
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}
+          GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}
+        run: python scripts/company_news.py --out out --prev prev/company-news.json
+      - name: Replace the file
+        run: |
+          cd out
+          git init -q -b conews
+          git config user.name "daily-brief-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add company-news.json
+          git commit -q -m "company news: $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" conews && exit 0; sleep 5; done
+          exit 1
