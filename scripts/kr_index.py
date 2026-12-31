@@ -35,6 +35,8 @@ LINK = 10              # 두 시기에 모두 팔린 집이 이보다 적으면 
 WIDE = (12.0, 20.0)    # 3개월·1년 변화의 90% 범위 폭(%p)이 이보다 넓으면 값을 비움 (한 단지 안에서도 계약마다 값이 크게 다른 곳: 공공임대·일괄 계약 등)
 LEAD_N, LEAD_MIN = 5, 3   # 대장 단지 5곳, 3곳 이상일 때만 값
 LEAD_AREA = (59, 85)
+DROP_N, DROP_MIN, DROP_AREA, DROP_DAYS, DROP_DEALS = 10, 8, 40, (90, 180), 6   # 많이 내린 단지: 10곳까지, 같은 면적 거래 8건 이상, 전용 40㎡ 이상
+ODD = 0.20             # 같은 집의 가까운 거래보다 20% 넘게 동떨어진 한 건은 뺌
 BANDS = {   # 금액대(억 원). 마지막은 그 이상
     "서울": (0, 6, 9, 12, 15, 20, 30, None),
     "경기": (0, 3, 4, 5, 6, 8, 10, 15, None),
@@ -265,28 +267,46 @@ def leads(D: Deals, last: date) -> dict | None:
     return {"v": round(float(np.median([x["v"] for x in out])), 1) + 0.0 if len(out) >= LEAD_MIN else None, "list": out} if out else None
 
 
+def _odd(D: Deals, i: int, q: np.ndarray, side: int) -> bool:
+    """같은 집(단지·면적)에서 날짜가 가까운 다른 거래 5건(앞뒤 2년)의 가운데 값보다 20% 넘게 싸거나(side −1) 비싼(+1) 거래인가."""
+    o = q[(q != i) & (np.abs(D.d[q] - D.d[i]) <= 730)]
+    if len(o) < 2:
+        return False
+    o = o[np.argsort(np.abs(D.d[o] - D.d[i]), kind="stable")[:5]]
+    return bool(np.exp((D.y[i] - np.median(D.y[o])) * side) > 1 / (1 - ODD))
+
+
 def drops(D: Deals, last: date) -> list[dict]:
-    """임시: 하락률 큰 단지 후보 (기준을 정하려고 넓게 냄)."""
+    """고점보다 가장 많이 내린 단지: 단지마다 최근 90일(없으면 180일) 최저 거래가 ÷ 2020년 뒤 최고가가 가장 낮은 면적 하나.
+    전용 40㎡ 이상, 2020년 뒤 같은 면적 거래 DROP_MIN 건 이상. 4층 이상 거래만 최저가로 보고, 같은 집의 가까운 거래와 20% 넘게 동떨어진
+    한 건(가족 간 거래·신고 실수일 수 있음)은 최저가에서도 최고가에서도 뺀다. odd = 그렇게 뺀 최근 거래."""
     L = day(last)
     lot, a = D.lot[D.u], D.area[D.u].astype(int)
-    live = np.unique(lot[(D.d >= L - 90) & (D.f == 2)])
-    out = []
-    for li in live:
-        best = None
-        for a0 in np.unique(a[(lot == li) & (D.d >= L - 90) & (D.f == 2)]):
-            q = np.flatnonzero((lot == li) & (a == a0) & (D.d >= month_start("202001")))
-            q = q[np.argsort(D.d[q], kind="stable")]
-            rec = q[(D.d[q] >= L - 90) & (D.f[q] == 2)]
-            hi = q[np.argmax(D.y[q])]
-            pr = np.sort(np.exp(D.y[q]))[::-1]
-            cur, mx = float(np.exp(D.y[rec].min())), float(pr[0])
-            x = {"n": clean(D.names[li][1]), "d": D.names[li][0], "a": int(a0), "cur": round(cur), "k": len(rec), "nall": len(q), "nlot": int((lot == li).sum()),
-                 "max": round(mx), "maxd": ymd(D.d[hi]), "m2": round(float(pr[1])) if len(pr) > 1 else None, "m3": round(float(pr[2])) if len(pr) > 2 else None,
-                 "cur2": sorted(round(float(np.exp(D.y[i]))) for i in rec)[:3], "v": round((cur / mx - 1) * 100, 1) + 0.0}
-            if best is None or x["v"] < best["v"]:
-                best = x
-        out.append(best)
-    return sorted(out, key=lambda x: x["v"])
+    s = np.flatnonzero((D.d >= month_start("202001")) & (a >= DROP_AREA))
+    s = s[np.lexsort((D.d[s], a[s], lot[s]))]
+    cut = np.flatnonzero(np.diff(lot[s]) | np.diff(a[s])) + 1
+    best: dict[int, dict] = {}
+    for q in np.split(s, cut):
+        if len(q) < DROP_MIN:
+            continue
+        rec = next((r for w in DROP_DAYS if len(r := q[(D.d[q] >= L - w) & (D.f[q] == 2)])), None)
+        if rec is None:
+            continue
+        odd = [i for i in rec if _odd(D, i, q, -1)]
+        rec = np.array([i for i in rec if i not in odd], int)
+        top = next((i for i in q[np.argsort(-D.y[q], kind="stable")] if not _odd(D, i, q, 1)), None)
+        if not len(rec) or top is None:
+            continue
+        cur, mx = float(np.exp(D.y[rec].min())), float(np.exp(D.y[top]))
+        each = sorted(([ymd(D.d[i]), round(float(np.exp(D.y[i]))), int(D.fl[i]) if D.fl is not None and D.fl[i] > -99 else None] for i in rec[::-1]), key=lambda x: x[1])
+        li = int(lot[q[0]])
+        x = {"n": clean(D.names[li][1]), "d": D.names[li][0], "a": int(a[q[0]]), "cur": round(cur), "k": int(len(rec)), "last": each[0][0],
+             "max": round(mx), "maxd": ymd(D.d[top]), "deals": each[:DROP_DEALS], "v": round((cur / mx - 1) * 100, 1) + 0.0}
+        if odd:
+            x["odd"] = len(odd)
+        if x["v"] < 0 and (li not in best or x["v"] < best[li]["v"]):
+            best[li] = x
+    return sorted(best.values(), key=lambda x: x["v"])[:DROP_N]
 
 
 def records(D: Deals, last: date) -> dict | None:

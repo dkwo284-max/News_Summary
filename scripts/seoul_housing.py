@@ -658,10 +658,8 @@ def report(d: dict) -> None:
         print(f"  {g['ko']}: 3개월 {t['chg3']} ({r(t['chg3r'])}) · 1년 {t['yoy']} · 전세 {g['jeonse']['chg3']} · 월세 {g['wolse']['chg3']}"
               + (f" · 고점 {p['peak']['m']} {p['peak']['v']} · {p['when']['st']} {p['when']['m'] or ''} · 대장 {(p['lead'] or {}).get('v')} ({len((p['lead'] or {}).get('list', []))}곳)"
                  f" · 신고가 {p['rec']['hi']}/{p['rec']['n']}" if p and p["when"] and p["rec"] else " · 2020년부터 모으는 중"))
-    for c in ("11740", "11680", "11650", "11440", "11710", "11545"):
-        for x in P.get(c, {}).get("drop", []):
-            if x["nall"] >= 6 and x["v"] < -8 or x["d"] in ("둔촌동", "압구정동"):
-                print("DROP", c, x["d"], x["n"], x["a"], x["cur2"], [x["max"], x["m2"], x["m3"]], x["maxd"], x["k"], x["nall"], x["nlot"], x["v"])
+    for c, p in P.items():
+        print("DROP", c, " | ".join(f"{x['d']} {x['n']} {x['a']} {x['cur']}/{x['max']}({x['maxd'][:7]}) {x['last']} k{x['k']} o{x.get('odd', 0)} {x['v']}" for x in p["drop"]))
     for p in P.values():      # 임시: 기준을 정하기 전에는 화면 자료에 넣지 않음
         p.pop("drop", None)
     for name, b in d["bands"]["reg"].items():
@@ -712,6 +710,9 @@ def main() -> int:
         print(f"invalid: 최근 달을 {ok}/{n}만 받음 — 지난 파일을 그대로 둠", file=sys.stderr)
         return 1
     data = build(store, asof, kst.isoformat(timespec="minutes"))
+    for c, dong, w in (("11740", "둔촌동", "포레온"), ("11680", "압구정동", "현대3"), ("11680", "압구정동", "현대1"), ("11680", "압구정동", "현대")):   # 임시
+        rs = sorted((r for r in store.rows("trade", c) if r[0] == dong and w in r[2] and r[4] >= 20250901), key=lambda r: r[4])
+        print("CHK", w, sorted({(r[1], r[2]) for r in rs}), [r[3:] for r in rs][-40:] if w != "현대" else "")
     data["warnings"] = sorted({w.split(":")[-1].strip() for w in warn})[:5]
     errs = validate(data)
     if errs:
