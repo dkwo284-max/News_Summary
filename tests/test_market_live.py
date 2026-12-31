@@ -54,6 +54,15 @@ def test_onset():
     assert days[88][0] <= M.onset(hot) <= days[92][0]
 
 
+def test_issue_buttons_and_start(tmp_path):
+    items = M.merge([], [it(str(n), f"Iran {w} {w * 2} strikes {w * 3}", n + 1) for n, w in enumerate(["amber", "birch", "cedar", "delta", "ember"])], CFG, NOW)
+    got = M.issues(items, CFG, NOW, {"mideast": "2026-12-20"})
+    assert [g["k"] for g in got] == ["iran"] and got[0]["since"] == "2026-12-20" and got[0]["n"] == 5
+    assert M.onsets(tmp_path / "none.json") == {} and isinstance(M.onsets(M.ROOT / "web/public/data/tension-days.json"), dict)
+    cur, topics = M.rules(CFG)
+    assert M.tag({"t": "김정남 신한은행장 취임"}, cur, topics)["cur"] == [] and M.tag({"t": "한은 기준금리 동결"}, cur, topics)["cur"] == ["KRW"]
+
+
 def yahoo(last, prev=700.0):
     t0 = int((NOW - timedelta(days=60)).timestamp())
     ts_ = [t0 + n * 86400 for n in range(61)]
@@ -95,6 +104,6 @@ def test_build_end_to_end():
     rss = ('<rss version="2.0"><channel><title>x</title><item><title>Iran tension lifts oil prices {n}</title><link>https://e/{n}</link><pubDate>Thu, 31 Dec 2026 0{n}:00:00 GMT</pubDate></item></channel></rss>')
     c = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json=yahoo(701.0)) if "yahoo" in r.url.host else httpx.Response(429) if "gdelt" in r.url.host
                                                    else httpx.Response(200, text=rss.replace("{n}", "3")) if "cnbc" in r.url.host else httpx.Response(403)))
-    out = M.build(CFG, {}, NOW, c, None, M.GoogleGate(gap=0, sleep=lambda s: None), lambda s: None)
+    out = M.build(CFG, {}, NOW, c, None, M.GoogleGate(gap=0, sleep=lambda s: None))
     assert out["items"] and out["sources"]["ok"] == 2 and out["fx"]["pairs"]["NZDKRW"]["c"]
     assert json.dumps(out)

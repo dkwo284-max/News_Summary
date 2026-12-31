@@ -3,14 +3,14 @@ user_agent: "Mozilla/5.0 (compatible; DailyBriefBot/1.0)"
 hours: 48            # 화면에 보여 줄 기간
 keep_hours: 72       # 순위 변동(어제 같은 시각과 비교)을 세려고 보관하는 기간
 max_items: 220
-ai_max_items: 24     # 한 번 실행에서 우리말 제목을 만드는 최대 기사 수 (요청 1번)
+ai_max_items: 40     # 한 번 실행에서 우리말 제목을 만드는 최대 기사 수 (요청 1번)
 # 한 출처가 막혀도 나머지는 계속. google 은 검색어, url 은 언론사가 공개한 피드. every_min 은 확인 간격(분)
 sources:
   - { key: cnbc,       name: CNBC,            url: "https://www.cnbc.com/id/100003114/device/rss/rss.html" }
   - { key: cnbc_eco,   name: CNBC,            url: "https://www.cnbc.com/id/20910258/device/rss/rss.html" }
   - { key: mw,         name: MarketWatch,     url: "https://feeds.content.dowjones.io/public/rss/mw_topstories" }
   - { key: invlive,    name: investingLive,   url: "https://investinglive.com/feed/news" }
-  - { key: fxstreet,   name: FXStreet,        url: "https://www.fxstreet.com/rss/news" }
+
   - { key: fed,        name: 미국 연준,       name_en: Federal Reserve, url: "https://www.federalreserve.gov/feeds/press_monetary.xml", all: true }
   - { key: yna,        name: 연합뉴스,        name_en: Yonhap, url: "https://www.yna.co.kr/rss/economy.xml" }
   - { key: yna_mkt,    name: 연합뉴스,        name_en: Yonhap, url: "https://www.yna.co.kr/rss/market.xml" }
@@ -26,10 +26,13 @@ sources:
 # 제목에 이런 말이 있으면 버린다 (광고·개인 재무 상담·운세)
 drop: "(?i)horoscope|운세|\\b(?:my|our) (?:wife|husband|daughter|son|parents|mother|father|brother|sister)\\b|i(?:'|’)m \\d\\d|should i |best (?:credit cards|cds|savings)|promo code|coupon|\\[(?:포토|인사|부고|게시판|동정)\\]|로또|분양|cramer|how to watch|quiz"
 
+# 종목 추천·자동 생성 글이 대부분인 곳
+drop_sources: "(?i)kalkine|securities\\.io|simply wall|zacks|motley fool|insider monkey|marketbeat|stocktwits|잡포스트"
+
 # 통화 배지: 그 통화를 움직이는 소식인지 (제목 기준)
 currencies:
   NZD: "(?i)new zealand dollar|\\bNZD|\\bNZ dollar|\\bkiwi (?:dollar|falls|rises|slips|gains|weak|strong)|\\bRBNZ\\b|뉴질랜드 ?달러|뉴질랜드 (?:중앙은행|기준금리)|\\bNZ (?:inflation|GDP|jobless|unemployment|economy)|new zealand(?:'s)? (?:inflation|GDP|economy|unemployment|central bank)"
-  KRW: "(?i)원[·/-]?달러|달러당|원화|환율|한국은행|한은|금통위|\\bKRW\\b|korean won|bank of korea"
+  KRW: "(?i)원[·/-]?달러|달러당|원화|환율|한국은행|(?<!신)한은(?!행)|금통위|\\bKRW\\b|korean won|bank of korea"
   AUD: "(?i)australian dollar|\\bAUD|\\baussie dollar|\\bRBA\\b|reserve bank of australia|호주 ?달러|호주 (?:중앙은행|기준금리)|australia(?:'s)? (?:inflation|CPI|GDP|jobless|unemployment|economy)"
   USD: "\\b(?:Fed|FOMC)\\b|(?i:(?<!kiwi )(?<!zealand )(?<!australian )(?<!aussie )(?<!canadian )(?<!nz )(?<!kong )(?<!singapore )\\bdollar (?:index|falls|rises|slips|gains|weak|strong|hits|climbs|drops|edges|steadies|eases|firms)|\\bDXY\\b|federal reserve|powell|\\bwarsh\\b|treasury yields?|payrolls|\\bU\\.?S\\.? (?:inflation|CPI|PCE|GDP|jobs|jobless|economy)|연준|미국 (?:물가|고용|기준금리|국채)|달러 (?:강세|약세|지수)|강달러|약달러)"
 
@@ -48,15 +51,15 @@ topics:
   - { k: usd,      ko: 달러,             en: US dollar,          re: "(?i)(?<!kiwi )(?<!zealand )(?<!australian )(?<!aussie )(?<!canadian )\\bdollar (?:index|falls|rises|slips|gains|weak|strong|hits|climbs|drops|edges)|\\bDXY\\b|환율|강달러|약달러|달러 (?:강세|약세)" }
   - { k: bonds,    ko: 국채,             en: Bonds,              re: "(?i)treasur(?:y|ies)|bond (?:yields?|market)|국채|채권" }
   - { k: nz,       ko: 뉴질랜드 경제,    en: NZ economy,         re: "(?i)\\bRBNZ\\b|\\bNZD|new zealand|뉴질랜드" }
-  - { k: iran,     ko: 이란·호르무즈,    en: Iran & Hormuz,      re: "(?i)\\biran|hormuz|tehran|이란|호르무즈", issue: true, gdelt: "(iran OR hormuz)" }
-  - { k: ukraine,  ko: 우크라이나 전쟁,  en: Ukraine war,        re: "(?i)ukrain|kyiv|\\brussia|우크라|러시아", issue: true, gdelt: "ukraine war" }
-  - { k: mideast,  ko: 이스라엘·중동,    en: Israel & Middle East, re: "(?i)israel|\\bgaza|hezbollah|houthi|lebanon|이스라엘|가자|헤즈볼라|후티", issue: true, gdelt: "(israel OR gaza OR houthi)" }
-  - { k: taiwan,   ko: 대만·중국,        en: Taiwan & China,     re: "(?i)taiwan (?:strait|drill|tension|invasion|blockade)|대만 (?:해협|포위|침공|훈련)", issue: true, gdelt: "taiwan strait" }
-  - { k: tariff,   ko: 관세,             en: Tariffs,            re: "(?i)tariff|trade war|관세|무역전쟁", issue: true, gdelt: "tariffs" }
-  - { k: korea,    ko: 북한·한반도,      en: Korean peninsula,   re: "(?i)north korea|pyongyang|북한|미사일 발사|김정은", issue: true, gdelt: "north korea missile" }
-  - { k: venez,    ko: 베네수엘라,       en: Venezuela,          re: "(?i)venezuela|maduro|caracas|베네수엘라|마두로", issue: true, gdelt: "venezuela" }
-  - { k: shutdown, ko: 미국 정부 셧다운, en: US shutdown,        re: "(?i)government shutdown|debt ceiling|셧다운|부채 ?한도", issue: true, gdelt: "government shutdown" }
-  - { k: bankcris, ko: 은행·신용 불안,   en: Bank & credit stress, re: "(?i)bank (?:failure|collapse|run)|credit (?:crunch|crisis)|private credit|뱅크런|신용 ?위기|사모 ?신용", issue: true, gdelt: "banking crisis" }
+  - { k: iran,     ko: 이란·호르무즈,    en: Iran & Hormuz,      re: "(?i)\\biran|hormuz|tehran|이란|호르무즈", issue: true, region: mideast }
+  - { k: ukraine,  ko: 우크라이나 전쟁,  en: Ukraine war,        re: "(?i)ukrain|kyiv|\\brussia|우크라|러시아", issue: true, region: ukraine }
+  - { k: mideast,  ko: 이스라엘·중동,    en: Israel & Middle East, re: "(?i)israel|\\bgaza|hezbollah|houthi|lebanon|이스라엘|가자|헤즈볼라|후티", issue: true, region: mideast }
+  - { k: taiwan,   ko: 대만·중국,        en: Taiwan & China,     re: "(?i)taiwan (?:strait|drill|tension|invasion|blockade)|대만 (?:해협|포위|침공|훈련)", issue: true, region: taiwan }
+  - { k: tariff,   ko: 관세,             en: Tariffs,            re: "(?i)tariff|trade war|관세|무역전쟁", issue: true }
+  - { k: korea,    ko: 북한·한반도,      en: Korean peninsula,   re: "(?i)north korea|pyongyang|북한|미사일 발사|김정은", issue: true, region: korea }
+  - { k: venez,    ko: 베네수엘라,       en: Venezuela,          re: "(?i)venezuela|maduro|caracas|베네수엘라|마두로", issue: true }
+  - { k: shutdown, ko: 미국 정부 셧다운, en: US shutdown,        re: "(?i)government shutdown|debt ceiling|셧다운|부채 ?한도", issue: true }
+  - { k: bankcris, ko: 은행·신용 불안,   en: Bank & credit stress, re: "(?i)bank (?:failure|collapse|run)|credit (?:crunch|crisis)|private credit|뱅크런|신용 ?위기|사모 ?신용", issue: true }
   - { k: NVDA,  tk: NVDA,  ko: 엔비디아,         en: Nvidia,       re: "(?i)nvidia|엔비디아" }
   - { k: AAPL,  tk: AAPL,  ko: 애플,             en: Apple,        re: "\\bApple\\b|애플" }
   - { k: MSFT,  tk: MSFT,  ko: 마이크로소프트,   en: Microsoft,    re: "(?i)microsoft|마이크로소프트" }

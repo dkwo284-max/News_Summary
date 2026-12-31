@@ -3,7 +3,7 @@
 - 결과는 이 저장소의 `live` 브랜치에 파일 하나(market-live.json)로만 올리고 매번 덮어쓴다 → 본 저장소 기록이 늘지 않고 사이트 배포도 없다.
 - 같은 사건은 한 줄로 묶는다('기사 3건'). 통화 배지·주제·종목은 market_live.yaml 의 낱말 규칙으로 붙인다 (AI 아님).
 - 트렌드 순위 = 최근 24시간에 그 주제가 나온 기사 수. 변동은 '그 앞 24시간' 순위와 비교한다.
-- 큰 사건 = issue 표시가 된 주제 중 최근 24시간 기사가 issue_min 건 이상인 것. 시작일은 GDELT 기사량이 평소의 두 배를 넘기 시작한 날 (못 구하면 비움).
+- 큰 사건 = issue 표시가 된 주제 중 최근 24시간 기사가 issue_min 건 이상인 것. 시작일은 군사 긴장도 기록(tension-days.json)에서 그 지역 사건이 평소의 두 배를 넘기 시작한 날 (군사 사건이 아니거나 평소 수준이면 비움).
 - 환율은 야후 파이낸스. 하루 움직임이 평소의 z 배를 넘으면 alert 를 적는다 (카톡 알림 예약 작업이 이 값을 읽음).
 - AI(가벼운 Gemini)는 영어 제목을 우리말 한 줄로 옮기고 영어 화면용 제목을 만드는 데만 쓴다. 실패하면 원문 제목을 보여 주고 다음 실행에서 채운다.
 - 기사 본문·사진은 받지도 저장하지도 않는다.
@@ -19,7 +19,6 @@ import math
 import re
 import statistics as st
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote_plus
@@ -35,7 +34,6 @@ ROOT = Path(__file__).resolve().parent.parent
 FILE = "market-live.json"
 HAN = re.compile(r"[가-힣]")
 YAHOO = "https://query1.finance.yahoo.com/v8/finance/chart/{s}?range=1y&interval=1d"
-GDELT = "https://api.gdeltproject.org/api/v2/doc/doc?query={q}%20sourcelang:english&mode=timelinevol&format=json&timespan=6months"
 STOP = set("a an and are as at be by for from has have in is it its of on or that the to with will was were after over amid says say said new more than up down us u s stock stocks market markets shares "
            "today live update updates why how what this week year 있다 있는 위해 대한 지난 오늘 올해 관련 최대 이상".split())
 
@@ -86,7 +84,7 @@ def source_url(s: dict) -> str:
 
 def collect(cfg: dict, client: httpx.Client, now: datetime, last: dict, gate=None) -> tuple[list[dict], dict]:
     gate = gate or GoogleGate(wait_budget=30)
-    drop, rows, ok = re.compile(cfg["drop"]), [], {}
+    drop, drop_src, rows, ok = re.compile(cfg["drop"]), re.compile(cfg["drop_sources"]), [], {}
     for s in cfg["sources"]:
         if s.get("every_min") and s["key"] in last and now - ts(last[s["key"]]) < timedelta(minutes=s["every_min"]):
             continue
@@ -104,7 +102,7 @@ def collect(cfg: dict, client: httpx.Client, now: datetime, last: dict, gate=Non
             continue
         n = 0
         for a in arts:
-            if drop.search(a.title) or not a.url.startswith("https://"):
+            if drop.search(a.title) or drop_src.search(a.source or "") or not a.url.startswith("https://"):
                 continue
             rows.append({"id": a.id, "at": iso(min(a.published, now)), "src": a.source or s["name"], **({"src_en": s["name_en"]} if s.get("name_en") and not is_google(url) else {}),
                          "url": a.url, "t": a.title[:220], **({"_all": True} if s.get("all") else {})})
@@ -179,31 +177,27 @@ def onset(vals: list[tuple[str, float]]) -> str | None:
     return sm[i][0]
 
 
-def issues(items: list[dict], cfg: dict, now: datetime, old: list[dict], client: httpx.Client, state: dict, sleep=time.sleep) -> list[dict]:
-    out, prev, asked = [], {i["k"]: i for i in old}, state.setdefault("onset", {})
+def onsets(days_file: Path) -> dict[str, str]:
+    """지역 → 군사 사건이 평소보다 크게 늘기 시작한 날 (세계 군사 긴장도 화면과 같은 기록)."""
+    try:
+        import tension
+        days = json.loads(days_file.read_text(encoding="utf-8"))
+        days = days.get("days", days)
+        keys = sorted(days)
+        got = {h["id"]: onset(list(zip(keys, tension.region_values(days, keys, h["id"], [0, 1, 2, 3])))) for h in tension.HOTSPOTS}
+        return {k: v for k, v in got.items() if v}
+    except Exception as e:  # noqa: BLE001
+        log.info("market live: event starts not read (%s)", str(e)[:120])
+        return {}
+
+
+def issues(items: list[dict], cfg: dict, now: datetime, starts: dict[str, str]) -> list[dict]:
+    out = []
     for t in (x for x in cfg["topics"] if x.get("issue")):
         n = sum(1 + len(i.get("more", [])) for i in items if t["k"] in i["tp"] and ts(i["at"]) > now - timedelta(hours=24))
         if n >= cfg["issue_min"]:
-            out.append({"k": t["k"], "ko": t["ko"], "en": t["en"], "n": n})
-    out = sorted(out, key=lambda x: -x["n"])[:4]
-    day = now.date().isoformat()
-    for x in out:
-        s = asked.get(x["k"]) or {}
-        if s.get("day") != day and s.get("try") != now.strftime("%Y-%m-%dT%H"):
-            sleep(6)               # GDELT 는 5초에 한 번만 허용
-            s["try"] = now.strftime("%Y-%m-%dT%H")
-            try:
-                r = client.get(GDELT.format(q=quote_plus(next(t["gdelt"] for t in cfg["topics"] if t["k"] == x["k"]))), timeout=40)
-                r.raise_for_status()
-                d = r.json()["timeline"][0]["data"]
-                s = {"day": day, "since": onset([(f"{p['date'][:4]}-{p['date'][4:6]}-{p['date'][6:8]}", float(p["value"])) for p in d])}
-            except Exception as e:  # noqa: BLE001
-                log.info("market live: event start not read for %s (%s)", x["k"], str(e)[:120])
-            asked[x["k"]] = s
-        since = s.get("since") or (prev.get(x["k"]) or {}).get("since")
-        if since:
-            x["since"] = since
-    return out
+            out.append({"k": t["k"], "ko": t["ko"], "en": t["en"], "n": n, **({"since": starts[t["region"]]} if t.get("region") in starts else {})})
+    return sorted(out, key=lambda x: -x["n"])[:4]
 
 
 def fx(cfg: dict, client: httpx.Client, now: datetime, items: list[dict], old: dict) -> dict:
@@ -258,7 +252,7 @@ def translate(items: list[dict], cfg: dict, llm, now: datetime, tries: dict) -> 
     for i in todo:
         tries[i["id"]] = tries.get(i["id"], 0) + 1
     # 번호는 짧은 숫자로 바꿔 보낸다 (긴 id 를 모델이 틀리게 옮기는 일을 막음)
-    r = llm.json_call(task="summary", system=SYSTEM, user="\n".join(f"{n} | {i['src']} | {i['t']}" for n, i in enumerate(todo, 1)), schema=SCHEMA, max_tokens=5000)
+    r = llm.json_call(task="summary", system=SYSTEM, user="\n".join(f"{n} | {i['src']} | {i['t']}" for n, i in enumerate(todo, 1)), schema=SCHEMA, max_tokens=8000)
     n = 0
     for x in (r or {}).get("items") or []:
         k = str(x.get("id") or "").strip()
@@ -277,7 +271,7 @@ def translate(items: list[dict], cfg: dict, llm, now: datetime, tries: dict) -> 
     return n
 
 
-def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, gate=None, sleep=time.sleep) -> dict:
+def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, gate=None, starts: dict | None = None) -> dict:
     state = prev.get("state") or {}
     started = prev.get("started") or iso(now)
     rows, ok = collect(cfg, client, now, state.setdefault("last", {}), gate)
@@ -292,7 +286,7 @@ def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, 
     show = [i for i in items if not i.get("hide")]
     state["ok"] = {**(state.get("ok") or {}), **ok}
     return {"v": 1, "generated_at": iso(now), "started": started, "every_min": 30, "trends": rank(show, cfg, now, started),
-            "issues": issues(show, cfg, now, prev.get("issues") or [], client, state, sleep), "fx": fx(cfg, client, now, show, prev.get("fx") or {}),
+            "issues": issues(show, cfg, now, starts or {}), "fx": fx(cfg, client, now, show, prev.get("fx") or {}),
             "sources": {"ok": sum(state["ok"].values()), "all": len(cfg["sources"])}, "items": items, "state": state}
 
 
@@ -319,7 +313,7 @@ def main(argv=None) -> int:
         except Exception as e:  # noqa: BLE001
             log.warning("market live: AI not available (%s)", str(e)[:120])
     with httpx.Client(timeout=20, follow_redirects=True, headers={"User-Agent": cfg["user_agent"]}) as client:
-        out = build(cfg, prev, datetime.now(timezone.utc), client, llm)
+        out = build(cfg, prev, datetime.now(timezone.utc), client, llm, starts=onsets(ROOT / "web/public/data/tension-days.json"))
     d = Path(a.out)
     d.mkdir(parents=True, exist_ok=True)
     (d / FILE).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
