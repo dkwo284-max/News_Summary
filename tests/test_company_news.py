@@ -21,6 +21,7 @@ def test_company_names_are_matched_carefully():
     assert who("Mercury hits new high in space probe") == [] and who("Mercury cuts 90 roles", "RNZ") == ["Mercury"]
     assert who("ANZ to cut jobs in Sydney") == [] and who("ANZ New Zealand to cut jobs") == ["ANZ"]
     assert who("Partly cloudy with series of showers", "RNZ") == [] and who("Auto parts startup Partly raises $37m") == ["Partly"]
+    assert who("Rocket Lab wins new contract", "scanx.trade") == [] and who("Rocket Lab wins new contract", "SpaceNews") == ["Rocket Lab"] and who("Rocket Lab to hire 300", "NZ Herald") == ["Rocket Lab"]
 
 
 def test_kinds():

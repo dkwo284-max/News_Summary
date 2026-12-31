@@ -10,8 +10,8 @@ topics_q: "(jobs OR hiring OR layoffs OR redundancies OR restructure OR investme
 companies:
   - { name: Fisher & Paykel Healthcare, re: "fisher (?:&|and) paykel healthcare|f&p healthcare" }
   - { name: Fisher & Paykel Appliances, re: "fisher (?:&|and) paykel appliances|fisher (?:&|and) paykel(?! healthcare)" }
-  - { name: Xero, re: "\\bxero\\b" }
-  - { name: Rocket Lab, re: "rocket lab" }
+  - { name: Xero, re: "\\bxero\\b", trade: true }
+  - { name: Rocket Lab, re: "rocket lab", trade: true }
   - { name: Halter, q: "\"Halter\" cow collar", re: "\\bhalter\\b" , nz: true }
   - { name: EROAD, re: "\\beroad\\b" }
   - { name: Datacom, re: "\\bdatacom\\b" }
@@ -69,7 +69,10 @@ nz_sources: "(?i)\\bnz\\b|new zealand|rnz|stuff|1news|newsroom|newstalk|business
 
 # 주가 시황·상품 광고·스포츠 후원은 버린다
 drop: "(?i)\\bstock\\b|shares? (?:jump|surge|soar|fall|drop|slip|gain|rise|price|trad|down|up|cross|gap)|price target|\\banalysts?\\b|\\brating\\b|buy or sell|nasdaq:|\\brklb\\b|discount code|promo code|black friday|recipe|\\bnetball|all blacks|\\brugby\\b|\\bcricket\\b|weather|horoscope|insider sell|dividend yield|\\b13f\\b"
-drop_sources: "(?i)marketbeat|simply wall|zacks|motley|kalkine|tipranks|stocktwits|insider monkey|quiver|barchart|gurufocus|benzinga|seeking alpha|yahoo finance|tickernerd|investing\\.com|24/7 wall"
+drop_sources: "(?i)marketbeat|simply wall|zacks|motley|kalkine|tipranks|stocktwits|insider monkey|quiver|barchart|gurufocus|benzinga|seeking alpha|yahoo finance|tickernerd|investing\\.com|24/7 wall|scanx|pluang|stocktitan|biggo|ad hoc news|tradingview|\\.co\\.id|marketscreener|thestreet|coincentral|moomoo|webull|traders union|ts2\\.tech"
+
+# trade: true 회사(주식 글이 쏟아지는 곳)는 뉴질랜드 언론이나 아래 매체 기사만 넣는다
+good_sources: "(?i)reuters|bloomberg|associated press|cnbc|techcrunch|geekwire|spacenews|space\\.com|spaceflight|flightglobal|payload|aviation week|defense|nasa|business wire|globenewswire|pr newswire|financial times|wall street journal"
 
 # 배지: 위에서부터 먼저 맞는 것 (AI 가 답하면 그 값을 쓴다)
 kinds:
