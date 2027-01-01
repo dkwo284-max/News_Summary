@@ -1,6 +1,7 @@
 name: Market live
 
 # 투자·환율 속보 (scripts/market_live.py) — 마켓 레이더와 FX 레이더가 읽는 파일 하나를 `live` 브랜치에 덮어쓴다 (본 저장소 커밋·사이트 배포 없음).
+# - 같은 작업에서 로봇 속보(robot_live.yaml → robot-live.json, 로봇 레이더가 읽음)도 모은다. 로봇 쪽이 실패하면 지난 파일을 그대로 둔다.
 # - 낮 시간: 30분마다 정확히 도는 'Immigration live' 가 끝날 때마다 따라 돈다 (cron-job.org 를 더 만들지 않아도 됨).
 # - 밤 시간(뉴질랜드 23:00~07:00 = 미국 장중): GitHub 자체 예약이라 1~3시간씩 늦거나 빠질 수 있다.
 on:
@@ -12,7 +13,7 @@ on:
     - cron: "7,37 10-17 * * *"
   push:
     branches: [main]
-    paths: [market_live.yaml, scripts/market_live.py, .github/workflows/market-live.yml]
+    paths: [market_live.yaml, robot_live.yaml, scripts/market_live.py, .github/workflows/market-live.yml]
 
 permissions:
   contents: write
@@ -24,7 +25,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
@@ -36,19 +37,27 @@ jobs:
           mkdir -p prev out
           for i in 1 2 3; do git fetch -q --depth 1 origin live && break; sleep 5; done   # 못 읽으면 쌓아 둔 환율 기록이 사라지므로 다시 시도
           git show FETCH_HEAD:market-live.json > prev/market-live.json || echo "first run"
+          git show FETCH_HEAD:robot-live.json > prev/robot-live.json || echo "first robot run"
       - name: Collect
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}
           GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}
         run: python scripts/market_live.py --out out --prev prev/market-live.json
-      # 파일 하나짜리 커밋을 새로 만들어 덮어쓴다 (이 브랜치에는 이 작업만 쓴다)
+      - name: Collect robot headlines
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}
+          GEMINI_KEY_SLOT: ${{ secrets.GEMINI_API_KEY_2 != '' && '2' || '1' }}
+        run: |
+          python scripts/market_live.py --config robot_live.yaml --out out --prev prev/robot-live.json || echo "::warning::robot headlines failed, keeping the last file"
+          [ -s out/robot-live.json ] || { [ -s prev/robot-live.json ] && cp prev/robot-live.json out/ || true; }
+      # 이 두 파일만 든 커밋을 새로 만들어 덮어쓴다 (이 브랜치에는 이 작업만 쓴다)
       - name: Replace the live file
         run: |
           cd out
           git init -q -b live
           git config user.name "daily-brief-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add market-live.json
+          git add *.json
           git commit -q -m "live: $(date -u +%FT%H:%MZ)"
           for i in 1 2 3; do git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" live && exit 0; sleep 5; done
           exit 1

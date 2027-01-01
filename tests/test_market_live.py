@@ -121,3 +121,40 @@ def test_seen_range_remembers_the_low_after_it_bounces():
     later = M.seen_range({"fx": {}}, coin(712), NOW + timedelta(days=366), a)["NZDKRW"]
     assert list(later.values()) == [[708.10, 709.5], [712.0, 712.0]]
     assert list(M.seen_range({"fx": {}}, coin(712), NOW + timedelta(days=367), a)["NZDKRW"].values()) == [[712.0, 712.0]]
+
+
+# ---------- 로봇 속보 (robot_live.yaml) ----------
+ROBOT = yaml.safe_load((M.ROOT / "robot_live.yaml").read_text(encoding="utf-8"))
+
+
+def test_robot_rules_need_a_robot_word_for_big_companies():
+    cur, topics = M.rules(ROBOT)
+    f = lambda t: set(M.tag({"t": t}, cur, topics)["tp"])   # noqa: E731
+    assert "tesla" not in f("Tesla cuts Model Y prices in Europe") and "tesla" in f("Tesla Optimus robot starts factory work")
+    assert "lg" in f("LG전자, CES서 홈로봇 공개") and "t_ces" in f("LG전자, CES서 홈로봇 공개")
+    assert "lg" not in f("LG Display gives humanoid robots a face") and "samsung" not in f("삼성SDS 로봇 플랫폼 공개")
+    assert "tesla" not in f("Ex-Tesla robotics startup in seed talks")
+    assert {"unitree", "t_ipo"} <= f("宇树科技人形机器人 上市") and "bd" in f("현대차 휴머노이드 아틀라스 공장 투입")
+    assert f("Local bakery wins pie award") == set()
+
+
+def test_robot_build_waits_for_translation_and_has_no_fx():
+    now = datetime(2027, 1, 1, 6, tzinfo=timezone.utc)
+    rss = lambda *ts_: ("<rss version='2.0'><channel>" + "".join(f"<item><title>{t}</title><link>https://x.test/{t[:3].encode().hex()}</link><pubDate>Fri, 01 Jan 2027 0{n}:00:00 GMT</pubDate></item>" for n, t in enumerate(ts_, 1)) + "</channel></rss>").encode()  # noqa: E731
+    cfg = {**ROBOT, "sources": [{"key": "a", "name": "A", "url": "https://x.test/a"}, {"key": "z", "name": "Z", "url": "https://x.test/z", "hold": True}]}
+    cl = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, content=rss("人形机器人 宇树 量产") if r.url.path == "/z" else rss("Unitree robot ships 500 units", "Figure AI robot opens new plant"))))
+
+    class L:
+        n = 0
+
+        def json_call(self, **k):
+            self.n += 1
+            assert "로봇" in k["system"]
+            return {"items": [{"id": str(i), "ok": True, "ko": "로봇 소식", "en": "Robot news"} for i in range(1, 9)]}
+    llm = L()
+    a = M.build(cfg, {}, now, cl, llm)
+    assert "fx" not in a and a["every_min"] == 30 and llm.n == 0          # 새 제목이 적으면 AI 를 아직 안 부른다
+    held = [i for i in a["items"] if i.get("hold")]
+    assert len(held) == 1 and all(t["k"] != "t_hum" for t in a["trends"])
+    b = M.build(cfg, a, now + timedelta(hours=2), cl, llm)
+    assert llm.n == 1 and not any(i.get("hold") for i in b["items"])

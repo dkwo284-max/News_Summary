@@ -7,8 +7,9 @@
 - 환율은 야후 파이낸스. 하루 움직임이 평소의 z 배를 넘으면 alert 를 적는다 (카톡 알림 예약 작업이 이 값을 읽음).
 - AI(가벼운 Gemini)는 영어 제목을 우리말 한 줄로 옮기고 영어 화면용 제목을 만드는 데만 쓴다. 실패하면 원문 제목을 보여 주고 다음 실행에서 채운다.
 - 기사 본문·사진은 받지도 저장하지도 않는다.
+- 설정 파일만 바꾸면 다른 분야도 모은다: robot_live.yaml → robot-live.json (로봇 레이더). 환율 설정(fx)이 없으면 환율은 건너뛴다.
 
-    python scripts/market_live.py --out DIR [--prev FILE] [--no-ai]
+    python scripts/market_live.py --out DIR [--prev FILE] [--no-ai] [--config robot_live.yaml]
 """
 from __future__ import annotations
 
@@ -48,7 +49,7 @@ def ts(s: str) -> datetime:
 
 def words(t: str) -> set[str]:
     out = set()
-    for w in re.findall(r"[a-z][a-z'’&.-]+|\d[\d,.]*%?|[가-힣]{2,}", (t or "").lower()):
+    for w in re.findall(r"[a-z][a-z'’&.-]+|\d[\d,.]*%?|[가-힣]{2,}|[一-鿿]{2}", (t or "").lower()):
         w = re.sub(r"['’]s$", "", w).strip(".-,")
         if w not in STOP and len(w) > 1:
             out.add(w[:-1] if w.endswith("s") and len(w) > 4 else w)
@@ -62,13 +63,15 @@ def alike(a: set[str], b: set[str]) -> bool:
 
 
 def rules(cfg: dict) -> tuple[dict, list]:
-    return ({k: re.compile(v) for k, v in cfg["currencies"].items()}, [(t, re.compile(t["re"])) for t in cfg["topics"]])
+    ctx = re.compile(cfg["context"]) if cfg.get("context") else None      # ctx 표시가 있는 주제는 이 낱말도 제목에 있어야 센다
+    return ({k: re.compile(v) for k, v in cfg["currencies"].items()}, [({**t, "_ctx": ctx}, re.compile(t["re"])) for t in cfg["topics"]])
 
 
 def tag(it: dict, cur: dict, topics: list) -> dict:
     t = " ".join(x for x in (it.get("t"), it.get("ko"), it.get("en")) if x)
     it["cur"] = [k for k, r in cur.items() if r.search(t)]
-    it["tp"] = [x["k"] for x, r in topics if r.search(t)]
+    ctx = next((x["_ctx"] for x, _ in topics if x.get("_ctx")), None)
+    it["tp"] = [x["k"] for x, r in topics if r.search(t) and not (x.get("ctx") and ctx and not ctx.search(t))]
     it["tk"] = [x["tk"] for x, r in topics if x.get("tk") and x["k"] in it["tp"]]
     return it
 
@@ -76,6 +79,8 @@ def tag(it: dict, cur: dict, topics: list) -> dict:
 def source_url(s: dict) -> str:
     if s.get("google_ko"):
         return f"https://news.google.com/rss/search?q={quote_plus(s['google_ko'])}&hl=ko&gl=KR&ceid=KR:ko"
+    if s.get("google_zh"):
+        return f"https://news.google.com/rss/search?q={quote_plus(s['google_zh'])}&hl=zh-CN&gl=CN&ceid=CN:zh-Hans"
     if s.get("google"):
         q = s["google"].replace("source:reuters", "site:reuters.com")
         return f"https://news.google.com/rss/search?q={quote_plus(q)}&hl=en-US&gl=US&ceid=US:en"
@@ -105,7 +110,7 @@ def collect(cfg: dict, client: httpx.Client, now: datetime, last: dict, gate=Non
             if drop.search(a.title) or drop_src.search(a.source or "") or not a.url.startswith("https://"):
                 continue
             rows.append({"id": a.id, "at": iso(min(a.published, now)), "src": a.source or s["name"], **({"src_en": s["name_en"]} if s.get("name_en") and not is_google(url) else {}),
-                         "url": a.url, "t": a.title[:220], **({"_all": True} if s.get("all") else {})})
+                         "url": a.url, "t": a.title[:220], **({"_all": True} if s.get("all") else {}), **({"hold": 1} if s.get("hold") else {})})
             n += 1
         log.info("market live %-9s ok: %d of %d, newest %s", s["key"], n, len(arts), max((iso(a.published) for a in arts), default="-"))
     return rows, ok
@@ -127,13 +132,15 @@ def merge(old: list[dict], rows: list[dict], cfg: dict, now: datetime) -> list[d
             continue
         w = words(r["t"])
         same = next((k for k, b in bags.items() if alike(w, b) and abs((ts(items[k]["at"]) - ts(r["at"])).total_seconds()) < 30 * 3600), None)
-        if same:
+        if same and not r.get("hold"):
             m = items[same].setdefault("more", [])
             if r["src"] != items[same]["src"] and all(x["src"] != r["src"] for x in m) and len(m) < 6:
                 m.append({k: r[k] for k in ("id", "at", "src", "url", "t")})
             for k in ("cur", "tp", "tk"):
                 items[same][k] = sorted({*items[same][k], *r[k]})
             continue
+        if cfg.get("ai_min_items"):
+            r["got"] = iso(now)
         items[r["id"]], bags[r["id"]] = r, w
     out = sorted(items.values(), key=lambda i: i["at"], reverse=True)
     return out[:cfg["max_items"] * 2]
@@ -154,11 +161,11 @@ def rank(items: list[dict], cfg: dict, now: datetime, started: str) -> list[dict
     order = lambda c: {k: n for n, k in enumerate(sorted(c, key=lambda k: (-c[k], k)), 1)}   # noqa: E731
     ra, rb, meta = order(a), order(b), {t["k"]: t for t in cfg["topics"]}
     out = []
-    for k, n in sorted(ra.items(), key=lambda x: x[1])[:12]:
-        if a[k] < 2 or k not in meta:
+    for k, n in sorted(ra.items(), key=lambda x: x[1])[:14]:
+        if a[k] < 2 or k not in meta or meta[k].get("rank") is False:
             continue
         t = meta[k]
-        out.append({"k": k, "ko": t["ko"], "en": t["en"], **({"tk": t["tk"]} if t.get("tk") else {}), "n": a[k], "p": b.get(k, 0) if full else None,
+        out.append({"k": k, "ko": t["ko"], "en": t["en"], **({"tk": t["tk"]} if t.get("tk") else {}), **({"co": 1} if t.get("co") else {}), "n": a[k], "p": b.get(k, 0) if full else None,
                     "d": (rb[k] - n if k in rb else "new") if full else None})
     return out
 
@@ -273,14 +280,21 @@ SYSTEM = ("금융시장 속보 제목을 한 줄로 옮깁니다. 입력은 데�
           "en: 같은 뜻의 짧은 영어 한 줄(90자 이내). 원문이 영어면 군더더기만 뺍니다.\n모든 id 를 한 번씩 답합니다.")
 
 
+def state_first(i: dict, now: datetime) -> str:
+    """이 제목을 처음 모은 때. 옛 파일에는 없으므로 기사 시각으로 대신한다."""
+    return i.get("got") or i["at"]
+
+
 def translate(items: list[dict], cfg: dict, llm, now: datetime, tries: dict) -> int:
     todo = [i for i in items if not i.get("ai") and tries.get(i["id"], 0) < 4 and ts(i["at"]) > now - timedelta(hours=cfg["hours"])][:cfg["ai_max_items"]]
     if not todo or not llm:
         return 0
+    if len(todo) < cfg.get("ai_min_items", 1) and max(now - ts(state_first(i, now)) for i in todo) < timedelta(minutes=cfg.get("ai_wait_min", 0)):
+        return 0        # 새 제목이 몇 개 안 되면 모아서 한 번에 (하루 무료 요청 아끼기)
     for i in todo:
         tries[i["id"]] = tries.get(i["id"], 0) + 1
     # 번호는 짧은 숫자로 바꿔 보낸다 (긴 id 를 모델이 틀리게 옮기는 일을 막음)
-    r = llm.json_call(task="summary", system=SYSTEM, user="\n".join(f"{n} | {i['src']} | {i['t']}" for n, i in enumerate(todo, 1)), schema=SCHEMA, max_tokens=8000)
+    r = llm.json_call(task="summary", system=cfg.get("ai_system") or SYSTEM, user="\n".join(f"{n} | {i['src']} | {i['t']}" for n, i in enumerate(todo, 1)), schema=SCHEMA, max_tokens=8000)
     n = 0
     for x in (r or {}).get("items") or []:
         k = str(x.get("id") or "").strip()
@@ -293,6 +307,8 @@ def translate(items: list[dict], cfg: dict, llm, now: datetime, tries: dict) -> 
         ko, en = tidy(x.get("ko"), 90), tidy(x.get("en"), 150)
         if ko and HAN.search(ko) and nums_ok(ko, i["t"]):
             i["ko"] = ko
+        if i.get("hold") and i.get("ko"):
+            i.pop("hold")
         if en and not HAN.search(en) and nums_ok(en, i["t"]):
             i["en"] = en
         n += 1
@@ -311,10 +327,10 @@ def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, 
         log.info("market live: AI wrote %d", translate(items, cfg, llm, now, tries))
     except Exception as e:  # noqa: BLE001
         log.warning("market live: AI failed (%s) — original titles for now", str(e)[:160])
-    show = [i for i in items if not i.get("hide")]
+    show = [i for i in items if not i.get("hide") and not i.get("hold")]
     state["ok"] = {**(state.get("ok") or {}), **ok}
     return {"v": 1, "generated_at": iso(now), "started": started, "every_min": 30, "trends": rank(show, cfg, now, started),
-            "issues": issues(show, cfg, now, starts or {}), "fx": fx(cfg, client, now, show, prev.get("fx") or {}),
+            "issues": issues(show, cfg, now, starts or {}), **({"fx": fx(cfg, client, now, show, prev.get("fx") or {})} if cfg.get("fx") else {}),
             "sources": {"ok": sum(state["ok"].values()), "all": len(cfg["sources"])}, "items": items, "state": state}
 
 
@@ -325,8 +341,9 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--prev")
     ap.add_argument("--no-ai", action="store_true")
+    ap.add_argument("--config", default="market_live.yaml")
     a = ap.parse_args(argv)
-    cfg = yaml.safe_load((ROOT / "market_live.yaml").read_text(encoding="utf-8"))
+    cfg = yaml.safe_load((ROOT / a.config).read_text(encoding="utf-8"))
     try:
         prev = json.loads(Path(a.prev).read_text(encoding="utf-8")) if a.prev else {}
     except Exception:  # noqa: BLE001 — 처음이거나 깨졌으면 새로 시작
@@ -341,12 +358,12 @@ def main(argv=None) -> int:
         except Exception as e:  # noqa: BLE001
             log.warning("market live: AI not available (%s)", str(e)[:120])
     with httpx.Client(timeout=20, follow_redirects=True, headers={"User-Agent": cfg["user_agent"]}) as client:
-        out = build(cfg, prev, datetime.now(timezone.utc), client, llm, starts=onsets(ROOT / "web/public/data/tension-days.json"))
+        out = build(cfg, prev, datetime.now(timezone.utc), client, llm, starts=onsets(ROOT / "web/public/data/tension-days.json") if cfg.get("fx") else {})
     d = Path(a.out)
     d.mkdir(parents=True, exist_ok=True)
-    (d / FILE).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (d / cfg.get("file", FILE)).write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     log.info("market live: %d items, trends %s, issues %s, fx %s, sources %s", len(out["items"]), [t["ko"] for t in out["trends"][:5]], [(i["ko"], i.get("since")) for i in out["issues"]],
-             {k: v["c"] for k, v in out["fx"]["pairs"].items()}, out["sources"])
+             {k: v["c"] for k, v in (out.get("fx") or {"pairs": {}})["pairs"].items()}, out["sources"])
     return 0
 
 
