@@ -8,6 +8,8 @@
 - AI 는 새 글이 있을 때만 1번: 한국어 제목·한 줄·같은 변경끼리 묶기. 원문에 없는 숫자가 든 줄은 버린다. AI 가 안 되면 원문 제목만 먼저 올리고 다음 실행에서 채운다.
 - 소문은 Secrets 에 네이버 검색 키(NAVER_HUB_ID·NAVER_HUB_KEY)나 구글 알리미 주소(IMM_ALERT_FEEDS)가 있을 때만 모은다.
   남의 글 제목·본문은 저장하지 않고, 우리가 쓴 한 줄·링크·글 수만 남긴다. 서로 다른 글 2곳부터 올리고 14일 안에 공식 확인이 없으면 내린다. 홈 화면·알림에는 쓰지 않는다.
+- 쌓아 두기: 최근 목록(imm-live.json)에서는 show_days 가 지나면 내려가지만, 한 번 들어온 글은 해마다 한 파일(imm-archive-2026.json …)에 지우지 않고 모은다.
+  아침 브리핑의 이민 기사(날짜별 파일은 30일 뒤 지워짐)도 여기 함께 넣는다. 소문은 넣지 않는다(14일 규칙).
 - 결과: web/public/data/imm-live.json (화면용) · imm-live-state.json (이미 본 링크·개정문 번호)
 
     python scripts/imm_live.py            # 확인하고 저장
@@ -509,6 +511,80 @@ def rumour_group(items: dict[str, dict], runs: dict, posts: list[dict], llm, now
     runs["posts"] = {k: v for k, v in done.items() if v >= cut}
 
 
+# ---------------- 쌓아 두는 모음 (지우지 않음) ----------------
+ARCH = "imm-archive-{}.json"
+NEWS_DAYS = 6       # 아침 브리핑은 최근 며칠 치만 다시 본다 (이미 넣은 글은 그대로)
+
+
+def arch_load(data_dir: Path) -> dict[str, dict]:
+    return {i["id"]: i for f in sorted(data_dir.glob(ARCH.format("20??"))) for i in json.loads(f.read_text(encoding="utf-8"))["items"]}
+
+
+def arch_key(title: str) -> str:
+    return title_key(re.sub(r"\s[-|–]\s[^-|–]{2,40}$", "", title or ""))
+
+
+def arch_add(arch: dict[str, dict], items: list[dict], briefs: list[tuple[str, dict]]) -> None:
+    """최근 목록의 글과 아침 브리핑 기사를 모음에 보탠다. 같은 글(주소·제목)은 한 번만, 30분 작업이 직접 읽은 글이 브리핑 기사(b)보다 먼저."""
+    for i in items:
+        if i["kind"] == "rumour":
+            continue
+        if i.get("hide"):
+            arch.pop(i["id"], None)
+            continue
+        row = {"id": i["id"], "k": i["kind"], "n": i["name"], "ne": i.get("name_en") or i["name"], "t": i.get("title_ko") or i.get("title_en"), "te": i.get("title_en") or i.get("title_ko"),
+               "l": i.get("line_ko"), "le": i.get("line_en"), "u": i["url"], "d": i.get("date") or nz_day(i["seen"]), "s": nz_day(i["seen"]), "no": i.get("no"), "from": i.get("from")}
+        arch[i["id"]] = {k: v for k, v in row.items() if v}
+    firm = [a for a in arch.values() if not a.get("b")]
+    urls, keys = {a["u"] for a in firm}, {arch_key(t) for a in firm for t in (a.get("t"), a.get("te")) if t}
+    for k in [k for k, a in arch.items() if a.get("b") and (a["u"] in urls or arch_key(a.get("o") or a.get("te") or "") in keys)]:
+        del arch[k]           # 나중에 공식 글로 들어온 기사
+    for a in arch.values():
+        if a.get("b"):
+            urls.add(a["u"])
+            keys.update({arch_key(a["t"]), arch_key(a.get("o") or a.get("te") or "")})
+    for day, brief in briefs:
+        for x in ((brief.get("sections") or {}).get("nz_immigration") or {}).get("items") or []:
+            src = (x.get("sources") or [{}])[0]
+            ks = {k for k in (arch_key(x.get("title_ko") or ""), arch_key(x.get("original_title") or "")) if k}
+            if not src.get("url") or x["id"] in arch or src["url"] in urls or ks & keys or CIRC_TITLE.search(x.get("original_title") or ""):
+                continue          # 개정문은 번호로 직접 읽는다 (구글 뉴스는 몇 달 전 개정문을 새 글처럼 돌려줌)
+            urls.add(src["url"])
+            keys |= ks
+            at = x.get("published_at")
+            name = re.sub(r"^https?://(?:www\.)?|/$", "", src.get("name") or "")
+            kind = "official" if name.lower() in ("immigration new zealand", "immigration.govt.nz") else "expert" if "(이민" in name else "news"
+            row = {"id": x["id"], "b": 1, "k": kind, "n": name, "ne": name, "t": x.get("title_ko") or x.get("original_title"), "te": x.get("title_en"), "o": x.get("original_title"),
+                   "l": (x.get("summary_ko") or [None])[0], "le": (x.get("summary_en") or [None])[0], "u": src["url"], "d": min(nz_day(at), day) if at else day, "s": day}
+            arch[x["id"]] = {k: v for k, v in row.items() if v}
+
+
+def arch_save(data_dir: Path, arch: dict[str, dict]) -> dict:
+    """해마다 한 파일로 저장하고 화면에 쓸 숫자를 돌려준다. 바뀐 해의 파일만 고친다."""
+    years: dict[str, list[dict]] = {}
+    for a in sorted(arch.values(), key=lambda a: (a["d"], a["s"], a["id"]), reverse=True):
+        years.setdefault(a["d"][:4], []).append(a)
+    for f in data_dir.glob(ARCH.format("20??")):     # 글이 다른 해로 옮겨 가 빈 해
+        years.setdefault(f.stem[-4:], [])
+    for y, rows in years.items():
+        f, body = data_dir / ARCH.format(y), '{"items":[\n' + ",\n".join(json.dumps(a, ensure_ascii=False, separators=(",", ":")) for a in rows) + "\n]}\n"
+        if not f.exists() or f.read_text(encoding="utf-8") != body:
+            data_dir.mkdir(parents=True, exist_ok=True)
+            f.write_text(body, encoding="utf-8")
+    return {"total": len(arch), "since": min((a["d"] for a in arch.values()), default=None), "years": {y: len(rows) for y, rows in sorted(years.items(), reverse=True) if rows}}
+
+
+def recent_briefs(data_dir: Path, now: datetime) -> list[tuple[str, dict]]:
+    first, out = (now.astimezone(NZ).date() - timedelta(days=NEWS_DAYS)).isoformat(), []
+    for f in sorted(data_dir.glob("20??-??-??.json")):
+        if f.stem >= first:
+            try:
+                out.append((f.stem, json.loads(f.read_text(encoding="utf-8"))))
+            except ValueError:
+                log.warning("imm live: %s not read", f.name)
+    return out
+
+
 # ---------------- 한 번 실행 ----------------
 def make_item(s: dict, row: dict, now: datetime, base: bool) -> dict:
     seen = iso(now)
@@ -606,7 +682,7 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
     lf, sf = data_dir / LIVE_FILE, data_dir / STATE_FILE
     live = json.loads(lf.read_text(encoding="utf-8")) if lf.exists() else {}
     state = json.loads(sf.read_text(encoding="utf-8")) if sf.exists() else {}
-    before = json.dumps([live.get("items"), live.get("sources")], ensure_ascii=False, sort_keys=True)
+    before = json.dumps([live.get("items"), live.get("sources"), live.get("archive")], ensure_ascii=False, sort_keys=True)
     s_before = json.dumps(state, sort_keys=True)
     items = {i["id"]: i for i in live.get("items") or []}
     ctx = Ctx(client, state, now, gate)
@@ -671,7 +747,10 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
     for i in show:
         if i.get("of") and i["of"] not in ids:
             i.pop("of")
-    after = json.dumps([show, sources], ensure_ascii=False, sort_keys=True)
+    arch = arch_load(data_dir)
+    arch_add(arch, show, recent_briefs(data_dir, now))
+    archive = arch_save(data_dir, arch)
+    after = json.dumps([show, sources, archive], ensure_ascii=False, sort_keys=True)
     if json.dumps(state, sort_keys=True) != s_before or not sf.exists():
         data_dir.mkdir(parents=True, exist_ok=True)
         sf.write_text(json.dumps(state, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -681,7 +760,7 @@ def update(cfg_all: dict, data_dir: Path, now: datetime, client: httpx.Client, l
         return False
     out = {"note": "공식 글은 원문 제목·링크와 우리가 쓴 한 줄만 담아요. 소문은 확인되지 않은 이야기예요. 이민 자문이 아니에요.",
            "started": live.get("started") or iso(now), "checked": iso(now), "changed": iso(now) if after != before else live.get("changed") or iso(now),
-           "every_min": 30, "sources": sources, "items": show}
+           "every_min": 30, "archive": archive, "sources": sources, "items": show}
     data_dir.mkdir(parents=True, exist_ok=True)
     lf.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     if llm is not None and llm.requests:
@@ -770,7 +849,7 @@ def main() -> int:
     if dry:
         import tempfile
         tmp = Path(tempfile.mkdtemp())
-        for f in (LIVE_FILE, STATE_FILE):
+        for f in (LIVE_FILE, STATE_FILE, *(p.name for p in data_dir.glob(ARCH.format("20??")))):
             if (data_dir / f).exists():
                 (tmp / f).write_text((data_dir / f).read_text(encoding="utf-8"), encoding="utf-8")
         data_dir = tmp

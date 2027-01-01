@@ -338,6 +338,20 @@ i.k0 { background: var(--sq-low); } i.k1 { background: #d97706; } i.k2 { backgro
 .iv-more { display: block; width: 100%; min-height: 44px; margin: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
 .iv-empty { padding: 18px 0; color: var(--muted); }
 .iv-empty p { margin: 0 0 4px; }
+.ik { padding-top: 2px; }
+.ik .iv-chips button small { font-weight: 400; opacity: .8; font-variant-numeric: tabular-nums; }
+.ik .iv-chips button:disabled { opacity: .45; }
+.ik input[type="search"] { box-sizing: border-box; width: 100%; min-height: 44px; margin-top: 10px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.ik-n { margin: 6px 0 0; min-height: 1.3em; font-size: max(12px, .8rem); color: var(--muted); }
+.ik-m { margin: 8px 0 0; font-size: 1rem; color: var(--text); }
+.ik-m small { font-weight: 400; color: var(--muted); }
+.ik-ul { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 900px) { .ik-ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; } }
+.ik-ul li { padding: 9px 0; border-bottom: 1px solid var(--line); }
+.ik-ul .iv-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 7px; margin: 0; font-size: max(12px, .78rem); color: var(--muted); }
+.ik-ul a { display: inline-block; padding: 4px 0 2px; color: var(--text); font-weight: 600; line-height: 1.4; text-decoration: none; word-break: keep-all; overflow-wrap: anywhere; }
+.ik-ul a:hover { text-decoration: underline; }
+.ik-l { margin: 0; font-size: .875rem; line-height: 1.5; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; word-break: keep-all; overflow-wrap: anywhere; }
 .iv-src { margin-top: 8px; font-size: max(12px, .8125rem); }
 .iv-src summary { min-height: 32px; display: flex; align-items: center; color: var(--muted); cursor: pointer; }
 .iv-src ul { list-style: none; margin: 0; padding: 0; line-height: 1.6; color: var(--muted); }

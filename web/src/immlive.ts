@@ -10,7 +10,9 @@ export interface LiveItem {
   seen: string; when: string; tm: boolean; base?: boolean; no?: string; more?: number; from?: string; dates?: string[]; of?: string; hide?: boolean; n?: number; refs?: { url: string; site: string }[];
 }
 export interface LiveSource { key: string; kind: Kind; name: string; url: string; ok: boolean; since: string }
-export interface ImmLive { started: string; checked: string; changed: string; every_min: number; sources: LiveSource[]; items: LiveItem[] }
+/** 지우지 않는 모음 한 줄 (imm-archive-해.json). k 는 종류 + 아침 브리핑에 실린 뉴스 */
+interface Kept { id: string; k: Kind | "news"; n: string; ne: string; t: string; te?: string; o?: string; l?: string; le?: string; u: string; d: string; s: string; no?: string; from?: string }
+export interface ImmLive { archive?: { total: number; since: string; years: Record<string, number> }; started: string; checked: string; changed: string; every_min: number; sources: LiveSource[]; items: LiveItem[] }
 
 const LABEL: Record<Kind, string> = EN ? { official: "Confirmed", plan: "Planned", expert: "Expert view", rumour: "Rumour · unconfirmed" }
   : { official: "확정", plan: "예고", expert: "전문가 해석", rumour: "소문 · 미확인" };
@@ -21,7 +23,7 @@ const RUNS = "https://api.github.com/repos/dkwo284-max/News_Summary/actions/work
 const FIRST = 4;
 const link = (url: string, text: string): HTMLAnchorElement => {
   const a = document.createElement("a");
-  a.href = safeUrl(url); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = `${text} ↗`;
+  a.href = safeUrl(url); a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = `${text}\u00a0↗`;
   return a;
 };
 const ymd = (s: string): string => EN ? new Date(s + "T12:00:00Z").toLocaleDateString("en-NZ", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : s.split("-").map(Number).join(".");
@@ -49,6 +51,53 @@ async function lastCheck(): Promise<string | null> {
     if (v) try { sessionStorage.setItem(K, JSON.stringify([Date.now(), v])); } catch { /* 무시 */ }
     return v;
   } catch { return null; }
+}
+
+/** 쌓인 소식: 누를 때 받아서 달마다 나눠 보여 준다. 종류·낱말로 거를 수 있다 */
+function keptPanel(h: H, years: string[]): HTMLElement {
+  const KINDS: ["all" | Kept["k"], string][] = [["all", t("전체", "All")], ["official", t("정부", "Govt")], ["plan", t("예고", "Planned")], ["expert", t("전문가", "Experts")], ["news", t("뉴스", "News")]];
+  const TAG: Record<Kept["k"], string> = { ...LABEL, news: t("뉴스", "News") }, STEP = 20;
+  const body = h("div", { class: "ik-body" }, h("p", { class: "iv-empty" }, t("불러오는 중…", "Loading…"))), box = h("div", { class: "ik", id: "ik-panel" }, body);
+  const head = (x: Kept): string => (EN ? x.te || x.o || x.t : x.t), say = (x: Kept): string => (EN ? x.le : x.l) || "";
+  void Promise.all(years.map(async (y) => { const r = await fetch(`./data/imm-archive-${y}.json`, { cache: "no-cache" }); if (!r.ok) throw new Error(String(r.status)); return ((await r.json()) as { items: Kept[] }).items; })).then((parts) => {
+    const all = parts.flat().sort((a, b) => b.d.localeCompare(a.d) || b.s.localeCompare(a.s)), yesterday = nzDay(new Date(Date.now() - 864e5).toISOString()), first = all.reduce((m, x) => (x.s < m ? x.s : m), "9");
+    let kind: string = "all", n = STEP;
+    const q = h("input", { type: "search", id: "ik-q", placeholder: t("낱말로 찾기 (예: 그린리스트)", "Search (e.g. Green List)"), "aria-label": t("쌓인 소식에서 찾기", "Search saved posts"), autocomplete: "off" }) as HTMLInputElement;
+    const list = h("div", { class: "ik-list" }), more = h("button", { type: "button", class: "iv-more" }), count = h("p", { class: "ik-n", role: "status" });
+    const chips = h("div", { class: "iv-chips", role: "group", "aria-label": t("종류", "Type") }, ...KINDS.map(([k, l]) => {
+      const c = k === "all" ? all.length : all.filter((x) => x.k === k).length, b = h("button", { type: "button", "aria-pressed": String(k === kind) }, l, h("small", {}, ` ${c}`)) as HTMLButtonElement;
+      b.dataset.k = k; b.disabled = !c;
+      b.addEventListener("click", () => { kind = k; n = STEP; draw(); });
+      return b;
+    }));
+    const draw = (): void => {
+      chips.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.k === kind)));
+      const w = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const hit = all.filter((x) => (kind === "all" || x.k === kind) && w.every((v) => `${x.t} ${x.te ?? ""} ${x.o ?? ""} ${x.l ?? ""} ${x.le ?? ""} ${x.n} ${x.no ?? ""}`.toLowerCase().includes(v)));
+      const byMonth = new Map<string, number>();
+      hit.forEach((x) => byMonth.set(x.d.slice(0, 7), (byMonth.get(x.d.slice(0, 7)) ?? 0) + 1));
+      const out: Node[] = [];
+      let ul: HTMLElement | null = null, cur = "";
+      for (const x of hit.slice(0, n)) {
+        const m = x.d.slice(0, 7);
+        if (m !== cur) {
+          cur = m;
+          out.push(h("h3", { class: "ik-m" }, EN ? new Date(m + "-15T12:00:00Z").toLocaleDateString("en-NZ", { month: "long", year: "numeric", timeZone: "UTC" }) : `${+m.slice(0, 4)}년 ${+m.slice(5)}월`, h("small", {}, t(` ${byMonth.get(m)}건`, ` ${byMonth.get(m)}`))), (ul = h("ul", { class: "ik-ul" })));
+        }
+        ul!.append(h("li", {}, h("p", { class: "iv-meta" }, h("span", { class: `iv-k ${x.k}` }, TAG[x.k]), h("span", {}, `${md(x.d)} · ${EN ? x.ne : x.n}${x.no ? ` ${x.no}` : ""}`), x.s >= yesterday && x.s > first ? h("b", { class: "iv-new" }, t("새 글", "New")) : null),
+          link(x.u, head(x)), say(x) ? h("p", { class: "ik-l" }, say(x)) : null));
+      }
+      list.replaceChildren(...(out.length ? out : [h("p", { class: "iv-empty" }, t("맞는 소식이 없어요.", "Nothing matches."))]));
+      count.textContent = w.length ? t(`${hit.length}건 찾음`, `${hit.length} found`) : "";
+      more.hidden = hit.length <= n;
+      more.textContent = t(`${Math.min(STEP, hit.length - n)}건 더 보기 (남은 ${hit.length - n}건)`, `Show ${Math.min(STEP, hit.length - n)} more (${hit.length - n} left)`);
+    };
+    more.addEventListener("click", () => { n += STEP; draw(); });
+    q.addEventListener("input", () => { n = STEP; draw(); });
+    draw();
+    box.replaceChildren(chips, q, count, list, more);
+  }).catch(() => body.replaceChildren(h("p", { class: "iv-empty" }, t("쌓인 소식을 받지 못했어요. 잠시 뒤 다시 눌러 주세요.", "Couldn't load saved posts. Please try again shortly."))));
+  return box;
 }
 
 export function immLiveCard(h: H, d: ImmLive): HTMLElement {
@@ -106,7 +155,9 @@ export function immLiveCard(h: H, d: ImmLive): HTMLElement {
   draw();
 
   const stamp = h("span", { class: "iv-stamp" }, t(`${d.every_min}분마다 확인`, `Checked every ${d.every_min} min`));
-  const setStamp = (iso: string): void => { const ago = relTime(iso); if (ago) stamp.textContent = t(`마지막 확인 ${ago}`, `Last checked ${ago.replace("분 전", " min ago").replace("시간 전", " h ago").replace("일 전", " d ago")}`); };
+  // '마지막 확인'만 보면 새 글이 있었는지 알 수 없어서, 가장 최근에 새로 들어온 글의 날짜도 함께 적는다
+  const lastNew = items.filter((i) => !i.base).map((i) => i.seen).sort().pop(), tail = lastNew ? t(` · 마지막 새 글 ${md(nzDay(lastNew))}`, ` · last new post ${md(nzDay(lastNew))}`) : "";
+  const setStamp = (iso: string): void => { const ago = relTime(iso); if (ago) stamp.textContent = t(`마지막 확인 ${ago}`, `Last checked ${ago.replace("분 전", " min ago").replace("시간 전", " h ago").replace("일 전", " d ago")}`) + tail; };
   setStamp(d.checked);
   void lastCheck().then((v) => { if (v && v > d.checked) setStamp(v); });
 
@@ -114,8 +165,16 @@ export function immLiveCard(h: H, d: ImmLive): HTMLElement {
     const xs = d.sources.filter((s) => s.kind === k);
     return xs.length ? h("li", {}, h("b", {}, LABEL[k]), " ", ...xs.flatMap((s, i) => [i ? " · " : "", s.url ? link(s.url, s.name) : s.name, s.ok ? "" : h("span", { class: "iv-bad" }, t(" ⚠ 연결 안 됨", " ⚠ not connected"))])) : null;
   };
+  // 쌓인 소식: 최근 목록에서 내려간 글도 지우지 않고 모아 둔 것 (소문 제외)
+  const kept = d.archive?.total ? h("div", { class: "ik-slot" }) : null;
+  if (kept) {
+    const a = d.archive!, words = (on: boolean): string => on ? t("쌓인 소식 접기", "Hide saved posts") : t(`📚 지금까지 쌓인 소식 ${a.total}건 보기`, `📚 See all ${a.total} saved posts`);
+    const b = h("button", { type: "button", class: "iv-more ik-open", "aria-expanded": "false" }, words(false));
+    b.addEventListener("click", () => { const on = b.getAttribute("aria-expanded") !== "true"; b.setAttribute("aria-expanded", String(on)); b.textContent = words(on); if (on) kept.append(keptPanel(h, Object.keys(a.years))); else kept.querySelector(".ik")?.remove(); });
+    kept.append(b);
+  }
   return h("section", { class: "home-card iv", "aria-labelledby": "iv-title" },
-    h("div", { class: "iv-head" }, h("h2", { id: "iv-title" }, t("이민 속보", "Immigration live")), stamp), chips, list, more,
+    h("div", { class: "iv-head" }, h("h2", { id: "iv-title" }, t("이민 속보", "Immigration live")), stamp), chips, list, more, kept,
     h("details", { class: "iv-src" }, h("summary", {}, t(`확인하는 곳 ${d.sources.filter((s) => s.ok).length}곳`, `${d.sources.filter((s) => s.ok).length} sources checked`)), h("ul", {}, src("official"), src("plan"), src("expert"), src("rumour"))),
-    h("p", { class: "iv-note" }, t("낮 시간에 30분마다 확인해요. 소문은 홈 화면과 알림에는 올리지 않아요. 이민 자문이 아니에요.", "Checked every 30 minutes in the daytime. Rumours never go on the home screen or in alerts. Not immigration advice.")));
+    h("p", { class: "iv-note" }, t("낮 시간에 30분마다 확인해요. 위 목록에서 내려간 글도 '쌓인 소식'에 계속 남아요. 소문은 홈 화면과 알림에는 올리지 않아요. 이민 자문이 아니에요.", "Checked every 30 minutes in the daytime. Posts that leave the list above stay in the saved posts. Rumours never go on the home screen or in alerts. Not immigration advice.")));
 }

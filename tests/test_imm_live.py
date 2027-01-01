@@ -365,3 +365,35 @@ def test_ai_sees_what_a_numbered_circular_is_about():
     seen = []
     L.ai_fill({"c1": old, "x": it}, [it], {"x": "from 30 May 2027"}, FakeLLM(lambda kw: seen.append(kw["user"]) or {"items": []}))
     assert "c1 | 확정 | 2026-12-01 | Amendment Circular No. 2026-41 / 영구영주권(PRV) 투자·사업 경로 중단 |  | 시행 2026-11-30, 2027-05-30" in seen[0]
+
+
+def _brief(tmp, day, *rows):
+    items = [{"id": i, "title_ko": ko, "original_title": en, "summary_ko": [line], "published_at": at, "sources": [{"name": name, "url": url}]} for i, ko, en, line, at, name, url in rows]
+    (tmp / f"{day}.json").write_text(json.dumps({"sections": {"nz_immigration": {"items": items}}}), encoding="utf-8")
+
+
+def test_archive_keeps_what_the_recent_list_drops(tmp_path):
+    cfg, site, runs = _cfg("inz"), Site(**{"https://www.immigration.govt.nz/": HOME.format(extra="")}), {}
+    _brief(tmp_path, "2026-12-26",
+           ("n1", "이민자 간호사 이야기", "Migrant nurse welcomed - RNZ", "한 줄", "2026-12-25T20:00:00+00:00", "https://awaaz.co.nz/", "https://a.nz/1"),
+           ("n2", "개인정보 요청 누락", "Issue with Privacy Act requests - Immigration New Zealand", "같은 글", "2026-12-18T01:00:00+00:00", "Immigration New Zealand", "https://news.google.com/x"))
+    _run(cfg, tmp_path, site, runs=runs)
+    a = _live(tmp_path)["archive"]
+    assert a == {"total": 3, "since": "2026-12-15", "years": {"2026": 3}}       # 공식 글과 같은 기사(n2)는 한 번만
+    rows = L.arch_load(tmp_path)
+    assert rows["n1"]["k"] == "news" and rows["n1"]["n"] == "awaaz.co.nz" and rows["n1"]["d"] == "2026-12-26"
+    assert _run(cfg, tmp_path, site, now=NOW + timedelta(minutes=30), runs=runs) is False      # 새 글이 없으면 파일도 그대로
+    # 두 달 뒤: 최근 목록에서는 내려가고 날짜별 브리핑도 지워졌지만 모음에는 남고, 새해 글은 새 파일로
+    (tmp_path / "2026-12-26.json").unlink()
+    _brief(tmp_path, "2027-02-28", ("n3", "새해 소식", "New year news", "한 줄", "2027-02-27T01:00:00+00:00", "RNZ", "https://a.nz/3"))
+    _run(cfg, tmp_path, site, now=NOW + timedelta(days=64), runs=runs)
+    d = _live(tmp_path)
+    assert d["items"] == [] and d["archive"] == {"total": 4, "since": "2026-12-15", "years": {"2027": 1, "2026": 3}}
+    assert list(L.arch_load(tmp_path)) == ["n1", *[k for k in L.arch_load(tmp_path) if k not in ("n1", "n3")], "n3"]
+
+
+def test_archive_leaves_rumours_and_hidden_posts_out():
+    base = {"name": "x", "url": "u", "seen": "2026-12-26T02:00:00Z", "title_ko": "가"}
+    arch = {"h": {"id": "h", "k": "expert", "u": "q", "t": "숨김", "d": "2026-12-26", "s": "2026-12-26"}}
+    L.arch_add(arch, [{**base, "id": "r", "kind": "rumour"}, {**base, "id": "h", "kind": "expert", "hide": True}, {**base, "id": "p", "kind": "plan"}], [])
+    assert list(arch) == ["p"]
