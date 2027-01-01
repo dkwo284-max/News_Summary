@@ -34,7 +34,8 @@ jobs:
       - name: Read the last file
         run: |
           mkdir -p prev out
-          git fetch -q --depth 1 origin live && git show FETCH_HEAD:market-live.json > prev/market-live.json || echo "first run"
+          for i in 1 2 3; do git fetch -q --depth 1 origin live && break; sleep 5; done   # 못 읽으면 쌓아 둔 환율 기록이 사라지므로 다시 시도
+          git show FETCH_HEAD:market-live.json > prev/market-live.json || echo "first run"
       - name: Collect
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY_2 || secrets.GEMINI_API_KEY }}

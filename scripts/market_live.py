@@ -200,6 +200,33 @@ def issues(items: list[dict], cfg: dict, now: datetime, starts: dict[str, str]) 
     return sorted(out, key=lambda x: -x["n"])[:4]
 
 
+COIN = "https://api.coinbase.com/v2/exchange-rates?currency={}"
+
+
+def seen_range(cfg: dict, client: httpx.Client, now: datetime, old: dict) -> dict:
+    """마이허브가 보여 주는 것과 같은 곳(Coinbase)의 원화 값을 날마다 [최저, 최고]로 남긴다 → 잠깐 찍은 최저도 1년 동안 잊지 않는다."""
+    out = {k: {d: list(v) for d, v in (old.get(k) or {}).items()} for k in ("NZDKRW", "USDKRW")}
+    for k, days in (cfg["fx"].get("seen") or {}).items():      # 기록을 시작하기 전에 화면에서 확인한 값
+        for d, v in days.items():
+            a = out[k].get(str(d), v)
+            out[k][str(d)] = [min(a[0], v[0]), max(a[1], v[1])]
+    day, cut = now.date().isoformat(), (now.date() - timedelta(days=366)).isoformat()
+    for k in out:
+        try:
+            r = client.get(COIN.format(k[:3]))
+            r.raise_for_status()
+            v = float(r.json()["data"]["rates"]["KRW"])
+            last = out[k][max(out[k])] if out[k] else None
+            if v <= 0 or (last and not last[0] * 0.92 < v < last[1] * 1.08):      # 잘못 찍힌 값
+                raise ValueError(f"odd value {v}")
+            a = out[k].get(day, [v, v])
+            out[k][day] = [round(min(a[0], v), 2), round(max(a[1], v), 2)]
+        except Exception as e:  # noqa: BLE001 — 못 받으면 지난 기록 그대로
+            log.warning("market live range %s failed: %s", k, str(e)[:140])
+        out[k] = {d: out[k][d] for d in sorted(out[k]) if d >= cut}
+    return out
+
+
 def fx(cfg: dict, client: httpx.Client, now: datetime, items: list[dict], old: dict) -> dict:
     out = {"pairs": {}}
     for k, s in cfg["fx"]["pairs"].items():
@@ -220,6 +247,7 @@ def fx(cfg: dict, client: httpx.Client, now: datetime, items: list[dict], old: d
             log.warning("market live fx %s failed: %s", k, str(e)[:140])
             if k in (old.get("pairs") or {}):
                 out["pairs"][k] = {**old["pairs"][k], "stale": True}
+    out["seen"] = seen_range(cfg, client, now, old.get("seen") or {})
     hot = [(abs(v["c"]) / v["sd"], k, v) for k, v in out["pairs"].items() if not v.get("stale") and abs(v["c"]) >= cfg["fx"]["min_pct"] and abs(v["c"]) >= cfg["fx"]["z"] * v["sd"]
            and now - ts(v["at"]) < timedelta(hours=6)]
     prev = old.get("alert") or {}

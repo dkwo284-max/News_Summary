@@ -107,3 +107,17 @@ def test_build_end_to_end():
     out = M.build(CFG, {}, NOW, c, None, M.GoogleGate(gap=0, sleep=lambda s: None))
     assert out["items"] and out["sources"]["ok"] == 2 and out["fx"]["pairs"]["NZDKRW"]["c"]
     assert json.dumps(out)
+
+
+def test_seen_range_remembers_the_low_after_it_bounces():
+    def coin(v):
+        return httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, json={"data": {"rates": {"KRW": str(v)}}})))
+    cfg, d = {"fx": {"seen": {"NZDKRW": {NOW.date().isoformat(): [708.10, 708.24]}}}}, NOW.date().isoformat()
+    a = M.seen_range(cfg, coin(709.5), NOW, {})
+    assert a["NZDKRW"] == {d: [708.10, 709.5]}            # 올라가도 먼저 찍은 최저는 그대로
+    assert M.seen_range(cfg, coin(3.0), NOW, a)["NZDKRW"] == a["NZDKRW"]      # 잘못 찍힌 값은 버림
+    bad = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(500)))
+    assert M.seen_range(cfg, bad, NOW, a) == a
+    later = M.seen_range({"fx": {}}, coin(712), NOW + timedelta(days=366), a)["NZDKRW"]
+    assert list(later.values()) == [[708.10, 709.5], [712.0, 712.0]]
+    assert list(M.seen_range({"fx": {}}, coin(712), NOW + timedelta(days=367), a)["NZDKRW"].values()) == [[712.0, 712.0]]
