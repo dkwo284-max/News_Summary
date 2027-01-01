@@ -158,3 +158,16 @@ def test_robot_build_waits_for_translation_and_has_no_fx():
     assert len(held) == 1 and all(t["k"] != "t_hum" for t in a["trends"])
     b = M.build(cfg, a, now + timedelta(hours=2), cl, llm)
     assert llm.n == 1 and not any(i.get("hold") for i in b["items"])
+
+
+def test_robot_words_and_dropped_sources_apply_to_kept_rows():
+    cl = httpx.Client(transport=httpx.MockTransport(lambda r: httpx.Response(200, content=RSS_ONE)))
+    prev = {"started": M.iso(NOW - timedelta(days=3)), "items": [
+        it("a", "具身智能 2027", 3, "东方财富", cur=[], tp=["ai"], tk=[], ai=1, ko="2027년 구체지능 산업 경쟁"),
+        it("b", "Tesla Optimus robot test", 4, "shattered.io", cur=[], tp=["tesla"], tk=[], ai=1, ko="테슬라 옵티머스 시험")]}
+    got = {i["id"]: i for i in M.build({**ROBOT, "sources": [{"key": "x", "name": "X", "url": "https://x/feed"}]}, prev, NOW, cl)["items"]}
+    assert got["a"]["ko"] == "2027년 체화 AI 산업 경쟁" and not got["a"].get("hide") and got["b"]["hide"] == 1
+
+
+RSS_ONE = ("<rss version='2.0'><channel><item><title>Unitree humanoid robot ships 500 units</title><link>https://x/1</link><guid>1</guid>"
+           "<pubDate>Thu, 31 Dec 2026 05:00:00 GMT</pubDate></item></channel></rss>").encode()

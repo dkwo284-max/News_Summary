@@ -327,6 +327,12 @@ def build(cfg: dict, prev: dict, now: datetime, client: httpx.Client, llm=None, 
         log.info("market live: AI wrote %d", translate(items, cfg, llm, now, tries))
     except Exception as e:  # noqa: BLE001
         log.warning("market live: AI failed (%s) — original titles for now", str(e)[:160])
+    for i in items:                     # 설정에서 나중에 거른 출처와 바꿀 낱말은 이미 모아 둔 줄에도 적용
+        if re.search(cfg["drop_sources"], i["src"]):
+            i["hide"] = 1
+        for a, b in (cfg.get("ko_words") or {}).items():
+            if i.get("ko"):
+                i["ko"] = re.sub(a, b, i["ko"])
     show = [i for i in items if not i.get("hide") and not i.get("hold")]
     state["ok"] = {**(state.get("ok") or {}), **ok}
     return {"v": 1, "generated_at": iso(now), "started": started, "every_min": 30, "trends": rank(show, cfg, now, started),

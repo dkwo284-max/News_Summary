@@ -198,6 +198,19 @@ cron-job.org 06:00 (NZ) → GitHub Actions  (보조: GitHub 예약 06:05 / 06:20
 - 선거 결과·연정 합의·INZ 공지가 나오면 `election`, `govt`, `timeline` 을 고쳐 push 하세요 (코드 변경 없음, 배포만).
 - 정당을 더 넣으려면 `policy.json` 의 `parties` 에 항목을 추가하면 됩니다.
 
+## 30분 속보 파일 (투자·환율, 로봇)
+
+`scripts/market_live.py` 가 공개 뉴스 피드의 **제목·출처·링크만** 모아 `live` 브랜치의 파일로 덮어씁니다(본 저장소 기록이 늘지 않고 사이트 배포도 없음). `.github/workflows/market-live.yml` 이 낮에는 이민 속보가 끝날 때마다 따라 돌고, 밤에는 GitHub 예약으로 돌아 늦거나 빠질 수 있습니다.
+
+| 설정 | 결과 파일 | 읽는 앱 |
+|---|---|---|
+| `market_live.yaml` | `market-live.json` | 웨일 레이더, FX 레이더 |
+| `robot_live.yaml` | `robot-live.json` | 로봇 레이더(홈의 트렌드 순위, 뉴스 › 속보) |
+
+- 회사·주제 배지는 설정 파일의 낱말 규칙으로 붙이고, AI는 제목을 우리말·영어 한 줄로 옮기는 데만 씁니다. 큰 회사는 로봇 이야기일 때만 셉니다(`ctx: true`).
+- 거를 출처는 `drop_sources`, 어색하게 옮겨진 낱말은 `ko_words` 에 넣으면 이미 모아 둔 줄에도 적용됩니다.
+- 로봇 쪽이 실패하면 지난 파일을 그대로 둡니다.
+
 ## 🚨 이민 속보 (이민 탭 맨 위)
 
 아침 브리핑과 따로, 낮 시간(뉴질랜드 07:00~22:30)에 30분마다 **새로 올라온 글만** 확인합니다. `scripts/imm_live.py` → `imm-live.json`(화면용)·`imm-live-state.json`(이미 본 글), `.github/workflows/imm-live.yml`, 화면은 `web/src/immlive.ts`. 출처 목록은 `config.yaml` 의 `imm_live.sources`.
